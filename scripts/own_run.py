@@ -645,15 +645,18 @@ def bar(M, y, clone_rk, i, j, h):
     return max((judge(M, y, rk, i, j, h, rng_for(9, k), draws=1)["E"] or 0.5) for k, rk in clone_rk.items())
 
 
-def run_stage(stage):
+def run_stage(stage, batch=""):
+    """batch "" = the 52 candidates of build.json; "text" = the later batch built by own_text.py (build_text.json),
+    judged by the same rules and written to its own files."""
     M, R = Mk(), PRE["rules"]
-    log = json.loads((OUT / "build.json").read_text())
-    path = OUT / f"results_{stage}.json"
+    sfx = "_" + batch if batch else ""
+    log = json.loads((OUT / f"build{sfx}.json").read_text())
+    path = OUT / f"results_{stage}{sfx}.json"
     if stage == "holdout" and path.exists():
         sys.exit("The holdout has been used. It runs once.")
     prev = {"confirm": "screen", "holdout": "confirm"}.get(stage)
-    before = json.loads((OUT / f"results_{prev}.json").read_text())["candidates"] if prev else {}
-    screened = json.loads((OUT / "results_screen.json").read_text())["candidates"] if stage == "holdout" else {}
+    before = json.loads((OUT / f"results_{prev}{sfx}.json").read_text())["candidates"] if prev else {}
+    screened = json.loads((OUT / f"results_screen{sfx}.json").read_text())["candidates"] if stage == "holdout" else {}
     ys = {clock: M.outcome(h, x) for clock, (h, x) in TARGET.items()}
     clone_rk = {p.stem: load_series(p.stem, M) for p in SER.glob("clone_*.csv")}
     res, n_stage = {}, {"screen": 1, "confirm": 2, "holdout": 3}[stage]
@@ -701,7 +704,7 @@ def run_stage(stage):
             r["strong_enough_to_act_on"] = bool(ok and min(r["E"], earlier) >= R["timing_E"][info["clock"]])
             res[cid] = r
         print(stage, cid, json.dumps(res[cid]), flush=True)
-    if stage == "holdout":  # the average of those that passed the confirmation, fixed before the holdout is read
+    if stage == "holdout" and not batch:  # the average of those that passed the confirmation, fixed before the holdout is read
         for clock, (h, x) in TARGET.items():
             ids = sorted(k for k, v in before.items() if v["pass"] and v["clock"] == clock)
             if len(ids) >= 2:
@@ -712,7 +715,7 @@ def run_stage(stage):
                 r["verdict"] = "publishable" if r["p"] is not None and r["p"] <= R["holdout_p"] else "not confirmed"
                 res[f"average_{clock}"] = r
                 print(stage, "average", clock, json.dumps(r), flush=True)
-    path.write_text(json.dumps({"stage": stage, "candidates": res}, indent=1))
+    path.write_text(json.dumps({"stage": stage, **({"batch": batch} if batch else {}), "candidates": res}, indent=1))
 
 
 def run_diagnose():
@@ -743,4 +746,4 @@ def run_diagnose():
 
 if __name__ == "__main__":
     what = sys.argv[1]
-    {"build": build, "references": run_references, "diagnose": run_diagnose}.get(what, lambda: run_stage(what))()
+    {"build": build, "references": run_references, "diagnose": run_diagnose}.get(what, lambda: run_stage(what, *sys.argv[2:3]))()

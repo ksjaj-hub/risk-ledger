@@ -19,6 +19,7 @@ OUT = D.ROOT / "research" / "own"
 FED = "https://www.federalreserve.gov"
 MPLS = "https://www.minneapolisfed.org/beige-book-reports"
 CAT = {x["id"]: x for x in json.loads((OUT / "catalog.json").read_text())["later_batches"]}
+MIN_WORDS = 800  # a shorter page is an error page or a stub, not a document
 MONTHS = "January February March April May June July August September October November December".split()
 
 
@@ -152,5 +153,41 @@ def probe():
     print(json.dumps(out)[:6000])
 
 
+def build():
+    import own_run as R
+    M, docs, log = R.Mk(), {"fomc_minutes": [], "beige_book": []}, {}
+    links, _ = fomc_links()
+    for day in sorted(links):
+        try:
+            tk = tokens(minutes_body(text_of(get(links[day]), links[day])))
+        except Exception as e:  # noqa: BLE001
+            docs["fomc_minutes"].append({"meeting": day, "url": links[day], "error": f"{type(e).__name__} {getattr(e, 'code', '')}"})
+            continue
+        docs["fomc_minutes"].append({"meeting": day, "readable_from": fomc_available(day), "url": links[day], "words": len(tk), "risk_words": count(tk, CAT["T2"]["words"])})
+    for y in range(1983, dt.date.today().year + 1):
+        for m in range(1, 13):
+            try:
+                full = text_of(get(beige_url(y, m)), "")
+            except Exception as e:  # noqa: BLE001
+                if getattr(e, "code", None) != 404:
+                    docs["beige_book"].append({"month": f"{y}-{m:02d}", "error": f"{type(e).__name__} {getattr(e, 'code', '')}"})
+                continue
+            tk = tokens(beige_body(full))
+            docs["beige_book"].append({"month": f"{y}-{m:02d}", "released": beige_day(full, y, m), "words": len(tk), "weak": count(tk, CAT["T4"]["weak_words"]),
+                                       "strong": count(tk, CAT["T4"]["strong_words"])})
+    (OUT / "text_docs.json").write_text(json.dumps(docs, indent=0))
+    good = [d for d in docs["fomc_minutes"] if d.get("words", 0) >= MIN_WORDS]
+    t2 = D.asof(sorted((d["readable_from"], 1000 * d["risk_words"] / d["words"]) for d in good), M.days, 1, 150)
+    goodb = [d for d in docs["beige_book"] if d.get("words", 0) >= MIN_WORDS and d["weak"] + d["strong"] > 0]
+    t4 = D.asof(sorted((d["released"], (d["weak"] - d["strong"]) / (d["weak"] + d["strong"])) for d in goodb), M.days, 1, 120)
+    for cid, raw, n, bad in (("T2", t2, len(good), len(docs["fomc_minutes"]) - len(good)), ("T4", t4, len(goodb), len(docs["beige_book"]) - len(goodb))):
+        rk = C.past_rank_fast(raw, C.WARM)
+        log[cid] = {"name": CAT[cid]["name"], "clock": CAT[cid]["clock"], "documents_used": n, "documents_unreadable_or_too_short": bad, **R.describe(M, raw, rk)}
+        if log[cid]["ok"]:
+            R.save_series(cid, M, rk)
+        print(cid, json.dumps(log[cid]), flush=True)
+    (OUT / "build_text.json").write_text(json.dumps(log, indent=1))
+
+
 if __name__ == "__main__":
-    {"probe": probe}[sys.argv[1]]()
+    {"probe": probe, "build": build}[sys.argv[1]]()
