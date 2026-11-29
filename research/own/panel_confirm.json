@@ -1,0 +1,12 @@
+{
+ "X12d": {
+  "path": "three periods",
+  "E": 0.5945,
+  "p": 0.3333,
+  "slides": 251,
+  "country_quarters": 947,
+  "fall_quarters": 399,
+  "countries_with_a_fall": 25,
+  "pass": false
+ }
+}
