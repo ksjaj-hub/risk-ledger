@@ -615,7 +615,14 @@
    "name": "stability_report_language",
    "what": "The same for ECB, Bank of Japan and Fed financial stability reports",
    "basis": "Correa et al. 2021",
-   "why_later": "Two reports a year: few observations; PDF collection."
+   "higher_means_riskier": "For each central bank, risk words per 1,000 words in its latest financial stability report minus the average of its four reports before (at least two needed); then the average across the banks that have a report no older than 300 days",
+   "words": "The same list as T2.",
+   "source": "Fed Financial Stability Report (from 2018), ECB Financial Stability Review (from 2004), Bank of Japan Financial System Report (dated reports listed on its index page); full-text PDFs",
+   "available": "Fed and Bank of Japan: the release day in the file name. ECB: the last day of the release month. Usable from the next trading day.",
+   "clock": "slow",
+   "why_slow": "Two reports a year per bank.",
+   "known_weakness": "Begins in 2004, so two periods only and shadow record at most; a twice-yearly series has very few distinct values.",
+   "word_list": "Ours (see T2), fixed before any report was scored."
   },
   {
    "id": "T4",

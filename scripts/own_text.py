@@ -228,5 +228,64 @@ def probe3():
     print(json.dumps(out)[:8000])
 
 
+def stability_reports():
+    """[(bank, release day, pdf url)] found on the three index pages."""
+    out, seen = [], set()
+    src = get(STABILITY_PAGES["fed"][0]).decode("utf-8", "replace")
+    for h in re.findall(r'href="([^"]*financial-stability-report-(\d{8})\.pdf)"', src):
+        out.append(("fed", D.iso(h[1]), h[0] if h[0].startswith("http") else FED + h[0]))
+    src = get("https://www.ecb.europa.eu/press/financial-stability-publications/fsr/html/all_releases.en.html").decode("utf-8", "replace")
+    for h in re.findall(r'href="([^"]*(?:ecb\.fsr|financialstabilityreview)(\d{6})[^"]*\.pdf)"', src):
+        y, m = int(h[1][:4]), int(h[1][4:])
+        if 2004 <= y <= 2100 and 1 <= m <= 12 and "annex" not in h[0].lower():
+            out.append(("ecb", f"{y}-{m:02d}-{calendar.monthrange(y, m)[1]:02d}", h[0] if h[0].startswith("http") else "https://www.ecb.europa.eu" + h[0]))
+    boj = "https://www.boj.or.jp"
+    src = get(STABILITY_PAGES["boj"][0]).decode("utf-8", "replace")
+    for h, ymd in re.findall(r'href="(/en/research/brp/fsr/fsr(\d{6})[a-z]?\.htm)"', src):
+        try:
+            page = get(boj + h).decode("utf-8", "replace")
+        except Exception:  # noqa: BLE001
+            continue
+        pdfs = [p for p in re.findall(r'href="([^"]+\.pdf)"', page) if "fsr" in p.lower()]
+        best = next((p for p in pdfs if p.lower().endswith("a.pdf")), pdfs[0] if pdfs else None)
+        if best:
+            out.append(("boj", f"20{ymd[:2]}-{ymd[2:4]}-{ymd[4:]}", best if best.startswith("http") else boj + best))
+    uniq = []
+    for r in sorted(out, key=lambda r: (r[0], r[1])):
+        if (r[0], r[1]) not in seen:
+            seen.add((r[0], r[1]))
+            uniq.append(r)
+    return uniq
+
+
+def build3():
+    import own_run as R
+    M, docs, t0 = R.Mk(), [], time.time()
+    for bank, day, url in stability_reports():
+        try:
+            tk = tokens(text_of(get(url), url))
+            docs.append({"bank": bank, "released": day, "url": url, "words": len(tk), "risk_words": count(tk, CAT["T2"]["words"])})
+        except Exception as e:  # noqa: BLE001
+            docs.append({"bank": bank, "released": day, "url": url, "error": f"{type(e).__name__} {getattr(e, 'code', '')} {str(e)[:60]}"})
+        print(bank, day, docs[-1].get("words"), docs[-1].get("error", ""), f"{time.time() - t0:.0f}s", flush=True)
+    (OUT / "stability_docs.json").write_text(json.dumps(docs, indent=0))
+    per_bank = []
+    for bank in ("fed", "ecb", "boj"):
+        good = sorted((d for d in docs if d["bank"] == bank and d.get("words", 0) >= 5000), key=lambda d: d["released"])
+        rate = [1000 * d["risk_words"] / d["words"] for d in good]
+        obs = [(good[k]["released"], rate[k] - float(np.mean(rate[max(0, k - 4):k]))) for k in range(2, len(good))]
+        if obs:
+            per_bank.append(D.asof(obs, M.days, 1, 300))
+    with np.errstate(invalid="ignore"):
+        raw = np.nanmean(np.array(per_bank), axis=0) if per_bank else np.full(M.N, np.nan)
+    rk = C.past_rank_fast(raw, C.WARM)
+    n = {b: sum(1 for d in docs if d["bank"] == b and d.get("words", 0) >= 5000) for b in ("fed", "ecb", "boj")}
+    log = {"T3": {"name": CAT["T3"]["name"], "clock": CAT["T3"]["clock"], "reports_used": n, "unreadable": sum(1 for d in docs if "error" in d), **R.describe(M, raw, rk)}}
+    if log["T3"]["ok"]:
+        R.save_series("T3", M, rk)
+    (OUT / "build_stability.json").write_text(json.dumps(log, indent=1))
+    print(json.dumps(log))
+
+
 if __name__ == "__main__":
-    {"probe": probe, "build": build, "probe3": probe3}[sys.argv[1]]()
+    {"probe": probe, "build": build, "probe3": probe3, "build3": build3}[sys.argv[1]]()
