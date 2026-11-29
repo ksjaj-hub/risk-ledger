@@ -336,6 +336,16 @@ def P2(M):
     return D.asof([(d, -(l - s) / oi) for d, oi, l, s in D.cftc()["1170E1"] if oi > 0], M.days, 4, 21)
 
 
+def P4(M):
+    return D.asof(D.naaim(), M.days, 2, 21)
+
+
+def P7(M):
+    o = D.ritter_ipos()
+    v = np.array([x for _, x in o])
+    return D.monthly(list(zip([d for d, _ in o], rsum(v, 12))), M.days)
+
+
 def P5(M):
     return blank_before(D.monthly(D.fred("UMCSENT"), M.days), M.days, "1978-03-01")
 
@@ -445,13 +455,12 @@ CAND = {"S1": S1, "S2": S2, "S5": S5, "S6": S6, "S7": S7, "S8": S8, "S9": S9, "S
         "M3": M3, "M9": M9, "M1": M1, "O3": O3, "O4": O4, "O6": O6, "O7": O7, "O8": O8, "C3": C3,
         "C5a": _ofr("Funding"), "C5b": _ofr("Other advanced economies"), "C5c": _ofr("Emerging markets"),
         "C6a": _weekly("NFCILEVERAGE", 5), "C6b": _weekly("NFCICREDIT", 5), "C9": C9, "C10": C10, "C11": C11, "C12a": C12a, "C12b": C12b,
-        "P1": P1, "P2": P2, "P5": P5, "P8": P8, "P11": P11, "P13": P13, "V1": V1,
+        "P1": P1, "P2": P2, "P4": P4, "P7": P7, "P5": P5, "P8": P8, "P11": P11, "P13": P13, "V1": V1,
         "X1": X1, "X2": X2, "X3": X3, "X4": X4, "X5": X5, "X8": X8, "X10": X10,
         "F1": _ratio("late", 252, ("annual", "quarterly"), 252, "1997-01-01"), "F2": _ratio("ipo", 252, "annual", 252, "1997-01-01"),
         "F4": _ratio("event", 63, "quarterly", 252, "2005-01-01"), "F5": _ratio("dark", 252, "annual", 252, "1997-01-01"),
         "F6": _ratio("deal", 252, "annual", 252, "1997-01-01"), "F7": F7}
-NEEDS_FILE = {"P4": "https://www.naaim.org/programs/naaim-exposure-index/", "P6": "https://pages.stern.nyu.edu/~jwurgler/",
-              "P7": "https://site.warrington.ufl.edu/ritter/ipo-data/"}
+NEEDS_FILE = {"P6": "https://pages.stern.nyu.edu/~jwurgler/"}
 
 
 # thermometer clones (the bar a candidate has to clear) and indicators we had already looked at (shown, never eligible)

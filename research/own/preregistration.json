@@ -99,5 +99,72 @@
    "fast": 0.75,
    "slow": 0.8
   }
+ },
+ "country_panel": {
+  "country_codes_tried": [
+   "US",
+   "GB",
+   "JP",
+   "DE",
+   "FR",
+   "IT",
+   "ES",
+   "NL",
+   "BE",
+   "AT",
+   "FI",
+   "SE",
+   "NO",
+   "DK",
+   "CH",
+   "CA",
+   "AU",
+   "NZ",
+   "KR",
+   "IE",
+   "PT",
+   "GR",
+   "MX",
+   "BR",
+   "ZA",
+   "IN",
+   "CN",
+   "ID",
+   "TR",
+   "PL",
+   "HU",
+   "CZ",
+   "IL",
+   "CL",
+   "CO",
+   "RU",
+   "HK",
+   "SG",
+   "TH",
+   "MY",
+   "AR",
+   "SA",
+   "LU"
+  ],
+  "warm_up_quarters": 20,
+  "outcome": {
+   "months": 36,
+   "fall_pct": 30
+  },
+  "periods": {
+   "screen_to": "1999-10-01",
+   "confirm_from": "2000-01-01",
+   "confirm_to": "2012-10-01",
+   "holdout_from": "2013-01-01"
+  },
+  "noise_candidates": 300,
+  "noise_seed": 20261203,
+  "rules": {
+   "screen_p": 0.1,
+   "confirm_familywise": 0.05,
+   "holdout_familywise": 0.1,
+   "allowance": 1.0,
+   "min_countries_with_a_fall": 5
+  }
  }
 }
