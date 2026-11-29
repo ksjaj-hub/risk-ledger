@@ -1,0 +1,46 @@
+{
+  "written": "2026-11-30, before scripts/research_scale4.py produced any number on real data. Rounds 1 to 3 of this folder had been read, and so had every earlier round listed in research/v4.",
+  "status": "Fixed. Not edited after results exist. Hindsight; not part of the ledger; not a forecast. No rule change.",
+  "asked_for": "The owner (2026-11-30): a score is wanted, but each choice in it has to rest on a firm reason; and the backtests so far have been too shallow. Go deep.",
+  "the_score_under_test": {
+    "why_these_choices": "Only what survived the reason check of 2026-11-30 is kept. Inputs with a firm reason: implied volatility and the fall from the 252-day high. Dropped: yield curve (opposite sign since 2007; a recession indicator on a one-to-two-year clock, Estrella and Mishkin 1996), NFCI (re-estimated every week, tenths not in order), the level of the credit spread (15th of 17). Transformation: rank against own past (ECB CISS; ahead of means and standard deviations in round 2). Equal weights (Hakkio and Keeton 2009; v4 round 1). No second ranking (round 1's sensitivity S2 was better without it).",
+    "F2v": "100 x the plain average of two ranks against own past: VIX (VXO before 1990, history from 1986-01-02) and the fall of the Ken French total market index from its 252-day high. Scored from the first day on or after 1990-01-02 with 1,000 scored days behind it.",
+    "F2r": "The same with 21-day realized volatility of the market in place of the VIX, so that it can be computed wherever daily prices exist: US from 1926-07, and ten non-US indices. Scored after 1,000 days.",
+    "point_in_time": "Prices and the VIX are not revised, and each rank uses only days up to that day. So every score here is what would have been shown on the day. No vintage data are needed for F2v and F2r. The official indices used as rivals (CISS, NFCI, St. Louis, Kansas City) are re-estimated and are used as downloaded today, which flatters them; OFR is not recomputed.",
+    "honesty_about_the_data": "The choices above were made after seeing US data from 1990 on. For US 1990 onward this round is a description, not a clean test. The cleaner evidence is US before 1990 for F2r (looked at once before, for one outcome), the ten non-US indices (looked at once, in round 1, for one outcome), and above all records made from now on."
+  },
+  "samples": {
+    "US_long": "F2r, first scored day to 1989-12-29",
+    "US_recent": "F2r, 1990-01-02 on",
+    "VIX_A": "F2v, 1990-01-02 to 2006-12-29",
+    "VIX_B": "F2v, 2007-01-03 on",
+    "World": "F2r on Nikkei 225, FTSE 100, DAX, CAC 40, Hang Seng, KOSPI, S&P/ASX 200, S&P/TSX Composite, BSE Sensex, SMI, pooled"
+  },
+  "tests": {
+    "T1_falls": "AUROC for 'the lowest close within h trading days is x% or more below today's close', for eight pairs fixed here: (5 days, 5%), (21, 5%), (21, 10%), (63, 10%), (63, 20%), (126, 10%), (126, 20%), (252, 20%). In each of the five samples.",
+    "T2_swings": "Spearman correlation between the score and realized volatility over the next 21 and the next 63 trading days. In each sample.",
+    "T3_tail": "Among days in the top fifth of the score and days in the bottom fifth: the average of the worst 5% of returns over the next 21 and the next 63 trading days. Top minus bottom; below zero means a worse tail after high scores. In each sample.",
+    "T4_eras": "The (63, 10%) AUROC and the five-band ladder of F2r in US eras 1930-1949, 1950-1969, 1970-1989, 1990-2006, 2007 on, and of F2v in 1990-2006, 2007-2019, 2020 on.",
+    "T5_crises": "Every fall of 20% or more from a running high in the US market since the first scored day, found mechanically. For each: the score on the day of the high, on the first day 10% below it, and trading days from the high to the first score of 80 or more.",
+    "T6_rivals": "On the days from 2007-01-03 on which all are available, F2v against: the VIX rank alone, the OFR index, the ECB CISS for the US, v3_long, and round 1's P. Difference in AUROC for (21, 5%), (63, 10%), (126, 10%).",
+    "T7_walk_forward_probability": "Can band frequencies be used as probabilities? At the start of each calendar year, the share of past days in each of the five bands that were followed by the (63, 10%) fall is computed from days whose 63-day window had already closed. That share is the forecast for every day of the coming year in that band. Brier score of these forecasts against the forecast 'the share of all past days'. Skill = 1 - ratio. US with F2r from the eleventh scored year, VIX sample with F2v from 2000, and the pooled non-US indices."
+  },
+  "uncertainty": "Moving-block bootstrap, 2,000 draws, blocks of 63 trading days or the horizon if longer (within each index for the pooled sample), seed 20261202. 95% intervals. One-sided bootstrap p-values against 'no better than chance' (AUROC 0.5, correlation 0, tail difference 0, skill 0).",
+  "multiple_testing": "Family 1, is the score better than chance: T1 (8 x 5 samples) + T2 (2 x 5) + T3 (2 x 5) = 60 tests. Family 2, rivals: 5 rivals x 3 pairs = 15 two-sided tests. Benjamini-Hochberg at 10% within each family. A result is called real only if it survives.",
+  "criteria": {
+    "D1": "The (63, 10%) AUROC survives the correction in all five samples.",
+    "D2": "The five-band ladder for (63, 10%) rises in all five samples (one dip of at most 1.0 point allowed; top band at least twice the bottom).",
+    "D3": "No US era has a (63, 10%) AUROC below 0.45, and at least six of the eight era figures are above 0.55.",
+    "D4": "At least 30 of the 40 T1 tests survive, with at least one survivor at every horizon in every sample where the outcome occurred on 1% of days or more.",
+    "D5": "F2v is not behind the VIX rank alone or the OFR index on any of the three pairs after correction.",
+    "D6_claim_better_than_VIX": "Only if F2v is ahead of the VIX rank alone on (63, 10%) after correction may the page say the score adds to the VIX. Otherwise the page has to say it carries the same information as the VIX.",
+    "D7_claim_probabilities": "Only if walk-forward skill is above zero with the lower end of the interval above zero in all three samples may band frequencies be shown as probabilities. Otherwise ranks and past frequencies only, labelled as past."
+  },
+  "verdicts": {
+    "D1 to D5 pass": "F2 may be put to the owner as a score with reasons, to start as a shadow record. What it may claim is limited by D6 and D7.",
+    "D1 to D4 pass, D5 fails": "It works but a free index does it better. Report that first.",
+    "any of D1 to D4 fails": "Not proposed."
+  },
+  "not_in_this_file": "Whether acting on the score helps an investor after costs. The owner decided on 2026-11-28 that investing tests stay private; that part has its own plan outside this repository.",
+  "also_reported_no_verdict": "Every cell of every test with its interval, the share of days with each outcome, correlation of F2v with the VIX rank, how the number moves day to day, per-index figures for the non-US markets, and the score on the latest day."
+}
