@@ -33,11 +33,11 @@ Changes get a new version and a changelog line. `scripts/build_site.py` then giv
 | unconfirmed | AFMX judgment only; the data was weak or mixed | 1 |
 | whole market | the card reaches the whole market and nothing more specific is known | 1 |
 
-Sectors that historically did better than the market are shown on the card but add no points.
+Sectors that historically did better than the market are shown on the card but add no points. Since score method 3 (2026-11-29) that also holds for a card about the sector's own companies: where the measured shock says the sector beat the market on such days, the card is shown but adds no points (today: the oil card and energy).
 
 The page shows the score only as a band (high from 67, moderate from 34, otherwise low) with the main reasons, until the public grading supports showing a number.
 
-Sector score (method 2): for each cause group take the highest points among its cards, keep the five largest
+Sector score (method 3; method 2 until 2026-11-29 counted every direct link): for each cause group take the highest points among its cards, keep the five largest
 groups, divide by 15, times 100. Opening more cards about one cause therefore does not raise the score.
 
 Public grading of the score is described in `sector_scores/README.md`.

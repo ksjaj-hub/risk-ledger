@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "published": "2026-11-26",
  "note": "Which measured shocks each card is read against, which past case applies, and which cards share one cause. Fixed in advance and public. Changes are listed in changelog with a date and a new version; earlier versions stay in git history. chip_selloff is computed but not used: when chip stocks fall, every other sector beats the market by construction.",
  "cards": {
@@ -95,7 +95,7 @@
   }
  },
  "score": {
-  "version": 2,
+  "version": 3,
   "points": {
    "direct": 3,
    "strong": 3,
@@ -105,7 +105,7 @@
    "market_wide": 1
   },
   "top_groups": 5,
-  "rule": "For each sector: take the highest points among the cards of each cause group, keep the five largest groups, divide by 15, times 100. The page shows only a band: high from 67, moderate from 34, otherwise low. The number is kept in sector_scores/snapshots for grading and will be shown once grading supports it.",
+  "rule": "For each sector: leave out a card that is about the sector's companies when the measured shock it is read against says the sector did better than the market on such days; then take the highest points among the cards of each cause group, keep the five largest groups, divide by 15, times 100. The page shows only a band: high from 67, moderate from 34, otherwise low. The number is kept in sector_scores/snapshots for grading and will be shown once grading supports it.",
   "bands": {
    "high_from": 67,
    "moderate_from": 34
@@ -121,6 +121,11 @@
    "date": "2026-11-26",
    "version": 1,
    "change": "The page shows a band (high, moderate, low) and the main reasons instead of the number. Score method unchanged."
+  },
+  {
+   "date": "2026-11-29",
+   "version": 2,
+   "change": "Score method 3. A direct link no longer counts toward a sector's score where the measured evidence (strong or moderate) points the other way. Written after a reader asked why energy was at the top level: the oil card counted for energy although on the 423 oil-spike days since 1990 energy beat the market by 1.37 points on average. Checked against every card and sector before applying: this one pair is the only one affected. Scores from before this date in sector_scores/snapshots carry score_version 2."
   }
  ]
 }

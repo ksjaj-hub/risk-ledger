@@ -173,7 +173,8 @@
 "mean_excess_pct": 1.37,
 "t": 12.9,
 "n": 423,
-"since": "1990"
+"since": "1990",
+"lm": 1
 },
 "health_care": {
 "level": "strong",
