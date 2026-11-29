@@ -1,0 +1,27 @@
+{
+ "stage": "holdout",
+ "batch": "addendum",
+ "candidates": {
+  "H1": {
+   "name": "household_equity_share",
+   "clock": "slow",
+   "type": "A",
+   "path": "full",
+   "from": "2020-01-02",
+   "to": "2025-09-29",
+   "fall_episodes": 2,
+   "E": 0.2946,
+   "p": 0.66717,
+   "days": 945,
+   "fall_days": 158,
+   "E_near_high": 0.2862,
+   "p_near_high": 0.71264,
+   "days_near_high": 770,
+   "fall_days_near_high": 131,
+   "best_clone_E": 0.6166,
+   "above_clones": false,
+   "verdict": "not confirmed",
+   "strong_enough_to_act_on": false
+  }
+ }
+}
