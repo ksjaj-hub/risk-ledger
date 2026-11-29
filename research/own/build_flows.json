@@ -1,0 +1,18 @@
+{
+ "B3": {
+  "name": "equity_fund_inflows",
+  "clock": "slow",
+  "quarters": 298,
+  "data_first": "1952-01-01",
+  "data_last": "2026-04-01",
+  "ok": true,
+  "raw_first": "1952-10-01",
+  "rank_first": "1956-09-24",
+  "last": "2026-09-30",
+  "ranked_days": 17621,
+  "missing_inside": 0,
+  "distinct_values": 296,
+  "type": "A",
+  "covers_holdout": true
+ }
+}
