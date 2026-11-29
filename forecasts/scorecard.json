@@ -1,6 +1,6 @@
 {
  "note": "Brier score, lower is better. Headline uses forecast 1 of each deadline only. Fewer than about 30 settled questions say very little.",
- "questions": 46,
+ "questions": 48,
  "settled": 0,
  "next_deadline": "2026-12-12",
  "brier": null,
@@ -8,6 +8,28 @@
  "yardstick_nothing_happens": null,
  "problems": [],
  "rows": [
+  {
+   "card": "2022-russia-ukraine-war-oil-sanctions",
+   "n": 1,
+   "question": "resolved",
+   "written_on": "2026-11-29",
+   "deadline": "2027-05-31",
+   "p": 0.05,
+   "outcome": null,
+   "first_for_deadline": true,
+   "brier": null
+  },
+  {
+   "card": "2022-russia-ukraine-war-oil-sanctions",
+   "n": 1,
+   "question": "worsened",
+   "written_on": "2026-11-29",
+   "deadline": "2027-05-31",
+   "p": 0.2,
+   "outcome": null,
+   "first_for_deadline": true,
+   "brier": null
+  },
   {
    "card": "2026-ai-buildout-financing",
    "n": 1,

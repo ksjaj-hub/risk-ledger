@@ -32,13 +32,41 @@
 "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026092416074632670/index.html",
 "tier": "primary",
 "checked": "2026-11-29"
+},
+{
+"text": "People's Bank of China, financial statistics for October 2026 (2026-11-13): in the first ten months household loans fell by 1.46 trillion yuan (住户贷款减少1.46万亿元) while loans to firms and institutions rose by 12.39 trillion; yuan loans outstanding were 4.7% higher than a year earlier and total social financing 7.2% higher",
+"url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026111315073060062/index.html",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "National Financial Regulatory Administration, 2026-11-20: at the end of the third quarter commercial banks' non-performing loans were RMB 3.8 trillion, 'an increase of RMB 74.5 billion compared to the end of the previous quarter'; the ratio was 1.54%, the provision coverage ratio 199.49% and the capital adequacy ratio 15.40%",
+"url": "https://www.nfra.gov.cn/en/view/pages/ItemDetail.html?docId=1280114&itemId=983",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "Ministry of Finance press conference, 2026-10-23: in the first three quarters revenue from sales of land-use rights was 1.6087 trillion yuan, down 27.9% from a year earlier (国有土地使用权出让收入16087亿元，同比下降27.9%); an interest subsidy on eligible housing loans took effect on 2026-10-01 for one year",
+"url": "https://www.mof.gov.cn/zhengwuxinxi/caizhengxinwen/202610/t20261023_4003429.htm",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "Ministry of Finance, 2026-10-23: local government debt outstanding was 60.65 trillion yuan at the end of September 2026 (全国地方政府债务余额606539亿元), and local governments paid 1.2 trillion yuan of bond interest in January to September",
+"url": "https://zwgls.mof.gov.cn/tjsj/202610/t20261027_4003589.htm",
+"tier": "primary",
+"checked": "2026-11-29"
 }
 ],
 "sources": [
 "https://www.stats.gov.cn/english/PressRelease//202611/t20261116_1965843.html",
 "https://www.stats.gov.cn/english/PressRelease/202610/t20261019_1965619.html",
 "https://www.stats.gov.cn/sj/zxfb/202611/t20261116_1965840.html",
-"https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026092416074632670/index.html"
+"https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026092416074632670/index.html",
+"https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026111315073060062/index.html",
+"https://www.nfra.gov.cn/en/view/pages/ItemDetail.html?docId=1280114&itemId=983",
+"https://www.mof.gov.cn/zhengwuxinxi/caizhengxinwen/202610/t20261023_4003429.htm",
+"https://zwgls.mof.gov.cn/tjsj/202610/t20261027_4003589.htm"
 ],
 "history": [
 {
@@ -70,6 +98,11 @@
 "date": "2026-11-29",
 "status": "open",
 "note": "Two facts added: housing starts, sales and developer funding for January to October (statistics bureau) and the central bank's stance from its third-quarter committee meeting. Conditions and forecasts unchanged."
+},
+{
+"date": "2026-11-29",
+"status": "open",
+"note": "Four facts added from a second pass: household loans falling (central bank, October), banks' bad loans (regulator, third quarter), land sale revenue and local government debt (Ministry of Finance). Conditions and forecasts unchanged."
 }
 ],
 "unconfirmed_facts": [

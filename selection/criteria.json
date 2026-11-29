@@ -145,17 +145,17 @@
    "ko": "2판은 2026-11-29에 (가) 문을 네 경제에서 G20으로 넓혔습니다. 미국 밖 칸이 비어 있는 것이 말이 안 된다는 독자 의견을 받은 뒤입니다. G20을 고른 것은 남이 정한 목록이기 때문입니다. 문이 넓어지면 카드가 늘고, 카드가 늘면 세상이 그대로여도 남은 리스크 지수가 오릅니다."
   },
   {
-   "en": "Most of the ten cards opened on 2026-11-29 are central banks answering the same energy shock and the same stronger dollar. They count as separate cards because each ends with a different central bank's decision, but they are not ten independent risks, and the residual index adds them as if they were.",
-   "ko": "2026-11-29에 연 카드 열 장의 대부분은 같은 에너지 충격과 같은 달러 강세에 대응하는 중앙은행들입니다. 끝이 각기 다른 중앙은행의 결정에 달려 있어 카드는 따로지만, 서로 독립된 리스크 열 개는 아닙니다. 남은 리스크 지수는 이를 독립된 것처럼 더합니다."
+   "en": "Most of the cards opened on 2026-11-29 are central banks answering the same energy shock. They count as separate cards because each ends with a different central bank's decision, but they are not independent risks. Version 1 of the residual index adds them as if they were; version 2, written the same day, counts the cards whose own facts name the energy shock once (residual/drivers.json). Causes that no fact names, such as the stronger dollar, are still counted more than once.",
+   "ko": "2026-11-29에 연 카드의 대부분은 같은 에너지 충격에 대응하는 중앙은행들입니다. 끝이 각기 다른 중앙은행의 결정에 달려 있어 카드는 따로지만, 서로 독립된 리스크는 아닙니다. 남은 리스크 지수 1판은 이를 독립된 것처럼 더합니다. 같은 날 쓴 2판은 카드의 사실에 에너지 충격이 적힌 카드들을 한 번만 셉니다(residual/drivers.json). 달러 강세처럼 사실에 적히지 않은 원인은 여전히 여러 번 셉니다."
   },
   {
-   "en": "For each G20 member we read one or two documents, mostly the latest rate decision. Channels the document does not cover (bank loans, property, public finances) were not looked at for most members; coverage/g20.json says what was read for each. The African Union, a G20 member without one central bank or budget, was not covered.",
-   "ko": "G20 회원마다 읽은 문서는 한두 건이고 대부분 가장 최근의 금리 결정문입니다. 그 문서가 다루지 않는 통로(은행 대출, 부동산, 재정)는 대부분의 회원에서 살펴보지 못했습니다. 회원별로 무엇을 읽었는지는 coverage/g20.json 에 적었습니다. 하나의 중앙은행이나 예산이 없는 아프리카연합은 다루지 못했습니다."
+   "en": "For each G20 member the first pass read one or two documents, mostly the latest rate decision. A second pass the same day added financial stability reports, growth statistics, budget documents and sanctions notices for most members; coverage/g20.json says what was read for each and how much of it in the original. Still thin: most reports were read as their press release or first third, no budget law was read in full, companies outside the US are not looked at at all, and the African Union, a G20 member without one central bank or budget, was not covered.",
+   "ko": "G20 회원마다 첫 번째로 읽은 문서는 한두 건이고 대부분 가장 최근의 금리 결정문이었습니다. 같은 날 두 번째로 대부분의 회원에 대해 금융안정보고서, 성장 통계, 예산 문서, 제재 공고를 더 읽었습니다. 회원별로 무엇을 원문으로 얼마나 읽었는지는 coverage/g20.json 에 있습니다. 여전히 얇은 곳: 보고서는 대부분 보도자료나 앞 3분의 1만 읽었고, 예산 법안을 전문으로 읽은 곳은 없으며, 미국 밖 기업은 아예 살펴보지 않았고, 단일 중앙은행이나 예산이 없는 G20 회원인 아프리카연합은 다루지 못했습니다."
   }
  ],
  "audit": {
   "checked_on": "2026-11-27",
-  "note": "Each of the 12 cards against version 1. 'partly' means the card stands on confirmed facts but one condition or its timing falls short. Only what is in the card files was used; no new source was read for this check. On 2026-11-28 the sources of three cards (oil, private credit, AI buildout) were read again and their lines updated. On 2026-11-29 two cards were opened (France budget, UK inflation and rates) and audited. A third card (Korea rate rise) was opened the same day under version 2. On 2026-11-29 ten cards in all were opened and audited (France, United Kingdom, Korea, India, Canada, Australia, Indonesia, Brazil, Türkiye, South Africa).",
+  "note": "Each of the 12 cards against version 1. 'partly' means the card stands on confirmed facts but one condition or its timing falls short. Only what is in the card files was used; no new source was read for this check. On 2026-11-28 the sources of three cards (oil, private credit, AI buildout) were read again and their lines updated. On 2026-11-29 two cards were opened (France budget, UK inflation and rates) and audited. A third card (Korea rate rise) was opened the same day under version 2. On 2026-11-29 ten cards in all were opened and audited (France, United Kingdom, Korea, India, Canada, Australia, Indonesia, Brazil, Türkiye, South Africa). Later on 2026-11-29 an eleventh card was opened and audited (Russia-Ukraine war and oil sanctions), and Türkiye's line moved to 'met' on S1 after the central bank's own release was read.",
   "cards": {
    "2026-us-appropriations-lapse": {
     "door": "a",
@@ -480,7 +480,7 @@
    "2026-turkiye-reserves-fund-stress": {
     "door": "a",
     "results": {
-     "S1": "partly",
+     "S1": "met",
      "S2": "met",
      "S3": "met",
      "S4": "met",
@@ -488,8 +488,8 @@
      "S6": "met"
     },
     "gap": {
-     "en": "The fall in reserves and the suspension of 2026-11-26 are stated by IMF staff, not by the Turkish central bank or government; the statement was published with the authorities' consent, and the title says whose report it is. The central bank's own releases confirm the policy rate and the earlier suspension only. The stress began in March and September 2026 and the card opened on 2026-11-29.",
-     "ko": "외환보유액 감소와 2026-11-26 입찰 중단은 튀르키예 중앙은행이나 정부가 아니라 IMF 실무진이 적은 내용입니다. 발표문은 당국 동의로 공개됐고, 제목에 누구의 보고인지 적었습니다. 중앙은행의 보도자료로 확인한 것은 정책금리와 앞선 입찰 중단뿐입니다. 불안은 2026년 3월과 9월에 시작됐는데 카드는 2026-11-29에 열었습니다."
+     "en": "The suspension of 2026-11-26 is now read in the central bank's own release (2026-51). The fall in reserves and the 3-point rise in the funding rate are still IMF staff's figures; the central bank's weekly reserve data were not read. The stress began in March and September 2026 and the card opened on 2026-11-29.",
+     "ko": "2026-11-26 입찰 중단은 이제 중앙은행의 보도자료(2026-51)로 읽었습니다. 외환보유액 감소와 조달 금리 3%포인트 상승은 여전히 IMF 실무진의 수치이고, 중앙은행의 주간 외환보유액 자료는 읽지 못했습니다. 불안은 2026년 3월과 9월에 시작됐는데 카드는 2026-11-29에 열었습니다."
     },
     "fix": {
      "en": "Cannot be fixed afterwards. Later cards are opened within the 24-hour rule.",
@@ -509,6 +509,25 @@
     "gap": {
      "en": "The decision is from Thursday 2026-11-19 and the card opened on 2026-11-29, past the 24-hour rule.",
      "ko": "결정은 2026-11-19 목요일인데 카드는 2026-11-29에 열어 24시간 규칙을 넘겼습니다."
+    },
+    "fix": {
+     "en": "Cannot be fixed afterwards. Later cards are opened within the 24-hour rule.",
+     "ko": "나중에 고칠 수 없습니다. 이후 카드는 24시간 안에 엽니다."
+    }
+   },
+   "2022-russia-ukraine-war-oil-sanctions": {
+    "door": "a",
+    "results": {
+     "S1": "partly",
+     "S2": "met",
+     "S3": "met",
+     "S4": "met",
+     "S5": "partly",
+     "S6": "met"
+    },
+    "gap": {
+     "en": "The state of the peace talks is known only from the UK government's statement; no Russian, Ukrainian or US government source was read, and the Council of the EU's pages refuse automated reading. The war began in 2022 and the card opened on 2026-11-29, so its conditions were written years in. It reaches prices through oil, like the US-Iran card, though the cause is a different war.",
+     "ko": "평화 회담의 상태는 영국 정부 발표문으로만 알고 있습니다. 러시아·우크라이나·미국 정부의 출처는 읽지 못했고, 유럽연합 이사회 페이지는 자동 읽기를 막습니다. 전쟁은 2022년에 시작됐는데 카드는 2026-11-29에 열어, 조건을 여러 해가 지난 뒤에 썼습니다. 원인은 다른 전쟁이지만 미국·이란 카드처럼 유가를 통해 가격에 닿습니다."
     },
     "fix": {
      "en": "Cannot be fixed afterwards. Later cards are opened within the 24-hour rule.",
@@ -655,6 +674,62 @@
      "ko": "사우디아라비아 예산: 석유 부문 감소와 2027년 적자는 유가 카드와 원인이 같아 그 카드에 사실로 넣었습니다"
     },
     "failed": "S6"
+   },
+   {
+    "date": "2026-11-29",
+    "event": {
+     "en": "China, bank credit and local government finance (read on a second pass; this replaces the 'not read' line above): household loans fell 1.46 trillion yuan in January to October, banks' bad loans rose to 1.54%, land sale revenue fell 27.9% and local government debt reached 60.65 trillion yuan (central bank, regulator, Ministry of Finance). Same cause as the China domestic demand card; added there as facts",
+     "ko": "중국 은행 대출과 지방 재정(두 번째로 읽었고, 위의 '못 읽음' 줄을 대신합니다): 1~10월 가계 대출 1조 4,600억 위안 감소, 은행 부실채권 비율 1.54%로 상승, 토지 매각 수입 27.9% 감소, 지방정부 채무 60조 6,500억 위안(중국인민은행, 금융감독총국, 재정부). 중국 내수 카드와 원인이 같아 그 카드에 사실로 넣었습니다"
+    },
+    "failed": "S6"
+   },
+   {
+    "date": "2026-11-29",
+    "event": {
+     "en": "South Africa: the United States gave notice on 2026-11-02 that South Africa's AGOA trade benefits end on 2027-01-01. South Africa's government says about 10% of its exports to the US, 1.7 billion dollars in 2025, used them. Too small a route to a listed market to count an effect with",
+     "ko": "남아프리카공화국: 미국은 2026-11-02 남아공의 아프리카성장기회법(AGOA) 무역 혜택을 2027-01-01에 끝내겠다고 통보했습니다. 남아공 정부는 대미 수출의 약 10%, 2025년 17억 달러가 이 혜택을 썼다고 밝혔습니다. 상장 시장으로 가는 통로가 작아 영향을 셀 수 없습니다"
+    },
+    "failed": "S3"
+   },
+   {
+    "date": "2026-11-29",
+    "event": {
+     "en": "Taiwan Strait: Taiwan's defence ministry reported a Chinese 'joint combat readiness patrol' on 2026-11-12, with 29 aircraft sorties of which 22 crossed the median line. Such patrols recur; the release gives nothing to count an ending with",
+     "ko": "대만 해협: 대만 국방부는 2026-11-12 중국군의 '연합 전투 대비 순찰'을 알렸습니다. 항공기 29대가 출격했고 22대가 중간선을 넘었습니다. 이런 순찰은 되풀이되고, 발표문에는 끝을 셀 기준이 없습니다"
+    },
+    "failed": "S4"
+   },
+   {
+    "date": "2026-11-29",
+    "event": {
+     "en": "North Korea: Japan's foreign ministry recorded ballistic missile launches on 2026-10-12 and a call with the US and Korea the next day. No market route named in an official source, and nothing to count an ending with",
+     "ko": "북한: 일본 외무성은 2026-10-12 탄도미사일 발사와 다음 날 미국·한국과의 통화를 기록했습니다. 공식 출처가 든 시장 통로가 없고, 끝을 셀 기준도 없습니다"
+    },
+    "failed": "S4"
+   },
+   {
+    "date": "2026-11-29",
+    "event": {
+     "en": "Brazil, household credit: the central bank's Financial Stability Report (English release 2026-11-17) says bad household loans are at their highest since 2012 in most categories, and also that 'there is no relevant risk to financial stability'. No figure read to count with",
+     "ko": "브라질 가계 대출: 브라질 중앙은행 금융안정보고서(영문 발표 2026-11-17)는 가계 부실 대출이 대부분의 항목에서 2012년 이후 가장 높다고 적으면서도, 금융 안정에 의미 있는 위험은 없다고 판단했습니다. 셀 수 있는 수치는 읽지 못했습니다"
+    },
+    "failed": "S4"
+   },
+   {
+    "date": "2026-11-29",
+    "event": {
+     "en": "Russia, consumer credit: the Bank of Russia said on 2026-01-30 that 13.0% of unsecured consumer loans were non-performing. Same reason as the Russian rate line: no listed route for outside investors. Its next Financial Stability Review is due on 2026-12-04",
+     "ko": "러시아 소비자 대출: 러시아 중앙은행은 2026-01-30 무담보 소비자 대출의 13.0%가 부실이라고 밝혔습니다. 러시아 금리 줄과 같은 이유로, 밖의 투자자가 볼 상장 통로가 없습니다. 다음 금융안정보고서는 2026-12-04에 나옵니다"
+    },
+    "failed": "S3"
+   },
+   {
+    "date": "2026-11-29",
+    "event": {
+     "en": "Companies outside the United States: door (d) admits a single company only if it is among the ten largest in the S&P 500 and the facts come from SEC filings. No company outside the US was looked at; this is a limit of the criteria, not a finding that there is nothing there",
+     "ko": "미국 밖의 개별 기업: 기준 (라)는 S&P 500 상위 10개 기업이고 사실이 SEC 공시에서 나올 때만 개별 기업을 카드로 엽니다. 미국 밖 기업은 살펴보지 않았습니다. 기준의 한계이지, 거기에 아무것도 없다는 판단이 아닙니다"
+    },
+    "failed": "S2"
    }
   ]
  },
@@ -686,6 +761,10 @@
   {
    "date": "2026-11-29",
    "note": "Every G20 member read at an official source. Seven more cards opened and audited, all late on S5; Türkiye is also 'partly' on S1 because its main facts come from IMF staff. Korea's card now rests on the full statement. Ten more events were looked at and left out."
+  },
+  {
+   "date": "2026-11-29",
+   "note": "Second pass. Türkiye's card now rests on the central bank's release of 2026-11-26 (S1 met). One more card opened and audited (Russia-Ukraine war and oil sanctions; S1 and S5 partly). Facts added to the China and France cards. Six more events looked at and left out, and non-US companies recorded as outside the criteria. The Russia-Ukraine line above (S1, not read) is closed by the new card."
   }
  ],
  "stage": "beta",

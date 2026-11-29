@@ -1,8 +1,8 @@
 {
- "version": 1,
+ "version": 2,
  "checked_on": "2026-11-29",
- "note": "What was read for each G20 member on the date above, and what came of it. 'cells' lists channel and economy pairs that were looked at and have no card of their own: calm (the source says risk is low or policy is easing), watch (the source names a weak point; the note says why there is no card) and unread (no official source could be read). A pair that appears neither here nor on a card was not looked at.",
- "note_ko": "위 날짜에 G20 회원별로 무엇을 읽었고 결과가 어땠는지 적었습니다. 'cells' 는 살펴봤지만 따로 카드가 없는 통로와 나라의 쌍입니다. calm 은 출처가 위험이 낮다고 하거나 정책이 완화 쪽인 곳, watch 는 출처가 약점을 짚었지만 카드가 없는 곳(이유를 적음), unread 는 공식 출처를 읽지 못한 곳입니다. 여기에도 카드에도 없는 쌍은 살펴보지 않은 곳입니다.",
+ "note": "What was read for each G20 member on the date above, and what came of it. 'cells' lists channel and economy pairs that were looked at and have no card of their own: calm (the source says risk is low or policy is easing), watch (the source names a weak point; the note says why there is no card) and unread (no official source could be read). 'rules' lists pairs that the selection criteria do not open cards for (shown separately from pairs that were read). A pair that appears in none of these and on no card was not looked at.",
+ "note_ko": "위 날짜에 G20 회원별로 무엇을 읽었고 결과가 어땠는지 적었습니다. 'cells' 는 살펴봤지만 따로 카드가 없는 통로와 나라의 쌍입니다. calm 은 출처가 위험이 낮다고 하거나 정책이 완화 쪽인 곳, watch 는 출처가 약점을 짚었지만 카드가 없는 곳(이유를 적음), unread 는 공식 출처를 읽지 못한 곳입니다. 'rules' 는 선정 기준상 카드를 열지 않는 쌍입니다(읽은 쌍과 구분해 보여 줍니다). 어디에도 없고 카드에도 없는 쌍은 살펴보지 않은 곳입니다.",
  "members": [
   {
    "member": "US",
@@ -23,8 +23,8 @@
     "2026-nvidia-sec-and-leadership"
    ],
    "read": {
-    "en": "Cards opened earlier; not re-read in this pass.",
-    "ko": "앞서 연 카드들입니다. 이번에는 다시 읽지 않았습니다."
+    "en": "Cards opened earlier; not re-read in this pass. Second pass: third-quarter GDP (second estimate, 2026-11-25), read in full.",
+    "ko": "앞서 연 카드들입니다. 이번에는 다시 읽지 않았습니다. 두 번째: 3분기 국내총생산 2차 추정치(2026-11-25) 전문."
    }
   },
   {
@@ -35,11 +35,12 @@
    },
    "outcome": "cards",
    "cards": [
-    "2026-eurozone-inflation-ecb"
+    "2026-eurozone-inflation-ecb",
+    "2022-russia-ukraine-war-oil-sanctions"
    ],
    "read": {
-    "en": "ECB press release on its Financial Stability Review, 2026-11-18, read in full. The Review itself was seen only in a tool's summary.",
-    "ko": "유럽중앙은행 금융안정보고서 보도자료(2026-11-18) 전문. 보고서 본문은 도구의 요약으로만 봤습니다."
+    "en": "ECB press release on its Financial Stability Review, 2026-11-18, read in full. The Review itself was seen only in a tool's summary. Second pass: Eurostat GDP flash estimate of 2026-11-13 in full; Commission press release on the 20th Russia sanctions package (2026-04-23). The Council's pages refuse automated reading.",
+    "ko": "유럽중앙은행 금융안정보고서 보도자료(2026-11-18) 전문. 보고서 본문은 도구의 요약으로만 봤습니다. 두 번째: 유럽연합 통계청 2026-11-13 국내총생산 속보 전문, 러시아 20차 제재에 관한 집행위원회 보도자료(2026-04-23). 이사회 페이지는 자동 읽기를 막습니다."
    }
   },
   {
@@ -66,8 +67,8 @@
     "2026-france-budget-deficit"
    ],
    "read": {
-    "en": "Fiscal council opinion of 2026-09-25 (to page 27) and the National Assembly's page on the vote of 2026-11-04.",
-    "ko": "재정 고등위원회 2026-09-25 의견(27쪽까지)과 2026-11-04 표결에 관한 하원 페이지."
+    "en": "Fiscal council opinion of 2026-09-25 (to page 27) and the National Assembly's page on the vote of 2026-11-04. Second pass: third-quarter GDP from Eurostat's flash estimate.",
+    "ko": "재정 고등위원회 2026-09-25 의견(27쪽까지)과 2026-11-04 표결에 관한 하원 페이지. 두 번째: 유럽연합 통계청 속보의 3분기 국내총생산."
    }
   },
   {
@@ -91,11 +92,12 @@
    },
    "outcome": "cards",
    "cards": [
-    "2026-uk-inflation-bank-rate"
+    "2026-uk-inflation-bank-rate",
+    "2022-russia-ukraine-war-oil-sanctions"
    ],
    "read": {
-    "en": "Bank of England decision of 2026-11-04 and Financial Stability Report of 2026-11-26 (first half in the original), statistics office inflation release; budget office outlook of 2026-10-28 (first third in the original).",
-    "ko": "영국 중앙은행 2026-11-04 결정과 2026-11-26 금융안정보고서(앞 절반 원문), 통계청 물가 발표, 예산책임청 2026-10-28 전망(앞 3분의 1 원문)."
+    "en": "Bank of England decision of 2026-11-04 and Financial Stability Report of 2026-11-26 (first half in the original), statistics office inflation release; budget office outlook of 2026-10-28 (first third in the original). Second pass: Prime Minister's Office statement on Russia sanctions of 2026-11-12 in full, the government's list of sanctions notices, and the release of 2026-10-01.",
+    "ko": "영국 중앙은행 2026-11-04 결정과 2026-11-26 금융안정보고서(앞 절반 원문), 통계청 물가 발표, 예산책임청 2026-10-28 전망(앞 3분의 1 원문). 두 번째: 2026-11-12 러시아 제재에 관한 총리실 발표문 전문, 정부의 제재 공고 목록, 2026-10-01 발표문."
    }
   },
   {
@@ -109,8 +111,8 @@
     "2026-japan-boj-tightening-yen"
    ],
    "read": {
-    "en": "Bank of Japan outlook of 2026-10-30 and Financial System Report page of 2026-10-23 (summary PDF to about 70%); Ministry of Finance yields.",
-    "ko": "일본은행 2026-10-30 전망과 2026-10-23 금융시스템 보고서 페이지(요약 PDF는 70%쯤까지), 재무성 금리 자료."
+    "en": "Bank of Japan outlook of 2026-10-30 and Financial System Report page of 2026-10-23 (summary PDF to about 70%); Ministry of Finance yields. Second pass: Cabinet Office GDP estimate of 2026-11-16 (tables only, labels partly lost); foreign ministry release on North Korea of 2026-10-13.",
+    "ko": "일본은행 2026-10-30 전망과 2026-10-23 금융시스템 보고서 페이지(요약 PDF는 70%쯤까지), 재무성 금리 자료. 두 번째: 내각부 2026-11-16 국내총생산 속보(표만, 행 이름 일부 깨짐), 2026-10-13 북한 관련 외무성 발표."
    }
   },
   {
@@ -124,8 +126,8 @@
     "2026-china-domestic-demand-property"
    ],
    "read": {
-    "en": "Statistics bureau property release of 2026-11-16, central bank committee statement of 2026-09-19, commerce ministry notice of 2026-11-09, each in full. The central bank's quarterly report could not be opened.",
-    "ko": "국가통계국 2026-11-16 부동산 발표, 중국인민은행 2026-09-19 통화정책위원회 발표문, 상무부 2026-11-09 공고를 각각 전문으로. 중국인민은행 분기 보고서는 열지 못했습니다."
+    "en": "Statistics bureau property release of 2026-11-16, central bank committee statement of 2026-09-19, commerce ministry notice of 2026-11-09, each in full. The central bank's quarterly report could not be opened. Second pass: central bank financial statistics for October (2026-11-13) and the regulator's third-quarter bank statistics (2026-11-20) in full; Ministry of Finance press conference and local debt page of 2026-10-23. Taiwan's defence ministry release of 2026-11-12. The central bank's quarterly report (PDF) still could not be opened.",
+    "ko": "국가통계국 2026-11-16 부동산 발표, 중국인민은행 2026-09-19 통화정책위원회 발표문, 상무부 2026-11-09 공고를 각각 전문으로. 중국인민은행 분기 보고서는 열지 못했습니다. 두 번째: 중국인민은행 10월 금융통계(2026-11-13)와 금융감독총국 3분기 은행 통계(2026-11-20) 전문, 재정부 2026-10-23 기자회견과 지방 채무 페이지. 대만 국방부 2026-11-12 발표. 중국인민은행 분기 보고서(PDF)는 여전히 열지 못했습니다."
    }
   },
   {
@@ -139,8 +141,8 @@
     "2026-korea-bok-rate-rise"
    ],
    "read": {
-    "en": "Bank of Korea decision and the Governor's remarks of 2026-11-26, read in full.",
-    "ko": "한국은행 2026-11-26 결정문과 총재 기자간담회 모두발언 전문."
+    "en": "Bank of Korea decision and the Governor's remarks of 2026-11-26, read in full. Second pass: the 2027 budget proposal on the government's policy briefing site. The budget document itself was not read.",
+    "ko": "한국은행 2026-11-26 결정문과 총재 기자간담회 모두발언 전문. 두 번째: 정부 정책브리핑의 2027년 예산안 설명. 예산 문서 자체는 읽지 못했습니다."
    }
   },
   {
@@ -154,8 +156,8 @@
     "2026-india-rbi-rate-rise"
    ],
    "read": {
-    "en": "Reserve Bank resolution of 2026-10-07 in full; parts of the Governor's statement and of the minutes.",
-    "ko": "인도 중앙은행 2026-10-07 결정문 전문, 총재 발언문과 의사록 일부."
+    "en": "Reserve Bank resolution of 2026-10-07 in full; parts of the Governor's statement and of the minutes. Second pass: government accounts to August 2026 (press release of 2026-09-30).",
+    "ko": "인도 중앙은행 2026-10-07 결정문 전문, 총재 발언문과 의사록 일부. 두 번째: 2026년 8월까지의 정부 회계(2026-09-30 보도자료)."
    }
   },
   {
@@ -199,8 +201,8 @@
     "2026-canada-boc-rate-rise"
    ],
    "read": {
-    "en": "Bank of Canada decision of 2026-10-28 and summary of deliberations of 2026-11-10, in full. Its Financial Stability Report was not read.",
-    "ko": "캐나다 중앙은행 2026-10-28 결정문과 2026-11-10 논의 요약 전문. 금융안정보고서는 읽지 못했습니다."
+    "en": "Bank of Canada decision of 2026-10-28 and summary of deliberations of 2026-11-10, in full. Its Financial Stability Report was not read. Second pass: Financial Stability Report 2026 (overall assessment, households, banks) in full; Statistics Canada GDP for the second quarter and for August.",
+    "ko": "캐나다 중앙은행 2026-10-28 결정문과 2026-11-10 논의 요약 전문. 금융안정보고서는 읽지 못했습니다. 두 번째: 2026년 금융안정보고서(종합 평가, 가계, 은행) 전문, 캐나다 통계청 2분기와 8월 국내총생산."
    }
   },
   {
@@ -227,8 +229,8 @@
     "2026-brazil-copom-inflation-pause"
    ],
    "read": {
-    "en": "Central bank statements of 2026-11-04 and 2026-09-16, read in full.",
-    "ko": "브라질 중앙은행 2026-11-04, 2026-09-16 발표문 전문."
+    "en": "Central bank statements of 2026-11-04 and 2026-09-16, read in full. Second pass: the central bank's English release on its Financial Stability Report (2026-11-17), in full. The report itself was not read.",
+    "ko": "브라질 중앙은행 2026-11-04, 2026-09-16 발표문 전문. 두 번째: 금융안정보고서에 관한 중앙은행 영문 발표(2026-11-17) 전문. 보고서 본문은 읽지 못했습니다."
    }
   },
   {
@@ -255,8 +257,8 @@
     "2026-turkiye-reserves-fund-stress"
    ],
    "read": {
-    "en": "IMF staff statement of 2026-11-27 (about half in the original), central bank releases of 2026-10-22 and 2026-08-23. The central bank's release on the step of 2026-11-26 was not found.",
-    "ko": "IMF 실무진 2026-11-27 발표문(절반쯤 원문), 튀르키예 중앙은행 2026-10-22, 2026-08-23 보도자료. 2026-11-26 조치에 관한 중앙은행 발표문은 찾지 못했습니다."
+    "en": "IMF staff statement of 2026-11-27 (about half in the original), central bank releases of 2026-10-22 and 2026-08-23. Second pass: the central bank's releases 2026-43 to 2026-52 were opened by number; 2026-51 and 2026-52 (2026-11-26), 2026-49 and the top of the meeting summary 2026-47 were read. Weekly reserve data were not read.",
+    "ko": "IMF 실무진 2026-11-27 발표문(절반쯤 원문), 튀르키예 중앙은행 2026-10-22, 2026-08-23 보도자료. 두 번째: 중앙은행 보도자료 2026-43부터 2026-52까지를 번호로 열어, 2026-51과 2026-52(2026-11-26), 2026-49, 회의 요약 2026-47의 앞부분을 읽었습니다. 주간 외환보유액 자료는 읽지 못했습니다."
    }
   },
   {
@@ -285,8 +287,8 @@
     "2026-south-africa-inflation-sarb"
    ],
    "read": {
-    "en": "Reserve Bank statement and forecast report of 2026-11-19, read in full.",
-    "ko": "남아공 중앙은행 2026-11-19 발표문과 전망 보고서 전문."
+    "en": "Reserve Bank statement and forecast report of 2026-11-19, read in full. Second pass: Financial Stability Review of 2026-11-25 (page in full, first third of the report); US Trade Representative and South African government statements on AGOA of 2026-11-02.",
+    "ko": "남아공 중앙은행 2026-11-19 발표문과 전망 보고서 전문. 두 번째: 2026-11-25 금융안정보고서(소개 페이지 전문, 보고서 앞 3분의 1), 2026-11-02 AGOA에 관한 미국 무역대표부와 남아공 정부 발표."
    }
   },
   {
@@ -295,11 +297,13 @@
     "en": "Russia",
     "ko": "러시아"
    },
-   "outcome": "reviewed",
-   "cards": [],
+   "outcome": "cards",
+   "cards": [
+    "2022-russia-ukraine-war-oil-sanctions"
+   ],
    "read": {
-    "en": "Bank of Russia key rate release of 2026-10-23, in full. EU sanctions pages could not be read.",
-    "ko": "러시아 중앙은행 2026-10-23 기준금리 발표문 전문. EU 제재 페이지는 읽지 못했습니다."
+    "en": "Bank of Russia key rate release of 2026-10-23, in full. EU sanctions pages could not be read. Second pass: the Bank of Russia's macroprudential decisions of 2026-01-30 and its publication calendar; UK, Commission and US Treasury pages on sanctions. No Russian government source on the war or the talks was read.",
+    "ko": "러시아 중앙은행 2026-10-23 기준금리 발표문 전문. EU 제재 페이지는 읽지 못했습니다. 두 번째: 러시아 중앙은행 2026-01-30 거시건전성 결정과 발표 일정, 제재에 관한 영국·집행위원회·미국 재무부 페이지. 전쟁이나 회담에 관한 러시아 정부의 출처는 읽지 못했습니다."
    }
   },
   {
@@ -390,14 +394,6 @@
    "url": "http://exportcontrol.mofcom.gov.cn/article/zcfg/gnzcfg/zcfggzqd/202611/1338.html"
   },
   {
-   "category": "credit",
-   "market": "CN",
-   "kind": "unread",
-   "en": "Not read: the central bank's third-quarter report could not be opened, and we found no official source on developer or local-government vehicle bonds.",
-   "ko": "읽지 못함: 중국인민은행 3분기 보고서를 열지 못했고, 개발사나 지방정부 자금조달기구 채권에 관한 공식 출처를 찾지 못했습니다.",
-   "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/2026nhbzczxbg/2026111614185279792/2026111614185277483.pdf"
-  },
-  {
    "category": "macro",
    "market": "KR",
    "kind": "watch",
@@ -462,14 +458,6 @@
    "url": "https://www.cbr.ru/eng/press/keypr/"
   },
   {
-   "category": "geopolitical",
-   "market": "RU",
-   "kind": "unread",
-   "en": "Not read: the Council of the EU's pages on the Russia sanctions of November 2026 refused automated reading.",
-   "ko": "읽지 못함: 2026년 11월 러시아 제재에 관한 EU 이사회 페이지가 자동 읽기를 막았습니다.",
-   "url": "https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/"
-  },
-  {
    "category": "fiscal policy",
    "market": "SA",
    "kind": "watch",
@@ -484,6 +472,182 @@
    "en": "South African Reserve Bank, 2026-11-19: 'South Africa's fiscal position has improved'. No budget document was read.",
    "ko": "남아공 중앙은행(2026-11-19): 남아공의 재정 상태가 나아졌다고 했습니다. 예산 문서는 읽지 못했습니다.",
    "url": "https://www.resbank.co.za/en/home/publications/publication-detail-pages/statements/monetary-policy-statements/2026/november"
+  },
+  {
+   "category": "credit",
+   "market": "CN",
+   "kind": "watch",
+   "en": "Central bank, 2026-11-13: household loans fell 1.46 trillion yuan in January to October. Regulator, 2026-11-20: banks' bad loans 1.54% of loans, up 0.02 points in the quarter, with provisions at 199.49% of bad loans. No separate card: same cause as the China domestic demand card, where these are now facts.",
+   "ko": "중국인민은행(2026-11-13): 1~10월 가계 대출이 1조 4,600억 위안 줄었습니다. 금융감독총국(2026-11-20): 은행 부실채권 비율은 1.54%로 한 분기에 0.02%포인트 올랐고, 충당금은 부실채권의 199.49%입니다. 중국 내수 카드와 원인이 같아 따로 카드를 열지 않고 그 카드에 사실로 넣었습니다.",
+   "url": "https://www.nfra.gov.cn/en/view/pages/ItemDetail.html?docId=1280114&itemId=983"
+  },
+  {
+   "category": "fiscal policy",
+   "market": "CN",
+   "kind": "watch",
+   "en": "Ministry of Finance, 2026-10-23: budget revenue up 5.1% in the first three quarters, but land sale revenue down 27.9%; local government debt 60.65 trillion yuan at the end of September. No separate card: the fall in land revenue has the same cause as the China domestic demand card.",
+   "ko": "재정부(2026-10-23): 1~3분기 예산 수입은 5.1% 늘었지만 토지 매각 수입은 27.9% 줄었습니다. 9월 말 지방정부 채무는 60조 6,500억 위안입니다. 토지 수입 감소는 중국 내수 카드와 원인이 같아 따로 카드를 열지 않았습니다.",
+   "url": "https://www.mof.gov.cn/zhengwuxinxi/caizhengxinwen/202610/t20261023_4003429.htm"
+  },
+  {
+   "category": "fiscal policy",
+   "market": "KR",
+   "kind": "calm",
+   "en": "Korean government, 2027 budget proposal (cabinet decision of 2026-09-01): spending of 820.9 trillion won, up 12.8%, with the managed fiscal balance at -0.1% of GDP and government debt falling from 51.6% to 48.3% of GDP on higher chip-sector tax revenue. Read on the government's policy briefing site, not in the budget document.",
+   "ko": "한국 정부 2027년 예산안(2026-09-01 국무회의 의결): 총지출 820조 9,000억 원으로 12.8% 늘지만, 반도체 세수 덕분에 관리재정수지는 국내총생산의 -0.1%, 국가채무 비율은 51.6%에서 48.3%로 내려갑니다. 예산 문서가 아니라 정부 정책브리핑으로 읽었습니다.",
+   "url": "https://www.korea.kr/news/policyFocusView.do?newsId=148970973&pkgId=49500845"
+  },
+  {
+   "category": "fiscal policy",
+   "market": "IN",
+   "kind": "calm",
+   "en": "Indian government accounts to August 2026 (2026-09-30): receipts at 37.5% and spending at 38.9% of the year's budget. The page gives no deficit figure.",
+   "ko": "인도 정부 2026년 8월까지의 회계(2026-09-30): 수입은 연간 예산의 37.5%, 지출은 38.9%입니다. 이 페이지에는 적자 수치가 없습니다.",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2317034&lang=1&reg=6"
+  },
+  {
+   "category": "trade policy",
+   "market": "ZA",
+   "kind": "watch",
+   "en": "US Trade Representative, 2026-11-02: South Africa's AGOA trade benefits end 'as of January 1, 2027'. South Africa's government says about 10% of its exports to the US, 1.7 billion dollars in 2025, used them. No card: too small a route to a listed market. Date to watch: 2027-01-01.",
+   "ko": "미국 무역대표부(2026-11-02): 남아공의 아프리카성장기회법(AGOA) 무역 혜택이 2027년 1월 1일에 끝납니다. 남아공 정부는 대미 수출의 약 10%, 2025년 17억 달러가 이 혜택을 썼다고 밝혔습니다. 상장 시장으로 가는 통로가 작아 카드를 열지 않았습니다. 볼 날짜는 2027-01-01입니다.",
+   "url": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ambassador-greer-issues-statement-president-trumps-intent-terminate-rwanda-and-south-africa-agoa"
+  },
+  {
+   "category": "credit",
+   "market": "CA",
+   "kind": "calm",
+   "en": "Bank of Canada Financial Stability Report, 2026-05-28: 'The Canadian financial system continues to be resilient'; large banks' capital ratio 13.7%. It also notes that a typical home price is down 20% from the 2022 peak. Six months old.",
+   "ko": "캐나다 중앙은행 금융안정보고서(2026-05-28): 캐나다 금융 시스템은 계속 튼튼하다고 했고, 대형 은행의 자본 비율은 13.7%입니다. 일반 주택 가격이 2022년 고점보다 20% 내렸다고도 적었습니다. 여섯 달 전 문서입니다.",
+   "url": "https://www.bankofcanada.ca/publications/financial-stability-report/financial-stability-report-2026/overall-assessment/"
+  },
+  {
+   "category": "credit",
+   "market": "BR",
+   "kind": "watch",
+   "en": "Brazil's central bank, Financial Stability Report (English release 2026-11-17): 'there is no relevant risk to financial stability', but bad household loans are at their highest since 2012 in most categories and are expected to stay under upward pressure. No card: no figure read to count an ending with.",
+   "ko": "브라질 중앙은행 금융안정보고서(영문 발표 2026-11-17): 금융 안정에 의미 있는 위험은 없다고 판단했습니다. 다만 가계 부실 대출이 대부분의 항목에서 2012년 이후 가장 높고 당분간 더 오를 것으로 봤습니다. 끝을 셀 수치를 읽지 못해 카드를 열지 않았습니다.",
+   "url": "https://www.bcb.gov.br/en/pressdetail/2697/nota"
+  },
+  {
+   "category": "credit",
+   "market": "ZA",
+   "kind": "calm",
+   "en": "South African Reserve Bank Financial Stability Review, 2026-11-25: 'the South African financial system remains resilient'; the gap between credit and GDP widened to 2.6 points, above its 2-point guide for the first time since 2020. Only the first third was read in the original.",
+   "ko": "남아공 중앙은행 금융안정보고서(2026-11-25): 남아공 금융 시스템은 여전히 튼튼하다고 했습니다. 국내총생산 대비 신용 격차는 2.6%포인트로 벌어져 2020년 이후 처음으로 기준선 2%포인트를 넘었습니다. 원문으로 읽은 것은 앞 3분의 1입니다.",
+   "url": "https://www.resbank.co.za/en/home/publications/publication-detail-pages/reviews/finstab-review/2026/second-edition"
+  },
+  {
+   "category": "credit",
+   "market": "RU",
+   "kind": "watch",
+   "en": "Bank of Russia, 2026-01-30: 13.0% of unsecured consumer loans were non-performing; bank capital adequacy 13.3%. Ten months old; the next Financial Stability Review is due on 2026-12-04. No card: no listed route for outside investors.",
+   "ko": "러시아 중앙은행(2026-01-30): 무담보 소비자 대출의 13.0%가 부실이고, 은행 자기자본비율은 13.3%입니다. 열 달 전 문서이고, 다음 금융안정보고서는 2026-12-04에 나옵니다. 밖의 투자자가 볼 상장 통로가 없어 카드를 열지 않았습니다.",
+   "url": "https://www.cbr.ru/eng/press/PR/?file=639059686270504034FINSTAB_E.htm"
+  },
+  {
+   "category": "geopolitical",
+   "market": "CN",
+   "kind": "watch",
+   "en": "Taiwan's defence ministry, 2026-11-12: a Chinese 'joint combat readiness patrol' with 29 aircraft sorties, 22 of them across the median line of the Taiwan Strait. Such patrols recur. No card: nothing to count an ending with. No Chinese government source was read.",
+   "ko": "대만 국방부(2026-11-12): 중국군이 '연합 전투 대비 순찰'을 벌여 항공기 29대가 출격했고 그중 22대가 대만 해협 중간선을 넘었습니다. 이런 순찰은 되풀이됩니다. 끝을 셀 기준이 없어 카드를 열지 않았습니다. 중국 정부의 출처는 읽지 못했습니다.",
+   "url": "https://www.mnd.gov.tw/en/News/PressRelease/88213"
+  },
+  {
+   "category": "geopolitical",
+   "market": "TW",
+   "kind": "watch",
+   "en": "Taiwan's defence ministry, 2026-11-12: 29 Chinese military aircraft sorties, 22 across the median line; Taiwan 'dispatched aircraft and naval vessels and deployed shore-based missile systems'. Same event as the China cell.",
+   "ko": "대만 국방부(2026-11-12): 중국 군용기 29대가 출격해 22대가 중간선을 넘었고, 대만은 항공기와 함정을 보내고 지상 미사일을 배치해 대응했습니다. 중국 칸과 같은 사건입니다.",
+   "url": "https://www.mnd.gov.tw/en/News/PressRelease/88213"
+  },
+  {
+   "category": "geopolitical",
+   "market": "JP",
+   "kind": "watch",
+   "en": "Japan's foreign ministry: North Korea launched ballistic missiles on 2026-10-12; Japan, the US and Korea spoke the next day and called on it to stop. No card: no market route in an official source and nothing to count an ending with. The foreign minister's press conference of 2026-11-24 had no text yet.",
+   "ko": "일본 외무성: 북한이 2026-10-12 탄도미사일을 발사했고, 다음 날 일본·미국·한국이 통화해 중단을 촉구했습니다. 공식 출처가 든 시장 통로가 없고 끝을 셀 기준도 없어 카드를 열지 않았습니다. 2026-11-24 외무대신 기자회견은 아직 본문이 올라오지 않았습니다.",
+   "url": "https://www.mofa.go.jp/press/release/pressite_000001_02732.html"
+  },
+  {
+   "category": "geopolitical",
+   "market": "KR",
+   "kind": "watch",
+   "en": "Japan's foreign ministry: North Korean ballistic missile launches on 2026-10-12. Same event as the Japan cell. No Korean government source was read.",
+   "ko": "일본 외무성: 2026-10-12 북한의 탄도미사일 발사. 일본 칸과 같은 사건입니다. 한국 정부의 출처는 읽지 못했습니다.",
+   "url": "https://www.mofa.go.jp/press/release/pressite_000001_02732.html"
+  },
+  {
+   "category": "geopolitical",
+   "market": "MX",
+   "kind": "unread",
+   "en": "Not read: no government statement on security or conflict in the Americas was read. Only the titles of US Treasury sanctions releases from September to November 2026 were seen; they concern Iran.",
+   "ko": "읽지 못함: 미주 지역의 안보나 분쟁에 관한 정부 발표를 읽지 못했습니다. 2026년 9~11월 미국 재무부 제재 보도자료의 제목만 봤고, 이란에 관한 것이었습니다.",
+   "url": "https://ofac.treasury.gov/press-releases"
+  },
+  {
+   "category": "macro",
+   "market": "US",
+   "kind": "calm",
+   "en": "Bureau of Economic Analysis, 2026-11-25: real GDP grew at an annual rate of 4.3% in the third quarter (2.2% in the second); final sales to private domestic buyers up 5.8%. Next estimate: 2026-12-23.",
+   "ko": "미국 경제분석국(2026-11-25): 3분기 실질 국내총생산은 연율 4.3% 늘었습니다(2분기 2.2%). 민간 국내 최종 판매는 5.8% 늘었습니다. 다음 추정치는 2026-12-23에 나옵니다.",
+   "url": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026"
+  },
+  {
+   "category": "macro",
+   "market": "EU",
+   "kind": "calm",
+   "en": "Eurostat, 2026-11-13: euro area GDP up 0.4% in the third quarter (0.6% in the second), Germany 0.2%, Italy 0.0%, Spain 0.6%. Next release: 2027-02-15.",
+   "ko": "유럽연합 통계청(2026-11-13): 3분기 유로존 국내총생산은 0.4% 늘었습니다(2분기 0.6%). 독일 0.2%, 이탈리아 0.0%, 스페인 0.6%입니다. 다음 발표는 2027-02-15입니다.",
+   "url": "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/2-13112026-ap"
+  },
+  {
+   "category": "macro",
+   "market": "FR",
+   "kind": "watch",
+   "en": "Eurostat, 2026-11-13: French GDP fell 0.1% in the third quarter and is 0.1% below a year earlier. One quarter; added to the France budget card as a fact.",
+   "ko": "유럽연합 통계청(2026-11-13): 3분기 프랑스 국내총생산은 0.1% 줄었고 1년 전보다도 0.1% 적습니다. 한 분기 수치이고, 프랑스 예산 카드에 사실로 넣었습니다.",
+   "url": "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/2-13112026-ap"
+  },
+  {
+   "category": "macro",
+   "market": "JP",
+   "kind": "calm",
+   "en": "Cabinet Office, first estimate of 2026-11-16: real GDP up 0.6% in July to September (2.3% at an annual rate) after -0.2%; private consumption down 0.3%. Read from a table whose row labels did not all survive, so treat the GDP figure with care. Second estimate: 2026-12-08.",
+   "ko": "일본 내각부 1차 속보(2026-11-16): 7~9월 실질 국내총생산은 0.6% 늘었습니다(연율 2.3%). 앞 분기는 -0.2%였고, 민간 소비는 0.3% 줄었습니다. 행 이름이 일부 깨진 표에서 읽은 것이라 국내총생산 수치는 조심해서 봐야 합니다. 2차 속보는 2026-12-08입니다.",
+   "url": "https://www.esri.cao.go.jp/en/sna/data/sokuhou/files/2026/qe263/pdf/gaiyou2631_e.pdf"
+  },
+  {
+   "category": "macro",
+   "market": "CA",
+   "kind": "watch",
+   "en": "Statistics Canada, 2026-10-30: GDP was flat in August and early information points to -0.1% in September and +0.3% for the third quarter. The third-quarter accounts are due on 2026-11-30. No card: growth is already a fact on the Canada rate card.",
+   "ko": "캐나다 통계청(2026-10-30): 8월 국내총생산은 제자리였고, 속보로는 9월 -0.1%, 3분기 +0.3%입니다. 3분기 국민계정은 2026-11-30에 나옵니다. 성장은 이미 캐나다 금리 카드의 사실이라 카드를 열지 않았습니다.",
+   "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261030/dq261030a-eng.pdf"
+  },
+  {
+   "category": "macro",
+   "market": "SA",
+   "kind": "watch",
+   "en": "Saudi Ministry of Finance, 2026-10-01: real GDP is estimated to have fallen 3.6% in 2026 because oil activity fell about 21.8%. No separate card: same cause as the oil card, where it is a fact.",
+   "ko": "사우디 재무부(2026-10-01): 석유 부문이 약 21.8% 줄어 2026년 실질 국내총생산이 3.6% 줄어든 것으로 추정했습니다. 유가 카드와 원인이 같아 그 카드에 사실로 넣었고 따로 카드를 열지 않았습니다.",
+   "url": "https://mof.gov.sa/en/w/saudi-ministry-of-finance-announces-pre-budget-statement-for-fy2027-expenditures-estimated-at-sar-1-392-bn-and-revenues-at-sar-1-202-bn"
+  }
+ ],
+ "rules": [
+  {
+   "category": "company",
+   "regions": [
+    "CN",
+    "JP",
+    "AP",
+    "AM",
+    "XX"
+   ],
+   "kind": "rule",
+   "en": "Not looked at, by rule: the selection criteria open a card on a single company only if it is among the ten largest in the S&P 500 and the facts come from SEC filings (door d). No company outside the United States qualifies, so none was read. This is a limit of the criteria, not a finding.",
+   "ko": "기준상 살펴보지 않음: 선정 기준은 S&P 500 상위 10개 기업이고 사실이 SEC 공시에서 나올 때만 개별 기업 카드를 엽니다(기준 라). 미국 밖 기업은 해당하지 않아 읽지 않았습니다. 기준의 한계이지, 살펴본 결과가 아닙니다.",
+   "url": "https://github.com/ksjaj-hub/risk-ledger/blob/main/selection/criteria.json"
   }
  ]
 }

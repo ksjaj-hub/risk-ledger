@@ -1,7 +1,7 @@
 {
  "note": "Arithmetic on the card forecasts. Part A scores them; part B reads past events as a second opinion. Thin evidence: see the limits on docs/odds.html.",
  "as_of": "2026-11-29",
- "cards_open": 22,
+ "cards_open": 23,
  "scoring": {
   "settled": 0,
   "min_settled_for_any_claim": 30,
@@ -9,13 +9,13 @@
   "nothing_happens": null,
   "always_50pct": 0.25,
   "if_exactly_right": {
-   "questions": 44,
-   "expected_brier": 0.1385,
-   "expected_nothing_happens": 0.2198,
-   "expected_edge": 0.0813,
-   "edge_sd": 0.0385,
+   "questions": 46,
+   "expected_brier": 0.137,
+   "expected_nothing_happens": 0.2157,
+   "expected_edge": 0.0787,
+   "edge_sd": 0.0369,
    "edge_share_of_top_4_cards": 0.4,
-   "chance_no_better_than_nothing_happens": 0.018,
+   "chance_no_better_than_nothing_happens": 0.016,
    "rounds_for_95pct": 1
   },
   "next_deadline": {
@@ -232,7 +232,7 @@
   }
  ],
  "own_cards": {
-  "cards": 22,
+  "cards": 23,
   "resolved": 0,
   "card_days": 36,
   "curve": null,

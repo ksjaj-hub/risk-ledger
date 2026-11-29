@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""AFMX residual risk index, version 1 (residual/preregistration.json). Standard library only.
+"""AFMX residual risk index. Standard library only.
 
-Writes residual/index.json. `--selftest` checks the arithmetic on made-up cards.
+Version 1 (residual/preregistration.json) adds reach times stage over the open cards.
+Version 2 (residual/preregistration2.json) counts cards that answer one cause once: for each cause in
+residual/drivers.json only the largest card counts. Both are written to residual/index.json and both are shown.
+`--selftest` checks the arithmetic on made-up cards.
 """
 import glob, json, pathlib, sys
 
@@ -64,6 +67,50 @@ def compute(cards, sectors, day):
     return out, rows
 
 
+def load_causes(cards, path=None):
+    """card id -> cause name, from residual/drivers.json. Stops if a card's own fact does not carry the evidence."""
+    p = path or ROOT / "residual" / "drivers.json"
+    if not p.exists():
+        return {}, {}
+    d = json.loads(p.read_text()); by = {c["id"]: c for c in cards}; of = {}
+    for name, cause in d["causes"].items():
+        for cid, e in cause["cards"].items():
+            if cid not in by:
+                raise SystemExit(f"residual/drivers.json: {cid} is not a card")
+            facts = by[cid].get("sourced_facts", [])
+            if e["fact"] >= len(facts) or e["evidence"] not in facts[e["fact"]]["text"]:
+                raise SystemExit(f"residual/drivers.json: evidence for {cid} under {name} is not in fact {e['fact']} of the card")
+            if cid in of:
+                raise SystemExit(f"residual/drivers.json: {cid} is listed under two causes")
+            of[cid] = name
+    return of, d["causes"]
+
+
+def compute2(cards, sectors, day, of):
+    """Version 2: within a cause (two or more open cards) the largest reach times stage counts, the rest are dropped."""
+    parts = {}
+    for c in cards:
+        st = stage(c, day)
+        if st is not None:
+            parts[c["id"]] = reach(sectors.get(c["id"])) * st[0]
+    groups = {}
+    for cid in parts:
+        if cid in of:
+            groups.setdefault(of[cid], []).append(cid)
+    total = sum(v for cid, v in parts.items() if cid not in of)
+    separate = sum(1 for cid in parts if cid not in of)
+    detail = []
+    for name, ids in sorted(groups.items()):
+        if len(ids) < 2:  # one open card is not a shared cause
+            total += parts[ids[0]]; separate += 1
+            continue
+        top = max(ids, key=lambda i: (parts[i], i))
+        total += parts[top]; separate += 1
+        detail.append({"cause": name, "cards": len(ids), "counts": top, "kept": round(parts[top], 3),
+                       "dropped": round(sum(parts[i] for i in ids) - parts[top], 3)})
+    return {"date": day, "index": round(total, 2), "open_cards": len(parts), "causes": separate}, detail
+
+
 def change_days(cards, today):
     days = {today}
     for c in cards:
@@ -98,6 +145,15 @@ def selftest():
     assert d4["open_cards"] == 3 and d4["equal_reach"] == 4.2, d4
     assert change_days(cards, "2026-01-05") == ["2026-01-0%d" % i for i in range(1, 6)]
     assert abs(sum(r["share"] for r in rows) - 1) < 0.01
+    # version 2: "wide" (1.2) and "one" (2/11 when worsened) share a cause, so only the larger counts
+    of = {"wide": "x", "one": "x", "late": "y"}
+    v1, _ = compute2(cards, sec, "2026-01-01", of)
+    assert v1["index"] == round(1 + 2 / 11, 2) and v1["causes"] == 2, v1
+    v3, det = compute2(cards, sec, "2026-01-03", of)
+    assert v3["index"] == 1.2 and v3["causes"] == 1 and det[0]["counts"] == "wide" and det[0]["dropped"] == round(2 / 11, 3), (v3, det)
+    v4, det4 = compute2(cards, sec, "2026-01-04", of)  # "late" is alone in cause y: counted in full, not a group
+    assert v4["index"] == round(1.2 + 1 / 11, 2) and v4["causes"] == 2 and len(det4) == 1, (v4, det4)
+    assert compute2(cards, sec, "2026-01-04", {})[0]["index"] == compute(cards, sec, "2026-01-04")[0]["index"]
     print("residual selftest ok")
 
 
@@ -118,11 +174,22 @@ def main():
                    "market and not a forecast. Formula, limits and the market test (not run) are in residual/preregistration.json.",
            "version": 1, "unit": "market-wide open risks", "latest": now, "max_if_all_worsened": round(2 * sum(r["reach"] for r in rows), 2),
            "cards": rows, "history": hist}
+    of, causes = load_causes(cards)
+    if of:
+        h2 = [compute2(cards, sectors, d["date"], of)[0] for d in hist]
+        now2, det = compute2(cards, sectors, hist[-1]["date"], of)
+        for g in det:
+            g["en"], g["ko"] = causes[g["cause"]]["en"], causes[g["cause"]]["ko"]
+        out["v2"] = {"note": "Version 2 (residual/preregistration2.json): cards that answer one cause are counted once, at the largest card. "
+                             "Shown next to version 1, not in place of it. History is computed back with today's list of causes.",
+                     "version": 2, "latest": now2, "groups": det, "history": h2}
     p = ROOT / "residual" / "index.json"
     text = json.dumps(out, indent=1) + "\n"
     if "--check" in sys.argv:  # the committed file must match the cards, apart from a new line for today
         old = json.loads(p.read_text())
         same = old["history"] == hist[:len(old["history"])] and (old["latest"] == now or len(hist) > len(old["history"]))
+        o2, n2 = old.get("v2", {}).get("history", []), out.get("v2", {}).get("history", [])
+        same = same and o2 == n2[:len(o2)] and bool(o2) == bool(n2)
         print("residual index matches the cards" if same else "residual/index.json is stale: run scripts/residual.py")
         sys.exit(0 if same else 1)
     if not p.exists() or p.read_text() != text:

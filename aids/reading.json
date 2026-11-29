@@ -155,6 +155,11 @@
   ],
   "2026-south-africa-inflation-sarb": [
    "EZA"
+  ],
+  "2022-russia-ukraine-war-oil-sanctions": [
+   "BNO",
+   "XLE",
+   "VGK"
   ]
  },
  "sector_names": {
@@ -322,6 +327,12 @@
   "2026-south-africa-inflation-sarb": {
    "market_wide": false,
    "direct": []
+  },
+  "2022-russia-ukraine-war-oil-sanctions": {
+   "market_wide": false,
+   "direct": [
+    "energy"
+   ]
   }
  },
  "factor_names": {
@@ -416,6 +427,11 @@
    "date": "2026-11-29",
    "en": "Every G20 member was read at its central bank or government. Seven more cards opened (India, Canada, Australia, Indonesia, Brazil, Türkiye, South Africa); Korea's card now rests on the full statement. What was read and left without a card is listed in coverage/g20.json.",
    "ko": "G20 회원을 모두 중앙은행이나 정부 문서로 읽었습니다. 카드 일곱 장을 더 열었고(인도, 캐나다, 호주, 인도네시아, 브라질, 튀르키예, 남아공), 한국 카드는 발표문 전문에 근거하도록 고쳤습니다. 읽고도 카드를 열지 않은 곳은 coverage/g20.json 에 적었습니다."
+  },
+  {
+   "date": "2026-11-29",
+   "en": "A second pass read financial stability reports, growth statistics and budget documents. One more card opened (Russia-Ukraine war and oil sanctions); Türkiye's card now rests on the central bank's own release.",
+   "ko": "두 번째로 금융안정보고서, 성장 통계, 예산 문서를 읽었습니다. 카드 한 장을 더 열었고(러시아·우크라이나 전쟁과 석유 제재), 튀르키예 카드는 이제 중앙은행의 발표문에 근거합니다."
   }
  ],
  "glossary": {
@@ -722,11 +738,11 @@
   "residual": {
    "en": {
     "term": "Residual risk index",
-    "def": "One number for how much unresolved risk is on AFMX's open cards. Each card counts as its reach (how much of the market it touches) times its expected stage (0 resolved, 1 still open, 2 worsened, from AFMX's own odds). It adds up AFMX's judgment. It does not measure the market, and its relation to prices has not been tested."
+    "def": "One number for how much unresolved risk is on AFMX's open cards. Each card counts as its reach (how much of the market it touches) times its expected stage (0 resolved, 1 still open, 2 worsened, from AFMX's own odds). It adds up AFMX's judgment. It does not measure the market, and its relation to prices has not been tested. A second number counts cards that answer the same cause once (the largest of them); which cards share a cause is also AFMX's reading."
    },
    "ko": {
     "term": "남은 리스크 지수",
-    "def": "AFMX의 열린 카드에 풀리지 않은 리스크가 얼마나 쌓여 있는지를 숫자 하나로 나타낸 것입니다. 카드마다 닿는 범위(시장의 얼마만큼에 닿는지)에 기대 단계(해소 0, 그대로 1, 악화 2. AFMX가 적은 확률로 계산)를 곱해 더합니다. AFMX의 판단을 더한 값이고 시장을 잰 값이 아닙니다. 가격과의 관계는 아직 시험하지 않았습니다."
+    "def": "AFMX의 열린 카드에 풀리지 않은 리스크가 얼마나 쌓여 있는지를 숫자 하나로 나타낸 것입니다. 카드마다 닿는 범위(시장의 얼마만큼에 닿는지)에 기대 단계(해소 0, 그대로 1, 악화 2. AFMX가 적은 확률로 계산)를 곱해 더합니다. AFMX의 판단을 더한 값이고 시장을 잰 값이 아닙니다. 가격과의 관계는 아직 시험하지 않았습니다. 둘째 숫자는 같은 원인에 대응하는 카드를 한 번만(가장 큰 카드로) 셉니다. 어느 카드가 같은 원인인지도 AFMX가 읽은 것입니다."
    }
   }
  },
@@ -855,6 +871,10 @@
   "2026-south-africa-inflation-sarb": {
    "en": "South Africa inflation",
    "ko": "남아공 물가"
+  },
+  "2022-russia-ukraine-war-oil-sanctions": {
+   "en": "Russia sanctions, peace talks",
+   "ko": "러시아 제재와 평화 회담"
   }
  }
 }
