@@ -655,7 +655,7 @@ def run_stage(stage, batch=""):
     if stage == "holdout" and path.exists():
         sys.exit("The holdout has been used. It runs once.")
     prev = {"confirm": "screen", "holdout": "confirm"}.get(stage)
-    before = json.loads((OUT / f"results_{prev}{sfx}.json").read_text())["candidates"] if prev else {}
+    before = json.loads((OUT / f"results_{prev}{sfx}.json").read_text())["candidates"] if prev and (OUT / f"results_{prev}{sfx}.json").exists() else {}  # a batch of two-period candidates has no confirmation file
     screened = json.loads((OUT / f"results_screen{sfx}.json").read_text())["candidates"] if stage == "holdout" else {}
     ys = {clock: M.outcome(h, x) for clock, (h, x) in TARGET.items()}
     clone_rk = {p.stem: load_series(p.stem, M) for p in SER.glob("clone_*.csv")}

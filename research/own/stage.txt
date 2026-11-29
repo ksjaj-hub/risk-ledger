@@ -1,2 +1,2 @@
 own_run.py holdout stability
-stability-report candidate T3, last period, read once (shadow record at most)
+stability-report candidate T3, last period, read once (shadow record at most); the first try stopped on a missing file before reading anything
