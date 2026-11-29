@@ -124,3 +124,56 @@ Counts of geopolitical news do not order later market falls; if anything the cal
 was followed by the most falls (24.8% in 1990-2006). A number built by counting open events would not be a
 market-fall gauge. The cards have to earn their keep through their own public scoring of deadlines and
 probabilities, and through saving the reader's time, not through this.
+
+## Round 4: the deep backtest of a two-input score (2026-11-30)
+
+The owner asked for a score in which every choice rests on a firm reason, and said the backtests so far were
+too shallow. Plan and criteria: `preregistration4.json`, committed before any number. Script:
+`scripts/research_scale4.py`. Results: `results4.json`, one file per section in `deep/`, daily values in
+`daily4.csv`. Hindsight; not a forecast; no rule change.
+
+**F2**: 100 x the plain average of two ranks against their own past, equal weights, nothing fitted.
+F2v uses the VIX and the fall from the 252-day high (1990 on). F2r uses 21-day realized volatility in place
+of the VIX so it can be computed from prices alone: US from 1930-09, and ten non-US indices. Prices and the
+VIX are not revised, so each value is what would have been shown that day.
+
+**Verdict by the plan: not proposed.** Two of the five must-pass criteria fail, both in the recent US data.
+
+| Criterion | Result |
+|---|---|
+| D1 3-month 10% fall, better than chance after correction, all five samples | pass |
+| D2 five-band ladder rises in all five samples | **fail**: US 1990 on (6.5, 4.9, 9.4, 20.1, 31.4%) and VIX sample 2007 on (7.7, 10.9, 13.9, 28.2, 24.6%) |
+| D3 no US era below 0.45, six of eight above 0.55 | pass (0.74, 0.67, 0.62, 0.81, 0.66; F2v 0.78, 0.70, 0.58) |
+| D4 30 of 40 fall tests survive, every horizon covered | **fail**: 36 survive, but none at 126 or 252 days in the VIX sample since 2007 |
+| D5 not behind the VIX rank alone or the OFR index | pass (none of 15 comparisons distinguishable) |
+| D6 may say it adds to the VIX | no: +0.019 (-0.014 to +0.053) |
+| D7 may show band frequencies as probabilities | no: walk-forward skill 0.050 (-0.016 to 0.105), 0.068 (0.000 to 0.135), 0.018 (-0.005 to 0.039) |
+
+What is weak, first:
+
+- **It does not warn.** At the highs before the 17 US falls of 20% or more since 1930, the median score was
+  20; it was 60 or more at one of them. It reached 80 before the market was 10% down in 3 of 17; at the
+  median the market had already lost 14.5% when the score first read 80.
+- **It is the VIX.** Correlation with the VIX rank alone 0.94. Against the VIX rank, OFR, CISS, v3 and round
+  1's P, all 15 differences are inside chance.
+- **Weakest lately.** Since 2020 the AUROC is 0.58 (0.48 to 0.77), and the calmest band was followed by a
+  10% fall on 17.4% of days, more than the middle bands.
+- **Not a probability.** With frequencies taken only from the past, the US forecast for the top band
+  averaged 37.5% and 27.2% happened.
+- The choices in F2 were made after seeing US data from 1990 on. The cleaner evidence is US 1930-1989 and
+  the ten non-US indices (price indexes of ten markets that exist today).
+
+What held:
+
+| Sample | Days | 5d 5% | 21d 10% | 63d 10% | 126d 10% | 252d 20% | Share with a 10% fall in 3 months, bottom to top band |
+|---|---|---|---|---|---|---|---|
+| US 1930-1989, F2r | 15,833 | 0.81 | 0.79 | 0.71 (0.64 to 0.77) | 0.66 | 0.66 | 3.1, 9.1, 13.8, 24.7, 35.4% |
+| US 1990 on, F2r | 9,191 | 0.81 | 0.78 | 0.72 (0.64 to 0.80) | 0.67 | 0.72 | 6.5, 4.9, 9.4, 20.1, 31.4% |
+| 1990-2006, F2v | 4,287 | 0.86 | 0.84 | 0.78 (0.67 to 0.87) | 0.80 | 0.84 | 2.1, 4.0, 4.6, 24.6, 31.3% |
+| 2007 on, F2v | 4,904 | 0.81 | 0.73 | 0.66 (0.55 to 0.76) | 0.58 n.s. | 0.61 n.s. | 7.7, 10.9, 13.9, 28.2, 24.6% |
+| Ten non-US indices, F2r | 84,897 | 0.75 | 0.72 | 0.65 (0.63 to 0.68) | 0.63 | 0.65 | 8.5, 13.1, 19.3, 22.3, 33.8% |
+
+AUROC, 95% moving-block bootstrap intervals, Benjamini-Hochberg at 10% over 60 tests; n.s. = does not
+survive. Swings (next 21 days) and the tail (worst 5% of 21-day returns, top fifth against bottom fifth:
+8.7 to 10.3 points worse) survive in every sample. So: a thermometer of stress that is already there, about
+as good as the VIX, steadier over one to three months than over six to twelve, and silent at the top.
