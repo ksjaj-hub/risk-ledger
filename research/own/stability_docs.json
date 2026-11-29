@@ -1,0 +1,637 @@
+[
+{
+"bank": "boj",
+"released": "2011-10-18",
+"url": "https://www.boj.or.jp/en/research/brp/fsr/data/fsr111018a1.pdf",
+"words": 29209,
+"risk_words": 420
+},
+{
+"bank": "boj",
+"released": "2012-04-19",
+"url": "https://www.boj.or.jp/en/research/brp/fsr/data/fsr120419a1.pdf",
+"words": 36267,
+"risk_words": 554
+},
+{
+"bank": "boj",
+"released": "2012-10-19",
+"url": "https://www.boj.or.jp/en/research/brp/fsr/data/fsr121019a.pdf",
+"words": 36762,
+"risk_words": 528
+},
+{
+"bank": "boj",
+"released": "2013-04-17",
+"url": "https://www.boj.or.jp/en/research/brp/fsr/data/fsr130417a.pdf",
+"words": 30316,
+"risk_words": 374
+},
+{
+"bank": "boj",
+"released": "2013-10-23",
+"url": "https://www.boj.or.jp/en/research/brp/fsr/data/fsr131023a.pdf",
+"words": 24913,
+"risk_words": 361
+},
+{
+"bank": "boj",
+"released": "2014-04-23",
+"url": "https://www.boj.or.jp/en/research/brp/fsr/data/fsr140423a.pdf",
+"words": 35234,
+"risk_words": 434
+},
+{
+"bank": "boj",
+"released": "2014-10-17",
+"url": "https://www.boj.or.jp/en/research/brp/fsr/data/fsr141017a.pdf",
+"words": 37493,
+"risk_words": 632
+},
+{
+"bank": "boj",
+"released": "2015-04-22",
+"url": "https://www.boj.or.jp/en/research/brp/fsr/data/fsr150422a.pdf",
+"words": 40236,
+"risk_words": 681
+},
+{
+"bank": "boj",
+"released": "2015-10-23",
+"url": "https://www.boj.or.jp/en/research/brp/fsr/data/fsr151023a.pdf",
+"words": 42110,
+"risk_words": 775
+},
+{
+"bank": "boj",
+"released": "2016-04-22",
+"url": "https://www.boj.or.jp/en/research/brp/fsr/data/fsr160422a.pdf",
+"words": 43666,
+"risk_words": 590
+},
+{
+"bank": "boj",
+"released": "2016-10-24",
+"url": "https://www.boj.or.jp/en/research/brp/fsr/data/fsr161024a.pdf",
+"words": 30840,
+"risk_words": 423
+},
+{
+"bank": "boj",
+"released": "2017-04-19",
+"url": "https://www.boj.or.jp/en/research/brp/fsr/data/fsr170419a.pdf",
+"words": 36175,
+"risk_words": 497
+},
+{
+"bank": "boj",
+"released": "2017-10-23",
+"url": "https://www.boj.or.jp/en/research/brp/fsr/data/fsr171023a.pdf",
+"words": 32382,
+"risk_words": 395
+},
+{
+"bank": "boj",
+"released": "2018-04-19",
+"url": "https://www.boj.or.jp/en/research/brp/fsr/data/fsr180419a.pdf",
+"words": 38935,
+"risk_words": 572
+},
+{
+"bank": "boj",
+"released": "2018-10-22",
+"url": "https://www.boj.or.jp/en/research/brp/fsr/data/fsr181022a.pdf",
+"error": "LimitReachedError  Reached maximum number of tokens per stream."
+},
+{
+"bank": "boj",
+"released": "2019-04-17",
+"url": "https://www.boj.or.jp/en/research/brp/fsr/data/fsr190417a.pdf",
+"words": 48156,
+"risk_words": 710
+},
+{
+"bank": "boj",
+"released": "2019-10-24",
+"url": "https://www.boj.or.jp/en/research/brp/fsr/data/fsr191024a.pdf",
+"words": 41149,
+"risk_words": 621
+},
+{
+"bank": "boj",
+"released": "2020-04-21",
+"url": "https://www.boj.or.jp/en/research/brp/fsr/data/fsr200421b.pdf",
+"words": 15489,
+"risk_words": 247
+},
+{
+"bank": "boj",
+"released": "2020-10-22",
+"url": "https://www.boj.or.jp/en/research/brp/fsr/data/fsr201022a.pdf",
+"words": 44200,
+"risk_words": 681
+},
+{
+"bank": "boj",
+"released": "2021-04-20",
+"url": "https://www.boj.or.jp/en/research/brp/fsr/data/fsr210420a.pdf",
+"words": 47075,
+"risk_words": 703
+},
+{
+"bank": "boj",
+"released": "2021-10-21",
+"url": "https://www.boj.or.jp/en/research/brp/fsr/data/fsr211021a.pdf",
+"words": 41930,
+"risk_words": 762
+},
+{
+"bank": "boj",
+"released": "2022-04-21",
+"url": "https://www.boj.or.jp/en/research/brp/fsr/data/fsr220421a.pdf",
+"words": 42719,
+"risk_words": 727
+},
+{
+"bank": "boj",
+"released": "2022-10-21",
+"url": "https://www.boj.or.jp/en/research/brp/fsr/data/fsr221021a.pdf",
+"words": 33568,
+"risk_words": 578
+},
+{
+"bank": "boj",
+"released": "2023-04-21",
+"url": "https://www.boj.or.jp/en/research/brp/fsr/data/fsr230421a.pdf",
+"words": 39548,
+"risk_words": 789
+},
+{
+"bank": "boj",
+"released": "2023-10-20",
+"url": "https://www.boj.or.jp/en/research/brp/fsr/data/fsr231020a.pdf",
+"words": 38688,
+"risk_words": 742
+},
+{
+"bank": "boj",
+"released": "2024-04-18",
+"url": "https://www.boj.or.jp/en/research/brp/fsr/data/fsr240418aa.pdf",
+"words": 41134,
+"risk_words": 702
+},
+{
+"bank": "boj",
+"released": "2024-10-24",
+"url": "https://www.boj.or.jp/en/research/brp/fsr/data/fsr241024a.pdf",
+"words": 40864,
+"risk_words": 700
+},
+{
+"bank": "boj",
+"released": "2025-04-23",
+"url": "https://www.boj.or.jp/en/research/brp/fsr/data/fsr250423a.pdf",
+"words": 40642,
+"risk_words": 681
+},
+{
+"bank": "boj",
+"released": "2025-10-23",
+"url": "https://www.boj.or.jp/en/research/brp/fsr/data/fsr251023a.pdf",
+"words": 40755,
+"risk_words": 684
+},
+{
+"bank": "boj",
+"released": "2026-04-21",
+"url": "https://www.boj.or.jp/en/research/brp/fsr/data/fsr260421a.pdf",
+"words": 43314,
+"risk_words": 647
+},
+{
+"bank": "boj",
+"released": "2026-10-23",
+"url": "https://www.boj.or.jp/en/research/brp/fsr/data/fsr261023a.pdf",
+"words": 39424,
+"risk_words": 582
+},
+{
+"bank": "ecb",
+"released": "2004-12-31",
+"url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/pdf/financialstabilityreview200412en.pdf",
+"words": 74681,
+"risk_words": 1275
+},
+{
+"bank": "ecb",
+"released": "2005-06-30",
+"url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/pdf/financialstabilityreview200506en.pdf",
+"words": 75689,
+"risk_words": 1187
+},
+{
+"bank": "ecb",
+"released": "2005-12-31",
+"url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/pdf/financialstabilityreview200512en.pdf",
+"words": 94941,
+"risk_words": 1671
+},
+{
+"bank": "ecb",
+"released": "2006-06-30",
+"url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/pdf/financialstabilityreview200606en.pdf",
+"words": 93231,
+"risk_words": 1615
+},
+{
+"bank": "ecb",
+"released": "2006-12-31",
+"url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/pdf/financialstabilityreview200612en.pdf",
+"words": 96192,
+"risk_words": 1663
+},
+{
+"bank": "ecb",
+"released": "2007-06-30",
+"url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/pdf/financialstabilityreview200706en.pdf",
+"words": 101754,
+"risk_words": 2175
+},
+{
+"bank": "ecb",
+"released": "2007-12-31",
+"url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/pdf/financialstabilityreview200712en.pdf",
+"error": "LimitReachedError  Reached maximum number of tokens per stream."
+},
+{
+"bank": "ecb",
+"released": "2008-06-30",
+"url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/pdf/financialstabilityreview200806en.pdf",
+"words": 92175,
+"risk_words": 1938
+},
+{
+"bank": "ecb",
+"released": "2008-12-31",
+"url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/pdf/financialstabilityreview200812en.pdf",
+"words": 92423,
+"risk_words": 1786
+},
+{
+"bank": "ecb",
+"released": "2009-06-30",
+"url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/pdf/financialstabilityreview200906en.pdf",
+"words": 98669,
+"risk_words": 1882
+},
+{
+"bank": "ecb",
+"released": "2009-12-31",
+"url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/pdf/financialstabilityreview200912en.pdf",
+"words": 100164,
+"risk_words": 1816
+},
+{
+"bank": "ecb",
+"released": "2010-06-30",
+"url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/pdf/financialstabilityreview201006en.pdf",
+"words": 98970,
+"risk_words": 1900
+},
+{
+"bank": "ecb",
+"released": "2010-12-31",
+"url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/pdf/financialstabilityreview201012en.pdf",
+"words": 91964,
+"risk_words": 1833
+},
+{
+"bank": "ecb",
+"released": "2011-06-30",
+"url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/pdf/financialstabilityreview201106en.pdf",
+"words": 84003,
+"risk_words": 1413
+},
+{
+"bank": "ecb",
+"released": "2011-12-31",
+"url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/pdf/financialstabilityreview201112en.pdf",
+"words": 91388,
+"risk_words": 1883
+},
+{
+"bank": "ecb",
+"released": "2012-06-30",
+"url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/pdf/financialstabilityreview201206en.pdf",
+"words": 70723,
+"risk_words": 1263
+},
+{
+"bank": "ecb",
+"released": "2012-12-31",
+"url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/pdf/financialstabilityreview201212en.pdf",
+"words": 66526,
+"risk_words": 1188
+},
+{
+"bank": "ecb",
+"released": "2013-05-31",
+"url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/pdf/financialstabilityreview201305en.pdf",
+"words": 69218,
+"risk_words": 1179
+},
+{
+"bank": "ecb",
+"released": "2013-11-30",
+"url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/pdf/financialstabilityreview201311en.pdf",
+"words": 69876,
+"risk_words": 1231
+},
+{
+"bank": "ecb",
+"released": "2014-05-31",
+"url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/pdf/financialstabilityreview201405en.pdf",
+"words": 76776,
+"risk_words": 1322
+},
+{
+"bank": "ecb",
+"released": "2014-11-30",
+"url": "https://www.ecb.europa.eu/pub/pdf/fsr/financialstabilityreview201411.en.pdf",
+"words": 66722,
+"risk_words": 1045
+},
+{
+"bank": "ecb",
+"released": "2015-05-31",
+"url": "https://www.ecb.europa.eu/pub/pdf/fsr/financialstabilityreview201505.en.pdf",
+"words": 76612,
+"risk_words": 1137
+},
+{
+"bank": "ecb",
+"released": "2015-11-30",
+"url": "https://www.ecb.europa.eu/pub/pdf/fsr/financialstabilityreview201511.en.pdf",
+"words": 80531,
+"risk_words": 1464
+},
+{
+"bank": "ecb",
+"released": "2016-05-31",
+"url": "https://www.ecb.europa.eu/pub/pdf/fsr/financialstabilityreview201605.en.pdf",
+"words": 68364,
+"risk_words": 1299
+},
+{
+"bank": "ecb",
+"released": "2016-11-30",
+"url": "https://www.ecb.europa.eu/pub/pdf/fsr/financialstabilityreview201611.en.pdf",
+"words": 73498,
+"risk_words": 1238
+},
+{
+"bank": "ecb",
+"released": "2017-05-31",
+"url": "https://www.ecb.europa.eu/pub/pdf/fsr/financialstabilityreview201705.en.pdf",
+"words": 80699,
+"risk_words": 1205
+},
+{
+"bank": "ecb",
+"released": "2017-11-30",
+"url": "https://www.ecb.europa.eu/pub/pdf/fsr/ecb.financialstabilityreview201711.en.pdf",
+"words": 83729,
+"risk_words": 1395
+},
+{
+"bank": "ecb",
+"released": "2018-05-31",
+"url": "https://www.ecb.europa.eu/pub/pdf/fsr/ecb.fsr201805.en.pdf",
+"words": 69247,
+"risk_words": 1487
+},
+{
+"bank": "ecb",
+"released": "2018-11-30",
+"url": "https://www.ecb.europa.eu/pub/pdf/fsr/ecb.fsr201811.en.pdf",
+"words": 68137,
+"risk_words": 1243
+},
+{
+"bank": "ecb",
+"released": "2019-05-31",
+"url": "https://www.ecb.europa.eu/pub/pdf/fsr/ecb.fsr201905~266e856634.en.pdf",
+"words": 63958,
+"risk_words": 1383
+},
+{
+"bank": "ecb",
+"released": "2019-11-30",
+"url": "https://www.ecb.europa.eu/pub/pdf/fsr/ecb.fsr201911~facad0251f.en.pdf",
+"words": 50953,
+"risk_words": 889
+},
+{
+"bank": "ecb",
+"released": "2020-05-31",
+"url": "https://www.ecb.europa.eu/pub/pdf/fsr/ecb.fsr202005~1b75555f66.en.pdf",
+"words": 56148,
+"risk_words": 1054
+},
+{
+"bank": "ecb",
+"released": "2020-11-30",
+"url": "https://www.ecb.europa.eu/pub/pdf/fsr/ecb.fsr202011~b7be9ae1f1.en.pdf",
+"words": 60819,
+"risk_words": 951
+},
+{
+"bank": "ecb",
+"released": "2021-05-31",
+"url": "https://www.ecb.europa.eu/pub/pdf/fsr/ecb.fsr202105~757f727fe4.en.pdf",
+"words": 52940,
+"risk_words": 1066
+},
+{
+"bank": "ecb",
+"released": "2021-11-30",
+"url": "https://www.ecb.europa.eu/pub/pdf/fsr/ecb.fsr202111~8b0aebc817.en.pdf",
+"words": 62704,
+"risk_words": 1013
+},
+{
+"bank": "ecb",
+"released": "2022-05-31",
+"url": "https://www.ecb.europa.eu/pub/pdf/fsr/ecb.fsr202205~f207f46ea0.en.pdf",
+"words": 57915,
+"risk_words": 1087
+},
+{
+"bank": "ecb",
+"released": "2022-11-30",
+"url": "https://www.ecb.europa.eu/pub/pdf/fsr/ecb.fsr202211~6383d08c21.en.pdf",
+"words": 56565,
+"risk_words": 1208
+},
+{
+"bank": "ecb",
+"released": "2023-05-31",
+"url": "https://www.ecb.europa.eu/pub/pdf/fsr/ecb.fsr202305~65f8cb74d7.en.pdf",
+"words": 59350,
+"risk_words": 1222
+},
+{
+"bank": "ecb",
+"released": "2023-11-30",
+"url": "https://www.ecb.europa.eu/pub/pdf/fsr/ecb.fsr202311~bfe9d7c565.en.pdf",
+"words": 54147,
+"risk_words": 939
+},
+{
+"bank": "ecb",
+"released": "2024-05-31",
+"url": "https://www.ecb.europa.eu/pub/pdf/fsr/ecb.fsr202405~7f212449c8.en.pdf",
+"words": 55493,
+"risk_words": 1114
+},
+{
+"bank": "ecb",
+"released": "2024-11-30",
+"url": "https://www.ecb.europa.eu/pub/pdf/fsr/ecb.fsr202411~dd60fc02c3.en.pdf",
+"words": 48184,
+"risk_words": 966
+},
+{
+"bank": "ecb",
+"released": "2025-05-31",
+"url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/pdf/ecb.fsr202505~0cde5244f6.en.pdf",
+"words": 53980,
+"risk_words": 971
+},
+{
+"bank": "ecb",
+"released": "2025-11-30",
+"url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/pdf/ecb.fsr202511~263b5810d4.en.pdf",
+"words": 52021,
+"risk_words": 951
+},
+{
+"bank": "ecb",
+"released": "2026-05-31",
+"url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/pdf/ecb.fsr202605~50566915a7.en.pdf",
+"words": 61632,
+"risk_words": 1193
+},
+{
+"bank": "ecb",
+"released": "2026-11-30",
+"url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/pdf/ecb.fsr202611~e03b919d36.en.pdf",
+"words": 61770,
+"risk_words": 1093
+},
+{
+"bank": "fed",
+"released": "2019-11-15",
+"url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20191115.pdf",
+"words": 16382,
+"risk_words": 283
+},
+{
+"bank": "fed",
+"released": "2020-05-15",
+"url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20200515.pdf",
+"words": 24208,
+"risk_words": 431
+},
+{
+"bank": "fed",
+"released": "2020-11-09",
+"url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20201109.pdf",
+"words": 26382,
+"risk_words": 527
+},
+{
+"bank": "fed",
+"released": "2021-05-06",
+"url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20210506.pdf",
+"words": 25272,
+"risk_words": 479
+},
+{
+"bank": "fed",
+"released": "2021-11-08",
+"url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20211108.pdf",
+"words": 27729,
+"risk_words": 513
+},
+{
+"bank": "fed",
+"released": "2022-05-09",
+"url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20220509.pdf",
+"words": 27082,
+"risk_words": 484
+},
+{
+"bank": "fed",
+"released": "2022-11-04",
+"url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20221104.pdf",
+"words": 23797,
+"risk_words": 429
+},
+{
+"bank": "fed",
+"released": "2023-05-08",
+"url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20230508.pdf",
+"words": 29823,
+"risk_words": 489
+},
+{
+"bank": "fed",
+"released": "2023-10-20",
+"url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20231020.pdf",
+"words": 19174,
+"risk_words": 352
+},
+{
+"bank": "fed",
+"released": "2024-04-19",
+"url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20240419.pdf",
+"words": 18865,
+"risk_words": 325
+},
+{
+"bank": "fed",
+"released": "2024-11-22",
+"url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20241122.pdf",
+"words": 19711,
+"risk_words": 323
+},
+{
+"bank": "fed",
+"released": "2025-04-25",
+"url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20250425.pdf",
+"words": 19972,
+"risk_words": 344
+},
+{
+"bank": "fed",
+"released": "2025-11-07",
+"url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20251107.pdf",
+"words": 21018,
+"risk_words": 344
+},
+{
+"bank": "fed",
+"released": "2026-05-08",
+"url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20260508.pdf",
+"words": 19100,
+"risk_words": 270
+},
+{
+"bank": "fed",
+"released": "2026-11-13",
+"url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20261113.pdf",
+"words": 19649,
+"risk_words": 248
+}
+]
