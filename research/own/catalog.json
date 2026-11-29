@@ -1,5 +1,5 @@
 {
- "written": "2026-11-30, before any candidate was computed.",
+ "written": "2026-11-30, before any candidate was judged. P4 and P6 were moved to 'cannot be tested' after the build could not fetch them.",
  "new_candidates": [
   {
    "id": "S1",
@@ -334,17 +334,6 @@
    "history_from": "2006"
   },
   {
-   "id": "P4",
-   "family": "positioning",
-   "name": "naaim_exposure",
-   "higher_means_riskier": "NAAIM exposure index",
-   "source": "naaim.org",
-   "basis": "Practitioner survey; contrarian reading. No peer-reviewed basis known to us.",
-   "clock": "fast",
-   "history_from": "2006",
-   "notes": "Only if the file can be fetched by script."
-  },
-  {
    "id": "P5",
    "family": "sentiment",
    "name": "consumer_sentiment_high",
@@ -353,17 +342,6 @@
    "basis": "Fisher and Statman 2003 (JPM): high confidence comes before low returns.",
    "clock": "slow",
    "history_from": "1978"
-  },
-  {
-   "id": "P6",
-   "family": "sentiment",
-   "name": "baker_wurgler",
-   "higher_means_riskier": "Baker-Wurgler sentiment index, one-month lag",
-   "source": "Wurgler's data page",
-   "basis": "Baker and Wurgler 2006 (JF).",
-   "clock": "slow",
-   "history_from": "1965",
-   "notes": "Only if the file can be fetched by script; the published file may stop before the holdout."
   },
   {
    "id": "P7",
@@ -733,6 +711,14 @@
   {
    "what": "AFMX's own records: residual risk index, card odds, short questions, watch share",
    "why": "Began 2026-11-26. They are ours alone, but there is no past to test. Their tests are already registered for 2027."
+  },
+  {
+   "what": "NAAIM exposure index (was candidate P4)",
+   "why": "The data file is not linked in the page a script receives (checked 2026-11-29). Removed before any result was seen."
+  },
+  {
+   "what": "Baker-Wurgler sentiment index (was candidate P6)",
+   "why": "No file a script can find on the author's page, and the published file stops before most of the holdout. Removed before any result was seen."
   }
  ],
  "how_each_is_made": "Each raw value is put on US trading days using only what was published by then (lags in preregistration.json), then turned into its rank against its own past (first 1,000 days not ranked). scripts/own_run.py holds the exact code."

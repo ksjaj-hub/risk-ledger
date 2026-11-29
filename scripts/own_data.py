@@ -278,56 +278,28 @@ def page_links(url):
 
 @memo
 def ritter_ipos():
-    """Jay Ritter's monthly IPO table. -> [(month start, number of IPOs)]"""
+    """Jay Ritter's monthly IPO table (IPOALL.xlsx): month, two-digit year, average first-day return, number of IPOs.
+    -> [(month start, number of IPOs)]"""
     import openpyxl
     wb = openpyxl.load_workbook(io.BytesIO(http("https://site.warrington.ufl.edu/ritter/files/IPOALL.xlsx")), read_only=True, data_only=True)
     best, heads = [], []
     for ws in wb.worksheets:
-        rows = list(ws.iter_rows(values_only=True))
-        col = None
-        for r in rows[:15]:
-            cells = [str(c).lower() if c is not None else "" for c in r]
-            heads.append(cells[:8])
-            for want in ("net", "gross", "number"):
-                hit = [i for i, c in enumerate(cells) if want in c and ("ipo" in c or "#" in c or "number" in c)]
-                if hit and col is None:
-                    col = hit[0]
-        if col is None:
-            continue
-        out = []
-        for r in rows:
+        out = {}
+        for r in ws.iter_rows(values_only=True):
+            if len(heads) < 6:
+                heads.append([str(c)[:20] for c in r[:6]])
             try:
-                y, m, v = int(r[0]), int(r[1]), float(r[col])
+                m, y, n = int(float(r[0])), int(float(r[1])), float(r[3])
             except (TypeError, ValueError, IndexError):
                 continue
-            if 1950 < y < 2100 and 1 <= m <= 12:
-                out.append((f"{y:04d}-{m:02d}-01", v))
+            y = y if y > 1900 else 1900 + y if y >= 60 else 2000 + y
+            if 1 <= m <= 12 and 1960 <= y <= 2100 and n >= 0:
+                out[f"{y:04d}-{m:02d}-01"] = n
         if len(out) > len(best):
-            best = out
-    if len(best) < 200:
-        raise RuntimeError("table not recognised; first rows: " + json.dumps(heads[:10])[:900])
-    return sorted(best)
-
-
-@memo
-def naaim():
-    """NAAIM exposure index (weekly). The file name changes every week, so the link is read from the page."""
-    html = http("https://www.naaim.org/programs/naaim-exposure-index/").decode("utf-8", "replace")
-    links = sorted(set(re.findall(r"""https?://[\w./%-]+\.xlsx?""", html)))
-    link = next((l for l in links if "data" in l.lower() or "inception" in l.lower()), None)
-    if not link:
-        raise RuntimeError("no data file linked on the page; links: " + ",".join(links)[:500])
-    import openpyxl
-    wb = openpyxl.load_workbook(io.BytesIO(http(link)), read_only=True, data_only=True)
-    rows = list(wb.worksheets[0].iter_rows(values_only=True))
-    head = [str(c).lower() if c is not None else "" for c in rows[0]]
-    col = next((i for i, c in enumerate(head) if "naaim" in c or "mean" in c or "average" in c), None)
-    if col is None:
-        raise RuntimeError("columns not recognised: " + ",".join(head)[:300])
-    out = [(r[0].date().isoformat(), float(r[col])) for r in rows[1:] if isinstance(r[0], dt.datetime) and isinstance(r[col], (int, float))]
-    if len(out) < 200:
-        raise RuntimeError("too few rows: " + str(len(out)) + " " + ",".join(head)[:300])
-    return sorted(out)
+            best = sorted(out.items())
+    if len(best) < 600:
+        raise RuntimeError(f"table not recognised ({len(best)} months); first rows: " + json.dumps(heads)[:600])
+    return best
 
 
 # ------------------------------------------------------------------ putting series on the market's trading days
