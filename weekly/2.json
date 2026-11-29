@@ -1,8 +1,8 @@
 {
  "n": 2,
- "date": "2026-11-27",
+ "date": "2026-11-30",
  "snapshot": {
-  "record": "records/us/2026/2026-11-26T1503Z.json",
+  "record": "records/us/2026/2026-11-27.json",
   "state": "Watch",
   "state_index": 2,
   "score": 33,
@@ -69,7 +69,7 @@
    ]
   },
   "checks": {
-   "as_of": "2026-11-27",
+   "as_of": "2026-11-28",
    "measures": 24,
    "met": 0,
    "checked": 7,
@@ -90,19 +90,20 @@
   }
  },
  "en": {
-  "title": "Inflation is at 3.8%. Five-year bonds price in 2.13%.",
-  "desc": "AFMX Weekly No. 2: Watch at 33, inflation against what bond prices show, what the jobs report can and cannot change, and the dates ahead.",
+  "title": "Inflation is at 3.8%. Five-year bonds price in 2.16%.",
+  "desc": "AFMX Weekly No. 2: Watch at 33, inflation against what bond prices show, what we corrected on our own cards, and the dates ahead.",
   "lead": "AFMX tracks what is still unresolved after the headlines move on.",
   "score_p": "Since 2007 the score has been between 30 and 39 on 487 trading days. This is how far the market was down at its lowest close in the three months after those days.",
   "score_note": "These are counts from the past, not a forecast. The first public check against what actually followed comes after the record has run for 12 months.",
-  "score_more": "The score counts five measures, each from 0 to 3 cells. Five of 15 cells are filled, which gives 33. No measure has moved since No. 1. The latest VIX close in the record is 26.36 on November 24. US markets were closed on November 26.",
-  "cards_p": "All 12 cards are open. None got worse, eased or was resolved since No. 1. One card gained a confirmed fact.",
+  "score_more": "The score counts five measures, each from 0 to 3 cells. Five of 15 cells are filled, which gives 33. No measure has changed cells since No. 1. The latest VIX reading in the record is 26.8, dated November 26.",
+  "cards_p": "All 12 cards are open. None got worse, eased or was resolved since No. 1. This week we read the cards again at their sources and corrected what did not hold up.",
   "relief": [
    {
     "h": "Volatility fell.",
-    "p": "VIX went from 35.89 on November 20 to 26.36 on November 24. The measure it did not move: VIX below 20 for 20 trading days in a row. That count stands at 0 of 20.",
+    "p": "VIX was 35.89 on November 20 and 26.8 at the latest reading. The measure it did not move: VIX below 20 for 20 trading days in a row. That count stands at 0 of 20.",
     "more": [
-     "This measure sits on the AI buildout card. The card also needs at least 2 of 5 large AI spenders to keep or raise their spending plans in a quarterly report. None of the five has reported since the card opened, so that stands at 0 of 2.",
+     "This measure sits on the AI buildout card. The card also needs the Nasdaq Composite above 25,466.19, its close on November 11, for 20 trading days in a row. It closed at 24,129.50 on November 27, which is 5.2% below.",
+     "And it needs at least 2 of 5 large AI spenders to keep or raise their spending plans in a quarterly report. None of the five has reported since the card opened, so that stands at 0 of 2.",
      "Prices still show this risk: the volatility measure is at 2 of 3 cells."
     ],
     "src": [
@@ -141,18 +142,34 @@
    },
    {
     "h": "What bond prices show.",
-    "p": "The 2-year Treasury yield was 0.63 points above the top of the Fed's range on November 24. Above zero means bond prices show rate rises ahead. The inflation priced into 5-year Treasuries was 2.13% on November 25, in the lowest tenth of its last five years. Short-term rate risk shows in prices. Lasting inflation does not.",
+    "p": "The 2-year Treasury yield was 0.61 points above the top of the Fed's range on November 25. Above zero means bond prices show rate rises ahead. The inflation priced into 5-year Treasuries was 2.16% on November 27, lower than about nine-tenths of its readings over the last five years. Short-term rate risk shows in prices. Lasting inflation does not.",
     "src": [
      "Method and sources",
      "https://github.com/ksjaj-hub/risk-ledger/blob/main/market/README.md"
     ]
    },
    {
-    "h": "Price checks now run by themselves.",
-    "p": "The check of each card against market prices now runs three times each weekday. Every reading shows the date it is for.",
+    "h": "Correction to No. 1.",
+    "p": "No. 1 said Dell beat forecasts on November 24 and its shares fell about 7% the next day. We could not confirm the share move at a source we accept, and read the results only as a repost. The card now lists both as unconfirmed.",
     "src": [
-     "When it runs",
-     "https://github.com/ksjaj-hub/risk-ledger/blob/main/market/README.md"
+     "The card",
+     "https://github.com/ksjaj-hub/risk-ledger/blob/main/events/2026-ai-buildout-financing.json"
+    ]
+   },
+   {
+    "h": "One condition was replaced, and we say so.",
+    "p": "The private credit card was counted from a Fitch default rate that we could not read at Fitch. It is now counted from loans not paying interest at Ares Capital and Blue Owl Capital Corporation, from their SEC filings: 2.4% and 2.9% on September 30. Resolved needs 1.8% or less at both for two quarters. Worsened is 3.5% or more at either. The first wording stays on the card and is still scored.",
+    "src": [
+     "The card",
+     "https://github.com/ksjaj-hub/risk-ledger/blob/main/events/2026-us-private-credit-defaults.json"
+    ]
+   },
+   {
+    "h": "Every card now carries odds and a deadline.",
+    "p": "They are scored in public when the deadline passes. The first to settle is government funding on December 12: we wrote 70% resolved and 12% worsened on November 27.",
+    "src": [
+     "How the odds are scored",
+     "https://github.com/ksjaj-hub/risk-ledger/blob/main/forecasts/README.md"
     ]
    }
   ],
@@ -174,7 +191,7 @@
     "h": "US jobs report for November",
     "more": [
      "On the Fed card: no condition is counted from the jobs report. A strong or a weak number cannot resolve the card or make it worse by itself.",
-     "What it can move is the price check. The 2-year yield stood 0.63 points above the top of the Fed's range on November 24. While that stays above zero, bond prices show rate rises ahead.",
+     "What it can move is the price check. The 2-year yield stood 0.61 points above the top of the Fed's range on November 25. While that stays above zero, bond prices show rate rises ahead.",
      "Official yields are published on the next business day, so the first reading that includes the response to the report appears on Monday, December 7 (US time).",
      "Similar past events: in the six months after the Fed began raising rates in 1994, the largest fall in the US stock market was 8.4%, on trading day 97. In 2022 it was 16.6%, on trading day 64. An ordinary six months since 1990: 3.8%. Two cases are not a pattern."
     ]
@@ -206,7 +223,8 @@
     "h": "US government funding expires",
     "more": [
      "Resolved only by a signed law that funds the government for at least 30 days beyond December 11. The count is 0 of 1.",
-     "A stopgap of under 30 days moves the date. The risk stays open."
+     "A stopgap of under 30 days moves the date. The risk stays open.",
+     "Our odds, written on November 27: 70% resolved by December 12, 12% worsened. They are scored in public whichever way it goes."
     ]
    },
    {
@@ -244,22 +262,23 @@
     "https://www.govinfo.gov/content/pkg/PLAW-119publ103/html/PLAW-119publ103.htm"
    ]
   ],
-  "about": "AFMX describes risk conditions using a published rule, now at <a href=\"https://github.com/ksjaj-hub/risk-ledger/blob/main/rules/v3.md\">version 3</a> with five steps. The conditions on each card were written before the outcomes were known, and the record cannot be edited afterwards. Each card now also shows how its conditions are counted in numbers, the case against our reading, similar past events and whether market prices show the risk. Nothing here is advice to buy or sell anything."
+  "about": "AFMX describes risk conditions using a published rule, now at <a href=\"https://github.com/ksjaj-hub/risk-ledger/blob/main/rules/v3.md\">version 3</a> with five steps. The conditions on each card were written before the outcomes were known, and the record cannot be edited afterwards. Each card now also shows how its conditions are counted in numbers, the case against our reading, similar past events, whether market prices show the risk, and odds with a deadline that are scored in public. Nothing here is advice to buy or sell anything."
  },
  "ko": {
-  "title": "물가는 3.8%. 5년 국채에 반영된 물가는 2.13%.",
-  "desc": "AFMX 주간 글 2호: 주의 33점, 물가 수치와 채권 가격이 보여 주는 것, 고용보고서가 바꿀 수 있는 것과 없는 것, 다가오는 날짜.",
+  "title": "물가는 3.8%. 5년 국채에 반영된 물가는 2.16%.",
+  "desc": "AFMX 주간 글 2호: 주의 33점, 물가 수치와 채권 가격이 보여 주는 것, 저희 카드에서 바로잡은 것, 다가오는 날짜.",
   "lead": "AFMX는 뉴스가 지나간 뒤에도 해결되지 않고 남아 있는 것을 추적합니다.",
   "score_p": "2007년 이후 점수가 30~39점이던 날은 487거래일입니다. 아래는 그날들 뒤 석 달 동안, 가장 낮게 마감한 날에 시장이 얼마나 내려가 있었는지를 센 것입니다.",
   "score_note": "과거에 있었던 횟수이며 예측이 아닙니다. 실제와 맞았는지는 기록이 12개월 쌓인 뒤 처음 공개 점검합니다.",
-  "score_more": "점수는 지표 다섯 개를 각각 0~3칸으로 셉니다. 15칸 중 5칸이 차서 33점입니다. 1호 뒤로 움직인 지표는 없습니다. 기록에 있는 가장 최근 VIX 종가는 11월 24일의 26.36입니다. 11월 26일은 미국 시장이 쉬었습니다.",
-  "cards_p": "카드 12건이 모두 열려 있습니다. 1호 뒤로 나빠지거나 풀린 것은 없습니다. 카드 한 건에 확인된 사실이 하나 늘었습니다.",
+  "score_more": "점수는 지표 다섯 개를 각각 0~3칸으로 셉니다. 15칸 중 5칸이 차서 33점입니다. 1호 뒤로 칸 수가 바뀐 지표는 없습니다. 기록에 있는 가장 최근 VIX 값은 11월 26일 자 26.8입니다.",
+  "cards_p": "카드 12건이 모두 열려 있습니다. 1호 뒤로 나빠지거나 풀린 것은 없습니다. 이번 주에는 카드를 출처에서 다시 읽고, 확인되지 않는 것을 바로잡았습니다.",
   "relief": [
    {
     "h": "변동성이 내렸습니다.",
-    "p": "VIX가 11월 20일 35.89에서 11월 24일 26.36이 됐습니다. 움직이지 않은 기준: VIX가 20 아래인 날이 20거래일 연속. 지금은 20일 중 0일입니다.",
+    "p": "VIX는 11월 20일 35.89였고 가장 최근 값은 26.8입니다. 움직이지 않은 기준: VIX가 20 아래인 날이 20거래일 연속. 지금은 20일 중 0일입니다.",
     "more": [
-     "이 기준은 AI 설비 투자 카드에 있습니다. 이 카드는 AI 설비 투자가 큰 다섯 회사 중 2곳 이상이 분기 보고에서 투자 계획을 유지하거나 올리는 것도 요구합니다. 카드를 연 뒤 다섯 회사의 분기 보고가 아직 없어 2곳 중 0곳입니다.",
+     "이 기준은 AI 설비 투자 카드에 있습니다. 이 카드는 나스닥 종합지수가 11월 11일 종가인 25,466.19보다 높게 20거래일 연속 마감하는 것도 요구합니다. 11월 27일 종가는 24,129.50으로 5.2% 아래입니다.",
+     "AI 설비 투자가 큰 다섯 회사 중 2곳 이상이 분기 보고에서 투자 계획을 유지하거나 올리는 것도 필요합니다. 카드를 연 뒤 다섯 회사의 분기 보고가 아직 없어 2곳 중 0곳입니다.",
      "이 리스크는 여전히 가격에 보입니다. 변동성 지표가 3칸 중 2칸입니다."
     ],
     "src": [
@@ -298,18 +317,34 @@
    },
    {
     "h": "채권 가격이 보여 주는 것.",
-    "p": "11월 24일 2년 국채 금리는 연준 목표 범위 상단보다 0.63%포인트 높았습니다. 0보다 크면 채권 가격에 금리 인상이 보인다는 뜻입니다. 5년 국채에 반영된 기대 물가는 11월 25일 2.13%로, 최근 5년 중 하위 10% 안입니다. 가까운 금리 인상 리스크는 가격에 보이고, 물가가 오래 높을 것이라는 리스크는 보이지 않습니다.",
+    "p": "11월 25일 2년 국채 금리는 연준 목표 범위 상단보다 0.61%포인트 높았습니다. 0보다 크면 채권 가격에 금리 인상이 보인다는 뜻입니다. 5년 국채에 반영된 기대 물가는 11월 27일 2.16%로, 최근 5년 값의 약 90%보다 낮습니다. 가까운 금리 인상 리스크는 가격에 보이고, 물가가 오래 높을 것이라는 리스크는 보이지 않습니다.",
     "src": [
      "방법과 출처",
      "https://github.com/ksjaj-hub/risk-ledger/blob/main/market/README.md"
     ]
    },
    {
-    "h": "가격 대조가 자동으로 돕니다.",
-    "p": "카드와 시장 가격을 맞춰 보는 일을 이제 평일 하루 세 번 자동으로 합니다. 값마다 어느 날짜의 값인지 표시합니다.",
+    "h": "1호 정정.",
+    "p": "1호에 델이 11월 24일 예상보다 좋은 실적을 냈고 다음 날 주가가 약 7% 떨어졌다고 적었습니다. 주가 움직임은 저희가 인정하는 출처에서 확인하지 못했고, 실적은 옮겨 실은 글로만 읽었습니다. 카드에서는 둘 다 미확인으로 옮겼습니다.",
     "src": [
-     "실행 시각",
-     "https://github.com/ksjaj-hub/risk-ledger/blob/main/market/README.md"
+     "해당 카드",
+     "https://github.com/ksjaj-hub/risk-ledger/blob/main/events/2026-ai-buildout-financing.json"
+    ]
+   },
+   {
+    "h": "조건 하나를 바꿨고, 바꿨다고 적습니다.",
+    "p": "사모대출 카드는 피치의 부도율로 세기로 했는데, 그 수치를 피치에서 직접 읽지 못했습니다. 이제 에어리스 캐피털과 블루아울 캐피털 코퍼레이션의 SEC 공시에 나오는 이자 못 받는 대출 비율로 셉니다. 9월 30일 기준 2.4%와 2.9%입니다. 해소는 두 회사 모두 1.8% 이하가 두 분기 연속, 악화는 어느 한 곳이 3.5% 이상입니다. 처음 문구는 카드에 그대로 남아 있고 채점도 계속합니다.",
+    "src": [
+     "해당 카드",
+     "https://github.com/ksjaj-hub/risk-ledger/blob/main/events/2026-us-private-credit-defaults.json"
+    ]
+   },
+   {
+    "h": "모든 카드에 확률과 기한이 붙었습니다.",
+    "p": "기한이 지나면 공개 채점합니다. 가장 먼저 결과가 나오는 것은 12월 12일 정부 예산입니다. 11월 27일에 해소 70%, 악화 12%로 적어 두었습니다.",
+    "src": [
+     "채점 방법",
+     "https://github.com/ksjaj-hub/risk-ledger/blob/main/forecasts/README.md"
     ]
    }
   ],
@@ -331,7 +366,7 @@
     "h": "미국 11월 고용보고서",
     "more": [
      "연준 카드: 고용보고서로 세는 조건은 없습니다. 수치가 강하든 약하든 그것만으로 카드가 해소되거나 나빠지지 않습니다.",
-     "바뀔 수 있는 것은 가격 대조입니다. 11월 24일 2년 국채 금리는 연준 목표 범위 상단보다 0.63%포인트 높았습니다. 이 값이 0보다 큰 동안은 채권 가격에 금리 인상이 보입니다.",
+     "바뀔 수 있는 것은 가격 대조입니다. 11월 25일 2년 국채 금리는 연준 목표 범위 상단보다 0.61%포인트 높았습니다. 이 값이 0보다 큰 동안은 채권 가격에 금리 인상이 보입니다.",
      "공식 금리 자료는 다음 영업일에 나오므로, 고용보고서 뒤의 반응이 담긴 첫 값은 미국 시간 12월 7일(월)에 나옵니다.",
      "과거 비슷한 사건: 1994년 연준이 금리를 올리기 시작한 뒤 여섯 달 동안 미국 주식시장이 가장 크게 내려간 것은 97거래일째의 8.4%였습니다. 2022년에는 64거래일째의 16.6%였습니다. 1990년 이후 평범한 여섯 달은 3.8%입니다. 두 사례만으로 패턴이라고 할 수는 없습니다."
     ]
@@ -363,7 +398,8 @@
     "h": "미국 정부 예산 만료",
     "more": [
      "12월 11일 뒤로 30일 이상 예산을 대는 법이 서명돼야만 해소입니다. 지금은 1건 중 0건입니다.",
-     "30일 미만의 임시 예산은 날짜만 옮깁니다. 리스크는 그대로 열려 있습니다."
+     "30일 미만의 임시 예산은 날짜만 옮깁니다. 리스크는 그대로 열려 있습니다.",
+     "11월 27일에 적어 둔 저희 확률: 12월 12일까지 해소 70%, 악화 12%. 어느 쪽으로 끝나든 공개 채점합니다."
     ]
    },
    {
@@ -401,6 +437,6 @@
     "https://www.govinfo.gov/content/pkg/PLAW-119publ103/html/PLAW-119publ103.htm"
    ]
   ],
-  "about": "AFMX는 공개된 규칙으로 리스크 상태를 설명합니다. 규칙은 지금 5단계인 <a href=\"https://github.com/ksjaj-hub/risk-ledger/blob/main/rules/v3.ko.md\">3판</a>입니다. 카드의 조건은 결과를 알기 전에 적었고, 기록은 나중에 고칠 수 없습니다. 이제 카드마다 조건을 숫자로 세는 방법, 저희 해석에 대한 반론, 과거 비슷한 사건, 리스크가 시장 가격에 보이는지도 함께 보여 줍니다. 무엇을 사거나 팔라는 조언이 아닙니다."
+  "about": "AFMX는 공개된 규칙으로 리스크 상태를 설명합니다. 규칙은 지금 5단계인 <a href=\"https://github.com/ksjaj-hub/risk-ledger/blob/main/rules/v3.ko.md\">3판</a>입니다. 카드의 조건은 결과를 알기 전에 적었고, 기록은 나중에 고칠 수 없습니다. 이제 카드마다 조건을 숫자로 세는 방법, 저희 해석에 대한 반론, 과거 비슷한 사건, 리스크가 시장 가격에 보이는지, 공개 채점하는 확률과 기한도 함께 보여 줍니다. 무엇을 사거나 팔라는 조언이 아닙니다."
  }
 }

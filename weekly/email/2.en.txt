@@ -1,20 +1,22 @@
-AFMX Weekly No. 2: Inflation is at 3.8%. Five-year bonds price in 2.13%.
+AFMX Weekly No. 2: Inflation is at 3.8%. Five-year bonds price in 2.16%.
 
-AFMX Weekly · No. 2 · November 27, 2026
+AFMX Weekly · No. 2 · November 30, 2026
 Watch · 33 out of 100
 
-Inflation is at 3.8%. Five-year bonds price in 2.13%.
+Inflation is at 3.8%. Five-year bonds price in 2.16%.
 
-All 12 cards are open. None got worse, eased or was resolved since No. 1. One card gained a confirmed fact.
+All 12 cards are open. None got worse, eased or was resolved since No. 1. This week we read the cards again at their sources and corrected what did not hold up.
 
 GOOD NEWS THAT LEFT THE RISK IN PLACE
-- Volatility fell. VIX went from 35.89 on November 20 to 26.36 on November 24. The measure it did not move: VIX below 20 for 20 trading days in a row. That count stands at 0 of 20.
+- Volatility fell. VIX was 35.89 on November 20 and 26.8 at the latest reading. The measure it did not move: VIX below 20 for 20 trading days in a row. That count stands at 0 of 20.
 - Nvidia's CEO returned on November 23. The measure it did not move: the next quarterly or annual report filed on time, with no late-filing notice and no notice that earlier statements cannot be relied on. No report has been filed since the card opened.
 
 NEW FACTS THIS WEEK
 - Inflation, now on the Fed card. The PCE price index rose 3.8% in the year to October and 0.3% on the month. Excluding food and energy it rose 3.3%. September was 3.6%. The card's conditions count consumer prices (CPI), so this figure does not change the count. https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026
-- What bond prices show. The 2-year Treasury yield was 0.63 points above the top of the Fed's range on November 24. Above zero means bond prices show rate rises ahead. The inflation priced into 5-year Treasuries was 2.13% on November 25, in the lowest tenth of its last five years. Short-term rate risk shows in prices. Lasting inflation does not. https://github.com/ksjaj-hub/risk-ledger/blob/main/market/README.md
-- Price checks now run by themselves. The check of each card against market prices now runs three times each weekday. Every reading shows the date it is for. https://github.com/ksjaj-hub/risk-ledger/blob/main/market/README.md
+- What bond prices show. The 2-year Treasury yield was 0.61 points above the top of the Fed's range on November 25. Above zero means bond prices show rate rises ahead. The inflation priced into 5-year Treasuries was 2.16% on November 27, lower than about nine-tenths of its readings over the last five years. Short-term rate risk shows in prices. Lasting inflation does not. https://github.com/ksjaj-hub/risk-ledger/blob/main/market/README.md
+- Correction to No. 1. No. 1 said Dell beat forecasts on November 24 and its shares fell about 7% the next day. We could not confirm the share move at a source we accept, and read the results only as a repost. The card now lists both as unconfirmed. https://github.com/ksjaj-hub/risk-ledger/blob/main/events/2026-ai-buildout-financing.json
+- One condition was replaced, and we say so. The private credit card was counted from a Fitch default rate that we could not read at Fitch. It is now counted from loans not paying interest at Ares Capital and Blue Owl Capital Corporation, from their SEC filings: 2.4% and 2.9% on September 30. Resolved needs 1.8% or less at both for two quarters. Worsened is 3.5% or more at either. The first wording stays on the card and is still scored. https://github.com/ksjaj-hub/risk-ledger/blob/main/events/2026-us-private-credit-defaults.json
+- Every card now carries odds and a deadline. They are scored in public when the deadline passes. The first to settle is government funding on December 12: we wrote 70% resolved and 12% worsened on November 27. https://github.com/ksjaj-hub/risk-ledger/blob/main/forecasts/README.md
 
 DATES AHEAD
 - Tue, Dec 1 10:00 a.m. ET: US job openings for October
