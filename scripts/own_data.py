@@ -195,21 +195,26 @@ def shiller_cape():
 
 
 @memo
-def bis_dsr_us():
+def bis_dsr_all():
+    """BIS debt service ratios, private non-financial sector. -> {country code: [(quarter start, percent)]}"""
     z = zipfile.ZipFile(io.BytesIO(http("https://data.bis.org/static/bulk/WS_DSR_csv_flat.zip")))
     rd = csv.DictReader(io.StringIO(z.read(z.namelist()[0]).decode("utf-8-sig")))
     key = lambda row, w: next((v for k, v in row.items() if k and w in k.upper()), "")
-    out = []
+    out = {}
     for row in rd:
-        if key(row, "BORROWERS_CTY").startswith("US") and key(row, "DSR_BORROWERS").startswith("P"):
+        if key(row, "DSR_BORROWERS").startswith("P"):
             t, v = key(row, "TIME_PERIOD"), key(row, "OBS_VALUE")
             try:
-                out.append((f"{t[:4]}-{3 * int(t[-1]) - 2:02d}-01", float(v)))
+                out.setdefault(key(row, "BORROWERS_CTY")[:2], []).append((f"{t[:4]}-{3 * int(t[-1]) - 2:02d}-01", float(v)))
             except ValueError:
                 continue
     if not out:
-        raise RuntimeError("no US private non-financial rows; columns: " + ",".join(list(rd.fieldnames or [])[:12]))
-    return sorted(out)
+        raise RuntimeError("no private non-financial rows; columns: " + ",".join(list(rd.fieldnames or [])[:12]))
+    return {k: sorted(v) for k, v in out.items()}
+
+
+def bis_dsr_us():
+    return bis_dsr_all()["US"]
 
 
 @memo
