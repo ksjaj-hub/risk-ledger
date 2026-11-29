@@ -1786,12 +1786,40 @@ null,
 "base_fall": -3.8
 },
 "market": {
-"as_of": "2026-11-28",
-"at": "03:53",
-"theme": {},
+"as_of": "2026-11-29",
+"at": "16:41",
+"theme": {
+"order": [
+"2027-us-debt-limit",
+"2026-us-private-credit-defaults",
+"2026-fed-rate-hikes",
+"2026-ai-buildout-financing",
+"2026-us-iran-war-oil",
+"2026-japan-boj-tightening-yen",
+"2026-china-domestic-demand-property"
+],
+"main": "2027-us-debt-limit",
+"bar": 80,
+"since": "2026-11-29"
+},
 "cards": {
 "2026-us-iran-war-oil": {
-"verdict": "does_not_show"
+"verdict": "does_not_show",
+"wk": 60,
+"wtop": {
+"en": "Inflation priced into 5-year Treasuries",
+"ko": "5년 국채에 반영된 기대 물가",
+"unit": "pct",
+"value": 2.16,
+"as_of": "2026-11-27",
+"percentile_5y": 10,
+"shows": false,
+"rule": "high_in_5y",
+"week_rank": 60,
+"week_dir": "down",
+"week_from": "2026-11-19",
+"week_to": "2026-11-27"
+}
 },
 "2026-fed-rate-hikes": {
 "verdict": "shows",
@@ -1803,7 +1831,26 @@ null,
 "as_of": "2026-11-25",
 "percentile_5y": 80,
 "shows": true,
-"rule": "above_zero"
+"rule": "above_zero",
+"week_rank": 81,
+"week_dir": "down",
+"week_from": "2026-11-18",
+"week_to": "2026-11-25"
+},
+"wk": 81,
+"wtop": {
+"en": "2-year Treasury yield minus the top of the Fed's target range",
+"ko": "2년 국채 금리에서 연준 목표 범위 상단을 뺀 값",
+"unit": "pt",
+"value": 0.61,
+"as_of": "2026-11-25",
+"percentile_5y": 80,
+"shows": true,
+"rule": "above_zero",
+"week_rank": 81,
+"week_dir": "down",
+"week_from": "2026-11-18",
+"week_to": "2026-11-25"
 }
 },
 "2026-japan-boj-tightening-yen": {
@@ -1816,17 +1863,79 @@ null,
 "as_of": "2026-11-20",
 "percentile_5y": 90,
 "shows": true,
-"rule": "high_in_5y"
+"rule": "high_in_5y",
+"week_rank": 50,
+"week_dir": "down",
+"week_from": "2026-11-13",
+"week_to": "2026-11-20"
+},
+"wk": 50,
+"wtop": {
+"en": "Yen per dollar",
+"ko": "달러당 엔화",
+"unit": "yen",
+"value": 158.76,
+"as_of": "2026-11-20",
+"percentile_5y": 90,
+"shows": true,
+"rule": "high_in_5y",
+"week_rank": 50,
+"week_dir": "down",
+"week_from": "2026-11-13",
+"week_to": "2026-11-20"
 }
 },
 "2026-china-domestic-demand-property": {
-"verdict": "does_not_show"
+"verdict": "does_not_show",
+"wk": 23,
+"wtop": {
+"en": "Yuan per dollar",
+"ko": "달러당 위안화",
+"unit": "yuan",
+"value": 6.68,
+"as_of": "2026-11-20",
+"percentile_5y": 12,
+"shows": false,
+"rule": "high_in_5y",
+"week_rank": 23,
+"week_dir": "up",
+"week_from": "2026-11-13",
+"week_to": "2026-11-20"
+}
 },
 "2027-us-debt-limit": {
-"verdict": "does_not_show"
+"verdict": "does_not_show",
+"wk": 94,
+"wtop": {
+"en": "1-month Treasury yield minus 3-month",
+"ko": "1개월 국채 금리에서 3개월 금리를 뺀 값",
+"unit": "pt",
+"value": -0.07,
+"as_of": "2026-11-25",
+"percentile_5y": 40,
+"shows": false,
+"rule": "high_in_5y",
+"week_rank": 94,
+"week_dir": "up",
+"week_from": "2026-11-18",
+"week_to": "2026-11-25"
+}
 },
 "2026-us-private-credit-defaults": {
-"verdict": "does_not_show"
+"verdict": "does_not_show",
+"wk": 92,
+"wtop": {
+"en": "High-yield bond spread (AFMX record)",
+"ko": "하이일드 채권 스프레드 (AFMX 기록)",
+"as_of": "2026-11-26",
+"steps": 1,
+"shows": false,
+"rule": "ledger_step_2",
+"week_rank": 92,
+"week_dir": "up",
+"week_from": "2026-11-19",
+"week_to": "2026-11-26"
+}
 },
 "2026-ai-buildout-financing": {
 "verdict": "shows",
@@ -1837,7 +1946,24 @@ null,
 "as_of": "2026-11-26",
 "steps": 2,
 "shows": true,
-"rule": "ledger_step_2"
+"rule": "ledger_step_2",
+"week_rank": 57,
+"week_dir": "down",
+"week_from": "2026-11-19",
+"week_to": "2026-11-26"
+},
+"wk": 65,
+"wtop": {
+"en": "S&P 500 fall from its one-year high (AFMX record)",
+"ko": "S&P 500의 1년 고점 대비 하락 (AFMX 기록)",
+"as_of": "2026-11-25",
+"steps": 1,
+"shows": false,
+"rule": "ledger_step_2",
+"week_rank": 65,
+"week_dir": "up",
+"week_from": "2026-11-18",
+"week_to": "2026-11-25"
 }
 },
 "2026-eurozone-inflation-ecb": {
@@ -2193,15 +2319,15 @@ null,
 }
 },
 "v": {
-"cards/2026-ai-buildout-financing.json": "772649",
+"cards/2026-ai-buildout-financing.json": "28cd95",
 "cards/2026-ai-buildout-financing.ko.json": "09ea41",
-"cards/2026-china-domestic-demand-property.json": "11b77c",
+"cards/2026-china-domestic-demand-property.json": "cb1bf5",
 "cards/2026-china-domestic-demand-property.ko.json": "3cef96",
 "cards/2026-eurozone-inflation-ecb.json": "aedee7",
 "cards/2026-eurozone-inflation-ecb.ko.json": "4b06c9",
-"cards/2026-fed-rate-hikes.json": "b0f593",
+"cards/2026-fed-rate-hikes.json": "189a47",
 "cards/2026-fed-rate-hikes.ko.json": "ba212b",
-"cards/2026-japan-boj-tightening-yen.json": "090857",
+"cards/2026-japan-boj-tightening-yen.json": "ac1797",
 "cards/2026-japan-boj-tightening-yen.ko.json": "b40eb7",
 "cards/2026-nvidia-sec-and-leadership.json": "481fa6",
 "cards/2026-nvidia-sec-and-leadership.ko.json": "9eabca",
@@ -2211,11 +2337,11 @@ null,
 "cards/2026-us-appropriations-lapse.ko.json": "2f4401",
 "cards/2026-us-excess-capacity-tariffs.json": "76f34f",
 "cards/2026-us-excess-capacity-tariffs.ko.json": "ff1b60",
-"cards/2026-us-iran-war-oil.json": "71b1de",
+"cards/2026-us-iran-war-oil.json": "63e01f",
 "cards/2026-us-iran-war-oil.ko.json": "28bbe1",
-"cards/2026-us-private-credit-defaults.json": "eb0745",
+"cards/2026-us-private-credit-defaults.json": "575e99",
 "cards/2026-us-private-credit-defaults.ko.json": "676711",
-"cards/2027-us-debt-limit.json": "39bd21",
+"cards/2027-us-debt-limit.json": "c5115d",
 "cards/2027-us-debt-limit.ko.json": "39505e",
 "ko.json": "d602f0",
 "tabs/method.en.json": "e5ba57",

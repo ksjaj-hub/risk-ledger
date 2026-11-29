@@ -950,7 +950,7 @@
 "market": {
 "verdict": "does_not_show",
 "none": null,
-"week_rank": null,
+"week_rank": 60,
 "readings": [
 {
 "en": "Brent crude, spot",
@@ -960,7 +960,11 @@
 "as_of": "2026-11-24",
 "percentile_5y": 73,
 "shows": false,
-"rule": "high_in_5y"
+"rule": "high_in_5y",
+"week_rank": 23,
+"week_dir": "down",
+"week_from": "2026-11-17",
+"week_to": "2026-11-24"
 },
 {
 "en": "Inflation priced into 5-year Treasuries",
@@ -970,7 +974,11 @@
 "as_of": "2026-11-27",
 "percentile_5y": 10,
 "shows": false,
-"rule": "high_in_5y"
+"rule": "high_in_5y",
+"week_rank": 60,
+"week_dir": "down",
+"week_from": "2026-11-19",
+"week_to": "2026-11-27"
 }
 ]
 },

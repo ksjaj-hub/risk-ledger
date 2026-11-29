@@ -172,7 +172,7 @@
 "market": {
 "verdict": "does_not_show",
 "none": null,
-"week_rank": null,
+"week_rank": 23,
 "readings": [
 {
 "en": "Yuan per dollar",
@@ -182,7 +182,11 @@
 "as_of": "2026-11-20",
 "percentile_5y": 12,
 "shows": false,
-"rule": "high_in_5y"
+"rule": "high_in_5y",
+"week_rank": 23,
+"week_dir": "up",
+"week_from": "2026-11-13",
+"week_to": "2026-11-20"
 }
 ]
 },

@@ -224,7 +224,7 @@
 "market": {
 "verdict": "does_not_show",
 "none": null,
-"week_rank": null,
+"week_rank": 92,
 "readings": [
 {
 "en": "High-yield bond spread (AFMX record)",
@@ -232,7 +232,11 @@
 "as_of": "2026-11-26",
 "steps": 1,
 "shows": false,
-"rule": "ledger_step_2"
+"rule": "ledger_step_2",
+"week_rank": 92,
+"week_dir": "up",
+"week_from": "2026-11-19",
+"week_to": "2026-11-26"
 }
 ]
 },

@@ -206,7 +206,7 @@
 "market": {
 "verdict": "shows",
 "none": null,
-"week_rank": null,
+"week_rank": 65,
 "readings": [
 {
 "en": "Equity volatility, VIX (AFMX record)",
@@ -215,7 +215,11 @@
 "as_of": "2026-11-26",
 "steps": 2,
 "shows": true,
-"rule": "ledger_step_2"
+"rule": "ledger_step_2",
+"week_rank": 57,
+"week_dir": "down",
+"week_from": "2026-11-19",
+"week_to": "2026-11-26"
 },
 {
 "en": "S&P 500 fall from its one-year high (AFMX record)",
@@ -223,7 +227,11 @@
 "as_of": "2026-11-25",
 "steps": 1,
 "shows": false,
-"rule": "ledger_step_2"
+"rule": "ledger_step_2",
+"week_rank": 65,
+"week_dir": "up",
+"week_from": "2026-11-18",
+"week_to": "2026-11-25"
 }
 ]
 },

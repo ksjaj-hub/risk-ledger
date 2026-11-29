@@ -184,7 +184,7 @@
 "market": {
 "verdict": "does_not_show",
 "none": null,
-"week_rank": null,
+"week_rank": 94,
 "readings": [
 {
 "en": "1-month Treasury yield minus 3-month",
@@ -194,7 +194,11 @@
 "as_of": "2026-11-25",
 "percentile_5y": 40,
 "shows": false,
-"rule": "high_in_5y"
+"rule": "high_in_5y",
+"week_rank": 94,
+"week_dir": "up",
+"week_from": "2026-11-18",
+"week_to": "2026-11-25"
 }
 ]
 },

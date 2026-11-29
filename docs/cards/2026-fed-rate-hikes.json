@@ -201,7 +201,7 @@
 "market": {
 "verdict": "shows",
 "none": null,
-"week_rank": null,
+"week_rank": 81,
 "readings": [
 {
 "en": "2-year Treasury yield minus the top of the Fed's target range",
@@ -211,7 +211,11 @@
 "as_of": "2026-11-25",
 "percentile_5y": 80,
 "shows": true,
-"rule": "above_zero"
+"rule": "above_zero",
+"week_rank": 81,
+"week_dir": "down",
+"week_from": "2026-11-18",
+"week_to": "2026-11-25"
 },
 {
 "en": "Inflation priced into 5-year Treasuries",
@@ -221,7 +225,11 @@
 "as_of": "2026-11-27",
 "percentile_5y": 10,
 "shows": false,
-"rule": "high_in_5y"
+"rule": "high_in_5y",
+"week_rank": 60,
+"week_dir": "down",
+"week_from": "2026-11-19",
+"week_to": "2026-11-27"
 }
 ]
 },

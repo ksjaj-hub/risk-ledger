@@ -158,7 +158,7 @@
 "market": {
 "verdict": "shows",
 "none": null,
-"week_rank": null,
+"week_rank": 50,
 "readings": [
 {
 "en": "Yen per dollar",
@@ -168,7 +168,11 @@
 "as_of": "2026-11-20",
 "percentile_5y": 90,
 "shows": true,
-"rule": "high_in_5y"
+"rule": "high_in_5y",
+"week_rank": 50,
+"week_dir": "down",
+"week_from": "2026-11-13",
+"week_to": "2026-11-20"
 }
 ]
 },

@@ -1,14 +1,30 @@
 {
  "meta": {
-  "generated_at_utc": "2026-11-28T03:53:59Z",
-  "config_version": 1,
+  "generated_at_utc": "2026-11-29T16:41:15Z",
+  "config_version": 2,
   "rules": {
    "high_in_5y": "The latest value is in the top fifth of its own last 1,260 observations (about five years).",
    "above_zero": "The latest value is above zero.",
+   "week_rank": "The size of the reading's move over its last five observations, ranked against every five-observation move in its own last 1,260 observations (0 to 100). A card takes the highest rank among its readings. Size only: a move toward less risk counts the same.",
+   "main_theme": "Open cards are ordered by week rank, highest first; ties go to a card that shows in prices. The first card is the week's main theme if its rank is 80 or higher; otherwise there is no main theme that week.",
    "ledger_step_2": "The matching measure in the latest AFMX record is at 2 of 3 steps or higher."
   },
   "warning": "A reading aid. Whether a price is high says nothing about what it will do next. Not a forecast and not a recommendation.",
   "sources": "FRED, Federal Reserve Bank of St. Louis. This product uses the FRED API but is not endorsed or certified by the Federal Reserve Bank of St. Louis."
+ },
+ "theme": {
+  "order": [
+   "2027-us-debt-limit",
+   "2026-us-private-credit-defaults",
+   "2026-fed-rate-hikes",
+   "2026-ai-buildout-financing",
+   "2026-us-iran-war-oil",
+   "2026-japan-boj-tightening-yen",
+   "2026-china-domestic-demand-property"
+  ],
+  "main": "2027-us-debt-limit",
+  "bar": 80,
+  "since": "2026-11-29"
  },
  "cards": {
   "2026-us-iran-war-oil": {
@@ -27,7 +43,12 @@
      "series": [
       "DCOILBRENTEU"
      ],
-     "shows": false
+     "shows": false,
+     "week_rank": 23,
+     "week_change": -1.14,
+     "week_dir": "down",
+     "week_from": "2026-11-17",
+     "week_to": "2026-11-24"
     },
     {
      "id": "breakeven_5y",
@@ -43,10 +64,16 @@
      "series": [
       "T5YIE"
      ],
-     "shows": false
+     "shows": false,
+     "week_rank": 60,
+     "week_change": -0.06,
+     "week_dir": "down",
+     "week_from": "2026-11-19",
+     "week_to": "2026-11-27"
     }
    ],
-   "verdict": "does_not_show"
+   "verdict": "does_not_show",
+   "week_rank": 60
   },
   "2026-fed-rate-hikes": {
    "readings": [
@@ -65,7 +92,12 @@
       "DGS2",
       "DFEDTARU"
      ],
-     "shows": true
+     "shows": true,
+     "week_rank": 81,
+     "week_change": -0.19,
+     "week_dir": "down",
+     "week_from": "2026-11-18",
+     "week_to": "2026-11-25"
     },
     {
      "id": "breakeven_5y",
@@ -81,10 +113,16 @@
      "series": [
       "T5YIE"
      ],
-     "shows": false
+     "shows": false,
+     "week_rank": 60,
+     "week_change": -0.06,
+     "week_dir": "down",
+     "week_from": "2026-11-19",
+     "week_to": "2026-11-27"
     }
    ],
-   "verdict": "shows"
+   "verdict": "shows",
+   "week_rank": 81
   },
   "2026-japan-boj-tightening-yen": {
    "readings": [
@@ -102,10 +140,16 @@
      "series": [
       "DEXJPUS"
      ],
-     "shows": true
+     "shows": true,
+     "week_rank": 50,
+     "week_change": -1.17,
+     "week_dir": "down",
+     "week_from": "2026-11-13",
+     "week_to": "2026-11-20"
     }
    ],
-   "verdict": "shows"
+   "verdict": "shows",
+   "week_rank": 50
   },
   "2026-china-domestic-demand-property": {
    "readings": [
@@ -123,10 +167,16 @@
      "series": [
       "DEXCHUS"
      ],
-     "shows": false
+     "shows": false,
+     "week_rank": 23,
+     "week_change": 0.01,
+     "week_dir": "up",
+     "week_from": "2026-11-13",
+     "week_to": "2026-11-20"
     }
    ],
-   "verdict": "does_not_show"
+   "verdict": "does_not_show",
+   "week_rank": 23
   },
   "2027-us-debt-limit": {
    "readings": [
@@ -145,10 +195,16 @@
       "DGS1MO",
       "DGS3MO"
      ],
-     "shows": false
+     "shows": false,
+     "week_rank": 94,
+     "week_change": 0.17,
+     "week_dir": "up",
+     "week_from": "2026-11-18",
+     "week_to": "2026-11-25"
     }
    ],
-   "verdict": "does_not_show"
+   "verdict": "does_not_show",
+   "week_rank": 94
   },
   "2026-us-private-credit-defaults": {
    "readings": [
@@ -160,10 +216,15 @@
      "steps": 1,
      "as_of": "2026-11-26",
      "shows": false,
-     "record": "records/us/2026/2026-11-27.json"
+     "record": "records/us/2026/2026-11-27.json",
+     "week_rank": 92,
+     "week_dir": "up",
+     "week_from": "2026-11-19",
+     "week_to": "2026-11-26"
     }
    ],
-   "verdict": "does_not_show"
+   "verdict": "does_not_show",
+   "week_rank": 92
   },
   "2026-ai-buildout-financing": {
    "readings": [
@@ -176,7 +237,11 @@
      "as_of": "2026-11-26",
      "shows": true,
      "record": "records/us/2026/2026-11-27.json",
-     "value": 26.8
+     "value": 26.8,
+     "week_rank": 57,
+     "week_dir": "down",
+     "week_from": "2026-11-19",
+     "week_to": "2026-11-26"
     },
     {
      "id": "equity_drawdown",
@@ -186,10 +251,15 @@
      "steps": 1,
      "as_of": "2026-11-25",
      "shows": false,
-     "record": "records/us/2026/2026-11-27.json"
+     "record": "records/us/2026/2026-11-27.json",
+     "week_rank": 65,
+     "week_dir": "up",
+     "week_from": "2026-11-18",
+     "week_to": "2026-11-25"
     }
    ],
-   "verdict": "shows"
+   "verdict": "shows",
+   "week_rank": 65
   },
   "2026-eurozone-inflation-ecb": {
    "verdict": "not_checked",
