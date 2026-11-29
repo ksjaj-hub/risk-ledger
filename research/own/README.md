@@ -29,6 +29,10 @@ on about 7,100 made-up signals first; the summary is in `criteria_were_tested_fi
 | `results_diagnose.json` | A harder look at the one candidate that passed, run after the holdout; it cannot add a pass |
 | `panel_*.json` | The same for seven candidates across 36 countries |
 | `text_*.json`, `build_text.json`, `results_*_text.json` | Candidates made from FOMC minutes and the Beige Book |
+| `stability_docs.json`, `build_stability.json`, `results_*_stability.json` | Candidate made from Fed, ECB and Bank of Japan stability reports |
+| `filing_tone.csv`, `build_filings.json`, `results_screen_filings.json` | Candidate made from the tone of 10-K and 10-Q text (21,630 filings of 300 companies) |
+| `build_addendum.json`, `results_*_addendum.json` | Household equity share, added after the others were judged |
+| `results_diagnose2.json` | The passing candidate with other windows, more delay and the fast outcome; it cannot add a pass |
 
 ## How it is run
 
@@ -38,9 +42,27 @@ on about 7,100 made-up signals first; the summary is in `criteria_were_tested_fi
     own_run.py build | references | screen | confirm | holdout | diagnose
     own_run.py screen text      (the later batch, same rules, own result files)
     own_panel.py build | noise | screen | confirm | holdout
-    own_text.py probe | build
+    own_text.py probe | build | probe3 | build3
+    own_filings.py fetch | build
+    own_addendum.py build
 
 The holdout stages refuse to run a second time.
+
+## Where it ended (2026-11-29)
+
+64 candidates were judged: 52 on the US market, 7 across 36 countries, 3 from central-bank text, 1 from filing tone, 1 addendum.
+
+| Verdict | Candidates |
+|---|---|
+| Publishable | C12a `red_zone_business` (Greenwood, Hanson, Shleifer, Sorensen 2022): 0.71 (p 0.09), 0.85 (p 0.0005), 0.89 (p 0.026). A published idea on free data, not ours. |
+| Shadow record | X5 `emerging_lag_126`: 0.76 (p 0.0005), 0.68 (p 0.09) |
+| Not confirmed | The other 62. Those that passed two stages and failed the last: C6a (0.49), X1 (0.35), H1 household equity share (0.29). T3 stability reports: 0.87 then 0.71 (p 0.13). |
+
+What weakens the one pass: two falls in the last period; neither part passes alone; its first-stage p was 0.092 and a
+second draw gave 0.114; a two- or four-year window fails the first stage; before 1990 it says nothing about falls within
+three months (0.42); the same idea across 36 countries failed its screen (0.58, p 0.32).
+
+Nothing we built ourselves passed: market-structure measures, SEC filing counts, central-bank text, filing tone.
 
 ## Limits
 
