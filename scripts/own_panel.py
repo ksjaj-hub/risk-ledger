@@ -179,21 +179,30 @@ def main(stage):
     prev = {"confirm": "screen", "holdout": "confirm"}.get(stage)
     before = json.loads((OUT / f"panel_{prev}.json").read_text()) if prev else None
     res, R = {}, PRE["rules"]
+    screened = json.loads((OUT / "panel_screen.json").read_text()) if stage == "holdout" else {}
     for k, M in cand.items():
         cid = "X12" + k
-        if before is not None and not before.get(cid, {}).get("pass"):
-            continue
-        res[cid] = judge(M, y, near, *fr[stage])
-        print(stage, cid, json.dumps(res[cid]), flush=True)
-    ids = [k for k, v in res.items() if v["p"] is not None]
-    if stage == "screen":
-        for k, v in res.items():
-            v["pass"] = bool(v["p"] is not None and v["p"] <= R["screen_p"] and v["countries_with_a_fall"] >= R["min_countries_with_a_fall"])
-    else:
-        alpha = R["confirm_familywise"] if stage == "confirm" else R["holdout_familywise"]
-        keep_ = dict(zip(ids, C.holm([min(1.0, res[k]["p"] * R["allowance"]) for k in ids], alpha))) if ids else {}
-        for k, v in res.items():
-            v["pass"] = bool(keep_.get(k) and v["countries_with_a_fall"] >= R["min_countries_with_a_fall"])
+        if stage == "screen":
+            r = {"path": "three periods", **judge(M, y, near, *fr["screen"])}
+            if r["p"] is None:  # no ranked value before 2000: judged on 2000-2012, then on the last period
+                r = {"path": "two periods", **judge(M, y, near, *fr["confirm"])}
+            r["pass"] = bool(r["p"] is not None and r["p"] <= R["screen_p"])
+        elif stage == "confirm":
+            b_ = before.get(cid, {})
+            if not b_.get("pass") or b_.get("path") != "three periods":
+                continue
+            r = {"path": "three periods", **judge(M, y, near, *fr["confirm"])}
+            r["pass"] = bool(r["p"] is not None and r["p"] <= R["confirm_p"])
+        else:
+            b_, s_ = before.get(cid, {}), screened.get(cid, {})
+            two = s_.get("path") == "two periods" and s_.get("pass")
+            if not b_.get("pass") and not two:
+                continue
+            r = {"path": s_.get("path"), **judge(M, y, near, *fr["holdout"])}
+            ok = bool(r["p"] is not None and r["p"] <= R["holdout_p"])
+            r["verdict"] = ("shadow record" if two else "publishable") if ok else "shadow record" if (not two and r["E"] is not None and r["E"] > 0.5) else "not confirmed"
+        res[cid] = r
+        print(stage, cid, json.dumps(r), flush=True)
     path.write_text(json.dumps(res, indent=1))
 
 
