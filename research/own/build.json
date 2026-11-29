@@ -34,7 +34,7 @@
   "last": "2026-09-30",
   "ranked_days": 25087,
   "missing_inside": 0,
-  "distinct_values": 25896,
+  "distinct_values": 25899,
   "type": "A",
   "covers_holdout": true
  },
@@ -47,7 +47,7 @@
   "last": "2026-09-30",
   "ranked_days": 14793,
   "missing_inside": 0,
-  "distinct_values": 15620,
+  "distinct_values": 15621,
   "type": "A",
   "covers_holdout": true
  },
@@ -428,6 +428,16 @@
   "type": "D",
   "covers_holdout": true
  },
+ "P4": {
+  "name": "naaim_exposure",
+  "ok": false,
+  "error": "RuntimeError: naaim(): RuntimeError  no data file linked on the page; links: "
+ },
+ "P7": {
+  "name": "ipo_heat",
+  "ok": false,
+  "error": "RuntimeError: ritter_ipos(): RuntimeError  table not recognised; first rows: [[\"1\", \"60\", \"13.8\", \"16\", \"see 1975\", \"see 1980\", \"the columns are the month, year, a"
+ },
  "P5": {
   "name": "consumer_sentiment_high",
   "clock": "slow",
@@ -662,30 +672,11 @@
   "type": "D",
   "covers_holdout": true
  },
- "P4": {
-  "name": "naaim_exposure",
-  "ok": false,
-  "error": "file location to be confirmed",
-  "links_on_page": []
- },
  "P6": {
   "name": "baker_wurgler",
   "ok": false,
   "error": "file location to be confirmed",
   "links_on_page": []
- },
- "P7": {
-  "name": "ipo_heat",
-  "ok": false,
-  "error": "file location to be confirmed",
-  "links_on_page": [
-   "https://site.warrington.ufl.edu/ritter/files/2015/06/IPO-Analyst-Data-Online-1993-2009-2011-04-01.xls",
-   "https://site.warrington.ufl.edu/ritter/files/2016/01/IPO-Allocation-2012-08-28.xls",
-   "https://site.warrington.ufl.edu/ritter/files/2016/01/Purged-and-unpurged-Fama-French-1973-2003.xls",
-   "https://site.warrington.ufl.edu/ritter/files/IPO-age.xlsx",
-   "https://site.warrington.ufl.edu/ritter/files/IPOALL.xlsx",
-   "https://site.warrington.ufl.edu/ritter/files/Underwriter-Rank.xls"
-  ]
  },
  "ref_breadth_industries_below_200d": {
   "ok": true,
