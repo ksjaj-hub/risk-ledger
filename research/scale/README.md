@@ -59,3 +59,41 @@ Share of days followed by a 10% fall within 63 trading days, by band of the scor
 - It is not distinguishable from the rank of the VIX alone (correlation 0.86; O1 AUROC since 2007 0.657
   against 0.643, difference -0.043 to +0.071).
 - It moves: median daily change 2 points, 10 points or more on 5.4% of days. v3 is unchanged on 82% of days.
+
+## Round 2: against published indices (2026-11-30)
+
+The owner asked for the design to be checked against peer-reviewed work and the indices that established
+researchers publish. Plan: `preregistration2.json` (written before computing). Script: `scripts/research_scale2.py`.
+Results: `results2.json`. Sample as in v4 round 4: 2007-12-04 to 2026-07-01, 4,672 days. Sources and what was
+taken from each: `research/v4/literature.md`.
+
+Where P already follows the literature: ranking each input against its own past is the transformation of the
+ECB CISS (Holló, Kremer and Lo Duca, [ECB WP 1426](https://econpapers.repec.org/RePEc:ecb:ecbwps:20121426));
+using only data up to the day is the rule of the OFR index (Monin,
+[OFR WP 17-04](https://www.financialresearch.gov/working-papers/files/OFRwp-17-04_The-OFR-Financial-Stress-Index.pdf));
+equal weights are close to what the Kansas City Fed's principal components give (Hakkio and Keeton 2009).
+
+| Indicator | Overall rank of 17 | 10% fall AUROC | Tenths in order (1 = perfect) | Against P |
+|---|---|---|---|---|
+| OFR index as a rank against its own past | 1 | 0.664 | 0.67 | not distinguishable |
+| Distance below the 200-day average | 2 | 0.714 | 0.87 | not distinguishable |
+| Fall from the 252-day high | 3 | 0.667 | 0.96 | not distinguishable |
+| **P** | 4 | 0.652 | 0.94 | |
+| OFR Financial Stress Index | 5 | 0.648 | 0.52 | not distinguishable |
+| ECB CISS, United States | 6 | 0.651 | 0.99 | not distinguishable |
+| VIX | 7 | 0.631 | 0.79 | not distinguishable |
+| v3 (in force) | 9 | 0.625 | 0.71 | not distinguishable |
+| Chicago Fed NFCI | 11 | 0.611 | 0.19 | not distinguishable |
+| Z: our inputs scaled the OFR / St. Louis way | 12 | 0.613 | 0.47 | behind P |
+| St. Louis Fed FSI | 13 | 0.612 | 0.25 | not distinguishable |
+| Kansas City Fed FSI | 16 | 0.562 | 0.02 | behind P |
+
+- P matches the official indices on this test; none is ahead of it and none of the daily ones is behind it.
+  It is not better than them either. Every difference among the top eight is inside the noise.
+- On our inputs, ranks (the CISS way) did better than means and standard deviations (the OFR and St. Louis
+  way): Z minus P is -0.084 to -0.004.
+- The official OFR index, ranked against its own past, comes out first overall. It is published daily by a
+  US government office and is not recomputed. It is as good a base as our five inputs, on 33 indicators
+  instead of five. Its tenths are less orderly than P's (0.67 against 0.94).
+- This sample starts in 2007. Round 1 showed P failing in 1990-2006, and the official indices that are
+  re-estimated (NFCI, St. Louis, Kansas City, CISS) are flattered by revision. Round 1's verdict stands.
