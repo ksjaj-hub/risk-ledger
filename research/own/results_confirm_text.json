@@ -1,0 +1,26 @@
+{
+ "stage": "confirm",
+ "batch": "text",
+ "candidates": {
+  "T2": {
+   "name": "fomc_minutes_risk_language",
+   "clock": "slow",
+   "type": "C",
+   "path": "full",
+   "from": "2014-01-02",
+   "to": "2018-12-31",
+   "fall_episodes": 1,
+   "E": 0.916,
+   "p": 0.06647,
+   "days": 508,
+   "fall_days": 7,
+   "E_near_high": 0.916,
+   "p_near_high": 0.06197,
+   "days_near_high": 508,
+   "fall_days_near_high": 7,
+   "best_clone_E": 0.5778,
+   "above_clones": true,
+   "pass": false
+  }
+ }
+}
