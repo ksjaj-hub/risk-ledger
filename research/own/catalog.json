@@ -585,7 +585,15 @@
    "name": "manager_tone",
    "what": "Share of positive minus negative words in 10-K and 10-Q text of 300 large companies",
    "basis": "Jiang, Lee, Martin, Zhou 2019 (JFE): manager sentiment predicts low returns",
-   "why_later": "Needs about 21,000 filings re-read (80 minutes) and a word list whose commercial terms must be checked first (Loughran-McDonald)."
+   "higher_means_riskier": "Average change in tone against the same company's same form a year earlier, over the 10-K and 10-Q filings of the last 252 trading days (at least 200 such filings; as of the previous day). Tone = (upbeat words minus downbeat words) per 1,000 words.",
+   "upbeat_words": "strong stronger strongest strength* improv* favorable favorably success* achiev* exceed* gain gains benefit* opportunit* growth grew record profitab* efficien* innovat* progress leading confident optimis* pleased enhanc* advantage* outperform* robust excellent",
+   "downbeat_words": "loss losses impair* adverse adversely declin* weak* litigation default* restructur* fail* deteriorat* unfavorabl* difficult* shortfall* writedown* writeoff* breach* delinquen* restat* terminat* bankrupt* negative negatively unable challeng* downturn* slowdown* disrupt*",
+   "direction_why": "Jiang, Lee, Martin, Zhou 2019: upbeat managers come before low returns. We use the change against the company's own filing a year earlier, not the level, because filings grew longer and changed style over twenty years and the companies in the sample change; that adaptation is ours.",
+   "source": "SEC EDGAR primary documents of the 300 companies already listed in research/disclosure/filings.csv and filings3.csv (10-K and 10-Q from 2006)",
+   "clock": "fast",
+   "why_fast": "Filings arrive every day, like the other filing-flow candidates.",
+   "known_weakness": "The 300 companies are large companies of today, so those that failed along the way are missing. The record starts in 2006: two periods only, shadow record at most.",
+   "word_list": "Ours, written before any filing was scored. A star means any ending. No licensed dictionary is used."
   },
   {
    "id": "T2",
