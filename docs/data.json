@@ -14,6 +14,33 @@
 "High",
 "Extreme"
 ],
+"cuts": {
+"equity_volatility": [
+15,
+20,
+30
+],
+"credit_stress": [
+3.5,
+5,
+7
+],
+"yield_curve": [
+0.5,
+0,
+-0.5
+],
+"financial_conditions": [
+-0.5,
+0,
+0.5
+],
+"equity_drawdown": [
+5,
+10,
+20
+]
+},
 "states": [
 {
 "name": "Calm",
@@ -786,6 +813,69 @@
 "ko": "반도체주가 급락한 날"
 }
 },
+"theme": {
+"note": "The main theme on the home page. An editorial pick by AFMX among the open cards the market price check marks as showing in prices; if the card stops showing, the page drops the Main label by itself. Reviewed at each weekday check; every change gets a line in log.",
+"main": "2026-ai-buildout-financing",
+"since": "2026-11-29",
+"en": "The Nasdaq fell 11.2% from Nov 11 to Nov 20, and on Nov 27 it still closed 5.2% below where it started.",
+"ko": "나스닥이 11월 11~20일 사이 11.2% 내렸고, 27일 종가도 그 전보다 5.2% 낮습니다.",
+"log": [
+{
+"date": "2026-11-29",
+"main": "2026-ai-buildout-financing"
+}
+]
+},
+"short": {
+"2026-ai-buildout-financing": {
+"en": "AI buildout debt",
+"ko": "AI 투자와 빚"
+},
+"2026-fed-rate-hikes": {
+"en": "Fed rate hikes",
+"ko": "연준 금리 인상 전망"
+},
+"2026-japan-boj-tightening-yen": {
+"en": "BOJ and the yen",
+"ko": "일본 금리와 엔화"
+},
+"2026-us-iran-war-oil": {
+"en": "Iran conflict, oil",
+"ko": "이란 분쟁과 유가"
+},
+"2026-china-domestic-demand-property": {
+"en": "China demand",
+"ko": "중국 내수·부동산"
+},
+"2027-us-debt-limit": {
+"en": "US debt limit",
+"ko": "미국 부채 한도"
+},
+"2026-us-private-credit-defaults": {
+"en": "Private credit",
+"ko": "사모대출"
+},
+"2026-eurozone-inflation-ecb": {
+"en": "Euro inflation, ECB",
+"ko": "유로존 물가와 ECB"
+},
+"2026-nvidia-sec-and-leadership": {
+"en": "Nvidia",
+"ko": "엔비디아"
+},
+"2026-us-ai-chip-export-rules": {
+"en": "AI chip export rules",
+"ko": "AI 칩 수출 규제"
+},
+"2026-us-appropriations-lapse": {
+"en": "US funding lapse",
+"ko": "미국 예산 만료"
+},
+"2026-us-excess-capacity-tariffs": {
+"en": "Excess-capacity tariffs",
+"ko": "과잉 설비 관세안"
+}
+},
 "forecast_score": {
 "settled": 0,
 "brier": null,
@@ -1004,6 +1094,137 @@
 "long_share": 0.325
 }
 ]
+},
+"component_stats": {
+"last": "2026-07-01",
+"all": 0.162,
+"c": {
+"equity_volatility": {
+"first": "2007-01-03",
+"steps": [
+[
+0.315,
+0.074,
+1545
+],
+[
+0.325,
+0.178,
+1592
+],
+[
+0.269,
+0.194,
+1318
+],
+[
+0.092,
+0.31,
+449
+]
+]
+},
+"credit_stress": {
+"first": "2023-11-27",
+"steps": [
+[
+0.897,
+0.103,
+583
+],
+[
+0.103,
+null,
+67
+],
+[
+0.0,
+null,
+0
+],
+[
+0.0,
+null,
+0
+]
+]
+},
+"yield_curve": {
+"first": "2007-01-03",
+"steps": [
+[
+0.716,
+0.177,
+3509
+],
+[
+0.11,
+0.25,
+537
+],
+[
+0.072,
+0.102,
+354
+],
+[
+0.103,
+null,
+504
+]
+]
+},
+"financial_conditions": {
+"first": "2007-01-03",
+"steps": [
+[
+0.447,
+0.114,
+2190
+],
+[
+0.431,
+0.139,
+2114
+],
+[
+0.046,
+null,
+224
+],
+[
+0.077,
+null,
+376
+]
+]
+},
+"equity_drawdown": {
+"first": "2007-01-03",
+"steps": [
+[
+0.673,
+0.111,
+3300
+],
+[
+0.135,
+0.244,
+663
+],
+[
+0.128,
+0.249,
+630
+],
+[
+0.063,
+0.347,
+311
+]
+]
+}
+}
 },
 "shadow_breadth": {
 "sector_funds": {
@@ -1253,7 +1474,8 @@
 },
 "energy": {
 "level": "direct",
-"direction": "led"
+"direction": "led",
+"lm": 1
 },
 "health_care": {
 "level": "strong",
@@ -1396,20 +1618,19 @@
 }
 },
 "energy": {
-"score": 87,
+"score": 73,
 "band": "high",
 "reasons": [
-"2026-us-iran-war-oil",
-"2026-china-domestic-demand-property"
+"2026-china-domestic-demand-property",
+"2026-eurozone-inflation-ecb"
 ],
-"points": 13,
+"points": 11,
 "max_points": 15,
-"open_cards": 4,
-"groups": 6,
+"open_cards": 3,
+"groups": 5,
 "counted": {
-"direct": 1,
 "strong": 3,
-"market_wide": 1
+"market_wide": 2
 }
 },
 "financials": {
@@ -1520,8 +1741,8 @@
 "unconfirmed": 1,
 "market_wide": 1
 },
-"score_version": 2,
-"mapping_version": 1,
+"score_version": 3,
+"mapping_version": 2,
 "card_factors": {},
 "sensitivity_generated": "2026-11-26T07:01:45Z",
 "waves": {
@@ -1585,10 +1806,30 @@
 "verdict": "does_not_show"
 },
 "2026-fed-rate-hikes": {
-"verdict": "shows"
+"verdict": "shows",
+"top": {
+"en": "2-year Treasury yield minus the top of the Fed's target range",
+"ko": "2년 국채 금리에서 연준 목표 범위 상단을 뺀 값",
+"unit": "pt",
+"value": 0.61,
+"as_of": "2026-11-25",
+"percentile_5y": 80,
+"shows": true,
+"rule": "above_zero"
+}
 },
 "2026-japan-boj-tightening-yen": {
-"verdict": "shows"
+"verdict": "shows",
+"top": {
+"en": "Yen per dollar",
+"ko": "달러당 엔화",
+"unit": "yen",
+"value": 158.76,
+"as_of": "2026-11-20",
+"percentile_5y": 90,
+"shows": true,
+"rule": "high_in_5y"
+}
 },
 "2026-china-domestic-demand-property": {
 "verdict": "does_not_show"
@@ -1600,7 +1841,16 @@
 "verdict": "does_not_show"
 },
 "2026-ai-buildout-financing": {
-"verdict": "shows"
+"verdict": "shows",
+"top": {
+"en": "Equity volatility, VIX (AFMX record)",
+"ko": "주식 변동성 VIX (AFMX 기록)",
+"value": 26.8,
+"as_of": "2026-11-26",
+"steps": 2,
+"shows": true,
+"rule": "ledger_step_2"
+}
 },
 "2026-eurozone-inflation-ecb": {
 "verdict": "not_checked"
@@ -1753,6 +2003,205 @@
 5.59
 ]
 ]
+},
+"why": {
+"technology": {
+"2026-ai-buildout-financing": {
+"level": "direct",
+"direction": "lagged",
+"factor": "credit_widening",
+"mean_excess_pct": -0.16,
+"n": 734,
+"since": "1990",
+"fact": {
+"en": "Fed Governor Barr, Nov 16: the debt of the seven largest AI firms is expected to exceed $800 billion before year's end.",
+"ko": "연준 바 이사(11월 16일): 가장 큰 AI 기업 7곳의 빚이 연말 전에 8,000억 달러를 넘을 전망입니다.",
+"url": "https://www.federalreserve.gov/newsevents/speech/barr20261116a.htm"
+}
+},
+"2026-us-appropriations-lapse": {
+"level": "strong",
+"direction": "lagged",
+"factor": "volatility_spike",
+"mean_excess_pct": -0.37,
+"n": 463,
+"since": "1990"
+}
+},
+"communication": {
+"2026-ai-buildout-financing": {
+"level": "direct",
+"direction": "lagged"
+}
+},
+"consumer_discretionary": {
+"2026-us-iran-war-oil": {
+"level": "strong",
+"direction": "lagged",
+"factor": "oil_spike",
+"mean_excess_pct": -0.19,
+"n": 423,
+"since": "1990"
+},
+"2026-china-domestic-demand-property": {
+"level": "unconfirmed",
+"direction": "lagged"
+}
+},
+"consumer_staples": {
+"2026-fed-rate-hikes": {
+"level": "strong",
+"direction": "lagged",
+"factor": "long_rates_up",
+"mean_excess_pct": -0.27,
+"n": 469,
+"since": "1990"
+},
+"2026-us-iran-war-oil": {
+"level": "strong",
+"direction": "lagged",
+"factor": "oil_spike",
+"mean_excess_pct": -0.24,
+"n": 423,
+"since": "1990"
+}
+},
+"energy": {
+"2026-china-domestic-demand-property": {
+"level": "strong",
+"direction": "lagged",
+"factor": "yuan_weakening",
+"mean_excess_pct": -0.44,
+"n": 263,
+"since": "2005"
+},
+"2026-eurozone-inflation-ecb": {
+"level": "strong",
+"direction": "lagged",
+"factor": "euro_drop",
+"mean_excess_pct": -0.47,
+"n": 345,
+"since": "1999"
+}
+},
+"financials": {
+"2026-us-private-credit-defaults": {
+"level": "direct",
+"direction": "lagged",
+"factor": "credit_widening",
+"mean_excess_pct": -0.12,
+"n": 734,
+"since": "1990",
+"fact": {
+"en": "Ares Capital, SEC filing: loans not paying interest were 2.4% of its portfolio at cost on Sep 30, up from 1.8% at the end of 2025.",
+"ko": "에어리스 캐피털 SEC 공시: 이자를 못 받는 대출이 9월 30일 장부가 기준 2.4%로, 작년 말 1.8%에서 늘었습니다.",
+"url": "https://www.sec.gov/Archives/edgar/data/1287750/000162828026067382/arccq3-2026exhibit991.htm"
+}
+},
+"2026-ai-buildout-financing": {
+"level": "strong",
+"direction": "lagged",
+"factor": "credit_widening",
+"mean_excess_pct": -0.12,
+"n": 734,
+"since": "1990"
+}
+},
+"health_care": {
+"2026-fed-rate-hikes": {
+"level": "strong",
+"direction": "lagged",
+"factor": "long_rates_up",
+"mean_excess_pct": -0.24,
+"n": 469,
+"since": "1990"
+},
+"2026-us-iran-war-oil": {
+"level": "strong",
+"direction": "lagged",
+"factor": "oil_spike",
+"mean_excess_pct": -0.17,
+"n": 423,
+"since": "1990"
+}
+},
+"industrials": {
+"2026-eurozone-inflation-ecb": {
+"level": "strong",
+"direction": "lagged",
+"factor": "euro_drop",
+"mean_excess_pct": -0.13,
+"n": 345,
+"since": "1999"
+},
+"2026-us-excess-capacity-tariffs": {
+"level": "strong",
+"direction": "lagged",
+"factor": "dollar_surge",
+"mean_excess_pct": -0.36,
+"n": 257,
+"since": "2006"
+}
+},
+"materials": {
+"2026-china-domestic-demand-property": {
+"level": "strong",
+"direction": "lagged",
+"factor": "yuan_weakening",
+"mean_excess_pct": -0.3,
+"n": 263,
+"since": "2005",
+"fact": {
+"en": "China, January to October: real estate development investment fell 21.6% from a year earlier (National Bureau of Statistics).",
+"ko": "중국 1~10월 부동산 개발 투자가 1년 전보다 21.6% 줄었습니다(국가통계국).",
+"url": "https://www.stats.gov.cn/english/PressRelease//202611/t20261116_1965843.html"
+}
+},
+"2026-eurozone-inflation-ecb": {
+"level": "strong",
+"direction": "lagged",
+"factor": "euro_drop",
+"mean_excess_pct": -0.3,
+"n": 345,
+"since": "1999"
+}
+},
+"real_estate": {
+"2026-us-excess-capacity-tariffs": {
+"level": "strong",
+"direction": "lagged",
+"factor": "dollar_surge",
+"mean_excess_pct": -0.59,
+"n": 257,
+"since": "2006"
+},
+"2026-eurozone-inflation-ecb": {
+"level": "moderate",
+"direction": "lagged",
+"factor": "euro_drop",
+"mean_excess_pct": -0.23,
+"n": 345,
+"since": "1999"
+}
+},
+"utilities": {
+"2026-fed-rate-hikes": {
+"level": "strong",
+"direction": "lagged",
+"factor": "long_rates_up",
+"mean_excess_pct": -0.36,
+"n": 469,
+"since": "1990"
+},
+"2026-eurozone-inflation-ecb": {
+"level": "moderate",
+"direction": "lagged",
+"factor": "euro_drop",
+"mean_excess_pct": -0.14,
+"n": 345,
+"since": "1999"
+}
+}
 }
 },
 "v": {
@@ -1774,7 +2223,7 @@
 "cards/2026-us-appropriations-lapse.ko.json": "2f4401",
 "cards/2026-us-excess-capacity-tariffs.json": "1e1b21",
 "cards/2026-us-excess-capacity-tariffs.ko.json": "ff1b60",
-"cards/2026-us-iran-war-oil.json": "e43879",
+"cards/2026-us-iran-war-oil.json": "6f93ca",
 "cards/2026-us-iran-war-oil.ko.json": "28bbe1",
 "cards/2026-us-private-credit-defaults.json": "436fd9",
 "cards/2026-us-private-credit-defaults.ko.json": "676711",

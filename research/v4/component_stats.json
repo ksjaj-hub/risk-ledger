@@ -1,0 +1,204 @@
+{
+ "generated_at_utc": "2026-11-29T11:34:59Z",
+ "warning": "Hindsight on revised data. Past frequencies, not forecasts. One input read alone; the five overlap in time.",
+ "first": "2007-01-03",
+ "last": "2026-07-01",
+ "horizon_trading_days": 63,
+ "fall_pct": 10,
+ "share_fall10_all_days": 0.162,
+ "stand_in": {
+  "equity_drawdown": "whole US market index (Fama-French market return), not the S&P 500"
+ },
+ "components": {
+  "equity_volatility": {
+   "first": "2007-01-03",
+   "days": 4904,
+   "steps": [
+    {
+     "step": 0,
+     "days": 1545,
+     "spells": 129,
+     "share_of_days": 0.315,
+     "share_fall10": 0.074,
+     "thin": false
+    },
+    {
+     "step": 1,
+     "days": 1592,
+     "spells": 277,
+     "share_of_days": 0.325,
+     "share_fall10": 0.178,
+     "thin": false
+    },
+    {
+     "step": 2,
+     "days": 1318,
+     "spells": 200,
+     "share_of_days": 0.269,
+     "share_fall10": 0.194,
+     "thin": false
+    },
+    {
+     "step": 3,
+     "days": 449,
+     "spells": 53,
+     "share_of_days": 0.092,
+     "share_fall10": 0.31,
+     "thin": false
+    }
+   ]
+  },
+  "credit_stress": {
+   "first": "2023-11-27",
+   "days": 650,
+   "steps": [
+    {
+     "step": 0,
+     "days": 583,
+     "spells": 10,
+     "share_of_days": 0.897,
+     "share_fall10": 0.103,
+     "thin": false
+    },
+    {
+     "step": 1,
+     "days": 67,
+     "spells": 10,
+     "share_of_days": 0.103,
+     "share_fall10": 0.03,
+     "thin": true
+    },
+    {
+     "step": 2,
+     "days": 0,
+     "spells": 0,
+     "share_of_days": 0.0,
+     "share_fall10": null,
+     "thin": true
+    },
+    {
+     "step": 3,
+     "days": 0,
+     "spells": 0,
+     "share_of_days": 0.0,
+     "share_fall10": null,
+     "thin": true
+    }
+   ]
+  },
+  "yield_curve": {
+   "first": "2007-01-03",
+   "days": 4904,
+   "steps": [
+    {
+     "step": 0,
+     "days": 3509,
+     "spells": 27,
+     "share_of_days": 0.716,
+     "share_fall10": 0.177,
+     "thin": false
+    },
+    {
+     "step": 1,
+     "days": 537,
+     "spells": 56,
+     "share_of_days": 0.11,
+     "share_fall10": 0.25,
+     "thin": false
+    },
+    {
+     "step": 2,
+     "days": 354,
+     "spells": 36,
+     "share_of_days": 0.072,
+     "share_fall10": 0.102,
+     "thin": false
+    },
+    {
+     "step": 3,
+     "days": 504,
+     "spells": 6,
+     "share_of_days": 0.103,
+     "share_fall10": 0.006,
+     "thin": true
+    }
+   ]
+  },
+  "financial_conditions": {
+   "first": "2007-01-03",
+   "days": 4904,
+   "steps": [
+    {
+     "step": 0,
+     "days": 2190,
+     "spells": 11,
+     "share_of_days": 0.447,
+     "share_fall10": 0.114,
+     "thin": false
+    },
+    {
+     "step": 1,
+     "days": 2114,
+     "spells": 13,
+     "share_of_days": 0.431,
+     "share_fall10": 0.139,
+     "thin": false
+    },
+    {
+     "step": 2,
+     "days": 224,
+     "spells": 6,
+     "share_of_days": 0.046,
+     "share_fall10": 0.156,
+     "thin": true
+    },
+    {
+     "step": 3,
+     "days": 376,
+     "spells": 3,
+     "share_of_days": 0.077,
+     "share_fall10": 0.574,
+     "thin": true
+    }
+   ]
+  },
+  "equity_drawdown": {
+   "first": "2007-01-03",
+   "days": 4904,
+   "steps": [
+    {
+     "step": 0,
+     "days": 3300,
+     "spells": 86,
+     "share_of_days": 0.673,
+     "share_fall10": 0.111,
+     "thin": false
+    },
+    {
+     "step": 1,
+     "days": 663,
+     "spells": 134,
+     "share_of_days": 0.135,
+     "share_fall10": 0.244,
+     "thin": false
+    },
+    {
+     "step": 2,
+     "days": 630,
+     "spells": 70,
+     "share_of_days": 0.128,
+     "share_fall10": 0.249,
+     "thin": false
+    },
+    {
+     "step": 3,
+     "days": 311,
+     "spells": 20,
+     "share_of_days": 0.063,
+     "share_fall10": 0.347,
+     "thin": false
+    }
+   ]
+  }
+ }
+}

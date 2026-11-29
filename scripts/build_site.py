@@ -15,6 +15,7 @@ records = load("records/us/*/*.json")
 data = {
     "rule": {"version": rule["version"], "components": {c["id"]: c["name"] for c in rule["components"]},
              "labels": rule["level_labels"],
+             "cuts": {c["id"]: c["thresholds"] for c in rule["components"]},
              "states": [{"name": x["name"], "min_score": x["min_score"]} for x in rule.get("states", [])]},
     "latest": records[-1] if records else None,
     "history": [{"date": r["recorded_at_utc"][:10], "state": r["state"], "score": r["score"]} for r in records],
@@ -67,6 +68,13 @@ if _bn.exists():
                            "bands": [{"from": x["from"], "to": x["to"], "days": x["days"], "share": x["share_fall10"], "worst5": x["p5_deepest"],
                                       "thin": x["thin"], "mix": x.get("mix_lt5_5to10_10to20_ge20"), "days_to_fall": x.get("median_days_to_fall10"), "long_share": _long.get(x["from"], {}).get("share_fall10")}
                                      for x in _b["since_2007"]["bands"]]}
+# what followed past days at each step of each input, read alone (research/v4/component_stats.json). Reading aid.
+_cs = ROOT / "research" / "v4" / "component_stats.json"
+if _cs.exists():
+    _c = json.loads(_cs.read_text())
+    aids["component_stats"] = {"last": _c["last"], "all": _c["share_fall10_all_days"], "c": {
+        k: {"first": v["first"], "steps": [[x["share_of_days"], None if x["thin"] else x["share_fall10"], x["days"]] for x in v["steps"]]}
+        for k, v in _c["components"].items()}}
 # market breadth: a reference reading under test, outside the rule (shadow/README.md). Reading aid.
 _sb = ROOT / "shadow" / "breadth.csv"
 if _sb.exists():
@@ -108,7 +116,11 @@ for s_id in aids.get("sector_names", {}):
     groups, cards = {}, 0
     for e in live:
         l = links[e["id"]].get(s_id)
-        if l and (l["direction"] == "lagged" or l["level"] == "direct"):
+        # score method 3: a card about the sector's companies does not count where the measured shock says the sector
+        # did better than the market on such days (sensitivity/mapping.json changelog, 2026-11-29)
+        if l and l["level"] == "direct" and l.get("factor") and l["direction"] == "led":
+            l["lm"] = 1
+        if l and not l.get("lm") and (l["direction"] == "lagged" or l["level"] == "direct"):
             lev = l["level"]; cards += 1
         elif not l and aids.get("sectors", {}).get(e["id"], {}).get("market_wide"):
             lev = "market_wide"
@@ -297,11 +309,24 @@ def split(data):
         files[f"cards/{cid}.json"] = {"event": det, "aids": ca}
         if cid in ko:
             files[f"cards/{cid}.ko.json"] = ko[cid]
-    aids["links"] = {c: {s: {k: l[k] for k in ("level", "direction") if k in l} for s, l in v.items()} for c, v in A["links"].items()}
+    # the sector tab shows, for each sector's main reasons, what the link to that card rests on
+    aids["why"] = {s_id: {c: {k: v for k, v in A["links"][c][s_id].items() if k != "t"} for c in sc["reasons"] if s_id in A["links"].get(c, {})}
+                   for s_id, sc in (aids.get("sector_scores") or {}).items()}
+    # one confirmed fact per sector and card where the card's own sources name the sector (aids/reading.json sector_facts)
+    _ev = {e["id"]: e for e in data["events"]}
+    for s_id, cards in (aids.pop("sector_facts", None) or {}).items():
+        if s_id == "note":
+            continue
+        for c, f in cards.items():
+            src = _ev[c]["sourced_facts"][f["fact"]]  # fails loudly if the card's fact list no longer has it
+            if c in aids["why"].get(s_id, {}):
+                aids["why"][s_id][c]["fact"] = {"en": f["en"], "ko": f["ko"], "url": src["url"]}
+    aids["links"] = {c: {s: {k: l[k] for k in ("level", "direction", "lm") if k in l} for s, l in v.items()} for c, v in A["links"].items()}
     aids["waves"] = {c: {k: v for k, v in w.items() if k != "series"} for c, w in A["waves"].items()}
     aids["exposure"], aids["card_factors"] = {}, {}
     if market:
-        aids["market"] = {**market, "cards": {c: {"verdict": v["verdict"]} for c, v in market["cards"].items()}}
+        aids["market"] = {**market, "cards": {c: {"verdict": v["verdict"]} | ({"top": next(r for r in v["readings"] if r["shows"])} if v["verdict"] == "shows" else {})
+                                              for c, v in market["cards"].items()}}
     if past:
         aids["past"] = {"base_fall": past.get("base_fall")}
     one = lambda x, lang: {k: v for k, v in x.items() if k not in ("en", "ko")} | {(lang if lang in x else "en"): x.get(lang, x.get("en"))}
