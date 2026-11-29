@@ -1,2 +1,2 @@
-own_run.py holdout stability
-stability-report candidate T3, last period, read once (shadow record at most); the first try stopped on a missing file before reading anything
+own_filings.py fetch
+re-reads about 21,600 filings and counts upbeat and downbeat words (F11); reads no outcome
