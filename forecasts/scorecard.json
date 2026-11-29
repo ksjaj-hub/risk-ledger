@@ -1,6 +1,6 @@
 {
  "note": "Brier score, lower is better. Headline uses forecast 1 of each deadline only. Fewer than about 30 settled questions say very little.",
- "questions": 26,
+ "questions": 30,
  "settled": 0,
  "next_deadline": "2026-12-12",
  "brier": null,
@@ -97,6 +97,28 @@
    "brier": null
   },
   {
+   "card": "2026-france-budget-deficit",
+   "n": 1,
+   "question": "resolved",
+   "written_on": "2026-11-29",
+   "deadline": "2027-03-31",
+   "p": 0.4,
+   "outcome": null,
+   "first_for_deadline": true,
+   "brier": null
+  },
+  {
+   "card": "2026-france-budget-deficit",
+   "n": 1,
+   "question": "worsened",
+   "written_on": "2026-11-29",
+   "deadline": "2027-03-31",
+   "p": 0.3,
+   "outcome": null,
+   "first_for_deadline": true,
+   "brier": null
+  },
+  {
    "card": "2026-japan-boj-tightening-yen",
    "n": 1,
    "question": "resolved",
@@ -136,6 +158,28 @@
    "written_on": "2026-11-27",
    "deadline": "2027-04-30",
    "p": 0.04,
+   "outcome": null,
+   "first_for_deadline": true,
+   "brier": null
+  },
+  {
+   "card": "2026-uk-inflation-bank-rate",
+   "n": 1,
+   "question": "resolved",
+   "written_on": "2026-11-29",
+   "deadline": "2027-06-30",
+   "p": 0.02,
+   "outcome": null,
+   "first_for_deadline": true,
+   "brier": null
+  },
+  {
+   "card": "2026-uk-inflation-bank-rate",
+   "n": 1,
+   "question": "worsened",
+   "written_on": "2026-11-29",
+   "deadline": "2027-06-30",
+   "p": 0.4,
    "outcome": null,
    "first_for_deadline": true,
    "brier": null

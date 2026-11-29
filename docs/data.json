@@ -214,7 +214,9 @@
 "id": "2026-ai-buildout-financing",
 "title": "Debt-funded AI buildout and the November sell-off (the link is press-reported)",
 "markets": [
-"US"
+"US",
+"EU",
+"GB"
 ],
 "event_started": "2026-11 (Nasdaq Composite fell 11.2% from 2026-11-11 to 2026-11-20)",
 "status": "open",
@@ -231,7 +233,7 @@
 "Single-day rebounds in AI shares",
 "One company's strong results"
 ],
-"last_date": "2026-11-28",
+"last_date": "2026-11-29",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -346,6 +348,42 @@
 ]
 },
 {
+"id": "2026-france-budget-deficit",
+"title": "France: 2027 budget rejected at first reading with the deficit at 5.4% of GDP",
+"markets": [
+"FR",
+"EU"
+],
+"event_started": "2026-09-25",
+"status": "open",
+"forecasts": [
+{
+"n": 1,
+"written_on": "2026-11-29",
+"deadline": "2027-03-31",
+"p_resolved": 0.4,
+"p_worsened": 0.3
+}
+],
+"relief_headlines_that_do_not_resolve_it": [
+"A government surviving a no-confidence vote",
+"A special law that only carries the previous year's budget into 2027",
+"The yield gap to Germany narrowing for a few days"
+],
+"last_date": "2026-11-29",
+"resolution_conditions": {
+"written_on": "2026-11-29",
+"resolved_when_all": [
+"A finance law for 2027 is promulgated in France's Journal officiel",
+"The general government deficit target for 2027 in that law is 5.0% of GDP or lower"
+]
+},
+"nres": [
+0,
+2
+]
+},
+{
 "id": "2026-japan-boj-tightening-yen",
 "title": "Japan: Bank of Japan rate rises and weak yen",
 "markets": [
@@ -367,7 +405,7 @@
 "Single-day rebounds (the Nikkei rose 3.91% on 2026-11-24 and fell 2.78% on 2026-11-25)",
 "Verbal warnings by officials against excessive currency moves"
 ],
-"last_date": "2026-11-27",
+"last_date": "2026-11-29",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -410,6 +448,41 @@
 "resolved_when_all": [
 "The SEC inquiry is publicly closed without enforcement action, or settled with terms disclosed",
 "Nvidia files its next periodic report on time with no restatement of prior results"
+]
+},
+"nres": [
+0,
+2
+]
+},
+{
+"id": "2026-uk-inflation-bank-rate",
+"title": "UK: Bank Rate raised to 4% with inflation expected near 5% by mid-2027",
+"markets": [
+"GB"
+],
+"event_started": "2026-11-04",
+"status": "open",
+"forecasts": [
+{
+"n": 1,
+"written_on": "2026-11-29",
+"deadline": "2027-06-30",
+"p_resolved": 0.02,
+"p_worsened": 0.4
+}
+],
+"relief_headlines_that_do_not_resolve_it": [
+"One meeting with no change in Bank Rate",
+"A single monthly inflation reading below forecasts",
+"A fall in oil prices that has not yet shown in the CPI"
+],
+"last_date": "2026-11-29",
+"resolution_conditions": {
+"written_on": "2026-11-29",
+"resolved_when_all": [
+"UK CPI annual inflation falls for three consecutive monthly readings",
+"The Bank of England does not raise Bank Rate at two consecutive scheduled meetings"
 ]
 },
 "nres": [
@@ -489,7 +562,21 @@
 "id": "2026-us-excess-capacity-tariffs",
 "title": "Proposed US tariffs on 'excess industrial capacity'",
 "markets": [
-"US"
+"US",
+"CN",
+"EU",
+"JP",
+"KR",
+"TW",
+"IN",
+"SG",
+"CH",
+"ID",
+"MY",
+"KH",
+"TH",
+"VN",
+"BD"
 ],
 "event_started": "2026-11-24",
 "status": "open",
@@ -505,7 +592,7 @@
 "relief_headlines_that_do_not_resolve_it": [
 "Reports of talks or delays without a published change to the proposed rates"
 ],
-"last_date": "2026-11-27",
+"last_date": "2026-11-29",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -521,7 +608,9 @@
 "id": "2026-us-iran-war-oil",
 "title": "US-Iran conflict and disrupted oil shipments through the Strait of Hormuz",
 "markets": [
-"US"
+"US",
+"EU",
+"GB"
 ],
 "event_started": "2026-02-28",
 "status": "open",
@@ -538,7 +627,7 @@
 "Announcements of talks without a ceasefire",
 "Single-day falls in oil prices"
 ],
-"last_date": "2026-11-28",
+"last_date": "2026-11-29",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -641,6 +730,24 @@
 "date": "2026-12-11",
 "en": "US government funding expires",
 "ko": "미국 정부 예산 만료"
+},
+{
+"event": "2026-uk-inflation-bank-rate",
+"date": "2026-12-16",
+"en": "UK inflation for November",
+"ko": "영국 11월 물가 발표"
+},
+{
+"event": "2026-uk-inflation-bank-rate",
+"date": "2026-12-17",
+"en": "Bank of England rate decision",
+"ko": "영국 중앙은행 금리 결정"
+},
+{
+"event": "2026-france-budget-deficit",
+"date": "2027-02-28",
+"en": "France: last day for a 2027 budget law on this card",
+"ko": "프랑스: 이 카드가 정한 2027년 재정법 기한"
 }
 ],
 "exposure": {},
@@ -769,6 +876,14 @@
 "consumer_discretionary",
 "technology"
 ]
+},
+"2026-france-budget-deficit": {
+"market_wide": false,
+"direct": []
+},
+"2026-uk-inflation-bank-rate": {
+"market_wide": false,
+"direct": []
 }
 },
 "factor_names": {
@@ -874,6 +989,14 @@
 "2026-us-excess-capacity-tariffs": {
 "en": "Excess-capacity tariffs",
 "ko": "과잉 설비 관세안"
+},
+"2026-france-budget-deficit": {
+"en": "France budget",
+"ko": "프랑스 예산"
+},
+"2026-uk-inflation-bank-rate": {
+"en": "UK inflation, rates",
+"ko": "영국 물가와 금리"
 }
 },
 "forecast_score": {
@@ -1373,6 +1496,7 @@ null,
 "direction": "lagged"
 }
 },
+"2026-france-budget-deficit": {},
 "2026-japan-boj-tightening-yen": {
 "consumer_staples": {
 "level": "strong",
@@ -1393,6 +1517,7 @@ null,
 "direction": "lagged"
 }
 },
+"2026-uk-inflation-bank-rate": {},
 "2026-us-ai-chip-export-rules": {
 "technology": {
 "level": "direct",
@@ -1962,31 +2087,31 @@ null,
 ]
 },
 "residual": {
-"date": "2026-11-28",
-"index": 5.59,
-"open_cards": 12,
-"equal_reach": 13.25,
-"max": 11.09,
+"date": "2026-11-29",
+"index": 5.79,
+"open_cards": 14,
+"equal_reach": 15.53,
+"max": 11.45,
 "cards": [
 [
 "2026-japan-boj-tightening-yen",
-0.224
+0.216
 ],
 [
 "2026-fed-rate-hikes",
-0.188
+0.181
 ],
 [
 "2027-us-debt-limit",
-0.17
+0.164
 ],
 [
 "2026-china-domestic-demand-property",
-0.102
+0.099
 ],
 [
 "2026-us-excess-capacity-tariffs",
-0.081
+0.078
 ]
 ],
 "history": [
@@ -2001,6 +2126,10 @@ null,
 [
 "2026-11-28",
 5.59
+],
+[
+"2026-11-29",
+5.79
 ]
 ]
 },
@@ -2205,33 +2334,37 @@ null,
 }
 },
 "v": {
-"cards/2026-ai-buildout-financing.json": "373000",
-"cards/2026-ai-buildout-financing.ko.json": "09ea41",
+"cards/2026-ai-buildout-financing.json": "77f071",
+"cards/2026-ai-buildout-financing.ko.json": "5841b0",
 "cards/2026-china-domestic-demand-property.json": "5eed9f",
 "cards/2026-china-domestic-demand-property.ko.json": "3cef96",
 "cards/2026-eurozone-inflation-ecb.json": "07a5cc",
 "cards/2026-eurozone-inflation-ecb.ko.json": "4b06c9",
 "cards/2026-fed-rate-hikes.json": "1cf17a",
 "cards/2026-fed-rate-hikes.ko.json": "ba212b",
-"cards/2026-japan-boj-tightening-yen.json": "21aa08",
-"cards/2026-japan-boj-tightening-yen.ko.json": "b40eb7",
+"cards/2026-france-budget-deficit.json": "039894",
+"cards/2026-france-budget-deficit.ko.json": "c5edab",
+"cards/2026-japan-boj-tightening-yen.json": "171b71",
+"cards/2026-japan-boj-tightening-yen.ko.json": "3cf3af",
 "cards/2026-nvidia-sec-and-leadership.json": "c127d4",
 "cards/2026-nvidia-sec-and-leadership.ko.json": "9eabca",
+"cards/2026-uk-inflation-bank-rate.json": "d284d6",
+"cards/2026-uk-inflation-bank-rate.ko.json": "d383af",
 "cards/2026-us-ai-chip-export-rules.json": "41601c",
 "cards/2026-us-ai-chip-export-rules.ko.json": "9a56d3",
 "cards/2026-us-appropriations-lapse.json": "85bed2",
 "cards/2026-us-appropriations-lapse.ko.json": "2f4401",
-"cards/2026-us-excess-capacity-tariffs.json": "1e1b21",
+"cards/2026-us-excess-capacity-tariffs.json": "c9f12a",
 "cards/2026-us-excess-capacity-tariffs.ko.json": "ff1b60",
-"cards/2026-us-iran-war-oil.json": "6f93ca",
-"cards/2026-us-iran-war-oil.ko.json": "28bbe1",
+"cards/2026-us-iran-war-oil.json": "6cf473",
+"cards/2026-us-iran-war-oil.ko.json": "321df1",
 "cards/2026-us-private-credit-defaults.json": "436fd9",
 "cards/2026-us-private-credit-defaults.ko.json": "676711",
 "cards/2027-us-debt-limit.json": "84638f",
 "cards/2027-us-debt-limit.ko.json": "39505e",
-"ko.json": "d602f0",
-"tabs/method.en.json": "e5ba57",
-"tabs/method.ko.json": "22bfc3",
+"ko.json": "392fc6",
+"tabs/method.en.json": "00fd0c",
+"tabs/method.ko.json": "8fcb2d",
 "tabs/past.en.json": "77f7ca",
 "tabs/past.ko.json": "01b091"
 }

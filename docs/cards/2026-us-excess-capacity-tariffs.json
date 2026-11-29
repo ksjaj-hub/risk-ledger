@@ -57,6 +57,11 @@
 "date": "2026-11-27",
 "status": "open",
 "note": "Added forecast 1: by 2027-06-30, 5% resolved, 30% worsened. Scored in public (forecasts/README.md). Conditions unchanged."
+},
+{
+"date": "2026-11-29",
+"status": "open",
+"note": "Markets widened from US only to the 14 economies the USTR notice names (already on the card as its first fact). Conditions and forecasts unchanged."
 }
 ],
 "unconfirmed_facts": [

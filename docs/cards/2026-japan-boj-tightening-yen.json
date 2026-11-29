@@ -14,11 +14,18 @@
 "url": "https://www.federalreserve.gov/releases/h10/current/",
 "tier": "primary",
 "checked": "2026-11-26"
+},
+{
+"text": "Japan 10-year government bond yield, Ministry of Finance: 2.927% on 2026-11-16 (the highest in November), 2.838% on 2026-11-20 and 2.704% on 2026-11-26",
+"url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
+"tier": "primary",
+"checked": "2026-11-29"
 }
 ],
 "sources": [
 "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260918a.pdf",
-"https://www.federalreserve.gov/releases/h10/current/"
+"https://www.federalreserve.gov/releases/h10/current/",
+"https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv"
 ],
 "history": [
 {
@@ -55,13 +62,18 @@
 "date": "2026-11-27",
 "status": "open",
 "note": "Title was 'Japan: Bank of Japan rate rises, weak yen and equity sell-off'. Changed to say only what is confirmed. Conditions and forecasts unchanged."
+},
+{
+"date": "2026-11-29",
+"status": "open",
+"note": "10-year yield read at the Ministry of Finance: 2.704% on 2026-11-26, November high 2.927%. It replaces 'reported at about 2.80%'. Conditions and forecasts unchanged."
 }
 ],
 "unconfirmed_facts": [
 "2026-11-12: USD/JPY briefly above 160: an intraday high cannot be settled from the Federal Reserve's noon rates, which stayed below 160 in the week of 2026-11-16",
 "2026-11-20: Nikkei 225 -3,007.81 points to 56,436.65: not confirmed at a primary or wire source",
 "Q3 GDP: outlets report an annualized -0.1%. The Cabinet Office release of 2026-11-16 was opened but its table could not be read reliably, and what was extracted did not match that figure. Treated as unverified until the table is read properly",
-"Reuters survey expecting 1.5% in December; 10-year JGB yield about 2.80%: originals not read"
+"Reuters survey expecting 1.5% in December: original not read. Press reports that the 10-year yield touched 3% around 2026-09-01, before this card opened: the Ministry of Finance history file could not be read that far"
 ],
 "condition_reading_notes": {
 "written_on": "2026-11-26",
@@ -102,7 +114,7 @@
 {
 "side": "worsened",
 "measure": "Japan's 10-year government bond yield closes above 3.00%",
-"latest": "Reported at about 2.80%, original not read",
+"latest": "2.704% on 2026-11-26 (Ministry of Finance). No close above 3.00% in November",
 "state": "not_reached"
 }
 ]

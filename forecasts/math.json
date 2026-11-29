@@ -1,7 +1,7 @@
 {
  "note": "Arithmetic on the card forecasts. Part A scores them; part B reads past events as a second opinion. Thin evidence: see the limits on docs/odds.html.",
- "as_of": "2026-11-28",
- "cards_open": 12,
+ "as_of": "2026-11-29",
+ "cards_open": 14,
  "scoring": {
   "settled": 0,
   "min_settled_for_any_claim": 30,
@@ -9,13 +9,13 @@
   "nothing_happens": null,
   "always_50pct": 0.25,
   "if_exactly_right": {
-   "questions": 24,
-   "expected_brier": 0.1143,
-   "expected_nothing_happens": 0.1796,
-   "expected_edge": 0.0653,
-   "edge_sd": 0.0463,
-   "edge_share_of_top_4_cards": 0.8,
-   "chance_no_better_than_nothing_happens": 0.089,
+   "questions": 28,
+   "expected_brier": 0.1233,
+   "expected_nothing_happens": 0.1939,
+   "expected_edge": 0.0706,
+   "edge_sd": 0.0437,
+   "edge_share_of_top_4_cards": 0.67,
+   "chance_no_better_than_nothing_happens": 0.056,
    "rounds_for_95pct": 2
   },
   "next_deadline": {
@@ -153,15 +153,15 @@
     1099
    ],
    "started": "2026-09-17",
-   "running_days": 72,
+   "running_days": 73,
    "deadline_day": 195,
    "past_cases_that_ran_this_long": 5,
    "of_those_ended_by_deadline_day": 0,
    "km_ends_by_deadline": 0.0,
-   "constant_rate_ends_by_deadline": 0.209,
+   "constant_rate_ends_by_deadline": 0.208,
    "range90": [
-    0.099,
-    0.343
+    0.098,
+    0.341
    ]
   },
   {
@@ -192,15 +192,15 @@
     946
    ],
    "started": "2026-06-17",
-   "running_days": 164,
+   "running_days": 165,
    "deadline_day": 287,
    "past_cases_that_ran_this_long": 3,
    "of_those_ended_by_deadline_day": 0,
    "km_ends_by_deadline": 0.0,
-   "constant_rate_ends_by_deadline": 0.216,
+   "constant_rate_ends_by_deadline": 0.215,
    "range90": [
     0.082,
-    0.386
+    0.383
    ]
   },
   {
@@ -232,9 +232,9 @@
   }
  ],
  "own_cards": {
-  "cards": 12,
+  "cards": 14,
   "resolved": 0,
-  "card_days": 24,
+  "card_days": 36,
   "curve": null,
   "note": "A curve is drawn from 10 resolved cards on."
  }

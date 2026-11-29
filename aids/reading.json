@@ -11,6 +11,24 @@
    "date": "2026-12-11",
    "en": "US government funding expires",
    "ko": "미국 정부 예산 만료"
+  },
+  {
+   "event": "2026-uk-inflation-bank-rate",
+   "date": "2026-12-16",
+   "en": "UK inflation for November",
+   "ko": "영국 11월 물가 발표"
+  },
+  {
+   "event": "2026-uk-inflation-bank-rate",
+   "date": "2026-12-17",
+   "en": "Bank of England rate decision",
+   "ko": "영국 중앙은행 금리 결정"
+  },
+  {
+   "event": "2026-france-budget-deficit",
+   "date": "2027-02-28",
+   "en": "France: last day for a 2027 budget law on this card",
+   "ko": "프랑스: 이 카드가 정한 2027년 재정법 기한"
   }
  ],
  "exposure": {
@@ -78,6 +96,16 @@
    "FXI",
    "MCHI",
    "KWEB"
+  ],
+  "2026-france-budget-deficit": [
+   "EWQ",
+   "EZU",
+   "EUFN",
+   "FXE"
+  ],
+  "2026-uk-inflation-bank-rate": [
+   "EWU",
+   "FXB"
   ]
  },
  "sector_names": {
@@ -205,6 +233,14 @@
     "consumer_discretionary",
     "technology"
    ]
+  },
+  "2026-france-budget-deficit": {
+   "market_wide": false,
+   "direct": []
+  },
+  "2026-uk-inflation-bank-rate": {
+   "market_wide": false,
+   "direct": []
   }
  },
  "factor_names": {
@@ -289,6 +325,11 @@
    "date": "2026-11-27",
    "en": "Every card now also shows its conditions counted in numbers, the case against its own reading, similar past events, and a check against market prices.",
    "ko": "모든 카드에 숫자로 센 기준, 틀릴 수 있는 이유, 과거 비슷한 사건, 시장 가격과 맞춰 본 결과를 더했습니다."
+  },
+  {
+   "date": "2026-11-29",
+   "en": "Two cards opened outside the US (France's budget, UK inflation and rates). Three older cards now list the other economies their own sources name.",
+   "ko": "미국 밖 카드 두 장을 열었습니다(프랑스 예산, 영국 물가와 금리). 기존 카드 세 장에는 출처가 이름을 적은 다른 나라를 닿는 시장으로 더했습니다."
   }
  ],
  "glossary": {
@@ -688,6 +729,14 @@
   "2026-us-excess-capacity-tariffs": {
    "en": "Excess-capacity tariffs",
    "ko": "과잉 설비 관세안"
+  },
+  "2026-france-budget-deficit": {
+   "en": "France budget",
+   "ko": "프랑스 예산"
+  },
+  "2026-uk-inflation-bank-rate": {
+   "en": "UK inflation, rates",
+   "ko": "영국 물가와 금리"
   }
  }
 }

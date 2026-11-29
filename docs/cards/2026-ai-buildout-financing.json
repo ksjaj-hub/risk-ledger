@@ -26,12 +26,26 @@
 "url": "https://www.federalreserve.gov/newsevents/speech/barr20261116a.htm",
 "tier": "primary",
 "checked": "2026-11-28"
+},
+{
+"text": "ECB press release on its Financial Stability Review, 2026-11-18: 'Investment in AI infrastructure is increasingly funded through debt'; 'Banks' and non-banks' exposures to AI financing and sovereign bonds leave them exposed to repricing risks'",
+"url": "https://www.bde.es/f/webbe/GAP/Secciones/SalaPrensa/ComunicadosBCE/NotasInformativasBCE/26/presbce2026-151en.pdf",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "Bank of England Financial Stability Report, 2026-11-26: bond issuance by the largest AI data center companies is 'set to exceed $305 billion in 2026, accounting for around 8% of global investment-grade issuance'; the Nasdaq 100 'has fallen around 13% from its October peak'",
+"url": "https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026",
+"tier": "primary",
+"checked": "2026-11-29"
 }
 ],
 "sources": [
 "https://www.federalreserve.gov/newsevents/speech/barr20261116a.htm",
 "https://www.federalreserve.gov/publications/files/financial-stability-report-20261113.pdf",
-"https://fred.stlouisfed.org/series/NASDAQCOM"
+"https://fred.stlouisfed.org/series/NASDAQCOM",
+"https://www.bde.es/f/webbe/GAP/Secciones/SalaPrensa/ComunicadosBCE/NotasInformativasBCE/26/presbce2026-151en.pdf",
+"https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026"
 ],
 "history": [
 {
@@ -63,6 +77,11 @@
 "date": "2026-11-28",
 "status": "open",
 "note": "Sources read again: both Federal Reserve facts match. The Nasdaq level for the first condition is now read: 25,466.19. Title was 'Debt-funded AI buildout (sell-off reported, not confirmed)'; the fall is confirmed from the index series, its link to AI debt is not. The Dell example was moved to unconfirmed. Conditions unchanged."
+},
+{
+"date": "2026-11-29",
+"status": "open",
+"note": "Markets widened from US only to the euro area and the UK: the ECB and the Bank of England both name AI financing as an exposure of their own banks and funds. Two facts added. Conditions and forecasts unchanged."
 }
 ],
 "unconfirmed_facts": [

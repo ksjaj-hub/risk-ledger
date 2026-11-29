@@ -92,6 +92,14 @@
    "factors": [
     "yuan_weakening"
    ]
+  },
+  "2026-france-budget-deficit": {
+   "group": "france_fiscal",
+   "factors": []
+  },
+  "2026-uk-inflation-bank-rate": {
+   "group": "uk_rates",
+   "factors": []
   }
  },
  "score": {
@@ -126,6 +134,11 @@
    "date": "2026-11-29",
    "version": 2,
    "change": "Score method 3. A direct link no longer counts toward a sector's score where the measured evidence (strong or moderate) points the other way. Written after a reader asked why energy was at the top level: the oil card counted for energy although on the 423 oil-spike days since 1990 energy beat the market by 1.37 points on average. Checked against every card and sector before applying: this one pair is the only one affected. Scores from before this date in sector_scores/snapshots carry score_version 2."
+  },
+  {
+   "date": "2026-11-29",
+   "version": 2,
+   "change": "Two cards added (France budget, UK inflation and rates) with no measured factor and no sector named: the sector table is measured on US sectors and no shock in it describes a French or UK event. They add nothing to any sector score."
   }
  ]
 }

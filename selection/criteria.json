@@ -143,7 +143,7 @@
  ],
  "audit": {
   "checked_on": "2026-11-27",
-  "note": "Each of the 12 cards against version 1. 'partly' means the card stands on confirmed facts but one condition or its timing falls short. Only what is in the card files was used; no new source was read for this check. On 2026-11-28 the sources of three cards (oil, private credit, AI buildout) were read again and their lines updated.",
+  "note": "Each of the 12 cards against version 1. 'partly' means the card stands on confirmed facts but one condition or its timing falls short. Only what is in the card files was used; no new source was read for this check. On 2026-11-28 the sources of three cards (oil, private credit, AI buildout) were read again and their lines updated. On 2026-11-29 two cards were opened (France budget, UK inflation and rates) and audited.",
   "cards": {
    "2026-us-appropriations-lapse": {
     "door": "a",
@@ -312,12 +312,107 @@
      "en": "Below our selection criteria: one condition waits on an SEC inquiry that nobody has confirmed.",
      "ko": "선정 기준 미달: 조건 하나가 아무도 확인하지 않은 SEC 조사에 걸려 있습니다."
     }
+   },
+   "2026-france-budget-deficit": {
+    "door": "a",
+    "results": {
+     "S1": "met",
+     "S2": "met",
+     "S3": "met",
+     "S4": "met",
+     "S5": "partly",
+     "S6": "met"
+    },
+    "gap": {
+     "en": "The fiscal council's opinion is from 2026-09-25 and the Assembly vote from 2026-11-04; the card opened on 2026-11-29. The door is (a) read as a euro area member government, with (b) as support: the ECB and Bank of England stability reports.",
+     "ko": "재정 고등위원회 의견은 2026-09-25, 하원 표결은 2026-11-04인데 카드는 2026-11-29에 열었습니다. 문은 (가)를 유로존 회원국 정부로 읽은 것이고, 유럽중앙은행과 영국 중앙은행의 금융안정보고서가 (나)로 뒷받침합니다."
+    },
+    "fix": {
+     "en": "Cannot be fixed afterwards. Later cards are opened within the 24-hour rule.",
+     "ko": "나중에 고칠 수 없습니다. 이후 카드는 24시간 안에 엽니다."
+    }
+   },
+   "2026-uk-inflation-bank-rate": {
+    "door": "b",
+    "results": {
+     "S1": "met",
+     "S2": "met",
+     "S3": "met",
+     "S4": "met",
+     "S5": "partly",
+     "S6": "met"
+    },
+    "gap": {
+     "en": "The rate decision is from 2026-11-04; the card opened on 2026-11-29. The UK is not one of the four economies of door (a); the card comes in through (b), the Bank of England's Financial Stability Report of 2026-11-26.",
+     "ko": "금리 결정은 2026-11-04인데 카드는 2026-11-29에 열었습니다. 영국은 (가) 문의 네 경제에 들지 않습니다. 이 카드는 (나) 문, 곧 2026-11-26 영국 중앙은행 금융안정보고서로 들어왔습니다."
+    },
+    "fix": {
+     "en": "Cannot be fixed afterwards. Later cards are opened within the 24-hour rule.",
+     "ko": "나중에 고칠 수 없습니다. 이후 카드는 24시간 안에 엽니다."
+    }
    }
   }
  },
  "left_out": {
   "note": "Events looked at in the weekday check and not given a card, with the criterion they failed. Kept from 2026-11-27. Lines are added, never removed.",
-  "items": []
+  "items": [
+   {
+    "date": "2026-11-29",
+    "event": {
+     "en": "Korea: Bank of Korea raised its Base Rate to 3.25% on 2026-11-26. Korea is not among the four economies of door (a), and the passages on household debt and housing could not be read in the original text",
+     "ko": "한국: 한국은행이 2026-11-26 기준금리를 3.25%로 인상. 한국은 (가) 문의 네 경제에 들지 않고, 가계부채와 주택 관련 대목은 원문으로 읽지 못했습니다"
+    },
+    "failed": "S2"
+   },
+   {
+    "date": "2026-11-29",
+    "event": {
+     "en": "Türkiye: IMF staff statement of 2026-11-27 on reserves and inflation. The page could not be opened, and the IMF is not a door under S2",
+     "ko": "튀르키예: 외환보유액과 물가에 관한 2026-11-27 IMF 실무진 성명. 페이지를 열지 못했고, IMF는 2번 기준의 문이 아닙니다"
+    },
+    "failed": "S1"
+   },
+   {
+    "date": "2026-11-29",
+    "event": {
+     "en": "China: developer and local-government financing vehicle bond stress. Press reports only; no official source read",
+     "ko": "중국: 부동산 개발사와 지방정부 자금조달기구의 채권 부실. 언론 보도뿐이고 공식 출처를 읽지 못했습니다"
+    },
+    "failed": "S1"
+   },
+   {
+    "date": "2026-11-29",
+    "event": {
+     "en": "Japan: fiscal concern and the 10-year yield. The yield is already a condition of the Bank of Japan card",
+     "ko": "일본: 재정 우려와 10년 국채 금리. 금리는 이미 일본은행 카드의 조건입니다"
+    },
+    "failed": "S6"
+   },
+   {
+    "date": "2026-11-29",
+    "event": {
+     "en": "Europe: gas prices and the Russia-Ukraine war. The gas price is read on the oil card; no official source read on the war's present state",
+     "ko": "유럽: 가스 가격과 러시아·우크라이나 전쟁. 가스 가격은 유가 카드에서 읽고, 전쟁의 지금 상태는 공식 출처를 읽지 못했습니다"
+    },
+    "failed": "S6"
+   },
+   {
+    "date": "2026-11-29",
+    "event": {
+     "en": "Taiwan Strait and China's rare earth export controls. No official source dated November 2026 was read",
+     "ko": "대만 해협과 중국의 희토류 수출 통제. 2026년 11월 날짜의 공식 출처를 읽지 못했습니다"
+    },
+    "failed": "S1"
+   },
+   {
+    "date": "2026-11-29",
+    "event": {
+     "en": "Emerging markets as a group: the IMF stability report of October 2026 says buffers have eroded 'in some cases' and names no country",
+     "ko": "신흥국 전체: 2026년 10월 IMF 금융안정보고서는 일부 나라의 완충 여력이 줄었다고만 적고 나라 이름을 들지 않았습니다"
+    },
+    "failed": "S4"
+   }
+  ]
  },
  "history": [
   {
@@ -335,6 +430,10 @@
   {
    "date": "2026-11-28",
    "note": "The 'never' sentence said conditions are never rewritten. One card's conditions were changed today, so the sentence now says what we actually hold to: the first wording is never erased and earlier odds are scored on it."
+  },
+  {
+   "date": "2026-11-29",
+   "note": "Two cards opened outside the United States and audited; both opened late and are marked 'partly' on S5. Seven events were looked at and left out, listed under left_out with the criterion they failed. Door (a) still names four economies only, which is why Korea has no card."
   }
  ],
  "stage": "beta"

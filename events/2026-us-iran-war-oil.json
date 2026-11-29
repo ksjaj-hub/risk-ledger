@@ -4,7 +4,9 @@
  "title": "US-Iran conflict and disrupted oil shipments through the Strait of Hormuz",
  "category": "geopolitical",
  "markets": [
-  "US"
+  "US",
+  "EU",
+  "GB"
  ],
  "first_recorded": "2026-11-26",
  "event_started": "2026-02-28",
@@ -41,6 +43,18 @@
    "url": "https://www.eia.gov/todayinenergy/detail.php?id=68485",
    "tier": "primary",
    "checked": "2026-11-28"
+  },
+  {
+   "text": "Bank of England Financial Stability Report, 2026-11-26: Brent is 'currently $92 per barrel, up from $75 at the time of the July FSR'; European spot gas is 81 euros per MWh, up from around 46",
+   "url": "https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Bank of England minutes, meeting ending 2026-11-04: direct energy effects added 'around 1 percentage point' to UK inflation in September; the ECB statement of 2026-10-29 gives euro area energy inflation of 18.9% in September",
+   "url": "https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy-summary-and-minutes/2026/monetary-policy-summary-and-minutes-november-2026.pdf",
+   "tier": "primary",
+   "checked": "2026-11-29"
   }
  ],
  "resolution_conditions": {
@@ -62,7 +76,9 @@
  "sources": [
   "https://www.eia.gov/outlooks/steo/archives/nov26.pdf",
   "https://www.eia.gov/pressroom/releases/press584.php",
-  "https://www.eia.gov/todayinenergy/detail.php?id=68485"
+  "https://www.eia.gov/todayinenergy/detail.php?id=68485",
+  "https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026",
+  "https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy-summary-and-minutes/2026/monetary-policy-summary-and-minutes-november-2026.pdf"
  ],
  "history": [
   {
@@ -104,6 +120,11 @@
    "date": "2026-11-28",
    "status": "open",
    "note": "Sources read again. Start corrected from early March to 2026-02-28 (EIA). Title was 'Middle East military action and disrupted oil shipments through the Strait of Hormuz'; EIA names the US-Iran conflict. The attack reported on 11-24 happened on 11-23. Outlook link moved to the fixed November edition. VIX 31.05 on 2026-03-27 matches the series and was dropped as unneeded. Conditions unchanged."
+  },
+  {
+   "date": "2026-11-29",
+   "status": "open",
+   "note": "Markets widened from US only to the euro area and the UK, with two facts from the Bank of England on European gas and UK inflation. Japan and other oil importers are not added: no official source was read for them. Conditions and forecasts unchanged."
   }
  ],
  "note": "Not investment advice. Forecasts are AFMX's own judgment, scored in public.",
