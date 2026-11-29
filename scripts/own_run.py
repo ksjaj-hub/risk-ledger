@@ -770,6 +770,24 @@ def run_diagnose2():
                                                             "results": res}, indent=1))
 
 
+def run_shadow():
+    """Shadow record: today's reading of the two candidates that survived (C12a publishable, X5 shadow record),
+    appended to research/own/shadow.csv. Nothing on the public page reads this file. One row per candidate and data day."""
+    M, path = Mk(), OUT / "shadow.csv"
+    seen = set(tuple(l.split(",")[1:3]) for l in path.read_text().splitlines()[1:]) if path.exists() else set()
+    with open(path, "a") as f:
+        if not seen and (not path.exists() or path.stat().st_size == 0):
+            f.write("written,candidate,data_day,rank\n")
+        for cid in ("C12a", "X5"):
+            raw = np.asarray(CAND[cid](M), float)
+            raw[~np.isfinite(raw)] = nan
+            rk = C.past_rank_fast(raw, C.WARM)
+            i = np.flatnonzero(~np.isnan(rk))[-1]
+            if (cid, M.days[i]) not in seen:
+                f.write(f"{dt.date.today().isoformat()},{cid},{M.days[i]},{rk[i]:.4f}\n")
+            print("shadow", cid, M.days[i], round(float(rk[i]), 4), flush=True)
+
+
 if __name__ == "__main__":
     what = sys.argv[1]
-    {"build": build, "references": run_references, "diagnose": run_diagnose, "diagnose2": run_diagnose2}.get(what, lambda: run_stage(what, *sys.argv[2:3]))()
+    {"build": build, "references": run_references, "diagnose": run_diagnose, "diagnose2": run_diagnose2, "shadow": run_shadow}.get(what, lambda: run_stage(what, *sys.argv[2:3]))()
