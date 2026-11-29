@@ -1,2 +1,2 @@
-own_text.py build3
-reads the stability reports of the Fed, ECB and Bank of Japan, builds T3; reads no outcome
+own_run.py screen stability
+stability-report candidate T3 (two periods only), first period
