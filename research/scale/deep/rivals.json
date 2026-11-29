@@ -1,0 +1,180 @@
+{
+ "compared": [
+  "vix_rank_alone",
+  "ofr_fsi",
+  "ciss_us",
+  "v3_long",
+  "P"
+ ],
+ "pairs": {
+  "21d_5pct": {
+   "first_day": "2007-01-03",
+   "last_day": "2026-08-31",
+   "days": 4946,
+   "share_of_days_with_fall": 0.192,
+   "auroc": {
+    "F2v": 0.663,
+    "vix_rank_alone": 0.66,
+    "ofr_fsi": 0.639,
+    "ciss_us": 0.631,
+    "v3_long": 0.658,
+    "P": 0.658
+   },
+   "F2v_minus": {
+    "vix_rank_alone": {
+     "value": 0.003,
+     "interval_95": [
+      -0.018,
+      0.024
+     ],
+     "p_two_sided": 0.77661
+    },
+    "ofr_fsi": {
+     "value": 0.024,
+     "interval_95": [
+      -0.016,
+      0.074
+     ],
+     "p_two_sided": 0.25387
+    },
+    "ciss_us": {
+     "value": 0.032,
+     "interval_95": [
+      -0.012,
+      0.086
+     ],
+     "p_two_sided": 0.17391
+    },
+    "v3_long": {
+     "value": 0.005,
+     "interval_95": [
+      -0.026,
+      0.042
+     ],
+     "p_two_sided": 0.67366
+    },
+    "P": {
+     "value": 0.005,
+     "interval_95": [
+      -0.021,
+      0.035
+     ],
+     "p_two_sided": 0.66367
+    }
+   }
+  },
+  "63d_10pct": {
+   "first_day": "2007-01-03",
+   "last_day": "2026-07-01",
+   "days": 4904,
+   "share_of_days_with_fall": 0.162,
+   "auroc": {
+    "F2v": 0.662,
+    "vix_rank_alone": 0.643,
+    "ofr_fsi": 0.662,
+    "ciss_us": 0.655,
+    "v3_long": 0.625,
+    "P": 0.657
+   },
+   "F2v_minus": {
+    "vix_rank_alone": {
+     "value": 0.019,
+     "interval_95": [
+      -0.014,
+      0.053
+     ],
+     "p_two_sided": 0.27386
+    },
+    "ofr_fsi": {
+     "value": 0.0,
+     "interval_95": [
+      -0.073,
+      0.074
+     ],
+     "p_two_sided": 0.94653
+    },
+    "ciss_us": {
+     "value": 0.007,
+     "interval_95": [
+      -0.067,
+      0.081
+     ],
+     "p_two_sided": 0.83058
+    },
+    "v3_long": {
+     "value": 0.037,
+     "interval_95": [
+      -0.014,
+      0.096
+     ],
+     "p_two_sided": 0.1979
+    },
+    "P": {
+     "value": 0.004,
+     "interval_95": [
+      -0.039,
+      0.053
+     ],
+     "p_two_sided": 0.76762
+    }
+   }
+  },
+  "126d_10pct": {
+   "first_day": "2007-01-03",
+   "last_day": "2026-03-31",
+   "days": 4841,
+   "share_of_days_with_fall": 0.253,
+   "auroc": {
+    "F2v": 0.581,
+    "vix_rank_alone": 0.581,
+    "ofr_fsi": 0.608,
+    "ciss_us": 0.586,
+    "v3_long": 0.556,
+    "P": 0.581
+   },
+   "F2v_minus": {
+    "vix_rank_alone": {
+     "value": -0.0,
+     "interval_95": [
+      -0.036,
+      0.04
+     ],
+     "p_two_sided": 0.92254
+    },
+    "ofr_fsi": {
+     "value": -0.026,
+     "interval_95": [
+      -0.104,
+      0.067
+     ],
+     "p_two_sided": 0.63368
+    },
+    "ciss_us": {
+     "value": -0.004,
+     "interval_95": [
+      -0.079,
+      0.081
+     ],
+     "p_two_sided": 0.90655
+    },
+    "v3_long": {
+     "value": 0.025,
+     "interval_95": [
+      -0.043,
+      0.094
+     ],
+     "p_two_sided": 0.49175
+    },
+    "P": {
+     "value": -0.0,
+     "interval_95": [
+      -0.056,
+      0.065
+     ],
+     "p_two_sided": 0.97051
+    }
+   }
+  }
+ },
+ "correlation_F2v_with_vix_rank": 0.944
+}
