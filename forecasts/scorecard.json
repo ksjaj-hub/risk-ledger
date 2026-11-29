@@ -1,6 +1,6 @@
 {
  "note": "Brier score, lower is better. Headline uses forecast 1 of each deadline only. Fewer than about 30 settled questions say very little.",
- "questions": 32,
+ "questions": 46,
  "settled": 0,
  "next_deadline": "2026-12-12",
  "brier": null,
@@ -26,6 +26,72 @@
    "written_on": "2026-11-27",
    "deadline": "2027-03-31",
    "p": 0.15,
+   "outcome": null,
+   "first_for_deadline": true,
+   "brier": null
+  },
+  {
+   "card": "2026-australia-rba-rate-rise-housing",
+   "n": 1,
+   "question": "resolved",
+   "written_on": "2026-11-29",
+   "deadline": "2027-05-31",
+   "p": 0.5,
+   "outcome": null,
+   "first_for_deadline": true,
+   "brier": null
+  },
+  {
+   "card": "2026-australia-rba-rate-rise-housing",
+   "n": 1,
+   "question": "worsened",
+   "written_on": "2026-11-29",
+   "deadline": "2027-05-31",
+   "p": 0.08,
+   "outcome": null,
+   "first_for_deadline": true,
+   "brier": null
+  },
+  {
+   "card": "2026-brazil-copom-inflation-pause",
+   "n": 1,
+   "question": "resolved",
+   "written_on": "2026-11-29",
+   "deadline": "2027-06-30",
+   "p": 0.4,
+   "outcome": null,
+   "first_for_deadline": true,
+   "brier": null
+  },
+  {
+   "card": "2026-brazil-copom-inflation-pause",
+   "n": 1,
+   "question": "worsened",
+   "written_on": "2026-11-29",
+   "deadline": "2027-06-30",
+   "p": 0.12,
+   "outcome": null,
+   "first_for_deadline": true,
+   "brier": null
+  },
+  {
+   "card": "2026-canada-boc-rate-rise",
+   "n": 1,
+   "question": "resolved",
+   "written_on": "2026-11-29",
+   "deadline": "2027-04-30",
+   "p": 0.55,
+   "outcome": null,
+   "first_for_deadline": true,
+   "brier": null
+  },
+  {
+   "card": "2026-canada-boc-rate-rise",
+   "n": 1,
+   "question": "worsened",
+   "written_on": "2026-11-29",
+   "deadline": "2027-04-30",
+   "p": 0.08,
    "outcome": null,
    "first_for_deadline": true,
    "brier": null
@@ -119,6 +185,50 @@
    "brier": null
   },
   {
+   "card": "2026-india-rbi-rate-rise",
+   "n": 1,
+   "question": "resolved",
+   "written_on": "2026-11-29",
+   "deadline": "2027-04-30",
+   "p": 0.4,
+   "outcome": null,
+   "first_for_deadline": true,
+   "brier": null
+  },
+  {
+   "card": "2026-india-rbi-rate-rise",
+   "n": 1,
+   "question": "worsened",
+   "written_on": "2026-11-29",
+   "deadline": "2027-04-30",
+   "p": 0.12,
+   "outcome": null,
+   "first_for_deadline": true,
+   "brier": null
+  },
+  {
+   "card": "2026-indonesia-rupiah-bi-rate",
+   "n": 1,
+   "question": "resolved",
+   "written_on": "2026-11-29",
+   "deadline": "2027-03-31",
+   "p": 0.5,
+   "outcome": null,
+   "first_for_deadline": true,
+   "brier": null
+  },
+  {
+   "card": "2026-indonesia-rupiah-bi-rate",
+   "n": 1,
+   "question": "worsened",
+   "written_on": "2026-11-29",
+   "deadline": "2027-03-31",
+   "p": 0.12,
+   "outcome": null,
+   "first_for_deadline": true,
+   "brier": null
+  },
+  {
    "card": "2026-japan-boj-tightening-yen",
    "n": 1,
    "question": "resolved",
@@ -180,6 +290,50 @@
    "written_on": "2026-11-27",
    "deadline": "2027-04-30",
    "p": 0.04,
+   "outcome": null,
+   "first_for_deadline": true,
+   "brier": null
+  },
+  {
+   "card": "2026-south-africa-inflation-sarb",
+   "n": 1,
+   "question": "resolved",
+   "written_on": "2026-11-29",
+   "deadline": "2027-05-31",
+   "p": 0.05,
+   "outcome": null,
+   "first_for_deadline": true,
+   "brier": null
+  },
+  {
+   "card": "2026-south-africa-inflation-sarb",
+   "n": 1,
+   "question": "worsened",
+   "written_on": "2026-11-29",
+   "deadline": "2027-05-31",
+   "p": 0.3,
+   "outcome": null,
+   "first_for_deadline": true,
+   "brier": null
+  },
+  {
+   "card": "2026-turkiye-reserves-fund-stress",
+   "n": 1,
+   "question": "resolved",
+   "written_on": "2026-11-29",
+   "deadline": "2027-05-31",
+   "p": 0.15,
+   "outcome": null,
+   "first_for_deadline": true,
+   "brier": null
+  },
+  {
+   "card": "2026-turkiye-reserves-fund-stress",
+   "n": 1,
+   "question": "worsened",
+   "written_on": "2026-11-29",
+   "deadline": "2027-05-31",
+   "p": 0.3,
    "outcome": null,
    "first_for_deadline": true,
    "brier": null

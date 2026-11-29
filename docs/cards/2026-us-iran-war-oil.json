@@ -44,6 +44,12 @@
 "url": "https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy-summary-and-minutes/2026/monetary-policy-summary-and-minutes-november-2026.pdf",
 "tier": "primary",
 "checked": "2026-11-29"
+},
+{
+"text": "Saudi Ministry of Finance, pre-budget statement for 2027, 2026-10-01: for 2026 'preliminary estimates indicate that real GDP declined by 3.6%, due to oil activities', which 'are expected to decline by approximately 21.8%'; the 2027 deficit is put at 'around 3.6% of GDP'. The statement cites 'economic and geopolitical developments' and does not name the conflict",
+"url": "https://mof.gov.sa/en/w/saudi-ministry-of-finance-announces-pre-budget-statement-for-fy2027-expenditures-estimated-at-sar-1-392-bn-and-revenues-at-sar-1-202-bn",
+"tier": "primary",
+"checked": "2026-11-29"
 }
 ],
 "sources": [
@@ -51,7 +57,8 @@
 "https://www.eia.gov/pressroom/releases/press584.php",
 "https://www.eia.gov/todayinenergy/detail.php?id=68485",
 "https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026",
-"https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy-summary-and-minutes/2026/monetary-policy-summary-and-minutes-november-2026.pdf"
+"https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy-summary-and-minutes/2026/monetary-policy-summary-and-minutes-november-2026.pdf",
+"https://mof.gov.sa/en/w/saudi-ministry-of-finance-announces-pre-budget-statement-for-fy2027-expenditures-estimated-at-sar-1-392-bn-and-revenues-at-sar-1-202-bn"
 ],
 "history": [
 {
@@ -98,6 +105,11 @@
 "date": "2026-11-29",
 "status": "open",
 "note": "Markets widened from US only to the euro area and the UK, with two facts from the Bank of England on European gas and UK inflation. Japan and other oil importers are not added: no official source was read for them. Conditions and forecasts unchanged."
+},
+{
+"date": "2026-11-29",
+"status": "open",
+"note": "Saudi Arabia added to markets with one fact from its Ministry of Finance (oil activities down about 21.8% in 2026). Conditions and forecasts unchanged."
 }
 ],
 "unconfirmed_facts": [
@@ -961,7 +973,8 @@
 "USO",
 "BNO",
 "XLE",
-"JETS"
+"JETS",
+"KSA"
 ],
 "card_factors": [
 "oil_spike"

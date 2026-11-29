@@ -1,5 +1,5 @@
 {
- "checked_at_utc": "2026-11-29T17:36Z",
+ "checked_at_utc": "2026-11-29T18:13Z",
  "passed": 18,
  "total": 18,
  "checks": [
@@ -7,14 +7,14 @@
    "area": "content",
    "id": "sources_per_card",
    "pass": true,
-   "now": "15/15 cards have 2+ sources",
+   "now": "22/22 cards have 2+ sources",
    "bar": "every card has 2 or more sources"
   },
   {
    "area": "content",
    "id": "primary_source_per_card",
    "pass": true,
-   "now": "23/23 cards and cases have a primary source",
+   "now": "30/30 cards and cases have a primary source",
    "bar": "every card and case has at least one primary source"
   },
   {
@@ -28,14 +28,14 @@
    "area": "content",
    "id": "fact_links",
    "pass": true,
-   "now": "61/61 facts carry their own link",
+   "now": "113/113 facts carry their own link",
    "bar": "every fact links to its article"
   },
   {
    "area": "content",
    "id": "freshness",
    "pass": true,
-   "now": "15/15 open cards reviewed in the last 7 days",
+   "now": "22/22 open cards reviewed in the last 7 days",
    "bar": "all open cards"
   },
   {
@@ -56,14 +56,14 @@
    "area": "content",
    "id": "korean_cards",
    "pass": true,
-   "now": "15/15",
+   "now": "22/22",
    "bar": "all cards translated"
   },
   {
    "area": "content",
    "id": "conditions_present",
    "pass": true,
-   "now": "15/15 cards have both resolution and worsening conditions",
+   "now": "22/22 cards have both resolution and worsening conditions",
    "bar": "all cards"
   },
   {
@@ -126,7 +126,7 @@
    "area": "screen",
    "id": "page_weight",
    "pass": true,
-   "now": "first screen 146 KB in English, 155 KB in Korean; with every card and tab opened 275 KB and 342 KB",
+   "now": "first screen 154 KB in English, 167 KB in Korean; with every card and tab opened 328 KB and 429 KB",
    "bar": "300 KB or less on the first screen, in both languages"
   }
  ],

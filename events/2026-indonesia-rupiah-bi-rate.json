@@ -1,0 +1,130 @@
+{
+ "schema": 1,
+ "id": "2026-indonesia-rupiah-bi-rate",
+ "title": "Indonesia: Bank Indonesia raises its rate to 6.00% to steady the rupiah",
+ "category": "monetary policy",
+ "markets": [
+  "ID"
+ ],
+ "first_recorded": "2026-11-29",
+ "event_started": "2026-11-18",
+ "status": "open",
+ "what_happened": "Bank Indonesia raised its policy rate by 0.25 points to 6.00% on 2026-11-18, saying the aim was to steady the rupiah against global uncertainty and to keep inflation in its target range. The rupiah stood at 18,245 per US dollar on 2026-11-17, and foreign investors sold $0.9 billion of Indonesian shares in the quarter to 2026-11-16. Inflation, at 3.23% in October, is inside the target range.",
+ "how_it_reaches_markets": "A weaker rupiah raises the cost of imports and of dollar debt for Indonesian companies and cuts returns for foreign holders of Indonesian shares and bonds, who may sell. Higher rates to defend the currency raise borrowing costs at home. Pressure on Indonesian banks and on companies that borrow in dollars.",
+ "sourced_facts": [
+  {
+   "text": "Bank Indonesia, 2026-11-18: the Board of Governors meeting of 17 and 18 November 'decided to raise the BI-Rate by 25 bps to 6.00%', the deposit facility rate to 5.25% and the lending facility rate to 6.75%",
+   "url": "https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2825426.aspx",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Same release: the increases 'aim to further strengthen Rupiah exchange rate stabilisation efforts against the impact of heightened global uncertainty' and are 'a pre-emptive measure' to keep inflation in the 2.5±1% target corridor",
+   "url": "https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2825426.aspx",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Same release: 'The Rupiah exchange rate stood at Rp18,245 per US dollar on 17th November 2026, depreciating by 0.66% (ptp) compared with the position at the end of October 2026'",
+   "url": "https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2825426.aspx",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Same release: equity outflows totalled USD0.9 billion in the fourth quarter to 2026-11-16, while capital flows overall 'recorded net inflows of USD4.80 billion', helped by government global bond and sukuk issues; reserves were 'USD146.8 billion at the end of October 2026, equivalent to 5.3 months of imports'",
+   "url": "https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2825426.aspx",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Same release: consumer price inflation was 3.23% in October 2026; the banking industry's capital adequacy ratio was 24.30% and gross non-performing loans 2.07% in September. It expects a further rise in the US policy rate",
+   "url": "https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2825426.aspx",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Bank Indonesia, 2026-06-09: the Board of Governors 'agreed on 9th June 2026 to increase the BI-Rate by 25 bps to 5.50%', as 'a further measure to strengthen Rupiah exchange rate stabilisation against the impact of heightened global turmoil'. The rate has risen 0.50 points more since then",
+   "url": "https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2811926.aspx",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  }
+ ],
+ "resolution_conditions": {
+  "written_on": "2026-11-29",
+  "resolved_when_all": [
+   "Bank Indonesia does not raise the BI-Rate at two consecutive monthly Board of Governors meetings"
+  ],
+  "worsened_when_any": [
+   "Bank Indonesia raises the BI-Rate by 0.5 percentage points or more at one meeting, or raises it at an unscheduled meeting",
+   "The rupiah rate that Bank Indonesia reports after a monthly meeting is weaker than Rp19,000 per US dollar"
+  ]
+ },
+ "relief_headlines_that_do_not_resolve_it": [
+  "One meeting with no change in the BI-Rate",
+  "Net capital inflows that come from government bond sales abroad while foreigners sell shares"
+ ],
+ "sources": [
+  "https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2825426.aspx",
+  "https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2811926.aspx"
+ ],
+ "history": [
+  {
+   "date": "2026-11-29",
+   "status": "open",
+   "note": "Card opened under selection criteria version 2, with numeric_criteria, counter_view and forecast 1 (by 2027-03-31: 50% resolved, 12% worsened)."
+  }
+ ],
+ "note": "Not investment advice. Forecasts are AFMX's own judgment, scored in public.",
+ "unconfirmed_facts": [
+  "The rise from 5.50% to 5.75% between June and November 2026, and any rise before June: dates not read. The page lists the decision before this one as 'BI-Rate Held at 5.75%'",
+  "The date of the December 2026 meeting: not read"
+ ],
+ "condition_reading_notes": {
+  "written_on": "2026-11-29",
+  "note": "How the conditions above are read.",
+  "notes": [
+   "The rupiah level is the one Bank Indonesia gives in the news release that follows each monthly Board of Governors meeting. 'Weaker than Rp19,000' means a figure above 19,000."
+  ]
+ },
+ "numeric_criteria": {
+  "version": 1,
+  "written_on": "2026-11-29",
+  "note": "How each condition is counted, in numbers, with the latest reading known when this was written. The resolution conditions above remain the test; where the two could be read differently, the original wording decides. 'latest' is a snapshot and is updated with a dated history line.",
+  "items": [
+   {
+    "side": "resolved",
+    "measure": "2 monthly Board of Governors meetings in a row with no increase in the BI-Rate",
+    "latest": "0 of 2. Raised to 6.00% on 2026-11-18",
+    "state": "not_met"
+   },
+   {
+    "side": "worsened",
+    "measure": "BI-Rate raised by 0.50 points or more at 1 meeting, or raised at an unscheduled meeting",
+    "latest": "0. The last rise was 0.25 at a scheduled meeting",
+    "state": "not_reached"
+   },
+   {
+    "side": "worsened",
+    "measure": "Rupiah above Rp19,000 per US dollar in Bank Indonesia's monthly release",
+    "latest": "Rp18,245 on 2026-11-17",
+    "state": "not_reached"
+   }
+  ]
+ },
+ "counter_view": {
+  "written_on": "2026-11-29",
+  "note": "The strongest reason this card's reading may be wrong. AFMX's own judgment, using the facts listed on the card.",
+  "text": "Inflation is inside the target range, reserves cover 5.3 months of imports, capital flows overall were a net inflow, and the banks' capital ratio is 24.30%. The rupiah fell 0.66% in two and a half weeks. Bank Indonesia calls the rise pre-emptive; a central bank that moves early with these buffers is not one in a currency crisis."
+ },
+ "forecasts": [
+  {
+   "n": 1,
+   "written_on": "2026-11-29",
+   "deadline": "2027-03-31",
+   "p_resolved": 0.5,
+   "p_worsened": 0.12,
+   "basis": "Bank Indonesia says it will keep orienting policy to rupiah stability and expects the US policy rate to rise further, so another rise is plausible; two monthly meetings in a row without one by the end of March is about even. Worsening needs a double step, an unscheduled rise, or a rupiah about 4% weaker than on 2026-11-17.",
+   "outcome": null
+  }
+ ]
+}

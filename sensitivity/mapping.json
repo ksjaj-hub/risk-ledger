@@ -104,6 +104,34 @@
   "2026-korea-bok-rate-rise": {
    "group": "korea_rates",
    "factors": []
+  },
+  "2026-india-rbi-rate-rise": {
+   "group": "india_rates",
+   "factors": []
+  },
+  "2026-canada-boc-rate-rise": {
+   "group": "canada_rates",
+   "factors": []
+  },
+  "2026-australia-rba-rate-rise-housing": {
+   "group": "australia_rates",
+   "factors": []
+  },
+  "2026-indonesia-rupiah-bi-rate": {
+   "group": "indonesia_fx",
+   "factors": []
+  },
+  "2026-brazil-copom-inflation-pause": {
+   "group": "brazil_rates",
+   "factors": []
+  },
+  "2026-turkiye-reserves-fund-stress": {
+   "group": "turkiye_fx",
+   "factors": []
+  },
+  "2026-south-africa-inflation-sarb": {
+   "group": "south_africa_rates",
+   "factors": []
   }
  },
  "score": {
@@ -143,6 +171,11 @@
    "date": "2026-11-29",
    "version": 2,
    "change": "Three cards added (France budget, UK inflation and rates, Korea rate rise) with no measured factor and no sector named: the sector table is measured on US sectors and no shock in it describes a French, UK or Korean event. They add nothing to any sector score."
+  },
+  {
+   "date": "2026-11-29",
+   "version": 2,
+   "change": "Seven cards added (India, Canada, Australia, Indonesia, Brazil, Türkiye, South Africa) with no measured factor and no sector named, for the same reason as the three before them: the sector table is measured on US sectors. They add nothing to any sector score."
   }
  ]
 }

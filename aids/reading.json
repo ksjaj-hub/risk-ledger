@@ -29,6 +29,30 @@
    "date": "2027-02-28",
    "en": "France: last day for a 2027 budget law on this card",
    "ko": "프랑스: 이 카드가 정한 2027년 재정법 기한"
+  },
+  {
+   "event": "2026-india-rbi-rate-rise",
+   "date": "2026-12-04",
+   "en": "India: Reserve Bank rate decision",
+   "ko": "인도 중앙은행 금리 결정"
+  },
+  {
+   "event": "2026-canada-boc-rate-rise",
+   "date": "2026-12-09",
+   "en": "Bank of Canada rate announcement",
+   "ko": "캐나다 중앙은행 금리 발표"
+  },
+  {
+   "event": "2026-south-africa-inflation-sarb",
+   "date": "2026-12-15",
+   "en": "South Africa: inflation for November",
+   "ko": "남아공 11월 물가 발표"
+  },
+  {
+   "event": "2026-south-africa-inflation-sarb",
+   "date": "2027-01-28",
+   "en": "South African Reserve Bank rate decision",
+   "ko": "남아공 중앙은행 금리 결정"
   }
  ],
  "exposure": {
@@ -70,7 +94,8 @@
    "USO",
    "BNO",
    "XLE",
-   "JETS"
+   "JETS",
+   "KSA"
   ],
   "2027-us-debt-limit": [
    "TLT",
@@ -109,6 +134,27 @@
   ],
   "2026-korea-bok-rate-rise": [
    "EWY"
+  ],
+  "2026-india-rbi-rate-rise": [
+   "INDA"
+  ],
+  "2026-canada-boc-rate-rise": [
+   "EWC"
+  ],
+  "2026-australia-rba-rate-rise-housing": [
+   "EWA"
+  ],
+  "2026-indonesia-rupiah-bi-rate": [
+   "EIDO"
+  ],
+  "2026-brazil-copom-inflation-pause": [
+   "EWZ"
+  ],
+  "2026-turkiye-reserves-fund-stress": [
+   "TUR"
+  ],
+  "2026-south-africa-inflation-sarb": [
+   "EZA"
   ]
  },
  "sector_names": {
@@ -248,6 +294,34 @@
   "2026-korea-bok-rate-rise": {
    "market_wide": false,
    "direct": []
+  },
+  "2026-india-rbi-rate-rise": {
+   "market_wide": false,
+   "direct": []
+  },
+  "2026-canada-boc-rate-rise": {
+   "market_wide": false,
+   "direct": []
+  },
+  "2026-australia-rba-rate-rise-housing": {
+   "market_wide": false,
+   "direct": []
+  },
+  "2026-indonesia-rupiah-bi-rate": {
+   "market_wide": false,
+   "direct": []
+  },
+  "2026-brazil-copom-inflation-pause": {
+   "market_wide": false,
+   "direct": []
+  },
+  "2026-turkiye-reserves-fund-stress": {
+   "market_wide": false,
+   "direct": []
+  },
+  "2026-south-africa-inflation-sarb": {
+   "market_wide": false,
+   "direct": []
   }
  },
  "factor_names": {
@@ -337,6 +411,11 @@
    "date": "2026-11-29",
    "en": "Three cards opened outside the US (France's budget, UK inflation and rates, Korea's rate rise). Selection criteria version 2 accepts any G20 government or central bank. Three older cards now list the other economies their own sources name.",
    "ko": "미국 밖 카드 세 장을 열었습니다(프랑스 예산, 영국 물가와 금리, 한국 금리 인상). 선정 기준 2판은 G20 회원의 정부와 중앙은행을 모두 받습니다. 기존 카드 세 장에는 출처가 이름을 적은 다른 나라를 닿는 시장으로 더했습니다."
+  },
+  {
+   "date": "2026-11-29",
+   "en": "Every G20 member was read at its central bank or government. Seven more cards opened (India, Canada, Australia, Indonesia, Brazil, Türkiye, South Africa); Korea's card now rests on the full statement. What was read and left without a card is listed in coverage/g20.json.",
+   "ko": "G20 회원을 모두 중앙은행이나 정부 문서로 읽었습니다. 카드 일곱 장을 더 열었고(인도, 캐나다, 호주, 인도네시아, 브라질, 튀르키예, 남아공), 한국 카드는 발표문 전문에 근거하도록 고쳤습니다. 읽고도 카드를 열지 않은 곳은 coverage/g20.json 에 적었습니다."
   }
  ],
  "glossary": {
@@ -748,6 +827,34 @@
   "2026-korea-bok-rate-rise": {
    "en": "Korea rate rise",
    "ko": "한국 금리 인상"
+  },
+  "2026-india-rbi-rate-rise": {
+   "en": "India rate rise",
+   "ko": "인도 금리 인상"
+  },
+  "2026-canada-boc-rate-rise": {
+   "en": "Canada rate rise",
+   "ko": "캐나다 금리 인상"
+  },
+  "2026-australia-rba-rate-rise-housing": {
+   "en": "Australia rate rise",
+   "ko": "호주 금리 인상"
+  },
+  "2026-indonesia-rupiah-bi-rate": {
+   "en": "Indonesia rupiah",
+   "ko": "인도네시아 루피아"
+  },
+  "2026-brazil-copom-inflation-pause": {
+   "en": "Brazil rate pause",
+   "ko": "브라질 금리 인하 중단"
+  },
+  "2026-turkiye-reserves-fund-stress": {
+   "en": "Türkiye reserves",
+   "ko": "튀르키예 외환보유액"
+  },
+  "2026-south-africa-inflation-sarb": {
+   "en": "South Africa inflation",
+   "ko": "남아공 물가"
   }
  }
 }

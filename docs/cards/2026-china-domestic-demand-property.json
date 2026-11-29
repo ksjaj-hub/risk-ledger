@@ -20,11 +20,25 @@
 "url": "https://www.stats.gov.cn/english/PressRelease//202611/t20261116_1965843.html",
 "tier": "primary",
 "checked": "2026-11-26"
+},
+{
+"text": "National Bureau of Statistics, released 2026-11-16, January to October 2026: floor space of new housing starts -24.4% y/y, sales of newly built commercial housing -13.7% by area and -14.3% by value, funds available to developers -21.9%, of which domestic loans -33.4%; second-hand home transactions (housing ministry data) +11.4% by area",
+"url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261116_1965840.html",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "People's Bank of China, Monetary Policy Committee meeting of 2026-09-19: it will continue a moderately loose monetary policy (继续实施适度宽松的货币政策); it says the economy faces strong supply and weak demand (供强需弱) and that the yuan stayed basically stable (保持基本稳定)",
+"url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026092416074632670/index.html",
+"tier": "primary",
+"checked": "2026-11-29"
 }
 ],
 "sources": [
 "https://www.stats.gov.cn/english/PressRelease//202611/t20261116_1965843.html",
-"https://www.stats.gov.cn/english/PressRelease/202610/t20261019_1965619.html"
+"https://www.stats.gov.cn/english/PressRelease/202610/t20261019_1965619.html",
+"https://www.stats.gov.cn/sj/zxfb/202611/t20261116_1965840.html",
+"https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026092416074632670/index.html"
 ],
 "history": [
 {
@@ -51,6 +65,11 @@
 "date": "2026-11-27",
 "status": "open",
 "note": "Added forecast 1: by 2027-05-31, 3% resolved, 60% worsened. Scored in public (forecasts/README.md). Conditions unchanged."
+},
+{
+"date": "2026-11-29",
+"status": "open",
+"note": "Two facts added: housing starts, sales and developer funding for January to October (statistics bureau) and the central bank's stance from its third-quarter committee meeting. Conditions and forecasts unchanged."
 }
 ],
 "unconfirmed_facts": [

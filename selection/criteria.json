@@ -143,11 +143,19 @@
   {
    "en": "Version 2 widened door (a) from four economies to the G20 on 2026-11-29, after a reader said empty cells outside the United States made no sense. The G20 was chosen because it is a list someone else drew up. Wider entry means more cards, and more cards raise the residual index without the world changing.",
    "ko": "2판은 2026-11-29에 (가) 문을 네 경제에서 G20으로 넓혔습니다. 미국 밖 칸이 비어 있는 것이 말이 안 된다는 독자 의견을 받은 뒤입니다. G20을 고른 것은 남이 정한 목록이기 때문입니다. 문이 넓어지면 카드가 늘고, 카드가 늘면 세상이 그대로여도 남은 리스크 지수가 오릅니다."
+  },
+  {
+   "en": "Most of the ten cards opened on 2026-11-29 are central banks answering the same energy shock and the same stronger dollar. They count as separate cards because each ends with a different central bank's decision, but they are not ten independent risks, and the residual index adds them as if they were.",
+   "ko": "2026-11-29에 연 카드 열 장의 대부분은 같은 에너지 충격과 같은 달러 강세에 대응하는 중앙은행들입니다. 끝이 각기 다른 중앙은행의 결정에 달려 있어 카드는 따로지만, 서로 독립된 리스크 열 개는 아닙니다. 남은 리스크 지수는 이를 독립된 것처럼 더합니다."
+  },
+  {
+   "en": "For each G20 member we read one or two documents, mostly the latest rate decision. Channels the document does not cover (bank loans, property, public finances) were not looked at for most members; coverage/g20.json says what was read for each. The African Union, a G20 member without one central bank or budget, was not covered.",
+   "ko": "G20 회원마다 읽은 문서는 한두 건이고 대부분 가장 최근의 금리 결정문입니다. 그 문서가 다루지 않는 통로(은행 대출, 부동산, 재정)는 대부분의 회원에서 살펴보지 못했습니다. 회원별로 무엇을 읽었는지는 coverage/g20.json 에 적었습니다. 하나의 중앙은행이나 예산이 없는 아프리카연합은 다루지 못했습니다."
   }
  ],
  "audit": {
   "checked_on": "2026-11-27",
-  "note": "Each of the 12 cards against version 1. 'partly' means the card stands on confirmed facts but one condition or its timing falls short. Only what is in the card files was used; no new source was read for this check. On 2026-11-28 the sources of three cards (oil, private credit, AI buildout) were read again and their lines updated. On 2026-11-29 two cards were opened (France budget, UK inflation and rates) and audited. A third card (Korea rate rise) was opened the same day under version 2.",
+  "note": "Each of the 12 cards against version 1. 'partly' means the card stands on confirmed facts but one condition or its timing falls short. Only what is in the card files was used; no new source was read for this check. On 2026-11-28 the sources of three cards (oil, private credit, AI buildout) were read again and their lines updated. On 2026-11-29 two cards were opened (France budget, UK inflation and rates) and audited. A third card (Korea rate rise) was opened the same day under version 2. On 2026-11-29 ten cards in all were opened and audited (France, United Kingdom, Korea, India, Canada, Australia, Indonesia, Brazil, Türkiye, South Africa).",
   "cards": {
    "2026-us-appropriations-lapse": {
     "door": "a",
@@ -366,8 +374,141 @@
      "S6": "met"
     },
     "gap": {
-     "en": "The decision is from Thursday 2026-11-26 and the card opened on 2026-11-29, past the 24-hour rule. Only the rate and two sentences were read in the original; the rest of the statement is listed as unconfirmed.",
-     "ko": "결정은 2026-11-26 목요일인데 카드는 2026-11-29에 열어 24시간 규칙을 넘겼습니다. 원문으로 읽은 것은 금리와 두 문장뿐이고, 발표문의 나머지는 미확인으로 적었습니다."
+     "en": "The decision is from Thursday 2026-11-26 and the card opened on 2026-11-29, past the 24-hour rule. The statement was read in full later the same day.",
+     "ko": "결정은 2026-11-26 목요일인데 카드는 2026-11-29에 열어 24시간 규칙을 넘겼습니다. 발표문 전문은 같은 날 나중에 읽었습니다."
+    },
+    "fix": {
+     "en": "Cannot be fixed afterwards. Later cards are opened within the 24-hour rule.",
+     "ko": "나중에 고칠 수 없습니다. 이후 카드는 24시간 안에 엽니다."
+    }
+   },
+   "2026-india-rbi-rate-rise": {
+    "door": "a",
+    "results": {
+     "S1": "met",
+     "S2": "met",
+     "S3": "met",
+     "S4": "met",
+     "S5": "partly",
+     "S6": "met"
+    },
+    "gap": {
+     "en": "The decision is from 2026-10-07 and the card opened on 2026-11-29, past the 24-hour rule. We did not check for a statement between that date and the meeting of 2026-12-02 to 04; none was scheduled.",
+     "ko": "결정은 2026-10-07인데 카드는 2026-11-29에 열어 24시간 규칙을 넘겼습니다. 그날부터 2026-12-02~04 회의 사이에 다른 발표가 있었는지는 확인하지 않았습니다(예정된 회의는 없었습니다)."
+    },
+    "fix": {
+     "en": "Cannot be fixed afterwards. Later cards are opened within the 24-hour rule.",
+     "ko": "나중에 고칠 수 없습니다. 이후 카드는 24시간 안에 엽니다."
+    }
+   },
+   "2026-canada-boc-rate-rise": {
+    "door": "a",
+    "results": {
+     "S1": "met",
+     "S2": "met",
+     "S3": "met",
+     "S4": "met",
+     "S5": "partly",
+     "S6": "met"
+    },
+    "gap": {
+     "en": "The decision is from 2026-10-28 and the card opened on 2026-11-29, past the 24-hour rule.",
+     "ko": "결정은 2026-10-28인데 카드는 2026-11-29에 열어 24시간 규칙을 넘겼습니다."
+    },
+    "fix": {
+     "en": "Cannot be fixed afterwards. Later cards are opened within the 24-hour rule.",
+     "ko": "나중에 고칠 수 없습니다. 이후 카드는 24시간 안에 엽니다."
+    }
+   },
+   "2026-australia-rba-rate-rise-housing": {
+    "door": "a",
+    "results": {
+     "S1": "met",
+     "S2": "met",
+     "S3": "met",
+     "S4": "met",
+     "S5": "partly",
+     "S6": "met"
+    },
+    "gap": {
+     "en": "The decision is from 2026-11-03 and the card opened on 2026-11-29, past the 24-hour rule. The fall in house prices is in the title from the Bank's own words; no figure was read.",
+     "ko": "결정은 2026-11-03인데 카드는 2026-11-29에 열어 24시간 규칙을 넘겼습니다. 제목의 집값 하락은 중앙은행의 표현 그대로이며 수치는 읽지 못했습니다."
+    },
+    "fix": {
+     "en": "Cannot be fixed afterwards. Later cards are opened within the 24-hour rule.",
+     "ko": "나중에 고칠 수 없습니다. 이후 카드는 24시간 안에 엽니다."
+    }
+   },
+   "2026-indonesia-rupiah-bi-rate": {
+    "door": "a",
+    "results": {
+     "S1": "met",
+     "S2": "met",
+     "S3": "met",
+     "S4": "met",
+     "S5": "partly",
+     "S6": "met"
+    },
+    "gap": {
+     "en": "The decision is from Wednesday 2026-11-18 and the card opened on 2026-11-29, past the 24-hour rule.",
+     "ko": "결정은 2026-11-18 수요일인데 카드는 2026-11-29에 열어 24시간 규칙을 넘겼습니다."
+    },
+    "fix": {
+     "en": "Cannot be fixed afterwards. Later cards are opened within the 24-hour rule.",
+     "ko": "나중에 고칠 수 없습니다. 이후 카드는 24시간 안에 엽니다."
+    }
+   },
+   "2026-brazil-copom-inflation-pause": {
+    "door": "a",
+    "results": {
+     "S1": "met",
+     "S2": "met",
+     "S3": "met",
+     "S4": "met",
+     "S5": "partly",
+     "S6": "met"
+    },
+    "gap": {
+     "en": "The decision is from 2026-11-04 and the card opened on 2026-11-29, past the 24-hour rule. The November statement was read on the central bank's list page, which shows the latest statement; its own permanent address was not recorded.",
+     "ko": "결정은 2026-11-04인데 카드는 2026-11-29에 열어 24시간 규칙을 넘겼습니다. 11월 발표문은 가장 최근 발표문을 보여 주는 중앙은행 목록 페이지에서 읽었고, 그 발표문만의 고정 주소는 적어 두지 못했습니다."
+    },
+    "fix": {
+     "en": "Cannot be fixed afterwards. Later cards are opened within the 24-hour rule.",
+     "ko": "나중에 고칠 수 없습니다. 이후 카드는 24시간 안에 엽니다."
+    }
+   },
+   "2026-turkiye-reserves-fund-stress": {
+    "door": "a",
+    "results": {
+     "S1": "partly",
+     "S2": "met",
+     "S3": "met",
+     "S4": "met",
+     "S5": "partly",
+     "S6": "met"
+    },
+    "gap": {
+     "en": "The fall in reserves and the suspension of 2026-11-26 are stated by IMF staff, not by the Turkish central bank or government; the statement was published with the authorities' consent, and the title says whose report it is. The central bank's own releases confirm the policy rate and the earlier suspension only. The stress began in March and September 2026 and the card opened on 2026-11-29.",
+     "ko": "외환보유액 감소와 2026-11-26 입찰 중단은 튀르키예 중앙은행이나 정부가 아니라 IMF 실무진이 적은 내용입니다. 발표문은 당국 동의로 공개됐고, 제목에 누구의 보고인지 적었습니다. 중앙은행의 보도자료로 확인한 것은 정책금리와 앞선 입찰 중단뿐입니다. 불안은 2026년 3월과 9월에 시작됐는데 카드는 2026-11-29에 열었습니다."
+    },
+    "fix": {
+     "en": "Cannot be fixed afterwards. Later cards are opened within the 24-hour rule.",
+     "ko": "나중에 고칠 수 없습니다. 이후 카드는 24시간 안에 엽니다."
+    }
+   },
+   "2026-south-africa-inflation-sarb": {
+    "door": "a",
+    "results": {
+     "S1": "met",
+     "S2": "met",
+     "S3": "met",
+     "S4": "met",
+     "S5": "partly",
+     "S6": "met"
+    },
+    "gap": {
+     "en": "The decision is from Thursday 2026-11-19 and the card opened on 2026-11-29, past the 24-hour rule.",
+     "ko": "결정은 2026-11-19 목요일인데 카드는 2026-11-29에 열어 24시간 규칙을 넘겼습니다."
     },
     "fix": {
      "en": "Cannot be fixed afterwards. Later cards are opened within the 24-hour rule.",
@@ -434,6 +575,86 @@
      "ko": "신흥국 전체: 2026년 10월 IMF 금융안정보고서는 일부 나라의 완충 여력이 줄었다고만 적고 나라 이름을 들지 않았습니다"
     },
     "failed": "S4"
+   },
+   {
+    "date": "2026-11-29",
+    "event": {
+     "en": "Germany: the Bundesbank's Financial Stability Review of 2026-11-12 names commercial real estate, open-end property funds and high loan-to-value mortgages as weak points. The release gives no figure that an ending could be counted with",
+     "ko": "독일: 독일 중앙은행의 2026-11-12 금융안정보고서가 상업용 부동산, 개방형 부동산 펀드, 담보 대비 대출 비율이 높은 주택담보대출을 약점으로 짚었습니다. 발표문에 끝을 셀 수 있는 수치가 없습니다"
+    },
+    "failed": "S4"
+   },
+   {
+    "date": "2026-11-29",
+    "event": {
+     "en": "United Kingdom public finances: the Office for Budget Responsibility's outlook of 2026-10-28 says the fiscal rule is met by 15 billion pounds, and that one point on interest rates moves debt interest by 16 billion. No event since; the next test is the next official forecast, whose date we have not read",
+     "ko": "영국 재정: 예산책임청의 2026-10-28 전망은 재정 준칙을 150억 파운드 차이로 지킨다고 적었고, 금리 1%포인트가 국채 이자를 160억 파운드 움직인다고 했습니다. 그 뒤 새 사건이 없고, 다음 판정은 다음 공식 전망인데 그 날짜를 읽지 못했습니다"
+    },
+    "failed": "S4"
+   },
+   {
+    "date": "2026-11-29",
+    "event": {
+     "en": "Russia: the Bank of Russia kept its key rate at 14.00% on 2026-10-23 with inflation at 6.8%. We know of no fund or share listed for outside investors to watch",
+     "ko": "러시아: 러시아 중앙은행이 2026-10-23 기준금리를 14.00%로 동결했고 물가상승률은 6.8%입니다. 외부 투자자가 지켜볼 상장 펀드나 종목을 찾지 못했습니다"
+    },
+    "failed": "S3"
+   },
+   {
+    "date": "2026-11-29",
+    "event": {
+     "en": "Russia-Ukraine war and EU sanctions: the Council of the EU's pages on the listings of 2026-11-16 and 2026-11-25 refused automated reading, so nothing was read in the original",
+     "ko": "러시아·우크라이나 전쟁과 EU 제재: 2026-11-16과 2026-11-25 제재 명단에 관한 EU 이사회 페이지가 자동 읽기를 막아 원문을 읽지 못했습니다"
+    },
+    "failed": "S1"
+   },
+   {
+    "date": "2026-11-29",
+    "event": {
+     "en": "China export controls: a Ministry of Commerce and customs notice of 2026-11-09 keeps six export control announcements of 2025 suspended until 2027-01-10. The notice does not say what those announcements control, and they were not read",
+     "ko": "중국 수출 통제: 2026-11-09 상무부·해관총서 공고가 2025년 수출 통제 공고 여섯 건의 시행 중단을 2027-01-10까지 이어 갑니다. 공고에는 그 여섯 건이 무엇을 통제하는지 적혀 있지 않고, 그 공고들은 읽지 못했습니다"
+    },
+    "failed": "S1"
+   },
+   {
+    "date": "2026-11-29",
+    "event": {
+     "en": "China credit: the central bank's third-quarter monetary policy report could not be opened, and no official source on developer or local-government vehicle bonds was read",
+     "ko": "중국 신용: 중국인민은행 3분기 통화정책 보고서를 열지 못했고, 개발사나 지방정부 자금조달기구 채권에 관한 공식 출처도 읽지 못했습니다"
+    },
+    "failed": "S1"
+   },
+   {
+    "date": "2026-11-29",
+    "event": {
+     "en": "Mexico: the Bank of Mexico cut its rate to 6.25% on 2026-11-05 by three votes to two, with inflation at 3.62%. An easing step with inflation inside the range; no risk event to give an ending to",
+     "ko": "멕시코: 멕시코 중앙은행이 2026-11-05 찬성 3, 반대 2로 금리를 6.25%로 내렸고 물가상승률은 3.62%입니다. 물가가 범위 안인 가운데 나온 완화 조치라 끝을 정할 리스크 사건이 없습니다"
+    },
+    "failed": "S4"
+   },
+   {
+    "date": "2026-11-29",
+    "event": {
+     "en": "Argentina: IMF staff said on 2026-10-27 that reserves beat the program target by about 4 billion dollars and that a primary surplus of 1.4% of GDP is on track. No risk event; Argentina's own official sources were not read",
+     "ko": "아르헨티나: IMF 실무진은 2026-10-27 외환보유액이 프로그램 목표를 약 40억 달러 넘었고 기초재정수지 흑자 1.4%가 계획대로라고 적었습니다. 리스크 사건이 없고, 아르헨티나의 공식 출처는 읽지 못했습니다"
+    },
+    "failed": "S4"
+   },
+   {
+    "date": "2026-11-29",
+    "event": {
+     "en": "Italy: the Bank of Italy's Financial Stability Report of 2026-11-13 says risks to financial stability are low and that the yield spread to Germany has widened but is below its 20-year average. No figure was read",
+     "ko": "이탈리아: 이탈리아 중앙은행의 2026-11-13 금융안정보고서는 금융 안정 위험이 낮고, 독일과의 금리 차가 벌어졌지만 20년 평균보다 낮다고 적었습니다. 수치는 읽지 못했습니다"
+    },
+    "failed": "S4"
+   },
+   {
+    "date": "2026-11-29",
+    "event": {
+     "en": "Saudi Arabia's budget: the fall in oil activity and the 2027 deficit have the same cause as the oil card and were added there as a fact",
+     "ko": "사우디아라비아 예산: 석유 부문 감소와 2027년 적자는 유가 카드와 원인이 같아 그 카드에 사실로 넣었습니다"
+    },
+    "failed": "S6"
    }
   ]
  },
@@ -461,6 +682,10 @@
   {
    "date": "2026-11-29",
    "note": "Version 2: door (a) of S2 now accepts the government or central bank of any G20 member instead of four economies (owner's decision). The version 1 wording is kept under previous_versions. The Korea item under left_out was then opened as a card using only what was read in the original."
+  },
+  {
+   "date": "2026-11-29",
+   "note": "Every G20 member read at an official source. Seven more cards opened and audited, all late on S5; Türkiye is also 'partly' on S1 because its main facts come from IMF staff. Korea's card now rests on the full statement. Ten more events were looked at and left out."
   }
  ],
  "stage": "beta",

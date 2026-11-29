@@ -1,0 +1,102 @@
+{
+"event": {
+"what_happened": "The Bank of Canada raised its policy rate by 0.25 points to 2.5% on 2026-10-28. It said inflation has been around 3% since April and should reach about 3½% by the end of the year, and that the rate may need to rise further, though it will proceed carefully. New US tariffs are expected to slow growth in the fourth quarter. The next announcement is on 2026-12-09.",
+"how_it_reaches_markets": "Higher Canadian rates raise mortgage and business borrowing costs; the Bank says higher mortgage rates are already weighing on housing activity. Pressure on Canadian banks, builders and consumer shares; rate differences with the United States can move the Canadian dollar.",
+"sourced_facts": [
+{
+"text": "Bank of Canada, 2026-10-28: it 'increased its target for the overnight rate by 25 basis points to 2.5%, with the Bank Rate at 2.75% and the deposit rate at 2.45%'",
+"url": "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "Same release: 'CPI inflation has been around 3% since April and is expected to rise to about 3½% by the end of the year'; 'Excluding gasoline, inflation was 2.2% in September'; inflation is expected to average 3% in 2027 and 'come down to 2% in the middle of 2028'",
+"url": "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "Same release: 'The Canadian economy is expected to grow 1% in 2026, and 2% in 2027 and 2028'; 'Owing to new US tariffs, growth is expected to slow in the fourth quarter of 2026'",
+"url": "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "Same release: 'There could be a need to increase the policy rate further, but given uncertainties, Governing Council agreed to proceed carefully'; the next announcement is on 2026-12-09",
+"url": "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "Summary of Governing Council deliberations, published 2026-11-10: 'higher mortgage interest rates and elevated uncertainty continued to weigh on housing activity'; decisions will be taken 'one meeting at a time'",
+"url": "https://www.bankofcanada.ca/2026/11/summary-of-governing-council-deliberations-fixed-announcement-date-of-october-28-2026/",
+"tier": "primary",
+"checked": "2026-11-29"
+}
+],
+"sources": [
+"https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/",
+"https://www.bankofcanada.ca/2026/11/summary-of-governing-council-deliberations-fixed-announcement-date-of-october-28-2026/"
+],
+"history": [
+{
+"date": "2026-11-29",
+"status": "open",
+"note": "Card opened under selection criteria version 2, with numeric_criteria, counter_view and forecast 1 (by 2027-04-30: 55% resolved, 8% worsened)."
+}
+],
+"unconfirmed_facts": [
+"Mortgage renewals and household debt: neither document we read mentions them",
+"The Bank's Financial Stability Report 2026: not read. We saw one line about it, that 'vulnerabilities have increased in some parts of the system'"
+],
+"condition_reading_notes": {
+"written_on": "2026-11-29",
+"notes": [
+"Announcements are the Bank of Canada's fixed announcement dates for the overnight rate target, read from its own press releases."
+]
+},
+"numeric_criteria": {
+"version": 1,
+"written_on": "2026-11-29",
+"items": [
+{
+"side": "resolved",
+"measure": "2 scheduled announcements in a row with no increase in the policy rate",
+"latest": "0 of 2. Raised to 2.5% on 2026-10-28; next announcement 2026-12-09",
+"state": "not_met"
+},
+{
+"side": "worsened",
+"measure": "Policy rate raised by 0.50 points or more at 1 announcement",
+"latest": "0. The last rise was 0.25",
+"state": "not_reached"
+},
+{
+"side": "worsened",
+"measure": "Policy rate at 3.0% or higher",
+"latest": "2.5%",
+"state": "not_reached"
+}
+]
+},
+"counter_view": {
+"written_on": "2026-11-29",
+"text": "Excluding gasoline, inflation was 2.2% in September, close to the 2% the Bank expects it to return to, and growth is expected at only 1% this year with US tariffs slowing the fourth quarter. The Bank said it will proceed carefully. This may be one small rise against an energy shock, not the start of a series."
+},
+"worsened_when_any": [
+"The Bank of Canada raises its policy rate by 0.5 percentage points or more at one announcement",
+"The policy rate reaches 3.0% or higher"
+]
+},
+"aids": {
+"links": {},
+"exposure": [
+"EWC"
+],
+"card_factors": [],
+"past_none": {
+"en": "No past case is measured for this card. The measure used here is the US market after a shock, and we have not dated a comparable event at a primary source.",
+"ko": "이 카드에는 과거 사례를 재지 않았습니다. 여기서 쓰는 지표는 충격 뒤의 미국 시장인데, 견줄 만한 사건의 날짜를 1차 출처에서 아직 확인하지 못했습니다."
+}
+}
+}

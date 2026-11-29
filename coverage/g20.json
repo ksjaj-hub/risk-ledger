@@ -1,0 +1,489 @@
+{
+ "version": 1,
+ "checked_on": "2026-11-29",
+ "note": "What was read for each G20 member on the date above, and what came of it. 'cells' lists channel and economy pairs that were looked at and have no card of their own: calm (the source says risk is low or policy is easing), watch (the source names a weak point; the note says why there is no card) and unread (no official source could be read). A pair that appears neither here nor on a card was not looked at.",
+ "note_ko": "위 날짜에 G20 회원별로 무엇을 읽었고 결과가 어땠는지 적었습니다. 'cells' 는 살펴봤지만 따로 카드가 없는 통로와 나라의 쌍입니다. calm 은 출처가 위험이 낮다고 하거나 정책이 완화 쪽인 곳, watch 는 출처가 약점을 짚었지만 카드가 없는 곳(이유를 적음), unread 는 공식 출처를 읽지 못한 곳입니다. 여기에도 카드에도 없는 쌍은 살펴보지 않은 곳입니다.",
+ "members": [
+  {
+   "member": "US",
+   "name": {
+    "en": "United States",
+    "ko": "미국"
+   },
+   "outcome": "cards",
+   "cards": [
+    "2026-us-appropriations-lapse",
+    "2027-us-debt-limit",
+    "2026-fed-rate-hikes",
+    "2026-us-excess-capacity-tariffs",
+    "2026-us-ai-chip-export-rules",
+    "2026-us-iran-war-oil",
+    "2026-us-private-credit-defaults",
+    "2026-ai-buildout-financing",
+    "2026-nvidia-sec-and-leadership"
+   ],
+   "read": {
+    "en": "Cards opened earlier; not re-read in this pass.",
+    "ko": "앞서 연 카드들입니다. 이번에는 다시 읽지 않았습니다."
+   }
+  },
+  {
+   "member": "EU",
+   "name": {
+    "en": "European Union (euro area)",
+    "ko": "유럽연합(유로존)"
+   },
+   "outcome": "cards",
+   "cards": [
+    "2026-eurozone-inflation-ecb"
+   ],
+   "read": {
+    "en": "ECB press release on its Financial Stability Review, 2026-11-18, read in full. The Review itself was seen only in a tool's summary.",
+    "ko": "유럽중앙은행 금융안정보고서 보도자료(2026-11-18) 전문. 보고서 본문은 도구의 요약으로만 봤습니다."
+   }
+  },
+  {
+   "member": "DE",
+   "name": {
+    "en": "Germany",
+    "ko": "독일"
+   },
+   "outcome": "reviewed",
+   "cards": [],
+   "read": {
+    "en": "Bundesbank press release on its Financial Stability Review, 2026-11-12, read in full. The Review itself and the federal budget were not read.",
+    "ko": "독일 중앙은행 금융안정보고서 보도자료(2026-11-12) 전문. 보고서 본문과 연방 예산은 읽지 못했습니다."
+   }
+  },
+  {
+   "member": "FR",
+   "name": {
+    "en": "France",
+    "ko": "프랑스"
+   },
+   "outcome": "cards",
+   "cards": [
+    "2026-france-budget-deficit"
+   ],
+   "read": {
+    "en": "Fiscal council opinion of 2026-09-25 (to page 27) and the National Assembly's page on the vote of 2026-11-04.",
+    "ko": "재정 고등위원회 2026-09-25 의견(27쪽까지)과 2026-11-04 표결에 관한 하원 페이지."
+   }
+  },
+  {
+   "member": "IT",
+   "name": {
+    "en": "Italy",
+    "ko": "이탈리아"
+   },
+   "outcome": "reviewed",
+   "cards": [],
+   "read": {
+    "en": "Bank of Italy's summary page for Financial Stability Report 2/2026, 2026-11-13. The full report and the budget were not read.",
+    "ko": "이탈리아 중앙은행 금융안정보고서 2026년 2호 요약 페이지(2026-11-13). 보고서 본문과 예산은 읽지 못했습니다."
+   }
+  },
+  {
+   "member": "GB",
+   "name": {
+    "en": "United Kingdom",
+    "ko": "영국"
+   },
+   "outcome": "cards",
+   "cards": [
+    "2026-uk-inflation-bank-rate"
+   ],
+   "read": {
+    "en": "Bank of England decision of 2026-11-04 and Financial Stability Report of 2026-11-26 (first half in the original), statistics office inflation release; budget office outlook of 2026-10-28 (first third in the original).",
+    "ko": "영국 중앙은행 2026-11-04 결정과 2026-11-26 금융안정보고서(앞 절반 원문), 통계청 물가 발표, 예산책임청 2026-10-28 전망(앞 3분의 1 원문)."
+   }
+  },
+  {
+   "member": "JP",
+   "name": {
+    "en": "Japan",
+    "ko": "일본"
+   },
+   "outcome": "cards",
+   "cards": [
+    "2026-japan-boj-tightening-yen"
+   ],
+   "read": {
+    "en": "Bank of Japan outlook of 2026-10-30 and Financial System Report page of 2026-10-23 (summary PDF to about 70%); Ministry of Finance yields.",
+    "ko": "일본은행 2026-10-30 전망과 2026-10-23 금융시스템 보고서 페이지(요약 PDF는 70%쯤까지), 재무성 금리 자료."
+   }
+  },
+  {
+   "member": "CN",
+   "name": {
+    "en": "China",
+    "ko": "중국"
+   },
+   "outcome": "cards",
+   "cards": [
+    "2026-china-domestic-demand-property"
+   ],
+   "read": {
+    "en": "Statistics bureau property release of 2026-11-16, central bank committee statement of 2026-09-19, commerce ministry notice of 2026-11-09, each in full. The central bank's quarterly report could not be opened.",
+    "ko": "국가통계국 2026-11-16 부동산 발표, 중국인민은행 2026-09-19 통화정책위원회 발표문, 상무부 2026-11-09 공고를 각각 전문으로. 중국인민은행 분기 보고서는 열지 못했습니다."
+   }
+  },
+  {
+   "member": "KR",
+   "name": {
+    "en": "Korea",
+    "ko": "한국"
+   },
+   "outcome": "cards",
+   "cards": [
+    "2026-korea-bok-rate-rise"
+   ],
+   "read": {
+    "en": "Bank of Korea decision and the Governor's remarks of 2026-11-26, read in full.",
+    "ko": "한국은행 2026-11-26 결정문과 총재 기자간담회 모두발언 전문."
+   }
+  },
+  {
+   "member": "IN",
+   "name": {
+    "en": "India",
+    "ko": "인도"
+   },
+   "outcome": "cards",
+   "cards": [
+    "2026-india-rbi-rate-rise"
+   ],
+   "read": {
+    "en": "Reserve Bank resolution of 2026-10-07 in full; parts of the Governor's statement and of the minutes.",
+    "ko": "인도 중앙은행 2026-10-07 결정문 전문, 총재 발언문과 의사록 일부."
+   }
+  },
+  {
+   "member": "ID",
+   "name": {
+    "en": "Indonesia",
+    "ko": "인도네시아"
+   },
+   "outcome": "cards",
+   "cards": [
+    "2026-indonesia-rupiah-bi-rate"
+   ],
+   "read": {
+    "en": "Bank Indonesia release of 2026-11-18, read in full; top of the release of 2026-06-09.",
+    "ko": "인도네시아 중앙은행 2026-11-18 발표문 전문, 2026-06-09 발표문 앞부분."
+   }
+  },
+  {
+   "member": "AU",
+   "name": {
+    "en": "Australia",
+    "ko": "호주"
+   },
+   "outcome": "cards",
+   "cards": [
+    "2026-australia-rba-rate-rise-housing"
+   ],
+   "read": {
+    "en": "Reserve Bank decision statements of 2026-11-03 and 2026-05-05 in full. The minutes came back only as a tool's extraction.",
+    "ko": "호주 중앙은행 2026-11-03, 2026-05-05 결정 발표문 전문. 의사록은 도구의 추출본으로만 봤습니다."
+   }
+  },
+  {
+   "member": "CA",
+   "name": {
+    "en": "Canada",
+    "ko": "캐나다"
+   },
+   "outcome": "cards",
+   "cards": [
+    "2026-canada-boc-rate-rise"
+   ],
+   "read": {
+    "en": "Bank of Canada decision of 2026-10-28 and summary of deliberations of 2026-11-10, in full. Its Financial Stability Report was not read.",
+    "ko": "캐나다 중앙은행 2026-10-28 결정문과 2026-11-10 논의 요약 전문. 금융안정보고서는 읽지 못했습니다."
+   }
+  },
+  {
+   "member": "MX",
+   "name": {
+    "en": "Mexico",
+    "ko": "멕시코"
+   },
+   "outcome": "reviewed",
+   "cards": [],
+   "read": {
+    "en": "Bank of Mexico statement of 2026-11-05, read in full.",
+    "ko": "멕시코 중앙은행 2026-11-05 발표문 전문."
+   }
+  },
+  {
+   "member": "BR",
+   "name": {
+    "en": "Brazil",
+    "ko": "브라질"
+   },
+   "outcome": "cards",
+   "cards": [
+    "2026-brazil-copom-inflation-pause"
+   ],
+   "read": {
+    "en": "Central bank statements of 2026-11-04 and 2026-09-16, read in full.",
+    "ko": "브라질 중앙은행 2026-11-04, 2026-09-16 발표문 전문."
+   }
+  },
+  {
+   "member": "AR",
+   "name": {
+    "en": "Argentina",
+    "ko": "아르헨티나"
+   },
+   "outcome": "reviewed",
+   "cards": [],
+   "read": {
+    "en": "IMF press release of 2026-10-27 on the staff-level agreement, in full. No Argentine official source was read.",
+    "ko": "IMF 2026-10-27 실무진 합의 보도자료 전문. 아르헨티나의 공식 출처는 읽지 못했습니다."
+   }
+  },
+  {
+   "member": "TR",
+   "name": {
+    "en": "Türkiye",
+    "ko": "튀르키예"
+   },
+   "outcome": "cards",
+   "cards": [
+    "2026-turkiye-reserves-fund-stress"
+   ],
+   "read": {
+    "en": "IMF staff statement of 2026-11-27 (about half in the original), central bank releases of 2026-10-22 and 2026-08-23. The central bank's release on the step of 2026-11-26 was not found.",
+    "ko": "IMF 실무진 2026-11-27 발표문(절반쯤 원문), 튀르키예 중앙은행 2026-10-22, 2026-08-23 보도자료. 2026-11-26 조치에 관한 중앙은행 발표문은 찾지 못했습니다."
+   }
+  },
+  {
+   "member": "SA",
+   "name": {
+    "en": "Saudi Arabia",
+    "ko": "사우디아라비아"
+   },
+   "outcome": "cards",
+   "cards": [
+    "2026-us-iran-war-oil"
+   ],
+   "read": {
+    "en": "Ministry of Finance news page on the 2027 pre-budget statement, 2026-10-01. The full statement was not read.",
+    "ko": "재무부의 2027년 예산 사전 발표 소식 페이지(2026-10-01). 발표문 전체는 읽지 못했습니다."
+   }
+  },
+  {
+   "member": "ZA",
+   "name": {
+    "en": "South Africa",
+    "ko": "남아프리카공화국"
+   },
+   "outcome": "cards",
+   "cards": [
+    "2026-south-africa-inflation-sarb"
+   ],
+   "read": {
+    "en": "Reserve Bank statement and forecast report of 2026-11-19, read in full.",
+    "ko": "남아공 중앙은행 2026-11-19 발표문과 전망 보고서 전문."
+   }
+  },
+  {
+   "member": "RU",
+   "name": {
+    "en": "Russia",
+    "ko": "러시아"
+   },
+   "outcome": "reviewed",
+   "cards": [],
+   "read": {
+    "en": "Bank of Russia key rate release of 2026-10-23, in full. EU sanctions pages could not be read.",
+    "ko": "러시아 중앙은행 2026-10-23 기준금리 발표문 전문. EU 제재 페이지는 읽지 못했습니다."
+   }
+  },
+  {
+   "member": "AU_UNION",
+   "name": {
+    "en": "African Union",
+    "ko": "아프리카연합"
+   },
+   "outcome": "not_covered",
+   "cards": [],
+   "read": {
+    "en": "Not covered: it has no single central bank or budget to read.",
+    "ko": "다루지 못함: 읽을 단일 중앙은행이나 예산이 없습니다."
+   }
+  }
+ ],
+ "cells": [
+  {
+   "category": "credit",
+   "market": "EU",
+   "kind": "calm",
+   "en": "ECB, 2026-11-18: euro area banks are 'well positioned to absorb potential shocks'; weak points are 'more pronounced in certain non-banks'.",
+   "ko": "유럽중앙은행(2026-11-18): 유로존 은행은 충격을 흡수할 여력이 충분하다고 했습니다. 약점은 일부 비은행에서 더 두드러진다고 적었습니다.",
+   "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261118~83c5c60158.en.html"
+  },
+  {
+   "category": "credit",
+   "market": "DE",
+   "kind": "watch",
+   "en": "Bundesbank, 2026-11-12: commercial property risks 'remain elevated', bad loans keep rising, some open-end property funds suspended redemptions; almost 40% of new home loans exceed 90% of the property's value. No card: the release has no figure to count an ending with.",
+   "ko": "독일 중앙은행(2026-11-12): 상업용 부동산 위험이 여전히 높고 부실 대출이 계속 늘며, 일부 개방형 부동산 펀드가 환매를 중단했습니다. 신규 주택담보대출의 40% 가까이가 집값의 90%를 넘습니다. 끝을 셀 수치가 없어 카드는 열지 않았습니다.",
+   "url": "https://www.bundesbank.de/en/press/press-releases/bundesbank-risks-to-financial-stability-remain-elevated-1014714"
+  },
+  {
+   "category": "credit",
+   "market": "IT",
+   "kind": "calm",
+   "en": "Bank of Italy, 2026-11-13: 'risks for financial stability are low'; bank capital and profits 'remain strong, and credit quality is good'.",
+   "ko": "이탈리아 중앙은행(2026-11-13): 금융 안정 위험이 낮고, 은행의 자본과 수익성이 탄탄하며 대출 건전성도 좋다고 했습니다.",
+   "url": "https://www.bancaditalia.it/media/notizia/financial-stability-report-no-2-2026/"
+  },
+  {
+   "category": "fiscal policy",
+   "market": "IT",
+   "kind": "calm",
+   "en": "Bank of Italy, 2026-11-13: the yield spread to Germany 'has widened' but 'remains below the average for the last 20 years'. No figure read.",
+   "ko": "이탈리아 중앙은행(2026-11-13): 독일과의 국채 금리 차가 벌어졌지만 지난 20년 평균보다 낮다고 했습니다. 수치는 읽지 못했습니다.",
+   "url": "https://www.bancaditalia.it/media/notizia/financial-stability-report-no-2-2026/"
+  },
+  {
+   "category": "fiscal policy",
+   "market": "GB",
+   "kind": "watch",
+   "en": "Office for Budget Responsibility, 2026-10-28: the fiscal rule is met 'by a margin of £15 billion', and one point on interest rates moves debt interest by £16 billion. No card: no event since, and the next test is the next official forecast.",
+   "ko": "영국 예산책임청(2026-10-28): 재정 준칙을 150억 파운드 차이로 지키고 있고, 금리 1%포인트가 국채 이자를 160억 파운드 움직인다고 했습니다. 그 뒤 새 사건이 없고 다음 판정은 다음 공식 전망이라 카드는 열지 않았습니다.",
+   "url": "https://obr.uk/efo/economic-and-fiscal-outlook-october-2026/"
+  },
+  {
+   "category": "credit",
+   "market": "JP",
+   "kind": "calm",
+   "en": "Bank of Japan, 2026-10-23: the financial system 'has been maintaining stability on the whole'; valuation losses on yen bonds 'have been increasing'.",
+   "ko": "일본은행(2026-10-23): 금융 시스템은 전체적으로 안정을 유지하고 있다고 했습니다. 다만 엔화 채권의 평가 손실은 늘고 있다고 적었습니다.",
+   "url": "https://www.boj.or.jp/en/research/brp/fsr/fsr261023.htm"
+  },
+  {
+   "category": "fiscal policy",
+   "market": "JP",
+   "kind": "watch",
+   "en": "Japan's 10-year yield reached 2.927% on 2026-11-16 (Ministry of Finance). No separate card: the yield is already a condition of the Bank of Japan card.",
+   "ko": "일본 10년 국채 금리가 2026-11-16 2.927%까지 올랐습니다(재무성). 금리가 이미 일본은행 카드의 조건이라 따로 카드를 열지 않았습니다.",
+   "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv"
+  },
+  {
+   "category": "monetary policy",
+   "market": "CN",
+   "kind": "calm",
+   "en": "People's Bank of China, committee meeting of 2026-09-19: policy stays 'moderately loose' and the yuan 'basically stable'.",
+   "ko": "중국인민은행 통화정책위원회(2026-09-19): 적당히 완화적인 정책을 이어 가고, 위안화는 기본적으로 안정적이라고 했습니다.",
+   "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026092416074632670/index.html"
+  },
+  {
+   "category": "trade policy",
+   "market": "CN",
+   "kind": "watch",
+   "en": "Ministry of Commerce and customs, 2026-11-09: six export control announcements of 2025 stay suspended until 2027-01-10. The notice does not say what they control. Date to watch: 2027-01-10.",
+   "ko": "중국 상무부·해관총서(2026-11-09): 2025년 수출 통제 공고 여섯 건의 시행 중단을 2027-01-10까지 이어 갑니다. 무엇을 통제하는 공고인지는 적혀 있지 않습니다. 지켜볼 날짜는 2027-01-10입니다.",
+   "url": "http://exportcontrol.mofcom.gov.cn/article/zcfg/gnzcfg/zcfggzqd/202611/1338.html"
+  },
+  {
+   "category": "credit",
+   "market": "CN",
+   "kind": "unread",
+   "en": "Not read: the central bank's third-quarter report could not be opened, and we found no official source on developer or local-government vehicle bonds.",
+   "ko": "읽지 못함: 중국인민은행 3분기 보고서를 열지 못했고, 개발사나 지방정부 자금조달기구 채권에 관한 공식 출처를 찾지 못했습니다.",
+   "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/2026nhbzczxbg/2026111614185279792/2026111614185277483.pdf"
+  },
+  {
+   "category": "macro",
+   "market": "KR",
+   "kind": "watch",
+   "en": "Bank of Korea, 2026-11-26: household loan growth 'accelerated' and expectations of rising house prices around Seoul 'still remain high'. Listed as facts on the Korea rate card; no figure to count with.",
+   "ko": "한국은행(2026-11-26): 가계대출 증가세가 확대됐고 수도권 집값 상승 기대가 여전히 높다고 했습니다. 한국 금리 카드에 사실로 넣었고, 셀 수치는 없습니다.",
+   "url": "https://www.bok.or.kr/eng/bbs/E0000634/view.do?depth=400423&depth2=400417&depth3=400423&menuNo=400423&nttId=11067086&oldMenuNo=400423&pageIndex=1&pageUnit=10&programType=newsDataEng&searchCnd=1"
+  },
+  {
+   "category": "macro",
+   "market": "AU",
+   "kind": "watch",
+   "en": "Reserve Bank of Australia, 2026-11-03: 'housing prices have fallen significantly'. A fact on the Australia rate card; no figure read.",
+   "ko": "호주 중앙은행(2026-11-03): 집값이 크게 내렸다고 했습니다. 호주 금리 카드에 사실로 넣었고, 수치는 읽지 못했습니다.",
+   "url": "https://www.rba.gov.au/media-releases/2026/mr-26-30.html"
+  },
+  {
+   "category": "credit",
+   "market": "ID",
+   "kind": "calm",
+   "en": "Bank Indonesia, 2026-11-18: bank capital ratio 24.30% and gross bad loans 2.07% in September.",
+   "ko": "인도네시아 중앙은행(2026-11-18): 9월 은행 자기자본비율 24.30%, 부실채권 비율 2.07%입니다.",
+   "url": "https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2825426.aspx"
+  },
+  {
+   "category": "monetary policy",
+   "market": "MX",
+   "kind": "calm",
+   "en": "Bank of Mexico, 2026-11-05: rate cut to 6.25% by three votes to two; inflation 3.62%. It lists a weaker peso and trade policy as upside risks.",
+   "ko": "멕시코 중앙은행(2026-11-05): 찬성 3, 반대 2로 금리를 6.25%로 내렸고 물가상승률은 3.62%입니다. 페소 약세와 무역 정책을 물가 상승 위험으로 들었습니다.",
+   "url": "https://www.banxico.org.mx/publications-and-press/announcements-of-monetary-policy-decisions/%7B2E04D4F1-397A-2B77-F666-252D80D8EC69%7D.pdf"
+  },
+  {
+   "category": "trade policy",
+   "market": "CA",
+   "kind": "watch",
+   "en": "Bank of Canada, 2026-10-28: 'Owing to new US tariffs, growth is expected to slow in the fourth quarter of 2026'. The tariff card's own sources do not name Canada, so Canada is not on it.",
+   "ko": "캐나다 중앙은행(2026-10-28): 미국의 새 관세로 2026년 4분기 성장이 느려질 것으로 봤습니다. 관세 카드의 출처에 캐나다가 없어 그 카드에는 넣지 않았습니다.",
+   "url": "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/"
+  },
+  {
+   "category": "fiscal policy",
+   "market": "BR",
+   "kind": "watch",
+   "en": "Brazil's central bank, 2026-11-04: it 'continues to monitor how developments of domestic fiscal policy impact monetary policy and financial assets'. No fiscal document was read.",
+   "ko": "브라질 중앙은행(2026-11-04): 국내 재정 정책이 통화정책과 금융 자산에 미치는 영향을 계속 지켜본다고 했습니다. 재정 문서는 읽지 못했습니다.",
+   "url": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements"
+  },
+  {
+   "category": "fiscal policy",
+   "market": "AR",
+   "kind": "calm",
+   "en": "IMF staff, 2026-10-27: reserves beat the program target by about $4 billion; a primary surplus of 1.4% of GDP in 2026. Argentina's own sources were not read.",
+   "ko": "IMF 실무진(2026-10-27): 외환보유액이 프로그램 목표를 약 40억 달러 넘었고, 2026년 기초재정수지 흑자는 국내총생산의 1.4%입니다. 아르헨티나의 공식 출처는 읽지 못했습니다.",
+   "url": "https://www.imf.org/en/news/articles/2026/10/27/pr26342-argentina-imf-reaches-sla-on-3rd-rev-under-eff-arrangement"
+  },
+  {
+   "category": "monetary policy",
+   "market": "RU",
+   "kind": "watch",
+   "en": "Bank of Russia, 2026-10-23: key rate kept at 14.00%, inflation 6.8%, next meeting 2026-12-18. No card: we know of no listed fund for outside investors to watch.",
+   "ko": "러시아 중앙은행(2026-10-23): 기준금리 14.00% 동결, 물가상승률 6.8%, 다음 회의 2026-12-18. 외부 투자자가 지켜볼 상장 펀드를 찾지 못해 카드는 열지 않았습니다.",
+   "url": "https://www.cbr.ru/eng/press/keypr/"
+  },
+  {
+   "category": "geopolitical",
+   "market": "RU",
+   "kind": "unread",
+   "en": "Not read: the Council of the EU's pages on the Russia sanctions of November 2026 refused automated reading.",
+   "ko": "읽지 못함: 2026년 11월 러시아 제재에 관한 EU 이사회 페이지가 자동 읽기를 막았습니다.",
+   "url": "https://www.consilium.europa.eu/en/policies/sanctions-against-russia/timeline-sanctions-against-russia/"
+  },
+  {
+   "category": "fiscal policy",
+   "market": "SA",
+   "kind": "watch",
+   "en": "Saudi Ministry of Finance, 2026-10-01: 2027 deficit about 3.6% of GDP; oil activity down about 21.8% in 2026. Added to the oil card as a fact (same cause).",
+   "ko": "사우디 재무부(2026-10-01): 2027년 재정 적자는 국내총생산의 3.6%쯤, 2026년 석유 부문은 약 21.8% 감소입니다. 원인이 같아 유가 카드에 사실로 넣었습니다.",
+   "url": "https://mof.gov.sa/en/w/saudi-ministry-of-finance-announces-pre-budget-statement-for-fy2027-expenditures-estimated-at-sar-1-392-bn-and-revenues-at-sar-1-202-bn"
+  },
+  {
+   "category": "fiscal policy",
+   "market": "ZA",
+   "kind": "calm",
+   "en": "South African Reserve Bank, 2026-11-19: 'South Africa's fiscal position has improved'. No budget document was read.",
+   "ko": "남아공 중앙은행(2026-11-19): 남아공의 재정 상태가 나아졌다고 했습니다. 예산 문서는 읽지 못했습니다.",
+   "url": "https://www.resbank.co.za/en/home/publications/publication-detail-pages/statements/monetary-policy-statements/2026/november"
+  }
+ ]
+}
