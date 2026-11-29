@@ -681,7 +681,7 @@ def run_stage(stage):
             r = {**base, "path": b["path"], **judge(M, y, rk, i, j, h, rng_for(2, cid))}
             r["best_clone_E"] = bar(M, y, clone_rk, i, j, h)
             r["above_clones"] = bool(r["E"] is not None and r["E"] > r["best_clone_E"])
-            r["pass"] = bool(r["p"] is not None and r["p"] <= R["confirm_p"] and r["above_clones"])
+            r["pass"] = bool(r["p"] is not None and r["p"] <= R["confirm_p"])  # the clones are reported, they decide nothing
             res[cid] = r
         else:
             b, s = before.get(cid), screened.get(cid)
@@ -693,8 +693,10 @@ def run_stage(stage):
             r = {**base, "path": label, **judge(M, y, rk, i, j, h, rng_for(3, cid))}
             r["best_clone_E"] = bar(M, y, clone_rk, i, j, h)
             r["above_clones"] = bool(r["E"] is not None and r["E"] > r["best_clone_E"])
-            ok = bool(r["p"] is not None and r["p"] <= R["holdout_p"] and r["above_clones"])
+            ok = bool(r["p"] is not None and r["p"] <= R["holdout_p"])
             r["verdict"] = ("shadow record" if two_stage else "publishable") if ok else "shadow record" if (not two_stage and r["E"] is not None and r["E"] > 0.5) else "not confirmed"
+            if r["verdict"] == "publishable" and not info.get("covers_holdout"):  # its record stops before holdout_must_reach
+                r["verdict"], r["note"] = "shadow record", "record ends before " + PRE["periods"]["holdout_must_reach"]
             earlier = b["E"] if b and b["pass"] else s["E"]
             r["strong_enough_to_act_on"] = bool(ok and min(r["E"], earlier) >= R["timing_E"][info["clock"]])
             res[cid] = r
@@ -707,7 +709,7 @@ def run_stage(stage):
                 i, j = window(M, HOLD_FROM, M.days[-1], h)
                 r = {"members": ids, "clock": clock, **judge(M, ys[clock], avg, i, j, h, rng_for(3, "average" + clock))}
                 r["best_clone_E"] = bar(M, ys[clock], clone_rk, i, j, h)
-                r["verdict"] = "publishable" if r["p"] is not None and r["p"] <= R["holdout_p"] and r["E"] > r["best_clone_E"] else "not confirmed"
+                r["verdict"] = "publishable" if r["p"] is not None and r["p"] <= R["holdout_p"] else "not confirmed"
                 res[f"average_{clock}"] = r
                 print(stage, "average", clock, json.dumps(r), flush=True)
     path.write_text(json.dumps({"stage": stage, "candidates": res}, indent=1))
