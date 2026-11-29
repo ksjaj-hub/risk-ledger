@@ -1,0 +1,26 @@
+{
+ "stage": "confirm",
+ "batch": "blocked",
+ "candidates": {
+  "B4": {
+   "name": "baker_wurgler_sentiment",
+   "clock": "slow",
+   "type": "A",
+   "path": "since_1990",
+   "from": "2007-01-03",
+   "to": "2018-12-31",
+   "fall_episodes": 3,
+   "E": 0.8129,
+   "p": 0.07996,
+   "days": 2154,
+   "fall_days": 324,
+   "E_near_high": 0.7333,
+   "p_near_high": 0.12544,
+   "days_near_high": 1421,
+   "fall_days_near_high": 55,
+   "best_clone_E": 0.6017,
+   "above_clones": true,
+   "pass": false
+  }
+ }
+}
