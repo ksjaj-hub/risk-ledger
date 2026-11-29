@@ -1,12 +1,17 @@
 {
- "version": 1,
- "written_on": "2026-11-27",
+ "version": 2,
+ "written_on": "2026-11-29",
  "note": "Which market prices each open card is set against, and the rule for saying a price 'shows' the risk. Written before the first run and not tuned afterwards. A new reading or rule is a new version.",
  "rules": {
   "high_in_5y": "The latest value is in the top fifth of its own last 1,260 observations (about five years).",
   "above_zero": "The latest value is above zero.",
+  "week_rank": "The size of the reading's move over its last five observations, ranked against every five-observation move in its own last 1,260 observations (0 to 100). A card takes the highest rank among its readings. Size only: a move toward less risk counts the same.",
+  "main_theme": "Open cards are ordered by week rank, highest first; ties go to a card that shows in prices. The first card is the week's main theme if its rank is 80 or higher; otherwise there is no main theme that week.",
   "ledger_step_2": "The matching measure in the latest AFMX record is at 2 of 3 steps or higher."
  },
+ "week_observations": 5,
+ "main_bar": 80,
+ "changelog": ["2026-11-27 version 1: readings and the rules for 'shows'.", "2026-11-29 version 2: week rank and the week's main theme added. Readings and the rules for 'shows' unchanged."],
  "window_observations": 1260,
  "top_share": 0.2,
  "cards": {

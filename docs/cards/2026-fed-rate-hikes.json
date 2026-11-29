@@ -201,6 +201,7 @@
 "market": {
 "verdict": "shows",
 "none": null,
+"week_rank": null,
 "readings": [
 {
 "en": "2-year Treasury yield minus the top of the Fed's target range",

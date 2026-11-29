@@ -206,6 +206,7 @@
 "market": {
 "verdict": "shows",
 "none": null,
+"week_rank": null,
 "readings": [
 {
 "en": "Equity volatility, VIX (AFMX record)",

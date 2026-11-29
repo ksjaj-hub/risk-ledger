@@ -214,9 +214,9 @@ aids["past"] = _past()
 _mk = ROOT / "market" / "check.json"
 if _mk.exists():
     _m = json.loads(_mk.read_text())
-    aids["market"] = {"as_of": _m["meta"]["generated_at_utc"][:10], "at": _m["meta"]["generated_at_utc"][11:16], "cards": {
-        k: {"verdict": v["verdict"], "none": v.get("none"),
-            "readings": [{x: r[x] for x in ("en", "ko", "unit", "value", "as_of", "percentile_5y", "steps", "shows", "rule") if x in r}
+    aids["market"] = {"as_of": _m["meta"]["generated_at_utc"][:10], "at": _m["meta"]["generated_at_utc"][11:16], "theme": _m.get("theme") or {}, "cards": {
+        k: {"verdict": v["verdict"], "none": v.get("none"), "week_rank": v.get("week_rank"),
+            "readings": [{x: r[x] for x in ("en", "ko", "unit", "value", "as_of", "percentile_5y", "steps", "shows", "rule", "week_rank", "week_dir", "week_from", "week_to") if x in r}
                          for r in v["readings"] if "shows" in r]} for k, v in _m["cards"].items()}}
 # patterns that passed the scoring rule fixed in advance: reading aid, see patterns/README.md
 def _patterns():
@@ -326,6 +326,7 @@ def split(data):
     aids["exposure"], aids["card_factors"] = {}, {}
     if market:
         aids["market"] = {**market, "cards": {c: {"verdict": v["verdict"]} | ({"top": next(r for r in v["readings"] if r["shows"])} if v["verdict"] == "shows" else {})
+                                                 | ({"wk": v["week_rank"], "wtop": max((r for r in v["readings"] if "week_rank" in r), key=lambda r: r["week_rank"])} if v.get("week_rank") is not None else {})
                                               for c, v in market["cards"].items()}}
     if past:
         aids["past"] = {"base_fall": past.get("base_fall")}

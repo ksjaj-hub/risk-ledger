@@ -35,3 +35,26 @@ The workflow `market check` runs by itself three times each weekday and writes o
 The official sources publish a day's yields and exchange rates on the next business day or later, so a reading is
 never from the same hour as a release. Each reading on the page carries the date it is for, and the note under
 them gives the time the values were last read. To run it by hand: Actions, "market check", Run workflow.
+
+## The week's order and the main theme (config version 2, 2026-11-29)
+
+The home page lists open risks in the order prices moved this week. Nobody picks the order.
+
+- **Week rank.** For each reading: the size of its move over its last five observations, ranked against every
+  five-observation move in its own last 1,260 observations. 90 means a larger move than 90 of 100 such weeks.
+  A card takes the highest rank among its readings.
+- **Order.** Highest rank first. A tie goes to the card that shows in prices, then to the card id.
+- **Main theme.** The first card, if its rank is 80 or higher. Below 80 there is no main theme that week.
+- **Log.** Every change of main theme is appended to `theme_log.json` with its date and rank, so the sequence
+  can be checked later against what happened.
+
+What this does not do:
+
+- It measures size, not direction. A sharp move toward less risk ranks the same as one toward more.
+- It measures prices, not news. A card with no price reading (five of twelve today) can never be the main theme.
+- Exchange rates (H.10) arrive about a week late, so "this week" for those cards is an older week than for yields.
+- Two cards that share a reading (the 5-year breakeven) get the same rank from it.
+- For the three readings taken from the AFMX record (VIX, S&P 500, high-yield spread) the script reads the same
+  series the collector already reads and writes only the rank and the direction, never the values.
+- The bar of 80 and the five-observation week were set on 2026-11-29 before the first run and are not tuned.
+  No backtest has been run on whether the main theme says anything about later returns.

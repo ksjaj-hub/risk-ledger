@@ -522,10 +522,10 @@ r.append(b);if(link)return [r];
   const feat=tks.length?(mineHits.length?mineHits.slice(0,5):live.filter(isMW)):(A.featured||[]).map(id=>live.find(e=>e.id===id)).filter(Boolean);
   const top=(feat.length?feat:live).slice(0,3);
   // home: which open risks show in prices now (market/README.md decides, not AFMX's opinion); the rest is background
-  const MK=(A.market||{}).cards||{},shown=live.filter(e=>(MK[e.id]||{}).verdict==="shows"),thb=document.getElementById("theme"),TH=A.theme||{},SH=A.short||{},shn=e=>(SH[e.id]||{})[lang]||(SH[e.id]||{}).en||title(e);thb.replaceChildren();
+  const MK=(A.market||{}).cards||{},TH=(A.market||{}).theme||{},ord=TH.order||[],oi=e=>{const i=ord.indexOf(e.id);return i<0?99:i},shown=live.filter(e=>{const m=MK[e.id]||{};return m.verdict==="shows"||(m.wk!=null&&m.wk>=(TH.bar||80))}).sort((a,b)=>oi(a)-oi(b)),thb=document.getElementById("theme"),SH=A.short||{},shn=e=>(SH[e.id]||{})[lang]||(SH[e.id]||{}).en||title(e);thb.replaceChildren();
   {const hh=document.getElementById("thh"),main=shown.find(e=>e.id===TH.main),rdg=x=>x?(x[lang]||x.en)+" · "+(x.steps!=null?t.stepn(x.steps):(t.mku[x.unit]?t.mku[x.unit](x.value):String(x.value))+(x.rule==="high_in_5y"?" · "+t.mkr(x.percentile_5y):"")):"";hh.hidden=!shown.length;hh.replaceChildren(tm("market_check",t.thh));
-    (main?[main,...shown.filter(e=>e!==main)]:shown).forEach(e=>{const a=$("a","row th"+(e===main?" mainr":"")),b=$("div","body");a.href="#ev-"+e.id;
-      if(e===main)b.append($("span","tag open",t.thm));b.append($("div",e===main?"ti big":"ti",shn(e)));if(e===main&&TH[lang])b.append($("div","why",TH[lang]));b.append($("div","su",rdg(MK[e.id].top)));a.append(b);thb.append(a)});
+    if(shown.length&&!main)thb.append($("p","thn",t.thno));(main?[main,...shown.filter(e=>e!==main)]:shown).forEach(e=>{const a=$("a","row th"+(e===main?" mainr":"")),b=$("div","body");a.href="#ev-"+e.id;
+      if(e===main)b.append($("span","tag open",t.thm));b.append($("div",e===main?"ti big":"ti",shn(e)));const w=MK[e.id].wtop;if(w)b.append($("div",e===main?"why":"su",t.wk(w[lang]||w.en,w.week_rank,w.week_dir)));if(MK[e.id].top)b.append($("div","su",rdg(MK[e.id].top)));a.append(b);thb.append(a)});
     const rest=live.filter(e=>!shown.includes(e)),bg=document.getElementById("bg");bg.replaceChildren();document.getElementById("bgl").textContent=rest.length?t.bgl(rest.length):"";
     rest.forEach(e=>{const a=$("a",hitsOf(e).length?"hit":"",shn(e));a.href="#ev-"+e.id;bg.append(a)});
     document.getElementById("thn").textContent=shown.length?t.thn(fmt(A.market.as_of)):""}

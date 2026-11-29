@@ -184,6 +184,7 @@
 "market": {
 "verdict": "does_not_show",
 "none": null,
+"week_rank": null,
 "readings": [
 {
 "en": "1-month Treasury yield minus 3-month",
