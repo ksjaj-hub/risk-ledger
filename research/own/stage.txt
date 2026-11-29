@@ -1,2 +1,2 @@
-own_run.py screen stability
-stability-report candidate T3 (two periods only), first period
+own_run.py holdout stability
+stability-report candidate T3, last period, read once (shadow record at most)
