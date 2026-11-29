@@ -1,0 +1,98 @@
+{
+ "version": 2,
+ "written_on": "2026-11-29",
+ "note": "Which open cards answer the same cause. Used only by residual index version 2 (residual/preregistration2.json). A card is listed under a cause only when one of its own sourced facts names that cause; 'fact' is the position of that fact on the card (first fact is 0) and 'evidence' is copied from it. scripts/residual.py refuses to run if the evidence is not found in that fact. A card can be listed under one cause only. Changes are added to 'history' with a date; the index history is recomputed with the list as it stands, as it is for reach.",
+ "causes": {
+  "energy_shock_2026": {
+   "en": "Energy prices after the US-Iran conflict that began on 2026-02-28 and the disruption of oil shipments through the Strait of Hormuz",
+   "ko": "2026-02-28 시작된 미국·이란 분쟁과 호르무즈 해협 원유 수송 차질 뒤의 에너지 가격",
+   "cards": {
+    "2026-us-iran-war-oil": {
+     "fact": 3,
+     "evidence": "the U.S.-Iran conflict began on February 28",
+     "role": "the cause itself"
+    },
+    "2026-eurozone-inflation-ecb": {
+     "fact": 1,
+     "evidence": "energy inflation was 18.9% in September"
+    },
+    "2026-uk-inflation-bank-rate": {
+     "fact": 2,
+     "evidence": "motor fuel prices rose 33.2%"
+    },
+    "2026-canada-boc-rate-rise": {
+     "fact": 1,
+     "evidence": "Excluding gasoline, inflation was 2.2% in September"
+    },
+    "2026-australia-rba-rate-rise-housing": {
+     "fact": 3,
+     "evidence": "Global oil supply disruptions are maintaining upward pressure on global and domestic energy prices and inflation"
+    },
+    "2026-india-rbi-rate-rise": {
+     "fact": 3,
+     "evidence": "sharp volatility in crude oil prices"
+    },
+    "2026-brazil-copom-inflation-pause": {
+     "fact": 3,
+     "evidence": "The global environment became more adverse due to the persistence of the armed conflicts in the Middle East"
+    },
+    "2026-turkiye-reserves-fund-stress": {
+     "fact": 0,
+     "evidence": "a large terms-of-trade shock from the conflict in the Middle East"
+    },
+    "2026-south-africa-inflation-sarb": {
+     "fact": 1,
+     "evidence": "Fuel inflation is around 40% currently"
+    }
+   }
+  }
+ },
+ "considered_and_not_grouped": [
+  {
+   "cards": [
+    "2026-indonesia-rupiah-bi-rate"
+   ],
+   "why": "Its facts name a weaker rupiah and 'heightened global turmoil', not energy prices. A stronger dollar is named by this card alone among cards without another cause, and a cause needs two cards."
+  },
+  {
+   "cards": [
+    "2026-korea-bok-rate-rise"
+   ],
+   "why": "Its facts name household lending, housing and growth. Energy appears only in the definition of core inflation."
+  },
+  {
+   "cards": [
+    "2026-fed-rate-hikes",
+    "2026-japan-boj-tightening-yen"
+   ],
+   "why": "Two central banks, each market-wide in aids/reading.json. Neither card's facts name the other's decision or energy prices as the cause. Left separate; if that is wrong, version 2 still counts rates twice."
+  },
+  {
+   "cards": [
+    "2026-us-appropriations-lapse",
+    "2027-us-debt-limit"
+   ],
+   "why": "Both are disputes in the US Congress, but over two different laws with two different deadlines, and neither card's facts name the other."
+  },
+  {
+   "cards": [
+    "2026-ai-buildout-financing",
+    "2026-us-ai-chip-export-rules",
+    "2026-nvidia-sec-and-leadership"
+   ],
+   "why": "Debt funding, an export rule and one company's filings. No fact on one card names another's event as its cause."
+  },
+  {
+   "cards": [
+    "2022-russia-ukraine-war-oil-sanctions"
+   ],
+   "why": "It reaches markets through the oil price, like the energy cause above, but its cause is a different war. Left separate; a fall or rise in oil would move both."
+  }
+ ],
+ "history": [
+  {
+   "date": "2026-11-29",
+   "change": "First list. One cause, nine cards."
+  }
+ ]
+}

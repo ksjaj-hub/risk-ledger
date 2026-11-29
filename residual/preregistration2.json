@@ -1,0 +1,48 @@
+{
+ "name": "AFMX residual risk index",
+ "version": 2,
+ "written_on": "2026-11-29",
+ "note": "Version 1 (preregistration.json) is not edited and keeps being computed and shown; its market test stays as written. This file adds a second number next to it. It was written and committed, together with residual/drivers.json, before scripts/residual.py was changed to compute it.",
+ "why": "On 2026-11-29 ten cards were opened for G20 members outside the first four economies and version 1 rose from 5.59 to 6.36. Most of the ten are central banks answering the same rise in energy prices, so the rise in the index came from the number of cards, not from a change in the world. Version 1 listed this as a limit ('Cards share causes. Adding them up counts shared causes more than once'). Version 2 counts a shared cause once.",
+ "what_the_author_had_seen": "Version 1's value, history and each card's share (they are published). From those shares the version 2 value can be worked out by hand, and the author had a rough figure (about 5.7) in mind when writing this. Not seen: any relation between either number and any market price. The cause list was written from the cards' facts, by the rule below, and was not adjusted after the value was computed.",
+ "formula": {
+  "per_card": "Reach and stage exactly as in version 1.",
+  "causes": "residual/drivers.json lists causes. A card belongs to a cause only if one of its own sourced facts names that cause, and to one cause at most. A cause needs at least two open cards; with one it is treated as no cause.",
+  "index": "For each cause, take the largest reach times stage among its open cards and drop the rest. Add those, plus reach times stage of every open card that has no cause.",
+  "published_with_it": [
+   "the number of separate causes (open cards with no cause, plus one per cause)",
+   "for each cause: its cards, the card that counts, and how much was dropped",
+   "version 1, unchanged, next to it"
+  ],
+  "history": "Recomputed for the same days as version 1 with the cause list as it stands today; a change to the list is recorded in residual/drivers.json with its date."
+ },
+ "grounds": [
+  {
+   "choice": "Do not add cards that answer one cause as if they were independent",
+   "ground": "Version 1's own limit, written on 2026-11-28 before any value was seen. Published stress indices do not add their parts independently either: the ECB's composite indicator of systemic stress weights its sub-indices by their cross-correlations (Hollo, Kremer and Lo Duca, ECB Working Paper 1426, 2012), and Meucci's 'effective number of bets' (Risk, 2009) counts correlated positions as fewer than their number.",
+   "status": "Both papers are cited from memory. Neither was reopened on 2026-11-29, and neither is about a count of event cards. They support the direction, not this rule."
+  },
+  {
+   "choice": "Group by a cause named in the card's own facts, not by measured correlation",
+   "ground": "There is no price history for these cards to measure correlation from (cards exist since 2026-11-26). A fact naming the cause is the only evidence available that can be checked by a reader.",
+   "status": "No test. The list is an editorial reading and is published so it can be challenged."
+  },
+  {
+   "choice": "Count the largest card in a cause and drop the rest (not an average, not a partial weight)",
+   "ground": "Any partial weight would need a correlation number that does not exist. Taking the largest is the only rule here with no free number, and it has the property the index lacked: opening another card on the same cause cannot raise it.",
+   "status": "No test, and it is the harshest choice: it treats cards in a cause as one risk even where they could worsen separately (a currency crisis in one country). Version 1 errs the other way. The truth is between the two, and both are shown."
+  }
+ ],
+ "market_test": {
+  "status": "Not run.",
+  "plan": "The same test as version 1, on the same date (no earlier than 2027-11-26), with the same data, groups, statistic and pass rule, run once on each number.",
+  "two_numbers": "With two numbers tested, one passing by luck is twice as likely. If only one of the two passes, the page says 'one of two passed' and makes no claim about prices from it. Version 1 remains the first-registered test."
+ },
+ "known_limits": [
+  "Everything in version 1's list still applies, except the double counting of the causes listed in residual/drivers.json.",
+  "The cause list is AFMX's reading. A cause that is real but not named in a card's facts is still counted more than once (rates, AI spending, the dollar).",
+  "Dropping all but the largest card hides breadth: nine central banks answering one shock count the same as one. The number of cards in each cause is published for that reason.",
+  "The largest card in the energy cause is the oil card, whose reach is two US sectors of eleven. Reach is a count of US sectors, so a shock that moved policy in nine economies still counts as 0.18 of a market-wide risk at stage 1.",
+  "History before 2026-11-29 is computed back with a rule written on 2026-11-29."
+ ]
+}
