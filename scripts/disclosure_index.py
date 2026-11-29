@@ -17,7 +17,7 @@ import urllib.error, urllib.parse, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "research" / "disclosure"
-ROUND = "2" if "--round2" in sys.argv else ""
+ROUND = "3" if "--round3" in sys.argv else "2" if "--round2" in sys.argv else ""
 PLAN = json.loads((OUT / f"preregistration{ROUND}.json").read_text())
 UA = os.environ.get("SEC_USER_AGENT") or "AFMX risk-ledger AFMX.risk@gmail.com"
 THEMES = list(PLAN["themes"])
@@ -145,12 +145,14 @@ def filing_list(cik):
 
 def fetch():
     from concurrent.futures import ProcessPoolExecutor
-    uni_path, csv_path = OUT / "universe.json", OUT / f"filings{ROUND}.csv"
+    uni_path, csv_path = OUT / ("universe3.json" if ROUND == "3" else "universe.json"), OUT / f"filings{ROUND}.csv"
     if uni_path.exists():
         uni = json.loads(uni_path.read_text())
     else:
         tick = json.loads(get("https://www.sec.gov/files/company_tickers.json"))
         uni, seen, skipped = [], set(), []
+        if ROUND == "3":  # only companies never read before
+            seen = {c["cik"] for c in json.loads((OUT / "universe.json").read_text())["companies"]}
         for i in range(len(tick)):
             e = tick[str(i)]
             if e["cik_str"] in seen:
@@ -582,10 +584,124 @@ def analyze2(offline=None):
     print("V1b", n1, "/", len(v1), " S2", n2, "/", len(s2), " P1", res["P1_persistence"]["share"], " P2", res["P2_flag_rate"], " V3b", v3 if isinstance(v3, str) else v3["about_the_risk"])
 
 
+# ------------------------------------------------------------------ round 3
+def analyze3(offline=None):
+    """Round 3 (preregistration3.json): the new-mention flag alone, on companies never read before."""
+    src = pathlib.Path(offline) if offline else OUT
+    rows = list(csv.DictReader(open(src / "filings3.csv")))
+    old_ciks = {str(c["cik"]) for c in json.loads((OUT / "universe.json").read_text())["companies"]}
+    assert not old_ciks & {r["cik"] for r in rows}, "a round 1 company is in the round 3 data"
+    by = {}
+    for r in rows:
+        r["d"] = day(r["filed"])
+        for k in THEMES:
+            r[k] = int(r[k])
+        by.setdefault(r["cik"], []).append(r)
+    r4 = lambda x: None if x is None else round(float(x), 4)
+
+    def pctl(v, p):
+        v = sorted(v); x = (len(v) - 1) * p / 100; lo = int(x)
+        return v[lo] + (v[min(lo + 1, len(v) - 1)] - v[lo]) * (x - lo)
+    for fs in by.values():
+        fs.sort(key=lambda r: r["d"])
+        for i, r in enumerate(fs):
+            prior = [q for q in fs[:i] if 0 < (r["d"] - q["d"]).days <= 400]
+            r["eligible"] = len(prior) >= 3
+            r["new"] = {k: r["eligible"] and r[k] > 0 and not any(q[k] > 0 for q in prior) for k in THEMES}
+            r["next_same"] = next((q for q in fs[i + 1:] if q["form"] == r["form"] and (q["d"] - r["d"]).days <= 460), None)
+    elig = [r for r in rows if r["eligible"] and r["filed"] >= "2007-04-01"]
+    qs = sorted({quarter(r["d"]) for r in elig})
+    Q = {}
+    for q in qs:
+        inq = [r for r in elig if quarter(r["d"]) == q]
+        n = len({r["cik"] for r in inq})
+        Q[q] = {"n": n, **{k: len({r["cik"] for r in inq if r["new"][k]}) / n for k in THEMES}}
+    good = [q for q in qs if Q[q]["n"] >= 30]
+    v1 = []
+    for k, a, b in PLAN["tests"]["V1c_known_events"]["pairs"]:
+        s, oq, d = [Q[q][k] for q in good], [], day(a).replace(day=1)
+        while d <= day(b):
+            if quarter(d) in good and quarter(d) not in oq:
+                oq.append(quarter(d))
+            d = (d.replace(day=28) + dt.timedelta(days=5)).replace(day=1)
+        if not oq:
+            v1.append({"theme": k, "window": [a, b], "note": "no quarter with data", "pass": False}); continue
+        best = max(oq, key=lambda q: Q[q][k])
+        top, p90 = Q[best][k], pctl(s, 90)
+        v1.append({"theme": k, "window": [a, b], "peak_quarter": best, "peak_share": r4(top), "p90": r4(p90), "median": r4(pctl(s, 50)),
+                   "rank_from_top": 1 + sum(x > top for x in s), "quarters": len(s), "pass": bool(top > 0 and top >= p90)})
+    ev = [(k, r) for r in elig for k in THEMES if r["new"][k] and r["next_same"] is not None]
+    kept = sum(r["next_same"][k] > 0 for k, r in ev)
+    per_k = {k: [sum(r["next_same"][k] > 0 for kk, r in ev if kk == k), sum(kk == k for kk, r in ev)] for k in THEMES}
+    yrs, per_co = list(range(2015, 2026)), []
+    for cik, fs in by.items():
+        act = [y for y in yrs if any(r["eligible"] and r["d"].year == y for r in fs)]
+        if act:
+            per_co.append(sum(sum(r["new"].values()) for r in fs if r["eligible"] and r["d"].year in act) / len(act))
+    latest = [{"ticker": fs[-1]["ticker"], "form": fs[-1]["form"], "filed": fs[-1]["filed"], "new": [k for k in THEMES if fs[-1]["new"][k]]}
+              for fs in by.values() if fs[-1]["eligible"] and any(fs[-1]["new"].values())]
+    n_latest = sum(fs[-1]["eligible"] for fs in by.values())
+    rng = random.Random(20261130)
+    pools = {k: sorted((r for r in elig if r["new"][k]), key=lambda r: r["acc"]) for k in THEMES}
+    for k in THEMES:
+        rng.shuffle(pools[k])
+    sample, depth = [], 0
+    while len(sample) < 60 and any(len(pools[k]) > depth for k in THEMES):
+        for k in THEMES:
+            if len(sample) < 60 and len(pools[k]) > depth:
+                sample.append((k, pools[k][depth]))
+        depth += 1
+    sp, mp = OUT / "reading_sample3.json", OUT / "reading_marks3.json"
+    if not offline and not sp.exists():
+        items = []
+        for k, r in sample:
+            try:
+                t = clean(get(doc_url(r["cik"], r["acc"], r["doc"]), gap=0.3))
+                m = PAT[k].search(t)
+                snip = t[max(0, m.start() - 220): m.end() + 220] if m else None
+            except Exception as e:  # noqa: BLE001
+                snip = f"(could not be read again: {e})"
+            items.append({"theme": k, "ticker": r["ticker"], "form": r["form"], "filed": r["filed"], "count": r[k],
+                          "url": doc_url(r["cik"], r["acc"], r["doc"]), "snippet": snip})
+        sp.write_text(json.dumps(items, indent=1, ensure_ascii=False))
+    v3 = "not read yet"
+    if mp.exists() and sp.exists():
+        marks, items = json.loads(mp.read_text())["marks"], json.loads(sp.read_text())
+        assert len(marks) == len(items)
+        per = {}
+        for it, mk in zip(items, marks):
+            per.setdefault(it["theme"], []).append(bool(mk))
+        v3 = {"read": len(marks), "about_the_risk": sum(marks), "share": r4(sum(marks) / len(marks)),
+              "per_theme": {k: [sum(v), len(v)] for k, v in per.items()},
+              "themes_removed": [k for k, v in per.items() if len(v) >= 4 and sum(v) / len(v) < 0.7],
+              "pass": bool(len(marks) == 60 and sum(marks) >= 51)}
+    n1 = sum(x["pass"] for x in v1)
+    res = {"computed": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "plan": "research/disclosure/preregistration3.json",
+           "data": {"companies": len(by), "filings": len(rows), "eligible_filings": len(elig), "quarters_with_30_companies": len(good),
+                    "first_quarter": good[0] if good else None},
+           "V1c_known_events": {"passed_pairs": n1, "needed": 13, "pass": n1 >= 13, "pairs": v1},
+           "V3c_reading_check": v3,
+           "P1c_persistence": {"new_events_with_a_next_filing": len(ev), "still_there": kept, "share": r4(kept / max(len(ev), 1)),
+                               "per_theme": per_k, "pass": bool(ev) and kept / len(ev) >= 0.7},
+           "reported_flag_rate": {"median_company_flags_per_year": r4(pctl(per_co, 50)), "mean": r4(sum(per_co) / len(per_co)),
+                                  "p10": r4(pctl(per_co, 10)), "p90": r4(pctl(per_co, 90)),
+                                  "latest_filing_with_a_flag": [len(latest), n_latest]},
+           "latest_filing_flags": sorted(latest, key=lambda x: x["filed"], reverse=True)[:40]}
+    dst = src if offline else OUT
+    (dst / "results3.json").write_text(json.dumps(res, indent=1))
+    with open(dst / "quarterly3.csv", "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["quarter", "companies"] + ["new_" + k for k in THEMES])
+        for q in qs:
+            w.writerow([q, Q[q]["n"]] + [round(Q[q][k], 4) for k in THEMES])
+    print("V1c", n1, "/", len(v1), " P1c", res["P1c_persistence"]["share"], " rate", res["reported_flag_rate"], " V3c", v3 if isinstance(v3, str) else v3["about_the_risk"])
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("stage", choices=["probe", "fetch", "analyze"])
     ap.add_argument("--offline")
     ap.add_argument("--round2", action="store_true")
+    ap.add_argument("--round3", action="store_true")
     a = ap.parse_args()
-    {"probe": probe, "fetch": fetch, "analyze": lambda: (analyze2 if ROUND else analyze)(a.offline)}[a.stage]()
+    {"probe": probe, "fetch": fetch, "analyze": lambda: {"": analyze, "2": analyze2, "3": analyze3}[ROUND](a.offline)}[a.stage]()
