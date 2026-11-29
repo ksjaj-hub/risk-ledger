@@ -1,0 +1,26 @@
+{
+ "stage": "confirm",
+ "batch": "addendum",
+ "candidates": {
+  "H1": {
+   "name": "household_equity_share",
+   "clock": "slow",
+   "type": "A",
+   "path": "full",
+   "from": "1990-01-02",
+   "to": "2018-12-31",
+   "fall_episodes": 6,
+   "E": 0.7625,
+   "p": 0.0095,
+   "days": 5819,
+   "fall_days": 823,
+   "E_near_high": 0.8245,
+   "p_near_high": 0.005,
+   "days_near_high": 3789,
+   "fall_days_near_high": 112,
+   "best_clone_E": 0.6257,
+   "above_clones": true,
+   "pass": true
+  }
+ }
+}
