@@ -100,6 +100,10 @@
   "2026-uk-inflation-bank-rate": {
    "group": "uk_rates",
    "factors": []
+  },
+  "2026-korea-bok-rate-rise": {
+   "group": "korea_rates",
+   "factors": []
   }
  },
  "score": {
@@ -138,7 +142,7 @@
   {
    "date": "2026-11-29",
    "version": 2,
-   "change": "Two cards added (France budget, UK inflation and rates) with no measured factor and no sector named: the sector table is measured on US sectors and no shock in it describes a French or UK event. They add nothing to any sector score."
+   "change": "Three cards added (France budget, UK inflation and rates, Korea rate rise) with no measured factor and no sector named: the sector table is measured on US sectors and no shock in it describes a French, UK or Korean event. They add nothing to any sector score."
   }
  ]
 }

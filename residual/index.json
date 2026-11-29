@@ -4,40 +4,40 @@
  "unit": "market-wide open risks",
  "latest": {
   "date": "2026-11-29",
-  "index": 5.79,
-  "open_cards": 14,
-  "equal_reach": 15.53,
-  "tilt": 0.07
+  "index": 5.86,
+  "open_cards": 15,
+  "equal_reach": 16.2,
+  "tilt": 0.04
  },
- "max_if_all_worsened": 11.45,
+ "max_if_all_worsened": 11.64,
  "cards": [
   {
    "card": "2026-japan-boj-tightening-yen",
    "reach": 1.0,
    "stage": 1.25,
    "part": 1.25,
-   "share": 0.216
+   "share": 0.213
   },
   {
    "card": "2026-fed-rate-hikes",
    "reach": 1.0,
    "stage": 1.05,
    "part": 1.05,
-   "share": 0.181
+   "share": 0.179
   },
   {
    "card": "2027-us-debt-limit",
    "reach": 1.0,
    "stage": 0.95,
    "part": 0.95,
-   "share": 0.164
+   "share": 0.162
   },
   {
    "card": "2026-china-domestic-demand-property",
    "reach": 0.3636,
    "stage": 1.57,
    "part": 0.571,
-   "share": 0.099
+   "share": 0.098
   },
   {
    "card": "2026-us-excess-capacity-tariffs",
@@ -58,7 +58,7 @@
    "reach": 0.2727,
    "stage": 0.95,
    "part": 0.259,
-   "share": 0.045
+   "share": 0.044
   },
   {
    "card": "2026-us-iran-war-oil",
@@ -72,21 +72,21 @@
    "reach": 0.0909,
    "stage": 1.44,
    "part": 0.131,
-   "share": 0.023
+   "share": 0.022
   },
   {
    "card": "2026-uk-inflation-bank-rate",
    "reach": 0.0909,
    "stage": 1.38,
    "part": 0.125,
-   "share": 0.022
+   "share": 0.021
   },
   {
    "card": "2026-us-ai-chip-export-rules",
    "reach": 0.0909,
    "stage": 1.18,
    "part": 0.107,
-   "share": 0.019
+   "share": 0.018
   },
   {
    "card": "2026-eurozone-inflation-ecb",
@@ -108,6 +108,13 @@
    "stage": 0.9,
    "part": 0.082,
    "share": 0.014
+  },
+  {
+   "card": "2026-korea-bok-rate-rise",
+   "reach": 0.0909,
+   "stage": 0.67,
+   "part": 0.061,
+   "share": 0.01
   }
  ],
  "history": [
@@ -134,10 +141,10 @@
   },
   {
    "date": "2026-11-29",
-   "index": 5.79,
-   "open_cards": 14,
-   "equal_reach": 15.53,
-   "tilt": 0.07
+   "index": 5.86,
+   "open_cards": 15,
+   "equal_reach": 16.2,
+   "tilt": 0.04
   }
  ]
 }

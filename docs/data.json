@@ -419,6 +419,39 @@
 ]
 },
 {
+"id": "2026-korea-bok-rate-rise",
+"title": "Korea: Bank of Korea raises its Base Rate to 3.25%",
+"markets": [
+"KR"
+],
+"event_started": "2026-11-26",
+"status": "open",
+"forecasts": [
+{
+"n": 1,
+"written_on": "2026-11-29",
+"deadline": "2027-05-31",
+"p_resolved": 0.45,
+"p_worsened": 0.12
+}
+],
+"relief_headlines_that_do_not_resolve_it": [
+"One meeting with no change in the Base Rate",
+"Strong export or growth figures: they do not lower borrowing costs"
+],
+"last_date": "2026-11-29",
+"resolution_conditions": {
+"written_on": "2026-11-29",
+"resolved_when_all": [
+"The Bank of Korea does not raise the Base Rate at two consecutive scheduled monetary policy meetings"
+]
+},
+"nres": [
+0,
+1
+]
+},
+{
 "id": "2026-nvidia-sec-and-leadership",
 "title": "Nvidia: CEO turmoil and government inquiries (SEC probe reported, not confirmed)",
 "markets": [
@@ -884,6 +917,10 @@
 "2026-uk-inflation-bank-rate": {
 "market_wide": false,
 "direct": []
+},
+"2026-korea-bok-rate-rise": {
+"market_wide": false,
+"direct": []
 }
 },
 "factor_names": {
@@ -997,6 +1034,10 @@
 "2026-uk-inflation-bank-rate": {
 "en": "UK inflation, rates",
 "ko": "영국 물가와 금리"
+},
+"2026-korea-bok-rate-rise": {
+"en": "Korea rate rise",
+"ko": "한국 금리 인상"
 }
 },
 "forecast_score": {
@@ -1511,6 +1552,7 @@ null,
 "direction": "led"
 }
 },
+"2026-korea-bok-rate-rise": {},
 "2026-nvidia-sec-and-leadership": {
 "technology": {
 "level": "direct",
@@ -2088,26 +2130,26 @@ null,
 },
 "residual": {
 "date": "2026-11-29",
-"index": 5.79,
-"open_cards": 14,
-"equal_reach": 15.53,
-"max": 11.45,
+"index": 5.86,
+"open_cards": 15,
+"equal_reach": 16.2,
+"max": 11.64,
 "cards": [
 [
 "2026-japan-boj-tightening-yen",
-0.216
+0.213
 ],
 [
 "2026-fed-rate-hikes",
-0.181
+0.179
 ],
 [
 "2027-us-debt-limit",
-0.164
+0.162
 ],
 [
 "2026-china-domestic-demand-property",
-0.099
+0.098
 ],
 [
 "2026-us-excess-capacity-tariffs",
@@ -2129,7 +2171,7 @@ null,
 ],
 [
 "2026-11-29",
-5.79
+5.86
 ]
 ]
 },
@@ -2346,6 +2388,8 @@ null,
 "cards/2026-france-budget-deficit.ko.json": "c5edab",
 "cards/2026-japan-boj-tightening-yen.json": "171b71",
 "cards/2026-japan-boj-tightening-yen.ko.json": "3cf3af",
+"cards/2026-korea-bok-rate-rise.json": "195d7f",
+"cards/2026-korea-bok-rate-rise.ko.json": "1ff756",
 "cards/2026-nvidia-sec-and-leadership.json": "c127d4",
 "cards/2026-nvidia-sec-and-leadership.ko.json": "9eabca",
 "cards/2026-uk-inflation-bank-rate.json": "d284d6",
@@ -2362,9 +2406,9 @@ null,
 "cards/2026-us-private-credit-defaults.ko.json": "676711",
 "cards/2027-us-debt-limit.json": "84638f",
 "cards/2027-us-debt-limit.ko.json": "39505e",
-"ko.json": "392fc6",
-"tabs/method.en.json": "00fd0c",
-"tabs/method.ko.json": "8fcb2d",
+"ko.json": "b9cbc8",
+"tabs/method.en.json": "3019d6",
+"tabs/method.ko.json": "2109a6",
 "tabs/past.en.json": "77f7ca",
 "tabs/past.ko.json": "01b091"
 }

@@ -1,7 +1,7 @@
 {
  "note": "Arithmetic on the card forecasts. Part A scores them; part B reads past events as a second opinion. Thin evidence: see the limits on docs/odds.html.",
  "as_of": "2026-11-29",
- "cards_open": 14,
+ "cards_open": 15,
  "scoring": {
   "settled": 0,
   "min_settled_for_any_claim": 30,
@@ -9,14 +9,14 @@
   "nothing_happens": null,
   "always_50pct": 0.25,
   "if_exactly_right": {
-   "questions": 28,
-   "expected_brier": 0.1233,
-   "expected_nothing_happens": 0.1939,
-   "expected_edge": 0.0706,
-   "edge_sd": 0.0437,
-   "edge_share_of_top_4_cards": 0.67,
-   "chance_no_better_than_nothing_happens": 0.056,
-   "rounds_for_95pct": 2
+   "questions": 30,
+   "expected_brier": 0.1269,
+   "expected_nothing_happens": 0.2,
+   "expected_edge": 0.0731,
+   "edge_sd": 0.0432,
+   "edge_share_of_top_4_cards": 0.61,
+   "chance_no_better_than_nothing_happens": 0.048,
+   "rounds_for_95pct": 1
   },
   "next_deadline": {
    "card": "2026-us-appropriations-lapse",
@@ -232,7 +232,7 @@
   }
  ],
  "own_cards": {
-  "cards": 14,
+  "cards": 15,
   "resolved": 0,
   "card_days": 36,
   "curve": null,

@@ -1,6 +1,6 @@
 {
  "note": "Brier score, lower is better. Headline uses forecast 1 of each deadline only. Fewer than about 30 settled questions say very little.",
- "questions": 30,
+ "questions": 32,
  "settled": 0,
  "next_deadline": "2026-12-12",
  "brier": null,
@@ -136,6 +136,28 @@
    "written_on": "2026-11-27",
    "deadline": "2027-03-31",
    "p": 0.4,
+   "outcome": null,
+   "first_for_deadline": true,
+   "brier": null
+  },
+  {
+   "card": "2026-korea-bok-rate-rise",
+   "n": 1,
+   "question": "resolved",
+   "written_on": "2026-11-29",
+   "deadline": "2027-05-31",
+   "p": 0.45,
+   "outcome": null,
+   "first_for_deadline": true,
+   "brier": null
+  },
+  {
+   "card": "2026-korea-bok-rate-rise",
+   "n": 1,
+   "question": "worsened",
+   "written_on": "2026-11-29",
+   "deadline": "2027-05-31",
+   "p": 0.12,
    "outcome": null,
    "first_for_deadline": true,
    "brier": null

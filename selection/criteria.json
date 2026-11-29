@@ -1,7 +1,7 @@
 {
- "version": 1,
- "written_on": "2026-11-27",
- "note": "Why a risk gets a card, and what closes one. Beta: this is version 1 and it may change. A new way of selecting is a new version with a dated line in history; this version stays.",
+ "version": 2,
+ "written_on": "2026-11-29",
+ "note": "Why a risk gets a card, and what closes one. Beta: this is version 2 and it may change. A new way of selecting is a new version with a dated line in history; the earlier wording is kept under previous_versions.",
  "open_when_all": [
   {
    "id": "S1",
@@ -22,8 +22,8 @@
     "ko": "시장을 움직일 만큼 크다"
    },
    "rule": {
-    "en": "It comes in through one of four doors. (a) A law, decision, proposal or official statistic of the government or central bank of the United States, the euro area, China or Japan. (b) A weakness named in a central bank's financial stability report or in a speech by one of its governors. (c) An armed conflict or supply disruption whose effect on a commodity an official statistics agency has measured. (d) A single company, only if it is one of the ten largest in the S&P 500 and the facts come from its own SEC filings.",
-    "ko": "네 문 가운데 하나로 들어와야 합니다. (가) 미국, 유로존, 중국, 일본의 정부나 중앙은행이 낸 법, 결정, 제안, 공식 통계. (나) 중앙은행의 금융안정보고서나 이사 연설이 이름을 붙여 짚은 약점. (다) 무력 충돌이나 공급 차질 가운데 공식 통계 기관이 원자재에 미친 영향을 잰 것. (라) 개별 회사는 S&P 500에서 가장 큰 10개 회사 안에 들고, 사실이 그 회사의 SEC 공시에서 나올 때만."
+    "en": "It comes in through one of four doors. (a) A law, decision, proposal or official statistic of the government or central bank of a G20 member (the 19 member countries, and the euro area and its member states for the European Union). (b) A weakness named in a central bank's financial stability report or in a speech by one of its governors. (c) An armed conflict or supply disruption whose effect on a commodity an official statistics agency has measured. (d) A single company, only if it is one of the ten largest in the S&P 500 and the facts come from its own SEC filings.",
+    "ko": "네 문 가운데 하나로 들어와야 합니다. (가) G20 회원(회원국 19곳, 유럽연합은 유로존과 그 회원국)의 정부나 중앙은행이 낸 법, 결정, 제안, 공식 통계. (나) 중앙은행의 금융안정보고서나 이사 연설이 이름을 붙여 짚은 약점. (다) 무력 충돌이나 공급 차질 가운데 공식 통계 기관이 원자재에 미친 영향을 잰 것. (라) 개별 회사는 S&P 500에서 가장 큰 10개 회사 안에 들고, 사실이 그 회사의 SEC 공시에서 나올 때만."
    },
    "checked_by": "By hand: the door is named in the audit."
   },
@@ -121,8 +121,8 @@
  },
  "limits": [
   {
-   "en": "This is a beta and these criteria are version 1. They may change as cards close and we learn what the rules miss. Each change is a new version; the old one stays.",
-   "ko": "지금은 베타이고 이 기준은 1판입니다. 카드가 닫히는 것을 보며 기준이 놓친 점이 드러나면 바뀔 수 있습니다. 바꿀 때는 새 판으로 내고 옛 판은 남깁니다."
+   "en": "This is a beta and these criteria are version 2. They may change as cards close and we learn what the rules miss. Each change is a new version; the old wording stays in the file.",
+   "ko": "지금은 베타이고 이 기준은 2판입니다. 카드가 닫히는 것을 보며 기준이 놓친 점이 드러나면 바뀔 수 있습니다. 바꿀 때는 새 판으로 내고 옛 문구는 파일에 남깁니다."
   },
   {
    "en": "The list of events that were looked at and left out starts on 2026-11-27. For cards opened before that date there is no such list to check them against.",
@@ -139,11 +139,15 @@
   {
    "en": "This is not a full list of market risks. A risk with no card may simply be one we missed.",
    "ko": "시장의 리스크를 빠짐없이 모은 목록이 아닙니다. 카드가 없는 리스크는 저희가 놓친 것일 수 있습니다."
+  },
+  {
+   "en": "Version 2 widened door (a) from four economies to the G20 on 2026-11-29, after a reader said empty cells outside the United States made no sense. The G20 was chosen because it is a list someone else drew up. Wider entry means more cards, and more cards raise the residual index without the world changing.",
+   "ko": "2판은 2026-11-29에 (가) 문을 네 경제에서 G20으로 넓혔습니다. 미국 밖 칸이 비어 있는 것이 말이 안 된다는 독자 의견을 받은 뒤입니다. G20을 고른 것은 남이 정한 목록이기 때문입니다. 문이 넓어지면 카드가 늘고, 카드가 늘면 세상이 그대로여도 남은 리스크 지수가 오릅니다."
   }
  ],
  "audit": {
   "checked_on": "2026-11-27",
-  "note": "Each of the 12 cards against version 1. 'partly' means the card stands on confirmed facts but one condition or its timing falls short. Only what is in the card files was used; no new source was read for this check. On 2026-11-28 the sources of three cards (oil, private credit, AI buildout) were read again and their lines updated. On 2026-11-29 two cards were opened (France budget, UK inflation and rates) and audited.",
+  "note": "Each of the 12 cards against version 1. 'partly' means the card stands on confirmed facts but one condition or its timing falls short. Only what is in the card files was used; no new source was read for this check. On 2026-11-28 the sources of three cards (oil, private credit, AI buildout) were read again and their lines updated. On 2026-11-29 two cards were opened (France budget, UK inflation and rates) and audited. A third card (Korea rate rise) was opened the same day under version 2.",
   "cards": {
    "2026-us-appropriations-lapse": {
     "door": "a",
@@ -333,7 +337,7 @@
     }
    },
    "2026-uk-inflation-bank-rate": {
-    "door": "b",
+    "door": "a",
     "results": {
      "S1": "met",
      "S2": "met",
@@ -343,8 +347,27 @@
      "S6": "met"
     },
     "gap": {
-     "en": "The rate decision is from 2026-11-04; the card opened on 2026-11-29. The UK is not one of the four economies of door (a); the card comes in through (b), the Bank of England's Financial Stability Report of 2026-11-26.",
-     "ko": "금리 결정은 2026-11-04인데 카드는 2026-11-29에 열었습니다. 영국은 (가) 문의 네 경제에 들지 않습니다. 이 카드는 (나) 문, 곧 2026-11-26 영국 중앙은행 금융안정보고서로 들어왔습니다."
+     "en": "The rate decision is from 2026-11-04; the card opened on 2026-11-29. It first came in through door (b), the Bank of England's Financial Stability Report; under version 2 the UK also passes door (a).",
+     "ko": "금리 결정은 2026-11-04인데 카드는 2026-11-29에 열었습니다. 처음에는 (나) 문, 곧 영국 중앙은행 금융안정보고서로 들어왔고, 2판에서는 영국이 (가) 문도 통과합니다."
+    },
+    "fix": {
+     "en": "Cannot be fixed afterwards. Later cards are opened within the 24-hour rule.",
+     "ko": "나중에 고칠 수 없습니다. 이후 카드는 24시간 안에 엽니다."
+    }
+   },
+   "2026-korea-bok-rate-rise": {
+    "door": "a",
+    "results": {
+     "S1": "met",
+     "S2": "met",
+     "S3": "met",
+     "S4": "met",
+     "S5": "partly",
+     "S6": "met"
+    },
+    "gap": {
+     "en": "The decision is from Thursday 2026-11-26 and the card opened on 2026-11-29, past the 24-hour rule. Only the rate and two sentences were read in the original; the rest of the statement is listed as unconfirmed.",
+     "ko": "결정은 2026-11-26 목요일인데 카드는 2026-11-29에 열어 24시간 규칙을 넘겼습니다. 원문으로 읽은 것은 금리와 두 문장뿐이고, 발표문의 나머지는 미확인으로 적었습니다."
     },
     "fix": {
      "en": "Cannot be fixed afterwards. Later cards are opened within the 24-hour rule.",
@@ -434,7 +457,23 @@
   {
    "date": "2026-11-29",
    "note": "Two cards opened outside the United States and audited; both opened late and are marked 'partly' on S5. Seven events were looked at and left out, listed under left_out with the criterion they failed. Door (a) still names four economies only, which is why Korea has no card."
+  },
+  {
+   "date": "2026-11-29",
+   "note": "Version 2: door (a) of S2 now accepts the government or central bank of any G20 member instead of four economies (owner's decision). The version 1 wording is kept under previous_versions. The Korea item under left_out was then opened as a card using only what was read in the original."
   }
  ],
- "stage": "beta"
+ "stage": "beta",
+ "previous_versions": [
+  {
+   "version": 1,
+   "written_on": "2026-11-27",
+   "replaced_on": "2026-11-29",
+   "changed": "S2",
+   "S2_rule": {
+    "en": "It comes in through one of four doors. (a) A law, decision, proposal or official statistic of the government or central bank of the United States, the euro area, China or Japan. (b) A weakness named in a central bank's financial stability report or in a speech by one of its governors. (c) An armed conflict or supply disruption whose effect on a commodity an official statistics agency has measured. (d) A single company, only if it is one of the ten largest in the S&P 500 and the facts come from its own SEC filings.",
+    "ko": "네 문 가운데 하나로 들어와야 합니다. (가) 미국, 유로존, 중국, 일본의 정부나 중앙은행이 낸 법, 결정, 제안, 공식 통계. (나) 중앙은행의 금융안정보고서나 이사 연설이 이름을 붙여 짚은 약점. (다) 무력 충돌이나 공급 차질 가운데 공식 통계 기관이 원자재에 미친 영향을 잰 것. (라) 개별 회사는 S&P 500에서 가장 큰 10개 회사 안에 들고, 사실이 그 회사의 SEC 공시에서 나올 때만."
+   }
+  }
+ ]
 }
