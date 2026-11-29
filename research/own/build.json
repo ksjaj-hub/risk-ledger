@@ -428,15 +428,18 @@
   "type": "D",
   "covers_holdout": true
  },
- "P4": {
-  "name": "naaim_exposure",
-  "ok": false,
-  "error": "RuntimeError: naaim(): RuntimeError  no data file linked on the page; links: "
- },
  "P7": {
   "name": "ipo_heat",
-  "ok": false,
-  "error": "RuntimeError: ritter_ipos(): RuntimeError  table not recognised; first rows: [[\"1\", \"60\", \"13.8\", \"16\", \"see 1975\", \"see 1980\", \"the columns are the month, year, a"
+  "clock": "slow",
+  "ok": true,
+  "raw_first": "1961-02-01",
+  "rank_first": "1965-01-25",
+  "last": "2026-09-30",
+  "ranked_days": 15524,
+  "missing_inside": 0,
+  "distinct_values": 479,
+  "type": "A",
+  "covers_holdout": true
  },
  "P5": {
   "name": "consumer_sentiment_high",
@@ -671,12 +674,6 @@
   "distinct_values": 4016,
   "type": "D",
   "covers_holdout": true
- },
- "P6": {
-  "name": "baker_wurgler",
-  "ok": false,
-  "error": "file location to be confirmed",
-  "links_on_page": []
  },
  "ref_breadth_industries_below_200d": {
   "ok": true,
