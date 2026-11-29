@@ -97,3 +97,30 @@ equal weights are close to what the Kansas City Fed's principal components give 
   instead of five. Its tenths are less orderly than P's (0.67 against 0.94).
 - This sample starts in 2007. Round 1 showed P failing in 1990-2006, and the official indices that are
   re-estimated (NFCI, St. Louis, Kansas City, CISS) are flattered by revision. Round 1's verdict stands.
+
+## Round 3: what Europe, Japan and China measure, and one test (2026-11-30)
+
+The owner asked what the work outside the US offers, with the aim of a number that is not a copy of others.
+Read on 2026-11-30 (abstract or summary page only unless said otherwise):
+
+| Source | What it measures that US stress indexes do not | Taken | Left |
+|---|---|---|---|
+| Bank of Japan heat map, Financial Activity Indexes ([Nakamura and Ito 2015](https://www.boj.or.jp/en/research/wps_rev/lab/lab15e01.htm); [Ito, Kitamura, Nakamura, Nakazawa 2014](https://www.boj.or.jp/en/research/wps_rev/wps_2014/wp14e07.htm)) | Not one number: 14 cells (who x asset or funding side, plus stock and land prices), each red, green or blue against its own trend. Shows where, and counts too-cold as well as too-hot | The form: a grid that says where the risk is. For AFMX that is region x channel of open cards | Its inputs: quarterly, years ahead, chosen to fit one episode (1987-1990) |
+| ECB cyclical systemic risk indicator ([Lang, Izzo, Fahr, Ruzicka 2019](https://econpapers.repec.org/RePEc:ecb:ecbops:2019219)) | Build-up, not stress: credit, real estate, asset prices, external imbalances; rises years before crises, relates to GDP falls three to four years on | Two clocks kept apart: stress now, and build-up | As an input to a three-month number: v4 round 2 found slow measures do not carry |
+| BIS early warning indicators ([Aldasoro, Borio, Drehmann 2018](https://www.bis.org/publ/qtrpdf/r_qt1803e.htm)) | Household debt service, cross-border and foreign-currency debt, property prices; property improves the others | Background facts for the China property and private credit cards | Same reason; banking crises, 42 countries, years ahead |
+| China financial stress index ([Sun and Huang 2013](https://mpra.ub.uni-muenchen.de/68497/)) | Interbank, stock, foreign exchange and debt markets, monthly | The foreign exchange channel as a card fact | A fifth stress index of the same kind |
+| China policy uncertainty from mainland newspapers ([Huang and Luk](https://cbade.hkbu.edu.hk/?p=3957), daily from 114 papers; [Davis, Liu, Sheng](https://fred.stlouisfed.org/series/CHNMAINLANDEPU), from 1949) | Policy as the source of risk, counted from text | Method only (the worry index already counts text) | As a signal: four US policy-uncertainty series showed nothing in internal test 3; Huang-Luk is all rights reserved |
+| Geopolitical risk index ([Caldara and Iacoviello 2022, AER](https://www.matteoiacoviello.com/gpr.htm)) | Global, daily, split into threats and acts. The split is the AFMX idea of a risk still open against one that has happened | Tested below | |
+
+Test (`preregistration3.json`, `scripts/research_scale3.py`, `results3.json`): do the threats or the acts
+index, as a rank against their own past, order later 10% falls, alone or added to P?
+
+| | 1990-2006 alone | 2007-2026 alone | Added to P, 2007-2026 | Verdict |
+|---|---|---|---|---|
+| Threats | 0.380 (0.238 to 0.538) | 0.461 (0.342 to 0.593) | -0.107 (-0.237 to +0.033) | fails |
+| Acts | 0.456 (0.277 to 0.659) | 0.479 (0.360 to 0.595) | -0.087 (-0.190 to +0.026) | fails |
+
+Counts of geopolitical news do not order later market falls; if anything the calmest fifth of threat days
+was followed by the most falls (24.8% in 1990-2006). A number built by counting open events would not be a
+market-fall gauge. The cards have to earn their keep through their own public scoring of deadlines and
+probabilities, and through saving the reader's time, not through this.
