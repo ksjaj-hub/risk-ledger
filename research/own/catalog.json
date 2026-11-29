@@ -592,7 +592,14 @@
    "name": "fomc_minutes_risk_language",
    "what": "Risk and uncertainty words per 1,000 words in FOMC minutes",
    "basis": "Correa, Garud, Londono, Mislang 2021 (Review of Finance) for stability reports",
-   "why_later": "Text collection and a word list with clear terms needed."
+   "why_later": "Text collection and a word list with clear terms needed.",
+   "higher_means_riskier": "Risk words per 1,000 words in the latest FOMC minutes that could be read by that day",
+   "words": "risk* uncertain* vulnerab* fragil* stress* strain* turmoil turbulen* volatil* instabil* unstable crisis crises downside deteriorat* disrupt* contagion default* loss losses concern* worr* fear*",
+   "source": "federalreserve.gov, minutes from 1993 on (the earlier Record of Policy Actions is a different kind of document and is not mixed in)",
+   "available": "Meeting day plus 21 days from December 2004 (the Fed's own schedule); before that plus 63 days, because minutes came out after the next meeting. Not carried longer than 150 days.",
+   "clock": "slow",
+   "why_slow": "Eight documents a year: slower than monthly data, which the pre-registration puts on the slow clock.",
+   "word_list": "Ours, written before any document was scored. A star means any ending. No licensed dictionary is used."
   },
   {
    "id": "T3",
@@ -606,7 +613,16 @@
    "name": "beige_book_tone",
    "what": "Tone of the Fed Beige Book",
    "basis": "Balke and Petersen 2002 (JMCB)",
-   "why_later": "Text collection."
+   "why_later": "Text collection.",
+   "higher_means_riskier": "(weak words minus strong words) divided by (weak plus strong) in the national summary of the latest Beige Book",
+   "weak_words": "weak* soft softer softened softening softness slow* sluggish declin* decreas* fell fall falls falling fallen drop* down lower lowered lowering deteriorat* contraction contracted contracting depressed poor poorly disappoint* layoff* cutback* pessimis* reduc* slump* slack*",
+   "strong_words": "strong* strength* robust brisk solid healthy increas* rose rise rises rising risen grew grow grows growing growth gain* improv* expand* expansion up higher pickup rebound* optimis* favorable upturn accelerat* boom* surg*",
+   "direction_why": "The Beige Book describes business conditions, not investor mood, and its tone leads growth (Balke and Petersen 2002); deep stock falls cluster around recessions. So weak tone is the risky direction. The opposite reading (strong tone as late-cycle heat) is not tested.",
+   "source": "Minneapolis Fed Beige Book archive, national summaries from 1983 (the year it became public)",
+   "available": "The release day printed on the page, else the last day of the month; usable from the next trading day. Not carried longer than 120 days.",
+   "clock": "slow",
+   "why_slow": "Eight documents a year.",
+   "word_list": "Ours, written before any document was scored. A star means any ending. No licensed dictionary is used."
   }
  ],
  "already_tested_and_closed": [

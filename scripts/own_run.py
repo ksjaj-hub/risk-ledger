@@ -715,6 +715,32 @@ def run_stage(stage):
     path.write_text(json.dumps({"stage": stage, "candidates": res}, indent=1))
 
 
+def run_diagnose():
+    """After the holdout, for the one candidate that passed all three periods (C12a): is one of its two parts enough
+    alone, and does the result rest on one stretch of years? Nothing here can make a pass; it can only take away from one."""
+    M = Mk()
+    h, x = TARGET["slow"]
+    y = M.outcome(h, x)
+    o = D.fred("QUSNAM770A")
+    credit = C.past_rank_fast(D.quarterly([(o[i][0], o[i][1] - o[i - 12][1]) for i in range(12, len(o))], M.days), C.WARM)
+    price = C.past_rank_fast(diff(np.log(M.P), 756), C.WARM)
+    parts = {"both_parts_smaller_rank (the candidate)": np.minimum(credit, price), "credit_growth_alone": credit, "market_growth_alone": price,
+             "both_parts_average_rank": (credit + price) / 2}
+    info = json.loads((OUT / "build.json").read_text())["C12a"]
+    wins = {"screen " + info["rank_first"][:4] + "-1989": paths(M, info, h)["full"]["screen"], "confirm 1990-2019": paths(M, info, h)["full"]["confirm"],
+            "holdout 2020 on": paths(M, info, h)["full"]["holdout"]}
+    for label, a, b_ in PRE["reference_periods"]:
+        if label in ("1990-2006", "2007-2019"):
+            wins["inside the confirmation: " + label] = window(M, a, b_ or M.days[-1], h)
+    res = {}
+    for name, raw in parts.items():
+        rk = C.past_rank_fast(raw, C.WARM)  # the same second ranking the candidate went through, so the same days are judged
+        res[name] = {w: judge(M, y, rk, i, j, h, rng_for(7, name + w), draws=1000) for w, (i, j) in wins.items()}
+        print(name, json.dumps({w: (v["E"], v["p"], v["fall_episodes"]) for w, v in res[name].items()}), flush=True)
+    (OUT / "results_diagnose.json").write_text(json.dumps({"note": "Run after the holdout was read. A harder look at the one candidate that passed; it cannot add a pass.",
+                                                           "results": res}, indent=1))
+
+
 if __name__ == "__main__":
     what = sys.argv[1]
-    {"build": build, "references": run_references}.get(what, lambda: run_stage(what))()
+    {"build": build, "references": run_references, "diagnose": run_diagnose}.get(what, lambda: run_stage(what))()
