@@ -1,0 +1,17 @@
+{
+ "F11": {
+  "name": "manager_tone",
+  "clock": "fast",
+  "filings_read": 21630,
+  "year_over_year_changes": 20398,
+  "ok": true,
+  "raw_first": "2007-03-13",
+  "rank_first": "2011-03-01",
+  "last": "2026-09-30",
+  "ranked_days": 3920,
+  "missing_inside": 0,
+  "distinct_values": 3930,
+  "type": "D",
+  "covers_holdout": true
+ }
+}
