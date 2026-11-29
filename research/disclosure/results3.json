@@ -1,5 +1,5 @@
 {
- "computed": "2026-11-29T08:44Z",
+ "computed": "2026-11-29T08:45Z",
  "plan": "research/disclosure/preregistration3.json",
  "data": {
   "companies": 150,
@@ -239,7 +239,63 @@
    }
   ]
  },
- "V3c_reading_check": "not read yet",
+ "V3c_reading_check": {
+  "read": 60,
+  "about_the_risk": 58,
+  "share": 0.9667,
+  "per_theme": {
+   "tariffs": [
+    5,
+    5
+   ],
+   "export_controls": [
+    5,
+    5
+   ],
+   "ukraine": [
+    5,
+    5
+   ],
+   "pandemic": [
+    4,
+    5
+   ],
+   "bank_stress": [
+    5,
+    5
+   ],
+   "debt_ceiling": [
+    5,
+    5
+   ],
+   "gov_shutdown": [
+    5,
+    5
+   ],
+   "inflation": [
+    5,
+    5
+   ],
+   "supply_chain": [
+    4,
+    5
+   ],
+   "middle_east": [
+    5,
+    5
+   ],
+   "recession": [
+    5,
+    5
+   ],
+   "brexit": [
+    5,
+    5
+   ]
+  },
+  "themes_removed": [],
+  "pass": true
+ },
  "P1c_persistence": {
   "new_events_with_a_next_filing": 1218,
   "still_there": 1021,
