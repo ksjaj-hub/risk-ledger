@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AFMX: what a company newly wrote about in its filings</title>
+<meta name="description" content="Type a ticker. See which risks the company started writing about in its recent SEC filings, with the sentence and a link to the filing.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07080a;--line:#1c2026;--line2:#2b3139;--fg:#e9ebee;--muted:#8d959e;--link:#86b4ee;--sans:"Archivo","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html,body{background:var(--bg);margin:0}
+html[lang="ko"] body{word-break:keep-all;overflow-wrap:anywhere}
+html[lang="ko"] [lang="en"]:not(.orig),html[lang="en"] [lang="ko"]{display:none}
+body{color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%}
+a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.skip{position:absolute;left:-999px;display:inline-flex;align-items:center;min-height:44px}.skip:focus{left:8px;top:8px;background:var(--fg);color:var(--bg);padding:8px 12px;z-index:2}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+.bar{border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:48px}
+.brand{display:flex;align-items:center;font-weight:700;font-stretch:118%;letter-spacing:.09em;font-size:13px;color:var(--fg);min-height:44px;text-decoration:none}
+.lang{display:flex;border:1px solid var(--line2)}
+.lang button{background:none;border:0;font:inherit;cursor:pointer;padding:0 12px;min-height:44px;font-size:13px;font-weight:600;color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+main{padding:28px 0 56px}
+h1{font-size:30px;line-height:1.15;font-stretch:108%;margin:0 0 12px}
+h2{font-size:20px;margin:40px 0 10px;padding-top:18px;border-top:1px solid var(--line2)}
+h3{font-size:16px;margin:0 0 4px}
+p{margin:0 0 12px}
+.lead{color:var(--muted)}
+.big{font-size:19px;font-weight:600;line-height:1.4}
+.su{color:var(--muted);font-size:14px}
+label{display:block;font-size:14px;color:var(--muted);margin:20px 0 6px}
+input{width:100%;min-height:48px;padding:0 12px;font:inherit;font-size:16px;color:var(--fg);background:#0d0f12;border:1px solid var(--line2);border-radius:0}
+input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+#sug{list-style:none;margin:0;padding:0}
+#sug button{display:flex;gap:10px;align-items:center;width:100%;min-height:44px;padding:6px 0;background:none;border:0;border-bottom:1px solid var(--line);color:var(--fg);font:inherit;text-align:left;cursor:pointer}
+#sug b{min-width:62px}
+#sug span{color:var(--muted);font-size:14px}
+#res{margin-top:28px}
+#res h2{margin-top:0}
+.flag{border-top:1px solid var(--line);padding:16px 0 4px}
+blockquote{margin:8px 0;padding:0 0 0 12px;border-left:2px solid var(--line2);font-size:15px;line-height:1.55}
+ul{padding-left:18px;margin:0 0 12px}li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<a class="skip" href="#q"><span lang="en">Skip to search</span><span lang="ko">검색으로 건너뛰기</span></a>
+<div class="bar"><div class="wrap"><a class="brand" href="./">AFMX</a><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ko">한국어</button></div></div></div>
+<main class="wrap">
+<h1 lang="en">What did this company newly write about?</h1><h1 lang="ko">이 회사가 공시에 새로 적은 리스크</h1>
+<p class="lead" lang="en">Companies describe their risks in quarterly and annual filings with the SEC. We read them so you do not have to, and show the moment a company starts writing about a risk it had not mentioned for a year. You get the sentence and a link to the filing.</p>
+<p class="lead" lang="ko">미국 상장사는 분기·연간 공시(10-Q, 10-K)에 자기 회사의 리스크를 적습니다. 저희가 대신 읽고, 회사가 지난 1년 동안 적지 않던 리스크를 처음 적기 시작한 순간을 보여 드립니다. 해당 문장과 공시 링크를 함께 드립니다.</p>
+<p class="su" lang="en">A draft. It is a reading aid, not a signal: see the limits below before you rely on it.</p>
+<p class="su" lang="ko">시안입니다. 신호가 아니라 읽기 보조입니다. 참고하시기 전에 아래 한계를 먼저 봐 주세요.</p>
+
+<label for="q"><span lang="en">Ticker or company name (300 large US companies)</span><span lang="ko">티커 또는 회사 이름 (미국 대형주 300곳)</span></label>
+<input id="q" type="search" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-controls="sug" placeholder="NVDA">
+<ul id="sug"></ul>
+<p id="msg" class="su" role="status" aria-live="polite"></p>
+<section id="res" aria-live="polite" hidden></section>
+
+<h2 lang="en">Limits</h2><h2 lang="ko">한계</h2>
+<ul>
+<li lang="en">Twelve topics only: tariffs, export controls, the war in Ukraine, pandemics, bank stress, the debt ceiling, government shutdowns, inflation, supply chains, conflict in the Middle East, recession and Brexit. A risk outside this list is not shown.</li><li lang="ko">주제는 열두 가지뿐입니다: 관세, 수출 규제, 우크라이나 전쟁, 팬데믹, 은행 불안, 부채 한도, 정부 셧다운, 물가 상승, 공급망, 중동 분쟁, 경기 침체, 브렉시트. 이 밖의 리스크는 보이지 않습니다.</li>
+<li lang="en">First mentions only. If a company has written about tariffs for years and a new tariff arrives, nothing shows here. An empty result does not mean the company has no risk.</li><li lang="ko">처음 적은 순간만 봅니다. 회사가 관세를 몇 년째 적어 왔다면 새 관세가 나와도 여기에는 아무것도 뜨지 않습니다. 결과가 비어 있어도 리스크가 없다는 뜻이 아닙니다.</li>
+<li lang="en">Filings are late. In our check, a known event typically took 27 days from its start to show up in filings.</li><li lang="ko">공시는 늦습니다. 저희 점검에서 알려진 사건이 공시에 나타나기까지 보통 27일이 걸렸습니다.</li>
+<li lang="en">It matches words. When we read 60 matches by hand, 58 were about the risk and 2 were not. Read the sentence before you trust the label.</li><li lang="ko">단어를 찾는 방식입니다. 찾은 문장 60개를 직접 읽었을 때 58개는 실제 리스크 언급이었고 2개는 아니었습니다. 표시를 믿기 전에 문장을 읽어 주세요.</li>
+<li lang="en">We have not tested whether a stock moves differently after a first mention. Two earlier versions of this idea failed our own tests and were not published.</li><li lang="ko">처음 적은 뒤에 주가가 다르게 움직이는지는 시험하지 못했습니다. 이 아이디어의 앞선 두 판은 저희 시험에서 떨어져 공개하지 않았습니다.</li>
+<li lang="en">The quoted sentence is the company's own text, cut short. Not investment advice.</li><li lang="ko">인용한 문장은 회사가 쓴 원문(영어)을 짧게 자른 것입니다. 투자 조언이 아닙니다.</li>
+</ul>
+<p class="su"><span id="asof"></span> <a href="https://github.com/ksjaj-hub/risk-ledger/tree/main/research/disclosure" rel="noopener"><span lang="en">How this was tested, failures included</span><span lang="ko">시험 기록 (떨어진 것 포함)</span></a> · <a href="https://www.sec.gov/edgar/search/" rel="noopener"><span lang="en">Source: SEC EDGAR</span><span lang="ko">출처: SEC EDGAR</span></a></p>
+</main>
+<script>
+let lang="en";try{lang=localStorage.getItem("lang")||((navigator.language||"").startsWith("ko")?"ko":"en")}catch(e){}
+const T={tariffs:["Tariffs","관세"],export_controls:["Export controls","수출 규제"],ukraine:["War in Ukraine","우크라이나 전쟁"],pandemic:["Pandemic","팬데믹"],bank_stress:["Bank stress","은행 불안"],debt_ceiling:["US debt ceiling","미국 부채 한도"],gov_shutdown:["Government shutdown","정부 셧다운"],inflation:["Inflation","물가 상승"],supply_chain:["Supply chain disruption","공급망 차질"],middle_east:["Conflict in the Middle East","중동 분쟁"],recession:["Recession","경기 침체"],brexit:["Brexit","브렉시트"]};
+const FORM={"10-K":["annual report (10-K)","연간 보고서(10-K)"],"10-Q":["quarterly report (10-Q)","분기 보고서(10-Q)"]};
+const L=(en,ko)=>lang==="ko"?ko:en,th=k=>(T[k]||[k,k])[lang==="ko"?1:0],fm=f=>(FORM[f]||[f,f])[lang==="ko"?1:0];
+const day=s=>{const d=new Date(s+"T00:00:00Z");return lang==="ko"?`${d.getUTCFullYear()}년 ${d.getUTCMonth()+1}월 ${d.getUTCDate()}일`:d.toLocaleDateString("en-US",{timeZone:"UTC",year:"numeric",month:"short",day:"numeric"})};
+const $=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const q=document.getElementById("q"),sug=document.getElementById("sug"),msg=document.getElementById("msg"),res=document.getElementById("res");
+let IDX=null,CUR=null;
+function suggest(){
+  sug.textContent="";if(!IDX)return;
+  const s=q.value.trim().toUpperCase();if(!s){msg.textContent="";return}
+  const exact=IDX.companies.filter(c=>c[0].toUpperCase()===s),pre=IDX.companies.filter(c=>c[0].toUpperCase().startsWith(s)&&c[0].toUpperCase()!==s),nm=IDX.companies.filter(c=>!c[0].toUpperCase().startsWith(s)&&c[1].toUpperCase().includes(s));
+  const hits=[...exact,...pre,...nm].slice(0,8);
+  msg.textContent=hits.length?"":L(`"${q.value.trim()}" is not among the 300 companies we read so far.`,`"${q.value.trim()}"은(는) 지금까지 읽은 300곳에 없습니다.`);
+  for(const c of hits){const li=$("li"),b=$("button");b.type="button";b.append($("b",null,c[0]),$("span",null,c[1]));b.addEventListener("click",()=>{location.hash=c[0]});li.append(b);sug.append(li)}
+}
+async function show(tk){
+  if(!IDX)return;const c=IDX.companies.find(c=>c[0].toUpperCase()===tk.toUpperCase());
+  if(!c){res.hidden=true;CUR=null;return}
+  let d;try{d=await (await fetch("ticker/c/"+encodeURIComponent(c[2])+".json")).json()}catch(e){msg.textContent=L("Could not load this company. Try again.","이 회사를 불러오지 못했습니다. 다시 시도해 주세요.");return}
+  CUR=d;sug.textContent="";msg.textContent="";q.value=d.ticker;render()
+}
+function render(){
+  const d=CUR;if(!d){res.hidden=true;return}
+  res.textContent="";res.hidden=false;
+  res.append($("h2",null,`${d.name} (${d.ticker})`));
+  const now=d.flags.filter(f=>f.latest),names=[...new Set(now.flatMap(f=>f.themes.map(th)))];
+  res.append($("p","big",now.length?L("Newly written about in the latest filing: ","최근 공시에 새로 적은 리스크: ")+names.join(", ")+".":L("Nothing new in the latest filing.","최근 공시에 새로 적은 리스크가 없습니다.")));
+  const p=$("p","su",L(`Latest filing read: ${fm(d.latest.form)}, filed ${day(d.latest.filed)}. `,`읽은 최근 공시: ${fm(d.latest.form)}, ${day(d.latest.filed)} 제출. `));
+  const a=$("a",null,L("Open the filing","공시 열기"));a.href=d.latest.url;a.rel="noopener";p.append(a);res.append(p);
+  if(!d.flags.length){res.append($("p",null,L(`In the ${d.filings_read} filings of the last two years, this company did not start writing about any of our twelve topics. That is the usual case: a typical company does this less than once a year. It does not mean the company has no risk.`,`지난 2년의 공시 ${d.filings_read}건에서 이 회사는 열두 주제 중 어느 것도 새로 적기 시작하지 않았습니다. 흔한 경우입니다. 보통 회사는 1년에 한 번도 안 됩니다. 리스크가 없다는 뜻은 아닙니다.`)));return}
+  res.append($("p","su",L(`First mentions in the last two years (${d.filings_read} filings read), newest first.`,`지난 2년 동안 처음 적은 것 (공시 ${d.filings_read}건을 읽음), 최근 것부터.`)));
+  for(const f of d.flags){const s=$("div","flag");s.append($("h3",null,f.themes.map(th).join(", ")));
+    s.append($("p","su",L(`First written in the ${fm(f.form)} filed ${day(f.filed)}; not in the filings of the 400 days before.`,`${day(f.filed)} 제출한 ${fm(f.form)}에 처음 등장. 그 전 400일의 공시에는 없었습니다.`)));
+    const b=$("blockquote","orig",f.quote);b.lang="en";s.append(b);
+    const l=$("a",null,L("Read it in the filing","공시에서 직접 보기"));l.href=f.url;l.rel="noopener";const lp=$("p","su");if(lang==="ko")lp.append("회사가 쓴 원문입니다. ");lp.append(l);s.append(lp);res.append(s)}
+}
+const set=()=>{document.documentElement.lang=lang;document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+  if(IDX)document.getElementById("asof").textContent=L(`Filings read up to ${day(IDX.asof)}. Not updated daily yet.`,`${day(IDX.asof)}까지의 공시를 읽었습니다. 아직 매일 갱신하지 않습니다.`);render()};
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;try{localStorage.setItem("lang",lang)}catch(e){}set()}));
+q.addEventListener("input",suggest);
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const b=sug.querySelector("button");if(b)b.click()}});
+const route=()=>{const h=decodeURIComponent(location.hash.slice(1));if(h)show(h)};
+addEventListener("hashchange",route);
+set();
+fetch("ticker/index.json").then(r=>r.json()).then(j=>{IDX=j;set();route()}).catch(()=>{msg.textContent=L("Could not load the company list.","회사 목록을 불러오지 못했습니다.")});
+</script>
+</body>
+</html>
