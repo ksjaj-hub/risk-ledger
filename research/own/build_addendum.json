@@ -1,0 +1,19 @@
+{
+ "H1": {
+  "name": "household_equity_share",
+  "clock": "slow",
+  "quarters": 305,
+  "first_quarter": "1945-10-01",
+  "last_quarter": "2026-04-01",
+  "last_value": 0.3396,
+  "ok": true,
+  "raw_first": "1946-07-01",
+  "rank_first": "1952-11-19",
+  "last": "2026-09-30",
+  "ranked_days": 18589,
+  "missing_inside": 0,
+  "distinct_values": 303,
+  "type": "A",
+  "covers_holdout": true
+ }
+}
