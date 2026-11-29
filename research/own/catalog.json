@@ -639,6 +639,21 @@
    "clock": "slow",
    "why_slow": "Eight documents a year.",
    "word_list": "Ours, written before any document was scored. A star means any ending. No licensed dictionary is used."
+  },
+  {
+   "id": "H1",
+   "name": "household_equity_share",
+   "what": "Share of household financial assets held directly in corporate equities (Federal Reserve Z.1 Financial Accounts)",
+   "basis": "Yang, 'Be Fearful When Households Are Greedy: The Household Equity Share and Expected Market Returns' (working paper): a high household equity share comes before low market returns",
+   "higher_means_riskier": "Corporate equities held directly by households and nonprofit organizations divided by their total financial assets, each quarter, usable two quarters after the quarter ends, ranked against its own past.",
+   "numerator": "HNOCEAQ027S",
+   "denominator": "TFAABSHNO",
+   "source": "FRED copies of the Federal Reserve Z.1 release",
+   "clock": "slow",
+   "why_slow": "Quarterly data that moves over years.",
+   "direction_why": "When households already hold much of their wealth in stocks there is little left to buy with; the paper finds low returns after a high share. Direction fixed here before scoring.",
+   "known_weakness": "Close kin of the valuation level V1 (CAPE), which failed the screen badly (0.12 since 1990): a level that stays high for years. Z.1 figures are revised and no vintages are used. The paper is about returns over years, not about falls within a year. Added on 2026-11-29 after 63 candidates were judged, so it widens the family of tests by one.",
+   "added": "2026-11-29, as the addendum the catalog promised for 'household equity allocation'. The two other items of that line (equity share in new issues, high-yield share of issuance) still have no primary file a script can read and stay untested."
   }
  ],
  "already_tested_and_closed": [
@@ -737,8 +752,8 @@
    "why": "Non-commercial licence; BIS and OECD data are used for the country panel instead."
   },
   {
-   "what": "Household equity allocation, equity share in new issues, high-yield share of issuance",
-   "why": "No stable primary file found yet; to add as an addendum if located."
+   "what": "Equity share in new issues, high-yield share of issuance",
+   "why": "No stable primary file found. (Household equity allocation moved to later_batches as H1 on 2026-11-29.)"
   },
   {
    "what": "AFMX's own records: residual risk index, card odds, short questions, watch share",
