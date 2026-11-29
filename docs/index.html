@@ -412,8 +412,8 @@ function render(){
       // opened: what it measures, where each step begins (rules/), and what followed past days at each step of this input read alone
       if(t.compd[id])d.append($("div","ds",t.compd[id]));if(t.compn[id])d.append($("div","ds slow",t.compn[id]));
       const cu=(D.rule.cuts||{})[id];if(cu&&t.cuts[id])d.append($("div","ds",t.cuth+t.cuts[id](cu.map(v=>String(v).replace("-","−")))));
-      const CS=D.aids.component_stats,K=CS&&CS.c[id];if(K){const tb=$("div","ks");K.steps.forEach((x,i)=>{const r=$("div","k"+(i===c.level?" cur":""));r.append($("b",null,t.stepn(i)),$("span",null,t.kshare(Math.round(100*x[0]))),$("span",null,x[1]==null?t.kthin(x[2]):t.kfall(Math.round(100*x[1]))));tb.append(r)});
-        d.append(tb,$("div","ds",t.knote(K.first.slice(0,4),Math.round(100*CS.all))))}
+      const CS=D.aids.component_stats,K=CS&&CS.c[id];if(K){const tb=$("div","ks");K.steps.forEach((x,i)=>{if(!x[2]&&i!==c.level)return;const r=$("div","k"+(i===c.level?" cur":""));r.append($("b",null,t.stepn(i)),$("span",null,t.kshare(Math.round(100*x[0]))),$("span",null,x[1]==null?t.kthin(x[2]):t.kfall(Math.round(100*x[1]))));tb.append(r)});
+        d.append(tb,$("div","ds",(t.kx[id]?t.kx[id]+" ":"")+t.knote(K.first.slice(0,4),Math.round(100*CS.all))))}
       cs.append(d)});
   }else st.textContent=t.none;
   const lab=x=>{const i=["Low","Moderate","High","Extreme"].indexOf(x);return i>=0?t.stepn(i):stName(x)};
@@ -430,7 +430,7 @@ function render(){
   const A=D.aids||{featured:[],dates:[],exposure:{}}, now=new Date(), day=864e5;
   const ago=d=>(now-new Date(d+"T00:00:00Z"))/day;
   const SN=A.sector_names||{}, SM=A.sectors||{}, sn=x=>(SN[x]||{})[lang]||(SN[x]||{}).en||x;
-  const tks=mine().filter(x=>SN[x]), LK=A.links||{}, SS=A.sector_scores||{}, lk=(e,x)=>(LK[e.id]||{})[x], press=l=>l&&(l.direction==="lagged"||l.level==="direct"), hitsOf=e=>tks.filter(x=>press(lk(e,x))), isMW=e=>!!(SM[e.id]||{}).market_wide;
+  const tks=mine().filter(x=>SN[x]), LK=A.links||{}, SS=A.sector_scores||{}, lk=(e,x)=>(LK[e.id]||{})[x], press=l=>l&&!l.lm&&(l.direction==="lagged"||l.level==="direct"), hitsOf=e=>tks.filter(x=>press(lk(e,x))), isMW=e=>!!(SM[e.id]||{}).market_wide;
   // patterns that passed the scoring rule (patterns/README.md): overlap and aftershocks
   {const P=(A.patterns||{}).shown||{},sec=document.getElementById("patterns"),box=document.getElementById("pats");box.replaceChildren();sec.hidden=!(P.overlap||P.aftershocks);
     const r1=v=>v.toFixed(1),bars=(rows,max,on)=>{const f=document.createDocumentFragment();rows.forEach(([l,v,txt],i)=>{const r=$("div","br"+(i===on?" on":"")),bar=$("i");bar.style.width=Math.max(2,Math.round(100*Math.abs(v)/max))+"%";const w=$("div");w.append(bar);r.append($("span",null,l),w,$("b",null,txt));f.append(r)});return f};

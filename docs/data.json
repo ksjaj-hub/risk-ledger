@@ -1137,27 +1137,27 @@ null,
 ]
 },
 "equity_drawdown": {
-"first": "2017-11-27",
+"first": "2007-01-03",
 "steps": [
 [
-0.67,
-0.12,
-1447
+0.673,
+0.111,
+3300
 ],
 [
-0.162,
-0.274,
-350
+0.135,
+0.244,
+663
 ],
 [
-0.134,
-0.221,
-289
+0.128,
+0.249,
+630
 ],
 [
-0.034,
-null,
-73
+0.063,
+0.347,
+311
 ]
 ]
 }
@@ -1411,7 +1411,8 @@ null,
 },
 "energy": {
 "level": "direct",
-"direction": "led"
+"direction": "led",
+"lm": 1
 },
 "health_care": {
 "level": "strong",
@@ -1554,20 +1555,19 @@ null,
 }
 },
 "energy": {
-"score": 87,
+"score": 73,
 "band": "high",
 "reasons": [
-"2026-us-iran-war-oil",
-"2026-china-domestic-demand-property"
+"2026-china-domestic-demand-property",
+"2026-eurozone-inflation-ecb"
 ],
-"points": 13,
+"points": 11,
 "max_points": 15,
-"open_cards": 4,
-"groups": 6,
+"open_cards": 3,
+"groups": 5,
 "counted": {
-"direct": 1,
 "strong": 3,
-"market_wide": 1
+"market_wide": 2
 }
 },
 "financials": {
@@ -1678,8 +1678,8 @@ null,
 "unconfirmed": 1,
 "market_wide": 1
 },
-"score_version": 2,
-"mapping_version": 1,
+"score_version": 3,
+"mapping_version": 2,
 "card_factors": {},
 "sensitivity_generated": "2026-11-26T07:01:45Z",
 "waves": {
@@ -1999,14 +1999,6 @@ null,
 }
 },
 "energy": {
-"2026-us-iran-war-oil": {
-"level": "direct",
-"direction": "led",
-"factor": "oil_spike",
-"mean_excess_pct": 1.37,
-"n": 423,
-"since": "1990"
-},
 "2026-china-domestic-demand-property": {
 "level": "strong",
 "direction": "lagged",
@@ -2014,6 +2006,14 @@ null,
 "mean_excess_pct": -0.44,
 "n": 263,
 "since": "2005"
+},
+"2026-eurozone-inflation-ecb": {
+"level": "strong",
+"direction": "lagged",
+"factor": "euro_drop",
+"mean_excess_pct": -0.47,
+"n": 345,
+"since": "1999"
 }
 },
 "financials": {
@@ -2145,7 +2145,7 @@ null,
 "cards/2026-us-appropriations-lapse.ko.json": "2f4401",
 "cards/2026-us-excess-capacity-tariffs.json": "1e1b21",
 "cards/2026-us-excess-capacity-tariffs.ko.json": "ff1b60",
-"cards/2026-us-iran-war-oil.json": "e43879",
+"cards/2026-us-iran-war-oil.json": "6f93ca",
 "cards/2026-us-iran-war-oil.ko.json": "28bbe1",
 "cards/2026-us-private-credit-defaults.json": "436fd9",
 "cards/2026-us-private-credit-defaults.ko.json": "676711",

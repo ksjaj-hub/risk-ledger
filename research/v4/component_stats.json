@@ -1,11 +1,14 @@
 {
- "generated_at_utc": "2026-11-29T11:26:55Z",
+ "generated_at_utc": "2026-11-29T11:34:59Z",
  "warning": "Hindsight on revised data. Past frequencies, not forecasts. One input read alone; the five overlap in time.",
  "first": "2007-01-03",
  "last": "2026-07-01",
  "horizon_trading_days": 63,
  "fall_pct": 10,
  "share_fall10_all_days": 0.162,
+ "stand_in": {
+  "equity_drawdown": "whole US market index (Fama-French market return), not the S&P 500"
+ },
  "components": {
   "equity_volatility": {
    "first": "2007-01-03",
@@ -160,40 +163,40 @@
    ]
   },
   "equity_drawdown": {
-   "first": "2017-11-27",
-   "days": 2159,
+   "first": "2007-01-03",
+   "days": 4904,
    "steps": [
     {
      "step": 0,
-     "days": 1447,
-     "spells": 47,
-     "share_of_days": 0.67,
-     "share_fall10": 0.12,
+     "days": 3300,
+     "spells": 86,
+     "share_of_days": 0.673,
+     "share_fall10": 0.111,
      "thin": false
     },
     {
      "step": 1,
-     "days": 350,
-     "spells": 67,
-     "share_of_days": 0.162,
-     "share_fall10": 0.274,
+     "days": 663,
+     "spells": 134,
+     "share_of_days": 0.135,
+     "share_fall10": 0.244,
      "thin": false
     },
     {
      "step": 2,
-     "days": 289,
-     "spells": 34,
-     "share_of_days": 0.134,
-     "share_fall10": 0.221,
+     "days": 630,
+     "spells": 70,
+     "share_of_days": 0.128,
+     "share_fall10": 0.249,
      "thin": false
     },
     {
      "step": 3,
-     "days": 73,
-     "spells": 13,
-     "share_of_days": 0.034,
-     "share_fall10": 0.014,
-     "thin": true
+     "days": 311,
+     "spells": 20,
+     "share_of_days": 0.063,
+     "share_fall10": 0.347,
+     "thin": false
     }
    ]
   }

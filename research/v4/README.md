@@ -302,6 +302,8 @@ followed by a fall of 10% or more within 63 trading days (same yardstick and mar
 
 - Only equity volatility forms a clean ladder: 7%, 18%, 19%, 31% (any day: 16%).
 - The yield curve does not: 18%, 25%, 10%, and its top step is too few separate spells to show.
-- Credit stress and equity drawdown use the series the rule reads, which go back only to 2023 and 2016 here, so most
-  of their steps are marked thin. The per-state numbers on the page use longer stand-in series; these do not.
+- Equity drawdown is computed on the whole-market index (the stand-in the per-state numbers also use), since the
+  S&P 500 series available here starts in 2016. It forms a ladder: 11%, 24%, 25%, 35%.
+- Credit stress has about three years of history available (from 2023-11), so only its lowest step can be shown.
+  The Baa spread goes back further but is a different measure with different thresholds, so it is not used here.
 - The five overlap in time, so the shares cannot be added. Thin steps (under 250 days or under 10 spells) are not shown.

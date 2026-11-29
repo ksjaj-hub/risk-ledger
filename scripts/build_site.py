@@ -116,7 +116,11 @@ for s_id in aids.get("sector_names", {}):
     groups, cards = {}, 0
     for e in live:
         l = links[e["id"]].get(s_id)
-        if l and (l["direction"] == "lagged" or l["level"] == "direct"):
+        # score method 3: a card about the sector's companies does not count where the measured shock says the sector
+        # did better than the market on such days (sensitivity/mapping.json changelog, 2026-11-29)
+        if l and l["level"] == "direct" and l.get("factor") and l["direction"] == "led":
+            l["lm"] = 1
+        if l and not l.get("lm") and (l["direction"] == "lagged" or l["level"] == "direct"):
             lev = l["level"]; cards += 1
         elif not l and aids.get("sectors", {}).get(e["id"], {}).get("market_wide"):
             lev = "market_wide"
@@ -308,7 +312,7 @@ def split(data):
     # the sector tab shows, for each sector's main reasons, what the link to that card rests on
     aids["why"] = {s_id: {c: {k: v for k, v in A["links"][c][s_id].items() if k != "t"} for c in sc["reasons"] if s_id in A["links"].get(c, {})}
                    for s_id, sc in (aids.get("sector_scores") or {}).items()}
-    aids["links"] = {c: {s: {k: l[k] for k in ("level", "direction") if k in l} for s, l in v.items()} for c, v in A["links"].items()}
+    aids["links"] = {c: {s: {k: l[k] for k in ("level", "direction", "lm") if k in l} for s, l in v.items()} for c, v in A["links"].items()}
     aids["waves"] = {c: {k: v for k, v in w.items() if k != "series"} for c, w in A["waves"].items()}
     aids["exposure"], aids["card_factors"] = {}, {}
     if market:

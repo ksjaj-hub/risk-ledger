@@ -14,6 +14,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from score_bins import market  # noqa: E402
 
 FIRST = "2007-01-03"  # same window as the per-state numbers on the page
+RULE = json.loads((ROOT / "rules" / "v3.json").read_text())
+DD_CUTS = next(c["thresholds"] for c in RULE["components"] if c["id"] == "equity_drawdown")
 COMPS = ["equity_volatility", "credit_stress", "yield_curve", "financial_conditions", "equity_drawdown"]
 
 
@@ -31,6 +33,10 @@ def main():
         i = pos.get(r["date"])
         if i is None or r["date"] < FIRST or i + 63 >= len(days):
             continue
+        # equity drawdown: the rule's own series is short here, so the whole-market index stands in, as it does for
+        # the per-state numbers (research_v4.py): percent below the highest close of the last 252 trading days
+        dd = 100 * (1 - P[i] / P[i - 251: i + 1].max())
+        r["equity_drawdown_level"] = str(sum(dd >= t for t in DD_CUTS))
         rows.append((r, 100 * (P[i + 1: i + 64].min() / P[i] - 1) <= -10))
     out = {}
     for c in COMPS:
@@ -48,7 +54,8 @@ def main():
     res = {"generated_at_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
            "warning": "Hindsight on revised data. Past frequencies, not forecasts. One input read alone; the five overlap in time.",
            "first": rows[0][0]["date"], "last": rows[-1][0]["date"], "horizon_trading_days": 63, "fall_pct": 10,
-           "share_fall10_all_days": base, "components": out}
+           "share_fall10_all_days": base,
+           "stand_in": {"equity_drawdown": "whole US market index (Fama-French market return), not the S&P 500"}, "components": out}
     if a.write or not a.fixture:
         (ROOT / "research" / "v4" / "component_stats.json").write_text(json.dumps(res, indent=1) + "\n")
     print(json.dumps(res, indent=1))
