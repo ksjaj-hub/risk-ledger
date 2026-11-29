@@ -8,7 +8,9 @@ So a candidate is asked one question:
     followed by falls more often than its lower ones?
 
 E = stratified AUROC: a pairs-weighted Mann-Whitney statistic inside cells of (volatility-rank tenth x how far
-the market is below its 252-day high). 0.5 = no information beyond the thermometer. E_nh is the same on the
+the market is below its 252-day high x where it stands against its 200-day average). The third part was added after
+measuring that price-only series still told days apart inside the first two (up to 0.73 in 2007-2019).
+0.5 = no information beyond what the price and the VIX already show. E_nh is the same on the
 cells within 5% of the high only: does it say anything before a fall has begun.
 
 Chance distribution: the candidate is slid in time against the market, which keeps the persistence of both and
@@ -20,6 +22,7 @@ import numpy as np
 
 VOL_BINS = 10
 DD_EDGES = [2.0, 5.0, 10.0, 20.0]  # percent below the 252-day high; the first two cells are "near the high"
+TREND_EDGES = [-5.0, 0.0, 5.0]  # percent above or below the 200-day average
 NEAR_HIGH_PCT = 5.0
 WARM = 1000
 MIN_SHIFT = 252
@@ -39,11 +42,12 @@ def past_rank_fast(x, warm=0):
     return out
 
 
-def cells_of(vol_rank, drawdown_pct):
+def cells_of(vol_rank, drawdown_pct, trend_pct):
     v = np.minimum(VOL_BINS - 1, np.floor(vol_rank * VOL_BINS))
     d = np.digitize(drawdown_pct, DD_EDGES).astype(float)
-    s = v + VOL_BINS * d
-    s[np.isnan(vol_rank) | np.isnan(drawdown_pct)] = np.nan
+    t = np.digitize(trend_pct, TREND_EDGES).astype(float)
+    s = v + VOL_BINS * d + 100 * t
+    s[np.isnan(vol_rank) | np.isnan(drawdown_pct) | np.isnan(trend_pct)] = np.nan
     return s
 
 

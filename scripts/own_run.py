@@ -48,7 +48,10 @@ class Mk:
         v = D.asof(vix, days, 0, None)  # carried over missing days, as in the calibration
         rvr, vxr = C.past_rank_fast(self.rv, C.WARM), C.past_rank_fast(v, C.WARM)
         self.volrank = np.where(np.isnan(vxr), rvr, vxr)
-        self.cells = C.cells_of(self.volrank, self.dd)
+        ma = np.full(N, nan)
+        ma[199:] = windows(P, 200).mean(axis=1)
+        self.trend = 100 * (P / ma - 1)
+        self.cells = C.cells_of(self.volrank, self.dd, self.trend)
         self.nh = self.dd < C.NEAR_HIGH_PCT
 
     def outcome(self, h, x):
@@ -600,14 +603,20 @@ def judge(M, y, rk, i, j, h, rng, draws=None):
     return out
 
 
-def stage_frames(M, info, h):
-    typ = info["type"]
-    spec = next((t for t in TYPES if t[0] == typ), None)
+def paths(M, info, h):
+    """The periods a candidate is judged on. A long-history candidate (type A) that fails its screen gets one second
+    chance as if it had begun in 1990 (the periods of type B); the result is then labelled 'since 1990 only'."""
     hold = window(M, HOLD_FROM, M.days[-1], h)
-    first = info["rank_first"]
-    if spec is None:  # type D: one period before the holdout
-        return {"screen": window(M, first, PRE["periods"]["last_day_before_holdout"], h), "confirm": None, "holdout": hold}
-    return {"screen": window(M, first, spec[2], h), "confirm": window(M, spec[3], PRE["periods"]["last_day_before_holdout"], h), "holdout": hold}
+    last, first = PRE["periods"]["last_day_before_holdout"], info["rank_first"]
+    spec = {t[0]: t for t in TYPES}
+    def three(t, start):
+        return {"screen": window(M, start, spec[t][2], h), "confirm": window(M, spec[t][3], last, h), "holdout": hold}
+    if info["type"] == "D":
+        return {"only": {"screen": window(M, first, last, h), "confirm": None, "holdout": hold}}
+    out = {"full": three(info["type"], first)}
+    if info["type"] == "A":
+        out["since_1990"] = three("B", PRE["periods"]["second_chance_from"])
+    return out
 
 
 def rng_for(stage, name):
@@ -631,66 +640,77 @@ def run_references():
                                                              "build": {k: v for k, v in log.items() if k.startswith("ref_")}, "results": res}, indent=1))
 
 
+def bar(M, y, clone_rk, i, j, h):
+    """The best E any thermometer clone reaches on the same days."""
+    return max((judge(M, y, rk, i, j, h, rng_for(9, k), draws=1)["E"] or 0.5) for k, rk in clone_rk.items())
+
+
 def run_stage(stage):
-    M = Mk()
+    M, R = Mk(), PRE["rules"]
     log = json.loads((OUT / "build.json").read_text())
     path = OUT / f"results_{stage}.json"
     if stage == "holdout" and path.exists():
         sys.exit("The holdout has been used. It runs once.")
     prev = {"confirm": "screen", "holdout": "confirm"}.get(stage)
-    before = json.loads((OUT / f"results_{prev}.json").read_text())["candidates"] if prev else None
+    before = json.loads((OUT / f"results_{prev}.json").read_text())["candidates"] if prev else {}
+    screened = json.loads((OUT / "results_screen.json").read_text())["candidates"] if stage == "holdout" else {}
     ys = {clock: M.outcome(h, x) for clock, (h, x) in TARGET.items()}
     clone_rk = {p.stem: load_series(p.stem, M) for p in SER.glob("clone_*.csv")}
-    res = {}
+    res, n_stage = {}, {"screen": 1, "confirm": 2, "holdout": 3}[stage]
     for cid, info in log.items():
         if cid.startswith(("_", "ref_", "clone_")) or not info.get("ok"):
             continue
         h, _ = TARGET[info["clock"]]
-        y = ys[info["clock"]]
-        fr_ = stage_frames(M, info, h)
+        y, rk, ps = ys[info["clock"]], load_series(cid, M), paths(M, info, h)
+        base = {"name": info["name"], "clock": info["clock"], "type": info["type"]}
         if stage == "screen":
-            todo = True
+            r = None
+            for label, fr_ in ps.items():  # the second path is opened only when the first fails
+                r = {**base, "path": label, **judge(M, y, rk, *fr_["screen"], h, rng_for(1, cid + label))}
+                r["pass"] = bool(r["p"] is not None and r["p"] <= R["screen_p"])
+                if label != "full" and "full" in ps:
+                    r["first_path"] = res[cid]
+                res[cid] = r
+                if r["pass"]:
+                    break
         elif stage == "confirm":
-            todo = before.get(cid, {}).get("pass") and fr_["confirm"] is not None
+            b = before.get(cid)
+            if not b or not b["pass"] or ps[b["path"]]["confirm"] is None:
+                continue
+            i, j = ps[b["path"]]["confirm"]
+            r = {**base, "path": b["path"], **judge(M, y, rk, i, j, h, rng_for(2, cid))}
+            r["best_clone_E"] = bar(M, y, clone_rk, i, j, h)
+            r["above_clones"] = bool(r["E"] is not None and r["E"] > r["best_clone_E"])
+            r["pass"] = bool(r["p"] is not None and r["p"] <= R["confirm_p"] and r["above_clones"])
+            res[cid] = r
         else:
-            todo = before.get(cid, {}).get("tier") in ("holm", "bh") or (fr_["confirm"] is None and json.loads((OUT / "results_screen.json").read_text())["candidates"].get(cid, {}).get("pass"))
-        if not todo:
-            continue
-        i, j = fr_[stage]
-        r = judge(M, y, load_series(cid, M), i, j, h, rng_for({"screen": 1, "confirm": 2, "holdout": 3}[stage], cid))
-        r.update(name=info["name"], clock=info["clock"], type=info["type"])
-        if stage != "screen":  # the bar set by the thermometer's clones on the same days
-            r["best_clone_E"] = max((judge(M, y, rk, i, j, h, rng_for(9, k), draws=1)["E"] or 0.5) for k, rk in clone_rk.items())
-        res[cid] = r
-        print(stage, cid, json.dumps(r), flush=True)
-    decide(stage, res)
+            b, s = before.get(cid), screened.get(cid)
+            two_stage = info["type"] == "D" and s and s["pass"]
+            if not (b and b["pass"]) and not two_stage:
+                continue
+            label = b["path"] if b and b["pass"] else "only"
+            i, j = ps[label]["holdout"]
+            r = {**base, "path": label, **judge(M, y, rk, i, j, h, rng_for(3, cid))}
+            r["best_clone_E"] = bar(M, y, clone_rk, i, j, h)
+            r["above_clones"] = bool(r["E"] is not None and r["E"] > r["best_clone_E"])
+            ok = bool(r["p"] is not None and r["p"] <= R["holdout_p"] and r["above_clones"])
+            r["verdict"] = ("shadow record" if two_stage else "publishable") if ok else "shadow record" if (not two_stage and r["E"] is not None and r["E"] > 0.5) else "not confirmed"
+            earlier = b["E"] if b and b["pass"] else s["E"]
+            r["strong_enough_to_act_on"] = bool(ok and min(r["E"], earlier) >= R["timing_E"][info["clock"]])
+            res[cid] = r
+        print(stage, cid, json.dumps(res[cid]), flush=True)
+    if stage == "holdout":  # the average of those that passed the confirmation, fixed before the holdout is read
+        for clock, (h, x) in TARGET.items():
+            ids = sorted(k for k, v in before.items() if v["pass"] and v["clock"] == clock)
+            if len(ids) >= 2:
+                avg = np.mean([load_series(k, M) for k in ids], axis=0)
+                i, j = window(M, HOLD_FROM, M.days[-1], h)
+                r = {"members": ids, "clock": clock, **judge(M, ys[clock], avg, i, j, h, rng_for(3, "average" + clock))}
+                r["best_clone_E"] = bar(M, ys[clock], clone_rk, i, j, h)
+                r["verdict"] = "publishable" if r["p"] is not None and r["p"] <= R["holdout_p"] and r["E"] > r["best_clone_E"] else "not confirmed"
+                res[f"average_{clock}"] = r
+                print(stage, "average", clock, json.dumps(r), flush=True)
     path.write_text(json.dumps({"stage": stage, "candidates": res}, indent=1))
-
-
-def decide(stage, res):
-    R = PRE["rules"]
-    ids = [k for k, v in res.items() if v["p"] is not None]
-    for k, v in res.items():
-        v["enough_episodes"] = v["fall_episodes"] >= R["min_fall_episodes"]
-    if stage == "screen":
-        for k, v in res.items():
-            v["pass"] = bool(v["p"] is not None and v["p"] <= R["screen_p"] and v["enough_episodes"])
-        return
-    alpha = R["confirm_familywise"] if stage == "confirm" else R["holdout_familywise"]
-    ps = [res[k]["p"] for k in ids]
-    holm = dict(zip(ids, C.holm(ps, alpha))) if ids else {}
-    order = sorted(ids, key=lambda k: res[k]["p"])
-    kmax = max([i + 1 for i, k in enumerate(order) if res[k]["p"] <= R["shadow_fdr"] * (i + 1) / len(order)], default=0)
-    bh = {k: i < kmax for i, k in enumerate(order)}
-    for k, v in res.items():
-        above = v["E"] is not None and v["E"] > v.get("best_clone_E", 0.5)
-        v["holm"], v["bh"], v["above_clones"] = bool(holm.get(k)), bool(bh.get(k)), bool(above)
-        ok = above and v["enough_episodes"]
-        if stage == "confirm":
-            v["tier"] = "holm" if ok and v["holm"] else "bh" if ok and v["bh"] else None
-        else:
-            v["tier"] = "holm" if ok and v["holm"] else "direction_only" if v["E"] is not None and v["E"] > 0.5 else None
-        v["timing_strength"] = bool(v["E"] is not None and v["E"] >= R["timing_E"][v["clock"]])
 
 
 if __name__ == "__main__":
