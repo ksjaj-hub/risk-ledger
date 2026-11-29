@@ -744,6 +744,32 @@ def run_diagnose():
                                                            "results": res}, indent=1))
 
 
+def run_diagnose2():
+    """A second harder look at C12a, after the holdout: does the result survive a two- or four-year window instead of
+    the paper's three, one more quarter of publication delay, and the fast outcome? Nothing here can make a pass."""
+    M = Mk()
+    o = D.fred("QUSNAM770A")
+    info = json.loads((OUT / "build.json").read_text())["C12a"]
+
+    def made(q, lag_months=9):
+        credit = C.past_rank_fast(D.quarterly([(o[i][0], o[i][1] - o[i - q][1]) for i in range(q, len(o))], M.days, lag_months), C.WARM)
+        return C.past_rank_fast(np.minimum(credit, C.past_rank_fast(diff(np.log(M.P), 63 * q), C.WARM)), C.WARM)
+
+    variants = {"three years (the candidate)": made(12), "two years": made(8), "four years": made(16), "three years, one more quarter of delay": made(12, 12)}
+    res = {}
+    for clock in ("slow", "fast"):
+        h, x = TARGET[clock]
+        y, ps = M.outcome(h, x), paths(M, info, h)["full"]
+        for name, rk in variants.items():
+            if clock == "fast" and name != "three years (the candidate)":
+                continue
+            key = name + (" on the fast outcome (10% within 63 days)" if clock == "fast" else "")
+            res[key] = {w: judge(M, y, rk, i, j, h, rng_for(8, key + w), draws=1000) for w, (i, j) in ps.items()}
+            print(key, json.dumps({w: (v["E"], v["p"], v["fall_episodes"]) for w, v in res[key].items()}), flush=True)
+    (OUT / "results_diagnose2.json").write_text(json.dumps({"note": "Run after the holdout was read. Variations of the one candidate that passed; none of them can add a pass.",
+                                                            "results": res}, indent=1))
+
+
 if __name__ == "__main__":
     what = sys.argv[1]
-    {"build": build, "references": run_references, "diagnose": run_diagnose}.get(what, lambda: run_stage(what, *sys.argv[2:3]))()
+    {"build": build, "references": run_references, "diagnose": run_diagnose, "diagnose2": run_diagnose2}.get(what, lambda: run_stage(what, *sys.argv[2:3]))()

@@ -1,2 +1,2 @@
-own_filings.py fetch
-re-reads about 21,600 filings and counts upbeat and downbeat words (F11); reads no outcome
+own_run.py diagnose2
+variations of the one candidate that passed (window, delay, fast outcome); cannot add a pass
