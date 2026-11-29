@@ -541,13 +541,13 @@ def main():
                               "drawdown_pct": r3(V.dd[last_v])},
                       "F2r_US": {"day": U.days[last_r], "score": r3(U.score["F2r"][last_r])}}}
     (out / "results4.json").write_text(json.dumps(doc, indent=1) + "\n")
-    vmap = dict(zip(V.days, sv))
+    vmap, xmap = dict(zip(V.days, sv)), dict(zip(V.days, np.round(V.vixrank)))
+    cell = lambda m, d: "" if np.isnan(m.get(d, np.nan)) else int(m[d])
     with open(out / "daily4.csv", "w") as f:
-        f.write("date,F2r,F2v\n")
+        f.write("date,F2r,F2v,vix_rank\n")
         for d, x in zip(U.days, U.score["F2r"]):
             if not np.isnan(x):
-                v = vmap.get(d, np.nan)
-                f.write(f"{d},{int(x)},{'' if np.isnan(v) else int(v)}\n")
+                f.write(f"{d},{int(x)},{cell(vmap, d)},{cell(xmap, d)}\n")
     print(json.dumps({"criteria": crit, "verdict": verdict}, indent=1))
 
 
