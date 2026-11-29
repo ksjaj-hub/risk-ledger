@@ -192,5 +192,41 @@ def build():
     (OUT / "build_text.json").write_text(json.dumps(log, indent=1))
 
 
+STABILITY_PAGES = {
+    "fed": [f"{FED}/publications/financial-stability-report.htm"],
+    "ecb": ["https://www.ecb.europa.eu/press/financial-stability-publications/fsr/html/index.en.html", "https://www.ecb.europa.eu/pub/financial-stability/fsr/html/index.en.html",
+            "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/html/all_releases.en.html", "https://www.ecb.europa.eu/pub/pdf/fsr/financialstabilityreview200412en.pdf",
+            "https://www.ecb.europa.eu/pub/pdf/fsr/financialstabilityreview201211en.pdf"],
+    "boj": ["https://www.boj.or.jp/en/research/brp/fsr/index.htm"] + [f"https://www.boj.or.jp/en/research/brp/fsr/fsr{y}/index.htm" for y in (2008, 2015, 2023)],
+}
+
+
+def probe3():
+    """Can the financial stability reports of the Fed, the ECB and the Bank of Japan be listed and read by a script? Reads no outcome."""
+    out = {}
+    for bank, pages in STABILITY_PAGES.items():
+        out[bank] = {}
+        for page in pages:
+            try:
+                raw = get(page)
+            except Exception as e:  # noqa: BLE001
+                out[bank][page] = f"{type(e).__name__} {getattr(e, 'code', '')}"
+                continue
+            if page.endswith(".pdf"):
+                try:
+                    tk = tokens(text_of(raw, page))
+                    out[bank][page] = {"bytes": len(raw), "words": len(tk), "risk_words": count(tk, CAT["T2"]["words"])}
+                except Exception as e:  # noqa: BLE001
+                    out[bank][page] = {"bytes": len(raw), "pdf_error": f"{type(e).__name__} {str(e)[:80]}"}
+                continue
+            src = raw.decode("utf-8", "replace")
+            hrefs = re.findall(r'href="([^"]+)"', src)
+            keep = [h for h in hrefs if re.search(r"(?i)(fsr|stability)", h)]
+            out[bank][page] = {"bytes": len(raw), "links": len(hrefs), "matching": len(keep), "pdf": [h for h in keep if h.lower().endswith(".pdf")][:60],
+                               "other": [h for h in keep if not h.lower().endswith(".pdf")][:60], "includes": re.findall(r'(?i)(?:data-snippets|data-src|src)="([^"]+(?:include|json|snippet)[^"]*)"', src)[:20]}
+    (OUT / "text_probe3.json").write_text(json.dumps(out, indent=1))
+    print(json.dumps(out)[:8000])
+
+
 if __name__ == "__main__":
-    {"probe": probe, "build": build}[sys.argv[1]]()
+    {"probe": probe, "build": build, "probe3": probe3}[sys.argv[1]]()
