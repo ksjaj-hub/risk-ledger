@@ -1,0 +1,42 @@
+{
+ "stage": "screen",
+ "batch": "text",
+ "candidates": {
+  "T2": {
+   "name": "fomc_minutes_risk_language",
+   "clock": "slow",
+   "type": "C",
+   "path": "full",
+   "from": "1998-03-26",
+   "to": "2012-12-31",
+   "fall_episodes": 4,
+   "E": 0.6762,
+   "p": 0.08346,
+   "days": 2555,
+   "fall_days": 646,
+   "E_near_high": 0.6172,
+   "p_near_high": 0.1919,
+   "days_near_high": 1159,
+   "fall_days_near_high": 94,
+   "pass": true
+  },
+  "T4": {
+   "name": "beige_book_tone",
+   "clock": "slow",
+   "type": "B",
+   "path": "full",
+   "from": "1987-01-20",
+   "to": "2005-12-29",
+   "fall_episodes": 4,
+   "E": 0.6349,
+   "p": 0.18941,
+   "days": 3500,
+   "fall_days": 723,
+   "E_near_high": 0.604,
+   "p_near_high": 0.30385,
+   "days_near_high": 2130,
+   "fall_days_near_high": 206,
+   "pass": false
+  }
+ }
+}
