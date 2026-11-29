@@ -676,18 +676,28 @@
    "higher_means_riskier": "Mean of the weekly average exposure over the last four surveys, usable two trading days after the survey date (the survey closes on Wednesday and is published on Thursday); not carried more than 21 days.",
    "clock": "fast",
    "why_fast": "Weekly data.",
-   "known_weakness": "Starts in 2006: two periods only, shadow record at most. No academic basis. Managers who answer change from week to week."
+   "known_weakness": "Starts in 2006: two periods only, shadow record at most. No academic basis. Managers who answer change from week to week.",
+   "not_tested": "2026-11-29: the publisher's page says the data is published 'for use in tracking only' and that 'express permission must be sought from NAAIM for use of this data for commercial purposes'. AFMX is a commercial project, so the file was not opened. Not tested."
   },
   {
    "id": "B3",
    "name": "equity_fund_inflows",
-   "batch": "blocked",
+   "batch": "flows",
    "what": "ICI: net new cash flow into equity funds",
    "basis": "Ben-Rephael, Kandel and Wohl 2012 (JFE), 'Measuring investor sentiment with mutual fund flows'; Frazzini and Lamont 2008 (JFE), 'Dumb money': flows into equity funds are followed by lower returns",
    "higher_means_riskier": "Net new cash flow into equity funds over the last three months, divided by equity fund assets when the file gives assets and otherwise by the mean absolute monthly flow of the previous 36 months; monthly, usable one full month after the month ends. The exact columns are fixed after the file's layout is seen and before anything is scored; that step is recorded in build_blocked.json.",
    "clock": "slow",
    "why_slow": "Monthly data, as the other monthly candidates.",
-   "known_weakness": "Money moved from mutual funds to ETFs over the sample, so mutual-fund flows alone drift down for a reason that has nothing to do with sentiment. The public history may be short."
+   "known_weakness": "Money moved from mutual funds to ETFs over the sample, so mutual-fund flows alone drift down for a reason that has nothing to do with sentiment. The public history may be short. With the Fed figures the measure is funds' net buying of stocks, which follows investors' flows closely but is not the same thing; Z.1 is revised and no vintages are used.",
+   "source_changed_before_scoring": "2026-11-29: ICI's public page gives the latest month only; the history is a paid statistical subscription and reuse needs ICI's permission. Replaced, before anything was read, by the Federal Reserve Z.1 figures on FRED (public domain): net purchases of corporate equities by mutual funds and exchange-traded funds in the quarter (BOGZ1FU653064100Q + BOGZ1FU563064100Q) divided by their holdings of corporate equities at the end of the previous quarter (BOGZ1FL653064100Q + BOGZ1FL563064100Q). 'Last three months' becomes the latest quarter; usable two quarters after the quarter ends, as the other quarterly candidates. Only the existence, titles and date range of the four series were checked. This one runs in GitHub Actions as batch 'flows' and its series is committed.",
+   "numerator": [
+    "BOGZ1FU653064100Q",
+    "BOGZ1FU563064100Q"
+   ],
+   "denominator": [
+    "BOGZ1FL653064100Q",
+    "BOGZ1FL563064100Q"
+   ]
   },
   {
    "id": "B4",
@@ -698,7 +708,20 @@
    "higher_means_riskier": "The orthogonalized index, monthly, usable one full month after the month ends.",
    "clock": "slow",
    "why_slow": "Monthly data.",
-   "known_weakness": "The index is a principal component estimated on the whole sample, so past values use later information; the authors post it irregularly and it stops before most of the last period. For both reasons it can be a shadow record at most, whatever the numbers say."
+   "known_weakness": "The index is a principal component estimated on the whole sample, so past values use later information; the authors post it irregularly and it stops before most of the last period. For both reasons it can be a shadow record at most, whatever the numbers say.",
+   "source_note": "2026-11-29: the authors' file (SENTIMENT.xlsx, updated March 2026, on their page and in their public GitHub repository) runs from 1965-07 to 2025-12, so it does reach the last period; column SENT_ORTH. The README says the orthogonalization model was changed in 2026 because the old one gave extreme values in 2020: the whole history was re-estimated after the last period happened. The shadow-record cap stays for that reason."
+  },
+  {
+   "id": "B5",
+   "name": "equity_share_new_issues",
+   "batch": "blocked",
+   "what": "Equity share in new issues: equity issues over the prior twelve months divided by equity plus debt issues (column 's' of the Baker-Wurgler file, from the Federal Reserve Bulletin)",
+   "basis": "Baker and Wurgler 2000 (Journal of Finance), 'The Equity Share in New Issues and Aggregate Stock Returns': a high equity share is followed by low market returns",
+   "higher_means_riskier": "Column s, monthly, usable one full month after the month ends.",
+   "clock": "slow",
+   "why_slow": "Monthly data.",
+   "known_weakness": "Was listed under 'cannot be tested' (no primary file found); found on 2026-11-29 as a column of the Baker-Wurgler file. Defined after that file's header and README were read and before any series was read. It is a raw ratio, not an estimated index, so it is not capped; but the authors revise the file.",
+   "word": "No word list."
   }
  ],
  "already_tested_and_closed": [
@@ -797,8 +820,8 @@
    "why": "Non-commercial licence; BIS and OECD data are used for the country panel instead."
   },
   {
-   "what": "Equity share in new issues, high-yield share of issuance",
-   "why": "No stable primary file found. (Household equity allocation moved to later_batches as H1 on 2026-11-29.)"
+   "what": "High-yield share of issuance",
+   "why": "No stable primary file found. (Equity share in new issues moved to later_batches as B5 on 2026-11-29; household equity allocation as H1.)"
   },
   {
    "what": "AFMX's own records: residual risk index, card odds, short questions, watch share",
