@@ -1,0 +1,32 @@
+{
+ "T2": {
+  "name": "fomc_minutes_risk_language",
+  "clock": "slow",
+  "documents_used": 272,
+  "documents_unreadable_or_too_short": 0,
+  "ok": true,
+  "raw_first": "1994-04-11",
+  "rank_first": "1998-03-26",
+  "last": "2026-09-30",
+  "ranked_days": 7173,
+  "missing_inside": 0,
+  "distinct_values": 262,
+  "type": "C",
+  "covers_holdout": true
+ },
+ "T4": {
+  "name": "beige_book_tone",
+  "clock": "slow",
+  "documents_used": 350,
+  "documents_unreadable_or_too_short": 0,
+  "ok": true,
+  "raw_first": "1983-02-03",
+  "rank_first": "1987-01-20",
+  "last": "2026-09-30",
+  "ranked_days": 9993,
+  "missing_inside": 7,
+  "distinct_values": 316,
+  "type": "B",
+  "covers_holdout": true
+ }
+}
