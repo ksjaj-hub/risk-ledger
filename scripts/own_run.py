@@ -700,6 +700,8 @@ def run_stage(stage, batch=""):
             r["verdict"] = ("shadow record" if two_stage else "publishable") if ok else "shadow record" if (not two_stage and r["E"] is not None and r["E"] > 0.5) else "not confirmed"
             if r["verdict"] == "publishable" and not info.get("covers_holdout"):  # its record stops before holdout_must_reach
                 r["verdict"], r["note"] = "shadow record", "record ends before " + PRE["periods"]["holdout_must_reach"]
+            if r["verdict"] == "publishable" and info.get("cap"):  # capped in the catalog before scoring
+                r["verdict"], r["note"] = "shadow record", info["cap"]
             earlier = b["E"] if b and b["pass"] else s["E"]
             r["strong_enough_to_act_on"] = bool(ok and min(r["E"], earlier) >= R["timing_E"][info["clock"]])
             res[cid] = r
