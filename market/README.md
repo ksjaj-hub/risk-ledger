@@ -44,6 +44,7 @@ The home page lists open risks in the order prices moved this week. Nobody picks
   five-observation move in its own last 1,260 observations. 90 means a larger move than 90 of 100 such weeks.
   A card takes the highest rank among its readings.
 - **Order.** Highest rank first. A tie goes to the card that shows in prices, then to the card id.
+- **Home.** The first three cards in the order are listed; the others are shown as background.
 - **Main theme.** The first card, if its rank is 80 or higher. Below 80 there is no main theme that week.
 - **Log.** Every change of main theme is appended to `theme_log.json` with its date and rank, so the sequence
   can be checked later against what happened.
