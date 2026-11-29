@@ -1,2 +1,2 @@
-own_text.py probe
-which FOMC minutes and Beige Books can be fetched; reads no outcome
+own_text.py build
+counts words in FOMC minutes and Beige Books, builds T2 and T4; reads no outcome

@@ -177,8 +177,11 @@ def build():
                                        "strong": count(tk, CAT["T4"]["strong_words"])})
     (OUT / "text_docs.json").write_text(json.dumps(docs, indent=0))
     good = [d for d in docs["fomc_minutes"] if d.get("words", 0) >= MIN_WORDS]
-    t2 = D.asof(sorted((d["readable_from"], 1000 * d["risk_words"] / d["words"]) for d in good), M.days, 1, 150)
-    goodb = [d for d in docs["beige_book"] if d.get("words", 0) >= MIN_WORDS and d["weak"] + d["strong"] > 0]
+    good.sort(key=lambda d: d["meeting"])
+    rate = [1000 * d["risk_words"] / d["words"] for d in good]
+    obs = [(good[k]["readable_from"], rate[k] - float(np.mean(rate[max(0, k - 16):k]))) for k in range(8, len(good))]  # against the two years before it
+    t2 = D.asof(sorted(obs), M.days, 1, 150)
+    goodb = [d for d in docs["beige_book"] if d.get("words", 0) >= 300 and d["weak"] + d["strong"] > 0]
     t4 = D.asof(sorted((d["released"], (d["weak"] - d["strong"]) / (d["weak"] + d["strong"])) for d in goodb), M.days, 1, 120)
     for cid, raw, n, bad in (("T2", t2, len(good), len(docs["fomc_minutes"]) - len(good)), ("T4", t4, len(goodb), len(docs["beige_book"]) - len(goodb))):
         rk = C.past_rank_fast(raw, C.WARM)
