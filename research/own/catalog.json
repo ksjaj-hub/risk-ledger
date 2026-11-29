@@ -654,6 +654,51 @@
    "direction_why": "When households already hold much of their wealth in stocks there is little left to buy with; the paper finds low returns after a high share. Direction fixed here before scoring.",
    "known_weakness": "Close kin of the valuation level V1 (CAPE), which failed the screen badly (0.12 since 1990): a level that stays high for years. Z.1 figures are revised and no vintages are used. The paper is about returns over years, not about falls within a year. Added on 2026-11-29 after 63 candidates were judged, so it widens the family of tests by one.",
    "added": "2026-11-29, as the addendum the catalog promised for 'household equity allocation'. The two other items of that line (equity share in new issues, high-yield share of issuance) still have no primary file a script can read and stay untested."
+  },
+  {
+   "id": "B1",
+   "name": "aaii_bull_minus_bear",
+   "batch": "blocked",
+   "note": "Batch 'blocked' (2026-11-29): the owner chose to test the sources that refuse scripted downloads by fetching them in a browser on the owner's computer. Definitions below were written before any of these files was opened. The raw files and the rank series stay out of this repository (the publishers' terms do not clearly allow redistribution); scripts/own_blocked.py reads them from a private folder and only the results are committed. Judged by the same rules: own_run.py screen|confirm|holdout blocked.",
+   "what": "AAII Investor Sentiment Survey: share bullish minus share bearish",
+   "basis": "Fisher and Statman 2000 (Financial Analysts Journal), 'Investor Sentiment and Stock Returns': individual-investor bullishness is followed by lower returns",
+   "higher_means_riskier": "Mean of (bullish minus bearish) over the last four weekly surveys, usable from the trading day after the survey's reported date; not carried more than 21 days past the last survey.",
+   "clock": "fast",
+   "why_fast": "Weekly data.",
+   "known_weakness": "Brown and Cliff 2004 find that survey sentiment follows returns more than it leads them. The survey's sample and method changed over the years. Practitioners use it mainly at bearish extremes (lows), which is the opposite tail from the one tested here."
+  },
+  {
+   "id": "B2",
+   "name": "naaim_exposure",
+   "batch": "blocked",
+   "what": "NAAIM Exposure Index: average equity exposure reported by active managers",
+   "basis": "No published paper found. Practitioners read high exposure as crowding. Tested because the instruction is to leave nothing untried; the reason is weak and is recorded as such.",
+   "higher_means_riskier": "Mean of the weekly average exposure over the last four surveys, usable two trading days after the survey date (the survey closes on Wednesday and is published on Thursday); not carried more than 21 days.",
+   "clock": "fast",
+   "why_fast": "Weekly data.",
+   "known_weakness": "Starts in 2006: two periods only, shadow record at most. No academic basis. Managers who answer change from week to week."
+  },
+  {
+   "id": "B3",
+   "name": "equity_fund_inflows",
+   "batch": "blocked",
+   "what": "ICI: net new cash flow into equity funds",
+   "basis": "Ben-Rephael, Kandel and Wohl 2012 (JFE), 'Measuring investor sentiment with mutual fund flows'; Frazzini and Lamont 2008 (JFE), 'Dumb money': flows into equity funds are followed by lower returns",
+   "higher_means_riskier": "Net new cash flow into equity funds over the last three months, divided by equity fund assets when the file gives assets and otherwise by the mean absolute monthly flow of the previous 36 months; monthly, usable one full month after the month ends. The exact columns are fixed after the file's layout is seen and before anything is scored; that step is recorded in build_blocked.json.",
+   "clock": "slow",
+   "why_slow": "Monthly data, as the other monthly candidates.",
+   "known_weakness": "Money moved from mutual funds to ETFs over the sample, so mutual-fund flows alone drift down for a reason that has nothing to do with sentiment. The public history may be short."
+  },
+  {
+   "id": "B4",
+   "name": "baker_wurgler_sentiment",
+   "batch": "blocked",
+   "what": "Baker-Wurgler investor sentiment index (the version made orthogonal to the business cycle)",
+   "basis": "Baker and Wurgler 2006 (Journal of Finance), 2007 (Journal of Economic Perspectives); Huang, Jiang, Tu and Zhou 2015 (RFS) for the aggregate market",
+   "higher_means_riskier": "The orthogonalized index, monthly, usable one full month after the month ends.",
+   "clock": "slow",
+   "why_slow": "Monthly data.",
+   "known_weakness": "The index is a principal component estimated on the whole sample, so past values use later information; the authors post it irregularly and it stops before most of the last period. For both reasons it can be a shadow record at most, whatever the numbers say."
   }
  ],
  "already_tested_and_closed": [
@@ -709,11 +754,11 @@
  "cannot_be_tested_now": [
   {
    "what": "AAII sentiment survey",
-   "why": "The site refuses scripted downloads (403)."
+   "why": "The site refuses scripted downloads (403). (Moved to later_batches, batch 'blocked', on 2026-11-29: fetched in a browser at the owner's request.)"
   },
   {
    "what": "ICI fund flows",
-   "why": "The site refuses scripted downloads (403)."
+   "why": "The site refuses scripted downloads (403). (Moved to later_batches, batch 'blocked', on 2026-11-29: fetched in a browser at the owner's request.)"
   },
   {
    "what": "Cboe put/call ratio archives",
@@ -761,11 +806,11 @@
   },
   {
    "what": "NAAIM exposure index (was candidate P4)",
-   "why": "The data file is not linked in the page a script receives (checked 2026-11-29). Removed before any result was seen."
+   "why": "The data file is not linked in the page a script receives (checked 2026-11-29). Removed before any result was seen. (Moved to later_batches, batch 'blocked', on 2026-11-29: fetched in a browser at the owner's request.)"
   },
   {
    "what": "Baker-Wurgler sentiment index (was candidate P6)",
-   "why": "No file a script can find on the author's page, and the published file stops before most of the holdout. Removed before any result was seen."
+   "why": "No file a script can find on the author's page, and the published file stops before most of the holdout. Removed before any result was seen. (Moved to later_batches, batch 'blocked', on 2026-11-29: fetched in a browser at the owner's request.)"
   }
  ],
  "how_each_is_made": "Each raw value is put on US trading days using only what was published by then (lags in preregistration.json), then turned into its rank against its own past (first 1,000 days not ranked). scripts/own_run.py holds the exact code."
