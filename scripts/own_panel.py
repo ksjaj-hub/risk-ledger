@@ -166,8 +166,9 @@ def main(stage):
             for s, (a, b) in fr.items():
                 ps[s].append(judge(M, y, near, a, b)["p"])
         res = {s: {f"share_p_le_{a}": round(float(np.mean([p is not None and p <= a for p in v])), 4) for a in (0.10, 0.05, 0.02, 0.01)} for s, v in ps.items()}
-        pipe = np.mean([all(p is not None for p in (a, b, c)) and a <= 0.10 and b <= 0.01 and c <= 0.05 for a, b, c in zip(ps["screen"], ps["confirm"], ps["holdout"])])
-        res["passes_screen_0.10_then_confirm_0.01_then_holdout_0.05"] = round(float(pipe), 4)
+        pipe = np.mean([all(p is not None for p in (a, b, c)) and a <= 0.10 and b <= 0.02 and c <= 0.10 for a, b, c in zip(ps["screen"], ps["confirm"], ps["holdout"])])
+        res["passes_screen_0.10_then_confirm_0.02_then_holdout_0.10"] = round(float(pipe), 4)
+        res["country_quarters_and_falls"] = {s: {k: v for k, v in judge(shape, y, near, a, b).items() if k not in ("E", "p")} for s, (a, b) in fr.items()}
         res["made_up_candidates"] = PRE["noise_candidates"]
         (OUT / "panel_noise.json").write_text(json.dumps(res, indent=1))
         print(json.dumps(res))
