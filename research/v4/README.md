@@ -292,3 +292,16 @@ five-part rule on the OFR Financial Stress Index parts and the Treasury curve, a
 `rights/README.md`. **Did not pass; v3 stays.** The 10% fall measure held (0.636 against 0.625) but the states did not
 form a ladder (Watch was followed by fewer falls than Calm), the VIX-30 measure was 0.053 lower, and Elevated came
 later in 2018, 2020 and 2022.
+
+## Each input read alone (2026-11-29)
+
+Script `scripts/component_stats.py`, results `component_stats.json`. Asked by a reader who wanted the basis of each of
+the five inputs shown. For every step of every input: the share of past days at that step, and the share of those days
+followed by a fall of 10% or more within 63 trading days (same yardstick and market series as `score_bins.py`,
+2007-01-03 to 2026-07-01). Not pre-registered: a description, not a test, and nothing in the rule depends on it.
+
+- Only equity volatility forms a clean ladder: 7%, 18%, 19%, 31% (any day: 16%).
+- The yield curve does not: 18%, 25%, 10%, and its top step is too few separate spells to show.
+- Credit stress and equity drawdown use the series the rule reads, which go back only to 2023 and 2016 here, so most
+  of their steps are marked thin. The per-state numbers on the page use longer stand-in series; these do not.
+- The five overlap in time, so the shares cannot be added. Thin steps (under 250 days or under 10 spells) are not shown.

@@ -221,6 +221,11 @@ details.case{padding:2px 0}details.case[open]{padding-bottom:14px}
 #history summary{cursor:pointer;min-height:44px;padding:9px 0}#history summary h2{display:inline}
 .row.cmp{padding:10px 0}.row.cmp .kv{margin:4px 0 0}
 main a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}a.row,a.cd,.glance a,a.morebtn,.iss a{text-decoration:none}
+.comp>summary{cursor:pointer;list-style:none;min-height:44px}.comp>summary::-webkit-details-marker{display:none}.comp>summary .lbl::after{content:"";display:inline-block;width:6px;height:6px;margin-left:8px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-3px) rotate(45deg)}.comp[open]>summary .lbl::after{transform:translateY(0) rotate(225deg)}
+.ks{margin:8px 0 2px;border-top:1px solid var(--line)}.ks .k{display:grid;grid-template-columns:5.5em 1fr 1.3fr;gap:8px;padding:6px 0 6px 8px;font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);border-left:3px solid transparent}.ks .k b{color:var(--fg);font-weight:600}.ks .k.cur{border-left-color:var(--fg);background:var(--hover);color:var(--fg)}
+.sg>summary{cursor:pointer;list-style:none;min-height:44px}.sg>summary::-webkit-details-marker{display:none}.sg>p{margin:6px 0 0}.sg .sgf{margin-top:2px}
+a.row.th{display:block;padding:10px 0}.row.th .ti{font-weight:600}.row.th .one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row.th .tag{display:inline-block;margin-bottom:4px}.thn{color:var(--muted);font-size:13.5px;margin:2px 0 6px}#thsec{margin-bottom:22px}
+a.whyr{display:block;color:var(--fg);text-decoration:none;padding:6px 0;min-height:44px}a.whyr b{display:block;font-weight:600;font-size:14.5px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}a.whyr span{display:block;color:var(--muted);font-size:13.5px}
 </style>
 </head>
 <body>
@@ -245,7 +250,8 @@ main a{text-decoration:underline;text-decoration-thickness:1px;text-underline-of
     <div class="top1"><h2 class="lbl" data-t="up"></h2><div id="upcoming"></div></div>
   </section>
   <section class="sec hsec" data-v="home"><div class="hsh"><h2 id="hsech"></h2><a class="more" id="hsall" href="#sectors"></a></div><div id="hsecs" class="secs"></div></section>
-  <section class="sec" data-v="home"><h2 data-t="top"></h2>
+  <section class="sec" data-v="home"><div id="thsec" hidden><h2 id="thh"></h2><p class="thn" id="thn"></p><div id="theme"></div></div>
+    <h2 data-t="top"></h2>
     <div id="feat"></div>
     <a id="alllink" class="morebtn" href="#risks"></a>
   </section>
@@ -262,8 +268,8 @@ main a{text-decoration:underline;text-decoration-thickness:1px;text-underline-of
   </section>
   <section class="sec" id="cases-sec" data-v="past"><h2 data-t="hs"></h2><p data-t="hsp"></p><p class="sum" id="hsum"></p><div id="cases"></div></section>
   <section class="sec" id="patterns" data-v="past" hidden><h2 data-t="pth"></h2><p data-t="ptp"></p><div id="pats"></div></section>
-  <section class="sec" id="backdrop" data-v="record"><h2 data-t="bdh"></h2><div class="now" id="now2"></div><p class="sum" id="hl"></p><p data-t="bdp"></p><div class="comps" id="comps" role="list"></div><p class="asof" id="sumline"></p><div class="asof" id="asof"></div></section>
-  <section class="sec" id="stages" data-v="record" hidden><h2 data-t="sgh"></h2><p data-t="sgp"></p><div id="stg" role="list"></div></section>
+  <section class="sec" id="backdrop" data-v="record"><h2 data-t="bdh"></h2><div class="now" id="now2"></div><p class="sum" id="hl"></p><p data-t="bdp"></p><div class="comps" id="comps" role="group"></div><p class="asof" id="sumline"></p><div class="asof" id="asof"></div></section>
+  <section class="sec" id="stages" data-v="record" hidden><h2 data-t="sgh"></h2><p data-t="sgp"></p><div id="stg"></div></section>
   <section class="sec" id="more" data-v="record"><h2 data-t="mh"></h2><p data-t="mp"></p>
     <details class="fold" id="ranges" hidden><summary data-t="rgs"></summary><div id="rng"></div></details>
     <details class="fold" id="bands" hidden><summary data-t="bns"></summary><p data-t="bnp"></p><div id="bnd" role="list"></div></details>
@@ -288,7 +294,7 @@ const REPO="https://github.com/ksjaj-hub/risk-ledger";
 const OPEN=true;
 const T={},TV="";  // screen text lives in t.en.js and t.ko.js; TV is their mark, written by scripts/build_site.py
 let lang="en";try{lang=localStorage.getItem("lang")||((navigator.language||"").startsWith("ko")?"ko":"en")}catch(e){if((navigator.language||"").startsWith("ko"))lang="ko"}{const q=new URLSearchParams(location.search).get("lang");if(q==="ko"||q==="en")lang=q}
-let D=null,tab="home";const open=new Set(),openC=new Set(),openG=new Set();
+let D=null,tab="home";const open=new Set(),openC=new Set(),openG=new Set(),openK=new Set(),openS=new Set();
 // Fetched only when needed: the screen text of one language, a card's detail when it is opened, the Past and Method tabs' text when shown.
 const TD={past:{},method:{}},CD={},CK={},got={},failed=new Set();
 const loadT=l=>T[l]?Promise.resolve():(loadT[l]=loadT[l]||new Promise((ok,no)=>{const s=document.createElement("script");s.src="t."+l+".js?v="+TV;s.onload=()=>T[l]?ok():no();s.onerror=()=>{delete loadT[l];s.remove();no()};document.head.append(s)}));
@@ -401,9 +407,14 @@ function render(){
     {const cv=Object.values(L.components),sm=cv.reduce((a,c)=>a+c.level,0),mx=3*cv.length;document.getElementById("sumline").textContent=Math.round(100*sm/mx)===L.score?t.sumline(sm,mx,L.score):""}
     {const R=D.aids.state_ranges,x=R&&R.states.find(y=>y.state===L.state);document.getElementById("hl").textContent=x?t.hl(stName(L.state),Math.round(100*x.share)):""}
     Object.entries(L.components).forEach(([id,c])=>{
-      const d=$("div","comp"),ch=$("div","ch");d.setAttribute("role","listitem");ch.append($("div","lbl",cn(id)),steps(c.level));d.append(ch);
+      const d=$("details","comp"),sm=$("summary"),ch=$("div","ch");d.open=openK.has(id);d.addEventListener("toggle",()=>{d.open?openK.add(id):openK.delete(id)});
+      ch.append($("div","lbl",cn(id)),steps(c.level));sm.append(ch,$("div","val",(c.value!=null?(t.compu[id]?t.compu[id](c.value):c.value):t.withheld)+" · "+t.asof+fmt(c.observation_date)));d.append(sm);
+      // opened: what it measures, where each step begins (rules/), and what followed past days at each step of this input read alone
       if(t.compd[id])d.append($("div","ds",t.compd[id]));if(t.compn[id])d.append($("div","ds slow",t.compn[id]));
-      d.append($("div","val",(c.value!=null?(t.compu[id]?t.compu[id](c.value):c.value):t.withheld)+" · "+t.asof+fmt(c.observation_date)));cs.append(d)});
+      const cu=(D.rule.cuts||{})[id];if(cu&&t.cuts[id])d.append($("div","ds",t.cuth+t.cuts[id](cu.map(v=>String(v).replace("-","−")))));
+      const CS=D.aids.component_stats,K=CS&&CS.c[id];if(K){const tb=$("div","ks");K.steps.forEach((x,i)=>{const r=$("div","k"+(i===c.level?" cur":""));r.append($("b",null,t.stepn(i)),$("span",null,t.kshare(Math.round(100*x[0]))),$("span",null,x[1]==null?t.kthin(x[2]):t.kfall(Math.round(100*x[1]))));tb.append(r)});
+        d.append(tb,$("div","ds",t.knote(K.first.slice(0,4),Math.round(100*CS.all))))}
+      cs.append(d)});
   }else st.textContent=t.none;
   const lab=x=>{const i=["Low","Moderate","High","Extreme"].indexOf(x);return i>=0?t.stepn(i):stName(x)};
   const al=document.getElementById("alerts");al.replaceChildren();
@@ -442,17 +453,19 @@ function render(){
   const mk=(e,rich,link)=>{
     const k=kOf(e), id="ev-"+e.id, hits=hitsOf(e);
     const r=$(link?"a":"button",rich===1?"row cmp":"row");if(link)r.href="#"+id;else{r.type="button";r.setAttribute("aria-expanded",String(open.has(e.id)));r.setAttribute("aria-controls",id)}
-    r.append($("div","d",fmt(e.last_date)));r.append($("span","tag "+e.status,t.status[e.status]||e.status));
-    const b=$("div","body");b.append($("div",rich?"ti big":"ti",title(e)));
+    if(rich===3)r.className="row th";
+    if(rich!==3)r.append($("div","d",fmt(e.last_date)));if(rich!==3||e.status!=="open")r.append($("span","tag "+e.status,t.status[e.status]||e.status));
+    const b=$("div","body");b.append($("div",rich&&rich!==3?"ti big":"ti",title(e)));
     const gn=(k?k.relief:e.relief_headlines_that_do_not_resolve_it)||[], need=(k?k.resolved:e.resolution_conditions.resolved_when_all)||[];
-    if(rich&&e.status!=="resolved"&&(gn.length||need.length)){const dl=$("dl","kv");
+    if(rich===3&&e.status!=="resolved"&&need.length)b.append($("div","su one",t.need+": "+need[0]+(need.length>1?t.more(need.length-1):"")));
+    if(rich&&rich!==3&&e.status!=="resolved"&&(gn.length||need.length)){const dl=$("dl","kv");
       if(rich===2&&gn.length){dl.append($("dt",null,t.gn));dl.append($("dd","gn",gn[0]))}
       if(need.length){dl.append($("dt","need",t.need));const dd=$("dd",null,need[0]);if(need.length>1)dd.append($("small",null,t.more(need.length-1)));dl.append(dd)}
       b.append(dl)}
     if(hits.length)b.append($("div","hitline",t.touch+hits.map(x=>sn(x)+" ("+t.lv[lk(e,x).level]+")").join(", ")));else if(tks.length&&isMW(e)&&e.status!=="resolved")b.append($("div","su",t.mw));
     if(rich&&e.selection_mark)b.append($("div","su",e.selection_mark[lang]));
     const wv=(A.waves||{})[e.id];if(rich===2&&wv&&e.status!=="resolved")b.append($("div","su",wv.kind==="oil"?t.woOne(wv,sg):t.wtOne(wv.eps[0],wv.eps[1])));
-    {const fc1=(e.forecasts||[]).slice(-1)[0],nr=e.nres||[0,0],mv=(((A.market||{}).cards||{})[e.id]||{}).verdict;if(rich&&e.status!=="resolved"&&nr[1])b.append($("div","su",t.rowm(nr[0],nr[1])+(mv?" · "+t.rowk[mv]:"")+(fc1?" · "+t.fcs(fmt(fc1.deadline),Math.round(fc1.p_resolved*100)):"")))}
+    {const fc1=(e.forecasts||[]).slice(-1)[0],nr=e.nres||[0,0],mv=(((A.market||{}).cards||{})[e.id]||{}).verdict;if(rich===3){if(fc1&&e.status!=="resolved")b.append($("div","su",t.fcs(fmt(fc1.deadline),Math.round(fc1.p_resolved*100))))}else if(rich&&e.status!=="resolved"&&nr[1])b.append($("div","su",t.rowm(nr[0],nr[1])+(mv?" · "+t.rowk[mv]:"")+(fc1?" · "+t.fcs(fmt(fc1.deadline),Math.round(fc1.p_resolved*100)):"")))}
 r.append(b);if(link)return [r];
     const d=$("div","det");d.id=id;d.hidden=!open.has(e.id);let wb=null;
     // the detail is built when the card is opened, once its file has arrived
@@ -499,7 +512,12 @@ r.append(b);if(link)return [r];
   const PT=A.score_points||{}, wt=e=>Math.max(0,...hitsOf(e).map(x=>PT[lk(e,x).level]||0));const mineHits=live.filter(e=>hitsOf(e).length).sort((x,y)=>wt(y)-wt(x));
   const feat=tks.length?(mineHits.length?mineHits.slice(0,5):live.filter(isMW)):(A.featured||[]).map(id=>live.find(e=>e.id===id)).filter(Boolean);
   const top=(feat.length?feat:live).slice(0,3);
-  top.forEach(e=>ft.append(...mk(e,2,true)));sorted.forEach(e=>ev.append(...mk(e,1,false)));mineHits.forEach(e=>mc.append(...mk(e,0,true)));
+  // home: which open risks show in prices now (market/README.md decides, not AFMX's opinion); the rest is background
+  const MK=(A.market||{}).cards||{},shown=live.filter(e=>(MK[e.id]||{}).verdict==="shows"),thb=document.getElementById("theme");thb.replaceChildren();document.getElementById("thsec").hidden=!shown.length;
+  if(shown.length){const hh=document.getElementById("thh");hh.replaceChildren(tm("market_check",t.thh));document.getElementById("thn").textContent=t.thn(shown.length,live.length,fmt(A.market.as_of));
+    shown.forEach(e=>{const a=$("a","row th"),b=$("div","body"),x=MK[e.id].top;a.href="#ev-"+e.id;b.append($("div","ti",title(e)));
+      if(x)b.append($("div","su",(x[lang]||x.en)+" · "+(x.steps!=null?t.stepn(x.steps):(t.mku[x.unit]?t.mku[x.unit](x.value):String(x.value))+(x.rule==="high_in_5y"?" · "+t.mkr(x.percentile_5y):""))));a.append(b);thb.append(a)})}
+  top.filter(e=>tks.length||!shown.includes(e)).forEach(e=>ft.append(...mk(e,3,true)));sorted.forEach(e=>ev.append(...mk(e,1,false)));mineHits.forEach(e=>mc.append(...mk(e,0,true)));
   if(window._io)window._io.disconnect();if("IntersectionObserver" in window){window._io=new IntersectionObserver(es=>es.forEach(x=>{const dd=x.target.nextElementSibling;if(dd)dd.classList.toggle("past",!x.isIntersecting&&x.boundingClientRect.bottom<60)}),{rootMargin:"-45px 0px 0px 0px"});ev.querySelectorAll("button.row").forEach(x=>window._io.observe(x))}
   document.getElementById("alllink").textContent=t.all(live.length);document.getElementById("nopen").textContent=live.length;
   const mm=document.getElementById("minemsg"),sb=document.getElementById("secs");sb.setAttribute("aria-label",t.mine);sb.replaceChildren();
@@ -507,7 +525,9 @@ r.append(b);if(link)return [r];
   {const hb=document.getElementById("hsecs"),hot=Object.keys(SN).filter(x=>SS[x]&&SS[x].band==="high"),sh=tks.length?tks:hot;hb.replaceChildren();document.getElementById("hsech").textContent=tks.length?t.hsecm:t.sechigh;document.getElementById("hsall").textContent=t.hsecall(Object.keys(SN).length);
    sh.forEach(x=>{const a=$("a",null,sn(x));a.href="#sectors";if(SS[x]&&tks.length)a.append($("small",SS[x].band,t.band[SS[x].band]));if(!tks.length)a.addEventListener("click",()=>setMine([x]));hb.append(a)})}
   const nmw=live.filter(e=>isMW(e)&&!hitsOf(e).length).length, names=tks.map(sn).join(", ");
-  mm.replaceChildren();const show=tks.length?tks:Object.keys(SN).filter(x=>SS[x]&&SS[x].band==="high");if(show.length){const bx=$("div","scs");if(!tks.length)mm.append($("div","lbl mmt",t.sechigh));show.forEach(x=>{const v=SS[x];if(!v)return;const r=$("div","sc");const h=$("div","sch");h.append($("b",null,sn(x)),tm("sector_band",t.band[v.band],"num "+v.band));const why=(v.reasons||[]).map(id=>D.events.find(e=>e.id===id)).filter(Boolean).map(title);r.append(h);if(why.length)r.append($("div","why",t.why+why.join(" / ")));r.append($("div","su",t.scline(v.open_cards,v.groups)));bx.append(r)});const K=A.scorecard,g=K?K.graded_months:0;mm.append(bx,$("div","su",t.scnote),$("div","su",g?t.graded(g,K.as_expected_months):t.nograde));if(tks.length)mm.append($("div","mmt",mineHits.length?t.minehit(mineHits.length,nmw,names):t.minenone(nmw,names)))}
+  mm.replaceChildren();const show=tks.length?tks:Object.keys(SN).filter(x=>SS[x]&&SS[x].band==="high");if(show.length){const bx=$("div","scs");if(!tks.length)mm.append($("div","lbl mmt",t.sechigh));show.forEach(x=>{const v=SS[x];if(!v)return;const r=$("div","sc");const h=$("div","sch");h.append($("b",null,sn(x)),tm("sector_band",t.band[v.band],"num "+v.band));r.append(h);const W=(A.why||{})[x]||{};(v.reasons||[]).forEach(id=>{const e=D.events.find(e=>e.id===id),l=W[id];if(!e)return;const a=$("a","whyr");a.href="#ev-"+id;a.append($("b",null,title(e)));
+      if(l){const fn=l.factor&&((A.factor_names||{})[l.factor]||{})[lang];a.append($("span",null,[l.level==="direct"?t.ldirs:"",l.factor?t.lfs(fn,l.mean_excess_pct):l.case?t.lcase(l["case_"+lang]||l.case_en,l.start,l.end,l.excess_pct):l.level==="direct"?"":t.lunc].filter(Boolean).join(" · ")))}r.append(a)});
+      r.append($("div","su",t.scline(v.open_cards,v.groups)));bx.append(r)});const K=A.scorecard,g=K?K.graded_months:0,sf=$("details","fold");sf.id="scfold";sf.open=!!window._scf;sf.addEventListener("toggle",()=>{window._scf=sf.open});sf.append($("summary",null,t.scfold),$("div","su",t.scnote),$("div","su",g?t.graded(g,K.as_expected_months):t.nograde));mm.append(bx,sf);if(tks.length)mm.append($("div","mmt",mineHits.length?t.minehit(mineHits.length,nmw,names):t.minenone(nmw,names)))}
   ["tally","tally1"].forEach(id=>{const el=document.getElementById(id);el.replaceChildren();["open","worsened","easing","resolved"].forEach(k=>{const n=D.events.filter(e=>e.status===k).length;if(!n&&k!=="open")return;if(el.childNodes.length)el.append(" · ");const w=$("span");if(id==="tally")w.append(tm("card_status",(t.status[k]||k)+" "+n));else w.textContent=(t.status[k]||k)+" "+n;el.append(w)})});
   {const R=A.residual,f=document.getElementById("residual"),r1e=document.getElementById("resid1");f.hidden=!R;r1e.textContent="";if(R){const x=R.index.toFixed(1),bx=document.getElementById("rsd");r1e.textContent=t.rs1(x);document.getElementById("rsm").textContent=t.rsm(x);document.getElementById("rsp").textContent=t.rsp(x,R.open_cards,R.max.toFixed(1));bx.replaceChildren($("div","lbl",t.rsb));const mx=Math.max(...R.cards.map(c=>c[1]));R.cards.forEach(c=>{const e=D.events.find(e=>e.id===c[0]),r=$("div","br"),b=$("i"),w=$("div");b.style.width=Math.max(2,Math.round(100*c[1]/mx))+"%";w.append(b);r.append($("span",null,e?title(e):c[0]),w,$("b",null,Math.round(100*c[1])+"%"));bx.append(r)});bx.append($("div","lbl",t.rsh));const ul=$("ul","wk");R.history.forEach(h=>{const li=$("li"),tm=$("time",null,fmt(h[0]));tm.dateTime=h[0];li.append(tm,$("span",null,h[1].toFixed(2)));ul.append(li)});const nt=$("p","hsnote",t.rsn(R.equal_reach.toFixed(1))+" "),a=$("a","",t.rsl);a.href="https://github.com/ksjaj-hub/risk-ledger/blob/main/residual/README.md";nt.append(a);bx.append(ul,nt)}}
   const hi=document.getElementById("hist");hi.replaceChildren();((TD.method[lang]||{}).history||[]).forEach(h=>{const li=$("li");const tm=$("time",null,fmt(h.date));tm.dateTime=h.date;li.append(tm,$("span",null,h[lang]||h.en));hi.append(li)});
@@ -522,10 +542,11 @@ r.append(b);if(link)return [r];
    document.getElementById("dur1").textContent=cur&&d0?t.since(fmt(d0),Math.round(cur.median)):""}
   // what each state means: the one place the two headline numbers are shown (hindsight, research/v4)
   {const R=D.aids.state_ranges,U=D.aids.state_durations,sec=document.getElementById("stages"),box=document.getElementById("stg"),SR=(D.rule.states||[]);box.replaceChildren();sec.hidden=!(R&&U);
-   if(R&&U)R.states.forEach((x,i)=>{const u=U.states.find(y=>y.state===x.state),r=$("div","sg"),h=$("div","sgh"),n=$("b","",stName(x.state));r.setAttribute("role","listitem");n.style.color=SCOL[i];h.append(n);
+   if(R&&U)R.states.forEach((x,i)=>{const u=U.states.find(y=>y.state===x.state),r=$("details","sg"),sm=$("summary"),h=$("div","sgh"),n=$("b","",stName(x.state));n.style.color=SCOL[i];h.append(n);
     const j=SR.findIndex(y=>y.name===x.state);if(j>=0)h.append($("span","sgr",t.pts(SR[j].min_score,j+1<SR.length?SR[j+1].min_score-1:100)));
-    if(D.latest&&D.latest.state===x.state){r.classList.add("cur");h.append($("span","sgn",t.sgnow))}
-    r.append(h,$("p","",t.sgd[x.state]),$("p","sgf",t.sgf(Math.round(100*x.share),u?Math.round(u.median):"?")));box.append(r)})}
+    if(D.latest&&D.latest.state===x.state){r.classList.add("cur");h.append($("span","sgn",t.sgnow));if(!openS.has("-"+x.state))r.open=true}else r.open=openS.has(x.state);
+    r.addEventListener("toggle",()=>{const c=r.classList.contains("cur");(r.open?(c?openS.delete("-"+x.state):openS.add(x.state)):(c?openS.add("-"+x.state):openS.delete(x.state)))});
+    sm.append(h,$("div","sgf",t.sgf(Math.round(100*x.share),u?Math.round(u.median):"?")));r.append(sm,$("p","",t.sgd[x.state]));box.append(r)})}
   // folded: the rest of the per-state numbers (worst case, long spells, how spells ended)
   {const R=D.aids.state_ranges,U=D.aids.state_durations,sec=document.getElementById("ranges"),box=document.getElementById("rng");box.replaceChildren();sec.hidden=!(R&&U);
    if(R&&U){const hd=$("div","rg d4 hd");t.mgc.forEach(x=>hd.append($("span","",x)));box.append(hd);
