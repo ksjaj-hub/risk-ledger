@@ -31734,7 +31734,7 @@
      "arrival_day": 48,
      "half_life_days": null,
      "back_at_baseline_day": null,
-     "days_observed_after_extreme": 57
+     "days_observed_after_extreme": 58
     },
     "yield_10y": {
      "base": 4.13,
@@ -31750,7 +31750,7 @@
      "arrival_day": 48,
      "half_life_days": null,
      "back_at_baseline_day": null,
-     "days_observed_after_extreme": 57
+     "days_observed_after_extreme": 58
     },
     "vix": {
      "base": 23.75,
@@ -31766,7 +31766,7 @@
      "arrival_day": 27,
      "half_life_days": 45,
      "back_at_baseline_day": 174,
-     "days_observed_after_extreme": 72
+     "days_observed_after_extreme": 74
     },
     "credit_spread": {
      "base": 1.76,
@@ -31798,7 +31798,7 @@
      "arrival_day": 73,
      "half_life_days": 17,
      "back_at_baseline_day": null,
-     "days_observed_after_extreme": 83
+     "days_observed_after_extreme": 84
     }
    }
   }
@@ -32527,7 +32527,7 @@
   "oil_half_life_not_reached": 0
  },
  "meta": {
-  "generated_at_utc": "2026-11-27T09:30:59Z",
+  "generated_at_utc": "2026-11-29T17:24:42Z",
   "warning": "Hindsight measurements of a small number of past episodes. A range of what happened, not a forecast and not a recommendation.",
   "window_trading_days": 126,
   "half_life_search_trading_days": 252,
