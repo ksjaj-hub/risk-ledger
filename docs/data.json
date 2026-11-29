@@ -1949,7 +1949,12 @@ null,
 "factor": "credit_widening",
 "mean_excess_pct": -0.16,
 "n": 734,
-"since": "1990"
+"since": "1990",
+"fact": {
+"en": "Fed Governor Barr, Nov 16: the debt of the seven largest AI firms is expected to exceed $800 billion before year's end.",
+"ko": "연준 바 이사(11월 16일): 가장 큰 AI 기업 7곳의 빚이 연말 전에 8,000억 달러를 넘을 전망입니다.",
+"url": "https://www.federalreserve.gov/newsevents/speech/barr20261116a.htm"
+}
 },
 "2026-us-appropriations-lapse": {
 "level": "strong",
@@ -2023,7 +2028,12 @@ null,
 "factor": "credit_widening",
 "mean_excess_pct": -0.12,
 "n": 734,
-"since": "1990"
+"since": "1990",
+"fact": {
+"en": "Ares Capital, SEC filing: loans not paying interest were 2.4% of its portfolio at cost on Sep 30, up from 1.8% at the end of 2025.",
+"ko": "에어리스 캐피털 SEC 공시: 이자를 못 받는 대출이 9월 30일 장부가 기준 2.4%로, 작년 말 1.8%에서 늘었습니다.",
+"url": "https://www.sec.gov/Archives/edgar/data/1287750/000162828026067382/arccq3-2026exhibit991.htm"
+}
 },
 "2026-ai-buildout-financing": {
 "level": "strong",
@@ -2077,7 +2087,12 @@ null,
 "factor": "yuan_weakening",
 "mean_excess_pct": -0.3,
 "n": 263,
-"since": "2005"
+"since": "2005",
+"fact": {
+"en": "China, January to October: real estate development investment fell 21.6% from a year earlier (National Bureau of Statistics).",
+"ko": "중국 1~10월 부동산 개발 투자가 1년 전보다 21.6% 줄었습니다(국가통계국).",
+"url": "https://www.stats.gov.cn/english/PressRelease//202611/t20261116_1965843.html"
+}
 },
 "2026-eurozone-inflation-ecb": {
 "level": "strong",

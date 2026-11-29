@@ -312,6 +312,15 @@ def split(data):
     # the sector tab shows, for each sector's main reasons, what the link to that card rests on
     aids["why"] = {s_id: {c: {k: v for k, v in A["links"][c][s_id].items() if k != "t"} for c in sc["reasons"] if s_id in A["links"].get(c, {})}
                    for s_id, sc in (aids.get("sector_scores") or {}).items()}
+    # one confirmed fact per sector and card where the card's own sources name the sector (aids/reading.json sector_facts)
+    _ev = {e["id"]: e for e in data["events"]}
+    for s_id, cards in (aids.pop("sector_facts", None) or {}).items():
+        if s_id == "note":
+            continue
+        for c, f in cards.items():
+            src = _ev[c]["sourced_facts"][f["fact"]]  # fails loudly if the card's fact list no longer has it
+            if c in aids["why"].get(s_id, {}):
+                aids["why"][s_id][c]["fact"] = {"en": f["en"], "ko": f["ko"], "url": src["url"]}
     aids["links"] = {c: {s: {k: l[k] for k in ("level", "direction", "lm") if k in l} for s, l in v.items()} for c, v in A["links"].items()}
     aids["waves"] = {c: {k: v for k, v in w.items() if k != "series"} for c, w in A["waves"].items()}
     aids["exposure"], aids["card_factors"] = {}, {}
