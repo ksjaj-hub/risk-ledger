@@ -50,17 +50,29 @@ The holdout stages refuse to run a second time.
 
 ## Where it ended (2026-11-29)
 
-64 candidates were judged: 52 on the US market, 7 across 36 countries, 3 from central-bank text, 1 from filing tone, 1 addendum.
+68 candidates were judged: 52 on the US market, 7 across 36 countries, 3 from central-bank text, 1 from filing tone, 1 addendum, and 4 from sources that refuse scripted downloads (fetched in a browser at the owner's request).
 
 | Verdict | Candidates |
 |---|---|
 | Publishable | C12a `red_zone_business` (Greenwood, Hanson, Shleifer, Sorensen 2022): 0.71 (p 0.09), 0.85 (p 0.0005), 0.89 (p 0.026). A published idea on free data, not ours. |
 | Shadow record | X5 `emerging_lag_126`: 0.76 (p 0.0005), 0.68 (p 0.09) |
-| Not confirmed | The other 62. Those that passed two stages and failed the last: C6a (0.49), X1 (0.35), H1 household equity share (0.29). T3 stability reports: 0.87 then 0.71 (p 0.13). |
+| Not confirmed | The other 66. Those that passed two stages and failed the last: C6a (0.49), X1 (0.35), H1 household equity share (0.29). T3 stability reports: 0.87 then 0.71 (p 0.13). |
 
 What weakens the one pass: two falls in the last period; neither part passes alone; its first-stage p was 0.092 and a
 second draw gave 0.114; a two- or four-year window fails the first stage; before 1990 it says nothing about falls within
 three months (0.42); the same idea across 36 countries failed its screen (0.58, p 0.32).
+
+The batch from blocked sources (`own_blocked.py`, results in `results_*_blocked.json` and `results_screen_flows.json`):
+
+| Candidate | Result |
+|---|---|
+| B1 AAII bullish minus bearish | Screen 0.48 (p 0.53): fails |
+| B3 equity fund buying (Fed Z.1, in place of ICI, whose history is a paid subscription) | Screen 0.54 (p 0.36), from 1990 0.55 (p 0.32): fails |
+| B4 Baker-Wurgler sentiment | Screen 0.58 (p 0.37), from 1990 0.81 (p 0.049); confirmation 0.81 (p 0.08): fails. Last period not read |
+| B5 equity share in new issues | Screen 0.42 (p 0.68), from 1990 0.55 (p 0.39): fails |
+| B2 NAAIM exposure | Not tested: the publisher requires permission for commercial use |
+
+The AAII and Baker-Wurgler files and the three rank series made from them are not in this repository.
 
 Nothing we built ourselves passed: market-structure measures, SEC filing counts, central-bank text, filing tone.
 
