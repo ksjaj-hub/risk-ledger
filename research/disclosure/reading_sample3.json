@@ -1,0 +1,542 @@
+[
+ {
+  "theme": "tariffs",
+  "ticker": "RPRX",
+  "form": "10-K",
+  "filed": "2025-02-12",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/1802768/000180276825000010/rprx-20241231.htm",
+  "snippet": "cluding, but not limited to geopolitical events, including the russia-ukraine conflict, conflicts in the middle east, tensions between china and taiwan, trade and other international disputes, including new or increased tariffs and other barriers to trade, rising inflation and interest rates, monetary policy changes, financial services sector instability, recessions, global pandemics, significant natural disasters and foreign currency fluctuat"
+ },
+ {
+  "theme": "export_controls",
+  "ticker": "NXPI",
+  "form": "10-Q",
+  "filed": "2022-05-03",
+  "count": 2,
+  "url": "https://www.sec.gov/Archives/edgar/data/1413447/000141344722000014/nxpi-20220403.htm",
+  "snippet": "arrangements, such as the increase of barriers to international trade including the imposition of tariffs on imports by the united states and china, the withdrawal of the united kingdom from the european union, enhanced export controls on certain products and sanctions on certain industry sectors and parties in russia and the sovereign debt crisis in certain european countries; • social and political instability in a number of countries around the wor"
+ },
+ {
+  "theme": "ukraine",
+  "ticker": "NDAQ",
+  "form": "10-Q",
+  "filed": "2022-05-04",
+  "count": 3,
+  "url": "https://www.sec.gov/Archives/edgar/data/1120193/000112019322000013/ndaq-20220331.htm",
+  "snippet": "ical and market conditions and fluctuations, including inflation, interest rate and foreign currency risk, inherent in u.s. and international operations, and geopolitical instability arising from the russian invasion of ukraine; • the performance and reliability of our technology and technology of third parties on which we rely; • any significant error in our operational processes; • our ability to continue to generate cash and manage our inde"
+ },
+ {
+  "theme": "pandemic",
+  "ticker": "CP",
+  "form": "10-Q",
+  "filed": "2020-04-22",
+  "count": 30,
+  "url": "https://www.sec.gov/Archives/edgar/data/16875/000001687520000014/q12020quarterlyreport-.htm",
+  "snippet": "formance indicators of this item 2. management's discussion and analysis of financial condition and results of operations. recent developments • for the first quarter of 2020, the global emergence of the novel strain of coronavirus (“covid-19”) had no material impact to cp's business, financial condition, or results of operations. the future impacts of the covid-19 pandemic on cp's business are highly uncertain, however we have put forward our cur"
+ },
+ {
+  "theme": "bank_stress",
+  "ticker": "FITB",
+  "form": "10-K",
+  "filed": "2009-03-02",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/35527/000119312509042550/d10k.htm",
+  "snippet": "if applicable) and various financial ratios derived from the consolidated report of condition and income (call report). in 2008, the fdic set the deposit insurance fund's designated reserve ratio at 1.25%. due to recent bank failures, on december 16, 2008, the fdic adopted a final rule increasing its risk based deposit insurance assessment scale uniformly by seven (7) basis points for the first quarter of 2009. the assessment scale for the first qua"
+ },
+ {
+  "theme": "debt_ceiling",
+  "ticker": "ONC",
+  "form": "10-Q",
+  "filed": "2023-08-02",
+  "count": 3,
+  "url": "https://www.sec.gov/Archives/edgar/data/1651308/000165130823000127/bgne-20230630.htm",
+  "snippet": " of operations. as a result of uncertain political, credit and financial market conditions, including the potential of the u.s. government to default on the payment of its obligations for a period of time due to federal debt ceiling limitations or other unresolved political issues, investments in financial instruments issued or guaranteed by the u.s. government pose credit default and liquidity risks. a payment default or delay by the u.s. governme"
+ },
+ {
+  "theme": "gov_shutdown",
+  "ticker": "TRV",
+  "form": "10-K",
+  "filed": "2019-02-14",
+  "count": 2,
+  "url": "https://www.sec.gov/Archives/edgar/data/86312/000008631219000009/trv-12312018x10k.htm",
+  "snippet": "other countries as well. in the united states, actions or inactions of the united states government may also impact economic conditions. for example, actions that may be taken with respect to fiscal stimulus programs, a government shutdown, the debt ceiling, the federal budget, international trade and tariffs, interest rates, the affordable care act, tax laws and regulation generally, among other things, may contribute, positively or negatively, to econom"
+ },
+ {
+  "theme": "inflation",
+  "ticker": "EL",
+  "form": "10-K",
+  "filed": "2021-08-27",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/1001250/000100125021000127/el-20210630.htm",
+  "snippet": "e taxes and applicable foreign taxes in certain jurisdictions. 50 table of contents the effects of inflation have not been significant to our overall operating results in recent years, however we are mindful of emerging inflationary pressures. generally, we have been able to introduce new products at higher prices, increase prices and implement other operating efficiencies to sufficiently offset cost increases, which have been moderate. credit ratings change"
+ },
+ {
+  "theme": "supply_chain",
+  "ticker": "BKR",
+  "form": "10-Q",
+  "filed": "2019-04-30",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/1701605/000170160519000038/bhge-2019033110xq.htm",
+  "snippet": "ter of 2019 , we experienced a decline in the rig count, as compared to the first quarter of 2018 . we expect that in the short-term, north american onshore activity will remain subdued as commodity prices fluctuate and supply chain constraints abate. over the long-term, we remain optimistic about the outlook. bhge 2019 first quarter form 10-q | 30 • international onshore activity: we have seen a moderate increase in rig count activity in the first quarter of "
+ },
+ {
+  "theme": "middle_east",
+  "ticker": "EL",
+  "form": "10-Q",
+  "filed": "2026-05-01",
+  "count": 2,
+  "url": "https://www.sec.gov/Archives/edgar/data/1001250/000100125026000019/el-20260331.htm",
+  "snippet": "el retail business, we continue to experience a transitory headwind from the change of duty-free retailers servicing the beijing and shanghai airports, including the related online businesses. we are also monitoring the conflict in the middle east as it relates to our business in the domestic markets and travel retail locations in the region. net sales from locations impacted by the conflict in the middle east accounted for approximately 2% of consolidated net sa"
+ },
+ {
+  "theme": "recession",
+  "ticker": "BIIB",
+  "form": "10-K",
+  "filed": "2012-02-03",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/875045/000119312512039072/d272629d10k.htm",
+  "snippet": "wever, the majority of the sales by our distributor are to government funded hospitals and as a result our distributor maintains significant outstanding receivables with the government of greece, which remains in a deep recession. in the event that greece defaults on its debt and is unable to pay our distributor, we may be unable to collect some or all of our remaining amounts due from the distributor. in addition, the government of greece may a"
+ },
+ {
+  "theme": "brexit",
+  "ticker": "AIG",
+  "form": "10-Q",
+  "filed": "2016-08-02",
+  "count": 8,
+  "url": "https://www.sec.gov/Archives/edgar/data/5272/000000527216000046/maindocument001.htm",
+  "snippet": "slowing growth in china and euro-zone economies and the united kingdom (the uk) advisory referendum in which a majority voted for the uk to withdraw its membership in the european union (the eu) (commonly referred to as brexit). the recent brexit vote has also affected the 87 table of contents item 2 / executive overview u.s. dollar/british pound exchange rate, increased the volatility of exchange rates among the euro, british pound and the j"
+ },
+ {
+  "theme": "tariffs",
+  "ticker": "SYY",
+  "form": "10-K",
+  "filed": "2018-08-27",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/96021/000009602118000126/syy2018q410-k.htm",
+  "snippet": " sell for a prolonged period. additionally, we procure products from suppliers outside of the united states (u.s.), and we are subject to the risks associated with political or financial instability, trade restrictions, tariffs, currency exchange rates, transport capacity and costs and other factors relating to foreign trade, any or all of which could delay our receipt of product or increase our input costs. our inability to obtain adequate su"
+ },
+ {
+  "theme": "export_controls",
+  "ticker": "AON",
+  "form": "10-K",
+  "filed": "2018-02-20",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/315293/000162828018001923/aonplc201710-k.htm",
+  "snippet": "umer protection act, and the rules and regulations promulgated by the sec, and a variety of other laws, rules and regulations addressing, among other things, licensing, data privacy and protection, trade restriction and export controls, anti-money laundering, wage-and-hour standards, employment and labor relations, anti-competition, anti-corruption, currency, reserves, government contracting and the amount of local investment with respect to our opera"
+ },
+ {
+  "theme": "ukraine",
+  "ticker": "SRE",
+  "form": "10-K",
+  "filed": "2022-02-25",
+  "count": 4,
+  "url": "https://www.sec.gov/Archives/edgar/data/1032208/000103220822000007/sre-20211231.htm",
+  "snippet": " of third-party vendors and other parties with which we conduct 9 table of c ontents business, all of which may become more pronounced in the event of geopolitical events and other uncertainties, such as the conflict in ukraine ▪ the impact at sdg&e on competitive customer rates and reliability due to the growth in distributed and local power generation, including from departing retail load resulting from customers transferring to cca and da, "
+ },
+ {
+  "theme": "pandemic",
+  "ticker": "ONC",
+  "form": "10-K",
+  "filed": "2020-03-02",
+  "count": 21,
+  "url": "https://www.sec.gov/Archives/edgar/data/1651308/000165130820000020/bgne-2019123110k.htm",
+  "snippet": "t practices act and other anti-bribery and corruption laws; and • business interruptions resulting from geo-political actions, including trade disputes, war and terrorism, disease or public health epidemics, such as the coronavirus impacting china and elsewhere, or natural disasters, including earthquakes, volcanoes, typhoons, floods, hurricanes and fires. these and other risks may materially adversely affect our ability to attain or sustain reven"
+ },
+ {
+  "theme": "bank_stress",
+  "ticker": "HPE",
+  "form": "10-Q",
+  "filed": "2023-06-02",
+  "count": 2,
+  "url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559023000066/hpe-20230430.htm",
+  "snippet": " could adversely affect, our business, financial condition and results of operations. on march 10, march 12, and may 1, 2023, the federal deposit insurance corporation (“fdic”) took control and was appointed receiver of silicon valley bank, signature bank, and first republic bank, respectively, after each bank was unable to continue its operations. uncertainty and liquidity concerns in the broader financial services industry remain. more generally, these "
+ },
+ {
+  "theme": "debt_ceiling",
+  "ticker": "AIG",
+  "form": "10-K",
+  "filed": "2013-02-21",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/5272/000104746913001390/a2212976z10-k.htm",
+  "snippet": " around the world. concerns over continued high domestic unemployment, weakness in the u.s. housing and commercial real estate markets, the ability of the u.s. government to rein in the u.s. deficit, address the federal debt ceiling and reduce spending, and the european union's ability to resolve its debt crisis, among other issues, have contributed to increased volatility and reduced expectations for the economy and the markets in the near term. e"
+ },
+ {
+  "theme": "gov_shutdown",
+  "ticker": "HWM",
+  "form": "10-K",
+  "filed": "2025-02-14",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/4281/000000428125000011/hwm-20241231.htm",
+  "snippet": "ending, which can be impacted by a government's shifting priorities and budget compromises. it is also impacted by the effects of terrorism, a changing global geopolitical environment, u.s. foreign policy, the impact of government shutdowns and federal debt ceiling on funding and appropriations, whether older military aircraft are retired, and technological improvements to new engines and airframes. the demand for howmet's commercial transportation product"
+ },
+ {
+  "theme": "inflation",
+  "ticker": "FAST",
+  "form": "10-Q",
+  "filed": "2020-04-17",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/815556/000081555620000031/fast331202010-q.htm",
+  "snippet": "5.5% in the first quarter of 2020 over the first quarter of 2019. the second, and less meaningful contributor, was product pricing. since 2017, we have taken steps to mitigate the impact of higher product costs owing to higher inflation and tariffs on ourselves and our customers, one of which was to adjust pricing where appropriate. though these pressures have moderated as business activity has slowed and tariff-related actions have cooled, we did real"
+ },
+ {
+  "theme": "supply_chain",
+  "ticker": "EOG",
+  "form": "10-K",
+  "filed": "2020-02-27",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/821189/000082118920000010/a2019123110-k.htm",
+  "snippet": "n of our royalty owners, employees and vendors, which could expose us to allegations that we did not sufficiently protect such information; • a cybersecurity attack on a vendor or service provider, which could result in supply chain disruptions and could delay or halt our operations; • a cybersecurity attack on third-party gathering, transportation, processing, fractionation, refining or export facilities, which could result in reduced demand for our productio"
+ },
+ {
+  "theme": "middle_east",
+  "ticker": "BKR",
+  "form": "10-Q",
+  "filed": "2026-04-24",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/1701605/000170160526000014/bkr-20260331.htm",
+  "snippet": " contributed to tighter oil and liquefied natural gas (“lng”) market balances and higher commodity prices. we believe that macroeconomic uncertainty, resulting from disruptions across key energy corridors, including the strait of hormuz, has now become a structural feature of oil and gas markets, increasing the focus on energy security and the reliability of affordable supply. as global energy demand continues to rise, these dynamics underscore the imp"
+ },
+ {
+  "theme": "recession",
+  "ticker": "MRNA",
+  "form": "10-K",
+  "filed": "2023-02-24",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/1682852/000168285223000011/mrna-20221231.htm",
+  "snippet": "resulting sanctions against russia. adverse macroeconomic conditions, and perceptions or expectations about current or future conditions, such as inflation, slowing growth, rising interest rates, rising unemployment and recession, could negatively affect our business and financial condition. additionally, global events, including war, conflict, political instability or other adverse economic conditions have and may in the future cause government"
+ },
+ {
+  "theme": "brexit",
+  "ticker": "CBRE",
+  "form": "10-Q",
+  "filed": "2020-05-07",
+  "count": 2,
+  "url": "https://www.sec.gov/Archives/edgar/data/1138118/000156459020022348/cbre-10q_20200331.htm",
+  "snippet": " business activity (see discussion in the “risk factors” section in part ii of this quarterly report). in addition, we continue to monitor developments related to the united kingdom's withdrawal from the european union (brexit) and the uncertainty of the long-term economic and trade relationship between the united kingdom and european union. the continued uncertainty has the potential to impact our businesses in the united kingdom and the res"
+ },
+ {
+  "theme": "tariffs",
+  "ticker": "WDAY",
+  "form": "10-Q",
+  "filed": "2016-12-02",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/1327811/000132781116000062/wday-10312016x10q.htm",
+  "snippet": "ulties in enforcing intellectual property and other rights; • laws, customs and business practices favoring local competitors; • restrictive governmental actions focused on cross-border trade, such as duties, quotas and tariffs; • compliance challenges related to the complexity of multiple, conflicting and changing governmental laws and regulations, including employment, tax, privacy and data protection laws and regulations; • increased financ"
+ },
+ {
+  "theme": "export_controls",
+  "ticker": "GLW",
+  "form": "10-K",
+  "filed": "2012-02-13",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/24741/000119312512056163/d262610d10k.htm",
+  "snippet": "quity companies may not achieve historical levels of liquidity. • operations outside the u.s. are subject to many complex regulatory requirements affecting international trade and investment, including antidumping laws, export controls, the foreign corrupt practices act and local laws prohibiting corrupt payments. our operations may be adversely affected by changes in the substance or enforcement of these regulatory requirements, and by actual or alle"
+ },
+ {
+  "theme": "ukraine",
+  "ticker": "GWW",
+  "form": "10-Q",
+  "filed": "2022-04-28",
+  "count": 8,
+  "url": "https://www.sec.gov/Archives/edgar/data/277135/000027713522000019/gww-20220331.htm",
+  "snippet": "iorities for 2022, see part 1, item 1: business and part ii, item 7: management's discussion and analysis of financial condition and results of operations (overview) in the company's 2021 form 10-k. russia's invasion of ukraine in february 2022, russia invaded ukraine. while grainger has limited direct exposure in russia and ukraine, the company continues to monitor any broader impact in the global economy, including with respect to inflation,"
+ },
+ {
+  "theme": "pandemic",
+  "ticker": "XYZ",
+  "form": "10-K",
+  "filed": "2020-02-26",
+  "count": 2,
+  "url": "https://www.sec.gov/Archives/edgar/data/1512673/000162828020002303/sq-20191231.htm",
+  "snippet": " experience temporary or permanent disruptions in their manufacturing operations due to equipment breakdowns, labor strikes or shortages, natural disasters, the occurrence of a contagious disease or illness, such as the coronavirus, component or material shortages, cost increases, acquisitions, insolvency, trade restrictions, changes in legal or regulatory requirements, or other similar problems. in particular, if the current coronavirus outbreak "
+ },
+ {
+  "theme": "bank_stress",
+  "ticker": "GWW",
+  "form": "10-Q",
+  "filed": "2023-04-27",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/277135/000027713523000024/gww-20230331.htm",
+  "snippet": "business, financial condition and results of operations. the company continues to monitor economic conditions in the u.s. and globally, and the impact of macroeconomic pressur es, including repercussions from the recent banking crisis, rising interest rates, fluctuating currency exchange rates, inflation and recession fears, on the company's business, customers, suppliers and other third parties. as a result of continued inflation, the company has im"
+ },
+ {
+  "theme": "debt_ceiling",
+  "ticker": "F",
+  "form": "10-Q",
+  "filed": "2011-08-05",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/37996/000003799611000004/f06302011-10q.htm",
+  "snippet": " to 3.5 percent, although we are reassessing this projection in light of the recent downward revision of u.s. first quarter 2011 gross domestic product and implications of the reduction in spending levels in recent u.s. debt ceiling legislation. on balance, we believe incoming economic indicators are consistent with continued economic expansion of the global economy for the remainder of the year, although at a weaker pace than 2010. the impacts fro"
+ },
+ {
+  "theme": "gov_shutdown",
+  "ticker": "HON",
+  "form": "10-K",
+  "filed": "2024-02-16",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384024000014/hon-20231231.htm",
+  "snippet": "mes of volatile demand. in addition, current or future global economic uncertainty, including inflation and increased interest rates, supply chain and labor disruptions, unemployment rates, banking instability, any u.s. government shutdown, any downgrades in the u.s. government's sovereign credit rating, public health crises, volatile financial markets, geopolitical instability and regional conflicts, and potential recession may affect the financial stabi"
+ },
+ {
+  "theme": "inflation",
+  "ticker": "WEC",
+  "form": "10-Q",
+  "filed": "2022-11-03",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/783325/000010781522000307/wec-20220930.htm",
+  "snippet": " 40.3 million ( 9.9 %). merc's request reflects a 10.3 % roe and a common equity component average of 53.0 %. the proposed retail natural gas rate increase is primarily driven by increased capital investments as well as inflationary pressure on operating costs. merc is seeking interim rates totaling $ 37.0 million, subject to refund, to be effective january 1, 2023. note 25— new accounting pronouncements reference rate reform in march 2020, the fasb issued "
+ },
+ {
+  "theme": "supply_chain",
+  "ticker": "FIX",
+  "form": "10-K",
+  "filed": "2022-02-23",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/1035983/000155837022001753/fix-20211231x10k.htm",
+  "snippet": "ty matters associated with covid-19; ● our inability to execute our business strategy, including with respect to certain capital investments such as acquisitions, investments and service offering expansions; ● potential supply chain disruptions and limitations on the ability of our suppliers, vendors and subcontractors to perform; ● asset impairment charges related to property and equipment, goodwill, other intangible assets, other long-lived assets and invest"
+ },
+ {
+  "theme": "middle_east",
+  "ticker": "BKR",
+  "form": "10-Q",
+  "filed": "2023-10-26",
+  "count": 3,
+  "url": "https://www.sec.gov/Archives/edgar/data/1701605/000170160523000078/bkr-20230930.htm",
+  "snippet": "year end. continued discipline from the world's largest producers and the pace of oil demand growth in the face of economic uncertainty will be important factors to monitor as we look into 2024. additionally, the recent conflict in the middle east has added another element of uncertainty across the oil and gas markets. while the conflict in the middle east has not had a material impact on our operations, a further escalation in geopolitical tensions could impact "
+ },
+ {
+  "theme": "recession",
+  "ticker": "AMP",
+  "form": "10-K",
+  "filed": "2009-03-02",
+  "count": 2,
+  "url": "https://www.sec.gov/Archives/edgar/data/820027/000104746909002121/a2190881z10-k.htm",
+  "snippet": "ives. our businesses have been and may continue to be adversely affected by the current u.s. and global capital market and credit crises, the repricing of credit risk, equity market volatility and decline, and stress or recession in the u.s. and global economies generally. over approximately the past eighteen months, difficulties in the mortgage and broader capital markets in the united states and elsewhere, coupled with the repricing of credit "
+ },
+ {
+  "theme": "brexit",
+  "ticker": "KMB",
+  "form": "10-K",
+  "filed": "2018-02-08",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/55785/000005578518000014/kmb_2017xformx10k.htm",
+  "snippet": "l instability, expropriation, new or revised legal or regulatory constraints, difficulties in enforcing contractual and intellectual property rights, and potentially adverse tax consequences, including consequences from brexit, could adversely affect our financial results. • increases in dollar-based input costs for operations outside the u.s. due to weaker foreign exchange rates versus the u.s. dollar. there can be no assurance that we will "
+ },
+ {
+  "theme": "tariffs",
+  "ticker": "MRNA",
+  "form": "10-Q",
+  "filed": "2020-08-06",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/1682852/000168285220000017/mrna-20200630.htm",
+  "snippet": "ents such as export administration regulations promulgated by the u.s. department of commerce and fines, penalties, or suspension or revocation of export privileges, the imposition of government controls, and changes in tariffs; • the effects of applicable foreign tax structures and potentially adverse tax consequences; and 99 table of contents • significant adverse changes in foreign currency exchange rates. in addition to fda and related reg"
+ },
+ {
+  "theme": "export_controls",
+  "ticker": "F",
+  "form": "10-K",
+  "filed": "2023-02-03",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/37996/000003799623000012/f-20221231.htm",
+  "snippet": "operations and have a substantial adverse effect on our financial condition or results of operations. further, the u.s. government, other governments, and international organizations could impose additional sanctions or export controls that could restrict us from doing business directly or indirectly in or with certain countries or parties, which could include affiliates. industry sales volume can be volatile and could decline if there is a financial "
+ },
+ {
+  "theme": "ukraine",
+  "ticker": "KEYS",
+  "form": "10-Q",
+  "filed": "2022-03-01",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/1601046/000160104622000011/keys-20220131.htm",
+  "snippet": "siness results. we are a global company with international operations, and we sell our products and solutions in countries throughout the world. recent escalation in regional conflicts, including the russian invasion of ukraine and increasing tensions between china and taiwan, could result in economic sanctions that could limit or prohibit our ability to transfer certain technologies, to sell our products and solutions, and could result in clo"
+ },
+ {
+  "theme": "pandemic",
+  "ticker": "PEG",
+  "form": "10-Q",
+  "filed": "2020-05-05",
+  "count": 92,
+  "url": "https://www.sec.gov/Archives/edgar/data/788784/000078878420000010/pseg-3312020q110q.htm",
+  "snippet": "nability to successfully develop, obtain regulatory approval for, or construct generation, transmission and distribution projects; • any equipment failures, accidents, severe weather events or other incidents, including pandemics such as the ongoing coronavirus pandemic, that may impact our ability to provide safe and reliable service to our customers; • our inability to exercise control over the operations of generation facilities in which we d"
+ },
+ {
+  "theme": "bank_stress",
+  "ticker": "ONC",
+  "form": "10-Q",
+  "filed": "2023-05-04",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/1651308/000165130823000068/bgne-20230331.htm",
+  "snippet": "e future lead to market- table of contents wide liquidity problems. for example, in march 2023, silvergate bank, la jolla, california, announced its decision to voluntarily liquidate its assets and wind down operations, silicon valley bank, santa clara, california (“svb”), was closed by the california department of financial protection and innovation, and signature bank, new york, new york, was closed by the new york state department of financial services"
+ },
+ {
+  "theme": "debt_ceiling",
+  "ticker": "BSX",
+  "form": "10-Q",
+  "filed": "2013-11-05",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/885725/000088572513000045/q32013form10q.htm",
+  "snippet": "ucts; • our ability to retain and attract key personnel, including in our cardiology and crm sales force and other key cardiology and crm personnel; • the impact of u.s. government sequestration, failure to increase the debt ceiling and/or future government shutdowns; • the impact of enhanced requirements to obtain regulatory approval in the united states and around the world, including the associated timing and cost of product approval; and • the "
+ },
+ {
+  "theme": "gov_shutdown",
+  "ticker": "ARES",
+  "form": "10-K",
+  "filed": "2026-02-25",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/1176948/000162828026011413/ares-20251231.htm",
+  "snippet": "in china and emerging markets, growing debt loads for certain countries, uncertainty about the consequences of the u.s. and other governments withdrawing monetary stimulus measures, government agency closures, prolonged government shutdowns and speculation about a possible recession all highlight the fact that economic conditions remain unpredictable and volatile. u.s. debt ceiling and budget deficit concerns have increased the possibility of additional cr"
+ },
+ {
+  "theme": "inflation",
+  "ticker": "DVN",
+  "form": "10-K",
+  "filed": "2023-02-15",
+  "count": 4,
+  "url": "https://www.sec.gov/Archives/edgar/data/1090012/000095017023002852/dvn-20221231.htm",
+  "snippet": "s; • stockholder activism or activities by non-governmental organizations to restrict the exploration and production of oil and natural gas in order to reduce ghg emissions; • the overall economic environment, including inflationary pressures and rising interest rates; • changes in trade relations and policies, such as restrictions on oil, gas and ngl exports by the u.s. or economic sanctions, including embargoes, on russia or other producing countries, as w"
+ },
+ {
+  "theme": "supply_chain",
+  "ticker": "OKE",
+  "form": "10-Q",
+  "filed": "2020-07-29",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/1039684/000103968420000057/oke-2020630x10q.htm",
+  "snippet": "ng to the covid-19 pandemic and efforts to mitigate the spread of the virus, including logistical challenges, protecting the health and well-being of our employees, remote work arrangements, performance of contracts and supply chain disruptions; • the impact of potential impairment charges; and • the risk factors listed in the reports we have filed and may file with the sec, which are incorporated by reference. these factors are not necessarily all of the impo"
+ },
+ {
+  "theme": "middle_east",
+  "ticker": "BSX",
+  "form": "10-K",
+  "filed": "2025-02-18",
+  "count": 4,
+  "url": "https://www.sec.gov/Archives/edgar/data/885725/000088572525000011/bsx-20241231.htm",
+  "snippet": ", other breach or other malicious actors that may have a material adverse effect on our business, reputation or results of operations including increased risks as an indirect result of the ongoing russia/ukraine war and conflicts in the middle east. innovation and certain growth initiatives • the timing, size and nature of our strategic growth initiatives and market opportunities, including with respect to our internal research and development platforms and extern"
+ },
+ {
+  "theme": "recession",
+  "ticker": "CMI",
+  "form": "10-Q",
+  "filed": "2020-04-28",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/26172/000002617220000019/cmi-20200329.htm",
+  "snippet": ". the recovery in the china market just began and the rate of improvement, and whether such improvement will continue, is unclear at this time. if any or all of these major markets were to endure a sustained slowdown or recession due to the impacts of the covid-19 pandemic, other public health crises, epidemics or pandemics or otherwise decline, it could have a material adverse effect on our results of operations, financial condition and cash fl"
+ },
+ {
+  "theme": "brexit",
+  "ticker": "IQV",
+  "form": "10-K",
+  "filed": "2018-02-16",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/1478242/000156459018002340/iqv-10k_20171231.htm",
+  "snippet": "ifficulty in managing foreign operations, as well as significant consequences to us if those laws are violated; • regulatory changes and economic conditions leading up to and following the uk's likely exit from the eu (“brexit”), including uncertainties as to its effect on trade laws, tariffs, instability and volatility in the global financial and currency markets, conflicting or redundant regulatory regimes in europe, such as the european me"
+ },
+ {
+  "theme": "tariffs",
+  "ticker": "COR",
+  "form": "10-K",
+  "filed": "2018-11-20",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/1140859/000114085918000053/a10-kx9302018.htm",
+  "snippet": "ments, including inflation, recession, currency volatility, and competition. changes or uncertainty in u.s. or foreign policy, including any changes or uncertainty with respect to u.s. or international trade policies or tariffs, also can disrupt our global operations, as well as our customers and suppliers, in a particular location and may require us to spend more money to source certain products or materials that we purchase. any of these fac"
+ },
+ {
+  "theme": "export_controls",
+  "ticker": "MSCI",
+  "form": "10-K",
+  "filed": "2026-02-06",
+  "count": 2,
+  "url": "https://www.sec.gov/Archives/edgar/data/1408198/000140819826000011/msci-20251231.htm",
+  "snippet": "ge controls, customs duties, tariffs, retaliatory trade measures, sanctions compliance, tax penalties, levies or assessments, legal uncertainty, regulatory intervention and other restrictive governmental actions such as export restrictions, requirements favoring local competitors, limits on foreign ownership or investment, limits on the use of foreign technology, requirements applicable to particular types of data services and processing, data localizatio"
+ },
+ {
+  "theme": "ukraine",
+  "ticker": "RSG",
+  "form": "10-K",
+  "filed": "2023-02-23",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/1060391/000106039123000008/rsg-20221231.htm",
+  "snippet": "cluding changes in governmental monetary policies, consumer confidence, slowing economic growth, inflation, pandemics, supply chain issues and interest ra tes. in 2022, for example, the covid-19 pandemic, inflation, the ukraine-russia conflict, united states -china relations, monetary policy changes, and the resulting increases in interest rates have negatively impacted the economy, disrupted supply chains and created significant volatility an"
+ },
+ {
+  "theme": "pandemic",
+  "ticker": "CAH",
+  "form": "10-Q",
+  "filed": "2007-05-08",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/721371/000119312507106054/d10q.htm",
+  "snippet": "rowth in the canadian medical supply distribution business of approximately $8.7 million and $31.9 million, respectively, during the three and nine months ended march 31, 2007 based on expanding customer bases, one-time pandemic orders and the impact of favorable foreign exchange rates. clinical technologies and services. this segment's revenue increased approximately $71.8 million or 12% and $149.5 million or 8%, respectively, during the three"
+ },
+ {
+  "theme": "bank_stress",
+  "ticker": "LITE",
+  "form": "10-Q",
+  "filed": "2023-05-09",
+  "count": 2,
+  "url": "https://www.sec.gov/Archives/edgar/data/1633978/000162828023016653/lite-20230401.htm",
+  "snippet": "ervices sector, the covid-19 pandemic, global supply chain constraints, inflation, and a dynamic demand environment. additionally, instability in the global credit markets, the impact of uncertainty regarding inflation, banking instability, capital expenditure reductions, unemployment, decline in stock markets, the instability in the geopolitical environment in many parts of the world (including as a result of the on-going russia-ukraine war, and china-ta"
+ },
+ {
+  "theme": "debt_ceiling",
+  "ticker": "KKR",
+  "form": "10-Q",
+  "filed": "2012-11-02",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/1404912/000110465912073758/a12-19835_110q.htm",
+  "snippet": "variety of united states tax rates are scheduled to increase simultaneously with automatic reductions in united states federal government spending and by some estimates the united states federal government may reach its statutory debt limit in early 2013. a severe tightening of fiscal policy and the uncertainty about the resolution of these fiscal issues may further slow u.s. economic growth and adversely impact the global economy. in light of the weakness"
+ },
+ {
+  "theme": "gov_shutdown",
+  "ticker": "DHI",
+  "form": "10-K",
+  "filed": "2013-11-26",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/882184/000088218413000084/a2013930-10k.htm",
+  "snippet": "al markets and caused volatility in interest rates, which has impacted business and consumer confidence. federal government actions related to economic stimulus, taxation and spending levels, borrowing limits, potential government shutdowns, the implementation of federal healthcare legislation and the related political debates, conflicts and compromises associated with such actions may negatively impact the financial markets and consumer confidence and spe"
+ },
+ {
+  "theme": "inflation",
+  "ticker": "EOG",
+  "form": "10-K",
+  "filed": "2022-02-24",
+  "count": 2,
+  "url": "https://www.sec.gov/Archives/edgar/data/821189/000082118922000017/eog-20211231.htm",
+  "snippet": "agle ford oil play, rocky mountain area and dorado gas play where it generates its highest rates-of-return. to further enhance the economics of these plays, eog expects to continue to improve well performance and offset inflationary pressure through efficiency gains and by locking in certain service costs for drilling and completion activities. in addition, eog expects to spend a portion of its anticipated 2022 capital expenditures on leasing acreage, evalu"
+ },
+ {
+  "theme": "supply_chain",
+  "ticker": "NXPI",
+  "form": "10-K",
+  "filed": "2022-02-24",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/1413447/000141344722000008/nxpi-20211231.htm",
+  "snippet": "is on looking after our customers and ensuring we ship as much product to them as possible. while we are encouraged by the rapid rebound in demand, we are still challenged by the impact of the global pandemic, including supply chain constraints and covid outbreaks, and resulting government responses, in areas in which we operate. we are still of the view that the best course of action is to continue to focus on enabling our customers' success while simultaneou"
+ },
+ {
+  "theme": "middle_east",
+  "ticker": "SLB",
+  "form": "10-Q",
+  "filed": "2026-04-29",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/87347/000119312526190101/slb-20260331.htm",
+  "snippet": "untries in response to customer actions to safeguard personnel and facilities. slb entered 2026 anticipating that global liquid supply and demand would gradually rebalance throughout the year and into 2027. however, the conflict in the middle east has accelerated this rebalancing while exposing critical vulnerabilities in the global energy supply chain. slb expects postconflict liquid commodity prices to remain above preconflict levels. this reflects the near-ter"
+ },
+ {
+  "theme": "recession",
+  "ticker": "ADSK",
+  "form": "10-K",
+  "filed": "2013-03-18",
+  "count": 1,
+  "url": "https://www.sec.gov/Archives/edgar/data/769397/000076939713000007/adsk-0131201310xk.htm",
+  "snippet": " operating results may be harmed. in taking any future restructuring actions, we may incur additional costs that negatively impact our operating margins. additionally, a prolonged and slow economic recovery or a renewed recession in u.s. or foreign markets could also lead to additional restructuring actions and associated costs. we have taken actions to reduce our cost structure to more closely align our costs with our revenue levels. in taking "
+ },
+ {
+  "theme": "brexit",
+  "ticker": "ECL",
+  "form": "10-Q",
+  "filed": "2016-08-04",
+  "count": 7,
+  "url": "https://www.sec.gov/Archives/edgar/data/31462/000155837016007312/ecl-20160630x10q.htm",
+  "snippet": "nited states. our international operations subject us to changes in economic conditions and foreign currency exchange rates as well as political uncertainty in some countries which could impact future operating results. brexit referendum the june 23, 2016 referendum by british voters to exit the european union (“brexit”) resulted in a sharp decline in the value of the british pound, as compared to the u.s. dollar and other currencies. brexit "
+ }
+]

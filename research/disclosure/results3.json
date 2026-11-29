@@ -1,0 +1,367 @@
+{
+ "computed": "2026-11-29T08:44Z",
+ "plan": "research/disclosure/preregistration3.json",
+ "data": {
+  "companies": 150,
+  "filings": 10729,
+  "eligible_filings": 10066,
+  "quarters_with_30_companies": 79,
+  "first_quarter": "2007Q2"
+ },
+ "V1c_known_events": {
+  "passed_pairs": 16,
+  "needed": 13,
+  "pass": true,
+  "pairs": [
+   {
+    "theme": "recession",
+    "window": [
+     "2008-10-01",
+     "2009-03-31"
+    ],
+    "peak_quarter": "2009Q1",
+    "peak_share": 0.2385,
+    "p90": 0.0561,
+    "median": 0.0,
+    "rank_from_top": 1,
+    "quarters": 79,
+    "pass": true
+   },
+   {
+    "theme": "debt_ceiling",
+    "window": [
+     "2011-07-15",
+     "2011-11-30"
+    ],
+    "peak_quarter": "2011Q3",
+    "peak_share": 0.0901,
+    "p90": 0.0143,
+    "median": 0.0,
+    "rank_from_top": 2,
+    "quarters": 79,
+    "pass": true
+   },
+   {
+    "theme": "gov_shutdown",
+    "window": [
+     "2013-10-01",
+     "2014-02-28"
+    ],
+    "peak_quarter": "2013Q4",
+    "peak_share": 0.1282,
+    "p90": 0.0098,
+    "median": 0.0,
+    "rank_from_top": 1,
+    "quarters": 79,
+    "pass": true
+   },
+   {
+    "theme": "brexit",
+    "window": [
+     "2016-06-24",
+     "2016-10-31"
+    ],
+    "peak_quarter": "2016Q3",
+    "peak_share": 0.208,
+    "p90": 0.0158,
+    "median": 0.0,
+    "rank_from_top": 1,
+    "quarters": 79,
+    "pass": true
+   },
+   {
+    "theme": "tariffs",
+    "window": [
+     "2018-03-01",
+     "2018-09-30"
+    ],
+    "peak_quarter": "2018Q2",
+    "peak_share": 0.0615,
+    "p90": 0.0286,
+    "median": 0.0,
+    "rank_from_top": 4,
+    "quarters": 79,
+    "pass": true
+   },
+   {
+    "theme": "gov_shutdown",
+    "window": [
+     "2019-01-01",
+     "2019-04-30"
+    ],
+    "peak_quarter": "2019Q1",
+    "peak_share": 0.0916,
+    "p90": 0.0098,
+    "median": 0.0,
+    "rank_from_top": 3,
+    "quarters": 79,
+    "pass": true
+   },
+   {
+    "theme": "pandemic",
+    "window": [
+     "2020-02-01",
+     "2020-06-30"
+    ],
+    "peak_quarter": "2020Q1",
+    "peak_share": 0.4296,
+    "p90": 0.0098,
+    "median": 0.0,
+    "rank_from_top": 1,
+    "quarters": 79,
+    "pass": true
+   },
+   {
+    "theme": "supply_chain",
+    "window": [
+     "2021-04-01",
+     "2021-11-30"
+    ],
+    "peak_quarter": "2021Q4",
+    "peak_share": 0.1399,
+    "p90": 0.0285,
+    "median": 0.0,
+    "rank_from_top": 2,
+    "quarters": 79,
+    "pass": true
+   },
+   {
+    "theme": "inflation",
+    "window": [
+     "2021-07-01",
+     "2022-03-31"
+    ],
+    "peak_quarter": "2022Q1",
+    "peak_share": 0.1888,
+    "p90": 0.0225,
+    "median": 0.0069,
+    "rank_from_top": 1,
+    "quarters": 79,
+    "pass": true
+   },
+   {
+    "theme": "ukraine",
+    "window": [
+     "2022-02-24",
+     "2022-06-30"
+    ],
+    "peak_quarter": "2022Q2",
+    "peak_share": 0.5211,
+    "p90": 0.0102,
+    "median": 0.0,
+    "rank_from_top": 1,
+    "quarters": 79,
+    "pass": true
+   },
+   {
+    "theme": "export_controls",
+    "window": [
+     "2022-10-07",
+     "2023-02-28"
+    ],
+    "peak_quarter": "2023Q1",
+    "peak_share": 0.0345,
+    "p90": 0.0174,
+    "median": 0.0,
+    "rank_from_top": 1,
+    "quarters": 79,
+    "pass": true
+   },
+   {
+    "theme": "bank_stress",
+    "window": [
+     "2023-03-10",
+     "2023-06-30"
+    ],
+    "peak_quarter": "2023Q2",
+    "peak_share": 0.1608,
+    "p90": 0.0074,
+    "median": 0.0,
+    "rank_from_top": 1,
+    "quarters": 79,
+    "pass": true
+   },
+   {
+    "theme": "debt_ceiling",
+    "window": [
+     "2023-05-01",
+     "2023-08-31"
+    ],
+    "peak_quarter": "2023Q2",
+    "peak_share": 0.021,
+    "p90": 0.0143,
+    "median": 0.0,
+    "rank_from_top": 5,
+    "quarters": 79,
+    "pass": true
+   },
+   {
+    "theme": "middle_east",
+    "window": [
+     "2023-10-07",
+     "2024-02-29"
+    ],
+    "peak_quarter": "2024Q1",
+    "peak_share": 0.162,
+    "p90": 0.0136,
+    "median": 0.0,
+    "rank_from_top": 1,
+    "quarters": 79,
+    "pass": true
+   },
+   {
+    "theme": "tariffs",
+    "window": [
+     "2025-02-01",
+     "2025-06-30"
+    ],
+    "peak_quarter": "2025Q1",
+    "peak_share": 0.131,
+    "p90": 0.0286,
+    "median": 0.0,
+    "rank_from_top": 2,
+    "quarters": 79,
+    "pass": true
+   },
+   {
+    "theme": "gov_shutdown",
+    "window": [
+     "2025-10-01",
+     "2026-02-28"
+    ],
+    "peak_quarter": "2025Q4",
+    "peak_share": 0.1208,
+    "p90": 0.0098,
+    "median": 0.0,
+    "rank_from_top": 2,
+    "quarters": 79,
+    "pass": true
+   }
+  ]
+ },
+ "V3c_reading_check": "not read yet",
+ "P1c_persistence": {
+  "new_events_with_a_next_filing": 1218,
+  "still_there": 1021,
+  "share": 0.8383,
+  "per_theme": {
+   "tariffs": [
+    101,
+    116
+   ],
+   "export_controls": [
+    49,
+    51
+   ],
+   "ukraine": [
+    127,
+    143
+   ],
+   "pandemic": [
+    130,
+    131
+   ],
+   "bank_stress": [
+    27,
+    37
+   ],
+   "debt_ceiling": [
+    29,
+    54
+   ],
+   "gov_shutdown": [
+    44,
+    75
+   ],
+   "inflation": [
+    127,
+    146
+   ],
+   "supply_chain": [
+    122,
+    137
+   ],
+   "middle_east": [
+    63,
+    76
+   ],
+   "recession": [
+    138,
+    172
+   ],
+   "brexit": [
+    64,
+    80
+   ]
+  },
+  "pass": true
+ },
+ "reported_flag_rate": {
+  "median_company_flags_per_year": 0.6364,
+  "mean": 0.644,
+  "p10": 0.2727,
+  "p90": 1.0,
+  "latest_filing_with_a_flag": [
+   7,
+   150
+  ]
+ },
+ "latest_filing_flags": [
+  {
+   "ticker": "BDX",
+   "form": "10-K",
+   "filed": "2026-11-24",
+   "new": [
+    "middle_east"
+   ]
+  },
+  {
+   "ticker": "DHI",
+   "form": "10-K",
+   "filed": "2026-11-18",
+   "new": [
+    "gov_shutdown"
+   ]
+  },
+  {
+   "ticker": "BAM",
+   "form": "10-Q",
+   "filed": "2026-11-09",
+   "new": [
+    "middle_east"
+   ]
+  },
+  {
+   "ticker": "AME",
+   "form": "10-Q",
+   "filed": "2026-11-03",
+   "new": [
+    "inflation"
+   ]
+  },
+  {
+   "ticker": "RKT",
+   "form": "10-Q",
+   "filed": "2026-10-30",
+   "new": [
+    "inflation"
+   ]
+  },
+  {
+   "ticker": "WEC",
+   "form": "10-Q",
+   "filed": "2026-10-30",
+   "new": [
+    "export_controls"
+   ]
+  },
+  {
+   "ticker": "NSC",
+   "form": "10-Q",
+   "filed": "2026-10-22",
+   "new": [
+    "inflation"
+   ]
+  }
+ ]
+}
