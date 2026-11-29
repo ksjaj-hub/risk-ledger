@@ -76,6 +76,11 @@ The AAII and Baker-Wurgler files and the three rank series made from them are no
 
 Nothing we built ourselves passed: market-structure measures, SEC filing counts, central-bank text, filing tone.
 
+## Decision (2026-11-30)
+
+The owner chose to keep this as a research record only: the passing candidate is neither shown on the page nor
+recorded going forward. `shadow.csv` holds the single reading taken on 2026-11-29 and is not continued.
+
 ## Limits
 
 - A short record has little power: a true signal that begins after 2000 fails most of the time.
