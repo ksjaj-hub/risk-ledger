@@ -1,0 +1,739 @@
+{
+ "written": "2026-11-30, before any candidate was computed.",
+ "new_candidates": [
+  {
+   "id": "S1",
+   "family": "structure",
+   "name": "big_lead_126",
+   "higher_means_riskier": "126-day cumulative return of the largest 30% of stocks minus the smallest 30% (value-weighted)",
+   "source": "Ken French data library, daily Portfolios_Formed_on_ME",
+   "basis": "Practitioner idea of narrowing leadership; same family as market breadth, the one lead of v4 round 5. No peer-reviewed test known to us.",
+   "clock": "fast",
+   "history_from": "1926"
+  },
+  {
+   "id": "S2",
+   "family": "structure",
+   "name": "momentum_unwind_21",
+   "higher_means_riskier": "Minus the 21-day cumulative return of the momentum factor",
+   "source": "Ken French data library, daily F-F_Momentum_Factor",
+   "basis": "Daniel and Moskowitz 2016 (JFE) show momentum crashes cluster in stressed markets; use as a warning is our reading, not theirs.",
+   "clock": "fast",
+   "history_from": "1926"
+  },
+  {
+   "id": "S5",
+   "family": "structure",
+   "name": "growth_frenzy_252",
+   "higher_means_riskier": "Minus the 252-day cumulative return of HML",
+   "source": "Ken French data library, daily F-F_Research_Data_Factors",
+   "basis": "Cohen, Polk, Vuolteenaho 2003 (JF) on the value spread; as a market warning it is practitioner lore (1999, 2021).",
+   "clock": "fast",
+   "history_from": "1926"
+  },
+  {
+   "id": "S6",
+   "family": "structure",
+   "name": "junk_rally_126",
+   "higher_means_riskier": "Minus the 126-day cumulative return of RMW (unprofitable firms leading)",
+   "source": "Ken French data library, daily 5 Factors",
+   "basis": "Asness, Frazzini, Pedersen 2019 (quality minus junk): junk does worst in crashes; a junk rally as a warning is our reading.",
+   "clock": "fast",
+   "history_from": "1963"
+  },
+  {
+   "id": "S7",
+   "family": "structure",
+   "name": "highs_and_lows_together",
+   "higher_means_riskier": "Among 49 industries: the smaller of (share that set a 252-day high in the last 21 days, share that set a 252-day low in the last 21 days)",
+   "source": "Ken French data library, daily 49 industries",
+   "basis": "Practitioner lore (split market). No peer-reviewed basis known to us.",
+   "clock": "fast",
+   "history_from": "1927"
+  },
+  {
+   "id": "S8",
+   "family": "structure",
+   "name": "turbulence_21",
+   "higher_means_riskier": "21-day mean of the Mahalanobis distance of the day's returns of six size-value portfolios from their previous 252 days",
+   "source": "Ken French data library, daily 6_Portfolios_2x3",
+   "basis": "Kritzman and Li 2010 (FAJ), financial turbulence.",
+   "clock": "fast",
+   "history_from": "1927"
+  },
+  {
+   "id": "S9",
+   "family": "structure",
+   "name": "runup_breadth_504",
+   "higher_means_riskier": "Share of 49 industries whose 504-day cumulative return is 100% or more",
+   "source": "Ken French data library, daily 49 industries",
+   "basis": "Greenwood, Shleifer, You 2019 (JFE), Bubbles for Fama: sharp industry run-ups raise crash probability.",
+   "clock": "slow",
+   "history_from": "1928"
+  },
+  {
+   "id": "S11",
+   "family": "structure",
+   "name": "financials_lag_126",
+   "higher_means_riskier": "Minus (126-day return of the average of Banks, Insurance, Trading industries minus the market)",
+   "source": "Ken French data library, daily 49 industries",
+   "basis": "Baron, Verner, Xiong 2021 (QJE): bank equity declines come before the damage.",
+   "clock": "fast",
+   "history_from": "1926"
+  },
+  {
+   "id": "S12",
+   "family": "structure",
+   "name": "defensives_lead_63",
+   "higher_means_riskier": "63-day return of the average of Utilities, Food, Drugs minus the market",
+   "source": "Ken French data library, daily 49 industries",
+   "basis": "Practitioner lore (rotation into defensives). No peer-reviewed basis known to us.",
+   "clock": "fast",
+   "history_from": "1926"
+  },
+  {
+   "id": "S13",
+   "family": "structure",
+   "name": "transports_lag_126",
+   "higher_means_riskier": "Minus (126-day return of Transportation minus the market)",
+   "source": "Ken French data library, daily 49 industries",
+   "basis": "Dow theory; Brown, Goetzmann, Kumar 1998 (JF) found timing value in Hamilton's calls.",
+   "clock": "fast",
+   "history_from": "1926"
+  },
+  {
+   "id": "S14",
+   "family": "structure",
+   "name": "reversal_profit_21",
+   "higher_means_riskier": "21-day sum of the short-term reversal factor",
+   "source": "Ken French data library, daily F-F_ST_Reversal_Factor",
+   "basis": "Nagel 2012 (RFS), Evaporating liquidity: reversal profits measure the price of liquidity.",
+   "clock": "fast",
+   "history_from": "1926"
+  },
+  {
+   "id": "S3",
+   "family": "structure",
+   "name": "high_beta_chased_12m",
+   "higher_means_riskier": "12-month return of the highest-beta fifth minus the lowest-beta fifth",
+   "source": "Ken French data library, monthly, Portfolios_Formed_on_BETA",
+   "basis": "Frazzini and Pedersen 2014 (JFE) on beta and funding; as a froth gauge it is our reading.",
+   "clock": "slow",
+   "history_from": "1963"
+  },
+  {
+   "id": "M3",
+   "family": "cross-asset",
+   "name": "stocks_bonds_fall_together_63",
+   "higher_means_riskier": "63-day correlation between the market's daily return and minus the daily change in the 10-year Treasury yield",
+   "source": "French market; FRED DGS10",
+   "basis": "Campbell, Pflueger, Viceira 2020 (JPE) on regimes of stock-bond comovement.",
+   "clock": "fast",
+   "history_from": "1962"
+  },
+  {
+   "id": "M9",
+   "family": "cross-asset",
+   "name": "semis_lag_63",
+   "higher_means_riskier": "Minus (63-day return of the PHLX Semiconductor index minus the S&P 500)",
+   "source": "Yahoo ^SOX, ^GSPC",
+   "basis": "Practitioner lore. No peer-reviewed basis known to us.",
+   "clock": "fast",
+   "history_from": "1994"
+  },
+  {
+   "id": "M1",
+   "family": "cross-asset",
+   "name": "copper_gold_falls_63",
+   "higher_means_riskier": "Minus the 63-day change of log(copper/gold) futures",
+   "source": "Yahoo HG=F, GC=F",
+   "basis": "Practitioner lore. No peer-reviewed basis known to us.",
+   "clock": "fast",
+   "history_from": "2000"
+  },
+  {
+   "id": "O3",
+   "family": "options",
+   "name": "insurance_cheap_vs_realized",
+   "higher_means_riskier": "Minus (VIX squared minus annualized 21-day realized variance)",
+   "source": "FRED VIXCLS; French market",
+   "basis": "Bollerslev, Tauchen, Zhou 2009 (RFS): a low variance risk premium comes before low returns.",
+   "clock": "fast",
+   "history_from": "1990"
+  },
+  {
+   "id": "O4",
+   "family": "options",
+   "name": "vvix",
+   "higher_means_riskier": "VVIX level",
+   "source": "Cboe VVIX_History.csv",
+   "basis": "Park 2015 (J. Futures Markets), volatility of volatility and tail risk.",
+   "clock": "fast",
+   "history_from": "2006"
+  },
+  {
+   "id": "O6",
+   "family": "options",
+   "name": "implied_correlation_low",
+   "higher_means_riskier": "Minus the Cboe 3-month implied correlation index",
+   "source": "Cboe COR3M_History.csv",
+   "basis": "Driessen, Maenhout, Vilkov 2009 (JF) on correlation risk; low implied correlation as complacency is practitioner lore.",
+   "clock": "fast",
+   "history_from": "2006"
+  },
+  {
+   "id": "O7",
+   "family": "options",
+   "name": "nasdaq_vol_over_sp_vol",
+   "higher_means_riskier": "VXN divided by VIX",
+   "source": "FRED VXNCLS, VIXCLS",
+   "basis": "Practitioner lore. No peer-reviewed basis known to us.",
+   "clock": "fast",
+   "history_from": "2001"
+  },
+  {
+   "id": "O8",
+   "family": "options",
+   "name": "bond_volatility",
+   "higher_means_riskier": "MOVE index level",
+   "source": "Yahoo ^MOVE",
+   "basis": "Practitioner lore (bond volatility leads). No peer-reviewed basis known to us.",
+   "clock": "fast",
+   "history_from": "2002"
+  },
+  {
+   "id": "C3",
+   "family": "credit",
+   "name": "commercial_paper_spread",
+   "higher_means_riskier": "3-month commercial paper rate minus the federal funds rate",
+   "source": "FRED CPFF",
+   "basis": "Standard funding-stress gauge (a component of several official indexes).",
+   "clock": "fast",
+   "history_from": "1997"
+  },
+  {
+   "id": "C5a",
+   "family": "credit",
+   "name": "ofr_funding",
+   "higher_means_riskier": "OFR FSI, funding contribution",
+   "source": "OFR fsi.csv",
+   "basis": "Monin 2017 (OFR WP 17-04).",
+   "clock": "fast",
+   "history_from": "2000"
+  },
+  {
+   "id": "C5b",
+   "family": "credit",
+   "name": "ofr_other_advanced",
+   "higher_means_riskier": "OFR FSI, other advanced economies contribution",
+   "source": "OFR fsi.csv",
+   "basis": "Monin 2017; stress abroad as a lead is our reading.",
+   "clock": "fast",
+   "history_from": "2000"
+  },
+  {
+   "id": "C5c",
+   "family": "credit",
+   "name": "ofr_emerging",
+   "higher_means_riskier": "OFR FSI, emerging markets contribution",
+   "source": "OFR fsi.csv",
+   "basis": "Monin 2017; stress abroad as a lead is our reading.",
+   "clock": "fast",
+   "history_from": "2000"
+  },
+  {
+   "id": "C6a",
+   "family": "credit",
+   "name": "nfci_leverage",
+   "higher_means_riskier": "Chicago Fed NFCI leverage subindex",
+   "source": "FRED NFCILEVERAGE (weekly, 5-day lag)",
+   "basis": "Brave and Butters 2012; Adrian and Shin 2010 on leverage.",
+   "clock": "fast",
+   "history_from": "1971",
+   "notes": "Re-estimated every week: today's values flatter it. A pass needs a vintage check before any use."
+  },
+  {
+   "id": "C6b",
+   "family": "credit",
+   "name": "nfci_credit",
+   "higher_means_riskier": "Chicago Fed NFCI credit subindex",
+   "source": "FRED NFCICREDIT (weekly, 5-day lag)",
+   "basis": "Brave and Butters 2012.",
+   "clock": "fast",
+   "history_from": "1971",
+   "notes": "Re-estimated every week: today's values flatter it. A pass needs a vintage check before any use."
+  },
+  {
+   "id": "C9",
+   "family": "credit",
+   "name": "bank_credit_growth_52w",
+   "higher_means_riskier": "52-week growth of bank credit",
+   "source": "FRED TOTBKCR",
+   "basis": "Schularick and Taylor 2012 (AER); Baron and Xiong 2017 (QJE): credit expansion and neglected crash risk.",
+   "clock": "slow",
+   "history_from": "1974"
+  },
+  {
+   "id": "C10",
+   "family": "credit",
+   "name": "credit_gap_us",
+   "higher_means_riskier": "Credit to the private non-financial sector as a share of GDP minus its one-sided trend (Hodrick-Prescott, lambda 400,000, recomputed each quarter on the data up to that quarter), United States, usable two quarters after the quarter ends",
+   "source": "FRED QUSPAM770A (BIS data); the gap is computed here so that each quarter only uses its own past",
+   "basis": "Drehmann, Borio, Tsatsaronis 2011; Basel III guide.",
+   "clock": "slow",
+   "history_from": "1960"
+  },
+  {
+   "id": "C11",
+   "family": "credit",
+   "name": "debt_service_us",
+   "higher_means_riskier": "BIS debt service ratio, private non-financial sector, United States, two-quarter lag",
+   "source": "BIS WS_DSR",
+   "basis": "Drehmann and Juselius 2012 (BIS QR).",
+   "clock": "slow",
+   "history_from": "1999"
+  },
+  {
+   "id": "C12a",
+   "family": "credit",
+   "name": "red_zone_business",
+   "higher_means_riskier": "The smaller of two ranks: 3-year change in non-financial corporate credit to GDP, and 3-year growth of the stock market",
+   "source": "FRED QUSNAM770A; French market",
+   "basis": "Greenwood, Hanson, Shleifer, Sorensen 2022 (JF), Predictable financial crises.",
+   "clock": "slow",
+   "history_from": "1955"
+  },
+  {
+   "id": "C12b",
+   "family": "credit",
+   "name": "red_zone_household",
+   "higher_means_riskier": "The smaller of two ranks: 3-year change in household credit to GDP, and 3-year growth of real house prices",
+   "source": "FRED QUSHAM770A, QUSR628BIS",
+   "basis": "Greenwood, Hanson, Shleifer, Sorensen 2022 (JF).",
+   "clock": "slow",
+   "history_from": "1975"
+  },
+  {
+   "id": "P1",
+   "family": "positioning",
+   "name": "speculators_long_sp500",
+   "higher_means_riskier": "Non-commercial net long position in S&P 500 futures (large contract counted as five e-minis) as a share of open interest, usable four trading days after the as-of date",
+   "source": "CFTC legacy COT files",
+   "basis": "Wang 2003 (J. Futures Markets) on trader-type sentiment; crowded long as a warning is the contrarian reading.",
+   "clock": "fast",
+   "history_from": "1992"
+  },
+  {
+   "id": "P2",
+   "family": "positioning",
+   "name": "speculators_short_vix",
+   "higher_means_riskier": "Minus the non-commercial net position in VIX futures as a share of open interest (4-day lag)",
+   "source": "CFTC legacy COT files",
+   "basis": "Practitioner lore (crowded short volatility, February 2018).",
+   "clock": "fast",
+   "history_from": "2006"
+  },
+  {
+   "id": "P4",
+   "family": "positioning",
+   "name": "naaim_exposure",
+   "higher_means_riskier": "NAAIM exposure index",
+   "source": "naaim.org",
+   "basis": "Practitioner survey; contrarian reading. No peer-reviewed basis known to us.",
+   "clock": "fast",
+   "history_from": "2006",
+   "notes": "Only if the file can be fetched by script."
+  },
+  {
+   "id": "P5",
+   "family": "sentiment",
+   "name": "consumer_sentiment_high",
+   "higher_means_riskier": "University of Michigan consumer sentiment, one-month lag",
+   "source": "FRED UMCSENT",
+   "basis": "Fisher and Statman 2003 (JPM): high confidence comes before low returns.",
+   "clock": "slow",
+   "history_from": "1978"
+  },
+  {
+   "id": "P6",
+   "family": "sentiment",
+   "name": "baker_wurgler",
+   "higher_means_riskier": "Baker-Wurgler sentiment index, one-month lag",
+   "source": "Wurgler's data page",
+   "basis": "Baker and Wurgler 2006 (JF).",
+   "clock": "slow",
+   "history_from": "1965",
+   "notes": "Only if the file can be fetched by script; the published file may stop before the holdout."
+  },
+  {
+   "id": "P7",
+   "family": "sentiment",
+   "name": "ipo_heat",
+   "higher_means_riskier": "Number of IPOs over the last 12 months, one-month lag",
+   "source": "Jay Ritter's IPO data page",
+   "basis": "Lowry 2003 (JFE); a Baker-Wurgler component.",
+   "clock": "slow",
+   "history_from": "1960",
+   "notes": "Only if the file can be fetched by script."
+  },
+  {
+   "id": "P8",
+   "family": "sentiment",
+   "name": "news_sentiment_drop_63",
+   "higher_means_riskier": "Minus the 63-day change in the San Francisco Fed daily news sentiment index",
+   "source": "frbsf.org news_sentiment_data.xlsx",
+   "basis": "Shapiro, Sudhof, Wilson 2022 (J. Econometrics).",
+   "clock": "fast",
+   "history_from": "1980"
+  },
+  {
+   "id": "P11",
+   "family": "sentiment",
+   "name": "wikipedia_crash_attention",
+   "higher_means_riskier": "28-day page views of Recession, Stock market crash and Market trend (bull and bear markets) on English Wikipedia relative to the 365 days before them",
+   "source": "Wikimedia pageviews API",
+   "basis": "Moat et al. 2013 (Scientific Reports).",
+   "clock": "fast",
+   "history_from": "2015"
+  },
+  {
+   "id": "P13",
+   "family": "sentiment",
+   "name": "bitcoin_runup_126",
+   "higher_means_riskier": "126-day return of bitcoin",
+   "source": "Yahoo BTC-USD",
+   "basis": "Practitioner lore (speculative appetite). No peer-reviewed basis known to us.",
+   "clock": "fast",
+   "history_from": "2014"
+  },
+  {
+   "id": "V1",
+   "family": "valuation",
+   "name": "cape",
+   "higher_means_riskier": "Shiller cyclically adjusted price-earnings ratio, one-month lag",
+   "source": "Shiller ie_data.xls",
+   "basis": "Campbell and Shiller 1998 (JPM).",
+   "clock": "slow",
+   "history_from": "1881"
+  },
+  {
+   "id": "X1",
+   "family": "cross-country",
+   "name": "foreign_stress_breadth",
+   "higher_means_riskier": "Share of 18 non-US indices whose own two-input score (average of the past-ranks of its fall from the 252-day high and its 21-day volatility, 0-100) is 80 or more, as of the previous day; at least 8 indices must have a score",
+   "source": "Yahoo index closes",
+   "basis": "Forbes and Rigobon 2002 (JF) on contagion; breadth of stress abroad as a lead is our construction.",
+   "clock": "fast",
+   "history_from": "1998"
+  },
+  {
+   "id": "X2",
+   "family": "cross-country",
+   "name": "us_last_standing",
+   "higher_means_riskier": "Share of the same 18 indices that are 10% or more below their own 252-day high, as of the previous day; at least 8 indices must have a value",
+   "source": "Yahoo index closes",
+   "basis": "Our construction (market breadth applied to countries).",
+   "clock": "fast",
+   "history_from": "1994"
+  },
+  {
+   "id": "X3",
+   "family": "cross-country",
+   "name": "spillover_index",
+   "higher_means_riskier": "Diebold-Yilmaz total spillover among ten markets: weekly returns, VAR(2), 10-week horizon, 200-week window, generalized decomposition",
+   "source": "Yahoo index closes",
+   "basis": "Diebold and Yilmaz 2009 (EJ), 2012 (IJF).",
+   "clock": "fast",
+   "history_from": "2001"
+  },
+  {
+   "id": "X4",
+   "family": "cross-country",
+   "name": "abroad_lags_63",
+   "higher_means_riskier": "Minus (63-day return of the average of Europe, Japan, Asia-Pacific ex Japan minus North America)",
+   "source": "Ken French regional daily factors",
+   "basis": "Our construction (leadership across regions).",
+   "clock": "fast",
+   "history_from": "1990"
+  },
+  {
+   "id": "X5",
+   "family": "cross-country",
+   "name": "emerging_lag_126",
+   "higher_means_riskier": "Minus (126-day return of EEM minus SPY)",
+   "source": "Yahoo EEM, SPY",
+   "basis": "Practitioner lore (emerging markets crack first). No peer-reviewed basis known to us.",
+   "clock": "fast",
+   "history_from": "2003"
+  },
+  {
+   "id": "X8",
+   "family": "cross-country",
+   "name": "italy_spread_widening_3m",
+   "higher_means_riskier": "3-month change in the Italy minus Germany 10-year yield spread, one-month lag",
+   "source": "FRED IRLTLT01ITM156N, IRLTLT01DEM156N",
+   "basis": "Standard euro-area stress gauge (ECB SovCISS uses sovereign spreads).",
+   "clock": "slow",
+   "history_from": "1991"
+  },
+  {
+   "id": "X10",
+   "family": "cross-country",
+   "name": "korea_exports_falling",
+   "higher_means_riskier": "Minus the year-over-year growth of Korean exports, one-month lag",
+   "source": "FRED XTEXVA01KRM667S",
+   "basis": "Practitioner lore (Korea as the canary of world trade). No peer-reviewed basis known to us.",
+   "clock": "slow",
+   "history_from": "1958"
+  },
+  {
+   "id": "F1",
+   "family": "filings",
+   "name": "late_filings",
+   "higher_means_riskier": "Late-filing notices (NT 10-K, NT 10-Q, NTN 10K, NTN 10Q; amendments not counted) over the last 252 days divided by annual and quarterly reports (10-K, 10-Q and their small-business and transition forms) filed over the same days",
+   "source": "SEC EDGAR quarterly form index",
+   "basis": "Bartov, DeFond, Konchitchki 2011 on untimely reporting at firm level; the aggregate is our construction.",
+   "clock": "fast",
+   "history_from": "1997"
+  },
+  {
+   "id": "F2",
+   "family": "filings",
+   "name": "ipo_pipeline",
+   "higher_means_riskier": "New registrations for a first sale of shares (S-1, SB-2, F-1; amendments not counted) over the last 252 days divided by annual reports filed over the same days",
+   "source": "SEC EDGAR quarterly form index",
+   "basis": "Lowry 2003 (JFE); Baker and Wurgler 2006.",
+   "clock": "fast",
+   "history_from": "1997",
+   "notes": "SB-2 was abolished in 2008 and its filers moved to S-1; counting both keeps the series in one piece."
+  },
+  {
+   "id": "F4",
+   "family": "filings",
+   "name": "event_rate",
+   "higher_means_riskier": "8-K filings over the last 63 days divided by quarterly reports filed over the last 252 days",
+   "source": "SEC EDGAR quarterly form index",
+   "basis": "Our construction. No peer-reviewed basis known to us.",
+   "clock": "fast",
+   "history_from": "2006",
+   "notes": "8-K rules changed in August 2004; counted from 2005."
+  },
+  {
+   "id": "F5",
+   "family": "filings",
+   "name": "going_dark",
+   "higher_means_riskier": "Form 15 deregistrations over the last 252 days divided by annual reports filed over the same days",
+   "source": "SEC EDGAR quarterly form index",
+   "basis": "Leuz, Triantis, Wang 2008 (JAE) at firm level; the aggregate is our construction.",
+   "clock": "fast",
+   "history_from": "1997"
+  },
+  {
+   "id": "F6",
+   "family": "filings",
+   "name": "deal_wave",
+   "higher_means_riskier": "Tender offers and merger proxies (SC TO-T, its predecessor SC 14D1, SC 14D9, DEFM14A, PREM14A; amendments not counted) over the last 252 days divided by annual reports filed over the same days",
+   "source": "SEC EDGAR quarterly form index",
+   "basis": "Rhodes-Kropf and Viswanathan 2004 (JF); Harford 2005 (JFE): merger waves ride high valuations.",
+   "clock": "fast",
+   "history_from": "1997"
+  },
+  {
+   "id": "F7",
+   "family": "filings",
+   "name": "private_placement_heat",
+   "higher_means_riskier": "Log of Form D filings over the last 126 days divided by those over the 126 days ending a year earlier",
+   "source": "SEC EDGAR quarterly form index",
+   "basis": "Our construction. No peer-reviewed basis known to us.",
+   "clock": "fast",
+   "history_from": "2010"
+  }
+ ],
+ "country_panel": {
+  "design": "Country panel, quarterly. A different clock: does a build-up come before a deep fall years later.",
+  "countries": "Every country with both a BIS total-credit series and an OECD share price index on FRED; the list is whatever the script finds, written to the results.",
+  "outcome": "The country's share price index (monthly average) falls 30% or more below its current level at some point within the next 12 quarters.",
+  "cells": "Within country, and within whether the index is less than 10% below its own 12-month high or not.",
+  "chance": "The same circular time shift applied to all countries at once (keeps the fact that countries crash together).",
+  "periods": "Screen to 1999-Q4, confirm 2000-Q1 to 2012-Q4, holdout 2013-Q1 on (outcomes known to 2023).",
+  "candidates": [
+   {
+    "id": "X12a",
+    "name": "credit_3y_change",
+    "higher_means_riskier": "3-year change in private non-financial credit to GDP, two-quarter lag",
+    "basis": "Schularick and Taylor 2012; Greenwood et al. 2022"
+   },
+   {
+    "id": "X12b",
+    "name": "credit_gap",
+    "higher_means_riskier": "BIS credit-to-GDP gap, two-quarter lag",
+    "basis": "Drehmann, Borio, Tsatsaronis 2011"
+   },
+   {
+    "id": "X12c",
+    "name": "debt_service",
+    "higher_means_riskier": "BIS debt service ratio, two-quarter lag (from 1999: screen to 2012, holdout after, no confirm stage)",
+    "basis": "Drehmann and Juselius 2012"
+   },
+   {
+    "id": "X12d",
+    "name": "house_price_3y_growth",
+    "higher_means_riskier": "3-year growth of real residential property prices, two-quarter lag",
+    "basis": "Jorda, Schularick, Taylor 2015 (JME), Leveraged bubbles"
+   },
+   {
+    "id": "X12e",
+    "name": "equity_3y_growth",
+    "higher_means_riskier": "3-year growth of the share price index",
+    "basis": "Greenwood, Shleifer, You 2019"
+   },
+   {
+    "id": "X12f",
+    "name": "red_zone",
+    "higher_means_riskier": "The smaller of the ranks of X12a and X12e",
+    "basis": "Greenwood, Hanson, Shleifer, Sorensen 2022"
+   },
+   {
+    "id": "X12g",
+    "name": "red_zone_household",
+    "higher_means_riskier": "The smaller of the ranks of household credit 3-year change and X12d",
+    "basis": "Greenwood, Hanson, Shleifer, Sorensen 2022"
+   }
+  ]
+ },
+ "later_batches": [
+  {
+   "id": "F11",
+   "name": "manager_tone",
+   "what": "Share of positive minus negative words in 10-K and 10-Q text of 300 large companies",
+   "basis": "Jiang, Lee, Martin, Zhou 2019 (JFE): manager sentiment predicts low returns",
+   "why_later": "Needs about 21,000 filings re-read (80 minutes) and a word list whose commercial terms must be checked first (Loughran-McDonald)."
+  },
+  {
+   "id": "T2",
+   "name": "fomc_minutes_risk_language",
+   "what": "Risk and uncertainty words per 1,000 words in FOMC minutes",
+   "basis": "Correa, Garud, Londono, Mislang 2021 (Review of Finance) for stability reports",
+   "why_later": "Text collection and a word list with clear terms needed."
+  },
+  {
+   "id": "T3",
+   "name": "stability_report_language",
+   "what": "The same for ECB, Bank of Japan and Fed financial stability reports",
+   "basis": "Correa et al. 2021",
+   "why_later": "Two reports a year: few observations; PDF collection."
+  },
+  {
+   "id": "T4",
+   "name": "beige_book_tone",
+   "what": "Tone of the Fed Beige Book",
+   "basis": "Balke and Petersen 2002 (JMCB)",
+   "why_later": "Text collection."
+  }
+ ],
+ "already_tested_and_closed": [
+  {
+   "what": "Price, volatility, drawdown, trend, momentum of the US market (9,420 combinations, rounds v1 to v4, scale rounds 1 to 4)",
+   "result": "Equal to the VIX; no warning at highs. Closed."
+  },
+  {
+   "what": "Official stress indexes: OFR, ECB CISS, St. Louis, Kansas City, Chicago NFCI and ANFCI, excess bond premium, credit spread level",
+   "result": "Not distinguishable from the VIX rank; none adds. Closed."
+  },
+  {
+   "what": "Yield curve (10y-3m, 10y-2y, 2y-funds), 2-year yield rise, policy rate rise, real rate",
+   "result": "A recession clock; sign flipped after 2007. Closed."
+  },
+  {
+   "what": "Macro: jobless claims, industrial production, building permits, lending standards (internal test 3)",
+   "result": "Not confirmed in the holdout. Closed."
+  },
+  {
+   "what": "Liquidity: Fed assets, Treasury account, reverse repo, net liquidity; dollar; yen (internal test 3)",
+   "result": "Nothing in either period. Closed."
+  },
+  {
+   "what": "News counts: economic policy uncertainty (overall, trade, fiscal, monetary), geopolitical risk threats and acts",
+   "result": "At or below chance. Closed. Equity-market-volatility trackers and the World Uncertainty Index are the same kind and are not run."
+  },
+  {
+   "what": "Structure: breadth (49 industries below their 200-day average), industry dispersion, average correlation, absorption ratio (3 forms)",
+   "result": "Breadth is the one lead, in a shadow record since 2026-11-27 (first verdict 2027-11). The rest failed. Closed."
+  },
+  {
+   "what": "SKEW, VIX term structure, low VIX, margin debt growth, market cap to GDP, oil, 1-year return, tight credit spreads (v4 round 5)",
+   "result": "None passed near the high. Closed."
+  },
+  {
+   "what": "Slow lights at 504 days: yield curve, non-financial leverage, low volatility, EBP (v4 round 2)",
+   "result": "Failed before 1990. Closed."
+  },
+  {
+   "what": "SEC filing text: share of large companies newly naming a risk (disclosure rounds 1 to 3)",
+   "result": "As a market warning 0.459, worse than chance. Kept only as a reading aid per company. Closed."
+  },
+  {
+   "what": "Event patterns: aftershocks, overlaps, echoes, contagion, calendar effects; oil-shock waves",
+   "result": "Aftershocks and overlaps describe the days after a shock; none is a warning. Closed."
+  },
+  {
+   "what": "Mechanical use of v3, of the VIX stages, of F2 and of a bundle of macro variables after costs (internal tests 1 to 4)",
+   "result": "None beat a constant mix. Closed."
+  }
+ ],
+ "cannot_be_tested_now": [
+  {
+   "what": "AAII sentiment survey",
+   "why": "The site refuses scripted downloads (403)."
+  },
+  {
+   "what": "ICI fund flows",
+   "why": "The site refuses scripted downloads (403)."
+  },
+  {
+   "what": "Cboe put/call ratio archives",
+   "why": "Public files stop in 2019: no holdout."
+  },
+  {
+   "what": "TED spread",
+   "why": "Discontinued in January 2022: no holdout."
+  },
+  {
+   "what": "OECD leading indicators on FRED",
+   "why": "Stop in 2022-2024 and are revised."
+  },
+  {
+   "what": "High-yield and emerging bond spreads (ICE BofA)",
+   "why": "FRED now carries three years only."
+  },
+  {
+   "what": "Google Trends",
+   "why": "No official interface for a script."
+  },
+  {
+   "what": "CNN Fear and Greed, dealer gamma, dark-pool indexes, short interest, fund-manager surveys, earnings-call text, CDS",
+   "why": "Paid, or no history from a primary source, or terms do not allow reuse."
+  },
+  {
+   "what": "Prediction markets (Polymarket, Kalshi)",
+   "why": "Terms of use and a short history."
+  },
+  {
+   "what": "Insider selling (Form 4)",
+   "why": "The owner runs this in another project."
+  },
+  {
+   "what": "Jorda-Schularick-Taylor macrohistory database",
+   "why": "Non-commercial licence; BIS and OECD data are used for the country panel instead."
+  },
+  {
+   "what": "Household equity allocation, equity share in new issues, high-yield share of issuance",
+   "why": "No stable primary file found yet; to add as an addendum if located."
+  },
+  {
+   "what": "AFMX's own records: residual risk index, card odds, short questions, watch share",
+   "why": "Began 2026-11-26. They are ours alone, but there is no past to test. Their tests are already registered for 2027."
+  }
+ ],
+ "how_each_is_made": "Each raw value is put on US trading days using only what was published by then (lags in preregistration.json), then turned into its rank against its own past (first 1,000 days not ranked). scripts/own_run.py holds the exact code."
+}
