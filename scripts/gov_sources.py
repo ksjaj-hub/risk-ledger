@@ -108,9 +108,17 @@ def h10(code):
         if len(cells) >= 2 and _date(cells[0]) and _num(cells[1]) is not None:
             out.append((_date(cells[0]), _num(cells[1])))
     if not out:
-        text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", page))
-        i = max(text.find("Rate"), 0)
-        raise RuntimeError(f"H.10 page dat00_{code} has no rates; page reads: {text[i:i + 300]!r}")
+        if "--diagnose" in sys.argv:  # what the page looks like, for fixing the parser
+            print("  rows:", len(re.findall(r"<tr", page, re.I)), "tables:", len(re.findall(r"<table", page, re.I)))
+            for word in ("Japan", "JAPAN", "yen", "China", "<table", "<tr"):
+                i = page.find(word)
+                print(f"  first {word!r} at {i}:", repr(page[max(i - 200, 0):i + 900]) if i >= 0 else "-", flush=True)
+            try:
+                z = _get("https://www.federalreserve.gov/datadownload/Output.aspx?rel=H10&filetype=zip")
+                print("  package starts:", repr(z[:300]))
+            except Exception as e:
+                print("  package:", e)
+        raise RuntimeError(f"H.10 page dat00_{code} has no rows of date and rate")
     return sorted(set(out))
 
 
@@ -170,7 +178,10 @@ def compare():
     from collect import fetch_series
     start = (dt.date.today() - dt.timedelta(days=500)).isoformat()
     bad = 0
+    only = next((a.split("=", 1)[1].split(",") for a in sys.argv if a.startswith("--only=")), None)
     for sid, (label, _) in SOURCES.items():
+        if only and sid not in only:
+            continue
         try:
             mine, fred = dict(get(sid)), dict(fetch_series(sid, start))
         except Exception as e:
