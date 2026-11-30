@@ -1,0 +1,42 @@
+{
+ "screen": {
+  "share_p_le_0.1": 0.08,
+  "share_p_le_0.05": 0.0433,
+  "share_p_le_0.02": 0.0267,
+  "share_p_le_0.01": 0.0233
+ },
+ "confirm": {
+  "share_p_le_0.1": 0.0967,
+  "share_p_le_0.05": 0.0267,
+  "share_p_le_0.02": 0.0,
+  "share_p_le_0.01": 0.0
+ },
+ "holdout": {
+  "share_p_le_0.1": 0.0233,
+  "share_p_le_0.05": 0.0033,
+  "share_p_le_0.02": 0.0,
+  "share_p_le_0.01": 0.0
+ },
+ "passes_screen_0.10_then_confirm_0.02_then_holdout_0.10": 0.0,
+ "country_quarters_and_falls": {
+  "screen": {
+   "slides": 250,
+   "country_quarters": 2139,
+   "fall_quarters": 290,
+   "countries_with_a_fall": 27
+  },
+  "confirm": {
+   "slides": 250,
+   "country_quarters": 1316,
+   "fall_quarters": 528,
+   "countries_with_a_fall": 35
+  },
+  "holdout": {
+   "slides": 227,
+   "country_quarters": 433,
+   "fall_quarters": 68,
+   "countries_with_a_fall": 12
+  }
+ },
+ "made_up_candidates": 300
+}

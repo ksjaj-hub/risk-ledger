@@ -1,0 +1,140 @@
+{
+ "US_F2r": {
+  "days": 22250,
+  "markets": 1,
+  "brier_bands": 0.104,
+  "brier_base_rate": 0.109,
+  "skill": 0.05,
+  "interval_95": [
+   -0.016,
+   0.105
+  ],
+  "p_one_sided": 0.05997,
+  "years_with_positive_skill": 49,
+  "years": 87,
+  "said_and_happened_by_band": [
+   {
+    "band": "0-19",
+    "days": 3587,
+    "average_forecast": 0.06,
+    "happened": 0.038
+   },
+   {
+    "band": "20-39",
+    "days": 6227,
+    "average_forecast": 0.103,
+    "happened": 0.067
+   },
+   {
+    "band": "40-59",
+    "days": 6048,
+    "average_forecast": 0.17,
+    "happened": 0.091
+   },
+   {
+    "band": "60-79",
+    "days": 3912,
+    "average_forecast": 0.293,
+    "happened": 0.179
+   },
+   {
+    "band": "80-100",
+    "days": 2476,
+    "average_forecast": 0.375,
+    "happened": 0.272
+   }
+  ]
+ },
+ "VIX_F2v": {
+  "days": 6663,
+  "markets": 1,
+  "brier_bands": 0.144,
+  "brier_base_rate": 0.154,
+  "skill": 0.068,
+  "interval_95": [
+   -0.0,
+   0.135
+  ],
+  "p_one_sided": 0.02899,
+  "years_with_positive_skill": 17,
+  "years": 27,
+  "said_and_happened_by_band": [
+   {
+    "band": "0-19",
+    "days": 1250,
+    "average_forecast": 0.03,
+    "happened": 0.058
+   },
+   {
+    "band": "20-39",
+    "days": 1673,
+    "average_forecast": 0.062,
+    "happened": 0.088
+   },
+   {
+    "band": "40-59",
+    "days": 1233,
+    "average_forecast": 0.079,
+    "happened": 0.128
+   },
+   {
+    "band": "60-79",
+    "days": 1137,
+    "average_forecast": 0.241,
+    "happened": 0.334
+   },
+   {
+    "band": "80-100",
+    "days": 1370,
+    "average_forecast": 0.266,
+    "happened": 0.312
+   }
+  ]
+ },
+ "World_F2r": {
+  "days": 60897,
+  "markets": 10,
+  "brier_bands": 0.151,
+  "brier_base_rate": 0.154,
+  "skill": 0.018,
+  "interval_95": [
+   -0.005,
+   0.039
+  ],
+  "p_one_sided": 0.07146,
+  "years_with_positive_skill": 20,
+  "years": 42,
+  "said_and_happened_by_band": [
+   {
+    "band": "0-19",
+    "days": 9478,
+    "average_forecast": 0.073,
+    "happened": 0.089
+   },
+   {
+    "band": "20-39",
+    "days": 15001,
+    "average_forecast": 0.128,
+    "happened": 0.129
+   },
+   {
+    "band": "40-59",
+    "days": 14566,
+    "average_forecast": 0.201,
+    "happened": 0.185
+   },
+   {
+    "band": "60-79",
+    "days": 12058,
+    "average_forecast": 0.226,
+    "happened": 0.218
+   },
+   {
+    "band": "80-100",
+    "days": 9794,
+    "average_forecast": 0.316,
+    "happened": 0.326
+   }
+  ]
+ }
+}

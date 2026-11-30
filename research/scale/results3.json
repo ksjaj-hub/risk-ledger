@@ -1,0 +1,141 @@
+{
+ "generated_at_utc": "2026-11-29T17:02Z",
+ "warning": "Hindsight. Not part of the ledger. Not a forecast. Plan: preregistration3.json.",
+ "fixture": false,
+ "source": "https://www.matteoiacoviello.com/gpr_files/data_gpr_daily_recent.xls",
+ "columns": [
+  "DAY",
+  "N10D",
+  "GPRD",
+  "GPRD_ACT",
+  "GPRD_THREAT",
+  "date",
+  "GPRD_MA30",
+  "GPRD_MA7",
+  "event",
+  "var_name",
+  "var_label"
+ ],
+ "file_first": "1985-01-01",
+ "file_last": "2026-11-23",
+ "candidates": {
+  "G_threats": {
+   "periods": {
+    "A": {
+     "first": "1990-01-02",
+     "last": "2006-12-29",
+     "days": 4287,
+     "auroc_alone": 0.38,
+     "auroc_alone_interval_95": [
+      0.238,
+      0.538
+     ],
+     "auroc_P_same_days": 0.756,
+     "auroc_combined": 0.635,
+     "combined_minus_P": -0.121,
+     "combined_minus_P_interval_95": [
+      -0.257,
+      0.015
+     ],
+     "share_O1_by_fifth": [
+      0.248,
+      0.097,
+      0.088,
+      0.086,
+      0.089
+     ],
+     "median_worst_63d_fall_after_top_fifth": -2.226,
+     "correlation_with_P": -0.277
+    },
+    "B": {
+     "first": "2007-01-03",
+     "last": "2026-07-01",
+     "days": 4904,
+     "auroc_alone": 0.461,
+     "auroc_alone_interval_95": [
+      0.342,
+      0.593
+     ],
+     "auroc_P_same_days": 0.657,
+     "auroc_combined": 0.551,
+     "combined_minus_P": -0.107,
+     "combined_minus_P_interval_95": [
+      -0.237,
+      0.033
+     ],
+     "share_O1_by_fifth": [
+      0.203,
+      0.169,
+      0.163,
+      0.106,
+      0.168
+     ],
+     "median_worst_63d_fall_after_top_fifth": -3.127,
+     "correlation_with_P": -0.164
+    }
+   },
+   "E1": false,
+   "E2": false,
+   "verdict": "E1 fails"
+  },
+  "G_acts": {
+   "periods": {
+    "A": {
+     "first": "1990-01-02",
+     "last": "2006-12-29",
+     "days": 4287,
+     "auroc_alone": 0.456,
+     "auroc_alone_interval_95": [
+      0.277,
+      0.659
+     ],
+     "auroc_P_same_days": 0.756,
+     "auroc_combined": 0.627,
+     "combined_minus_P": -0.129,
+     "combined_minus_P_interval_95": [
+      -0.289,
+      0.029
+     ],
+     "share_O1_by_fifth": [
+      0.162,
+      0.175,
+      0.081,
+      0.006,
+      0.184
+     ],
+     "median_worst_63d_fall_after_top_fifth": -3.635,
+     "correlation_with_P": -0.064
+    },
+    "B": {
+     "first": "2007-01-03",
+     "last": "2026-07-01",
+     "days": 4904,
+     "auroc_alone": 0.479,
+     "auroc_alone_interval_95": [
+      0.36,
+      0.595
+     ],
+     "auroc_P_same_days": 0.657,
+     "auroc_combined": 0.57,
+     "combined_minus_P": -0.087,
+     "combined_minus_P_interval_95": [
+      -0.19,
+      0.026
+     ],
+     "share_O1_by_fifth": [
+      0.189,
+      0.159,
+      0.14,
+      0.181,
+      0.141
+     ],
+     "median_worst_63d_fall_after_top_fifth": -2.828,
+     "correlation_with_P": -0.011
+    }
+   },
+   "E1": false,
+   "E2": false,
+   "verdict": "E1 fails"
+  }
+ }
+}

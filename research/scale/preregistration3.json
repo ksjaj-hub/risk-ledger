@@ -1,0 +1,24 @@
+{
+  "written": "2026-11-30, before scripts/research_scale3.py produced any number on real data. Rounds 1 and 2 of this folder had been read. The geopolitical risk data had not been downloaded.",
+  "status": "Fixed. Not edited after results exist. Hindsight; not part of the ledger; not a forecast. No rule change.",
+  "asked_for": "The owner (2026-11-29): we lean too much on the US. Look at what Europe, China and Japan have and what can be taken from them. We are not building an index that copies others.",
+  "why_this_test": "The survey found one published measure that sits closest to what AFMX already does differently. Caldara and Iacoviello, 'Measuring Geopolitical Risk', American Economic Review 112(4), 2022, count newspaper articles about adverse geopolitical events and split them into THREATS (war threats, peace threats, military build-ups, nuclear threats, terror threats) and ACTS (beginning of war, escalation of war, terror acts). That split is the same idea as an AFMX card that is still open against one that has happened. The index is daily, global rather than US-only, and open (Creative Commons BY). It was left out of internal test 3 because it is not on FRED. If event risk counted from news orders later market falls, or adds to the thermometer P, that supports building the AFMX number on events rather than on market prices.",
+  "data": "Daily file of the recent index from matteoiacoviello.com (columns for the daily index, threats and acts). Used 5 trading days late, because the file is updated once a week.",
+  "candidates": {
+    "G_threats": "21-trading-day average of the daily threats index, turned into a rank against its own past (same step as P, used after 1,000 scored days).",
+    "G_acts": "The same for the daily acts index."
+  },
+  "number_of_candidates": 2,
+  "outcome_and_periods": "O1 (market closes 10% or more below today's close within 63 trading days), periods A 1990-2006 and B 2007 on, as in round 1.",
+  "checks_for_each_candidate": {
+    "E1_orders_falls_alone": "O1 AUROC above 0.5 with the lower end of the 95% interval (90% with a two-way correction; 63-day moving-block bootstrap, 2,000 draws, seed 20261201) above 0.5, in A and in B.",
+    "E2_adds_to_the_thermometer": "Combined score = rank against the past of the plain average of P's step-2 average and the candidate's rank (equal weights). Its O1 AUROC minus P's is zero or more in A, and in B the lower end of the 95% interval of the difference is above zero."
+  },
+  "verdicts": {
+    "E1 and E2 pass for a candidate": "News-counted event risk carries information the market thermometer does not. Worth a shadow record as a separate event input; the case for building the AFMX number on events is supported.",
+    "E1 passes, E2 fails": "It orders falls but adds nothing to the thermometer.",
+    "E1 fails": "Counts of geopolitical news do not order later market falls. The AFMX cards then have to prove themselves through their own public scoring of deadlines and probabilities, not through this."
+  },
+  "expected": "Likely to fail. The paper's own findings are about investment, employment and disaster probability, with stock prices secondary, and policy-uncertainty news indices showed no signal in internal test 3. Written here so that a pass is not explained away and a failure is not a surprise.",
+  "also_reported_no_verdict": "Share of O1 days by fifths of each candidate; correlation with P; median of the worst 63-day fall after top-fifth threats days and after top-fifth acts days; first and last day of the file and its column names."
+}

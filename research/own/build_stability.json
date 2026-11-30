@@ -1,0 +1,21 @@
+{
+ "T3": {
+  "name": "stability_report_language",
+  "clock": "slow",
+  "reports_used": {
+   "fed": 15,
+   "ecb": 44,
+   "boj": 30
+  },
+  "unreadable": 2,
+  "ok": true,
+  "raw_first": "2006-01-04",
+  "rank_first": "2010-03-01",
+  "last": "2026-09-30",
+  "ranked_days": 4173,
+  "missing_inside": 0,
+  "distinct_values": 80,
+  "type": "D",
+  "covers_holdout": true
+ }
+}

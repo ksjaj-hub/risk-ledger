@@ -1,0 +1,641 @@
+{
+ "generated_at_utc": "2026-11-29T16:53Z",
+ "warning": "Hindsight comparison on revised data. Not part of the ledger. Not a forecast. Plan: preregistration2.json.",
+ "fixture": false,
+ "unavailable": {},
+ "sample": {
+  "from": "2007-12-04",
+  "to": "2026-07-01",
+  "days": 4672,
+  "base_rate_10pct_fall": 0.163,
+  "days_near_high": 3118
+ },
+ "scorecard": [
+  {
+   "indicator": "OFR_rank",
+   "rank": 1,
+   "overall": 89.6,
+   "measures": {
+    "M1": 0.664,
+    "M2": 0.66,
+    "M3": 0.568,
+    "M4": 0.159,
+    "M5": 0.074,
+    "M6": 0.316,
+    "M8": 0.673
+   },
+   "share_followed_by_10pct_fall_by_tenth": [
+    0.092,
+    0.062,
+    0.049,
+    0.148,
+    0.178,
+    0.233,
+    0.131,
+    0.094,
+    0.158,
+    0.488
+   ],
+   "spearman_with_P": 0.848,
+   "M1_minus_P_interval_96_7": [
+    -0.063,
+    0.075
+   ],
+   "reading": "not distinguishable"
+  },
+  {
+   "indicator": "below_200dma",
+   "rank": 2,
+   "overall": 85.4,
+   "measures": {
+    "M1": 0.714,
+    "M2": 0.657,
+    "M3": 0.632,
+    "M4": 0.122,
+    "M5": 0.084,
+    "M6": 0.344,
+    "M8": 0.867
+   },
+   "share_followed_by_10pct_fall_by_tenth": [
+    0.053,
+    0.073,
+    0.113,
+    0.094,
+    0.079,
+    0.073,
+    0.131,
+    0.33,
+    0.347,
+    0.34
+   ],
+   "spearman_with_P": 0.706,
+   "M1_minus_P_interval_96_7": [
+    -0.001,
+    0.138
+   ],
+   "reading": "not distinguishable"
+  },
+  {
+   "indicator": "drawdown",
+   "rank": 3,
+   "overall": 78.1,
+   "measures": {
+    "M1": 0.667,
+    "M2": 0.663,
+    "M3": 0.587,
+    "M4": 0.111,
+    "M5": 0.084,
+    "M6": 0.28,
+    "M8": 0.964
+   },
+   "share_followed_by_10pct_fall_by_tenth": [
+    0.083,
+    0.06,
+    0.111,
+    0.096,
+    0.128,
+    0.154,
+    0.169,
+    0.27,
+    0.251,
+    0.31
+   ],
+   "spearman_with_P": 0.89,
+   "M1_minus_P_interval_96_7": [
+    -0.026,
+    0.065
+   ],
+   "reading": "not distinguishable"
+  },
+  {
+   "indicator": "P",
+   "rank": 4,
+   "overall": 75.0,
+   "measures": {
+    "M1": 0.652,
+    "M2": 0.664,
+    "M3": 0.557,
+    "M4": 0.116,
+    "M5": 0.096,
+    "M6": 0.292,
+    "M8": 0.939
+   },
+   "share_followed_by_10pct_fall_by_tenth": [
+    0.021,
+    0.113,
+    0.141,
+    0.154,
+    0.133,
+    0.143,
+    0.167,
+    0.18,
+    0.223,
+    0.358
+   ],
+   "spearman_with_P": 1.0
+  },
+  {
+   "indicator": "ofr_fsi",
+   "rank": 5,
+   "overall": 72.9,
+   "measures": {
+    "M1": 0.648,
+    "M2": 0.644,
+    "M3": 0.565,
+    "M4": 0.155,
+    "M5": 0.083,
+    "M6": 0.273,
+    "M8": 0.515
+   },
+   "share_followed_by_10pct_fall_by_tenth": [
+    0.092,
+    0.096,
+    0.058,
+    0.133,
+    0.169,
+    0.208,
+    0.18,
+    0.154,
+    0.09,
+    0.454
+   ],
+   "spearman_with_P": 0.794,
+   "M1_minus_P_interval_96_7": [
+    -0.093,
+    0.077
+   ],
+   "reading": "not distinguishable"
+  },
+  {
+   "indicator": "ciss_us",
+   "rank": 6,
+   "overall": 69.8,
+   "measures": {
+    "M1": 0.651,
+    "M2": 0.636,
+    "M3": 0.609,
+    "M4": 0.128,
+    "M5": 0.083,
+    "M6": 0.263,
+    "M8": 0.988
+   },
+   "share_followed_by_10pct_fall_by_tenth": [
+    0.036,
+    0.081,
+    0.122,
+    0.139,
+    0.171,
+    0.178,
+    0.171,
+    0.208,
+    0.21,
+    0.317
+   ],
+   "spearman_with_P": 0.746,
+   "M1_minus_P_interval_96_7": [
+    -0.068,
+    0.07
+   ],
+   "reading": "not distinguishable"
+  },
+  {
+   "indicator": "vix",
+   "rank": 7,
+   "overall": 61.5,
+   "measures": {
+    "M1": 0.631,
+    "M2": 0.663,
+    "M3": 0.559,
+    "M4": 0.122,
+    "M5": 0.085,
+    "M6": 0.208,
+    "M8": 0.794
+   },
+   "share_followed_by_10pct_fall_by_tenth": [
+    0.06,
+    0.077,
+    0.105,
+    0.156,
+    0.131,
+    0.193,
+    0.276,
+    0.221,
+    0.113,
+    0.302
+   ],
+   "spearman_with_P": 0.831,
+   "M1_minus_P_interval_96_7": [
+    -0.089,
+    0.061
+   ],
+   "reading": "not distinguishable"
+  },
+  {
+   "indicator": "realized_vol",
+   "rank": 8,
+   "overall": 58.3,
+   "measures": {
+    "M1": 0.645,
+    "M2": 0.662,
+    "M3": 0.553,
+    "M4": 0.09,
+    "M5": 0.09,
+    "M6": 0.276,
+    "M8": 0.891
+   },
+   "share_followed_by_10pct_fall_by_tenth": [
+    0.105,
+    0.107,
+    0.073,
+    0.077,
+    0.154,
+    0.131,
+    0.214,
+    0.221,
+    0.276,
+    0.276
+   ],
+   "spearman_with_P": 0.781,
+   "M1_minus_P_interval_96_7": [
+    -0.07,
+    0.063
+   ],
+   "reading": "not distinguishable"
+  },
+  {
+   "indicator": "v3_long",
+   "rank": 9,
+   "overall": 52.1,
+   "measures": {
+    "M1": 0.625,
+    "M2": 0.66,
+    "M3": 0.507,
+    "M4": 0.113,
+    "M5": 0.109,
+    "M6": 0.286,
+    "M8": 0.709
+   },
+   "share_followed_by_10pct_fall_by_tenth": [
+    0.073,
+    0.118,
+    0.045,
+    0.199,
+    0.214,
+    0.158,
+    0.088,
+    0.18,
+    0.238,
+    0.321
+   ],
+   "spearman_with_P": 0.857,
+   "M1_minus_P_interval_96_7": [
+    -0.084,
+    0.027
+   ],
+   "reading": "not distinguishable"
+  },
+  {
+   "indicator": "vix_term",
+   "rank": 10,
+   "overall": 43.8,
+   "measures": {
+    "M1": 0.627,
+    "M2": 0.648,
+    "M3": 0.528,
+    "M4": 0.109,
+    "M5": 0.114,
+    "M6": 0.261,
+    "M8": 0.806
+   },
+   "share_followed_by_10pct_fall_by_tenth": [
+    0.075,
+    0.122,
+    0.154,
+    0.107,
+    0.131,
+    0.105,
+    0.178,
+    0.242,
+    0.18,
+    0.34
+   ],
+   "spearman_with_P": 0.621,
+   "M1_minus_P_interval_96_7": [
+    -0.11,
+    0.082
+   ],
+   "reading": "not distinguishable"
+  },
+  {
+   "indicator": "nfci",
+   "rank": 11,
+   "overall": 37.5,
+   "measures": {
+    "M1": 0.611,
+    "M2": 0.641,
+    "M3": 0.525,
+    "M4": 0.123,
+    "M5": 0.117,
+    "M6": 0.257,
+    "M8": 0.188
+   },
+   "share_followed_by_10pct_fall_by_tenth": [
+    0.0,
+    0.132,
+    0.158,
+    0.246,
+    0.176,
+    0.203,
+    0.118,
+    0.084,
+    0.028,
+    0.488
+   ],
+   "spearman_with_P": 0.769,
+   "M1_minus_P_interval_96_7": [
+    -0.117,
+    0.028
+   ],
+   "reading": "not distinguishable"
+  },
+  {
+   "indicator": "Z",
+   "rank": 12,
+   "overall": 36.5,
+   "measures": {
+    "M1": 0.613,
+    "M2": 0.644,
+    "M3": 0.469,
+    "M4": 0.092,
+    "M5": 0.124,
+    "M6": 0.286,
+    "M8": 0.467
+   },
+   "share_followed_by_10pct_fall_by_tenth": [
+    0.066,
+    0.12,
+    0.167,
+    0.206,
+    0.118,
+    0.126,
+    0.143,
+    0.116,
+    0.169,
+    0.403
+   ],
+   "spearman_with_P": 0.956,
+   "M1_minus_P_interval_96_7": [
+    -0.084,
+    -0.004
+   ],
+   "reading": "behind P"
+  },
+  {
+   "indicator": "stlfsi",
+   "rank": 13,
+   "overall": 35.4,
+   "measures": {
+    "M1": 0.612,
+    "M2": 0.59,
+    "M3": 0.55,
+    "M4": 0.073,
+    "M5": 0.105,
+    "M6": 0.265,
+    "M8": 0.248
+   },
+   "share_followed_by_10pct_fall_by_tenth": [
+    0.143,
+    0.051,
+    0.09,
+    0.191,
+    0.169,
+    0.225,
+    0.141,
+    0.092,
+    0.054,
+    0.478
+   ],
+   "spearman_with_P": 0.688,
+   "M1_minus_P_interval_96_7": [
+    -0.135,
+    0.045
+   ],
+   "reading": "not distinguishable"
+  },
+  {
+   "indicator": "anfci",
+   "rank": 14,
+   "overall": 29.2,
+   "measures": {
+    "M1": 0.604,
+    "M2": 0.63,
+    "M3": 0.515,
+    "M4": 0.098,
+    "M5": 0.116,
+    "M6": 0.263,
+    "M8": 0.079
+   },
+   "share_followed_by_10pct_fall_by_tenth": [
+    0.0,
+    0.139,
+    0.214,
+    0.216,
+    0.195,
+    0.122,
+    0.128,
+    0.088,
+    0.043,
+    0.488
+   ],
+   "spearman_with_P": 0.727,
+   "M1_minus_P_interval_96_7": [
+    -0.136,
+    0.03
+   ],
+   "reading": "not distinguishable"
+  },
+  {
+   "indicator": "credit_spread",
+   "rank": 15,
+   "overall": 14.6,
+   "measures": {
+    "M1": 0.572,
+    "M2": 0.552,
+    "M3": 0.522,
+    "M4": 0.055,
+    "M5": 0.163,
+    "M6": 0.259,
+    "M8": 0.503
+   },
+   "share_followed_by_10pct_fall_by_tenth": [
+    0.139,
+    0.126,
+    0.199,
+    0.133,
+    0.088,
+    0.152,
+    0.152,
+    0.126,
+    0.236,
+    0.283
+   ],
+   "spearman_with_P": 0.453,
+   "M1_minus_P_interval_96_7": [
+    -0.21,
+    0.051
+   ],
+   "reading": "not distinguishable"
+  },
+  {
+   "indicator": "kcfsi",
+   "rank": 16,
+   "overall": 11.5,
+   "measures": {
+    "M1": 0.562,
+    "M2": 0.584,
+    "M3": 0.45,
+    "M4": 0.08,
+    "M5": 0.154,
+    "M6": 0.235,
+    "M8": 0.018
+   },
+   "share_followed_by_10pct_fall_by_tenth": [
+    0.111,
+    0.22,
+    0.182,
+    0.103,
+    0.09,
+    0.197,
+    0.143,
+    0.113,
+    0.058,
+    0.415
+   ],
+   "spearman_with_P": 0.683,
+   "M1_minus_P_interval_96_7": [
+    -0.186,
+    -0.007
+   ],
+   "reading": "behind P"
+  },
+  {
+   "indicator": "yield_curve",
+   "rank": 17,
+   "overall": 0.0,
+   "measures": {
+    "M1": 0.392,
+    "M2": 0.447,
+    "M3": 0.413,
+    "M4": -0.13,
+    "M5": 0.261,
+    "M6": 0.078,
+    "M8": -0.673
+   },
+   "share_followed_by_10pct_fall_by_tenth": [
+    0.22,
+    0.173,
+    0.338,
+    0.206,
+    0.107,
+    0.071,
+    0.163,
+    0.201,
+    0.148,
+    0.006
+   ],
+   "spearman_with_P": 0.063,
+   "M1_minus_P_interval_96_7": [
+    -0.493,
+    -0.035
+   ],
+   "reading": "behind P"
+  }
+ ],
+ "answers": {
+  "Q1_official_indices_against_P": {
+   "ofr_fsi": {
+    "M1": 0.648,
+    "M1_minus_P": [
+     -0.093,
+     0.077
+    ],
+    "reading": "not distinguishable"
+   },
+   "ciss_us": {
+    "M1": 0.651,
+    "M1_minus_P": [
+     -0.068,
+     0.07
+    ],
+    "reading": "not distinguishable"
+   },
+   "stlfsi": {
+    "M1": 0.612,
+    "M1_minus_P": [
+     -0.135,
+     0.045
+    ],
+    "reading": "not distinguishable"
+   },
+   "kcfsi": {
+    "M1": 0.562,
+    "M1_minus_P": [
+     -0.186,
+     -0.007
+    ],
+    "reading": "behind P"
+   },
+   "nfci": {
+    "M1": 0.611,
+    "M1_minus_P": [
+     -0.117,
+     0.028
+    ],
+    "reading": "not distinguishable"
+   }
+  },
+  "Q2_Z_against_P": {
+   "M1_Z": 0.613,
+   "M1_P": 0.652,
+   "Z_minus_P": [
+    -0.084,
+    -0.004
+   ],
+   "reading": "behind P",
+   "M8_Z": 0.467,
+   "M8_P": 0.939
+  },
+  "Q3_OFR_rank_against_P": {
+   "M1_OFR_rank": 0.664,
+   "OFR_rank_minus_P": [
+    -0.063,
+    0.075
+   ],
+   "reading": "not distinguishable",
+   "M8_OFR_rank": 0.673,
+   "M8_P": 0.939
+  },
+  "Q4_ranks": {
+   "P": {
+    "rank": 4,
+    "of": 17,
+    "overall": 75.0
+   },
+   "Z": {
+    "rank": 12,
+    "of": 17,
+    "overall": 36.5
+   },
+   "OFR_rank": {
+    "rank": 1,
+    "of": 17,
+    "overall": 89.6
+   },
+   "v3_long": {
+    "rank": 9,
+    "of": 17,
+    "overall": 52.1
+   }
+  }
+ }
+}

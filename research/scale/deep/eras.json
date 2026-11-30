@@ -1,0 +1,410 @@
+[
+ {
+  "era": "1930-1949",
+  "score": "F2r",
+  "first_day": "1930-09-20",
+  "last_day": "1949-12-31",
+  "days": 5692,
+  "share_of_days_with_fall": 0.236,
+  "auroc_63d_10pct": 0.744,
+  "interval_95": [
+   0.653,
+   0.811
+  ],
+  "five_bands": [
+   {
+    "from": 0,
+    "to": 19,
+    "days": 902,
+    "share_O1": 0.06,
+    "median_V1": 0.547
+   },
+   {
+    "from": 20,
+    "to": 39,
+    "days": 1698,
+    "share_O1": 0.117,
+    "median_V1": 0.65
+   },
+   {
+    "from": 40,
+    "to": 59,
+    "days": 1602,
+    "share_O1": 0.248,
+    "median_V1": 0.878
+   },
+   {
+    "from": 60,
+    "to": 79,
+    "days": 835,
+    "share_O1": 0.416,
+    "median_V1": 1.466
+   },
+   {
+    "from": 80,
+    "to": 100,
+    "days": 655,
+    "share_O1": 0.531,
+    "median_V1": 1.952
+   }
+  ],
+  "ladder_rises": true
+ },
+ {
+  "era": "1950-1969",
+  "score": "F2r",
+  "first_day": "1950-01-03",
+  "last_day": "1969-12-31",
+  "days": 5087,
+  "share_of_days_with_fall": 0.056,
+  "auroc_63d_10pct": 0.672,
+  "interval_95": [
+   0.516,
+   0.803
+  ],
+  "five_bands": [
+   {
+    "from": 0,
+    "to": 19,
+    "days": 1690,
+    "share_O1": 0.014,
+    "median_V1": 0.408
+   },
+   {
+    "from": 20,
+    "to": 39,
+    "days": 1609,
+    "share_O1": 0.062,
+    "median_V1": 0.482
+   },
+   {
+    "from": 40,
+    "to": 59,
+    "days": 1172,
+    "share_O1": 0.071,
+    "median_V1": 0.511
+   },
+   {
+    "from": 60,
+    "to": 79,
+    "days": 495,
+    "share_O1": 0.152,
+    "median_V1": 0.674
+   },
+   {
+    "from": 80,
+    "to": 100,
+    "days": 121,
+    "share_O1": 0.041,
+    "median_V1": 0.916
+   }
+  ],
+  "ladder_rises": false
+ },
+ {
+  "era": "1970-1989",
+  "score": "F2r",
+  "first_day": "1970-01-02",
+  "last_day": "1989-12-29",
+  "days": 5054,
+  "share_of_days_with_fall": 0.122,
+  "auroc_63d_10pct": 0.619,
+  "interval_95": [
+   0.486,
+   0.734
+  ],
+  "five_bands": [
+   {
+    "from": 0,
+    "to": 19,
+    "days": 238,
+    "share_O1": 0.038,
+    "median_V1": 0.548
+   },
+   {
+    "from": 20,
+    "to": 39,
+    "days": 1266,
+    "share_O1": 0.094,
+    "median_V1": 0.578
+   },
+   {
+    "from": 40,
+    "to": 59,
+    "days": 1639,
+    "share_O1": 0.078,
+    "median_V1": 0.657
+   },
+   {
+    "from": 60,
+    "to": 79,
+    "days": 1362,
+    "share_O1": 0.179,
+    "median_V1": 0.773
+   },
+   {
+    "from": 80,
+    "to": 100,
+    "days": 549,
+    "share_O1": 0.211,
+    "median_V1": 1.124
+   }
+  ],
+  "ladder_rises": false
+ },
+ {
+  "era": "1990-2006",
+  "score": "F2r",
+  "first_day": "1990-01-02",
+  "last_day": "2006-12-29",
+  "days": 4287,
+  "share_of_days_with_fall": 0.122,
+  "auroc_63d_10pct": 0.805,
+  "interval_95": [
+   0.703,
+   0.887
+  ],
+  "five_bands": [
+   {
+    "from": 0,
+    "to": 19,
+    "days": 371,
+    "share_O1": 0.0,
+    "median_V1": 0.479
+   },
+   {
+    "from": 20,
+    "to": 39,
+    "days": 1094,
+    "share_O1": 0.026,
+    "median_V1": 0.602
+   },
+   {
+    "from": 40,
+    "to": 59,
+    "days": 1265,
+    "share_O1": 0.067,
+    "median_V1": 0.687
+   },
+   {
+    "from": 60,
+    "to": 79,
+    "days": 784,
+    "share_O1": 0.158,
+    "median_V1": 0.965
+   },
+   {
+    "from": 80,
+    "to": 100,
+    "days": 773,
+    "share_O1": 0.367,
+    "median_V1": 1.284
+   }
+  ],
+  "ladder_rises": true
+ },
+ {
+  "era": "2007 on",
+  "score": "F2r",
+  "first_day": "2007-01-03",
+  "last_day": "2026-07-01",
+  "days": 4904,
+  "share_of_days_with_fall": 0.162,
+  "auroc_63d_10pct": 0.664,
+  "interval_95": [
+   0.542,
+   0.768
+  ],
+  "five_bands": [
+   {
+    "from": 0,
+    "to": 19,
+    "days": 528,
+    "share_O1": 0.11,
+    "median_V1": 0.603
+   },
+   {
+    "from": 20,
+    "to": 39,
+    "days": 1169,
+    "share_O1": 0.07,
+    "median_V1": 0.689
+   },
+   {
+    "from": 40,
+    "to": 59,
+    "days": 1202,
+    "share_O1": 0.121,
+    "median_V1": 0.735
+   },
+   {
+    "from": 60,
+    "to": 79,
+    "days": 1019,
+    "share_O1": 0.235,
+    "median_V1": 0.971
+   },
+   {
+    "from": 80,
+    "to": 100,
+    "days": 986,
+    "share_O1": 0.273,
+    "median_V1": 1.483
+   }
+  ],
+  "ladder_rises": false
+ },
+ {
+  "era": "1990-2006",
+  "score": "F2v",
+  "first_day": "1990-01-02",
+  "last_day": "2006-12-29",
+  "days": 4287,
+  "share_of_days_with_fall": 0.122,
+  "auroc_63d_10pct": 0.78,
+  "interval_95": [
+   0.67,
+   0.873
+  ],
+  "five_bands": [
+   {
+    "from": 0,
+    "to": 19,
+    "days": 865,
+    "share_O1": 0.021,
+    "median_V1": 0.55
+   },
+   {
+    "from": 20,
+    "to": 39,
+    "days": 1125,
+    "share_O1": 0.04,
+    "median_V1": 0.619
+   },
+   {
+    "from": 40,
+    "to": 59,
+    "days": 808,
+    "share_O1": 0.046,
+    "median_V1": 0.725
+   },
+   {
+    "from": 60,
+    "to": 79,
+    "days": 672,
+    "share_O1": 0.246,
+    "median_V1": 0.982
+   },
+   {
+    "from": 80,
+    "to": 100,
+    "days": 817,
+    "share_O1": 0.313,
+    "median_V1": 1.288
+   }
+  ],
+  "ladder_rises": true
+ },
+ {
+  "era": "2007-2019",
+  "score": "F2v",
+  "first_day": "2007-01-03",
+  "last_day": "2019-12-31",
+  "days": 3272,
+  "share_of_days_with_fall": 0.165,
+  "auroc_63d_10pct": 0.698,
+  "interval_95": [
+   0.567,
+   0.823
+  ],
+  "five_bands": [
+   {
+    "from": 0,
+    "to": 19,
+    "days": 783,
+    "share_O1": 0.056,
+    "median_V1": 0.561
+   },
+   {
+    "from": 20,
+    "to": 39,
+    "days": 828,
+    "share_O1": 0.117,
+    "median_V1": 0.699
+   },
+   {
+    "from": 40,
+    "to": 59,
+    "days": 613,
+    "share_O1": 0.155,
+    "median_V1": 0.762
+   },
+   {
+    "from": 60,
+    "to": 79,
+    "days": 530,
+    "share_O1": 0.306,
+    "median_V1": 1.084
+   },
+   {
+    "from": 80,
+    "to": 100,
+    "days": 518,
+    "share_O1": 0.276,
+    "median_V1": 1.672
+   }
+  ],
+  "ladder_rises": false
+ },
+ {
+  "era": "2020 on",
+  "score": "F2v",
+  "first_day": "2020-01-02",
+  "last_day": "2026-07-01",
+  "days": 1632,
+  "share_of_days_with_fall": 0.155,
+  "auroc_63d_10pct": 0.584,
+  "interval_95": [
+   0.476,
+   0.773
+  ],
+  "five_bands": [
+   {
+    "from": 0,
+    "to": 19,
+    "days": 167,
+    "share_O1": 0.174,
+    "median_V1": 0.726
+   },
+   {
+    "from": 20,
+    "to": 39,
+    "days": 459,
+    "share_O1": 0.094,
+    "median_V1": 0.735
+   },
+   {
+    "from": 40,
+    "to": 59,
+    "days": 377,
+    "share_O1": 0.114,
+    "median_V1": 0.802
+   },
+   {
+    "from": 60,
+    "to": 79,
+    "days": 315,
+    "share_O1": 0.241,
+    "median_V1": 1.098
+   },
+   {
+    "from": 80,
+    "to": 100,
+    "days": 314,
+    "share_O1": 0.197,
+    "median_V1": 1.562
+   }
+  ],
+  "ladder_rises": false
+ }
+]

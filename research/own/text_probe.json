@@ -1,0 +1,561 @@
+{
+ "fomc": {
+  "documents": 272,
+  "by_year": {
+   "2026": 7,
+   "2025": 8,
+   "2024": 8,
+   "2023": 8,
+   "2022": 8,
+   "2021": 8,
+   "1993": 8,
+   "1994": 8,
+   "1995": 8,
+   "1996": 8,
+   "1997": 8,
+   "1998": 8,
+   "1999": 8,
+   "2000": 8,
+   "2001": 8,
+   "2002": 8,
+   "2003": 8,
+   "2004": 8,
+   "2005": 8,
+   "2006": 8,
+   "2007": 8,
+   "2008": 8,
+   "2009": 8,
+   "2010": 8,
+   "2011": 8,
+   "2012": 9,
+   "2013": 8,
+   "2014": 8,
+   "2015": 8,
+   "2016": 8,
+   "2017": 8,
+   "2018": 8,
+   "2019": 8,
+   "2020": 8
+  },
+  "pages": {
+   "fomccalendars.htm": 94,
+   "fomchistorical1993.htm": 8,
+   "fomchistorical1994.htm": 8,
+   "fomchistorical1995.htm": 8,
+   "fomchistorical1996.htm": 8,
+   "fomchistorical1997.htm": 8,
+   "fomchistorical1998.htm": 8,
+   "fomchistorical1999.htm": 8,
+   "fomchistorical2000.htm": 8,
+   "fomchistorical2001.htm": 8,
+   "fomchistorical2002.htm": 8,
+   "fomchistorical2003.htm": 8,
+   "fomchistorical2004.htm": 8,
+   "fomchistorical2005.htm": 8,
+   "fomchistorical2006.htm": 8,
+   "fomchistorical2007.htm": 10,
+   "fomchistorical2008.htm": 15,
+   "fomchistorical2009.htm": 16,
+   "fomchistorical2010.htm": 16,
+   "fomchistorical2011.htm": 16,
+   "fomchistorical2012.htm": 16,
+   "fomchistorical2013.htm": 16,
+   "fomchistorical2014.htm": 16,
+   "fomchistorical2015.htm": 16,
+   "fomchistorical2016.htm": 16,
+   "fomchistorical2017.htm": 16,
+   "fomchistorical2018.htm": 16,
+   "fomchistorical2019.htm": 16,
+   "fomchistorical2020.htm": 16,
+   "fomchistorical2021.htm": "HTTPError 404",
+   "fomchistorical2022.htm": "HTTPError 404",
+   "fomchistorical2023.htm": "HTTPError 404",
+   "fomchistorical2024.htm": "HTTPError 404",
+   "fomchistorical2025.htm": "HTTPError 404",
+   "fomchistorical2026.htm": "HTTPError 404"
+  },
+  "samples": {
+   "1993-02-03": {
+    "url": "https://www.federalreserve.gov/fomc/MINUTES/1993/19930203min.htm",
+    "bytes": 82772,
+    "words": 10497,
+    "risk_per_1000": 2.57,
+    "head": "Minutes of the Federal Open Market Committee Meeting of February 2-3, 1993 A meeting of the Federal Open Market Committee was held in the offices of the Board o",
+    "tail": "f the Committee would be held on Tuesday, March 23, 1993. The meeting adjourned. Secretary Return to top FOMC Home | Monetary policy Accessibility | Contact Us "
+   },
+   "1996-01-30": {
+    "url": "https://www.federalreserve.gov/fomc/minutes/19960130.htm",
+    "bytes": 74616,
+    "words": 9686,
+    "risk_per_1000": 2.58,
+    "head": "Minutes of the Federal Open Market Committee Meeting of January 30-31, 1996 A meeting of the Federal Open Market Committee was held in the offices of the Board ",
+    "tail": "d establishment of its monetary and debt ranges for 1996. [Return to top] Home | FOMC Accessibility To comment on this site, please fill out our feedback form. "
+   },
+   "2001-01-31": {
+    "url": "https://www.federalreserve.gov/fomc/minutes/20010131.htm",
+    "bytes": 65767,
+    "words": 8989,
+    "risk_per_1000": 4.0,
+    "head": "Minutes of the Federal Open Market Committee January 30-31, 2001 A meeting of the Federal Open Market Committee was held in the offices of the Board of Governor",
+    "tail": "f the Federal Reserve asset portfolio. 3 Attended Wednesday session only. Home | FOMC Accessibility To comment on this site, please fill out our feedback form. "
+   },
+   "2005-02-02": {
+    "url": "https://www.federalreserve.gov/fomc/minutes/20050202.htm",
+    "bytes": 53386,
+    "words": 7053,
+    "risk_per_1000": 3.12,
+    "head": "Minutes of the Federal Open Market Committee February 1-2, 2005 A meeting of the Federal Open Market Committee was held in the offices of the Board of Governors",
+    "tail": "sfactory to the board of directors of the Federal Reserve Bank of New York. Return to text Return to top FOMC Home | Monetary policy Accessibility | Contact Us "
+   },
+   "2009-01-28": {
+    "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20090128.htm",
+    "bytes": 82701,
+    "words": 10814,
+    "risk_per_1000": 5.18,
+    "head": "Minutes of the Federal Open Market Committee January 27-28, 2009 FOMC Minutes | Summary of Economic Projections A meeting of the Federal Open Market Committee w",
+    "tail": "ard and the FOMC. Return to text 3. Attended portion of the meeting on Tuesday that was a joint session of the Board and the FOMC. Return to text Return to top "
+   },
+   "2015-01-28": {
+    "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20150128.htm",
+    "bytes": 179209,
+    "words": 14401,
+    "risk_per_1000": 4.79,
+    "head": "Minutes of the Federal Open Market Committee January 27-28, 2015 A meeting of the Federal Open Market Committee was held in the offices of the Board of Governor",
+    "tail": "rency Operations, Procedural Instructions with Respect to Foreign Currency Operations, and Program for Security of FOMC Information. Return to text Back to Top "
+   },
+   "2024-01-31": {
+    "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20240131.htm",
+    "bytes": 133485,
+    "words": 7606,
+    "risk_per_1000": 9.33,
+    "head": "Minutes of the Federal Open Market Committee January 30\u201331, 2024 A joint meeting of the Federal Open Market Committee and the Board of Governors of the Federal ",
+    "tail": "zations.htm . Return to text 6. Kartik B. Athreya's selection was effective upon employment at the Federal Reserve Bank of New York. Return to text Back to Top "
+   }
+  }
+ },
+ "beige_minneapolis": {
+  "1983-01": "HTTPError 404",
+  "1983-02": {
+   "bytes": 97551,
+   "words": 886,
+   "day": "1983-02-02",
+   "weak": 20,
+   "strong": 33,
+   "head": "National Summary: February 1983 | The Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: February 1983 February "
+  },
+  "1983-03": {
+   "bytes": 102310,
+   "words": 1030,
+   "day": "1983-03-23",
+   "weak": 12,
+   "strong": 39,
+   "head": "National Summary: March 1983 | The Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: March 1983 March 23, 1983 "
+  },
+  "1983-04": "HTTPError 404",
+  "1983-05": {
+   "bytes": 99596,
+   "words": 961,
+   "day": "1983-05-18",
+   "weak": 12,
+   "strong": 42,
+   "head": "National Summary: May 1983 | The Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: May 1983 May 18, 1983 Prefac"
+  },
+  "1983-06": "HTTPError 404",
+  "1983-07": {
+   "bytes": 95747,
+   "words": 861,
+   "day": "1983-07-01",
+   "weak": 13,
+   "strong": 31,
+   "head": "National Summary: July 1983 | The Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: July 1983 July 1, 1983 Over"
+  },
+  "1983-08": {
+   "bytes": 97196,
+   "words": 821,
+   "day": "1983-08-10",
+   "weak": 13,
+   "strong": 34,
+   "head": "National Summary: August 1983 | The Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: August 1983 August 10, 19"
+  },
+  "1983-09": {
+   "bytes": 92517,
+   "words": 760,
+   "day": "1983-09-20",
+   "weak": 18,
+   "strong": 28,
+   "head": "National Summary: September 1983 | The Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: September 1983 Septemb"
+  },
+  "1983-10": "HTTPError 404",
+  "1983-11": {
+   "bytes": 97354,
+   "words": 888,
+   "day": "1983-11-02",
+   "weak": 10,
+   "strong": 42,
+   "head": "National Summary: November 1983 | The Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: November 1983 November "
+  },
+  "1983-12": {
+   "bytes": 89978,
+   "words": 699,
+   "day": "1983-12-06",
+   "weak": 12,
+   "strong": 33,
+   "head": "National Summary: December 1983 | The Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: December 1983 December "
+  },
+  "1990-01": {
+   "bytes": 104276,
+   "words": 1068,
+   "day": "1990-01-24",
+   "weak": 34,
+   "strong": 28,
+   "head": "National Summary: January 1990 | The Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: January 1990 January 24,"
+  },
+  "1990-02": "HTTPError 404",
+  "1990-03": {
+   "bytes": 101219,
+   "words": 1025,
+   "day": "1990-03-14",
+   "weak": 33,
+   "strong": 34,
+   "head": "National Summary: March 1990 | The Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: March 1990 March 14, 1990 "
+  },
+  "1990-04": "HTTPError 404",
+  "1990-05": {
+   "bytes": 118518,
+   "words": 1518,
+   "day": "1990-05-02",
+   "weak": 28,
+   "strong": 49,
+   "head": "National Summary: May 1990 | The Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: May 1990 May 2, 1990 Distric"
+  },
+  "1990-06": {
+   "bytes": 108603,
+   "words": 1204,
+   "day": "1990-06-20",
+   "weak": 26,
+   "strong": 32,
+   "head": "National Summary: June 1990 | The Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: June 1990 June 20, 1990 The"
+  },
+  "1990-07": "HTTPError 404",
+  "1990-08": {
+   "bytes": 113524,
+   "words": 1416,
+   "day": "1990-08-08",
+   "weak": 29,
+   "strong": 37,
+   "head": "National Summary: August 1990 | The Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: August 1990 August 8, 199"
+  },
+  "1990-09": {
+   "bytes": 98467,
+   "words": 927,
+   "day": "1990-09-19",
+   "weak": 28,
+   "strong": 27,
+   "head": "National Summary: September 1990 | The Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: September 1990 Septemb"
+  },
+  "1990-10": {
+   "bytes": 95262,
+   "words": 802,
+   "day": "1990-10-31",
+   "weak": 34,
+   "strong": 21,
+   "head": "National Summary: October 1990 | The Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: October 1990 October 31,"
+  },
+  "1990-11": "HTTPError 404",
+  "1990-12": {
+   "bytes": 96262,
+   "words": 864,
+   "day": "1990-12-05",
+   "weak": 30,
+   "strong": 16,
+   "head": "National Summary: December 1990 | The Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: December 1990 December "
+  },
+  "1996-01": {
+   "bytes": 104610,
+   "words": 1083,
+   "day": "1996-01-17",
+   "weak": 18,
+   "strong": 31,
+   "head": "National Summary: January 1996 | The Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: January 1996 January 17,"
+  },
+  "1996-02": "HTTPError 404",
+  "1996-03": {
+   "bytes": 114079,
+   "words": 1327,
+   "day": "1996-03-13",
+   "weak": 21,
+   "strong": 52,
+   "head": "National Summary: March 1996 | The Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: March 1996 March 13, 1996 "
+  },
+  "1996-04": "HTTPError 404",
+  "1996-05": {
+   "bytes": 120241,
+   "words": 1467,
+   "day": "1996-05-08",
+   "weak": 17,
+   "strong": 59,
+   "head": "National Summary: May 1996 | The Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: May 1996 May 8, 1996 Economi"
+  },
+  "1996-06": {
+   "bytes": 121852,
+   "words": 1483,
+   "day": "1996-06-19",
+   "weak": 29,
+   "strong": 64,
+   "head": "National Summary: June 1996 | The Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: June 1996 June 19, 1996 Rep"
+  },
+  "1996-07": "HTTPError 404",
+  "1996-08": {
+   "bytes": 112667,
+   "words": 1292,
+   "day": "1996-08-07",
+   "weak": 21,
+   "strong": 48,
+   "head": "National Summary: August 1996 | The Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: August 1996 August 7, 199"
+  },
+  "1996-09": {
+   "bytes": 110224,
+   "words": 1127,
+   "day": "1996-09-11",
+   "weak": 12,
+   "strong": 32,
+   "head": "National Summary: September 1996 | The Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: September 1996 Septemb"
+  },
+  "1996-10": {
+   "bytes": 127493,
+   "words": 1804,
+   "day": "1996-10-30",
+   "weak": 29,
+   "strong": 86,
+   "head": "National Summary: October 1996 | The Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: October 1996 October 30,"
+  },
+  "1996-11": "HTTPError 404",
+  "1996-12": {
+   "bytes": 125548,
+   "words": 1519,
+   "day": "1996-12-04",
+   "weak": 14,
+   "strong": 55,
+   "head": "National Summary: December 1996 | The Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: December 1996 December "
+  },
+  "2010-01": {
+   "bytes": 156675,
+   "words": 2509,
+   "day": "2010-01-13",
+   "weak": 63,
+   "strong": 86,
+   "head": "National Summary: January 2010 | The Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: January 2010 January 13,"
+  },
+  "2010-02": "HTTPError 404",
+  "2010-03": {
+   "bytes": 153609,
+   "words": 2540,
+   "day": "2010-03-03",
+   "weak": 69,
+   "strong": 86,
+   "head": "National Summary: March 2010 | The Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: March 2010 March 3, 2010 P"
+  },
+  "2010-04": {
+   "bytes": 132925,
+   "words": 1833,
+   "day": "2010-04-14",
+   "weak": 25,
+   "strong": 67,
+   "head": "National Summary: April 2010 | The Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: April 2010 April 14, 2010 "
+  },
+  "2010-05": "HTTPError 404",
+  "2010-06": {
+   "bytes": 120540,
+   "words": 1481,
+   "day": "2010-06-09",
+   "weak": 13,
+   "strong": 70,
+   "head": "National Summary: June 2010 | The Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: June 2010 June 9, 2010 Prep"
+  },
+  "2010-07": {
+   "bytes": 147096,
+   "words": 2268,
+   "day": "2010-07-28",
+   "weak": 45,
+   "strong": 71,
+   "head": "National Summary: July 2010 | The Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: July 2010 July 28, 2010 Pre"
+  },
+  "2010-08": "HTTPError 404",
+  "2010-09": {
+   "bytes": 149006,
+   "words": 2279,
+   "day": "2010-09-08",
+   "weak": 46,
+   "strong": 78,
+   "head": "National Summary: September 2010 | The Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: September 2010 Septemb"
+  },
+  "2010-10": {
+   "bytes": 150997,
+   "words": 2295,
+   "day": "2010-10-20",
+   "weak": 32,
+   "strong": 107,
+   "head": "National Summary: October 2010 | The Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: October 2010 October 20,"
+  },
+  "2010-11": "HTTPError 404",
+  "2010-12": {
+   "bytes": 141707,
+   "words": 2049,
+   "day": "2010-12-01",
+   "weak": 26,
+   "strong": 84,
+   "head": "National Summary: December 2010 | The Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: December 2010 December "
+  },
+  "2024-01": {
+   "bytes": 110667,
+   "words": 1204,
+   "day": "2024-01-17",
+   "weak": 32,
+   "strong": 59,
+   "head": "National Summary: January 2024 | Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: January 2024 January 17, 202"
+  },
+  "2024-02": "HTTPError 404",
+  "2024-03": {
+   "bytes": 111214,
+   "words": 1175,
+   "day": "2024-03-06",
+   "weak": 32,
+   "strong": 71,
+   "head": "National Summary: March 2024 | Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: March 2024 March 6, 2024 This "
+  },
+  "2024-04": {
+   "bytes": 109739,
+   "words": 1169,
+   "day": "2024-04-17",
+   "weak": 23,
+   "strong": 74,
+   "head": "National Summary: April 2024 | Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: April 2024 April 17, 2024 This"
+  },
+  "2024-05": {
+   "bytes": 110687,
+   "words": 1184,
+   "day": "2024-05-29",
+   "weak": 29,
+   "strong": 76,
+   "head": "National Summary: May 2024 | Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: May 2024 May 29, 2024 This repor"
+  },
+  "2024-06": "HTTPError 404",
+  "2024-07": {
+   "bytes": 109909,
+   "words": 1169,
+   "day": "2024-07-17",
+   "weak": 31,
+   "strong": 76,
+   "head": "National Summary: July 2024 | Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: July 2024 July 17, 2024 This re"
+  },
+  "2024-08": "HTTPError 404",
+  "2024-09": {
+   "bytes": 110384,
+   "words": 1170,
+   "day": "2024-09-04",
+   "weak": 48,
+   "strong": 68,
+   "head": "National Summary: September 2024 | Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: September 2024 September 4"
+  },
+  "2024-10": {
+   "bytes": 112028,
+   "words": 1203,
+   "day": "2024-10-23",
+   "weak": 33,
+   "strong": 69,
+   "head": "National Summary: October 2024 | Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: October 2024 October 23, 202"
+  },
+  "2024-11": "HTTPError 404",
+  "2024-12": {
+   "bytes": 110955,
+   "words": 1188,
+   "day": "2024-12-04",
+   "weak": 23,
+   "strong": 87,
+   "head": "National Summary: December 2024 | Federal Reserve Bank of Minneapolis Home Region And Community Beige Book Archive National Summary: December 2024 December 4, 2"
+  }
+ },
+ "beige_board": {
+  "beige-book-archive.htm": {
+   "links": 32,
+   "sample": [
+    "/monetarypolicy/publications/beige-book-default.htm",
+    "/monetarypolicy/publications/beige-book-default.htm",
+    "/monetarypolicy/beigebook2025.htm",
+    "/monetarypolicy/beigebook2024.htm",
+    "/monetarypolicy/beigebook2023.htm",
+    "/monetarypolicy/beigebook2022.htm",
+    "/monetarypolicy/beigebook2021.htm",
+    "/monetarypolicy/beigebook2020.htm",
+    "/monetarypolicy/beigebook2019.htm",
+    "/monetarypolicy/beigebook2018.htm",
+    "/monetarypolicy/beigebook2017.htm",
+    "/monetarypolicy/beigebook2016.htm"
+   ]
+  },
+  "beigebook1996.htm": {
+   "links": 8,
+   "sample": [
+    "/monetarypolicy/publications/beige-book-default.htm",
+    "/monetarypolicy/publications/beige-book-default.htm",
+    "/monetarypolicy/beige-book-archive.htm",
+    "https://www.minneapolisfed.org/region-and-community/regional-economic-indicators/beige-book-archive",
+    "https://www.federalreserve.gov/fomc/beigebook/1996/19961030/default.htm",
+    "https://www.federalreserve.gov/monetarypolicy/files/fomc19961113beige19961030.pdf",
+    "https://www.federalreserve.gov/fomc/beigebook/1996/19961204/default.htm",
+    "https://www.federalreserve.gov/monetarypolicy/files/fomc19961217beige19961204.pdf"
+   ]
+  },
+  "beigebook2010.htm": {
+   "links": 20,
+   "sample": [
+    "/monetarypolicy/publications/beige-book-default.htm",
+    "/monetarypolicy/publications/beige-book-default.htm",
+    "/monetarypolicy/beige-book-archive.htm",
+    "https://www.minneapolisfed.org/region-and-community/regional-economic-indicators/beige-book-archive",
+    "https://www.federalreserve.gov/fomc/beigebook/2010/20100113/default.htm",
+    "https://www.federalreserve.gov/fomc/beigebook/2010/20100113/fullreport20100113.pdf",
+    "https://www.federalreserve.gov/fomc/beigebook/2010/20100303/default.htm",
+    "https://www.federalreserve.gov/fomc/beigebook/2010/20100303/fullreport20100303.pdf",
+    "https://www.federalreserve.gov/fomc/beigebook/2010/20100414/default.htm",
+    "https://www.federalreserve.gov/fomc/beigebook/2010/20100414/fullreport20100414.pdf",
+    "https://www.federalreserve.gov/fomc/beigebook/2010/20100609/default.htm",
+    "https://www.federalreserve.gov/fomc/beigebook/2010/20100609/fullreport20100609.pdf"
+   ]
+  },
+  "beigebook2024.htm": {
+   "links": 20,
+   "sample": [
+    "/monetarypolicy/publications/beige-book-default.htm",
+    "/monetarypolicy/publications/beige-book-default.htm",
+    "/monetarypolicy/beige-book-archive.htm",
+    "https://www.minneapolisfed.org/region-and-community/regional-economic-indicators/beige-book-archive",
+    "/monetarypolicy/beigebook202401-summary.htm",
+    "/publications/files/BeigeBook_20240117.pdf",
+    "/monetarypolicy/beigebook202402-summary.htm",
+    "/monetarypolicy/files/BeigeBook_20240306.pdf",
+    "/monetarypolicy/beigebook202404-summary.htm",
+    "/monetarypolicy/files/BeigeBook_20240417.pdf",
+    "/monetarypolicy/beigebook202405-summary.htm",
+    "/monetarypolicy/files/BeigeBook_20240529.pdf"
+   ]
+  },
+  "beige-book-default.htm": {
+   "links": 19,
+   "sample": [
+    "/monetarypolicy/publications/beige-book-default.htm",
+    "/monetarypolicy/beigebook202601-summary.htm",
+    "https://www.federalreserve.gov/monetarypolicy/files/BeigeBook_20260114.pdf",
+    "/monetarypolicy/beigebook202602-summary.htm",
+    "/monetarypolicy/files/BeigeBook_20260304.pdf",
+    "/monetarypolicy/beigebook202604-summary.htm",
+    "/monetarypolicy/files/BeigeBook_20260415.pdf",
+    "/monetarypolicy/beigebook202605-summary.htm",
+    "https://www.federalreserve.gov/monetarypolicy/files/BeigeBook_20260603.pdf",
+    "/monetarypolicy/beigebook202607-summary.htm",
+    "/monetarypolicy/files/BeigeBook_20260715.pdf",
+    "/monetarypolicy/beigebook202608-summary.htm"
+   ]
+  }
+ }
+}

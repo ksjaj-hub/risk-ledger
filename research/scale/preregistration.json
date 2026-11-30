@@ -1,0 +1,58 @@
+{
+  "written": "2026-11-29, before scripts/research_scale.py produced any number on real data",
+  "status": "Fixed. Not edited after results exist. Hindsight on revised data; not part of the ledger; not a forecast. The rule in force (v3) and the published score do not change in this round.",
+  "asked_for": "The owner (2026-11-29): do not change the score just so that it moves every day. Define the number by one consistent standard, then backtest whether our number would have been right in the past.",
+  "problem_with_the_number_today": [
+    "The v3 score is the sum of five inputs each cut into four levels, so it can only take 16 values, and the cut points (VIX 15/20/30 and so on) are round numbers chosen by hand, a different yardstick for each input.",
+    "A score of 33 has no meaning of its own. Nothing says what 33 is 33 of.",
+    "In ten-point bands the v3 score does not rise in step with what followed (research/v4/score_bins.json, since 2007: 25.6% of days at 50-59 were followed by a 10% fall, 1.3% of days at 60-69)."
+  ],
+  "this_is_not": "A search for a more accurate score. Rounds 1 to 9 and the three internal tests found none on these kinds of inputs, and that stands. The inputs do not change here. Only the yardstick does: one definition for every input instead of hand-picked cut points. The question is whether a number defined that way is at least as right as v3 and whether it is right in an orderly way.",
+  "claim_the_number_makes": "A thermometer, not a forecast. 'Market stress today is higher than on N% of all past days.' The number does not claim to see a fall before it starts. Earlier rounds showed that near a market high nothing built on these inputs does (AUROC 0.507 within 5% of the high), and this round does not expect to change that.",
+  "candidate": {
+    "name": "P (past-rank score)",
+    "number_of_candidates": 1,
+    "inputs": "The same five as v3, on the long stand-in series of round 1: VIX (VXO before 1990), Moody's Baa minus 10-year Treasury spread (BAA10Y), minus the 10-year minus 3-month Treasury spread (T10Y3M), Chicago Fed NFCI used 5 trading days late, and the fall in percent of the Ken French total US market index from its 252-trading-day high.",
+    "step_1": "For each input on day t: its rank among all of its own values from 1986-01-02 up to and including day t, as a share between 0 and 1 (values below it, plus half of the values equal to it, divided by the count). Only the past is used; nothing after day t.",
+    "step_2": "Average the five ranks with equal weights. A day is scored only when all five inputs exist.",
+    "step_3": "The score is the rank of that average among all such averages up to and including day t, times 100, rounded to a whole number 0 to 100.",
+    "start": "Scores are used from the first day on or after 1990-01-02 that has at least 1,000 earlier scored days behind it.",
+    "fitted_to_outcomes": "Nothing. No weight, cut point or window is chosen by looking at what the market did afterwards. That is why the whole period can serve as the backtest of the rule as it would have been published each day."
+  },
+  "what_right_means": {
+    "O1": "The market closes 10% or more below today's close on some day within the next 63 trading days (as in rounds 1 to 9).",
+    "V1": "Standard deviation of the market's daily returns over the next 21 trading days.",
+    "bands": "Five fixed bands of the score: 0-19, 20-39, 40-59, 60-79, 80-100. Ten fixed bands for the finer check: 0-9, 10-19, ..., 90-100.",
+    "periods": "A: 1990-01-02 to 2006-12-29. B: 2007-01-03 to the last day with 63 trading days after it. Each criterion has to hold in both, because earlier rounds found that what holds in one often fails in the other.",
+    "baseline": "v3_long: rules/v3.json thresholds on the same series, exactly as in round 1."
+  },
+  "passes_when": {
+    "K1_ladder_falls": "In A and in B: the share of days followed by O1 does not go down from one of the five bands to the next (one dip of at most 1.0 percentage point is allowed), and the share in the top band is at least twice the share in the bottom band.",
+    "K2_ladder_swings": "In A and in B: the median of V1 rises from each of the five bands to the next, with no exception.",
+    "K3_not_worse_than_v3": "O1 AUROC of P minus that of v3_long is -0.01 or better in A and in B, and in B the lower end of the 90% interval of the difference (63-day moving-block bootstrap, 2,000 draws, seed 20261129) is -0.05 or better.",
+    "K4_fine_grain": "In A and in B: across the ten bands, the Spearman rank correlation between the band's order and its share of days followed by O1 is 0.80 or more. Bands with fewer than 50 days are left out. The same figure is shown for v3_long.",
+    "K5_hot_when_it_is_hot": "Episodes: every fall of 15% or more from a running high to the following low in the market index, found mechanically, with a high on or after 1990-01-02. On the first day the market closes 10% or more below the episode's high, the score is 60 or more in at least 75% of the episodes.",
+    "K6_fresh_markets": "Data never used in this project: ten stock indices outside the US, daily closes from Yahoo Finance: Nikkei 225, FTSE 100, DAX, CAC 40, Hang Seng, KOSPI, S&P/ASX 200, S&P/TSX Composite, BSE Sensex, SMI. Only the two inputs that exist for them (fall from the 252-day high, and 21-day realized volatility standing in for the VIX), same three steps, each index ranked against its own past, used after 1,000 scored days. Passes when, over all index-days pooled, the O1 ladder meets K1; the top band's share is above the bottom band's in at least 8 of the 10 indices; and the lower end of the 90% interval of the pooled O1 AUROC (63-day blocks drawn within each index) is above 0.55. Listed before any of these files was read for outcomes. Bovespa was left out for its currency changes in the early 1990s, Euro Stoxx 50 because it starts in 2007 and repeats the DAX and CAC."
+  },
+  "verdicts": {
+    "all six pass": "P may be put to the owner as the number for a rule v4, with a shadow record beside the live score first. The five states and their names are a separate decision.",
+    "K1 to K5 pass, K6 fails": "Right on US history, not confirmed on fresh data. Not proposed as a rule. Shadow record only, if the owner wants it.",
+    "any of K1 to K4 fails": "Not proposed. v3 stays and the result is reported as it is."
+  },
+  "known_before_this_round": [
+    "A close relative, C2 of round 1 (ranks frozen on 1990-2006, equal weights), scored O1 AUROC 0.836 in A and 0.639 in B against v3's 0.835 and 0.625. So K3 is likely to pass and is not news. What has not been looked at for any rank-based score: K1, K2, K4, K5 and K6.",
+    "The US market history since 1927 has been used many times in this project. Only K6 is on data nobody here has looked at, and it tests two of the five inputs. World markets fall together, so ten indices are far fewer than ten independent tests.",
+    "A score built on prices alone (fall from the high plus realized volatility) ordered falls on US data 1927-1985 (10% falls by fifth: 2.6 / 8.7 / 9.6 / 19.1 / 35.4%). K6 asks whether that carries to other markets.",
+    "The share of calm days followed by a 10% fall moved from 0% (1990-2006) to 10.3% (2007 on) under v3. Band frequencies do not transfer between periods as probabilities. This round does not test that again and will not turn the bands into probabilities.",
+    "1986-1989 cannot be scored by P (it is the warm-up), and C2 was below chance there (0.334, the 1987 crash). That weakness is not tested here and remains.",
+    "A pass says nothing about investing. The internal tests found no rule on these inputs that beat simple alternatives."
+  ],
+  "also_reported_no_verdict": [
+    "Share of O1 days and median V1 by band in A and B side by side, so the shift between periods is visible.",
+    "For each episode of K5: the score on the day of the high, the score on the first day 10% down, and trading days from the high to the first score of 80 or more.",
+    "How the number moves: distinct values, median absolute daily change, share of days with a change of 10 points or more, and the same for v3_long.",
+    "O1 AUROC of the VIX rank alone, and the correlation of P with it. If P is not distinguishable from the VIX alone, the page should not present it as more than that.",
+    "Two sensitivities, not eligible for any verdict: S1 ranks over a rolling 2,520-day window instead of all past days; S2 the plain average of step 2 without step 3.",
+    "The score P would have shown on the latest day the data allow."
+  ]
+}

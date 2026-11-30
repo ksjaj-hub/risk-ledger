@@ -1,0 +1,343 @@
+{
+ "written": "2026-11-30 (UTC 2026-11-29 evening), after the build stage (which reads no outcome) and before any candidate was judged.",
+ "question": "Is there an indicator, built from data others have not combined this way, that says something about coming falls that the price and the VIX do not?",
+ "criteria_and_why": [
+  {
+   "criterion": "What is measured (E)",
+   "value": "Among days on which the price and the VIX read the same, were the candidate's higher readings followed by falls more often than its lower ones. 0.5 = adds nothing.",
+   "why": "Four rounds on price-based scores ended at a score that is the VIX again (correlation 0.944). An indicator of our own is worth having only if it knows something the price and the VIX do not. Same standard as Giglio, Kelly, Pruitt 2016 (JFE), who rank systemic-risk measures by what they add.",
+   "kind_of_reason": "our earlier results; paper"
+  },
+  {
+   "criterion": "What 'reads the same' means (cells)",
+   "value": "VIX rank in tenths (realized volatility rank before the VIX exists) x fall from the 252-day high (edges 2, 5, 10, 20%) x distance from the 200-day average (edges -5, 0, +5%)",
+   "why": "Measured on price-only series before any candidate was judged: with three-by-three cells our own score still scored 0.550, with tenths 0.529, and without the 200-day average a price-only series reached 0.73 in 2007-2019. With all three parts no price-only series passes the rules below. 5/10/20% are the market's usual words (pullback, correction, bear market), 0 is the usual 200-day line (Faber 2007); 2% and +-5% are our judgment.",
+   "kind_of_reason": "measured; convention; two edges are our judgment"
+  },
+  {
+   "criterion": "Outcome, fast clock (daily and weekly data)",
+   "value": "The lowest close of the next 63 trading days is 10% or more below today's close",
+   "why": "One quarter is the horizon at which the thermometer still worked in round 4; 10% is the usual definition of a correction. One outcome per clock, because every extra outcome multiplies the chances of a lucky pass (Harvey, Liu, Zhu 2016, RFS).",
+   "kind_of_reason": "convention; paper"
+  },
+  {
+   "criterion": "Outcome, slow clock (monthly and quarterly data)",
+   "value": "The lowest close of the next 252 trading days is 20% or more below today's close",
+   "why": "20% is the usual definition of a bear market; slow data cannot speak to a quarter. Greenwood, Shleifer, You 2019 and Greenwood et al. 2022 use two to three years.",
+   "kind_of_reason": "convention; paper"
+  },
+  {
+   "criterion": "All days are judged, not only days near the high",
+   "value": "E on every day; E on days within 5% of the high is reported beside it but decides nothing",
+   "why": "Calibration: perfect foresight used only near the high did not reduce the worst loss at all and added 0.14 to the Sharpe ratio; on all days it added 0.71 and halved the worst loss.",
+   "kind_of_reason": "measured"
+  },
+  {
+   "criterion": "Rank against the candidate's own past, first 1,000 days not ranked",
+   "value": "Share of its own earlier values at or below today's",
+   "why": "Uses nothing from the future and makes unlike units comparable; the ECB's CISS is built the same way (Hollo, Kremer, Lo Duca 2012). 1,000 days (four years) is our judgment, unchanged from the earlier rounds.",
+   "kind_of_reason": "paper; one number is our judgment"
+  },
+  {
+   "criterion": "Direction fixed in advance",
+   "value": "Each candidate's 'higher = riskier' is written in the catalog; the test is one-sided",
+   "why": "Choosing the sign after looking doubles the chance of a lucky pass. Each sign follows the paper or the practitioner claim cited in the catalog.",
+   "kind_of_reason": "standard practice"
+  },
+  {
+   "criterion": "Only what was published by that day",
+   "value": "Daily market closes: same day. Filings and foreign closes: next day. OFR index: 2 days. Weekly Fed data: 5 days (bank credit 10). CFTC: 4 days. Monthly: one full month after the month ends. BIS quarterly: two quarters after the quarter ends.",
+   "why": "The release calendars of each source, rounded up. An indicator that needs unpublished numbers cannot be used.",
+   "kind_of_reason": "release schedules"
+  },
+  {
+   "criterion": "How chance is measured",
+   "value": "The candidate is slid along its own whole record (circular, at least 252 days) 2,000 times and E is recomputed; p = share of slides at least as good",
+   "why": "A slowly moving series lines up with a few big falls by luck far more often than textbook formulas assume (Ferson, Sarkissian, Simin 2003, JF). Sliding keeps the candidate's own slowness. Of three ways compared on slow noise series this was the only one whose pass rate stayed near its label: at a 5% label, sliding inside the period passed up to 26% of slow noise, sliding in one piece up to 24%, this one 5 to 8% (2,400 noise series). 252 = the longest outcome window. 2,000 gives a smallest p of 0.0005.",
+   "kind_of_reason": "paper; measured"
+  },
+  {
+   "criterion": "Period ends are trimmed",
+   "value": "The last 63 (252) days of each period are not judged",
+   "why": "Their outcome windows reach into the next period (purging, Lopez de Prado 2018).",
+   "kind_of_reason": "standard practice"
+  },
+  {
+   "criterion": "Three periods in a row",
+   "value": "Type A (ranked by 1980): to 1989, 1990-2019, 2020 on. Type B (by 1997): to 2006, 2007-2019, 2020 on. Type C (by 2006): to 2013, 2014-2019, 2020 on. Type D (later): to 2019, 2020 on.",
+   "why": "Predictors lose a quarter of their strength outside the sample they were found in and more than half after publication (McLean, Pontiff 2016, JF). A candidate must work again in years that played no part in choosing it. 1990 is where the VIX begins and where every earlier round split; 2007 is the split of the earlier rounds; 2014 halves what is left; 2020 on is the latest period and holds three unlike falls (2020, 2022, 2025). The split years are our judgment, fixed before any candidate was judged. We know the dates of those falls from earlier work: the last period is untouched by these candidates, not unknown to us.",
+   "kind_of_reason": "paper; split years are our judgment"
+  },
+  {
+   "criterion": "Pass marks",
+   "value": "First period p <= 0.10, second p <= 0.02, last p <= 0.10, all three",
+   "why": "Chosen as the most lenient of eight sets tried on synthetic signals that keeps the chance of even one lucky 'publishable' among all planned tests under 5%: per candidate the three stages multiply to at most 0.00034 (seen: 1 of 2,400 noise series), times 76 planned paths = 2.6%, leaving room for the stages not being fully independent. 5% is the convention.",
+   "kind_of_reason": "measured; 5% is a convention"
+  },
+  {
+   "criterion": "What a pass is worth",
+   "value": "Reported with every pass: nothing is added to the rule",
+   "why": "Checked on 480 planted signals: of those that passed, 87% (fast) and 97% (slow) would have improved a simple de-risking rule over holding a constant mix after costs, and days in their top fifth saw falls 4 to 10 times as often as other days. Of those that failed, 45% and 78%. The rules miss weak true signals: a fast signal of strength 0.68 gets through 42% of the time with a long history and 10% with a short one.",
+   "kind_of_reason": "measured"
+  },
+  {
+   "criterion": "Second chance for long histories",
+   "value": "A type A candidate that fails before 1990 is judged once more as if it began in 1990 (type B periods) and is labelled 'since 1990 only'",
+   "why": "Markets before index futures and the VIX were different; a signal that exists only since 1990 is still of use. The 21 extra paths are counted in the 76 above. Noise passing this way: 0 of 2,400.",
+   "kind_of_reason": "our judgment, costed by measurement"
+  },
+  {
+   "criterion": "Verdicts",
+   "value": "Publishable: all three periods. Shadow record (tracked forward, not shown as validated): first two periods passed and the last points the right way (E > 0.5) without passing; or a type D candidate that passes both of its periods. Otherwise: not confirmed.",
+   "why": "Type D has only one period before the last; noise passes its two stages 1.6% of the time (39 of 2,400), too often for a claim, often enough to be worth watching.",
+   "kind_of_reason": "measured"
+  },
+  {
+   "criterion": "Strong enough to act on",
+   "value": "E of 0.75 or more (fast) or 0.80 or more (slow) in both of the last two periods",
+   "why": "The smallest strength at which at least 93% of planted signals beat the constant mix in both test windows. Below it a real signal still informs but trading on it lost money about half the time (strength 0.65-0.70: 61%).",
+   "kind_of_reason": "measured"
+  },
+  {
+   "criterion": "Reported beside each result, deciding nothing",
+   "value": "E of five price-only clones on the same days; number of separate falls in the period; E near the high",
+   "why": "An earlier draft required three falls per period and E above the best clone. Both were dropped: the calibration already prices short periods into p, and the best of five noisy clones is a moving bar with no stated error rate. The 200-day average was moved into the cells instead.",
+   "kind_of_reason": "dropped for lack of a reason"
+  },
+  {
+   "criterion": "If two or more pass the second period",
+   "value": "Their plain average rank is fixed before the last period is read and judged there as one more test",
+   "why": "Equal weights do as well as fitted ones out of sample (DeMiguel, Garlappi, Uppal 2009, RFS) and leave nothing to tune.",
+   "kind_of_reason": "paper"
+  },
+  {
+   "criterion": "The last period runs once",
+   "value": "The script refuses a second run",
+   "why": "A period that has been looked at can no longer confirm anything.",
+   "kind_of_reason": "standard practice"
+  },
+  {
+   "criterion": "Later additions",
+   "value": "Named now: manager tone in filings, FOMC minutes, stability reports, Beige Book (4 tests, inside the 76). Anything else added later can reach 'shadow record' at most.",
+   "why": "The 5% budget was computed for the tests planned here.",
+   "kind_of_reason": "arithmetic"
+  }
+ ],
+ "criteria_were_tested_first": {
+  "how": "Synthetic signals were put through the exact procedure before any candidate: pure noise at five speeds, and signals with a known amount of truth planted in them. Three rounds (1,590 + 2,626 + 2,880 signals); the procedure was repaired twice on what the first two found. The repairs: chance is measured along the whole record, ranks start where the candidate starts, the 200-day average joins the cells.",
+  "noise_passing_each_stage": "screen 0.10 -> 10 to 12%; confirm 0.02 -> 1.9 to 3.1% (worst kind 4.3%); holdout 0.10 -> 10 to 13% (worst kind 14%)",
+  "noise_passing_all_three": "1 of 2,400 (types A, B, C counted separately: 1 of 7,200)",
+  "planted_signals_passing_all_three_by_strength": {
+   "fast, long history (A)": {
+    "0.63": 0.25,
+    "0.68": 0.42,
+    "0.72": 0.53,
+    "0.77": 0.8,
+    "0.82": 0.9
+   },
+   "fast, from 1990 (B)": {
+    "0.68": 0.12,
+    "0.72": 0.4,
+    "0.77": 0.57,
+    "0.82": 0.9
+   },
+   "fast, from 2000 (C)": {
+    "0.72": 0.12,
+    "0.77": 0.23,
+    "0.82": 0.6
+   },
+   "slow, long history (A)": {
+    "0.69": 0.23,
+    "0.75": 0.35,
+    "0.83": 0.62,
+    "0.89": 0.82,
+    "0.94": 0.95
+   }
+  },
+  "known_signals": "Price-only clones: none passes. Indicators seen in earlier rounds (credit spread change, OFR and Chicago Fed stress indexes, industry breadth) pass 1990-2019 and fail 2020 on, as the earlier rounds found. They are published by the 'references' stage and are not eligible.",
+  "limits": "The noise was autoregressive series and random walks. Real series can misbehave in ways these do not (seasonal patterns, revisions, breaks). Short histories have little power: a true signal that begins after 2000 will usually not pass. The synthetic work and the trading comparison sit outside this repository."
+ },
+ "targets": {
+  "fast": [
+   63,
+   10
+  ],
+  "slow": [
+   252,
+   20
+  ]
+ },
+ "periods": {
+  "holdout_from": "2020-01-01",
+  "last_day_before_holdout": "2019-12-31",
+  "holdout_must_reach": "2025-01-01",
+  "second_chance_from": "1990-01-01",
+  "types": [
+   [
+    "A",
+    "1980-01-01",
+    "1989-12-31",
+    "1990-01-01"
+   ],
+   [
+    "B",
+    "1997-01-01",
+    "2006-12-31",
+    "2007-01-01"
+   ],
+   [
+    "C",
+    "2006-01-01",
+    "2013-12-31",
+    "2014-01-01"
+   ]
+  ]
+ },
+ "chance": {
+  "shifts": 2000,
+  "shifts_references": 1000,
+  "seed": 20261130
+ },
+ "rules": {
+  "screen_p": 0.1,
+  "confirm_p": 0.02,
+  "holdout_p": 0.1,
+  "timing_E": {
+   "fast": 0.75,
+   "slow": 0.8
+  }
+ },
+ "foreign_indices": [
+  "^N225",
+  "^FTSE",
+  "^GDAXI",
+  "^FCHI",
+  "^HSI",
+  "^KS11",
+  "^AXJO",
+  "^GSPTSE",
+  "^BSESN",
+  "^SSMI",
+  "^BVSP",
+  "^MXX",
+  "^TWII",
+  "^STI",
+  "^JKSE",
+  "^IBEX",
+  "^AEX",
+  "000001.SS"
+ ],
+ "spillover_markets": [
+  "^GSPC",
+  "^N225",
+  "^FTSE",
+  "^GDAXI",
+  "^FCHI",
+  "^HSI",
+  "^KS11",
+  "^AXJO",
+  "^GSPTSE",
+  "^SSMI"
+ ],
+ "reference_periods": [
+  [
+   "1930-1989",
+   "1930-01-01",
+   "1989-12-31"
+  ],
+  [
+   "1990-2006",
+   "1990-01-01",
+   "2006-12-31"
+  ],
+  [
+   "1990-2019",
+   "1990-01-01",
+   "2019-12-31"
+  ],
+  [
+   "2007-2019",
+   "2007-01-01",
+   "2019-12-31"
+  ],
+  [
+   "2020 on",
+   "2020-01-01",
+   null
+  ]
+ ],
+ "country_panel": {
+  "country_codes_tried": [
+   "US",
+   "GB",
+   "JP",
+   "DE",
+   "FR",
+   "IT",
+   "ES",
+   "NL",
+   "BE",
+   "AT",
+   "FI",
+   "SE",
+   "NO",
+   "DK",
+   "CH",
+   "CA",
+   "AU",
+   "NZ",
+   "KR",
+   "IE",
+   "PT",
+   "GR",
+   "MX",
+   "BR",
+   "ZA",
+   "IN",
+   "CN",
+   "ID",
+   "TR",
+   "PL",
+   "HU",
+   "CZ",
+   "IL",
+   "CL",
+   "CO",
+   "RU",
+   "HK",
+   "SG",
+   "TH",
+   "MY",
+   "AR",
+   "SA",
+   "LU"
+  ],
+  "warm_up_quarters": 20,
+  "outcome": {
+   "months": 36,
+   "fall_pct": 30
+  },
+  "periods": {
+   "screen_to": "1999-10-01",
+   "confirm_from": "2000-01-01",
+   "confirm_to": "2012-10-01",
+   "holdout_from": "2013-01-01"
+  },
+  "noise_candidates": 300,
+  "noise_seed": 20261203,
+  "rules": {
+   "screen_p": 0.1,
+   "confirm_p": 0.02,
+   "holdout_p": 0.1
+  },
+  "why": {
+   "outcome": "A fall of 30% or more within three years: the crash definition of Greenwood, Hanson, Shleifer, Sorensen 2022 and close to Baron, Verner, Xiong 2021.",
+   "cells": "Country, and whether the index is within 10% of its 12-month high: a country is compared only with itself in the same state.",
+   "chance": "The whole panel is slid by the same number of quarters for every country (at least 12, every possible slide used), so that countries crashing together are not counted as separate luck.",
+   "periods": "Screen to 1999, confirm 2000-2012, last period 2013 on, each trimmed by the three-year outcome window.",
+   "warm_up": "20 quarters before a country's value is ranked: our judgment, the quarterly counterpart of 1,000 days.",
+   "noise_check": "300 made-up candidates (random walks sharing a common part): 8.0% pass the screen at 0.10, 0% the confirmation at 0.02, 2.3% the last period at 0.10; none passes all three. The same pass marks are therefore used with no allowance.",
+   "debt_service": "X12c has no ranked value before 2004: it is judged on 2000-2012 and then on the last period, and can reach 'shadow record' at most."
+  }
+ }
+}

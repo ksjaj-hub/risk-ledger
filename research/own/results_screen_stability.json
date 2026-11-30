@@ -1,0 +1,24 @@
+{
+ "stage": "screen",
+ "batch": "stability",
+ "candidates": {
+  "T3": {
+   "name": "stability_report_language",
+   "clock": "slow",
+   "type": "D",
+   "path": "only",
+   "from": "2010-03-01",
+   "to": "2018-12-31",
+   "fall_episodes": 2,
+   "E": 0.8742,
+   "p": 0.06147,
+   "days": 998,
+   "fall_days": 10,
+   "E_near_high": 0.8742,
+   "p_near_high": 0.05297,
+   "days_near_high": 998,
+   "fall_days_near_high": 10,
+   "pass": true
+  }
+ }
+}

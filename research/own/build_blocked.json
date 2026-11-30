@@ -1,0 +1,51 @@
+{
+ "B1": {
+  "name": "aaii_bull_minus_bear",
+  "clock": "fast",
+  "surveys": 2050,
+  "data_first": "1987-07-24",
+  "data_last": "2026-11-19",
+  "ok": true,
+  "raw_first": "1987-08-17",
+  "rank_first": "1991-07-31",
+  "last": "2026-09-30",
+  "ranked_days": 8855,
+  "missing_inside": 0,
+  "distinct_values": 1571,
+  "type": "B",
+  "covers_holdout": true
+ },
+ "B4": {
+  "name": "baker_wurgler_sentiment",
+  "clock": "slow",
+  "months": 725,
+  "data_first": "1965-07-01",
+  "data_last": "2025-12-01",
+  "cap": "the index is estimated on the whole sample and its model was changed in 2026",
+  "ok": true,
+  "raw_first": "1965-09-01",
+  "rank_first": "1969-10-02",
+  "last": "2026-04-17",
+  "ranked_days": 14257,
+  "missing_inside": 0,
+  "distinct_values": 725,
+  "type": "A",
+  "covers_holdout": true
+ },
+ "B5": {
+  "name": "equity_share_new_issues",
+  "clock": "slow",
+  "months": 805,
+  "data_first": "1958-12-01",
+  "data_last": "2025-12-01",
+  "ok": true,
+  "raw_first": "1959-02-02",
+  "rank_first": "1963-01-22",
+  "last": "2026-04-17",
+  "ranked_days": 15915,
+  "missing_inside": 0,
+  "distinct_values": 637,
+  "type": "A",
+  "covers_holdout": true
+ }
+}

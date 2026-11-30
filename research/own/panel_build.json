@@ -1,0 +1,93 @@
+{
+ "countries": [
+  "US",
+  "GB",
+  "JP",
+  "DE",
+  "FR",
+  "IT",
+  "ES",
+  "NL",
+  "BE",
+  "AT",
+  "FI",
+  "SE",
+  "NO",
+  "DK",
+  "CH",
+  "CA",
+  "AU",
+  "NZ",
+  "KR",
+  "IE",
+  "PT",
+  "GR",
+  "MX",
+  "BR",
+  "ZA",
+  "IN",
+  "CN",
+  "ID",
+  "TR",
+  "PL",
+  "HU",
+  "CZ",
+  "IL",
+  "CL",
+  "RU",
+  "LU"
+ ],
+ "left_out": {
+  "CO": "left out: fred('SPASTT01COM661N',): RuntimeError  could not fetch SPASTT01COM661N: HTTPErr",
+  "HK": "left out: fred('SPASTT01HKM661N',): RuntimeError  could not fetch SPASTT01HKM661N: HTTPErr",
+  "SG": "left out: fred('SPASTT01SGM661N',): RuntimeError  could not fetch SPASTT01SGM661N: HTTPErr",
+  "TH": "left out: fred('SPASTT01THM661N',): RuntimeError  could not fetch SPASTT01THM661N: HTTPErr",
+  "MY": "left out: fred('SPASTT01MYM661N',): RuntimeError  could not fetch SPASTT01MYM661N: HTTPErr",
+  "AR": "left out: fred('SPASTT01ARM661N',): RuntimeError  could not fetch SPASTT01ARM661N: HTTPErr",
+  "SA": "left out: fred('SPASTT01SAM661N',): RuntimeError  could not fetch SPASTT01SAM661N: HTTPErr"
+ },
+ "candidates": {
+  "X12a": {
+   "countries_with_data": 36,
+   "country_quarters": 6811,
+   "first": "1958Q3",
+   "last": "2026Q3"
+  },
+  "X12b": {
+   "countries_with_data": 36,
+   "country_quarters": 5839,
+   "first": "1965Q2",
+   "last": "2026Q3"
+  },
+  "X12c": {
+   "countries_with_data": 29,
+   "country_quarters": 2569,
+   "first": "2004Q3",
+   "last": "2026Q3"
+  },
+  "X12d": {
+   "countries_with_data": 36,
+   "country_quarters": 5161,
+   "first": "1958Q3",
+   "last": "2026Q4"
+  },
+  "X12e": {
+   "countries_with_data": 36,
+   "country_quarters": 6496,
+   "first": "1958Q1",
+   "last": "2026Q3"
+  },
+  "X12f": {
+   "countries_with_data": 36,
+   "country_quarters": 5243,
+   "first": "1969Q2",
+   "last": "2026Q3"
+  },
+  "X12g": {
+   "countries_with_data": 36,
+   "country_quarters": 3357,
+   "first": "1974Q2",
+   "last": "2026Q3"
+  }
+ }
+}

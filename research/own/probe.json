@@ -1,0 +1,2494 @@
+{
+ "french": {
+  "49_Industry_Portfolios_daily": {
+   "ok": true,
+   "bytes": 4177116,
+   "first": "19260701",
+   "last_in_first_block": null,
+   "rows": 52676,
+   "head": [
+    "This file was created using the 202609 CRSP database.",
+    "It contains value- and equal-weighted returns for 49 industry portfolios.",
+    "The portfolios are constructed at the end of June."
+   ]
+  },
+  "Portfolios_Formed_on_ME_Daily": {
+   "ok": true,
+   "bytes": 1568032,
+   "first": "19260701",
+   "last_in_first_block": null,
+   "rows": 52676,
+   "head": [
+    "This file was created using the 202609 CRSP database.  It contains",
+    "value- and equal-weighted returns for size portfolios.  Each record contains returns for:",
+    "Negative (not used)  30%  40%  30%     5 Quintiles    10 Deciles"
+   ]
+  },
+  "10_Portfolios_Prior_12_2_Daily": {
+   "ok": true,
+   "bytes": 901149,
+   "first": "19261103",
+   "last_in_first_block": null,
+   "rows": 52474,
+   "head": [
+    "This file was created using the 202609 CRSP database.",
+    "It contains value- and equally-weighted returns for  10 prior return portfolios.",
+    "The portfolios are constructed daily.  PRIOR_RET is from - 250 to - 21."
+   ]
+  },
+  "25_Portfolios_5x5_Daily": {
+   "ok": true,
+   "bytes": 4043238,
+   "first": "19260701",
+   "last_in_first_block": null,
+   "rows": 105352,
+   "head": [
+    "This file was created by using the 202609 CRSP database.",
+    "It contains value-weighted returns for the intersections of  5 ME portfolios",
+    "and  5 BE/ME portfolios."
+   ]
+  },
+  "F-F_Momentum_Factor_daily": {
+   "ok": true,
+   "bytes": 85338,
+   "first": "19261103",
+   "last_in_first_block": null,
+   "rows": 26237,
+   "head": [
+    "This file was created by using the 202609 CRSP database.  It",
+    "contains a momentum factor, constructed from six value-weight portfolios formed",
+    "using independent sorts on size and prior return of NYSE, AMEX, and NASDAQ stocks."
+   ]
+  },
+  "F-F_Research_Data_5_Factors_2x3_daily": {
+   "ok": true,
+   "bytes": 150489,
+   "first": "19630701",
+   "last_in_first_block": null,
+   "rows": 15918,
+   "head": [
+    "This file was created by using the 202609 CRSP database.",
+    "The Tbill return is the simple daily rate that, over the number of trading days",
+    "compounds to 1-month TBill rate. The 1-month TBill rate data until 202405 are from Ibbotson Associates. Starting from 202406, the 1-month TBill rate is from ICE BofA US 1-Month Treasury Bill Index."
+   ]
+  },
+  "Portfolios_Formed_on_BE-ME_Daily": {
+   "ok": true,
+   "bytes": 1622539,
+   "first": "19260701",
+   "last_in_first_block": null,
+   "rows": 52676,
+   "head": [
+    "This file was created using the 202609 CRSP database.",
+    "It contains value- and equal-weighted returns for portfolios formed on BE/ME.",
+    "The portfolios are constructed at the end of June.  BE/ME is book equity at"
+   ]
+  },
+  "F-F_ST_Reversal_Factor_daily": {
+   "ok": true,
+   "bytes": 86110,
+   "first": "19260126",
+   "last_in_first_block": null,
+   "rows": 26467,
+   "head": [
+    "This file was created by using the 202609 CRSP database.  It",
+    "contains a momentum factor, constructed from six value-weight portfolios formed",
+    "using independent sorts on size and prior return of NYSE, AMEX, and NASDAQ stocks."
+   ]
+  },
+  "F-F_LT_Reversal_Factor_daily": {
+   "ok": true,
+   "bytes": 80486,
+   "first": "19300320",
+   "last_in_first_block": null,
+   "rows": 25237,
+   "head": [
+    "This file was created by using the 202609 CRSP database.  It",
+    "contains a momentum factor, constructed from six value-weight portfolios formed",
+    "using independent sorts on size and prior return of NYSE, AMEX, and NASDAQ stocks."
+   ]
+  },
+  "Portfolios_Formed_on_BETA": {
+   "ok": true,
+   "bytes": 116326,
+   "first": "196307",
+   "last_in_first_block": null,
+   "rows": 3224,
+   "head": [
+    "This file was created using the 202609 CRSP database.",
+    "It contains value- and equal-weighted returns for portfolios formed on BETA.",
+    "The portfolios are constructed at the end of June. Beta is estimated using monthly returns for the past 60 months"
+   ]
+  },
+  "25_Portfolios_ME_BETA_5x5_daily": {
+   "ok": false,
+   "err": "HTTPError 404"
+  },
+  "Portfolios_Formed_on_VAR": {
+   "ok": true,
+   "bytes": 147699,
+   "first": "196307",
+   "last_in_first_block": null,
+   "rows": 3919,
+   "head": [
+    "This file was created using the 202609 CRSP database.",
+    "It contains value- and equal-weighted returns for portfolios formed on VAR.",
+    "The portfolios are constructed at the end of each month."
+   ]
+  },
+  "Portfolios_Formed_on_RESVAR": {
+   "ok": true,
+   "bytes": 146817,
+   "first": "196307",
+   "last_in_first_block": null,
+   "rows": 3919,
+   "head": [
+    "This file was created using the 202609 CRSP database.",
+    "It contains value- and equal-weighted returns for portfolios formed on VAR.",
+    "The portfolios are constructed at the end of each month."
+   ]
+  },
+  "Portfolios_Formed_on_NI": {
+   "ok": true,
+   "bytes": 127610,
+   "first": "196307",
+   "last_in_first_block": null,
+   "rows": 3224,
+   "head": [
+    "This file was created using the 202609 CRSP database.",
+    "It contains value- and equal-weighted returns for portfolios formed on NI.",
+    "The portfolios are constructed at the end of June. NI (net stock issues), the change in the natural"
+   ]
+  },
+  "Portfolios_Formed_on_OP_Daily": {
+   "ok": true,
+   "bytes": 906514,
+   "first": "19630701",
+   "last_in_first_block": null,
+   "rows": 31836,
+   "head": [
+    "This file was created using the 202609 CRSP database.",
+    "It contains value- and equal-weighted returns for portfolios formed on OP.",
+    "The portfolios are constructed at the end of June.  OP, operating profitability, is"
+   ]
+  },
+  "Portfolios_Formed_on_INV_Daily": {
+   "ok": true,
+   "bytes": 907393,
+   "first": "19630701",
+   "last_in_first_block": null,
+   "rows": 31836,
+   "head": [
+    "This file was created using the 202609 CRSP database.",
+    "It contains value- and equal-weighted returns for portfolios formed on INV.",
+    "The portfolios are constructed at the end of June.  INV, investment, is the change"
+   ]
+  },
+  "Portfolios_Formed_on_E-P": {
+   "ok": true,
+   "bytes": 163925,
+   "first": "195107",
+   "last_in_first_block": null,
+   "rows": 3912,
+   "head": [
+    "This file was created using the 202609 CRSP database.",
+    "It contains value- and equal-weighted returns for portfolios formed on E/P.",
+    "The portfolios are constructed at the end of June.  E/P is earnings before"
+   ]
+  },
+  "Portfolios_Formed_on_D-P": {
+   "ok": true,
+   "bytes": 202402,
+   "first": "192707",
+   "last_in_first_block": null,
+   "rows": 4960,
+   "head": [
+    "This file was created using the 202609 CRSP database.",
+    "It contains value- and equal-weighted returns for portfolios formed on D/P.",
+    "Each record contains returns for:"
+   ]
+  },
+  "Developed_3_Factors_Daily": {
+   "ok": true,
+   "bytes": 63123,
+   "first": "19900702",
+   "last_in_first_block": null,
+   "rows": 9458,
+   "head": [
+    "This file was created using the 202609 Bloomberg database.",
+    "Missing data are indicated by -99.99.",
+    ",Mkt-RF,SMB,HML,RF"
+   ]
+  },
+  "Europe_3_Factors_Daily": {
+   "ok": true,
+   "bytes": 64819,
+   "first": "19900702",
+   "last_in_first_block": null,
+   "rows": 9458,
+   "head": [
+    "This file was created using the 202609 Bloomberg database.",
+    "Missing data are indicated by -99.99.",
+    ",Mkt-RF,SMB,HML,RF"
+   ]
+  },
+  "Japan_3_Factors_Daily": {
+   "ok": true,
+   "bytes": 66327,
+   "first": "19900702",
+   "last_in_first_block": null,
+   "rows": 9458,
+   "head": [
+    "This file was created using the 202609 Bloomberg database.",
+    "Missing data are indicated by -99.99.",
+    ",Mkt-RF,SMB,HML,RF"
+   ]
+  },
+  "Asia_Pacific_ex_Japan_3_Factors_Daily": {
+   "ok": true,
+   "bytes": 65077,
+   "first": "19900702",
+   "last_in_first_block": null,
+   "rows": 9458,
+   "head": [
+    "This file was created using the 202609 Bloomberg database.",
+    "Missing data are indicated by -99.99.",
+    ",Mkt-RF,SMB,HML,RF"
+   ]
+  },
+  "North_America_3_Factors_Daily": {
+   "ok": true,
+   "bytes": 65357,
+   "first": "19900702",
+   "last_in_first_block": null,
+   "rows": 9458,
+   "head": [
+    "This file was created using the 202609 Bloomberg database.",
+    "Missing data are indicated by -99.99.",
+    ",Mkt-RF,SMB,HML,RF"
+   ]
+  },
+  "Emerging_5_Factors": {
+   "ok": true,
+   "bytes": 6989,
+   "first": "198907",
+   "last_in_first_block": null,
+   "rows": 483,
+   "head": [
+    "This file was created using the 202609 Bloomberg database.",
+    "Missing data are indicated by -99.99.",
+    ",Mkt-RF,SMB,HML,RMW,CMA,RF"
+   ]
+  },
+  "Developed_ex_US_3_Factors_Daily": {
+   "ok": true,
+   "bytes": 63713,
+   "first": "19900702",
+   "last_in_first_block": null,
+   "rows": 9458,
+   "head": [
+    "This file was created using the 202609 Bloomberg database.",
+    "Missing data are indicated by -99.99.",
+    ",Mkt-RF,SMB,HML,RF"
+   ]
+  },
+  "6_Portfolios_2x3_daily": {
+   "ok": true,
+   "bytes": 1135151,
+   "first": "19260701",
+   "last_in_first_block": null,
+   "rows": 105352,
+   "head": [
+    "This file was created by using the 202609 CRSP database.",
+    "It contains value-weighted returns for the intersections of  2 ME portfolios",
+    "and  3 BE/ME portfolios. "
+   ]
+  },
+  "100_Portfolios_10x10_Daily": {
+   "ok": true,
+   "bytes": 15805142,
+   "first": "19260701",
+   "last_in_first_block": null,
+   "rows": 105352,
+   "head": [
+    "This file was created using the 202609 CRSP database.",
+    "It contains value-weighted returns for the intersections of 10 ME portfolios",
+    "and 10 BE/ME portfolios."
+   ]
+  }
+ },
+ "fred": {
+  "VXVCLS": {
+   "ok": true,
+   "title": "CBOE S&P 500 3-Month Volatility Index",
+   "freq": "D",
+   "start": "2007-12-04",
+   "end": "2026-11-25",
+   "notes_copyright": true
+  },
+  "VXNCLS": {
+   "ok": true,
+   "title": "CBOE NASDAQ 100 Volatility Index",
+   "freq": "D",
+   "start": "2001-02-02",
+   "end": "2026-11-25",
+   "notes_copyright": true
+  },
+  "GVZCLS": {
+   "ok": true,
+   "title": "CBOE Gold ETF Volatility Index",
+   "freq": "D",
+   "start": "2008-06-03",
+   "end": "2026-11-25",
+   "notes_copyright": true
+  },
+  "OVXCLS": {
+   "ok": true,
+   "title": "CBOE Crude Oil ETF Volatility Index",
+   "freq": "D",
+   "start": "2007-05-10",
+   "end": "2026-11-25",
+   "notes_copyright": true
+  },
+  "VXEEMCLS": {
+   "ok": true,
+   "title": "CBOE Emerging Markets ETF Volatility Index",
+   "freq": "D",
+   "start": "2011-03-16",
+   "end": "2026-11-25",
+   "notes_copyright": true
+  },
+  "RVXCLS": {
+   "ok": true,
+   "title": "CBOE Russell 2000 Volatility Index",
+   "freq": "D",
+   "start": "2004-01-02",
+   "end": "2026-11-25",
+   "notes_copyright": true
+  },
+  "T10Y2Y": {
+   "ok": true,
+   "title": "10-Year Treasury Constant Maturity Minus 2-Year Treasury Constant Maturity",
+   "freq": "D",
+   "start": "1976-06-01",
+   "end": "2026-11-27",
+   "notes_copyright": false
+  },
+  "DGS2": {
+   "ok": true,
+   "title": "Market Yield on U.S. Treasury Securities at 2-Year Constant Maturity, Quoted on an Investment Basis",
+   "freq": "D",
+   "start": "1976-06-01",
+   "end": "2026-11-25",
+   "notes_copyright": false
+  },
+  "DGS10": {
+   "ok": true,
+   "title": "Market Yield on U.S. Treasury Securities at 10-Year Constant Maturity, Quoted on an Investment Basis",
+   "freq": "D",
+   "start": "1962-01-02",
+   "end": "2026-11-25",
+   "notes_copyright": false
+  },
+  "DFII10": {
+   "ok": true,
+   "title": "Market Yield on U.S. Treasury Securities at 10-Year Constant Maturity, Quoted on an Investment Basis, Inflation-Indexed",
+   "freq": "D",
+   "start": "2003-01-02",
+   "end": "2026-11-25",
+   "notes_copyright": false
+  },
+  "THREEFYTP10": {
+   "ok": true,
+   "title": "Term Premium on a 10 Year Zero Coupon Bond",
+   "freq": "D",
+   "start": "1990-01-02",
+   "end": "2026-11-20",
+   "notes_copyright": false
+  },
+  "AAA10Y": {
+   "ok": true,
+   "title": "Moody's Seasoned Aaa Corporate Bond Yield Relative to Yield on 10-Year Treasury Constant Maturity",
+   "freq": "D",
+   "start": "1983-01-03",
+   "end": "2026-11-24",
+   "notes_copyright": true
+  },
+  "BAA10Y": {
+   "ok": true,
+   "title": "Moody's Seasoned Baa Corporate Bond Yield Relative to Yield on 10-Year Treasury Constant Maturity",
+   "freq": "D",
+   "start": "1986-01-02",
+   "end": "2026-11-24",
+   "notes_copyright": true
+  },
+  "BAAFFM": {
+   "ok": true,
+   "title": "Moody's Seasoned Baa Corporate Bond Minus Federal Funds Rate",
+   "freq": "M",
+   "start": "1954-07-01",
+   "end": "2026-10-01",
+   "notes_copyright": true
+  },
+  "TEDRATE": {
+   "ok": true,
+   "title": "TED Spread (DISCONTINUED)",
+   "freq": "D",
+   "start": "1986-01-02",
+   "end": "2022-01-21",
+   "notes_copyright": false
+  },
+  "CPFF": {
+   "ok": true,
+   "title": "3-Month Commercial Paper Minus Federal Funds Rate",
+   "freq": "D",
+   "start": "1997-01-02",
+   "end": "2026-11-23",
+   "notes_copyright": false
+  },
+  "DCPF3M": {
+   "ok": true,
+   "title": "90-Day AA Financial Commercial Paper Interest Rate",
+   "freq": "D",
+   "start": "1997-01-02",
+   "end": "2026-11-23",
+   "notes_copyright": false
+  },
+  "SOFR": {
+   "ok": true,
+   "title": "Secured Overnight Financing Rate",
+   "freq": "D",
+   "start": "2018-04-03",
+   "end": "2026-11-25",
+   "notes_copyright": false
+  },
+  "DTWEXBGS": {
+   "ok": true,
+   "title": "Nominal Broad U.S. Dollar Index",
+   "freq": "D",
+   "start": "2006-01-02",
+   "end": "2026-11-20",
+   "notes_copyright": false
+  },
+  "DTWEXM": {
+   "ok": true,
+   "title": "Nominal Major Currencies U.S. Dollar Index (Goods Only) (DISCONTINUED)",
+   "freq": "D",
+   "start": "1973-01-02",
+   "end": "2019-12-31",
+   "notes_copyright": false
+  },
+  "DEXJPUS": {
+   "ok": true,
+   "title": "Japanese Yen to U.S. Dollar Spot Exchange Rate",
+   "freq": "D",
+   "start": "1971-01-04",
+   "end": "2026-11-20",
+   "notes_copyright": false
+  },
+  "DEXCHUS": {
+   "ok": true,
+   "title": "Chinese Yuan Renminbi to U.S. Dollar Spot Exchange Rate",
+   "freq": "D",
+   "start": "1981-01-02",
+   "end": "2026-11-20",
+   "notes_copyright": false
+  },
+  "DEXUSEU": {
+   "ok": true,
+   "title": "U.S. Dollars to Euro Spot Exchange Rate",
+   "freq": "D",
+   "start": "1999-01-04",
+   "end": "2026-11-20",
+   "notes_copyright": false
+  },
+  "DCOILWTICO": {
+   "ok": true,
+   "title": "Crude Oil Prices: West Texas Intermediate (WTI) - Cushing, Oklahoma",
+   "freq": "D",
+   "start": "1986-01-02",
+   "end": "2026-11-24",
+   "notes_copyright": false
+  },
+  "DCOILBRENTEU": {
+   "ok": true,
+   "title": "Crude Oil Prices: Brent - Europe",
+   "freq": "D",
+   "start": "1987-05-20",
+   "end": "2026-11-24",
+   "notes_copyright": false
+  },
+  "PCOPPUSDM": {
+   "ok": true,
+   "title": "Global price of Copper",
+   "freq": "M",
+   "start": "1992-01-01",
+   "end": "2026-09-01",
+   "notes_copyright": true
+  },
+  "UMCSENT": {
+   "ok": true,
+   "title": "University of Michigan: Consumer Sentiment",
+   "freq": "M",
+   "start": "1952-11-01",
+   "end": "2026-10-01",
+   "notes_copyright": true
+  },
+  "NFCIRISK": {
+   "ok": true,
+   "title": "Chicago Fed National Financial Conditions Risk Subindex",
+   "freq": "W",
+   "start": "1971-01-08",
+   "end": "2026-11-20",
+   "notes_copyright": false
+  },
+  "NFCICREDIT": {
+   "ok": true,
+   "title": "Chicago Fed National Financial Conditions Credit Subindex",
+   "freq": "W",
+   "start": "1971-01-08",
+   "end": "2026-11-20",
+   "notes_copyright": false
+  },
+  "NFCILEVERAGE": {
+   "ok": true,
+   "title": "Chicago Fed National Financial Conditions Leverage Subindex",
+   "freq": "W",
+   "start": "1971-01-08",
+   "end": "2026-11-20",
+   "notes_copyright": false
+  },
+  "NFCINONFINLEVERAGE": {
+   "ok": true,
+   "title": "Chicago Fed National Financial Conditions Index Nonfinancial Leveral Subindex",
+   "freq": "W",
+   "start": "1971-01-08",
+   "end": "2026-11-20",
+   "notes_copyright": false
+  },
+  "QUSPAM770A": {
+   "ok": true,
+   "title": "Total Credit to Private Non-Financial Sector, Adjusted for Breaks, for United States",
+   "freq": "Q",
+   "start": "1947-10-01",
+   "end": "2026-01-01",
+   "notes_copyright": true
+  },
+  "QJPPAM770A": {
+   "ok": true,
+   "title": "Total Credit to Private Non-Financial Sector, Adjusted for Breaks, for Japan",
+   "freq": "Q",
+   "start": "1964-10-01",
+   "end": "2026-01-01",
+   "notes_copyright": true
+  },
+  "QCNPAM770A": {
+   "ok": true,
+   "title": "Total Credit to Private Non-Financial Sector, Adjusted for Breaks, for China",
+   "freq": "Q",
+   "start": "1985-10-01",
+   "end": "2026-01-01",
+   "notes_copyright": true
+  },
+  "QXMPAM770A": {
+   "ok": true,
+   "title": "Total Credit to Private Non-Financial Sector, Adjusted for Breaks, for Euro Area",
+   "freq": "Q",
+   "start": "1999-01-01",
+   "end": "2026-01-01",
+   "notes_copyright": true
+  },
+  "QDEPAM770A": {
+   "ok": true,
+   "title": "Total Credit to Private Non-Financial Sector, Adjusted for Breaks, for Germany",
+   "freq": "Q",
+   "start": "1960-10-01",
+   "end": "2026-01-01",
+   "notes_copyright": true
+  },
+  "QGBPAM770A": {
+   "ok": true,
+   "title": "Total Credit to Private Non-Financial Sector, Adjusted for Breaks, for United Kingdom",
+   "freq": "Q",
+   "start": "1963-01-01",
+   "end": "2026-01-01",
+   "notes_copyright": true
+  },
+  "QKRPAM770A": {
+   "ok": true,
+   "title": "Total Credit to Private Non-Financial Sector, Adjusted for Breaks, for Korea",
+   "freq": "Q",
+   "start": "1962-10-01",
+   "end": "2026-01-01",
+   "notes_copyright": true
+  },
+  "QUSR628BIS": {
+   "ok": true,
+   "title": "Real Residential Property Prices for United States",
+   "freq": "Q",
+   "start": "1970-01-01",
+   "end": "2026-04-01",
+   "notes_copyright": true
+  },
+  "QJPR628BIS": {
+   "ok": true,
+   "title": "Real Residential Property Prices for Japan",
+   "freq": "Q",
+   "start": "1955-01-01",
+   "end": "2025-10-01",
+   "notes_copyright": true
+  },
+  "QCNR628BIS": {
+   "ok": true,
+   "title": "Real Residential Property Prices for China",
+   "freq": "Q",
+   "start": "2005-04-01",
+   "end": "2026-04-01",
+   "notes_copyright": true
+  },
+  "QXMR628BIS": {
+   "ok": true,
+   "title": "Real Residential Property Prices for Euro area",
+   "freq": "Q",
+   "start": "1975-01-01",
+   "end": "2026-04-01",
+   "notes_copyright": true
+  },
+  "CRDQUSAPABIS": {
+   "ok": true,
+   "title": "Total Credit to Private Non-Financial Sector, Adjusted for Breaks, for United States",
+   "freq": "Q",
+   "start": "1945-10-01",
+   "end": "2026-01-01",
+   "notes_copyright": true
+  },
+  "CRDQJPAPABIS": {
+   "ok": true,
+   "title": "Total Credit to Private Non-Financial Sector, Adjusted for Breaks, for Japan",
+   "freq": "Q",
+   "start": "1964-10-01",
+   "end": "2026-01-01",
+   "notes_copyright": true
+  },
+  "CRDQCNAPABIS": {
+   "ok": true,
+   "title": "Total Credit to Private Non-Financial Sector, Adjusted for Breaks, for China",
+   "freq": "Q",
+   "start": "1985-10-01",
+   "end": "2026-01-01",
+   "notes_copyright": true
+  },
+  "CRDQXMAPABIS": {
+   "ok": true,
+   "title": "Total Credit to Private Non-Financial Sector, Adjusted for Breaks, for Euro area",
+   "freq": "Q",
+   "start": "1999-01-01",
+   "end": "2026-01-01",
+   "notes_copyright": true
+  },
+  "QUSHAM770A": {
+   "ok": true,
+   "title": "Total Credit to Households and Non-Profit Institutions Serving Households, Adjusted for Breaks, for United States",
+   "freq": "Q",
+   "start": "1947-10-01",
+   "end": "2026-01-01",
+   "notes_copyright": true
+  },
+  "QUSNAM770A": {
+   "ok": true,
+   "title": "Total Credit to Non-Financial Corporations, Adjusted for Breaks, for United States",
+   "freq": "Q",
+   "start": "1947-10-01",
+   "end": "2026-01-01",
+   "notes_copyright": true
+  },
+  "SPASTT01USM661N": {
+   "ok": true,
+   "title": "Financial Market: Share Prices for United States",
+   "freq": "M",
+   "start": "1957-01-01",
+   "end": "2026-10-01",
+   "notes_copyright": false
+  },
+  "SPASTT01JPM661N": {
+   "ok": true,
+   "title": "Financial Market: Share Prices for Japan",
+   "freq": "M",
+   "start": "1959-01-01",
+   "end": "2026-10-01",
+   "notes_copyright": false
+  },
+  "SPASTT01DEM661N": {
+   "ok": true,
+   "title": "Financial Market: Share Prices for Germany",
+   "freq": "M",
+   "start": "1960-01-01",
+   "end": "2026-10-01",
+   "notes_copyright": false
+  },
+  "SPASTT01CNM661N": {
+   "ok": true,
+   "title": "Financial Market: Share Prices for China",
+   "freq": "M",
+   "start": "1999-01-01",
+   "end": "2026-10-01",
+   "notes_copyright": false
+  },
+  "SPASTT01KRM661N": {
+   "ok": true,
+   "title": "Financial Market: Share Prices for Korea",
+   "freq": "M",
+   "start": "1981-01-01",
+   "end": "2026-10-01",
+   "notes_copyright": false
+  },
+  "SPASTT01GBM661N": {
+   "ok": true,
+   "title": "Financial Market: Share Prices for United Kingdom",
+   "freq": "M",
+   "start": "1957-12-01",
+   "end": "2026-10-01",
+   "notes_copyright": false
+  },
+  "SPASTT01FRM661N": {
+   "ok": true,
+   "title": "Financial Market: Share Prices for France",
+   "freq": "M",
+   "start": "1955-01-01",
+   "end": "2026-10-01",
+   "notes_copyright": false
+  },
+  "SPASTT01EZM661N": {
+   "ok": true,
+   "title": "Financial Market: Share Prices for Euro Area (19 Countries)",
+   "freq": "M",
+   "start": "1986-12-01",
+   "end": "2026-01-01",
+   "notes_copyright": false
+  },
+  "EMVOVERALLEMV": {
+   "ok": true,
+   "title": "Equity Market Volatility Tracker: Overall",
+   "freq": "M",
+   "start": "1985-01-01",
+   "end": "2026-10-01",
+   "notes_copyright": false
+  },
+  "EMVMACROBUS": {
+   "ok": true,
+   "title": "Equity Market Volatility Tracker: Macroeconomic News and Outlook: Business Investment And Sentiment",
+   "freq": "M",
+   "start": "1985-01-01",
+   "end": "2026-10-01",
+   "notes_copyright": false
+  },
+  "EMVFINCRISES": {
+   "ok": true,
+   "title": "Equity Market Volatility Tracker: Financial Crises",
+   "freq": "M",
+   "start": "1985-01-01",
+   "end": "2026-10-01",
+   "notes_copyright": false
+  },
+  "EMVMACROINTEREST": {
+   "ok": true,
+   "title": "Equity Market Volatility Tracker: Macroeconomic News and Outlook: Interest Rates",
+   "freq": "M",
+   "start": "1985-01-01",
+   "end": "2026-10-01",
+   "notes_copyright": false
+  },
+  "EMVTRADEPOLEMV": {
+   "ok": true,
+   "title": "Equity Market Volatility Tracker: Trade Policy",
+   "freq": "M",
+   "start": "1985-01-01",
+   "end": "2026-10-01",
+   "notes_copyright": false
+  },
+  "WUIGLOBALWEIGHTAVG": {
+   "ok": true,
+   "title": "World Uncertainty Index: Global: GDP Weighted Average",
+   "freq": "Q",
+   "start": "1990-01-01",
+   "end": "2026-07-01",
+   "notes_copyright": false
+  },
+  "WUIUSA": {
+   "ok": true,
+   "title": "World Uncertainty Index for United States",
+   "freq": "Q",
+   "start": "1952-01-01",
+   "end": "2026-07-01",
+   "notes_copyright": false
+  },
+  "WUICHN": {
+   "ok": true,
+   "title": "World Uncertainty Index for China",
+   "freq": "Q",
+   "start": "1953-01-01",
+   "end": "2026-07-01",
+   "notes_copyright": false
+  },
+  "WUIJPN": {
+   "ok": true,
+   "title": "World Uncertainty Index for Japan",
+   "freq": "Q",
+   "start": "1952-07-01",
+   "end": "2026-07-01",
+   "notes_copyright": false
+  },
+  "USALOLITONOSTSAM": {
+   "ok": true,
+   "title": "Composite Leading Indicators: Composite Leading Indicator (CLI) Normalized for United States",
+   "freq": "M",
+   "start": "1955-01-01",
+   "end": "2024-01-01",
+   "notes_copyright": false
+  },
+  "CHNLOLITONOSTSAM": {
+   "ok": true,
+   "title": "Composite Leading Indicators: Composite Leading Indicator (CLI) Normalized for China",
+   "freq": "M",
+   "start": "1992-05-01",
+   "end": "2024-01-01",
+   "notes_copyright": false
+  },
+  "JPNLOLITONOSTSAM": {
+   "ok": true,
+   "title": "Composite Leading Indicators: Composite Leading Indicator (CLI) Normalized for Japan",
+   "freq": "M",
+   "start": "1959-01-01",
+   "end": "2024-01-01",
+   "notes_copyright": false
+  },
+  "DEULOLITONOSTSAM": {
+   "ok": true,
+   "title": "Composite Leading Indicators: Composite Leading Indicator (CLI) Normalized for Germany",
+   "freq": "M",
+   "start": "1961-01-01",
+   "end": "2024-01-01",
+   "notes_copyright": false
+  },
+  "G7LOLITONOSTSAM": {
+   "ok": true,
+   "title": "Composite Leading Indicators: Composite Leading Indicator (CLI) Normalized for G7",
+   "freq": "M",
+   "start": "1959-01-01",
+   "end": "2024-01-01",
+   "notes_copyright": false
+  },
+  "OECDLOLITONOSTSAM": {
+   "ok": true,
+   "title": "Leading Indicators OECD: Leading indicators: CLI: Normalised for OECD - Total",
+   "freq": "M",
+   "start": "1961-06-01",
+   "end": "2022-11-01",
+   "notes_copyright": true
+  },
+  "IRLTLT01ITM156N": {
+   "ok": true,
+   "title": "Interest Rates: Long-Term Government Bond Yields: 10-Year: Main (Including Benchmark) for Italy",
+   "freq": "M",
+   "start": "1991-03-01",
+   "end": "2026-10-01",
+   "notes_copyright": false
+  },
+  "IRLTLT01DEM156N": {
+   "ok": true,
+   "title": "Interest Rates: Long-Term Government Bond Yields: 10-Year: Main (Including Benchmark) for Germany",
+   "freq": "M",
+   "start": "1956-05-01",
+   "end": "2026-10-01",
+   "notes_copyright": false
+  },
+  "IRLTLT01JPM156N": {
+   "ok": true,
+   "title": "Interest Rates: Long-Term Government Bond Yields: 10-Year: Main (Including Benchmark) for Japan",
+   "freq": "M",
+   "start": "1989-01-01",
+   "end": "2026-10-01",
+   "notes_copyright": false
+  },
+  "IRLTLT01ESM156N": {
+   "ok": true,
+   "title": "Interest Rates: Long-Term Government Bond Yields: 10-Year: Main (Including Benchmark) for Spain",
+   "freq": "M",
+   "start": "1980-01-01",
+   "end": "2026-10-01",
+   "notes_copyright": false
+  },
+  "BOGZ1FL663067003Q": {
+   "ok": true,
+   "title": "Security Brokers and Dealers; Receivables Due from Customers (Margin Loans and Other Receivables); Asset, Level",
+   "freq": "Q",
+   "start": "1945-10-01",
+   "end": "2026-04-01",
+   "notes_copyright": false
+  },
+  "NCBEILQ027S": {
+   "ok": true,
+   "title": "Nonfinancial Corporate Business; Corporate Equities; Liability, Level",
+   "freq": "Q",
+   "start": "1945-10-01",
+   "end": "2026-04-01",
+   "notes_copyright": false
+  },
+  "BOGZ1LM153064105Q": {
+   "ok": false,
+   "err": "HTTPError 400"
+  },
+  "BOGZ1FL894090005Q": {
+   "ok": true,
+   "title": "All Sectors; Total Financial Assets, Level",
+   "freq": "Q",
+   "start": "1945-10-01",
+   "end": "2026-04-01",
+   "notes_copyright": false
+  },
+  "WILL5000PR": {
+   "ok": false,
+   "err": "HTTPError 400"
+  },
+  "WILL5000INDFC": {
+   "ok": false,
+   "err": "HTTPError 400"
+  },
+  "NASDAQCOM": {
+   "ok": true,
+   "title": "NASDAQ Composite",
+   "freq": "D",
+   "start": "1971-02-05",
+   "end": "2026-11-27",
+   "notes_copyright": true
+  },
+  "DJIA": {
+   "ok": true,
+   "title": "Dow Jones Industrial Average",
+   "freq": "D",
+   "start": "2016-11-28",
+   "end": "2026-11-27",
+   "notes_copyright": true
+  },
+  "M1SL": {
+   "ok": true,
+   "title": "M1",
+   "freq": "M",
+   "start": "1959-01-01",
+   "end": "2026-10-01",
+   "notes_copyright": false
+  },
+  "TOTBKCR": {
+   "ok": true,
+   "title": "Bank Credit, All Commercial Banks",
+   "freq": "W",
+   "start": "1973-01-03",
+   "end": "2026-11-18",
+   "notes_copyright": false
+  },
+  "BUSLOANS": {
+   "ok": true,
+   "title": "Commercial and Industrial Loans, All Commercial Banks",
+   "freq": "M",
+   "start": "1947-01-01",
+   "end": "2026-10-01",
+   "notes_copyright": false
+  },
+  "DRTSCILM": {
+   "ok": true,
+   "title": "Net Percentage of Domestic Banks Tightening Standards for Commercial and Industrial Loans to Large and Middle-Market Firms",
+   "freq": "Q",
+   "start": "1990-04-01",
+   "end": "2026-10-01",
+   "notes_copyright": false
+  },
+  "STLFSI4": {
+   "ok": true,
+   "title": "St. Louis Fed Financial Stress Index",
+   "freq": "W",
+   "start": "1993-12-31",
+   "end": "2026-11-20",
+   "notes_copyright": false
+  },
+  "KCFSI": {
+   "ok": true,
+   "title": "Kansas City Financial Stress Index",
+   "freq": "M",
+   "start": "1990-02-01",
+   "end": "2026-10-01",
+   "notes_copyright": false
+  },
+  "ANFCI": {
+   "ok": true,
+   "title": "Chicago Fed Adjusted National Financial Conditions Index",
+   "freq": "W",
+   "start": "1971-01-08",
+   "end": "2026-11-20",
+   "notes_copyright": false
+  },
+  "CFNAI": {
+   "ok": true,
+   "title": "Chicago Fed National Activity Index",
+   "freq": "M",
+   "start": "1967-03-01",
+   "end": "2026-10-01",
+   "notes_copyright": false
+  },
+  "CFNAIDIFF": {
+   "ok": true,
+   "title": "Chicago Fed National Activity Index: Diffusion Index",
+   "freq": "M",
+   "start": "1967-05-01",
+   "end": "2026-10-01",
+   "notes_copyright": false
+  },
+  "USEPUINDXD": {
+   "ok": true,
+   "title": "Economic Policy Uncertainty Index for United States",
+   "freq": "D",
+   "start": "1985-01-01",
+   "end": "2026-11-26",
+   "notes_copyright": false
+  },
+  "BAMLH0A0HYM2": {
+   "ok": true,
+   "title": "ICE BofA US High Yield Index Option-Adjusted Spread",
+   "freq": "D",
+   "start": "2023-11-28",
+   "end": "2026-11-26",
+   "notes_copyright": true
+  },
+  "BAMLC0A0CM": {
+   "ok": true,
+   "title": "ICE BofA US Corporate Index Option-Adjusted Spread",
+   "freq": "D",
+   "start": "2023-11-28",
+   "end": "2026-11-26",
+   "notes_copyright": true
+  },
+  "BAMLH0A3HYC": {
+   "ok": true,
+   "title": "ICE BofA CCC & Lower US High Yield Index Option-Adjusted Spread",
+   "freq": "D",
+   "start": "2023-11-28",
+   "end": "2026-11-26",
+   "notes_copyright": true
+  },
+  "BAMLEMCBPIOAS": {
+   "ok": true,
+   "title": "ICE BofA Emerging Markets Corporate Plus Index Option-Adjusted Spread",
+   "freq": "D",
+   "start": "2023-11-28",
+   "end": "2026-11-26",
+   "notes_copyright": true
+  },
+  "DPRIME": {
+   "ok": true,
+   "title": "Bank Prime Loan Rate",
+   "freq": "D",
+   "start": "1955-08-04",
+   "end": "2026-11-23",
+   "notes_copyright": false
+  },
+  "MORTGAGE30US": {
+   "ok": true,
+   "title": "30-Year Fixed Rate Mortgage Average in the United States",
+   "freq": "W",
+   "start": "1971-04-02",
+   "end": "2026-11-25",
+   "notes_copyright": true
+  },
+  "CSUSHPINSA": {
+   "ok": true,
+   "title": "S&P Cotality Case-Shiller U.S. National Home Price Index",
+   "freq": "M",
+   "start": "1987-01-01",
+   "end": "2026-09-01",
+   "notes_copyright": true
+  },
+  "ICSA": {
+   "ok": true,
+   "title": "Initial Claims",
+   "freq": "W",
+   "start": "1967-01-07",
+   "end": "2026-11-21",
+   "notes_copyright": false
+  },
+  "PERMIT": {
+   "ok": true,
+   "title": "New Privately-Owned Housing Units Authorized in Permit-Issuing Places: Total Units",
+   "freq": "M",
+   "start": "1960-01-01",
+   "end": "2026-10-01",
+   "notes_copyright": false
+  },
+  "T5YIFR": {
+   "ok": true,
+   "title": "5-Year, 5-Year Forward Inflation Expectation Rate",
+   "freq": "D",
+   "start": "2003-01-02",
+   "end": "2026-11-27",
+   "notes_copyright": false
+  },
+  "T10YIE": {
+   "ok": true,
+   "title": "10-Year Breakeven Inflation Rate",
+   "freq": "D",
+   "start": "2003-01-02",
+   "end": "2026-11-27",
+   "notes_copyright": false
+  },
+  "VIXCLS": {
+   "ok": true,
+   "title": "CBOE Volatility Index: VIX",
+   "freq": "D",
+   "start": "1990-01-02",
+   "end": "2026-11-26",
+   "notes_copyright": true
+  },
+  "VXOCLS": {
+   "ok": true,
+   "title": "CBOE S&P 100 Volatility Index: VXO (DISCONTINUED)",
+   "freq": "D",
+   "start": "1986-01-02",
+   "end": "2021-09-23",
+   "notes_copyright": false
+  },
+  "VXDCLS": {
+   "ok": true,
+   "title": "CBOE DJIA Volatility Index",
+   "freq": "D",
+   "start": "1997-10-07",
+   "end": "2026-11-25",
+   "notes_copyright": true
+  },
+  "XTEXVA01KRM667S": {
+   "ok": true,
+   "title": "International Merchandise Trade Statistics: Exports: Commodities for Korea",
+   "freq": "M",
+   "start": "1957-01-01",
+   "end": "2026-09-01",
+   "notes_copyright": false
+  },
+  "XTEXVA01CNM667S": {
+   "ok": true,
+   "title": "International Merchandise Trade Statistics: Exports: Commodities for China",
+   "freq": "M",
+   "start": "1992-01-01",
+   "end": "2026-09-01",
+   "notes_copyright": false
+  },
+  "XTEXVA01JPM667S": {
+   "ok": true,
+   "title": "International Merchandise Trade Statistics: Exports: Commodities for Japan",
+   "freq": "M",
+   "start": "1957-01-01",
+   "end": "2026-09-01",
+   "notes_copyright": false
+  },
+  "LRHUTTTTUSM156S": {
+   "ok": true,
+   "title": "Infra-Annual Labor Statistics: Monthly Unemployment Rate Total: 15 Years or over for United States",
+   "freq": "M",
+   "start": "1955-01-01",
+   "end": "2025-09-01",
+   "notes_copyright": false
+  },
+  "PSAVERT": {
+   "ok": true,
+   "title": "Personal Saving Rate",
+   "freq": "M",
+   "start": "1959-01-01",
+   "end": "2026-10-01",
+   "notes_copyright": false
+  },
+  "TDSP": {
+   "ok": true,
+   "title": "Household Debt Service Payments as a Percent of Disposable Personal Income",
+   "freq": "Q",
+   "start": "2005-01-01",
+   "end": "2026-04-01",
+   "notes_copyright": false
+  },
+  "CDSP": {
+   "ok": true,
+   "title": "Consumer Debt Service Payments as a Percent of Disposable Personal Income",
+   "freq": "Q",
+   "start": "2005-01-01",
+   "end": "2026-04-01",
+   "notes_copyright": false
+  },
+  "MDSP": {
+   "ok": true,
+   "title": "Mortgage Debt Service Payments as a Percent of Disposable Personal Income",
+   "freq": "Q",
+   "start": "2005-01-01",
+   "end": "2026-04-01",
+   "notes_copyright": false
+  },
+  "FODSP": {
+   "ok": true,
+   "title": "Household Financial Obligations as a Percent of Disposable Personal Income (DISCONTINUED)",
+   "freq": "Q",
+   "start": "1980-01-01",
+   "end": "2023-07-01",
+   "notes_copyright": false
+  }
+ },
+ "yahoo": {
+  "^SKEW": {
+   "ok": true,
+   "name": "CBOE SKEW INDEX",
+   "rows": 9221,
+   "first": "1990-01-02",
+   "last": "2026-11-27"
+  },
+  "^VVIX": {
+   "ok": true,
+   "name": "CBOE VIX VOLATILITY INDEX",
+   "rows": 4999,
+   "first": "2007-01-03",
+   "last": "2026-11-27"
+  },
+  "^VIX3M": {
+   "ok": true,
+   "name": "CBOE S&P 500 3-Month Volatility",
+   "rows": 5125,
+   "first": "2006-07-17",
+   "last": "2026-11-27"
+  },
+  "^VIX9D": {
+   "ok": true,
+   "name": "CBOE S&P 500 9 Day Volatility I",
+   "rows": 3999,
+   "first": "2011-01-04",
+   "last": "2026-11-27"
+  },
+  "^VIX6M": {
+   "ok": true,
+   "name": "CBOE S&P 500 6 Month Volatility",
+   "rows": 4757,
+   "first": "2008-01-02",
+   "last": "2026-11-27"
+  },
+  "^VIX1Y": {
+   "ok": true,
+   "name": "Cboe S&P 500 One Year Volatilit",
+   "rows": 1,
+   "first": "2026-11-27",
+   "last": "2026-11-27"
+  },
+  "^MOVE": {
+   "ok": true,
+   "name": "Northern Trust iBoxx 5-Year Tar",
+   "rows": 5945,
+   "first": "2002-11-12",
+   "last": "2026-11-27"
+  },
+  "^COR3M": {
+   "ok": true,
+   "name": "Cboe Implied Correlation Index",
+   "rows": 1,
+   "first": "2026-11-27",
+   "last": "2026-11-27"
+  },
+  "^COR1M": {
+   "ok": true,
+   "name": "Cboe 1-Month Implied Correlatio",
+   "rows": 1,
+   "first": "2026-11-27",
+   "last": "2026-11-27"
+  },
+  "^PUT": {
+   "ok": true,
+   "name": "CBOE S&P 500 PutWrite Index",
+   "rows": 7622,
+   "first": "1996-08-02",
+   "last": "2026-11-27"
+  },
+  "^BXM": {
+   "ok": true,
+   "name": "Buy write Monthly Index",
+   "rows": 1,
+   "first": "2026-11-27",
+   "last": "2026-11-27"
+  },
+  "^VXN": {
+   "ok": true,
+   "name": "CBOE NASDAQ 100 Voltility",
+   "rows": 6501,
+   "first": "2001-01-23",
+   "last": "2026-11-27"
+  },
+  "^RVX": {
+   "ok": false,
+   "err": "HTTPError 404"
+  },
+  "^GVZ": {
+   "ok": true,
+   "name": "CBOE Gold Volatility Index",
+   "rows": 4652,
+   "first": "2008-06-03",
+   "last": "2026-11-27"
+  },
+  "^OVX": {
+   "ok": true,
+   "name": "CBOE Crude Oil Volatility Index",
+   "rows": 4920,
+   "first": "2007-05-10",
+   "last": "2026-11-27"
+  },
+  "^VXEEM": {
+   "ok": true,
+   "name": "CBOE EMERGING MARKETS ETF VOLAT",
+   "rows": 1,
+   "first": "2026-11-23",
+   "last": "2026-11-23"
+  },
+  "^TNX": {
+   "ok": true,
+   "name": "CBOE Interest Rate 10 Year T No",
+   "rows": 14247,
+   "first": "1970-01-02",
+   "last": "2026-11-27"
+  },
+  "^IRX": {
+   "ok": true,
+   "name": "13 WEEK TREASURY BILL",
+   "rows": 14247,
+   "first": "1970-01-02",
+   "last": "2026-11-27"
+  },
+  "^TYX": {
+   "ok": true,
+   "name": "Treasury Yield 30 Years",
+   "rows": 12473,
+   "first": "1977-02-15",
+   "last": "2026-11-27"
+  },
+  "^FVX": {
+   "ok": true,
+   "name": "Treasury Yield 5 Years",
+   "rows": 14247,
+   "first": "1970-01-02",
+   "last": "2026-11-27"
+  },
+  "GC=F": {
+   "ok": true,
+   "name": "Gold Dec 26",
+   "rows": 6587,
+   "first": "2000-08-30",
+   "last": "2026-11-27"
+  },
+  "HG=F": {
+   "ok": true,
+   "name": "Copper Mar 27",
+   "rows": 6591,
+   "first": "2000-08-30",
+   "last": "2026-11-27"
+  },
+  "CL=F": {
+   "ok": true,
+   "name": "Crude Oil Jan 27",
+   "rows": 6595,
+   "first": "2000-08-23",
+   "last": "2026-11-27"
+  },
+  "SI=F": {
+   "ok": true,
+   "name": "Silver Dec 26",
+   "rows": 6588,
+   "first": "2000-08-30",
+   "last": "2026-11-27"
+  },
+  "HYG": {
+   "ok": true,
+   "name": "iShares iBoxx $ High Yield Corp",
+   "rows": 4941,
+   "first": "2007-04-11",
+   "last": "2026-11-27"
+  },
+  "LQD": {
+   "ok": true,
+   "name": "iShares iBoxx $ Investment Grad",
+   "rows": 6123,
+   "first": "2002-07-30",
+   "last": "2026-11-27"
+  },
+  "IEF": {
+   "ok": true,
+   "name": "iShares 7-10 Year Treasury Bond",
+   "rows": 6123,
+   "first": "2002-07-30",
+   "last": "2026-11-27"
+  },
+  "TLT": {
+   "ok": true,
+   "name": "iShares 20+ Year Treasury Bond ",
+   "rows": 6123,
+   "first": "2002-07-30",
+   "last": "2026-11-27"
+  },
+  "SHY": {
+   "ok": true,
+   "name": "iShares 1-3 Year Treasury Bond ",
+   "rows": 6123,
+   "first": "2002-07-30",
+   "last": "2026-11-27"
+  },
+  "JNK": {
+   "ok": true,
+   "name": "State Street SPDR Bloomberg Hig",
+   "rows": 4776,
+   "first": "2007-12-04",
+   "last": "2026-11-27"
+  },
+  "EMB": {
+   "ok": true,
+   "name": "iShares J.P. Morgan USD Emergin",
+   "rows": 4765,
+   "first": "2007-12-19",
+   "last": "2026-11-27"
+  },
+  "BKLN": {
+   "ok": true,
+   "name": "Invesco Senior Loan ETF",
+   "rows": 3959,
+   "first": "2011-03-03",
+   "last": "2026-11-27"
+  },
+  "XLY": {
+   "ok": true,
+   "name": "State Street Consumer Discretio",
+   "rows": 7026,
+   "first": "1998-12-22",
+   "last": "2026-11-27"
+  },
+  "XLP": {
+   "ok": true,
+   "name": "State Street Consumer Staples S",
+   "rows": 7026,
+   "first": "1998-12-22",
+   "last": "2026-11-27"
+  },
+  "XLU": {
+   "ok": true,
+   "name": "State Street Utilities Select S",
+   "rows": 7026,
+   "first": "1998-12-22",
+   "last": "2026-11-27"
+  },
+  "XLF": {
+   "ok": true,
+   "name": "State Street Financial Select S",
+   "rows": 7026,
+   "first": "1998-12-22",
+   "last": "2026-11-27"
+  },
+  "XLK": {
+   "ok": true,
+   "name": "State Street Technology Select ",
+   "rows": 7026,
+   "first": "1998-12-22",
+   "last": "2026-11-27"
+  },
+  "XLE": {
+   "ok": true,
+   "name": "State Street Energy Select Sect",
+   "rows": 7026,
+   "first": "1998-12-22",
+   "last": "2026-11-27"
+  },
+  "XLI": {
+   "ok": true,
+   "name": "State Street Industrial Select ",
+   "rows": 7026,
+   "first": "1998-12-22",
+   "last": "2026-11-27"
+  },
+  "XLV": {
+   "ok": true,
+   "name": "State Street Health Care Select",
+   "rows": 7026,
+   "first": "1998-12-22",
+   "last": "2026-11-27"
+  },
+  "XLB": {
+   "ok": true,
+   "name": "State Street Materials Select S",
+   "rows": 7026,
+   "first": "1998-12-22",
+   "last": "2026-11-27"
+  },
+  "XLRE": {
+   "ok": true,
+   "name": "State Street Real Estate Select",
+   "rows": 2801,
+   "first": "2015-10-08",
+   "last": "2026-11-27"
+  },
+  "XLC": {
+   "ok": true,
+   "name": "State Street Communication Serv",
+   "rows": 2123,
+   "first": "2018-06-19",
+   "last": "2026-11-27"
+  },
+  "KBE": {
+   "ok": true,
+   "name": "State Street SPDR S&P Bank ETF",
+   "rows": 5291,
+   "first": "2005-11-15",
+   "last": "2026-11-27"
+  },
+  "KRE": {
+   "ok": true,
+   "name": "State Street SPDR S&P Regional ",
+   "rows": 5141,
+   "first": "2006-06-22",
+   "last": "2026-11-27"
+  },
+  "IWM": {
+   "ok": true,
+   "name": "iShares Russell 2000 Index Fund",
+   "rows": 6666,
+   "first": "2000-05-26",
+   "last": "2026-11-27"
+  },
+  "SPY": {
+   "ok": true,
+   "name": "State Street SPDR S&P 500 ETF T",
+   "rows": 8516,
+   "first": "1993-01-29",
+   "last": "2026-11-27"
+  },
+  "QQQ": {
+   "ok": true,
+   "name": "Invesco QQQ Trust, Series 1",
+   "rows": 6974,
+   "first": "1999-03-10",
+   "last": "2026-11-27"
+  },
+  "RSP": {
+   "ok": true,
+   "name": "Invesco S&P 500 Equal Weight ET",
+   "rows": 5933,
+   "first": "2003-05-01",
+   "last": "2026-11-27"
+  },
+  "MDY": {
+   "ok": true,
+   "name": "State Street SPDR S&P MIDCAP 40",
+   "rows": 7945,
+   "first": "1995-05-04",
+   "last": "2026-11-27"
+  },
+  "DIA": {
+   "ok": true,
+   "name": "State Street SPDR Dow Jones Ind",
+   "rows": 7260,
+   "first": "1998-01-20",
+   "last": "2026-11-27"
+  },
+  "EEM": {
+   "ok": true,
+   "name": "iShares MSCI Emerging Index Fun",
+   "rows": 5945,
+   "first": "2003-04-14",
+   "last": "2026-11-27"
+  },
+  "EFA": {
+   "ok": true,
+   "name": "iShares MSCI EAFE ETF",
+   "rows": 6351,
+   "first": "2001-08-27",
+   "last": "2026-11-27"
+  },
+  "FXI": {
+   "ok": true,
+   "name": "iShares China Large-Cap ETF",
+   "rows": 5570,
+   "first": "2004-10-08",
+   "last": "2026-11-27"
+  },
+  "EWJ": {
+   "ok": true,
+   "name": "iShares MSCI Japan Index Fund",
+   "rows": 7725,
+   "first": "1996-03-18",
+   "last": "2026-11-27"
+  },
+  "EWG": {
+   "ok": true,
+   "name": "iShares MSCI Germany Index Fund",
+   "rows": 7725,
+   "first": "1996-03-18",
+   "last": "2026-11-27"
+  },
+  "EWU": {
+   "ok": true,
+   "name": "iShares MSCI",
+   "rows": 7725,
+   "first": "1996-03-18",
+   "last": "2026-11-27"
+  },
+  "EWY": {
+   "ok": true,
+   "name": "iShares MSCI South Korea ETF",
+   "rows": 6676,
+   "first": "2000-05-12",
+   "last": "2026-11-27"
+  },
+  "EWZ": {
+   "ok": true,
+   "name": "iShares MSCI Brazil ETF",
+   "rows": 6633,
+   "first": "2000-07-14",
+   "last": "2026-11-27"
+  },
+  "EWT": {
+   "ok": true,
+   "name": "iShares MSCI Taiwan ETF",
+   "rows": 6647,
+   "first": "2000-06-23",
+   "last": "2026-11-27"
+  },
+  "VGK": {
+   "ok": true,
+   "name": "Vanguard FTSEEuropean ETF",
+   "rows": 5465,
+   "first": "2005-03-10",
+   "last": "2026-11-27"
+  },
+  "SPHB": {
+   "ok": true,
+   "name": "Invesco S&P 500 High Beta ETF",
+   "rows": 3915,
+   "first": "2011-05-05",
+   "last": "2026-11-27"
+  },
+  "SPLV": {
+   "ok": true,
+   "name": "Invesco S&P 500 Low Volatility ",
+   "rows": 3915,
+   "first": "2011-05-05",
+   "last": "2026-11-27"
+  },
+  "MTUM": {
+   "ok": true,
+   "name": "iShares MSCI USA Momentum Facto",
+   "rows": 3425,
+   "first": "2013-04-18",
+   "last": "2026-11-27"
+  },
+  "USMV": {
+   "ok": true,
+   "name": "iShares MSCI USA Min Vol Factor",
+   "rows": 3798,
+   "first": "2011-10-20",
+   "last": "2026-11-27"
+  },
+  "QUAL": {
+   "ok": true,
+   "name": "iShares MSCI USA Quality Factor",
+   "rows": 3362,
+   "first": "2013-07-18",
+   "last": "2026-11-27"
+  },
+  "BTC-USD": {
+   "ok": true,
+   "name": "Bitcoin USD",
+   "rows": 4457,
+   "first": "2014-09-17",
+   "last": "2026-11-29"
+  },
+  "ETH-USD": {
+   "ok": true,
+   "name": "Ethereum USD",
+   "rows": 3308,
+   "first": "2017-11-09",
+   "last": "2026-11-29"
+  },
+  "AUDJPY=X": {
+   "ok": true,
+   "name": "AUD/JPY",
+   "rows": 5986,
+   "first": "2003-12-01",
+   "last": "2026-11-28"
+  },
+  "JPY=X": {
+   "ok": true,
+   "name": "USD/JPY",
+   "rows": 7801,
+   "first": "1996-10-30",
+   "last": "2026-11-28"
+  },
+  "CNY=X": {
+   "ok": true,
+   "name": "USD/CNY",
+   "rows": 6369,
+   "first": "2001-06-24",
+   "last": "2026-11-29"
+  },
+  "EURUSD=X": {
+   "ok": true,
+   "name": "EUR/USD",
+   "rows": 5966,
+   "first": "2003-12-01",
+   "last": "2026-11-27"
+  },
+  "DX-Y.NYB": {
+   "ok": true,
+   "name": "ICE US Dollar Index - Index - C",
+   "rows": 14195,
+   "first": "1971-01-04",
+   "last": "2026-11-29"
+  },
+  "^GSPC": {
+   "ok": true,
+   "name": "S&P 500",
+   "rows": 14349,
+   "first": "1970-01-02",
+   "last": "2026-11-27"
+  },
+  "^IXIC": {
+   "ok": true,
+   "name": "NASDAQ Composite",
+   "rows": 14071,
+   "first": "1971-02-05",
+   "last": "2026-11-27"
+  },
+  "^RUT": {
+   "ok": true,
+   "name": "Russell 2000",
+   "rows": 9879,
+   "first": "1987-09-10",
+   "last": "2026-11-27"
+  },
+  "^DJI": {
+   "ok": true,
+   "name": "Dow Jones Industrial Average",
+   "rows": 8789,
+   "first": "1992-01-02",
+   "last": "2026-11-27"
+  },
+  "^NYA": {
+   "ok": true,
+   "name": "NYSE Composite Index",
+   "rows": 14349,
+   "first": "1970-01-02",
+   "last": "2026-11-27"
+  },
+  "^W5000": {
+   "ok": true,
+   "name": "Wilshire 5000 Total Market Inde",
+   "rows": 9448,
+   "first": "1989-01-03",
+   "last": "2026-11-27"
+  },
+  "^SP500EW": {
+   "ok": true,
+   "name": "S&P 500 EQUAL WEIGHTED",
+   "rows": 5009,
+   "first": "2006-12-08",
+   "last": "2026-11-27"
+  },
+  "^BVSP": {
+   "ok": true,
+   "name": "IBOVESPA",
+   "rows": 8320,
+   "first": "1993-04-27",
+   "last": "2026-11-27"
+  },
+  "^MXX": {
+   "ok": true,
+   "name": "S&P/BMV IPC",
+   "rows": 8779,
+   "first": "1991-11-08",
+   "last": "2026-11-27"
+  },
+  "^TWII": {
+   "ok": true,
+   "name": "TSEC CAPITALIZATION WEIGHTED ST",
+   "rows": 7206,
+   "first": "1997-07-02",
+   "last": "2026-11-27"
+  },
+  "^STI": {
+   "ok": true,
+   "name": "STI Index",
+   "rows": 9727,
+   "first": "1987-12-28",
+   "last": "2026-11-27"
+  },
+  "^JKSE": {
+   "ok": true,
+   "name": "IDX COMPOSITE",
+   "rows": 8922,
+   "first": "1990-04-06",
+   "last": "2026-11-27"
+  },
+  "^KLSE": {
+   "ok": true,
+   "name": "FTSE Bursa Malaysia KLCI",
+   "rows": 8104,
+   "first": "1993-12-03",
+   "last": "2026-11-27"
+  },
+  "^NZ50": {
+   "ok": true,
+   "name": "S&P/NZX 50 INDEX GROSS ( GROSS ",
+   "rows": 5903,
+   "first": "2003-01-02",
+   "last": "2026-11-27"
+  },
+  "^IBEX": {
+   "ok": true,
+   "name": "IBEX 35",
+   "rows": 8461,
+   "first": "1993-07-12",
+   "last": "2026-11-27"
+  },
+  "^AEX": {
+   "ok": true,
+   "name": "AEX-Index",
+   "rows": 8710,
+   "first": "1992-10-12",
+   "last": "2026-11-27"
+  },
+  "^OMX": {
+   "ok": true,
+   "name": "OMX Stockholm 30 Index",
+   "rows": 4521,
+   "first": "2008-11-20",
+   "last": "2026-11-27"
+  },
+  "^ATX": {
+   "ok": true,
+   "name": "ATX",
+   "rows": 8464,
+   "first": "1992-11-11",
+   "last": "2026-11-27"
+  },
+  "^BFX": {
+   "ok": true,
+   "name": "BEL 20",
+   "rows": 9052,
+   "first": "1991-04-09",
+   "last": "2026-11-27"
+  },
+  "^TA125.TA": {
+   "ok": true,
+   "name": "TA-125",
+   "rows": 8004,
+   "first": "1992-10-08",
+   "last": "2026-11-27"
+  },
+  "^MERV": {
+   "ok": true,
+   "name": "MERVAL",
+   "rows": 1,
+   "first": "2026-10-16",
+   "last": "2026-10-16"
+  },
+  "000001.SS": {
+   "ok": true,
+   "name": "SSE Composite Index",
+   "rows": 7124,
+   "first": "1997-07-02",
+   "last": "2026-11-27"
+  },
+  "399001.SZ": {
+   "ok": true,
+   "name": "Shenzhen Index",
+   "rows": 7091,
+   "first": "1997-08-22",
+   "last": "2026-11-27"
+  },
+  "^NSEI": {
+   "ok": true,
+   "name": "NIFTY 50",
+   "rows": 4709,
+   "first": "2007-09-17",
+   "last": "2026-11-27"
+  },
+  "^STOXX50E": {
+   "ok": true,
+   "name": "EURO STOXX 50                 I",
+   "rows": 4931,
+   "first": "2007-03-30",
+   "last": "2026-11-27"
+  },
+  "^STOXX": {
+   "ok": true,
+   "name": "STXE 600                      I",
+   "rows": 5683,
+   "first": "2004-04-26",
+   "last": "2026-11-27"
+  },
+  "FTSEMIB.MI": {
+   "ok": true,
+   "name": "FTSE MIB Index",
+   "rows": 7385,
+   "first": "1997-12-31",
+   "last": "2026-11-27"
+  },
+  "^OSEAX": {
+   "ok": false,
+   "err": "HTTPError 404"
+  },
+  "^OMXC25": {
+   "ok": true,
+   "name": "OMX Copenhagen 25 Index",
+   "rows": 2419,
+   "first": "2016-12-19",
+   "last": "2026-11-27"
+  },
+  "PSI20.LS": {
+   "ok": true,
+   "name": "PSI",
+   "rows": 3462,
+   "first": "2013-04-30",
+   "last": "2026-11-27"
+  },
+  "^SET.BK": {
+   "ok": true,
+   "name": "SET_SET Index",
+   "rows": 1,
+   "first": "2026-11-27",
+   "last": "2026-11-27"
+  },
+  "^IPSA": {
+   "ok": false,
+   "err": "HTTPError 404"
+  },
+  "^TASI.SR": {
+   "ok": true,
+   "name": "Tadawul All Shares Index",
+   "rows": 1,
+   "first": "2026-11-29",
+   "last": "2026-11-29"
+  },
+  "^N225": {
+   "ok": true,
+   "name": "Nikkei 225",
+   "rows": 13990,
+   "first": "1970-01-05",
+   "last": "2026-11-27"
+  },
+  "^FTSE": {
+   "ok": true,
+   "name": "FTSE 100",
+   "rows": 10840,
+   "first": "1984-01-03",
+   "last": "2026-11-27"
+  },
+  "^GDAXI": {
+   "ok": true,
+   "name": "DAX                           P",
+   "rows": 9842,
+   "first": "1987-12-30",
+   "last": "2026-11-27"
+  },
+  "^FCHI": {
+   "ok": true,
+   "name": "CAC 40",
+   "rows": 9334,
+   "first": "1990-03-01",
+   "last": "2026-11-27"
+  },
+  "^HSI": {
+   "ok": true,
+   "name": "HANG SENG INDEX",
+   "rows": 9850,
+   "first": "1986-12-31",
+   "last": "2026-11-27"
+  },
+  "^KS11": {
+   "ok": true,
+   "name": "KOSPI Composite Index",
+   "rows": 7375,
+   "first": "1996-12-11",
+   "last": "2026-11-27"
+  },
+  "^AXJO": {
+   "ok": true,
+   "name": "S&P/ASX 200 [XJO]",
+   "rows": 8602,
+   "first": "1992-11-22",
+   "last": "2026-11-27"
+  },
+  "^GSPTSE": {
+   "ok": true,
+   "name": "S&P/TSX Composite index",
+   "rows": 11906,
+   "first": "1979-06-29",
+   "last": "2026-11-27"
+  },
+  "^BSESN": {
+   "ok": true,
+   "name": "S&P BSE SENSEX",
+   "rows": 7244,
+   "first": "1997-07-01",
+   "last": "2026-11-27"
+  },
+  "^SSMI": {
+   "ok": true,
+   "name": "SMI PR",
+   "rows": 9054,
+   "first": "1990-11-09",
+   "last": "2026-11-27"
+  },
+  "^HSCE": {
+   "ok": true,
+   "name": "HANG SENG CHINA ENTERPRISES IND",
+   "rows": 8232,
+   "first": "1993-07-15",
+   "last": "2026-11-27"
+  },
+  "^TPX": {
+   "ok": false,
+   "err": "HTTPError 404"
+  },
+  "^KQ11": {
+   "ok": true,
+   "name": "Kosdaq Composite Index",
+   "rows": 6436,
+   "first": "2000-10-16",
+   "last": "2026-11-27"
+  },
+  "^CASE30": {
+   "ok": true,
+   "name": "EGX 30 Price Return Index",
+   "rows": 1,
+   "first": "2026-11-29",
+   "last": "2026-11-29"
+  },
+  "^JN0U.JO": {
+   "ok": true,
+   "name": "Top 40 USD Net TRI Index",
+   "rows": 2294,
+   "first": "2017-09-26",
+   "last": "2026-11-27"
+  },
+  "^XU100": {
+   "ok": false,
+   "err": "HTTPError 404"
+  },
+  "IMOEX.ME": {
+   "ok": false,
+   "err": "HTTPError 404"
+  },
+  "^BUK100P": {
+   "ok": true,
+   "name": "Cboe UK 100",
+   "rows": 4103,
+   "first": "2010-09-17",
+   "last": "2026-11-27"
+  },
+  "^FTMC": {
+   "ok": true,
+   "name": "FTSE 250",
+   "rows": 10338,
+   "first": "1985-12-31",
+   "last": "2026-11-27"
+  },
+  "^MDAXI": {
+   "ok": true,
+   "name": "MDAX                          P",
+   "rows": 7796,
+   "first": "1996-02-29",
+   "last": "2026-11-27"
+  },
+  "^SOX": {
+   "ok": true,
+   "name": "PHLX Semiconductor",
+   "rows": 8198,
+   "first": "1994-05-04",
+   "last": "2026-11-27"
+  },
+  "^NBI": {
+   "ok": true,
+   "name": "NASDAQ Biotechnology",
+   "rows": 8325,
+   "first": "1993-10-29",
+   "last": "2026-11-27"
+  },
+  "^DJT": {
+   "ok": true,
+   "name": "Dow Jones Transportation Averag",
+   "rows": 8789,
+   "first": "1992-01-02",
+   "last": "2026-11-27"
+  },
+  "^DJU": {
+   "ok": true,
+   "name": "Dow Jones Utility Average",
+   "rows": 8789,
+   "first": "1992-01-02",
+   "last": "2026-11-27"
+  },
+  "^XAU": {
+   "ok": true,
+   "name": "PHLX Gold/Silver Sector",
+   "rows": 10820,
+   "first": "1983-12-19",
+   "last": "2026-11-27"
+  },
+  "^HUI": {
+   "ok": true,
+   "name": "NYSE Arca Gold BUGS Index",
+   "rows": 7671,
+   "first": "1996-06-04",
+   "last": "2026-11-27"
+  }
+ },
+ "urls": {
+  "ofr_fsi": {
+   "ok": true,
+   "status": 200,
+   "type": "text/csv",
+   "bytes_read": 400000,
+   "head": "Date,OFR FSI,Credit,Equity valuation,Safe assets,Funding,Volatility,United States,Other advanced economies,Emerging markets\n2000-01-03,2.14,0.54,-0.051,0.67,0.472,0.509,1.769,0.521,-0.15\n2000-01-04,2.421,0.604,0.079,0.627,0.55,0.561,2.084,0.474,-0.137\n2000-01-05,2.297,0.575,0.08,0.653,0.501,0.488,2."
+  },
+  "ecb_ciss_all": {
+   "ok": true,
+   "status": 200,
+   "type": "text/csv",
+   "bytes_read": 17274,
+   "head": "KEY,FREQ,REF_AREA,CURRENCY,PROVIDER_FM,INSTRUMENT_FM,PROVIDER_FM_ID,DATA_TYPE_FM,TIME_PERIOD,OBS_VALUE,OBS_STATUS,OBS_CONF,OBS_PRE_BREAK,OBS_COM,TIME_FORMAT,BREAKS,COLLECTION,COMPILING_ORG,DISS_ORG,DOM_SER_IDS,FM_CONTRACT_TIME,FM_COUPON_RATE,FM_IDENTIFIER,FM_LOT_SIZE,FM_MATURITY,FM_OUTS_AMOUNT,FM_PU"
+  },
+  "sec_form_idx_1993": {
+   "ok": true,
+   "status": 200,
+   "type": "binary/octet-stream",
+   "bytes_read": 445,
+   "head": "<binary b'\\x1f\\x8b'>"
+  },
+  "sec_form_idx_2024": {
+   "ok": true,
+   "status": 200,
+   "type": "binary/octet-stream",
+   "bytes_read": 400000,
+   "head": "<binary b'\\x1f\\x8b'>"
+  },
+  "sec_daily_idx": {
+   "ok": true,
+   "status": 200,
+   "type": "application/json",
+   "bytes_read": 41548,
+   "head": "{\"directory\":{\"item\":[{\"last-modified\":\"01\\/02\\/2024 10:05:51 PM\",\"name\":\"company.20240102.idx\",\"type\":\"file\",\"href\":\"company.20240102.idx\",\"size\":\"816 KB\"},{\"last-modified\":\"01\\/03\\/2024 10:06:02 PM\",\"name\":\"company.20240103.idx\",\"type\":\"file\",\"href\":\"company.20240103.idx\",\"size\":\"1242 KB\"},{\"last-"
+  },
+  "sffed_news_sentiment": {
+   "ok": true,
+   "status": 200,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "bytes_read": 400000,
+   "head": "<binary b'PK'>"
+  },
+  "shiller_yale": {
+   "ok": true,
+   "status": 200,
+   "type": "application/vnd.ms-excel",
+   "bytes_read": 400000,
+   "head": "<binary b'\\xd0\\xcf'>"
+  },
+  "cftc_1986": {
+   "ok": true,
+   "status": 200,
+   "type": "application/zip",
+   "bytes_read": 289403,
+   "head": "<binary b'PK'>"
+  },
+  "cftc_2024": {
+   "ok": true,
+   "status": 200,
+   "type": "application/zip",
+   "bytes_read": 400000,
+   "head": "<binary b'PK'>"
+  },
+  "cftc_tff_2024": {
+   "ok": true,
+   "status": 200,
+   "type": "application/zip",
+   "bytes_read": 400000,
+   "head": "<binary b'PK'>"
+  },
+  "aaii": {
+   "ok": false,
+   "err": "HTTPError 403"
+  },
+  "naaim_page": {
+   "ok": true,
+   "status": 200,
+   "type": "text/html; charset=UTF-8",
+   "bytes_read": 144179,
+   "head": "<!DOCTYPE html>\n<html dir=\"ltr\" lang=\"en-US\" prefix=\"og: https://ogp.me/ns#\" class=\"no-js no-svg\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\"> \n\n<title>NAAIM Exposure Index - The National "
+  },
+  "wurgler_page": {
+   "ok": true,
+   "status": 200,
+   "type": "text/html; charset=UTF-8",
+   "bytes_read": 667,
+   "head": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 3.2//EN\">\r\n<HTML>\r\n\r\n<HEAD>\r\n\t<META HTTP-EQUIV=\"Content-Type\" CONTENT=\"text/html;CHARSET=iso-8859-1\">\r\n<META NAME=\"VPSiteProject\" CONTENT=\"file:///P|/Shin/template/public_html/Project.vpp\">\r\n\r\n\t<META NAME=\"GENERATOR\" Content=\"Visual Page 2.0 for Windows\">\r\n\t<T"
+  },
+  "ritter_page": {
+   "ok": true,
+   "status": 200,
+   "type": "text/html; charset=UTF-8",
+   "bytes_read": 62443,
+   "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<!--<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=0\">-->\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/>\n<meta name=\"apple-mobile-web-app-c"
+  },
+  "cboe_skew": {
+   "ok": true,
+   "status": 200,
+   "type": "text/csv",
+   "bytes_read": 204148,
+   "head": "DATE,SKEW\n01/02/1990,126.090000\n01/03/1990,123.340000\n01/04/1990,122.620000\n01/05/1990,121.270000\n01/08/1990,124.120000\n01/09/1990,119.820000\n01/10/1990,120.820000\n01/11/1990,107.480000\n01/12/1990,116.780000\n01/15/1990,116.160000\n01/16/1990,120.620000\n01/17/1990,123.030000\n01/18/1990,131.140000\n01/1"
+  },
+  "cboe_vvix": {
+   "ok": true,
+   "status": 200,
+   "type": "text/csv",
+   "bytes_read": 109737,
+   "head": "DATE,VVIX\n03/06/2006,71.730000\n03/15/2006,15.710000\n03/16/2006,27.940000\n03/17/2006,28.600000\n03/20/2006,37.930000\n03/21/2006,37.350000\n04/11/2006,69.550000\n04/24/2006,63.420000\n04/25/2006,61.330000\n05/01/2006,61.960000\n05/22/2006,91.760000\n05/23/2006,88.660000\n05/24/2006,88.630000\n05/25/2006,82.640"
+  },
+  "cboe_vix3m": {
+   "ok": true,
+   "status": 200,
+   "type": "text/csv",
+   "bytes_read": 220600,
+   "head": "DATE,OPEN,HIGH,LOW,CLOSE\n09/18/2009,25.910000,26.660000,25.910000,26.540000\n09/21/2009,26.960000,27.240000,26.170000,26.230000\n09/22/2009,25.970000,26.210000,25.650000,25.690000\n09/23/2009,25.700000,26.200000,25.010000,26.090000\n09/24/2009,26.100000,27.420000,25.990000,27.130000\n09/25/2009,27.390000"
+  },
+  "cboe_vix9d": {
+   "ok": true,
+   "status": 200,
+   "type": "text/csv",
+   "bytes_read": 203141,
+   "head": "DATE,OPEN,HIGH,LOW,CLOSE\n01/04/2011,16.060000,16.060000,16.060000,16.060000\n01/05/2011,15.570000,15.570000,15.570000,15.570000\n01/06/2011,15.710000,15.710000,15.710000,15.710000\n01/07/2011,15.010000,15.010000,15.010000,15.010000\n01/10/2011,15.810000,15.810000,15.810000,15.810000\n01/11/2011,14.930000"
+  },
+  "cboe_cor3m": {
+   "ok": true,
+   "status": 200,
+   "type": "text/csv",
+   "bytes_read": 267233,
+   "head": "DATE,OPEN,HIGH,LOW,CLOSE\n01/03/2006,31.340000,31.340000,31.340000,31.340000\n01/04/2006,31.120000,31.120000,31.120000,31.120000\n01/05/2006,30.920000,30.920000,30.920000,30.920000\n01/06/2006,30.240000,30.240000,30.240000,30.240000\n01/09/2006,30.150000,30.150000,30.150000,30.150000\n01/10/2006,29.900000"
+  },
+  "cboe_put": {
+   "ok": true,
+   "status": 200,
+   "type": "text/csv",
+   "bytes_read": 114480,
+   "head": "DATE,PUT\n03/04/1991,153.500000\n08/07/1991,163.670000\n09/27/1994,234.310000\n02/03/1997,343.440000\n11/18/1997,406.310000\n01/12/2001,697.960000\n03/16/2004,694.530000\n01/03/2007,923.600000\n01/04/2007,925.100000\n01/05/2007,921.330000\n01/08/2007,924.050000\n01/09/2007,923.720000\n01/10/2007,925.290000\n01/11"
+  },
+  "cboe_vix": {
+   "ok": true,
+   "status": 200,
+   "type": "text/csv",
+   "bytes_read": 400000,
+   "head": "DATE,OPEN,HIGH,LOW,CLOSE\n01/02/1990,17.240000,17.240000,17.240000,17.240000\n01/03/1990,18.190000,18.190000,18.190000,18.190000\n01/04/1990,19.220000,19.220000,19.220000,19.220000\n01/05/1990,20.110000,20.110000,20.110000,20.110000\n01/08/1990,20.260000,20.260000,20.260000,20.260000\n01/09/1990,22.200000"
+  },
+  "cboe_totalpc": {
+   "ok": true,
+   "status": 200,
+   "type": "text/csv",
+   "bytes_read": 139830,
+   "head": "Volume and Put/Call Ratio data is compiled for the convenience of site visitors and is furnished without responsibility for accuracy and is accepted by the site visitor on the condition that transmission or omissions shall not be made the basis for any claim demand or cause for action.  Historical i"
+  },
+  "cboe_equitypc": {
+   "ok": true,
+   "status": 200,
+   "type": "text/csv",
+   "bytes_read": 135696,
+   "head": "Cboe Volume and Put/Call Ratio data is compiled for the convenience of site visitors and is furnished without responsibility for accuracy and is accepted by the site visitor on the condition that transmission or omissions shall not be made the basis for any claim demand or cause for action.  As of J"
+  },
+  "cboe_indexpc": {
+   "ok": true,
+   "status": 200,
+   "type": "text/csv",
+   "bytes_read": 133796,
+   "head": "Cboe Volume and Put/Call Ratio data is compiled for the convenience of site visitors and is furnished without responsibility for accuracy and is accepted by the site visitor on the condition that transmission or omissions shall not be made the basis for any claim demand or cause for action.  As of J"
+  },
+  "bis_total_credit": {
+   "ok": true,
+   "status": 200,
+   "type": "application/zip",
+   "bytes_read": 400000,
+   "head": "<binary b'PK'>"
+  },
+  "bis_credit_gap": {
+   "ok": true,
+   "status": 200,
+   "type": "application/zip",
+   "bytes_read": 254119,
+   "head": "<binary b'PK'>"
+  },
+  "bis_dsr": {
+   "ok": true,
+   "status": 200,
+   "type": "application/zip",
+   "bytes_read": 39975,
+   "head": "<binary b'PK'>"
+  },
+  "bis_property": {
+   "ok": true,
+   "status": 200,
+   "type": "application/zip",
+   "bytes_read": 306089,
+   "head": "<binary b'PK'>"
+  },
+  "jst_macrohistory": {
+   "ok": true,
+   "status": 200,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "bytes_read": 400000,
+   "head": "<binary b'PK'>"
+  },
+  "nyfed_cmdi_page": {
+   "ok": true,
+   "status": 200,
+   "type": "text/html; charset=utf-8",
+   "bytes_read": 105359,
+   "head": "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    \r\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\">\r\n<link type=\"text/css\" href=\"/medialibrary/media/v4/css/basic.css\" rel=\"stylesheet\">\r\n<link type=\"text/css\" href=\"/medialibrary/media/v4/css/reset.css\" rel=\"stylesheet\">\r\n<link type=\"text/"
+  },
+  "epu_daily": {
+   "ok": true,
+   "status": 200,
+   "type": "text/csv",
+   "bytes_read": 251177,
+   "head": "day,month,year,daily_policy_index\n1,1,1985,103.83\n2,1,1985,296.43\n3,1,1985,56.06\n4,1,1985,118.45\n5,1,1985,88.56\n6,1,1985,206.51\n7,1,1985,593.28\n8,1,1985,237.04\n9,1,1985,103.83\n10,1,1985,201.74\n11,1,1985,207.56\n12,1,1985,77.76\n13,1,1985,47.02\n14,1,1985,140.99\n15,1,1985,114.30\n16,1,1985,48.28\n17,1,198"
+  },
+  "wikipedia_pageviews": {
+   "ok": true,
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "bytes_read": 18643,
+   "head": "{\"items\":[{\"project\":\"en.wikipedia\",\"article\":\"Recession\",\"granularity\":\"monthly\",\"timestamp\":\"2015070100\",\"access\":\"all-access\",\"agent\":\"user\",\"views\":24801},{\"project\":\"en.wikipedia\",\"article\":\"Recession\",\"granularity\":\"monthly\",\"timestamp\":\"2015080100\",\"access\":\"all-access\",\"agent\":\"user\",\"views\""
+  },
+  "fed_fomc_calendar": {
+   "ok": true,
+   "status": 200,
+   "type": "text/html",
+   "bytes_read": 166359,
+   "head": "\ufeff<!doctype html>\r\n<html lang=\"en\" class=\"no-js\">\r\n    <head>\r\n        <meta charset=\"utf-8\">\r\n        <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"/>\r\n        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, minimum-scale=1.0 maximum-scale=1.6, user-scalable=1\"/>\r\n     "
+  },
+  "fed_fsr_page": {
+   "ok": true,
+   "status": 200,
+   "type": "text/html",
+   "bytes_read": 84561,
+   "head": "\ufeff<!doctype html>\r\n<html lang=\"en\" class=\"no-js\"><!-- InstanceBegin template=\"/Templates/NE_home.dwt\" codeOutsideHTMLIsLocked=\"false\" -->\r\n    <head>\r\n        <meta charset=\"utf-8\">\r\n        <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"/>\r\n        <meta name=\"viewport\" content=\"width=device-"
+  },
+  "ecb_fsr_page": {
+   "ok": true,
+   "status": 200,
+   "type": "text/html; charset=UTF-8",
+   "bytes_read": 113407,
+   "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n        <meta charset=\"utf-8\">        \n        <link rel=\"preload\" href=\"/shared/dist/fonts/opensans_fixed/OpenSans-Regular.woff2\" as=\"font\" crossorigin>\n        <link rel=\"preload\" href=\"/shared/dist/fonts/opensans_fixed/OpenSans-SemiBold.woff2\" as=\"font\" cro"
+  },
+  "boj_fsr_page": {
+   "ok": true,
+   "status": 200,
+   "type": "text/html;charset=UTF-8",
+   "bytes_read": 51856,
+   "head": "<!DOCTYPE html><html lang=\"en\">\r\n<head prefix=\"og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# article: http://ogp.me/ns/article#\">\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta name=\"author\" content=\"\">\r\n<meta name=\"description\" content=\"\">\r\n<meta name=\"keywords\" content="
+  },
+  "boj_stat": {
+   "ok": true,
+   "status": 200,
+   "type": "text/html",
+   "bytes_read": 58913,
+   "head": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\">\n<html lang=\"en\">\n\t<head>\n\t\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=Shift_JIS\">\n\t\t<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n\t\t<meta name=\"keywords\" content=\"Bank of J"
+  },
+  "pboc_en": {
+   "ok": true,
+   "status": 200,
+   "type": "text/html",
+   "bytes_read": 106585,
+   "head": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"><html>\n <head>\n  <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\">  <title>Home </title>\r\n <meta name=\"viewport\" content=\"width=device-width,initial-scale=1,mini"
+  },
+  "finra_margin": {
+   "ok": true,
+   "status": 200,
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "bytes_read": 20993,
+   "head": "<binary b'PK'>"
+  },
+  "ici_flows_page": {
+   "ok": false,
+   "err": "HTTPError 403"
+  },
+  "goyal_page": {
+   "ok": true,
+   "status": 200,
+   "type": "text/html; charset=utf-8",
+   "bytes_read": 206545,
+   "head": "<!DOCTYPE html><html lang=\"en-US\" itemscope itemtype=\"http://schema.org/WebPage\"><head><script nonce=\"-0ou4WRgJdeZLKbl3cXrJA\">window['ppConfig'] = {productName: '6b8ce7c01e3dacd3d2c7a8cd322ff979', deleteIsEnforced:  false , sealIsEnforced:  false , heartbeatRate:  0.5 , periodicReportingRateMillis: "
+  },
+  "zhou_manager_sentiment": {
+   "ok": false,
+   "err": "HTTPError 404"
+  },
+  "gdelt_doc": {
+   "ok": false,
+   "err": "HTTPError 429"
+  },
+  "nber_cycles": {
+   "ok": true,
+   "status": 200,
+   "type": "text/html; charset=UTF-8",
+   "bytes_read": 91037,
+   "head": "<!DOCTYPE html>\n<html lang=\"en\" dir=\"ltr\" prefix=\"og: https://ogp.me/ns#\">\n  <head>\n    <script src=\"/modules/custom/nber_user_auth/js/cookies.js?tp91w5\"></script>\n<meta charset=\"utf-8\" />\n<style>/* @see https://github.com/aFarkas/lazysizes#broken-image-symbol */.js img.lazyload:not([src]) { visibil"
+  },
+  "treasury_auctions": {
+   "ok": true,
+   "status": 200,
+   "type": "application/json",
+   "bytes_read": 15148,
+   "head": "{\"data\":[{\"record_date\":\"1979-11-15\",\"cusip\":\"912827KC5\",\"security_type\":\"Note\",\"security_term\":\"10-Year\",\"auction_date\":\"1979-10-31\",\"issue_date\":\"1979-11-15\",\"maturity_date\":\"1989-11-15\",\"price_per100\":\"null\",\"accrued_int_per100\":\"null\",\"accrued_int_per1000\":\"0.0000000000\",\"adj_accrued_int_per1000"
+  },
+  "eia_brent": {
+   "ok": true,
+   "status": 200,
+   "type": "application/vnd.ms-excel",
+   "bytes_read": 400000,
+   "head": "<binary b'\\xd0\\xcf'>"
+  },
+  "eurostat_api": {
+   "ok": true,
+   "status": 200,
+   "type": "application/json",
+   "bytes_read": 11076,
+   "head": "{\"version\":\"2.0\",\"class\":\"dataset\",\"label\":\"Economic sentiment indicator\",\"source\":\"ESTAT\",\"updated\":\"2026-11-27T11:00:00+0100\",\"value\":{\"384\":107.4,\"385\":106.0,\"386\":102.1,\"387\":105.8,\"388\":99.0,\"389\":101.0,\"390\":107.6,\"391\":106.8,\"392\":104.0,\"393\":106.6,\"394\":108.0,\"395\":105.7,\"264\":94.6,\"265\":94."
+  },
+  "estat_japan": {
+   "ok": true,
+   "status": 200,
+   "type": "text/html; charset=UTF-8",
+   "bytes_read": 102174,
+   "head": "<!DOCTYPE html>\n<html  lang=\"en\" dir=\"ltr\" prefix=\"content: http://purl.org/rss/1.0/modules/content/  dc: http://purl.org/dc/terms/  foaf: http://xmlns.com/foaf/0.1/  og: http://ogp.me/ns#  rdfs: http://www.w3.org/2000/01/rdf-schema#  schema: http://schema.org/  sioc: http://rdfs.org/sioc/ns#  sioct"
+  },
+  "nbs_china": {
+   "ok": false,
+   "err": "HTTPError 404"
+  },
+  "imf_data": {
+   "ok": false,
+   "err": "HTTPError 403"
+  },
+  "worldbank_api": {
+   "ok": true,
+   "status": 200,
+   "type": "application/json;charset=utf-8",
+   "bytes_read": 342,
+   "head": "[{\"page\":1,\"pages\":17556,\"per_page\":1,\"total\":17556,\"sourceid\":\"2\",\"lastupdated\":\"2026-11-11\"},[{\"indicator\":{\"id\":\"FS.AST.PRVT.GD.ZS\",\"value\":\"Domestic credit to private sector (% of GDP)\"},\"country\":{\"id\":\"ZH\",\"value\":\"Africa Eastern and Southern\"},\"countryiso3code\":\"AFE\",\"date\":\"2025\",\"value\":nul"
+  },
+  "oecd_sdmx": {
+   "ok": true,
+   "status": 200,
+   "type": "application/vnd.sdmx.structure+xml; charset=utf-8; version=2.1",
+   "bytes_read": 400000,
+   "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<!--NSI Web Service v10.11.8.0-->\r\n<message:Structure xmlns:message=\"http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message\" xmlns:structure=\"http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure\" xmlns:common=\"http://www.sdmx.org/resources/sdmxml/sch"
+  }
+ }
+}

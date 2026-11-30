@@ -1,0 +1,34 @@
+{
+  "written": "2026-11-30, before scripts/research_scale2.py produced any number on real data. Round 1 of this folder (results.json) had been read.",
+  "status": "Fixed. Not edited after results exist. Hindsight comparison on revised data; not part of the ledger; not a forecast. No rule change.",
+  "asked_for": "The owner (2026-11-29): the design is too much our own thinking. Use peer-reviewed work and the indices published by established researchers to check ours, and take from them what is proven.",
+  "where_P_already_follows_the_literature": {
+    "rank_against_own_past": "ECB CISS (Hollo, Kremer and Lo Duca, ECB Working Paper 1426) turns each raw measure into an order statistic from its empirical distribution, extended recursively as new data arrive. Step 1 of P is that transformation.",
+    "only_the_past": "OFR Financial Stress Index (Monin, OFR Working Paper 17-04) standardises each indicator with its mean and standard deviation up to that date and does not recompute past values. P follows the same real-time discipline.",
+    "equal_weights": "Kansas City Fed FSI (Hakkio and Keeton 2009): principal-component coefficients run only from 0.081 to 0.130, close to equal weights. Round 1 of the v4 research found the same on our inputs.",
+    "judged_by_auroc_on_a_yes_no_outcome": "Drehmann and Juselius (BIS Working Paper 421) and the OFR paper."
+  },
+  "where_P_differs": "P has five inputs; the official indices have 11 to 105. P does not weight by cross-correlation as CISS does (tested in v4 round 1 as C4: 0.600 since 2007, below v3). P ranks the average a second time so that the number reads as a share of past days; no published index does that.",
+  "entrants": {
+    "P": "Round 1 candidate, unchanged (research/scale/preregistration.json).",
+    "Z": "The OFR and St. Louis Fed way on our five inputs: each input minus its mean, divided by its standard deviation, both taken from 1986-01-02 up to that day; plain average of the five. Used after 1,000 scored days.",
+    "OFR_rank": "The official OFR index itself, used 2 trading days late, turned into a rank against its own past from 2000-01-03 (same step as P's step 3). The question: is a number taken straight from a published government index a better base than our own five inputs?"
+  },
+  "field": "The thirteen indicators of v4 round 4 (VIX, VIX term structure, NFCI, ANFCI, STLFSI, KCFSI, OFR FSI, ECB CISS for the US, Baa spread, yield curve, drawdown, distance below the 200-day average, realized volatility) and v3_long, with the same publication lags.",
+  "sample": "As in v4 round 4: 2007-01-03 on, the days on which every indicator has a value. Revision caveat as there: NFCI, ANFCI, STLFSI, KCFSI and CISS are re-estimated, so their history is flattered; OFR FSI is not recomputed.",
+  "measures": "M1 to M6 of v4 round 4 unchanged (10% fall in 63 days AUROC; 5% in 21 days; M1 near the high; rank correlation with the size of the fall; falls after the lowest third; falls after the highest fifth), scored the same way. New M8, for every indicator alike: cut the sample days into ten equal-count groups by the indicator; Spearman correlation between the group's order and its share of days followed by the 10% fall. M8 is reported, not part of the overall score.",
+  "uncertainty": "Moving-block bootstrap, 63-day blocks, 2,000 draws, seed 20261130. Three entrants, so 'better than' or 'worse than' is said only when the 96.7% interval of the M1 difference (90% with a three-way correction) lies wholly on one side of zero. Otherwise 'not distinguishable'.",
+  "questions_and_answers_fixed_now": {
+    "Q1": "Does P match the official indices? For each of OFR FSI, CISS, STLFSI, KCFSI and NFCI: P is 'behind' when the corrected interval of (official minus P) on M1 lies above zero, 'ahead' when below, else 'not distinguishable'.",
+    "Q2": "Does the published way of scaling (Z) do better than ranks (P) on the same inputs? Same reading of the interval of (Z minus P).",
+    "Q3": "Is the official index a better base? OFR_rank against P: same reading, and M8 side by side.",
+    "Q4": "Rank of P, Z, OFR_rank and v3_long on the overall score among all entrants."
+  },
+  "what_can_come_out": "A scorecard and the three readings. If an official index is ahead of P, that is reported first. No rule change in this round; round 1's verdict (P not proposed) stands whatever comes out here.",
+  "not_tested_and_why": {
+    "Adrian_Boyarchenko_Giannone_vulnerable_growth": "Relates financial conditions to the lower tail of GDP growth a quarter to a year ahead. A different outcome from a market fall; its lesson (report the bad tail, not the average) is already used on the page.",
+    "Gilchrist_Zakrajsek_excess_bond_premium": "Tested as an input in v4 round 1 (C6): +0.012 since 2007, interval includes zero.",
+    "Moreira_Muir_volatility_managed_portfolios": "An investing rule (hold less when volatility is high), not a stress measure. The internal investing tests are the place for it, and the owner has decided the score is not sold as an investing signal.",
+    "Campbell_Shiller_valuation": "A ten-year horizon. v4 rounds 2 and 5 found slow measures (low volatility, leverage, market value to GDP) do not carry to a three-month outcome."
+  }
+}

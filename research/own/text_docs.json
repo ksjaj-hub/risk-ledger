@@ -1,0 +1,4360 @@
+{
+"fomc_minutes": [
+{
+"meeting": "1993-02-03",
+"readable_from": "1993-04-07",
+"url": "https://www.federalreserve.gov/fomc/MINUTES/1993/19930203min.htm",
+"words": 10497,
+"risk_words": 27
+},
+{
+"meeting": "1993-03-23",
+"readable_from": "1993-05-25",
+"url": "https://www.federalreserve.gov/fomc/MINUTES/1993/19930323min.htm",
+"words": 5839,
+"risk_words": 22
+},
+{
+"meeting": "1993-05-18",
+"readable_from": "1993-07-20",
+"url": "https://www.federalreserve.gov/fomc/MINUTES/1993/19930518min.htm",
+"words": 5049,
+"risk_words": 27
+},
+{
+"meeting": "1993-07-07",
+"readable_from": "1993-09-08",
+"url": "https://www.federalreserve.gov/fomc/MINUTES/1993/19930707min.htm",
+"words": 7141,
+"risk_words": 14
+},
+{
+"meeting": "1993-08-17",
+"readable_from": "1993-10-19",
+"url": "https://www.federalreserve.gov/fomc/MINUTES/1993/19930817min.htm",
+"words": 4732,
+"risk_words": 9
+},
+{
+"meeting": "1993-09-21",
+"readable_from": "1993-11-23",
+"url": "https://www.federalreserve.gov/fomc/MINUTES/1993/19930921min.htm",
+"words": 5046,
+"risk_words": 19
+},
+{
+"meeting": "1993-11-16",
+"readable_from": "1994-01-18",
+"url": "https://www.federalreserve.gov/fomc/MINUTES/1993/19931116min.htm",
+"words": 6134,
+"risk_words": 13
+},
+{
+"meeting": "1993-12-21",
+"readable_from": "1994-02-22",
+"url": "https://www.federalreserve.gov/fomc/MINUTES/1993/19931221min.htm",
+"words": 5897,
+"risk_words": 18
+},
+{
+"meeting": "1994-02-04",
+"readable_from": "1994-04-08",
+"url": "https://www.federalreserve.gov/fomc/MINUTES/1994/19940204min.htm",
+"words": 10423,
+"risk_words": 21
+},
+{
+"meeting": "1994-03-22",
+"readable_from": "1994-05-24",
+"url": "https://www.federalreserve.gov/fomc/MINUTES/1994/19940322min.htm",
+"words": 6446,
+"risk_words": 32
+},
+{
+"meeting": "1994-05-17",
+"readable_from": "1994-07-19",
+"url": "https://www.federalreserve.gov/fomc/MINUTES/1994/19940517min.htm",
+"words": 4971,
+"risk_words": 20
+},
+{
+"meeting": "1994-07-06",
+"readable_from": "1994-09-07",
+"url": "https://www.federalreserve.gov/fomc/MINUTES/1994/19940706min.htm",
+"words": 6755,
+"risk_words": 24
+},
+{
+"meeting": "1994-08-16",
+"readable_from": "1994-10-18",
+"url": "https://www.federalreserve.gov/fomc/MINUTES/1994/19940816min.htm",
+"words": 4976,
+"risk_words": 15
+},
+{
+"meeting": "1994-09-27",
+"readable_from": "1994-11-29",
+"url": "https://www.federalreserve.gov/fomc/MINUTES/1994/19940927min.htm",
+"words": 5166,
+"risk_words": 13
+},
+{
+"meeting": "1994-11-15",
+"readable_from": "1995-01-17",
+"url": "https://www.federalreserve.gov/fomc/MINUTES/1994/19941115min.htm",
+"words": 5677,
+"risk_words": 11
+},
+{
+"meeting": "1994-12-20",
+"readable_from": "1995-02-21",
+"url": "https://www.federalreserve.gov/fomc/MINUTES/1994/19941220min.htm",
+"words": 5786,
+"risk_words": 22
+},
+{
+"meeting": "1995-02-01",
+"readable_from": "1995-04-05",
+"url": "https://www.federalreserve.gov/fomc/MINUTES/1995/19950201min.htm",
+"words": 8293,
+"risk_words": 28
+},
+{
+"meeting": "1995-03-28",
+"readable_from": "1995-05-30",
+"url": "https://www.federalreserve.gov/fomc/MINUTES/1995/19950328min.htm",
+"words": 7815,
+"risk_words": 16
+},
+{
+"meeting": "1995-05-23",
+"readable_from": "1995-07-25",
+"url": "https://www.federalreserve.gov/fomc/MINUTES/1995/19950523min.htm",
+"words": 5056,
+"risk_words": 16
+},
+{
+"meeting": "1995-07-06",
+"readable_from": "1995-09-07",
+"url": "https://www.federalreserve.gov/fomc/MINUTES/1995/19950706min.htm",
+"words": 7011,
+"risk_words": 36
+},
+{
+"meeting": "1995-08-22",
+"readable_from": "1995-10-24",
+"url": "https://www.federalreserve.gov/fomc/MINUTES/1995/19950822min.htm",
+"words": 4446,
+"risk_words": 14
+},
+{
+"meeting": "1995-09-26",
+"readable_from": "1995-11-28",
+"url": "https://www.federalreserve.gov/fomc/MINUTES/1995/19950926min.htm",
+"words": 4974,
+"risk_words": 21
+},
+{
+"meeting": "1995-11-15",
+"readable_from": "1996-01-17",
+"url": "https://www.federalreserve.gov/fomc/MINUTES/1995/19951115min.htm",
+"words": 5098,
+"risk_words": 24
+},
+{
+"meeting": "1995-12-19",
+"readable_from": "1996-02-20",
+"url": "https://www.federalreserve.gov/fomc/MINUTES/1995/19951219min.htm",
+"words": 4923,
+"risk_words": 15
+},
+{
+"meeting": "1996-01-30",
+"readable_from": "1996-04-02",
+"url": "https://www.federalreserve.gov/fomc/minutes/19960130.htm",
+"words": 9686,
+"risk_words": 25
+},
+{
+"meeting": "1996-03-26",
+"readable_from": "1996-05-28",
+"url": "https://www.federalreserve.gov/fomc/minutes/19960326.htm",
+"words": 4577,
+"risk_words": 19
+},
+{
+"meeting": "1996-05-21",
+"readable_from": "1996-07-23",
+"url": "https://www.federalreserve.gov/fomc/minutes/19960521.htm",
+"words": 4697,
+"risk_words": 12
+},
+{
+"meeting": "1996-07-02",
+"readable_from": "1996-09-03",
+"url": "https://www.federalreserve.gov/fomc/minutes/19960702.htm",
+"words": 6172,
+"risk_words": 23
+},
+{
+"meeting": "1996-08-20",
+"readable_from": "1996-10-22",
+"url": "https://www.federalreserve.gov/fomc/minutes/19960820.htm",
+"words": 4147,
+"risk_words": 16
+},
+{
+"meeting": "1996-09-24",
+"readable_from": "1996-11-26",
+"url": "https://www.federalreserve.gov/fomc/minutes/19960924.htm",
+"words": 5028,
+"risk_words": 18
+},
+{
+"meeting": "1996-11-13",
+"readable_from": "1997-01-15",
+"url": "https://www.federalreserve.gov/fomc/minutes/19961113.htm",
+"words": 4753,
+"risk_words": 16
+},
+{
+"meeting": "1996-12-17",
+"readable_from": "1997-02-18",
+"url": "https://www.federalreserve.gov/fomc/minutes/19961217.htm",
+"words": 4680,
+"risk_words": 17
+},
+{
+"meeting": "1997-02-04",
+"readable_from": "1997-04-08",
+"url": "https://www.federalreserve.gov/fomc/minutes/19970204.htm",
+"words": 8813,
+"risk_words": 24
+},
+{
+"meeting": "1997-03-25",
+"readable_from": "1997-05-27",
+"url": "https://www.federalreserve.gov/fomc/minutes/19970325.htm",
+"words": 4693,
+"risk_words": 19
+},
+{
+"meeting": "1997-05-20",
+"readable_from": "1997-07-22",
+"url": "https://www.federalreserve.gov/fomc/minutes/19970520.htm",
+"words": 4835,
+"risk_words": 19
+},
+{
+"meeting": "1997-07-01",
+"readable_from": "1997-09-02",
+"url": "https://www.federalreserve.gov/fomc/minutes/19970701.htm",
+"words": 5875,
+"risk_words": 13
+},
+{
+"meeting": "1997-08-19",
+"readable_from": "1997-10-21",
+"url": "https://www.federalreserve.gov/fomc/minutes/19970819.htm",
+"words": 4660,
+"risk_words": 18
+},
+{
+"meeting": "1997-09-30",
+"readable_from": "1997-12-02",
+"url": "https://www.federalreserve.gov/fomc/minutes/19970930.htm",
+"words": 4465,
+"risk_words": 15
+},
+{
+"meeting": "1997-11-12",
+"readable_from": "1998-01-14",
+"url": "https://www.federalreserve.gov/fomc/minutes/19971112.htm",
+"words": 4688,
+"risk_words": 26
+},
+{
+"meeting": "1997-12-16",
+"readable_from": "1998-02-17",
+"url": "https://www.federalreserve.gov/fomc/minutes/19971216.htm",
+"words": 4565,
+"risk_words": 31
+},
+{
+"meeting": "1998-02-03",
+"readable_from": "1998-04-07",
+"url": "https://www.federalreserve.gov/fomc/minutes/19980203.htm",
+"words": 8985,
+"risk_words": 31
+},
+{
+"meeting": "1998-03-31",
+"readable_from": "1998-06-02",
+"url": "https://www.federalreserve.gov/fomc/minutes/19980331.htm",
+"words": 4470,
+"risk_words": 18
+},
+{
+"meeting": "1998-05-19",
+"readable_from": "1998-07-21",
+"url": "https://www.federalreserve.gov/fomc/minutes/19980519.htm",
+"words": 5402,
+"risk_words": 26
+},
+{
+"meeting": "1998-06-30",
+"readable_from": "1998-09-01",
+"url": "https://www.federalreserve.gov/fomc/minutes/19980630.htm",
+"words": 6366,
+"risk_words": 30
+},
+{
+"meeting": "1998-08-18",
+"readable_from": "1998-10-20",
+"url": "https://www.federalreserve.gov/fomc/minutes/19980818.htm",
+"words": 5132,
+"risk_words": 30
+},
+{
+"meeting": "1998-09-29",
+"readable_from": "1998-12-01",
+"url": "https://www.federalreserve.gov/fomc/minutes/19980929.htm",
+"words": 5604,
+"risk_words": 59
+},
+{
+"meeting": "1998-11-17",
+"readable_from": "1999-01-19",
+"url": "https://www.federalreserve.gov/fomc/minutes/19981117.htm",
+"words": 6709,
+"risk_words": 62
+},
+{
+"meeting": "1998-12-22",
+"readable_from": "1999-02-23",
+"url": "https://www.federalreserve.gov/fomc/minutes/19981222.htm",
+"words": 4818,
+"risk_words": 20
+},
+{
+"meeting": "1999-02-02",
+"readable_from": "1999-04-06",
+"url": "https://www.federalreserve.gov/fomc/minutes/19990202.htm",
+"words": 8622,
+"risk_words": 26
+},
+{
+"meeting": "1999-03-30",
+"readable_from": "1999-06-01",
+"url": "https://www.federalreserve.gov/fomc/minutes/19990330.htm",
+"words": 4436,
+"risk_words": 14
+},
+{
+"meeting": "1999-05-18",
+"readable_from": "1999-07-20",
+"url": "https://www.federalreserve.gov/fomc/minutes/19990518.htm",
+"words": 4524,
+"risk_words": 24
+},
+{
+"meeting": "1999-06-29",
+"readable_from": "1999-08-31",
+"url": "https://www.federalreserve.gov/fomc/minutes/19990629.htm",
+"words": 6013,
+"risk_words": 24
+},
+{
+"meeting": "1999-08-24",
+"readable_from": "1999-10-26",
+"url": "https://www.federalreserve.gov/fomc/minutes/19990824.htm",
+"words": 6433,
+"risk_words": 37
+},
+{
+"meeting": "1999-10-05",
+"readable_from": "1999-12-07",
+"url": "https://www.federalreserve.gov/fomc/minutes/19991005.htm",
+"words": 4456,
+"risk_words": 22
+},
+{
+"meeting": "1999-11-16",
+"readable_from": "2000-01-18",
+"url": "https://www.federalreserve.gov/fomc/minutes/19991116.htm",
+"words": 4659,
+"risk_words": 18
+},
+{
+"meeting": "1999-12-21",
+"readable_from": "2000-02-22",
+"url": "https://www.federalreserve.gov/fomc/minutes/19991221.htm",
+"words": 4673,
+"risk_words": 18
+},
+{
+"meeting": "2000-02-02",
+"readable_from": "2000-04-05",
+"url": "https://www.federalreserve.gov/fomc/minutes/20000202.htm",
+"words": 8352,
+"risk_words": 29
+},
+{
+"meeting": "2000-03-21",
+"readable_from": "2000-05-23",
+"url": "https://www.federalreserve.gov/fomc/minutes/20000321.htm",
+"words": 4453,
+"risk_words": 16
+},
+{
+"meeting": "2000-05-16",
+"readable_from": "2000-07-18",
+"url": "https://www.federalreserve.gov/fomc/minutes/20000516.htm",
+"words": 4084,
+"risk_words": 15
+},
+{
+"meeting": "2000-06-28",
+"readable_from": "2000-08-30",
+"url": "https://www.federalreserve.gov/fomc/minutes/20000628.htm",
+"words": 4353,
+"risk_words": 18
+},
+{
+"meeting": "2000-08-22",
+"readable_from": "2000-10-24",
+"url": "https://www.federalreserve.gov/fomc/minutes/20000822.htm",
+"words": 4218,
+"risk_words": 15
+},
+{
+"meeting": "2000-10-03",
+"readable_from": "2000-12-05",
+"url": "https://www.federalreserve.gov/fomc/minutes/20001003.htm",
+"words": 3772,
+"risk_words": 19
+},
+{
+"meeting": "2000-11-15",
+"readable_from": "2001-01-17",
+"url": "https://www.federalreserve.gov/fomc/minutes/20001115.htm",
+"words": 4409,
+"risk_words": 26
+},
+{
+"meeting": "2000-12-19",
+"readable_from": "2001-02-20",
+"url": "https://www.federalreserve.gov/fomc/minutes/20001219.htm",
+"words": 5145,
+"risk_words": 34
+},
+{
+"meeting": "2001-01-31",
+"readable_from": "2001-04-04",
+"url": "https://www.federalreserve.gov/fomc/minutes/20010131.htm",
+"words": 8989,
+"risk_words": 36
+},
+{
+"meeting": "2001-03-20",
+"readable_from": "2001-05-22",
+"url": "https://www.federalreserve.gov/fomc/minutes/20010320.htm",
+"words": 4821,
+"risk_words": 33
+},
+{
+"meeting": "2001-05-15",
+"readable_from": "2001-07-17",
+"url": "https://www.federalreserve.gov/fomc/minutes/20010515.htm",
+"words": 4997,
+"risk_words": 32
+},
+{
+"meeting": "2001-06-27",
+"readable_from": "2001-08-29",
+"url": "https://www.federalreserve.gov/fomc/minutes/20010627.htm",
+"words": 4947,
+"risk_words": 27
+},
+{
+"meeting": "2001-08-21",
+"readable_from": "2001-10-23",
+"url": "https://www.federalreserve.gov/fomc/minutes/20010821.htm",
+"words": 4800,
+"risk_words": 28
+},
+{
+"meeting": "2001-10-02",
+"readable_from": "2001-12-04",
+"url": "https://www.federalreserve.gov/fomc/minutes/20011002.htm",
+"words": 4375,
+"risk_words": 41
+},
+{
+"meeting": "2001-11-06",
+"readable_from": "2002-01-08",
+"url": "https://www.federalreserve.gov/fomc/minutes/20011106.htm",
+"words": 4260,
+"risk_words": 35
+},
+{
+"meeting": "2001-12-11",
+"readable_from": "2002-02-12",
+"url": "https://www.federalreserve.gov/fomc/minutes/20011211.htm",
+"words": 4570,
+"risk_words": 27
+},
+{
+"meeting": "2002-01-30",
+"readable_from": "2002-04-03",
+"url": "https://www.federalreserve.gov/fomc/minutes/20020130.htm",
+"words": 7876,
+"risk_words": 32
+},
+{
+"meeting": "2002-03-19",
+"readable_from": "2002-05-21",
+"url": "https://www.federalreserve.gov/fomc/minutes/20020319.htm",
+"words": 4595,
+"risk_words": 19
+},
+{
+"meeting": "2002-05-07",
+"readable_from": "2002-07-09",
+"url": "https://www.federalreserve.gov/fomc/minutes/20020507.htm",
+"words": 3929,
+"risk_words": 19
+},
+{
+"meeting": "2002-06-26",
+"readable_from": "2002-08-28",
+"url": "https://www.federalreserve.gov/fomc/minutes/20020626.htm",
+"words": 4234,
+"risk_words": 21
+},
+{
+"meeting": "2002-08-13",
+"readable_from": "2002-10-15",
+"url": "https://www.federalreserve.gov/fomc/minutes/20020813.htm",
+"words": 4030,
+"risk_words": 31
+},
+{
+"meeting": "2002-09-24",
+"readable_from": "2002-11-26",
+"url": "https://www.federalreserve.gov/fomc/minutes/20020924.htm",
+"words": 3798,
+"risk_words": 20
+},
+{
+"meeting": "2002-11-06",
+"readable_from": "2003-01-08",
+"url": "https://www.federalreserve.gov/fomc/minutes/20021106.htm",
+"words": 4534,
+"risk_words": 27
+},
+{
+"meeting": "2002-12-10",
+"readable_from": "2003-02-11",
+"url": "https://www.federalreserve.gov/fomc/minutes/20021210.htm",
+"words": 3267,
+"risk_words": 26
+},
+{
+"meeting": "2003-01-29",
+"readable_from": "2003-04-02",
+"url": "https://www.federalreserve.gov/fomc/minutes/20030129.htm",
+"words": 7566,
+"risk_words": 30
+},
+{
+"meeting": "2003-03-18",
+"readable_from": "2003-05-20",
+"url": "https://www.federalreserve.gov/fomc/minutes/20030318.htm",
+"words": 3649,
+"risk_words": 31
+},
+{
+"meeting": "2003-05-06",
+"readable_from": "2003-07-08",
+"url": "https://www.federalreserve.gov/fomc/minutes/20030506.htm",
+"words": 3936,
+"risk_words": 27
+},
+{
+"meeting": "2003-06-25",
+"readable_from": "2003-08-27",
+"url": "https://www.federalreserve.gov/fomc/minutes/20030625.htm",
+"words": 4947,
+"risk_words": 43
+},
+{
+"meeting": "2003-08-12",
+"readable_from": "2003-10-14",
+"url": "https://www.federalreserve.gov/fomc/minutes/20030812.htm",
+"words": 3826,
+"risk_words": 28
+},
+{
+"meeting": "2003-09-16",
+"readable_from": "2003-11-18",
+"url": "https://www.federalreserve.gov/fomc/minutes/20030916.htm",
+"words": 3934,
+"risk_words": 36
+},
+{
+"meeting": "2003-10-28",
+"readable_from": "2003-12-30",
+"url": "https://www.federalreserve.gov/fomc/minutes/20031028.htm",
+"words": 3741,
+"risk_words": 32
+},
+{
+"meeting": "2003-12-09",
+"readable_from": "2004-02-10",
+"url": "https://www.federalreserve.gov/fomc/minutes/20031209.htm",
+"words": 4255,
+"risk_words": 34
+},
+{
+"meeting": "2004-01-28",
+"readable_from": "2004-03-31",
+"url": "https://www.federalreserve.gov/fomc/minutes/20040128.htm",
+"words": 8493,
+"risk_words": 25
+},
+{
+"meeting": "2004-03-16",
+"readable_from": "2004-05-18",
+"url": "https://www.federalreserve.gov/fomc/minutes/20040316.htm",
+"words": 3903,
+"risk_words": 18
+},
+{
+"meeting": "2004-05-04",
+"readable_from": "2004-07-06",
+"url": "https://www.federalreserve.gov/fomc/minutes/20040504.htm",
+"words": 4766,
+"risk_words": 18
+},
+{
+"meeting": "2004-06-30",
+"readable_from": "2004-09-01",
+"url": "https://www.federalreserve.gov/fomc/minutes/20040630.htm",
+"words": 4512,
+"risk_words": 13
+},
+{
+"meeting": "2004-08-10",
+"readable_from": "2004-10-12",
+"url": "https://www.federalreserve.gov/fomc/minutes/20040810.htm",
+"words": 3841,
+"risk_words": 19
+},
+{
+"meeting": "2004-09-21",
+"readable_from": "2004-11-23",
+"url": "https://www.federalreserve.gov/fomc/minutes/20040921.htm",
+"words": 4070,
+"risk_words": 12
+},
+{
+"meeting": "2004-11-10",
+"readable_from": "2005-01-12",
+"url": "https://www.federalreserve.gov/fomc/minutes/20041110.htm",
+"words": 3563,
+"risk_words": 18
+},
+{
+"meeting": "2004-12-14",
+"readable_from": "2005-01-04",
+"url": "https://www.federalreserve.gov/fomc/minutes/20041214.htm",
+"words": 3970,
+"risk_words": 19
+},
+{
+"meeting": "2005-02-02",
+"readable_from": "2005-02-23",
+"url": "https://www.federalreserve.gov/fomc/minutes/20050202.htm",
+"words": 7053,
+"risk_words": 22
+},
+{
+"meeting": "2005-03-22",
+"readable_from": "2005-04-12",
+"url": "https://www.federalreserve.gov/fomc/minutes/20050322.htm",
+"words": 4271,
+"risk_words": 22
+},
+{
+"meeting": "2005-05-03",
+"readable_from": "2005-05-24",
+"url": "https://www.federalreserve.gov/fomc/minutes/20050503.htm",
+"words": 4172,
+"risk_words": 32
+},
+{
+"meeting": "2005-06-30",
+"readable_from": "2005-07-21",
+"url": "https://www.federalreserve.gov/fomc/minutes/20050630.htm",
+"words": 4304,
+"risk_words": 22
+},
+{
+"meeting": "2005-08-09",
+"readable_from": "2005-08-30",
+"url": "https://www.federalreserve.gov/fomc/minutes/20050809.htm",
+"words": 3263,
+"risk_words": 12
+},
+{
+"meeting": "2005-09-20",
+"readable_from": "2005-10-11",
+"url": "https://www.federalreserve.gov/fomc/minutes/20050920.htm",
+"words": 3439,
+"risk_words": 26
+},
+{
+"meeting": "2005-11-01",
+"readable_from": "2005-11-22",
+"url": "https://www.federalreserve.gov/fomc/minutes/20051101.htm",
+"words": 3699,
+"risk_words": 26
+},
+{
+"meeting": "2005-12-13",
+"readable_from": "2006-01-03",
+"url": "https://www.federalreserve.gov/fomc/minutes/20051213.htm",
+"words": 3518,
+"risk_words": 11
+},
+{
+"meeting": "2006-01-31",
+"readable_from": "2006-02-21",
+"url": "https://www.federalreserve.gov/fomc/minutes/20060131.htm",
+"words": 6710,
+"risk_words": 15
+},
+{
+"meeting": "2006-03-28",
+"readable_from": "2006-04-18",
+"url": "https://www.federalreserve.gov/fomc/minutes/20060328.htm",
+"words": 4021,
+"risk_words": 21
+},
+{
+"meeting": "2006-05-10",
+"readable_from": "2006-05-31",
+"url": "https://www.federalreserve.gov/fomc/minutes/20060510.htm",
+"words": 4337,
+"risk_words": 15
+},
+{
+"meeting": "2006-06-29",
+"readable_from": "2006-07-20",
+"url": "https://www.federalreserve.gov/fomc/minutes/20060629.htm",
+"words": 4152,
+"risk_words": 13
+},
+{
+"meeting": "2006-08-08",
+"readable_from": "2006-08-29",
+"url": "https://www.federalreserve.gov/fomc/minutes/20060808.htm",
+"words": 3703,
+"risk_words": 19
+},
+{
+"meeting": "2006-09-20",
+"readable_from": "2006-10-11",
+"url": "https://www.federalreserve.gov/fomc/minutes/20060920.htm",
+"words": 3723,
+"risk_words": 15
+},
+{
+"meeting": "2006-10-25",
+"readable_from": "2006-11-15",
+"url": "https://www.federalreserve.gov/fomc/minutes/20061025.htm",
+"words": 4445,
+"risk_words": 28
+},
+{
+"meeting": "2006-12-12",
+"readable_from": "2007-01-02",
+"url": "https://www.federalreserve.gov/fomc/minutes/20061212.htm",
+"words": 4144,
+"risk_words": 25
+},
+{
+"meeting": "2007-01-31",
+"readable_from": "2007-02-21",
+"url": "https://www.federalreserve.gov/fomc/minutes/20070131.htm",
+"words": 7574,
+"risk_words": 27
+},
+{
+"meeting": "2007-03-21",
+"readable_from": "2007-04-11",
+"url": "https://www.federalreserve.gov/fomc/minutes/20070321.htm",
+"words": 4141,
+"risk_words": 30
+},
+{
+"meeting": "2007-05-09",
+"readable_from": "2007-05-30",
+"url": "https://www.federalreserve.gov/fomc/minutes/20070509.htm",
+"words": 4259,
+"risk_words": 29
+},
+{
+"meeting": "2007-06-28",
+"readable_from": "2007-07-19",
+"url": "https://www.federalreserve.gov/fomc/minutes/20070628.htm",
+"words": 4631,
+"risk_words": 27
+},
+{
+"meeting": "2007-08-07",
+"readable_from": "2007-08-28",
+"url": "https://www.federalreserve.gov/fomc/minutes/20070807.htm",
+"words": 4372,
+"risk_words": 45
+},
+{
+"meeting": "2007-09-18",
+"readable_from": "2007-10-09",
+"url": "https://www.federalreserve.gov/fomc/minutes/20070918.htm",
+"words": 5567,
+"risk_words": 70
+},
+{
+"meeting": "2007-10-31",
+"readable_from": "2007-11-21",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20071031.htm",
+"words": 5505,
+"risk_words": 67
+},
+{
+"meeting": "2007-12-11",
+"readable_from": "2008-01-01",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20071211.htm",
+"words": 5971,
+"risk_words": 77
+},
+{
+"meeting": "2008-01-30",
+"readable_from": "2008-02-20",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20080130.htm",
+"words": 9552,
+"risk_words": 92
+},
+{
+"meeting": "2008-03-18",
+"readable_from": "2008-04-08",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20080318.htm",
+"words": 6023,
+"risk_words": 65
+},
+{
+"meeting": "2008-04-30",
+"readable_from": "2008-05-21",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20080430.htm",
+"words": 6980,
+"risk_words": 69
+},
+{
+"meeting": "2008-06-25",
+"readable_from": "2008-07-16",
+"url": "https://www.federalreserve.gov/monetarypolicy/files/fomcminutes20080625.pdf",
+"words": 8968,
+"risk_words": 102
+},
+{
+"meeting": "2008-08-05",
+"readable_from": "2008-08-26",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20080805.htm",
+"words": 5142,
+"risk_words": 62
+},
+{
+"meeting": "2008-09-16",
+"readable_from": "2008-10-07",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20080916.htm",
+"words": 4562,
+"risk_words": 62
+},
+{
+"meeting": "2008-10-29",
+"readable_from": "2008-11-19",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20081029.htm",
+"words": 7902,
+"risk_words": 92
+},
+{
+"meeting": "2008-12-16",
+"readable_from": "2009-01-06",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20081216.htm",
+"words": 7508,
+"risk_words": 58
+},
+{
+"meeting": "2009-01-28",
+"readable_from": "2009-02-18",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20090128.htm",
+"words": 10814,
+"risk_words": 56
+},
+{
+"meeting": "2009-03-18",
+"readable_from": "2009-04-08",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20090318.htm",
+"words": 6975,
+"risk_words": 55
+},
+{
+"meeting": "2009-04-29",
+"readable_from": "2009-05-20",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20090429.htm",
+"words": 6536,
+"risk_words": 41
+},
+{
+"meeting": "2009-06-24",
+"readable_from": "2009-07-15",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20090624.htm",
+"words": 8247,
+"risk_words": 53
+},
+{
+"meeting": "2009-08-12",
+"readable_from": "2009-09-02",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20090812.htm",
+"words": 6977,
+"risk_words": 44
+},
+{
+"meeting": "2009-09-23",
+"readable_from": "2009-10-14",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20090923.htm",
+"words": 7508,
+"risk_words": 41
+},
+{
+"meeting": "2009-11-04",
+"readable_from": "2009-11-25",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20091104.htm",
+"words": 7031,
+"risk_words": 43
+},
+{
+"meeting": "2009-12-16",
+"readable_from": "2010-01-06",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20091216.htm",
+"words": 7985,
+"risk_words": 43
+},
+{
+"meeting": "2010-01-27",
+"readable_from": "2010-02-17",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20100127.htm",
+"words": 11315,
+"risk_words": 47
+},
+{
+"meeting": "2010-03-16",
+"readable_from": "2010-04-06",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20100316.htm",
+"words": 6618,
+"risk_words": 34
+},
+{
+"meeting": "2010-04-28",
+"readable_from": "2010-05-19",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20100428.htm",
+"words": 7064,
+"risk_words": 48
+},
+{
+"meeting": "2010-06-23",
+"readable_from": "2010-07-14",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20100623.htm",
+"words": 7928,
+"risk_words": 49
+},
+{
+"meeting": "2010-08-10",
+"readable_from": "2010-08-31",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20100810.htm",
+"words": 6702,
+"risk_words": 41
+},
+{
+"meeting": "2010-09-21",
+"readable_from": "2010-10-12",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20100921.htm",
+"words": 6039,
+"risk_words": 26
+},
+{
+"meeting": "2010-11-03",
+"readable_from": "2010-11-24",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20101103.htm",
+"words": 7085,
+"risk_words": 36
+},
+{
+"meeting": "2010-12-14",
+"readable_from": "2011-01-04",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20101214.htm",
+"words": 6687,
+"risk_words": 35
+},
+{
+"meeting": "2011-01-26",
+"readable_from": "2011-02-16",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20110126.htm",
+"words": 10444,
+"risk_words": 36
+},
+{
+"meeting": "2011-03-15",
+"readable_from": "2011-04-05",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20110315.htm",
+"words": 6763,
+"risk_words": 31
+},
+{
+"meeting": "2011-04-27",
+"readable_from": "2011-05-18",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20110427.htm",
+"words": 7767,
+"risk_words": 39
+},
+{
+"meeting": "2011-06-22",
+"readable_from": "2011-07-13",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20110622.htm",
+"words": 7480,
+"risk_words": 50
+},
+{
+"meeting": "2011-08-09",
+"readable_from": "2011-08-30",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20110809.htm",
+"words": 6639,
+"risk_words": 61
+},
+{
+"meeting": "2011-09-21",
+"readable_from": "2011-10-12",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20110921.htm",
+"words": 8436,
+"risk_words": 82
+},
+{
+"meeting": "2011-11-02",
+"readable_from": "2011-11-23",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20111102.htm",
+"words": 7696,
+"risk_words": 53
+},
+{
+"meeting": "2011-12-13",
+"readable_from": "2012-01-03",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20111213.htm",
+"words": 7630,
+"risk_words": 62
+},
+{
+"meeting": "2012-01-25",
+"readable_from": "2012-02-15",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20120125.htm",
+"words": 10718,
+"risk_words": 44
+},
+{
+"meeting": "2012-03-13",
+"readable_from": "2012-04-03",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20120313.htm",
+"words": 6361,
+"risk_words": 36
+},
+{
+"meeting": "2012-04-25",
+"readable_from": "2012-05-16",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20120425.htm",
+"words": 7047,
+"risk_words": 47
+},
+{
+"meeting": "2012-06-20",
+"readable_from": "2012-07-11",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20120620.htm",
+"words": 8008,
+"risk_words": 73
+},
+{
+"meeting": "2012-08-01",
+"readable_from": "2012-08-22",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20120801.htm",
+"words": 7168,
+"risk_words": 53
+},
+{
+"meeting": "2012-09-13",
+"readable_from": "2012-10-04",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20120913.htm",
+"words": 7531,
+"risk_words": 69
+},
+{
+"meeting": "2012-10-23",
+"readable_from": "2012-11-13",
+"url": "https://www.federalreserve.gov/monetarypolicy/files/fomcminutes20121023.pdf",
+"words": 6887,
+"risk_words": 42
+},
+{
+"meeting": "2012-10-24",
+"readable_from": "2012-11-14",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20121024.htm",
+"words": 6600,
+"risk_words": 42
+},
+{
+"meeting": "2012-12-12",
+"readable_from": "2013-01-02",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20121212.htm",
+"words": 7588,
+"risk_words": 66
+},
+{
+"meeting": "2013-01-30",
+"readable_from": "2013-02-20",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20130130.htm",
+"words": 10989,
+"risk_words": 73
+},
+{
+"meeting": "2013-03-20",
+"readable_from": "2013-04-10",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20130320.htm",
+"words": 7239,
+"risk_words": 67
+},
+{
+"meeting": "2013-05-01",
+"readable_from": "2013-05-22",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20130501.htm",
+"words": 6878,
+"risk_words": 44
+},
+{
+"meeting": "2013-06-19",
+"readable_from": "2013-07-10",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20130619.htm",
+"words": 8169,
+"risk_words": 57
+},
+{
+"meeting": "2013-07-31",
+"readable_from": "2013-08-21",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20130731.htm",
+"words": 7172,
+"risk_words": 37
+},
+{
+"meeting": "2013-09-18",
+"readable_from": "2013-10-09",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20130918.htm",
+"words": 8253,
+"risk_words": 63
+},
+{
+"meeting": "2013-10-30",
+"readable_from": "2013-11-20",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20131030.htm",
+"words": 7639,
+"risk_words": 45
+},
+{
+"meeting": "2013-12-18",
+"readable_from": "2014-01-08",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20131218.htm",
+"words": 8818,
+"risk_words": 55
+},
+{
+"meeting": "2014-01-29",
+"readable_from": "2014-02-19",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20140129.htm",
+"words": 11988,
+"risk_words": 40
+},
+{
+"meeting": "2014-03-19",
+"readable_from": "2014-04-09",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20140319.htm",
+"words": 8331,
+"risk_words": 34
+},
+{
+"meeting": "2014-04-30",
+"readable_from": "2014-05-21",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20140430.htm",
+"words": 6775,
+"risk_words": 26
+},
+{
+"meeting": "2014-06-18",
+"readable_from": "2014-07-09",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20140618.htm",
+"words": 8600,
+"risk_words": 45
+},
+{
+"meeting": "2014-07-30",
+"readable_from": "2014-08-20",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20140730.htm",
+"words": 8033,
+"risk_words": 46
+},
+{
+"meeting": "2014-09-17",
+"readable_from": "2014-10-08",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20140917.htm",
+"words": 9153,
+"risk_words": 34
+},
+{
+"meeting": "2014-10-29",
+"readable_from": "2014-11-19",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20141029.htm",
+"words": 8331,
+"risk_words": 58
+},
+{
+"meeting": "2014-12-17",
+"readable_from": "2015-01-07",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20141217.htm",
+"words": 7586,
+"risk_words": 31
+},
+{
+"meeting": "2015-01-28",
+"readable_from": "2015-02-18",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20150128.htm",
+"words": 14401,
+"risk_words": 69
+},
+{
+"meeting": "2015-03-18",
+"readable_from": "2015-04-08",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20150318.htm",
+"words": 8561,
+"risk_words": 31
+},
+{
+"meeting": "2015-04-29",
+"readable_from": "2015-05-20",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20150429.htm",
+"words": 7628,
+"risk_words": 35
+},
+{
+"meeting": "2015-06-17",
+"readable_from": "2015-07-08",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20150617.htm",
+"words": 8095,
+"risk_words": 32
+},
+{
+"meeting": "2015-07-29",
+"readable_from": "2015-08-19",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20150729.htm",
+"words": 8468,
+"risk_words": 44
+},
+{
+"meeting": "2015-09-17",
+"readable_from": "2015-10-08",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20150917.htm",
+"words": 7481,
+"risk_words": 56
+},
+{
+"meeting": "2015-10-28",
+"readable_from": "2015-11-18",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20151028.htm",
+"words": 8105,
+"risk_words": 58
+},
+{
+"meeting": "2015-12-16",
+"readable_from": "2016-01-06",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20151216.htm",
+"words": 7633,
+"risk_words": 56
+},
+{
+"meeting": "2016-01-27",
+"readable_from": "2016-02-17",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20160127.htm",
+"words": 13633,
+"risk_words": 98
+},
+{
+"meeting": "2016-03-16",
+"readable_from": "2016-04-06",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20160316.htm",
+"words": 7756,
+"risk_words": 70
+},
+{
+"meeting": "2016-04-27",
+"readable_from": "2016-05-18",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20160427.htm",
+"words": 9326,
+"risk_words": 90
+},
+{
+"meeting": "2016-06-15",
+"readable_from": "2016-07-06",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20160615.htm",
+"words": 8352,
+"risk_words": 55
+},
+{
+"meeting": "2016-07-27",
+"readable_from": "2016-08-17",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20160727.htm",
+"words": 10345,
+"risk_words": 90
+},
+{
+"meeting": "2016-09-21",
+"readable_from": "2016-10-12",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20160921.htm",
+"words": 10768,
+"risk_words": 51
+},
+{
+"meeting": "2016-11-02",
+"readable_from": "2016-11-23",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20161102.htm",
+"words": 9280,
+"risk_words": 63
+},
+{
+"meeting": "2016-12-14",
+"readable_from": "2017-01-04",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20161214.htm",
+"words": 8397,
+"risk_words": 56
+},
+{
+"meeting": "2017-02-01",
+"readable_from": "2017-02-22",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20170201.htm",
+"words": 12440,
+"risk_words": 82
+},
+{
+"meeting": "2017-03-15",
+"readable_from": "2017-04-05",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20170315.htm",
+"words": 9018,
+"risk_words": 51
+},
+{
+"meeting": "2017-05-03",
+"readable_from": "2017-05-24",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20170503.htm",
+"words": 8579,
+"risk_words": 58
+},
+{
+"meeting": "2017-06-14",
+"readable_from": "2017-07-05",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20170614.htm",
+"words": 8819,
+"risk_words": 51
+},
+{
+"meeting": "2017-07-26",
+"readable_from": "2017-08-16",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20170726.htm",
+"words": 7528,
+"risk_words": 53
+},
+{
+"meeting": "2017-09-20",
+"readable_from": "2017-10-11",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20170920.htm",
+"words": 8724,
+"risk_words": 39
+},
+{
+"meeting": "2017-11-01",
+"readable_from": "2017-11-22",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20171101.htm",
+"words": 7602,
+"risk_words": 47
+},
+{
+"meeting": "2017-12-13",
+"readable_from": "2018-01-03",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20171213.htm",
+"words": 7441,
+"risk_words": 44
+},
+{
+"meeting": "2018-01-31",
+"readable_from": "2018-02-21",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20180131.htm",
+"words": 12226,
+"risk_words": 55
+},
+{
+"meeting": "2018-03-21",
+"readable_from": "2018-04-11",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20180321.htm",
+"words": 7359,
+"risk_words": 51
+},
+{
+"meeting": "2018-05-02",
+"readable_from": "2018-05-23",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20180502.htm",
+"words": 8052,
+"risk_words": 43
+},
+{
+"meeting": "2018-06-13",
+"readable_from": "2018-07-04",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20180613.htm",
+"words": 7220,
+"risk_words": 44
+},
+{
+"meeting": "2018-08-01",
+"readable_from": "2018-08-22",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20180801.htm",
+"words": 8360,
+"risk_words": 57
+},
+{
+"meeting": "2018-09-26",
+"readable_from": "2018-10-17",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20180926.htm",
+"words": 7204,
+"risk_words": 49
+},
+{
+"meeting": "2018-11-08",
+"readable_from": "2018-11-29",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20181108.htm",
+"words": 8387,
+"risk_words": 81
+},
+{
+"meeting": "2018-12-19",
+"readable_from": "2019-01-09",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20181219.htm",
+"words": 8479,
+"risk_words": 78
+},
+{
+"meeting": "2019-01-30",
+"readable_from": "2019-02-20",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20190130.htm",
+"words": 14174,
+"risk_words": 105
+},
+{
+"meeting": "2019-03-20",
+"readable_from": "2019-04-10",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20190320.htm",
+"words": 9674,
+"risk_words": 58
+},
+{
+"meeting": "2019-05-01",
+"readable_from": "2019-05-22",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20190501.htm",
+"words": 9435,
+"risk_words": 59
+},
+{
+"meeting": "2019-06-19",
+"readable_from": "2019-07-10",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20190619.htm",
+"words": 8336,
+"risk_words": 75
+},
+{
+"meeting": "2019-07-31",
+"readable_from": "2019-08-21",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20190731.htm",
+"words": 10796,
+"risk_words": 101
+},
+{
+"meeting": "2019-09-18",
+"readable_from": "2019-10-09",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20190918.htm",
+"words": 10740,
+"risk_words": 102
+},
+{
+"meeting": "2019-10-30",
+"readable_from": "2019-11-20",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20191030.htm",
+"words": 12647,
+"risk_words": 100
+},
+{
+"meeting": "2019-12-11",
+"readable_from": "2020-01-01",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20191211.htm",
+"words": 8501,
+"risk_words": 51
+},
+{
+"meeting": "2020-01-29",
+"readable_from": "2020-02-19",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20200129.htm",
+"words": 13153,
+"risk_words": 98
+},
+{
+"meeting": "2020-03-15",
+"readable_from": "2020-04-05",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20200315.htm",
+"words": 10011,
+"risk_words": 128
+},
+{
+"meeting": "2020-04-29",
+"readable_from": "2020-05-20",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20200429.htm",
+"words": 9418,
+"risk_words": 134
+},
+{
+"meeting": "2020-06-10",
+"readable_from": "2020-07-01",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20200610.htm",
+"words": 10137,
+"risk_words": 81
+},
+{
+"meeting": "2020-07-29",
+"readable_from": "2020-08-19",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20200729.htm",
+"words": 9062,
+"risk_words": 68
+},
+{
+"meeting": "2020-09-16",
+"readable_from": "2020-10-07",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20200916.htm",
+"words": 10093,
+"risk_words": 60
+},
+{
+"meeting": "2020-11-05",
+"readable_from": "2020-11-26",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20201105.htm",
+"words": 9507,
+"risk_words": 86
+},
+{
+"meeting": "2020-12-16",
+"readable_from": "2021-01-06",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20201216.htm",
+"words": 8274,
+"risk_words": 77
+},
+{
+"meeting": "2021-01-27",
+"readable_from": "2021-02-17",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20210127.htm",
+"words": 12629,
+"risk_words": 77
+},
+{
+"meeting": "2021-03-17",
+"readable_from": "2021-04-07",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20210317.htm",
+"words": 8752,
+"risk_words": 47
+},
+{
+"meeting": "2021-04-28",
+"readable_from": "2021-05-19",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20210428.htm",
+"words": 8777,
+"risk_words": 74
+},
+{
+"meeting": "2021-06-16",
+"readable_from": "2021-07-07",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20210616.htm",
+"words": 9579,
+"risk_words": 53
+},
+{
+"meeting": "2021-07-28",
+"readable_from": "2021-08-18",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20210728.htm",
+"words": 10586,
+"risk_words": 84
+},
+{
+"meeting": "2021-09-22",
+"readable_from": "2021-10-13",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20210922.htm",
+"words": 8830,
+"risk_words": 65
+},
+{
+"meeting": "2021-11-03",
+"readable_from": "2021-11-24",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20211103.htm",
+"words": 8344,
+"risk_words": 67
+},
+{
+"meeting": "2021-12-15",
+"readable_from": "2022-01-05",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20211215.htm",
+"words": 9439,
+"risk_words": 62
+},
+{
+"meeting": "2022-01-26",
+"readable_from": "2022-02-16",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20220126.htm",
+"words": 13512,
+"risk_words": 75
+},
+{
+"meeting": "2022-03-16",
+"readable_from": "2022-04-06",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20220316.htm",
+"words": 8655,
+"risk_words": 78
+},
+{
+"meeting": "2022-05-04",
+"readable_from": "2022-05-25",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20220504.htm",
+"words": 7864,
+"risk_words": 72
+},
+{
+"meeting": "2022-06-15",
+"readable_from": "2022-07-06",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20220615.htm",
+"words": 8003,
+"risk_words": 67
+},
+{
+"meeting": "2022-07-27",
+"readable_from": "2022-08-17",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20220727.htm",
+"words": 8591,
+"risk_words": 75
+},
+{
+"meeting": "2022-09-21",
+"readable_from": "2022-10-12",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20220921.htm",
+"words": 7863,
+"risk_words": 56
+},
+{
+"meeting": "2022-11-02",
+"readable_from": "2022-11-23",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20221102.htm",
+"words": 8087,
+"risk_words": 73
+},
+{
+"meeting": "2022-12-14",
+"readable_from": "2023-01-04",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20221214.htm",
+"words": 7764,
+"risk_words": 55
+},
+{
+"meeting": "2023-02-01",
+"readable_from": "2023-02-22",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20230201.htm",
+"words": 8739,
+"risk_words": 68
+},
+{
+"meeting": "2023-03-22",
+"readable_from": "2023-04-12",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20230322.htm",
+"words": 7518,
+"risk_words": 68
+},
+{
+"meeting": "2023-05-03",
+"readable_from": "2023-05-24",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20230503.htm",
+"words": 8280,
+"risk_words": 120
+},
+{
+"meeting": "2023-06-14",
+"readable_from": "2023-07-05",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20230614.htm",
+"words": 7124,
+"risk_words": 50
+},
+{
+"meeting": "2023-07-26",
+"readable_from": "2023-08-16",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20230726.htm",
+"words": 6975,
+"risk_words": 61
+},
+{
+"meeting": "2023-09-20",
+"readable_from": "2023-10-11",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20230920.htm",
+"words": 6652,
+"risk_words": 54
+},
+{
+"meeting": "2023-11-01",
+"readable_from": "2023-11-22",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20231101.htm",
+"words": 6964,
+"risk_words": 63
+},
+{
+"meeting": "2023-12-13",
+"readable_from": "2024-01-03",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20231213.htm",
+"words": 6918,
+"risk_words": 46
+},
+{
+"meeting": "2024-01-31",
+"readable_from": "2024-02-21",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20240131.htm",
+"words": 7606,
+"risk_words": 71
+},
+{
+"meeting": "2024-03-20",
+"readable_from": "2024-04-10",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20240320.htm",
+"words": 7349,
+"risk_words": 56
+},
+{
+"meeting": "2024-05-01",
+"readable_from": "2024-05-22",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20240501.htm",
+"words": 7197,
+"risk_words": 63
+},
+{
+"meeting": "2024-06-12",
+"readable_from": "2024-07-03",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20240612.htm",
+"words": 6620,
+"risk_words": 60
+},
+{
+"meeting": "2024-07-31",
+"readable_from": "2024-08-21",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20240731.htm",
+"words": 6764,
+"risk_words": 68
+},
+{
+"meeting": "2024-09-18",
+"readable_from": "2024-10-09",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20240918.htm",
+"words": 6743,
+"risk_words": 66
+},
+{
+"meeting": "2024-11-07",
+"readable_from": "2024-11-28",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241107.htm",
+"words": 7357,
+"risk_words": 84
+},
+{
+"meeting": "2024-12-18",
+"readable_from": "2025-01-08",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241218.htm",
+"words": 6903,
+"risk_words": 57
+},
+{
+"meeting": "2025-01-29",
+"readable_from": "2025-02-19",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250129.htm",
+"words": 8197,
+"risk_words": 74
+},
+{
+"meeting": "2025-03-19",
+"readable_from": "2025-04-09",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250319.htm",
+"words": 7289,
+"risk_words": 70
+},
+{
+"meeting": "2025-05-07",
+"readable_from": "2025-05-28",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250507.htm",
+"words": 7629,
+"risk_words": 108
+},
+{
+"meeting": "2025-06-18",
+"readable_from": "2025-07-09",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250618.htm",
+"words": 7092,
+"risk_words": 82
+},
+{
+"meeting": "2025-07-30",
+"readable_from": "2025-08-20",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+"words": 7138,
+"risk_words": 85
+},
+{
+"meeting": "2025-09-17",
+"readable_from": "2025-10-08",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250917.htm",
+"words": 6378,
+"risk_words": 62
+},
+{
+"meeting": "2025-10-29",
+"readable_from": "2025-11-19",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20251029.htm",
+"words": 8353,
+"risk_words": 83
+},
+{
+"meeting": "2025-12-10",
+"readable_from": "2025-12-31",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20251210.htm",
+"words": 7670,
+"risk_words": 66
+},
+{
+"meeting": "2026-01-28",
+"readable_from": "2026-02-18",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20260128.htm",
+"words": 6627,
+"risk_words": 68
+},
+{
+"meeting": "2026-03-18",
+"readable_from": "2026-04-08",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20260318.htm",
+"words": 6125,
+"risk_words": 68
+},
+{
+"meeting": "2026-04-29",
+"readable_from": "2026-05-20",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20260429.htm",
+"words": 6889,
+"risk_words": 73
+},
+{
+"meeting": "2026-06-17",
+"readable_from": "2026-07-08",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20260617.htm",
+"words": 5382,
+"risk_words": 32
+},
+{
+"meeting": "2026-07-29",
+"readable_from": "2026-08-19",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20260729.htm",
+"words": 5876,
+"risk_words": 50
+},
+{
+"meeting": "2026-09-16",
+"readable_from": "2026-10-07",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20260916.htm",
+"words": 5314,
+"risk_words": 36
+},
+{
+"meeting": "2026-10-28",
+"readable_from": "2026-11-18",
+"url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261028.htm",
+"words": 6210,
+"risk_words": 70
+}
+],
+"beige_book": [
+{
+"month": "1983-02",
+"released": "1983-02-02",
+"words": 886,
+"weak": 20,
+"strong": 33
+},
+{
+"month": "1983-03",
+"released": "1983-03-23",
+"words": 1030,
+"weak": 12,
+"strong": 39
+},
+{
+"month": "1983-05",
+"released": "1983-05-18",
+"words": 961,
+"weak": 12,
+"strong": 42
+},
+{
+"month": "1983-07",
+"released": "1983-07-01",
+"words": 861,
+"weak": 13,
+"strong": 31
+},
+{
+"month": "1983-08",
+"released": "1983-08-10",
+"words": 821,
+"weak": 13,
+"strong": 34
+},
+{
+"month": "1983-09",
+"released": "1983-09-20",
+"words": 760,
+"weak": 18,
+"strong": 28
+},
+{
+"month": "1983-11",
+"released": "1983-11-02",
+"words": 888,
+"weak": 10,
+"strong": 42
+},
+{
+"month": "1983-12",
+"released": "1983-12-06",
+"words": 699,
+"weak": 12,
+"strong": 33
+},
+{
+"month": "1984-01",
+"released": "1984-01-20",
+"words": 696,
+"weak": 5,
+"strong": 39
+},
+{
+"month": "1984-03",
+"released": "1984-03-13",
+"words": 1034,
+"weak": 8,
+"strong": 49
+},
+{
+"month": "1984-05",
+"released": "1984-05-08",
+"words": 1012,
+"weak": 17,
+"strong": 40
+},
+{
+"month": "1984-06",
+"released": "1984-06-25",
+"words": 1029,
+"weak": 24,
+"strong": 43
+},
+{
+"month": "1984-08",
+"released": "1984-08-06",
+"words": 741,
+"weak": 17,
+"strong": 30
+},
+{
+"month": "1984-09",
+"released": "1984-09-16",
+"words": 1069,
+"weak": 26,
+"strong": 46
+},
+{
+"month": "1984-10",
+"released": "1984-10-23",
+"words": 639,
+"weak": 22,
+"strong": 22
+},
+{
+"month": "1984-12",
+"released": "1984-12-05",
+"words": 802,
+"weak": 23,
+"strong": 44
+},
+{
+"month": "1985-01",
+"released": "1985-01-30",
+"words": 500,
+"weak": 11,
+"strong": 23
+},
+{
+"month": "1985-03",
+"released": "1985-03-12",
+"words": 637,
+"weak": 17,
+"strong": 26
+},
+{
+"month": "1985-05",
+"released": "1985-05-06",
+"words": 1008,
+"weak": 22,
+"strong": 40
+},
+{
+"month": "1985-06",
+"released": "1985-06-25",
+"words": 973,
+"weak": 28,
+"strong": 33
+},
+{
+"month": "1985-08",
+"released": "1985-08-06",
+"words": 816,
+"weak": 34,
+"strong": 26
+},
+{
+"month": "1985-09",
+"released": "1985-09-16",
+"words": 1073,
+"weak": 32,
+"strong": 38
+},
+{
+"month": "1985-10",
+"released": "1985-10-23",
+"words": 1244,
+"weak": 19,
+"strong": 43
+},
+{
+"month": "1985-12",
+"released": "1985-12-05",
+"words": 851,
+"weak": 24,
+"strong": 33
+},
+{
+"month": "1986-01",
+"released": "1986-01-28",
+"words": 1020,
+"weak": 20,
+"strong": 26
+},
+{
+"month": "1986-03",
+"released": "1986-03-20",
+"words": 1092,
+"weak": 36,
+"strong": 36
+},
+{
+"month": "1986-05",
+"released": "1986-05-06",
+"words": 894,
+"weak": 14,
+"strong": 24
+},
+{
+"month": "1986-06",
+"released": "1986-06-24",
+"words": 907,
+"weak": 29,
+"strong": 30
+},
+{
+"month": "1986-08",
+"released": "1986-08-05",
+"words": 773,
+"weak": 23,
+"strong": 29
+},
+{
+"month": "1986-09",
+"released": "1986-09-10",
+"words": 917,
+"weak": 28,
+"strong": 39
+},
+{
+"month": "1986-10",
+"released": "1986-10-23",
+"words": 1203,
+"weak": 33,
+"strong": 33
+},
+{
+"month": "1986-12",
+"released": "1986-12-01",
+"words": 988,
+"weak": 18,
+"strong": 47
+},
+{
+"month": "1987-01",
+"released": "1987-01-28",
+"words": 1286,
+"weak": 29,
+"strong": 51
+},
+{
+"month": "1987-03",
+"released": "1987-03-16",
+"words": 994,
+"weak": 29,
+"strong": 40
+},
+{
+"month": "1987-05",
+"released": "1987-05-04",
+"words": 1072,
+"weak": 13,
+"strong": 37
+},
+{
+"month": "1987-06",
+"released": "1987-06-23",
+"words": 1195,
+"weak": 31,
+"strong": 55
+},
+{
+"month": "1987-08",
+"released": "1987-08-03",
+"words": 722,
+"weak": 17,
+"strong": 29
+},
+{
+"month": "1987-09",
+"released": "1987-09-08",
+"words": 1062,
+"weak": 26,
+"strong": 49
+},
+{
+"month": "1987-10",
+"released": "1987-10-27",
+"words": 936,
+"weak": 15,
+"strong": 30
+},
+{
+"month": "1987-12",
+"released": "1987-12-01",
+"words": 828,
+"weak": 25,
+"strong": 35
+},
+{
+"month": "1988-01",
+"released": "1988-01-27",
+"words": 966,
+"weak": 22,
+"strong": 29
+},
+{
+"month": "1988-03",
+"released": "1988-03-15",
+"words": 818,
+"weak": 19,
+"strong": 43
+},
+{
+"month": "1988-05",
+"released": "1988-05-04",
+"words": 864,
+"weak": 12,
+"strong": 46
+},
+{
+"month": "1988-06",
+"released": "1988-06-15",
+"words": 932,
+"weak": 18,
+"strong": 41
+},
+{
+"month": "1988-08",
+"released": "1988-08-02",
+"words": 1220,
+"weak": 24,
+"strong": 45
+},
+{
+"month": "1988-09",
+"released": "1988-09-06",
+"words": 1347,
+"weak": 24,
+"strong": 62
+},
+{
+"month": "1988-10",
+"released": "1988-10-18",
+"words": 1153,
+"weak": 26,
+"strong": 48
+},
+{
+"month": "1988-11",
+"released": "1988-11-30",
+"words": 1213,
+"weak": 18,
+"strong": 55
+},
+{
+"month": "1989-01",
+"released": "1989-01-25",
+"words": 1051,
+"weak": 18,
+"strong": 44
+},
+{
+"month": "1989-03",
+"released": "1989-03-15",
+"words": 878,
+"weak": 14,
+"strong": 40
+},
+{
+"month": "1989-05",
+"released": "1989-05-03",
+"words": 1260,
+"weak": 17,
+"strong": 48
+},
+{
+"month": "1989-06",
+"released": "1989-06-21",
+"words": 885,
+"weak": 17,
+"strong": 32
+},
+{
+"month": "1989-08",
+"released": "1989-08-09",
+"words": 933,
+"weak": 30,
+"strong": 34
+},
+{
+"month": "1989-09",
+"released": "1989-09-20",
+"words": 940,
+"weak": 21,
+"strong": 32
+},
+{
+"month": "1989-11",
+"released": "1989-11-01",
+"words": 1327,
+"weak": 46,
+"strong": 45
+},
+{
+"month": "1989-12",
+"released": "1989-12-06",
+"words": 1018,
+"weak": 23,
+"strong": 44
+},
+{
+"month": "1990-01",
+"released": "1990-01-24",
+"words": 1068,
+"weak": 34,
+"strong": 28
+},
+{
+"month": "1990-03",
+"released": "1990-03-14",
+"words": 1025,
+"weak": 33,
+"strong": 34
+},
+{
+"month": "1990-05",
+"released": "1990-05-02",
+"words": 1518,
+"weak": 28,
+"strong": 49
+},
+{
+"month": "1990-06",
+"released": "1990-06-20",
+"words": 1204,
+"weak": 26,
+"strong": 32
+},
+{
+"month": "1990-08",
+"released": "1990-08-08",
+"words": 1416,
+"weak": 29,
+"strong": 37
+},
+{
+"month": "1990-09",
+"released": "1990-09-19",
+"words": 927,
+"weak": 28,
+"strong": 27
+},
+{
+"month": "1990-10",
+"released": "1990-10-31",
+"words": 802,
+"weak": 34,
+"strong": 21
+},
+{
+"month": "1990-12",
+"released": "1990-12-05",
+"words": 864,
+"weak": 30,
+"strong": 16
+},
+{
+"month": "1991-01",
+"released": "1991-01-23",
+"words": 968,
+"weak": 33,
+"strong": 23
+},
+{
+"month": "1991-03",
+"released": "1991-03-13",
+"words": 972,
+"weak": 33,
+"strong": 38
+},
+{
+"month": "1991-05",
+"released": "1991-05-01",
+"words": 1061,
+"weak": 26,
+"strong": 42
+},
+{
+"month": "1991-06",
+"released": "1991-06-19",
+"words": 930,
+"weak": 29,
+"strong": 37
+},
+{
+"month": "1991-08",
+"released": "1991-08-07",
+"words": 1160,
+"weak": 29,
+"strong": 31
+},
+{
+"month": "1991-09",
+"released": "1991-09-18",
+"words": 1077,
+"weak": 24,
+"strong": 23
+},
+{
+"month": "1991-10",
+"released": "1991-10-23",
+"words": 978,
+"weak": 38,
+"strong": 27
+},
+{
+"month": "1991-12",
+"released": "1991-12-04",
+"words": 1243,
+"weak": 42,
+"strong": 35
+},
+{
+"month": "1992-01",
+"released": "1992-01-22",
+"words": 1185,
+"weak": 34,
+"strong": 30
+},
+{
+"month": "1992-03",
+"released": "1992-03-18",
+"words": 824,
+"weak": 13,
+"strong": 29
+},
+{
+"month": "1992-05",
+"released": "1992-05-06",
+"words": 946,
+"weak": 23,
+"strong": 50
+},
+{
+"month": "1992-06",
+"released": "1992-06-17",
+"words": 1038,
+"weak": 17,
+"strong": 44
+},
+{
+"month": "1992-08",
+"released": "1992-08-05",
+"words": 1290,
+"weak": 25,
+"strong": 41
+},
+{
+"month": "1992-09",
+"released": "1992-09-23",
+"words": 1641,
+"weak": 49,
+"strong": 51
+},
+{
+"month": "1992-11",
+"released": "1992-11-04",
+"words": 1397,
+"weak": 30,
+"strong": 53
+},
+{
+"month": "1992-12",
+"released": "1992-12-09",
+"words": 1206,
+"weak": 25,
+"strong": 50
+},
+{
+"month": "1993-01",
+"released": "1993-01-21",
+"words": 1308,
+"weak": 36,
+"strong": 50
+},
+{
+"month": "1993-03",
+"released": "1993-03-10",
+"words": 1609,
+"weak": 19,
+"strong": 91
+},
+{
+"month": "1993-05",
+"released": "1993-05-05",
+"words": 1634,
+"weak": 25,
+"strong": 61
+},
+{
+"month": "1993-06",
+"released": "1993-06-23",
+"words": 1049,
+"weak": 14,
+"strong": 41
+},
+{
+"month": "1993-08",
+"released": "1993-08-04",
+"words": 1174,
+"weak": 28,
+"strong": 55
+},
+{
+"month": "1993-09",
+"released": "1993-09-08",
+"words": 1541,
+"weak": 23,
+"strong": 70
+},
+{
+"month": "1993-11",
+"released": "1993-11-03",
+"words": 1370,
+"weak": 18,
+"strong": 62
+},
+{
+"month": "1993-12",
+"released": "1993-12-08",
+"words": 1498,
+"weak": 18,
+"strong": 51
+},
+{
+"month": "1994-01",
+"released": "1994-01-19",
+"words": 1258,
+"weak": 24,
+"strong": 57
+},
+{
+"month": "1994-03",
+"released": "1994-03-09",
+"words": 1339,
+"weak": 19,
+"strong": 56
+},
+{
+"month": "1994-05",
+"released": "1994-05-04",
+"words": 1202,
+"weak": 17,
+"strong": 72
+},
+{
+"month": "1994-06",
+"released": "1994-06-22",
+"words": 1572,
+"weak": 28,
+"strong": 77
+},
+{
+"month": "1994-08",
+"released": "1994-08-03",
+"words": 1011,
+"weak": 12,
+"strong": 42
+},
+{
+"month": "1994-09",
+"released": "1994-09-14",
+"words": 1543,
+"weak": 25,
+"strong": 62
+},
+{
+"month": "1994-11",
+"released": "1994-11-02",
+"words": 1300,
+"weak": 24,
+"strong": 54
+},
+{
+"month": "1994-12",
+"released": "1994-12-07",
+"words": 1444,
+"weak": 16,
+"strong": 63
+},
+{
+"month": "1995-01",
+"released": "1995-01-18",
+"words": 1438,
+"weak": 23,
+"strong": 86
+},
+{
+"month": "1995-03",
+"released": "1995-03-15",
+"words": 1055,
+"weak": 22,
+"strong": 48
+},
+{
+"month": "1995-05",
+"released": "1995-05-10",
+"words": 1074,
+"weak": 20,
+"strong": 49
+},
+{
+"month": "1995-06",
+"released": "1995-06-21",
+"words": 1475,
+"weak": 39,
+"strong": 53
+},
+{
+"month": "1995-08",
+"released": "1995-08-09",
+"words": 1551,
+"weak": 30,
+"strong": 57
+},
+{
+"month": "1995-09",
+"released": "1995-09-13",
+"words": 985,
+"weak": 13,
+"strong": 36
+},
+{
+"month": "1995-11",
+"released": "1995-11-01",
+"words": 1012,
+"weak": 21,
+"strong": 46
+},
+{
+"month": "1995-12",
+"released": "1995-12-06",
+"words": 1398,
+"weak": 23,
+"strong": 57
+},
+{
+"month": "1996-01",
+"released": "1996-01-17",
+"words": 1083,
+"weak": 18,
+"strong": 31
+},
+{
+"month": "1996-03",
+"released": "1996-03-13",
+"words": 1327,
+"weak": 21,
+"strong": 52
+},
+{
+"month": "1996-05",
+"released": "1996-05-08",
+"words": 1467,
+"weak": 17,
+"strong": 59
+},
+{
+"month": "1996-06",
+"released": "1996-06-19",
+"words": 1483,
+"weak": 29,
+"strong": 64
+},
+{
+"month": "1996-08",
+"released": "1996-08-07",
+"words": 1292,
+"weak": 21,
+"strong": 48
+},
+{
+"month": "1996-09",
+"released": "1996-09-11",
+"words": 1127,
+"weak": 12,
+"strong": 32
+},
+{
+"month": "1996-10",
+"released": "1996-10-30",
+"words": 1804,
+"weak": 29,
+"strong": 86
+},
+{
+"month": "1996-12",
+"released": "1996-12-04",
+"words": 1519,
+"weak": 14,
+"strong": 55
+},
+{
+"month": "1997-01",
+"released": "1997-01-22",
+"words": 1365,
+"weak": 17,
+"strong": 52
+},
+{
+"month": "1997-03",
+"released": "1997-03-12",
+"words": 1565,
+"weak": 22,
+"strong": 58
+},
+{
+"month": "1997-05",
+"released": "1997-05-07",
+"words": 1705,
+"weak": 26,
+"strong": 67
+},
+{
+"month": "1997-06",
+"released": "1997-06-18",
+"words": 1923,
+"weak": 35,
+"strong": 76
+},
+{
+"month": "1997-08",
+"released": "1997-08-06",
+"words": 1631,
+"weak": 30,
+"strong": 65
+},
+{
+"month": "1997-09",
+"released": "1997-09-17",
+"words": 1623,
+"weak": 23,
+"strong": 72
+},
+{
+"month": "1997-10",
+"released": "1997-10-29",
+"words": 1365,
+"weak": 17,
+"strong": 52
+},
+{
+"month": "1997-12",
+"released": "1997-12-03",
+"words": 1399,
+"weak": 22,
+"strong": 55
+},
+{
+"month": "1998-01",
+"released": "1998-01-21",
+"words": 1586,
+"weak": 29,
+"strong": 47
+},
+{
+"month": "1998-03",
+"released": "1998-03-18",
+"words": 1846,
+"weak": 29,
+"strong": 68
+},
+{
+"month": "1998-05",
+"released": "1998-05-06",
+"words": 1422,
+"weak": 19,
+"strong": 59
+},
+{
+"month": "1998-06",
+"released": "1998-06-17",
+"words": 1733,
+"weak": 35,
+"strong": 73
+},
+{
+"month": "1998-08",
+"released": "1998-08-05",
+"words": 1447,
+"weak": 21,
+"strong": 59
+},
+{
+"month": "1998-09",
+"released": "1998-09-30",
+"words": 1335,
+"weak": 23,
+"strong": 38
+},
+{
+"month": "1998-11",
+"released": "1998-11-04",
+"words": 1647,
+"weak": 44,
+"strong": 42
+},
+{
+"month": "1998-12",
+"released": "1998-12-09",
+"words": 1349,
+"weak": 36,
+"strong": 45
+},
+{
+"month": "1999-01",
+"released": "1999-01-20",
+"words": 1542,
+"weak": 28,
+"strong": 52
+},
+{
+"month": "1999-03",
+"released": "1999-03-17",
+"words": 1722,
+"weak": 23,
+"strong": 63
+},
+{
+"month": "1999-05",
+"released": "1999-05-05",
+"words": 1637,
+"weak": 22,
+"strong": 80
+},
+{
+"month": "1999-06",
+"released": "1999-06-16",
+"words": 1821,
+"weak": 18,
+"strong": 78
+},
+{
+"month": "1999-08",
+"released": "1999-08-11",
+"words": 1679,
+"weak": 24,
+"strong": 59
+},
+{
+"month": "1999-09",
+"released": "1999-09-22",
+"words": 1849,
+"weak": 26,
+"strong": 55
+},
+{
+"month": "1999-11",
+"released": "1999-11-03",
+"words": 1434,
+"weak": 25,
+"strong": 52
+},
+{
+"month": "1999-12",
+"released": "1999-12-08",
+"words": 1483,
+"weak": 25,
+"strong": 62
+},
+{
+"month": "2000-01",
+"released": "2000-01-19",
+"words": 1611,
+"weak": 19,
+"strong": 71
+},
+{
+"month": "2000-03",
+"released": "2000-03-08",
+"words": 1399,
+"weak": 22,
+"strong": 59
+},
+{
+"month": "2000-05",
+"released": "2000-05-03",
+"words": 1360,
+"weak": 15,
+"strong": 46
+},
+{
+"month": "2000-06",
+"released": "2000-06-14",
+"words": 1597,
+"weak": 35,
+"strong": 63
+},
+{
+"month": "2000-08",
+"released": "2000-08-09",
+"words": 1756,
+"weak": 31,
+"strong": 55
+},
+{
+"month": "2000-09",
+"released": "2000-09-20",
+"words": 1718,
+"weak": 22,
+"strong": 71
+},
+{
+"month": "2000-11",
+"released": "2000-11-01",
+"words": 1758,
+"weak": 30,
+"strong": 71
+},
+{
+"month": "2000-12",
+"released": "2000-12-06",
+"words": 1720,
+"weak": 43,
+"strong": 58
+},
+{
+"month": "2001-01",
+"released": "2001-01-17",
+"words": 2071,
+"weak": 59,
+"strong": 54
+},
+{
+"month": "2001-03",
+"released": "2001-03-07",
+"words": 1777,
+"weak": 37,
+"strong": 57
+},
+{
+"month": "2001-05",
+"released": "2001-05-02",
+"words": 2042,
+"weak": 47,
+"strong": 54
+},
+{
+"month": "2001-06",
+"released": "2001-06-13",
+"words": 1303,
+"weak": 38,
+"strong": 36
+},
+{
+"month": "2001-08",
+"released": "2001-08-08",
+"words": 1476,
+"weak": 64,
+"strong": 32
+},
+{
+"month": "2001-09",
+"released": "2001-09-19",
+"words": 1500,
+"weak": 44,
+"strong": 29
+},
+{
+"month": "2001-10",
+"released": "2001-10-24",
+"words": 1737,
+"weak": 65,
+"strong": 29
+},
+{
+"month": "2001-11",
+"released": "2001-11-28",
+"words": 1773,
+"weak": 70,
+"strong": 33
+},
+{
+"month": "2002-01",
+"released": "2002-01-16",
+"words": 2042,
+"weak": 68,
+"strong": 56
+},
+{
+"month": "2002-03",
+"released": "2002-03-06",
+"words": 1799,
+"weak": 44,
+"strong": 56
+},
+{
+"month": "2002-04",
+"released": "2002-04-24",
+"words": 2203,
+"weak": 30,
+"strong": 77
+},
+{
+"month": "2002-06",
+"released": "2002-06-12",
+"words": 1461,
+"weak": 28,
+"strong": 64
+},
+{
+"month": "2002-07",
+"released": "2002-07-31",
+"words": 1918,
+"weak": 48,
+"strong": 71
+},
+{
+"month": "2002-09",
+"released": "2002-09-11",
+"words": 2116,
+"weak": 34,
+"strong": 73
+},
+{
+"month": "2002-10",
+"released": "2002-10-23",
+"words": 1124,
+"weak": 46,
+"strong": 32
+},
+{
+"month": "2002-11",
+"released": "2002-11-27",
+"words": 2074,
+"weak": 53,
+"strong": 57
+},
+{
+"month": "2003-01",
+"released": "2003-01-15",
+"words": 2067,
+"weak": 58,
+"strong": 71
+},
+{
+"month": "2003-03",
+"released": "2003-03-05",
+"words": 1915,
+"weak": 41,
+"strong": 70
+},
+{
+"month": "2003-04",
+"released": "2003-04-23",
+"words": 1159,
+"weak": 37,
+"strong": 38
+},
+{
+"month": "2003-06",
+"released": "2003-06-11",
+"words": 2292,
+"weak": 50,
+"strong": 74
+},
+{
+"month": "2003-07",
+"released": "2003-07-30",
+"words": 2077,
+"weak": 45,
+"strong": 77
+},
+{
+"month": "2003-09",
+"released": "2003-09-03",
+"words": 2185,
+"weak": 38,
+"strong": 88
+},
+{
+"month": "2003-10",
+"released": "2003-10-15",
+"words": 2157,
+"weak": 35,
+"strong": 95
+},
+{
+"month": "2003-11",
+"released": "2003-11-26",
+"words": 2060,
+"weak": 34,
+"strong": 94
+},
+{
+"month": "2004-01",
+"released": "2004-01-14",
+"words": 2697,
+"weak": 39,
+"strong": 120
+},
+{
+"month": "2004-03",
+"released": "2004-03-03",
+"words": 1817,
+"weak": 20,
+"strong": 93
+},
+{
+"month": "2004-04",
+"released": "2004-04-21",
+"words": 1533,
+"weak": 24,
+"strong": 92
+},
+{
+"month": "2004-06",
+"released": "2004-06-30",
+"words": 1899,
+"weak": 22,
+"strong": 101
+},
+{
+"month": "2004-07",
+"released": "2004-07-28",
+"words": 1790,
+"weak": 22,
+"strong": 74
+},
+{
+"month": "2004-09",
+"released": "2004-09-08",
+"words": 1689,
+"weak": 20,
+"strong": 58
+},
+{
+"month": "2004-10",
+"released": "2004-10-27",
+"words": 1647,
+"weak": 22,
+"strong": 75
+},
+{
+"month": "2004-12",
+"released": "2004-12-01",
+"words": 2227,
+"weak": 31,
+"strong": 106
+},
+{
+"month": "2005-01",
+"released": "2005-01-19",
+"words": 2126,
+"weak": 19,
+"strong": 90
+},
+{
+"month": "2005-03",
+"released": "2005-03-09",
+"words": 1868,
+"weak": 24,
+"strong": 94
+},
+{
+"month": "2005-04",
+"released": "2005-04-20",
+"words": 1925,
+"weak": 22,
+"strong": 98
+},
+{
+"month": "2005-06",
+"released": "2005-06-15",
+"words": 1467,
+"weak": 17,
+"strong": 73
+},
+{
+"month": "2005-07",
+"released": "2005-07-27",
+"words": 2195,
+"weak": 22,
+"strong": 115
+},
+{
+"month": "2005-09",
+"released": "2005-09-07",
+"words": 1390,
+"weak": 17,
+"strong": 80
+},
+{
+"month": "2005-10",
+"released": "2005-10-19",
+"words": 2097,
+"weak": 24,
+"strong": 86
+},
+{
+"month": "2005-11",
+"released": "2005-11-30",
+"words": 2020,
+"weak": 35,
+"strong": 75
+},
+{
+"month": "2006-01",
+"released": "2006-01-18",
+"words": 1843,
+"weak": 20,
+"strong": 76
+},
+{
+"month": "2006-03",
+"released": "2006-03-15",
+"words": 1971,
+"weak": 32,
+"strong": 85
+},
+{
+"month": "2006-04",
+"released": "2006-04-26",
+"words": 2226,
+"weak": 23,
+"strong": 80
+},
+{
+"month": "2006-06",
+"released": "2006-06-14",
+"words": 2839,
+"weak": 50,
+"strong": 111
+},
+{
+"month": "2006-07",
+"released": "2006-07-26",
+"words": 2109,
+"weak": 50,
+"strong": 94
+},
+{
+"month": "2006-09",
+"released": "2006-09-06",
+"words": 2068,
+"weak": 44,
+"strong": 77
+},
+{
+"month": "2006-10",
+"released": "2006-10-12",
+"words": 1865,
+"weak": 28,
+"strong": 91
+},
+{
+"month": "2006-11",
+"released": "2006-11-29",
+"words": 1611,
+"weak": 34,
+"strong": 64
+},
+{
+"month": "2007-01",
+"released": "2007-01-17",
+"words": 1802,
+"weak": 32,
+"strong": 82
+},
+{
+"month": "2007-03",
+"released": "2007-03-07",
+"words": 2357,
+"weak": 56,
+"strong": 100
+},
+{
+"month": "2007-04",
+"released": "2007-04-25",
+"words": 2362,
+"weak": 45,
+"strong": 90
+},
+{
+"month": "2007-06",
+"released": "2007-06-13",
+"words": 2045,
+"weak": 38,
+"strong": 92
+},
+{
+"month": "2007-07",
+"released": "2007-07-25",
+"words": 2371,
+"weak": 44,
+"strong": 99
+},
+{
+"month": "2007-09",
+"released": "2007-09-05",
+"words": 2085,
+"weak": 41,
+"strong": 78
+},
+{
+"month": "2007-10",
+"released": "2007-10-17",
+"words": 1468,
+"weak": 36,
+"strong": 65
+},
+{
+"month": "2007-11",
+"released": "2007-11-28",
+"words": 2257,
+"weak": 52,
+"strong": 80
+},
+{
+"month": "2008-01",
+"released": "2008-01-16",
+"words": 1778,
+"weak": 41,
+"strong": 60
+},
+{
+"month": "2008-03",
+"released": "2008-03-05",
+"words": 2185,
+"weak": 61,
+"strong": 65
+},
+{
+"month": "2008-04",
+"released": "2008-04-16",
+"words": 1956,
+"weak": 58,
+"strong": 56
+},
+{
+"month": "2008-06",
+"released": "2008-06-11",
+"words": 2068,
+"weak": 44,
+"strong": 65
+},
+{
+"month": "2008-07",
+"released": "2008-07-23",
+"words": 2593,
+"weak": 75,
+"strong": 81
+},
+{
+"month": "2008-09",
+"released": "2008-09-03",
+"words": 2028,
+"weak": 67,
+"strong": 53
+},
+{
+"month": "2008-10",
+"released": "2008-10-15",
+"words": 1718,
+"weak": 61,
+"strong": 31
+},
+{
+"month": "2008-12",
+"released": "2008-12-03",
+"words": 1573,
+"weak": 78,
+"strong": 23
+},
+{
+"month": "2009-01",
+"released": "2009-01-14",
+"words": 2686,
+"weak": 117,
+"strong": 40
+},
+{
+"month": "2009-03",
+"released": "2009-03-04",
+"words": 2363,
+"weak": 120,
+"strong": 39
+},
+{
+"month": "2009-04",
+"released": "2009-04-15",
+"words": 2183,
+"weak": 93,
+"strong": 36
+},
+{
+"month": "2009-06",
+"released": "2009-06-10",
+"words": 2278,
+"weak": 79,
+"strong": 48
+},
+{
+"month": "2009-07",
+"released": "2009-07-29",
+"words": 2627,
+"weak": 82,
+"strong": 54
+},
+{
+"month": "2009-09",
+"released": "2009-09-09",
+"words": 1874,
+"weak": 44,
+"strong": 52
+},
+{
+"month": "2009-10",
+"released": "2009-10-21",
+"words": 2693,
+"weak": 79,
+"strong": 79
+},
+{
+"month": "2009-12",
+"released": "2009-12-02",
+"words": 2220,
+"weak": 46,
+"strong": 60
+},
+{
+"month": "2010-01",
+"released": "2010-01-13",
+"words": 2509,
+"weak": 63,
+"strong": 86
+},
+{
+"month": "2010-03",
+"released": "2010-03-03",
+"words": 2540,
+"weak": 69,
+"strong": 86
+},
+{
+"month": "2010-04",
+"released": "2010-04-14",
+"words": 1833,
+"weak": 25,
+"strong": 67
+},
+{
+"month": "2010-06",
+"released": "2010-06-09",
+"words": 1481,
+"weak": 13,
+"strong": 70
+},
+{
+"month": "2010-07",
+"released": "2010-07-28",
+"words": 2268,
+"weak": 45,
+"strong": 71
+},
+{
+"month": "2010-09",
+"released": "2010-09-08",
+"words": 2279,
+"weak": 46,
+"strong": 78
+},
+{
+"month": "2010-10",
+"released": "2010-10-20",
+"words": 2295,
+"weak": 32,
+"strong": 107
+},
+{
+"month": "2010-12",
+"released": "2010-12-01",
+"words": 2049,
+"weak": 26,
+"strong": 84
+},
+{
+"month": "2011-01",
+"released": "2011-01-12",
+"words": 2627,
+"weak": 38,
+"strong": 89
+},
+{
+"month": "2011-03",
+"released": "2011-03-02",
+"words": 2511,
+"weak": 31,
+"strong": 111
+},
+{
+"month": "2011-04",
+"released": "2011-04-13",
+"words": 2679,
+"weak": 30,
+"strong": 108
+},
+{
+"month": "2011-06",
+"released": "2011-06-08",
+"words": 2846,
+"weak": 41,
+"strong": 116
+},
+{
+"month": "2011-07",
+"released": "2011-07-27",
+"words": 2616,
+"weak": 42,
+"strong": 110
+},
+{
+"month": "2011-09",
+"released": "2011-09-07",
+"words": 2856,
+"weak": 68,
+"strong": 118
+},
+{
+"month": "2011-10",
+"released": "2011-10-19",
+"words": 2074,
+"weak": 39,
+"strong": 85
+},
+{
+"month": "2011-11",
+"released": "2011-11-30",
+"words": 1962,
+"weak": 33,
+"strong": 83
+},
+{
+"month": "2012-01",
+"released": "2012-01-11",
+"words": 2350,
+"weak": 31,
+"strong": 105
+},
+{
+"month": "2012-02",
+"released": "2012-02-29",
+"words": 2131,
+"weak": 30,
+"strong": 100
+},
+{
+"month": "2012-04",
+"released": "2012-04-11",
+"words": 2245,
+"weak": 12,
+"strong": 120
+},
+{
+"month": "2012-06",
+"released": "2012-06-06",
+"words": 2654,
+"weak": 22,
+"strong": 129
+},
+{
+"month": "2012-07",
+"released": "2012-07-18",
+"words": 2613,
+"weak": 44,
+"strong": 99
+},
+{
+"month": "2012-08",
+"released": "2012-08-29",
+"words": 2777,
+"weak": 61,
+"strong": 103
+},
+{
+"month": "2012-10",
+"released": "2012-10-10",
+"words": 2524,
+"weak": 45,
+"strong": 98
+},
+{
+"month": "2012-11",
+"released": "2012-11-28",
+"words": 3592,
+"weak": 70,
+"strong": 131
+},
+{
+"month": "2013-01",
+"released": "2013-01-16",
+"words": 2547,
+"weak": 32,
+"strong": 102
+},
+{
+"month": "2013-03",
+"released": "2013-03-06",
+"words": 2840,
+"weak": 43,
+"strong": 131
+},
+{
+"month": "2013-04",
+"released": "2013-04-17",
+"words": 3249,
+"weak": 33,
+"strong": 162
+},
+{
+"month": "2013-06",
+"released": "2013-06-05",
+"words": 2736,
+"weak": 40,
+"strong": 123
+},
+{
+"month": "2013-07",
+"released": "2013-07-17",
+"words": 2028,
+"weak": 17,
+"strong": 100
+},
+{
+"month": "2013-09",
+"released": "2013-09-04",
+"words": 2759,
+"weak": 28,
+"strong": 134
+},
+{
+"month": "2013-10",
+"released": "2013-10-16",
+"words": 2250,
+"weak": 28,
+"strong": 113
+},
+{
+"month": "2013-12",
+"released": "2013-12-04",
+"words": 2436,
+"weak": 37,
+"strong": 111
+},
+{
+"month": "2014-01",
+"released": "2014-01-15",
+"words": 2767,
+"weak": 36,
+"strong": 118
+},
+{
+"month": "2014-03",
+"released": "2014-03-05",
+"words": 2403,
+"weak": 44,
+"strong": 99
+},
+{
+"month": "2014-04",
+"released": "2014-04-16",
+"words": 3094,
+"weak": 49,
+"strong": 166
+},
+{
+"month": "2014-06",
+"released": "2014-06-04",
+"words": 2484,
+"weak": 25,
+"strong": 124
+},
+{
+"month": "2014-07",
+"released": "2014-07-16",
+"words": 3015,
+"weak": 27,
+"strong": 169
+},
+{
+"month": "2014-09",
+"released": "2014-09-03",
+"words": 2612,
+"weak": 29,
+"strong": 125
+},
+{
+"month": "2014-10",
+"released": "2014-10-15",
+"words": 2602,
+"weak": 36,
+"strong": 116
+},
+{
+"month": "2014-12",
+"released": "2014-12-03",
+"words": 2105,
+"weak": 26,
+"strong": 103
+},
+{
+"month": "2015-01",
+"released": "2015-01-14",
+"words": 2283,
+"weak": 36,
+"strong": 110
+},
+{
+"month": "2015-03",
+"released": "2015-03-04",
+"words": 2223,
+"weak": 40,
+"strong": 98
+},
+{
+"month": "2015-04",
+"released": "2015-04-15",
+"words": 2802,
+"weak": 65,
+"strong": 99
+},
+{
+"month": "2015-06",
+"released": "2015-06-03",
+"words": 3754,
+"weak": 70,
+"strong": 154
+},
+{
+"month": "2015-07",
+"released": "2015-07-15",
+"words": 2583,
+"weak": 40,
+"strong": 131
+},
+{
+"month": "2015-09",
+"released": "2015-09-02",
+"words": 3013,
+"weak": 49,
+"strong": 135
+},
+{
+"month": "2015-10",
+"released": "2015-10-14",
+"words": 2023,
+"weak": 43,
+"strong": 86
+},
+{
+"month": "2015-12",
+"released": "2015-12-02",
+"words": 3718,
+"weak": 72,
+"strong": 164
+},
+{
+"month": "2016-01",
+"released": "2016-01-13",
+"words": 2289,
+"weak": 57,
+"strong": 75
+},
+{
+"month": "2016-03",
+"released": "2016-03-02",
+"words": 2996,
+"weak": 84,
+"strong": 118
+},
+{
+"month": "2016-07",
+"released": "2016-07-13",
+"words": 1619,
+"weak": 34,
+"strong": 74
+},
+{
+"month": "2016-09",
+"released": "2016-09-07",
+"words": 2211,
+"weak": 49,
+"strong": 98
+},
+{
+"month": "2016-10",
+"released": "2016-10-19",
+"words": 2195,
+"weak": 45,
+"strong": 90
+},
+{
+"month": "2016-11",
+"released": "2016-11-30",
+"words": 2271,
+"weak": 30,
+"strong": 102
+},
+{
+"month": "2017-01",
+"released": "2017-01-18",
+"words": 1124,
+"weak": 11,
+"strong": 78
+},
+{
+"month": "2017-03",
+"released": "2017-03-01",
+"words": 1095,
+"weak": 8,
+"strong": 84
+},
+{
+"month": "2017-04",
+"released": "2017-04-19",
+"words": 1108,
+"weak": 14,
+"strong": 93
+},
+{
+"month": "2017-05",
+"released": "2017-05-31",
+"words": 1108,
+"weak": 16,
+"strong": 65
+},
+{
+"month": "2017-07",
+"released": "2017-07-12",
+"words": 1102,
+"weak": 18,
+"strong": 75
+},
+{
+"month": "2017-09",
+"released": "2017-09-06",
+"words": 1262,
+"weak": 12,
+"strong": 72
+},
+{
+"month": "2017-10",
+"released": "2017-10-18",
+"words": 1040,
+"weak": 7,
+"strong": 78
+},
+{
+"month": "2017-11",
+"released": "2017-11-29",
+"words": 1149,
+"weak": 9,
+"strong": 86
+},
+{
+"month": "2018-01",
+"released": "2018-01-17",
+"words": 1065,
+"weak": 4,
+"strong": 80
+},
+{
+"month": "2018-03",
+"released": "2018-03-07",
+"words": 1087,
+"weak": 10,
+"strong": 84
+},
+{
+"month": "2018-04",
+"released": "2018-04-18",
+"words": 1109,
+"weak": 5,
+"strong": 83
+},
+{
+"month": "2018-05",
+"released": "2018-05-30",
+"words": 1115,
+"weak": 7,
+"strong": 95
+},
+{
+"month": "2018-07",
+"released": "2018-07-18",
+"words": 1095,
+"weak": 7,
+"strong": 89
+},
+{
+"month": "2018-09",
+"released": "2018-09-12",
+"words": 1155,
+"weak": 12,
+"strong": 84
+},
+{
+"month": "2018-10",
+"released": "2018-10-24",
+"words": 1111,
+"weak": 6,
+"strong": 95
+},
+{
+"month": "2018-12",
+"released": "2018-12-05",
+"words": 1162,
+"weak": 17,
+"strong": 78
+},
+{
+"month": "2019-01",
+"released": "2019-01-16",
+"words": 1158,
+"weak": 22,
+"strong": 81
+},
+{
+"month": "2019-03",
+"released": "2019-03-06",
+"words": 1203,
+"weak": 25,
+"strong": 72
+},
+{
+"month": "2019-04",
+"released": "2019-04-17",
+"words": 1140,
+"weak": 17,
+"strong": 79
+},
+{
+"month": "2019-06",
+"released": "2019-06-05",
+"words": 1140,
+"weak": 12,
+"strong": 76
+},
+{
+"month": "2019-07",
+"released": "2019-07-17",
+"words": 1120,
+"weak": 27,
+"strong": 77
+},
+{
+"month": "2019-09",
+"released": "2019-09-04",
+"words": 1132,
+"weak": 27,
+"strong": 64
+},
+{
+"month": "2019-10",
+"released": "2019-10-16",
+"words": 1129,
+"weak": 37,
+"strong": 70
+},
+{
+"month": "2019-11",
+"released": "2019-11-27",
+"words": 1138,
+"weak": 21,
+"strong": 78
+},
+{
+"month": "2020-01",
+"released": "2020-01-15",
+"words": 1161,
+"weak": 15,
+"strong": 80
+},
+{
+"month": "2020-03",
+"released": "2020-03-04",
+"words": 1254,
+"weak": 26,
+"strong": 84
+},
+{
+"month": "2020-04",
+"released": "2020-04-15",
+"words": 1124,
+"weak": 63,
+"strong": 14
+},
+{
+"month": "2020-05",
+"released": "2020-05-27",
+"words": 1139,
+"weak": 71,
+"strong": 23
+},
+{
+"month": "2020-07",
+"released": "2020-07-15",
+"words": 1177,
+"weak": 31,
+"strong": 61
+},
+{
+"month": "2020-09",
+"released": "2020-09-02",
+"words": 1207,
+"weak": 24,
+"strong": 83
+},
+{
+"month": "2020-10",
+"released": "2020-10-21",
+"words": 1203,
+"weak": 19,
+"strong": 75
+},
+{
+"month": "2020-12",
+"released": "2020-12-02",
+"words": 1120,
+"weak": 15,
+"strong": 70
+},
+{
+"month": "2021-01",
+"released": "2021-01-14",
+"words": 1208,
+"weak": 26,
+"strong": 64
+},
+{
+"month": "2021-03",
+"released": "2021-03-03",
+"words": 1193,
+"weak": 12,
+"strong": 79
+},
+{
+"month": "2021-04",
+"released": "2021-04-14",
+"words": 1121,
+"weak": 4,
+"strong": 103
+},
+{
+"month": "2021-06",
+"released": "2021-06-02",
+"words": 1185,
+"weak": 2,
+"strong": 104
+},
+{
+"month": "2021-07",
+"released": "2021-07-14",
+"words": 1162,
+"weak": 7,
+"strong": 101
+},
+{
+"month": "2021-09",
+"released": "2021-09-08",
+"words": 1244,
+"weak": 12,
+"strong": 95
+},
+{
+"month": "2021-10",
+"released": "2021-10-20",
+"words": 1190,
+"weak": 10,
+"strong": 83
+},
+{
+"month": "2021-12",
+"released": "2021-12-01",
+"words": 1143,
+"weak": 6,
+"strong": 99
+},
+{
+"month": "2022-01",
+"released": "2022-01-12",
+"words": 1154,
+"weak": 7,
+"strong": 94
+},
+{
+"month": "2022-03",
+"released": "2022-03-02",
+"words": 1138,
+"weak": 8,
+"strong": 88
+},
+{
+"month": "2022-04",
+"released": "2022-04-20",
+"words": 1154,
+"weak": 3,
+"strong": 88
+},
+{
+"month": "2022-06",
+"released": "2022-06-01",
+"words": 1187,
+"weak": 25,
+"strong": 87
+},
+{
+"month": "2022-07",
+"released": "2022-07-13",
+"words": 1253,
+"weak": 30,
+"strong": 69
+},
+{
+"month": "2022-09",
+"released": "2022-09-07",
+"words": 1270,
+"weak": 34,
+"strong": 66
+},
+{
+"month": "2022-10",
+"released": "2022-10-19",
+"words": 1260,
+"weak": 37,
+"strong": 90
+},
+{
+"month": "2022-11",
+"released": "2022-11-30",
+"words": 1247,
+"weak": 56,
+"strong": 75
+},
+{
+"month": "2023-01",
+"released": "2023-01-18",
+"words": 1183,
+"weak": 44,
+"strong": 62
+},
+{
+"month": "2023-03",
+"released": "2023-03-08",
+"words": 1183,
+"weak": 31,
+"strong": 81
+},
+{
+"month": "2023-04",
+"released": "2023-04-19",
+"words": 1194,
+"weak": 41,
+"strong": 64
+},
+{
+"month": "2023-05",
+"released": "2023-05-31",
+"words": 1203,
+"weak": 37,
+"strong": 63
+},
+{
+"month": "2023-07",
+"released": "2023-07-12",
+"words": 1183,
+"weak": 39,
+"strong": 62
+},
+{
+"month": "2023-09",
+"released": "2023-09-06",
+"words": 1146,
+"weak": 25,
+"strong": 74
+},
+{
+"month": "2023-10",
+"released": "2023-10-18",
+"words": 1143,
+"weak": 34,
+"strong": 62
+},
+{
+"month": "2023-11",
+"released": "2023-11-29",
+"words": 1096,
+"weak": 50,
+"strong": 45
+},
+{
+"month": "2024-01",
+"released": "2024-01-17",
+"words": 1204,
+"weak": 32,
+"strong": 59
+},
+{
+"month": "2024-03",
+"released": "2024-03-06",
+"words": 1175,
+"weak": 32,
+"strong": 71
+},
+{
+"month": "2024-04",
+"released": "2024-04-17",
+"words": 1169,
+"weak": 23,
+"strong": 74
+},
+{
+"month": "2024-05",
+"released": "2024-05-29",
+"words": 1184,
+"weak": 29,
+"strong": 76
+},
+{
+"month": "2024-07",
+"released": "2024-07-17",
+"words": 1169,
+"weak": 31,
+"strong": 76
+},
+{
+"month": "2024-09",
+"released": "2024-09-04",
+"words": 1170,
+"weak": 48,
+"strong": 68
+},
+{
+"month": "2024-10",
+"released": "2024-10-23",
+"words": 1203,
+"weak": 33,
+"strong": 69
+},
+{
+"month": "2024-12",
+"released": "2024-12-04",
+"words": 1188,
+"weak": 23,
+"strong": 87
+},
+{
+"month": "2025-01",
+"released": "2025-01-15",
+"words": 1164,
+"weak": 22,
+"strong": 89
+},
+{
+"month": "2025-03",
+"released": "2025-03-05",
+"words": 1114,
+"weak": 29,
+"strong": 70
+},
+{
+"month": "2025-04",
+"released": "2025-04-23",
+"words": 1189,
+"weak": 49,
+"strong": 66
+},
+{
+"month": "2025-06",
+"released": "2025-06-04",
+"words": 1115,
+"weak": 48,
+"strong": 61
+},
+{
+"month": "2025-07",
+"released": "2025-07-16",
+"words": 1130,
+"weak": 37,
+"strong": 70
+},
+{
+"month": "2025-09",
+"released": "2025-09-03",
+"words": 1282,
+"weak": 34,
+"strong": 76
+},
+{
+"month": "2025-10",
+"released": "2025-10-15",
+"words": 1270,
+"weak": 37,
+"strong": 69
+},
+{
+"month": "2025-11",
+"released": "2025-11-26",
+"words": 1220,
+"weak": 42,
+"strong": 62
+},
+{
+"month": "2026-01",
+"released": "2026-01-14",
+"words": 1231,
+"weak": 27,
+"strong": 78
+},
+{
+"month": "2026-03",
+"released": "2026-03-04",
+"words": 1199,
+"weak": 29,
+"strong": 78
+},
+{
+"month": "2026-04",
+"released": "2026-04-15",
+"words": 1206,
+"weak": 18,
+"strong": 96
+},
+{
+"month": "2026-06",
+"released": "2026-06-03",
+"words": 1232,
+"weak": 18,
+"strong": 94
+},
+{
+"month": "2026-07",
+"released": "2026-07-15",
+"words": 1290,
+"weak": 22,
+"strong": 112
+},
+{
+"month": "2026-09",
+"released": "2026-09-02",
+"words": 1138,
+"weak": 14,
+"strong": 95
+},
+{
+"month": "2026-10",
+"released": "2026-10-14",
+"words": 1212,
+"weak": 13,
+"strong": 100
+},
+{
+"month": "2026-11",
+"released": "2026-11-25",
+"words": 1113,
+"weak": 17,
+"strong": 86
+}
+]
+}

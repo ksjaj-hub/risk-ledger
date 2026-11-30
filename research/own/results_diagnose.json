@@ -1,0 +1,273 @@
+{
+ "note": "Run after the holdout was read. A harder look at the one candidate that passed; it cannot add a pass.",
+ "results": {
+  "both_parts_smaller_rank (the candidate)": {
+   "screen 1959-1989": {
+    "from": "1959-04-30",
+    "to": "1988-12-30",
+    "fall_episodes": 6,
+    "E": 0.7078,
+    "p": 0.0979,
+    "days": 6337,
+    "fall_days": 945,
+    "E_near_high": 0.8005,
+    "p_near_high": 0.06394,
+    "days_near_high": 3816,
+    "fall_days_near_high": 381
+   },
+   "confirm 1990-2019": {
+    "from": "1990-01-02",
+    "to": "2018-12-31",
+    "fall_episodes": 6,
+    "E": 0.8479,
+    "p": 0.001,
+    "days": 5819,
+    "fall_days": 823,
+    "E_near_high": 0.9365,
+    "p_near_high": 0.001,
+    "days_near_high": 3789,
+    "fall_days_near_high": 112
+   },
+   "holdout 2020 on": {
+    "from": "2020-01-02",
+    "to": "2025-09-29",
+    "fall_episodes": 2,
+    "E": 0.8916,
+    "p": 0.02498,
+    "days": 945,
+    "fall_days": 158,
+    "E_near_high": 0.8927,
+    "p_near_high": 0.04595,
+    "days_near_high": 770,
+    "fall_days_near_high": 131
+   },
+   "inside the confirmation: 1990-2006": {
+    "from": "1990-01-02",
+    "to": "2005-12-29",
+    "fall_episodes": 3,
+    "E": 0.8559,
+    "p": 0.04396,
+    "days": 2377,
+    "fall_days": 483,
+    "E_near_high": 0.9449,
+    "p_near_high": 0.001,
+    "days_near_high": 1313,
+    "fall_days_near_high": 57
+   },
+   "inside the confirmation: 2007-2019": {
+    "from": "2007-01-03",
+    "to": "2018-12-31",
+    "fall_episodes": 3,
+    "E": 0.789,
+    "p": 0.07792,
+    "days": 2154,
+    "fall_days": 324,
+    "E_near_high": 0.8706,
+    "p_near_high": 0.06993,
+    "days_near_high": 1421,
+    "fall_days_near_high": 55
+   }
+  },
+  "credit_growth_alone": {
+   "screen 1959-1989": {
+    "from": "1959-04-30",
+    "to": "1988-12-30",
+    "fall_episodes": 6,
+    "E": 0.6875,
+    "p": 0.16184,
+    "days": 6337,
+    "fall_days": 945,
+    "E_near_high": 0.6965,
+    "p_near_high": 0.17383,
+    "days_near_high": 3816,
+    "fall_days_near_high": 381
+   },
+   "confirm 1990-2019": {
+    "from": "1990-01-02",
+    "to": "2018-12-31",
+    "fall_episodes": 6,
+    "E": 0.8296,
+    "p": 0.004,
+    "days": 5819,
+    "fall_days": 823,
+    "E_near_high": 0.7922,
+    "p_near_high": 0.001,
+    "days_near_high": 3789,
+    "fall_days_near_high": 112
+   },
+   "holdout 2020 on": {
+    "from": "2020-01-02",
+    "to": "2025-09-29",
+    "fall_episodes": 2,
+    "E": 0.7526,
+    "p": 0.12987,
+    "days": 945,
+    "fall_days": 158,
+    "E_near_high": 0.7484,
+    "p_near_high": 0.12587,
+    "days_near_high": 770,
+    "fall_days_near_high": 131
+   },
+   "inside the confirmation: 1990-2006": {
+    "from": "1990-01-02",
+    "to": "2005-12-29",
+    "fall_episodes": 3,
+    "E": 0.8987,
+    "p": 0.00699,
+    "days": 2377,
+    "fall_days": 483,
+    "E_near_high": 0.8613,
+    "p_near_high": 0.00999,
+    "days_near_high": 1313,
+    "fall_days_near_high": 57
+   },
+   "inside the confirmation: 2007-2019": {
+    "from": "2007-01-03",
+    "to": "2018-12-31",
+    "fall_episodes": 3,
+    "E": 0.6744,
+    "p": 0.31169,
+    "days": 2154,
+    "fall_days": 324,
+    "E_near_high": 0.6373,
+    "p_near_high": 0.36863,
+    "days_near_high": 1421,
+    "fall_days_near_high": 55
+   }
+  },
+  "market_growth_alone": {
+   "screen 1959-1989": {
+    "from": "1959-04-30",
+    "to": "1988-12-30",
+    "fall_episodes": 6,
+    "E": 0.6781,
+    "p": 0.11988,
+    "days": 6337,
+    "fall_days": 945,
+    "E_near_high": 0.7888,
+    "p_near_high": 0.06494,
+    "days_near_high": 3816,
+    "fall_days_near_high": 381
+   },
+   "confirm 1990-2019": {
+    "from": "1990-01-02",
+    "to": "2018-12-31",
+    "fall_episodes": 6,
+    "E": 0.7112,
+    "p": 0.06693,
+    "days": 5819,
+    "fall_days": 823,
+    "E_near_high": 0.671,
+    "p_near_high": 0.09191,
+    "days_near_high": 3789,
+    "fall_days_near_high": 112
+   },
+   "holdout 2020 on": {
+    "from": "2020-01-02",
+    "to": "2025-09-29",
+    "fall_episodes": 2,
+    "E": 0.8009,
+    "p": 0.14486,
+    "days": 945,
+    "fall_days": 158,
+    "E_near_high": 0.798,
+    "p_near_high": 0.14785,
+    "days_near_high": 770,
+    "fall_days_near_high": 131
+   },
+   "inside the confirmation: 1990-2006": {
+    "from": "1990-01-02",
+    "to": "2005-12-29",
+    "fall_episodes": 3,
+    "E": 0.7313,
+    "p": 0.16983,
+    "days": 2377,
+    "fall_days": 483,
+    "E_near_high": 0.7266,
+    "p_near_high": 0.13487,
+    "days_near_high": 1313,
+    "fall_days_near_high": 57
+   },
+   "inside the confirmation: 2007-2019": {
+    "from": "2007-01-03",
+    "to": "2018-12-31",
+    "fall_episodes": 3,
+    "E": 0.6655,
+    "p": 0.23576,
+    "days": 2154,
+    "fall_days": 324,
+    "E_near_high": 0.6568,
+    "p_near_high": 0.25974,
+    "days_near_high": 1421,
+    "fall_days_near_high": 55
+   }
+  },
+  "both_parts_average_rank": {
+   "screen 1959-1989": {
+    "from": "1959-04-30",
+    "to": "1988-12-30",
+    "fall_episodes": 6,
+    "E": 0.7089,
+    "p": 0.1009,
+    "days": 6337,
+    "fall_days": 945,
+    "E_near_high": 0.7412,
+    "p_near_high": 0.08691,
+    "days_near_high": 3816,
+    "fall_days_near_high": 381
+   },
+   "confirm 1990-2019": {
+    "from": "1990-01-02",
+    "to": "2018-12-31",
+    "fall_episodes": 6,
+    "E": 0.8489,
+    "p": 0.001,
+    "days": 5819,
+    "fall_days": 823,
+    "E_near_high": 0.8623,
+    "p_near_high": 0.001,
+    "days_near_high": 3789,
+    "fall_days_near_high": 112
+   },
+   "holdout 2020 on": {
+    "from": "2020-01-02",
+    "to": "2025-09-29",
+    "fall_episodes": 2,
+    "E": 0.8804,
+    "p": 0.06593,
+    "days": 945,
+    "fall_days": 158,
+    "E_near_high": 0.8808,
+    "p_near_high": 0.05594,
+    "days_near_high": 770,
+    "fall_days_near_high": 131
+   },
+   "inside the confirmation: 1990-2006": {
+    "from": "1990-01-02",
+    "to": "2005-12-29",
+    "fall_episodes": 3,
+    "E": 0.8999,
+    "p": 0.004,
+    "days": 2377,
+    "fall_days": 483,
+    "E_near_high": 0.9012,
+    "p_near_high": 0.00899,
+    "days_near_high": 1313,
+    "fall_days_near_high": 57
+   },
+   "inside the confirmation: 2007-2019": {
+    "from": "2007-01-03",
+    "to": "2018-12-31",
+    "fall_episodes": 3,
+    "E": 0.7709,
+    "p": 0.0999,
+    "days": 2154,
+    "fall_days": 324,
+    "E_near_high": 0.7808,
+    "p_near_high": 0.11089,
+    "days_near_high": 1421,
+    "fall_days_near_high": 55
+   }
+  }
+ }
+}

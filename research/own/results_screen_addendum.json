@@ -1,0 +1,24 @@
+{
+ "stage": "screen",
+ "batch": "addendum",
+ "candidates": {
+  "H1": {
+   "name": "household_equity_share",
+   "clock": "slow",
+   "type": "A",
+   "path": "full",
+   "from": "1952-11-19",
+   "to": "1988-12-30",
+   "fall_episodes": 7,
+   "E": 0.6631,
+   "p": 0.05647,
+   "days": 7814,
+   "fall_days": 952,
+   "E_near_high": 0.6742,
+   "p_near_high": 0.08846,
+   "days_near_high": 4938,
+   "fall_days_near_high": 388,
+   "pass": true
+  }
+ }
+}

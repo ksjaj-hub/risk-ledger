@@ -1,0 +1,42 @@
+{
+ "stage": "screen",
+ "batch": "flows",
+ "candidates": {
+  "B3": {
+   "name": "equity_fund_inflows",
+   "clock": "slow",
+   "type": "A",
+   "path": "since_1990",
+   "from": "1990-01-02",
+   "to": "2005-12-29",
+   "fall_episodes": 3,
+   "E": 0.5529,
+   "p": 0.32484,
+   "days": 2377,
+   "fall_days": 483,
+   "E_near_high": 0.3204,
+   "p_near_high": 0.84058,
+   "days_near_high": 1313,
+   "fall_days_near_high": 57,
+   "pass": false,
+   "first_path": {
+    "name": "equity_fund_inflows",
+    "clock": "slow",
+    "type": "A",
+    "path": "full",
+    "from": "1956-09-24",
+    "to": "1988-12-30",
+    "fall_episodes": 7,
+    "E": 0.5353,
+    "p": 0.35982,
+    "days": 6904,
+    "fall_days": 952,
+    "E_near_high": 0.6169,
+    "p_near_high": 0.21039,
+    "days_near_high": 4138,
+    "fall_days_near_high": 388,
+    "pass": false
+   }
+  }
+ }
+}

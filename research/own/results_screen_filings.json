@@ -1,0 +1,24 @@
+{
+ "stage": "screen",
+ "batch": "filings",
+ "candidates": {
+  "F11": {
+   "name": "manager_tone",
+   "clock": "fast",
+   "type": "D",
+   "path": "only",
+   "from": "2011-03-01",
+   "to": "2019-10-01",
+   "fall_episodes": 4,
+   "E": 0.7101,
+   "p": 0.18691,
+   "days": 1909,
+   "fall_days": 225,
+   "E_near_high": 0.6993,
+   "p_near_high": 0.22289,
+   "days_near_high": 1617,
+   "fall_days_near_high": 157,
+   "pass": false
+  }
+ }
+}

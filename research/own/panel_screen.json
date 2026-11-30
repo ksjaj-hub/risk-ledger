@@ -1,0 +1,72 @@
+{
+ "X12a": {
+  "path": "three periods",
+  "E": 0.5051,
+  "p": 0.3944,
+  "slides": 250,
+  "country_quarters": 2139,
+  "fall_quarters": 290,
+  "countries_with_a_fall": 27,
+  "pass": false
+ },
+ "X12b": {
+  "path": "three periods",
+  "E": 0.5385,
+  "p": 0.2679,
+  "slides": 223,
+  "country_quarters": 1520,
+  "fall_quarters": 207,
+  "countries_with_a_fall": 24,
+  "pass": false
+ },
+ "X12c": {
+  "path": "two periods",
+  "E": 0.5523,
+  "p": 0.194,
+  "slides": 66,
+  "country_quarters": 612,
+  "fall_quarters": 292,
+  "countries_with_a_fall": 29,
+  "pass": false
+ },
+ "X12d": {
+  "path": "three periods",
+  "E": 0.6117,
+  "p": 0.0952,
+  "slides": 251,
+  "country_quarters": 1268,
+  "fall_quarters": 191,
+  "countries_with_a_fall": 18,
+  "pass": true
+ },
+ "X12e": {
+  "path": "three periods",
+  "E": 0.5705,
+  "p": 0.3083,
+  "slides": 252,
+  "country_quarters": 2325,
+  "fall_quarters": 312,
+  "countries_with_a_fall": 22,
+  "pass": false
+ },
+ "X12f": {
+  "path": "three periods",
+  "E": 0.5751,
+  "p": 0.3173,
+  "slides": 207,
+  "country_quarters": 1289,
+  "fall_quarters": 169,
+  "countries_with_a_fall": 18,
+  "pass": false
+ },
+ "X12g": {
+  "path": "three periods",
+  "E": 0.6288,
+  "p": 0.25,
+  "slides": 187,
+  "country_quarters": 336,
+  "fall_quarters": 89,
+  "countries_with_a_fall": 6,
+  "pass": false
+ }
+}
