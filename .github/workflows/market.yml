@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
   push:
     branches: ["claude/**"]
-    paths: ["scripts/market_check.py", "market/config.json", ".github/workflows/market.yml"]
+    paths: ["scripts/market_check.py", "scripts/gov_sources.py", "market/config.json", ".github/workflows/market.yml"]
 permissions:
   contents: write
 # shares the collector's group so the two never rebuild docs/data.json at the same time
@@ -23,9 +23,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Compute
+      - name: Check the agency files against FRED (temporary, while moving off FRED)
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python scripts/gov_sources.py --compare
+      - name: Compute
         run: python scripts/market_check.py
       - name: Rebuild the public page data
         run: python scripts/build_site.py
