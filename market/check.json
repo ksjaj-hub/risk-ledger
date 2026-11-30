@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at_utc": "2026-11-28T03:53:59Z",
+  "generated_at_utc": "2026-11-30T05:50:07Z",
   "config_version": 1,
   "rules": {
    "high_in_5y": "The latest value is in the top fifth of its own last 1,260 observations (about five years).",
@@ -8,7 +8,16 @@
    "ledger_step_2": "The matching measure in the latest AFMX record is at 2 of 3 steps or higher."
   },
   "warning": "A reading aid. Whether a price is high says nothing about what it will do next. Not a forecast and not a recommendation.",
-  "sources": "FRED, Federal Reserve Bank of St. Louis. This product uses the FRED API but is not endorsed or certified by the Federal Reserve Bank of St. Louis."
+  "sources": {
+   "DCOILBRENTEU": "U.S. Energy Information Administration, Brent spot (RBRTE)",
+   "DEXCHUS": "Federal Reserve Board, H.10 (yuan per dollar)",
+   "DEXJPUS": "Federal Reserve Board, H.10 (yen per dollar)",
+   "DFEDTARU": "Federal Reserve Bank of New York, EFFR file (top of the target range)",
+   "DGS1MO": "U.S. Treasury, daily par yield curve (1 Mo)",
+   "DGS2": "U.S. Treasury, daily par yield curve (2 Yr)",
+   "DGS3MO": "U.S. Treasury, daily par yield curve (3 Mo)",
+   "T5YIE": "Computed here: 5-year par yield minus 5-year real yield, both U.S. Treasury"
+  }
  },
  "cards": {
   "2026-us-iran-war-oil": {
@@ -35,7 +44,7 @@
      "en": "Inflation priced into 5-year Treasuries",
      "ko": "5년 국채에 반영된 기대 물가",
      "unit": "pct",
-     "owner": "Federal Reserve Bank of St. Louis, from Treasury yields",
+     "owner": "Computed by AFMX from U.S. Treasury nominal and real yields",
      "value": 2.16,
      "as_of": "2026-11-27",
      "percentile_5y": 10,
@@ -56,10 +65,10 @@
      "en": "2-year Treasury yield minus the top of the Fed's target range",
      "ko": "2년 국채 금리에서 연준 목표 범위 상단을 뺀 값",
      "unit": "pt",
-     "owner": "Board of Governors of the Federal Reserve System",
-     "value": 0.61,
-     "as_of": "2026-11-25",
-     "percentile_5y": 80,
+     "owner": "U.S. Treasury (yield) and Federal Reserve Bank of New York (target range)",
+     "value": 0.69,
+     "as_of": "2026-11-27",
+     "percentile_5y": 82,
      "observations": 1260,
      "series": [
       "DGS2",
@@ -73,7 +82,7 @@
      "en": "Inflation priced into 5-year Treasuries",
      "ko": "5년 국채에 반영된 기대 물가",
      "unit": "pct",
-     "owner": "Federal Reserve Bank of St. Louis, from Treasury yields",
+     "owner": "Computed by AFMX from U.S. Treasury nominal and real yields",
      "value": 2.16,
      "as_of": "2026-11-27",
      "percentile_5y": 10,
@@ -136,10 +145,10 @@
      "en": "1-month Treasury yield minus 3-month",
      "ko": "1개월 국채 금리에서 3개월 금리를 뺀 값",
      "unit": "pt",
-     "owner": "Board of Governors of the Federal Reserve System (H.15)",
-     "value": -0.07,
-     "as_of": "2026-11-25",
-     "percentile_5y": 40,
+     "owner": "U.S. Department of the Treasury",
+     "value": -0.08,
+     "as_of": "2026-11-27",
+     "percentile_5y": 39,
      "observations": 1260,
      "series": [
       "DGS1MO",
@@ -175,8 +184,7 @@
      "steps": 2,
      "as_of": "2026-11-26",
      "shows": true,
-     "record": "records/us/2026/2026-11-27.json",
-     "value": 26.8
+     "record": "records/us/2026/2026-11-27.json"
     },
     {
      "id": "equity_drawdown",

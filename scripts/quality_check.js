@@ -37,6 +37,12 @@ const watch=ev.filter(e=>(e.resolution_conditions.resolved_when_all||[]).length&
 add("content","conditions_present",watch===ev.length,`${watch}/${ev.length} cards have both resolution and worsening conditions`,"all cards");
 const gl=Object.keys((D.aids.glossary)||{}).length;
 add("content","glossary",gl>=8,`${gl} terms explained`,"8 or more terms");
+// values the owners' terms do not let us republish (rights/withhold.json): not in the record shown, the market check, or a card's latest reading
+const WH=JSON.parse(fs.readFileSync(path.join(ROOT,"rights/withhold.json"),"utf8"));
+const whLeak=[...Object.entries((D.latest||{}).components||{}).filter(([k,c])=>WH.components.includes(k)&&c.value!=null).map(([k])=>"record "+k),
+  ...Object.entries((D.aids.market||{}).cards||{}).flatMap(([id,m])=>[...(m.readings||[]),...(m.top?[m.top]:[])].filter(r=>r.steps!=null&&r.value!=null).map(()=>"market "+id)),
+  ...ev.flatMap(e=>((e.numeric_criteria||{}).items||[]).filter(c=>WH.series.includes(c.series)&&/\d[\d,]*\.\d+(?!\d|%)/.test(String(c.latest||"").replace(/\d{4}-\d{2}-\d{2}/g,""))).map(()=>"card "+e.id))];
+add("content","withheld_values",whLeak.length===0,`${whLeak.length} withheld values shown${whLeak.length?": "+whLeak.slice(0,4).join(", "):""}`,"0 (VIX, NFCI, S&P 500, ICE, Nasdaq, Nikkei values stay off the page)");
 // wording: phrases that read as advice, unless negated in the same sentence
 const BAD=[/\b(you should|we recommend|strong buy|buy now|sell now|time to (buy|sell)|price target)\b/i,/(매수하세요|매도하세요|사세요|파세요|사야 합니다|팔아야 합니다|매수 추천|매도 추천|목표가)/];
 const texts=[];const walk=(v)=>{if(typeof v==="string")texts.push(v);else if(v&&typeof v==="object")Object.values(v).forEach(walk)};walk(D.events);walk(D.ko);walk(D.hindsight);walk(D.aids.history||[]);

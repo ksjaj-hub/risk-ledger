@@ -27,7 +27,7 @@
    "checked": "2026-11-28"
   },
   {
-   "text": "Nasdaq Composite closed at 25,466.19 on 2026-11-11, 24,429.88 on 2026-11-18 and 22,617.73 on 2026-11-20 (down 5.28% that day), then 24,129.50 on 2026-11-27 (FRED series NASDAQCOM)",
+   "text": "Nasdaq Composite closed 4.1% below its 2026-11-11 close on 2026-11-18 and 11.2% below on 2026-11-20 (down 5.28% that day); on 2026-11-27 it was 5.2% below (FRED series NASDAQCOM; the index levels are not republished)",
    "url": "https://fred.stlouisfed.org/series/NASDAQCOM",
    "tier": "primary",
    "checked": "2026-11-28"
@@ -109,6 +109,11 @@
    "date": "2026-11-29",
    "status": "open",
    "note": "Markets widened from US only to the euro area and the UK: the ECB and the Bank of England both name AI financing as an exposure of their own banks and funds. Two facts added. Conditions and forecasts unchanged."
+  },
+  {
+   "date": "2026-11-30",
+   "status": "open",
+   "note": "Third-party index values taken off the page by the owner's decision (rights/withhold.json): the Nasdaq fact now gives changes in percent, and the latest readings for the Nasdaq and VIX conditions give steps and percent only. Conditions, facts and forecasts unchanged in substance."
   }
  ],
  "note": "Not investment advice. Forecasts are AFMX's own judgment, scored in public.",
@@ -147,14 +152,14 @@
    {
     "side": "resolved",
     "measure": "Nasdaq Composite closes above 25,466.19 (its close on 2026-11-11) on 20 trading days in a row",
-    "latest": "0 of 20. Closed at 24,129.50 on 2026-11-27: 5.2% below",
+    "latest": "0 of 20. On 2026-11-27 the close was 5.2% below. The level itself is not republished (source terms)",
     "state": "not_met",
     "series": "NASDAQCOM"
    },
    {
     "side": "resolved",
     "measure": "VIX closes below 20 on 20 trading days in a row (this is what 'Moderate or lower' means under rule v3)",
-    "latest": "0 of 20. VIX 26.36 on 2026-11-24",
+    "latest": "0 of 20. VIX above 20 on 2026-11-24 (2 of 3 steps). The value itself is not republished (source terms)",
     "state": "not_met",
     "series": "VIXCLS"
    },

@@ -5,13 +5,15 @@ Reading aid, not part of the ledger, not a forecast and not a recommendation. Th
 fixed in market/config.json before the first run. Only series published by US government bodies are fetched
 here (Energy Information Administration, Federal Reserve Board, Treasury yields); for third-party series the
 check reuses the step already published in the latest AFMX record and fetches nothing new.
-Standard library only. Needs FRED_API_KEY. Writes market/check.json, and only when a reading has changed:
+Government series are read from the agency that publishes them (scripts/gov_sources.py), not through FRED.
+Standard library only. Writes market/check.json, and only when a reading has changed:
 generated_at_utc is the time the values on file were read, so a scheduled run that finds nothing new writes nothing.
 """
 import bisect, datetime as dt, json, sys, pathlib
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from collect import ROOT, fetch_series  # noqa: E402
+from collect import ROOT, WITHHOLD  # noqa: E402
+import gov_sources  # noqa: E402
 
 
 def main():
@@ -24,7 +26,7 @@ def main():
 
     def get(sid):
         if sid not in cache:
-            cache[sid] = fetch_series(sid, start)
+            cache[sid] = [(d, v) for d, v in gov_sources.get(sid) if d >= start]
         return cache[sid]
 
     for cid, c in cfg["cards"].items():
@@ -39,7 +41,7 @@ def main():
                     comp = rec["components"][r["ledger"]]
                     e |= {"steps": comp["level"], "as_of": comp["observation_date"], "shows": comp["level"] >= 2,
                           "record": rec_path.relative_to(ROOT).as_posix()}
-                    if "value" in comp:
+                    if "value" in comp and r["ledger"] not in WITHHOLD:  # rights/withhold.json: step only
                         e["value"] = comp["value"]
                 else:
                     a = get(r["series"][0])
@@ -65,7 +67,7 @@ def main():
     res = {"meta": {"generated_at_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                     "config_version": cfg["version"], "rules": cfg["rules"],
                     "warning": "A reading aid. Whether a price is high says nothing about what it will do next. Not a forecast and not a recommendation.",
-                    "sources": "FRED, Federal Reserve Bank of St. Louis. This product uses the FRED API but is not endorsed or certified by the Federal Reserve Bank of St. Louis."},
+                    "sources": {sid: gov_sources.SOURCES[sid][0] for sid in sorted(cache)}},
            "cards": out}
     path.write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
     return 0

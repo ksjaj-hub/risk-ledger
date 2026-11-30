@@ -8,6 +8,8 @@ Standard library only. Usage:
 import argparse, bisect, csv, datetime as dt, hashlib, io, json, os, pathlib, sys, time, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+# Values the owners' terms do not let us republish. Overrides the rule's publish_value (rule files are append-only).
+WITHHOLD = set(json.loads((ROOT / "rights" / "withhold.json").read_text())["components"])
 API = ("https://api.stlouisfed.org/fred/series/observations"
        "?series_id={sid}&observation_start={start}&file_type=json&api_key={key}")
 
@@ -61,7 +63,7 @@ def evaluate(rule, series):
             raise RuntimeError(f"unknown transform {c['transform']}")
         lvl = level_for(value, c["thresholds"], c["direction"])
         entry = {"observation_date": obs_date, "level": lvl, "label": rule["level_labels"][lvl]}
-        if c["publish_value"]:
+        if c["publish_value"] and c["id"] not in WITHHOLD:
             entry["value"] = value
         else:
             entry["value_withheld"] = "source license does not allow republishing"

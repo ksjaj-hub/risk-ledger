@@ -38,6 +38,9 @@ Rules of writing:
 - `snapshot` holds the numbers as of writing, so an issue does not change when the record moves on.
 - Level words: five market states and three sector steps only. Measures are shown as cells out of 3.
 - "Down more than 20%", not "crash". No buy or sell wording.
+- From 2026-11-30 on, no values of the series in `rights/withhold.json` (VIX, NFCI, S&P 500, the ICE high-yield spread,
+  the Nasdaq Composite, the Nikkei 225): give the cell out of 3, a direction, or a change in percent. Issues already out
+  (No. 1 and No. 2) are left as published.
 - Corrections stay visible in the issue with their date.
 
 ## The email

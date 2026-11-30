@@ -1,6 +1,7 @@
 {
  "version": 1,
  "written_on": "2026-11-27",
+ "changes": ["2026-11-30: same readings and rules. Government series are now read from the publishing agencies instead of through FRED (scripts/gov_sources.py; set against FRED on 250 common days before the switch), and the owner labels say who publishes each one."],
  "note": "Which market prices each open card is set against, and the rule for saying a price 'shows' the risk. Written before the first run and not tuned afterwards. A new reading or rule is a new version.",
  "rules": {
   "high_in_5y": "The latest value is in the top fifth of its own last 1,260 observations (about five years).",
@@ -12,16 +13,16 @@
  "cards": {
   "2026-us-iran-war-oil": {"readings": [
    {"id": "brent", "series": ["DCOILBRENTEU"], "rule": "high_in_5y", "unit": "usd", "en": "Brent crude, spot", "ko": "브렌트유 현물", "owner": "U.S. Energy Information Administration"},
-   {"id": "breakeven_5y", "series": ["T5YIE"], "rule": "high_in_5y", "unit": "pct", "en": "Inflation priced into 5-year Treasuries", "ko": "5년 국채에 반영된 기대 물가", "owner": "Federal Reserve Bank of St. Louis, from Treasury yields"}]},
+   {"id": "breakeven_5y", "series": ["T5YIE"], "rule": "high_in_5y", "unit": "pct", "en": "Inflation priced into 5-year Treasuries", "ko": "5년 국채에 반영된 기대 물가", "owner": "Computed by AFMX from U.S. Treasury nominal and real yields"}]},
   "2026-fed-rate-hikes": {"readings": [
-   {"id": "y2_minus_target", "series": ["DGS2", "DFEDTARU"], "rule": "above_zero", "unit": "pt", "en": "2-year Treasury yield minus the top of the Fed's target range", "ko": "2년 국채 금리에서 연준 목표 범위 상단을 뺀 값", "owner": "Board of Governors of the Federal Reserve System"},
-   {"id": "breakeven_5y", "series": ["T5YIE"], "rule": "high_in_5y", "unit": "pct", "en": "Inflation priced into 5-year Treasuries", "ko": "5년 국채에 반영된 기대 물가", "owner": "Federal Reserve Bank of St. Louis, from Treasury yields"}]},
+   {"id": "y2_minus_target", "series": ["DGS2", "DFEDTARU"], "rule": "above_zero", "unit": "pt", "en": "2-year Treasury yield minus the top of the Fed's target range", "ko": "2년 국채 금리에서 연준 목표 범위 상단을 뺀 값", "owner": "U.S. Treasury (yield) and Federal Reserve Bank of New York (target range)"},
+   {"id": "breakeven_5y", "series": ["T5YIE"], "rule": "high_in_5y", "unit": "pct", "en": "Inflation priced into 5-year Treasuries", "ko": "5년 국채에 반영된 기대 물가", "owner": "Computed by AFMX from U.S. Treasury nominal and real yields"}]},
   "2026-japan-boj-tightening-yen": {"readings": [
    {"id": "usdjpy", "series": ["DEXJPUS"], "rule": "high_in_5y", "unit": "yen", "en": "Yen per dollar", "ko": "달러당 엔화", "owner": "Board of Governors of the Federal Reserve System (H.10)"}]},
   "2026-china-domestic-demand-property": {"readings": [
    {"id": "usdcny", "series": ["DEXCHUS"], "rule": "high_in_5y", "unit": "yuan", "en": "Yuan per dollar", "ko": "달러당 위안화", "owner": "Board of Governors of the Federal Reserve System (H.10)"}]},
   "2027-us-debt-limit": {"readings": [
-   {"id": "bill_1m_minus_3m", "series": ["DGS1MO", "DGS3MO"], "rule": "high_in_5y", "unit": "pt", "en": "1-month Treasury yield minus 3-month", "ko": "1개월 국채 금리에서 3개월 금리를 뺀 값", "owner": "Board of Governors of the Federal Reserve System (H.15)"}]},
+   {"id": "bill_1m_minus_3m", "series": ["DGS1MO", "DGS3MO"], "rule": "high_in_5y", "unit": "pt", "en": "1-month Treasury yield minus 3-month", "ko": "1개월 국채 금리에서 3개월 금리를 뺀 값", "owner": "U.S. Department of the Treasury"}]},
   "2026-us-private-credit-defaults": {"readings": [
    {"id": "credit_stress", "ledger": "credit_stress", "rule": "ledger_step_2", "en": "High-yield bond spread (AFMX record)", "ko": "하이일드 채권 스프레드 (AFMX 기록)"}]},
   "2026-ai-buildout-financing": {"readings": [

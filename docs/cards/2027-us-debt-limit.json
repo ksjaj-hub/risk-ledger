@@ -189,9 +189,9 @@
 "en": "1-month Treasury yield minus 3-month",
 "ko": "1개월 국채 금리에서 3개월 금리를 뺀 값",
 "unit": "pt",
-"value": -0.07,
-"as_of": "2026-11-25",
-"percentile_5y": 40,
+"value": -0.08,
+"as_of": "2026-11-27",
+"percentile_5y": 39,
 "shows": false,
 "rule": "high_in_5y"
 }

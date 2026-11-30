@@ -1,0 +1,9 @@
+{
+ "version": 1,
+ "written_on": "2026-11-30",
+ "decided_by": "owner, 2026-11-30",
+ "why": "The owners' terms do not allow these values to be republished (see rights/README.md, second reading). The rule files are append-only, so their publish_value flags cannot be changed; this list overrides them for every record written from now on, and for what the page and the market check show.",
+ "components": ["equity_volatility", "credit_stress", "financial_conditions", "equity_drawdown"],
+ "series": ["VIXCLS", "BAMLH0A0HYM2", "NFCI", "SP500", "NASDAQCOM", "NIKKEI225"],
+ "already_published": "Records written before 2026-11-30 (records/us/2026/2026-11-26.json, 2026-11-26T1503Z.json, 2026-11-27.json) keep their values: they are timestamped and chained, and the append-only guard forbids changing them. The page no longer shows those values."
+}

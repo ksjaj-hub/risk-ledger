@@ -131,3 +131,31 @@ https://www.bis.org/terms_statistics.htm , https://www.imf.org/en/about/copyrigh
 https://www.boj.or.jp/en/about/copyright.htm , https://www.cao.go.jp/en/notice-e.html ,
 https://www.e-stat.go.jp/en/node/308 , https://www.stats.gov.cn/english/nbs/200701/t20070104_59236.html ,
 https://www.newyorkfed.org/privacy/termsofuse .
+
+## Decision, 2026-11-30
+
+The owner decided two things after the second reading:
+
+1. **The score is a free reference, not part of what is sold.** Membership is built on the event cards, company
+   filings and the alerts drawn from them (`docs/alerts.html` says so). The score keeps its five inputs and rule v3;
+   nothing about how it is computed changed.
+2. **Values of third-party series are no longer shown.** `rights/withhold.json` lists them. `collect.py` writes only
+   the step for those components from now on, whatever the rule's `publish_value` says (rule files are append-only);
+   `build_site.py` leaves the values out of the record the page shows, including older records; `market_check.py`
+   keeps only the step for ledger readings; card readings give steps or percent changes. The three records written
+   before the decision keep their values, because the guard forbids changing them and they are chained.
+
+Still open: whether the score may be shown at all, even free, without the owners' permission (VIX, ICE, S&P,
+Chicago Fed). Showing a step derived from their data is a derived use under the Cboe and ICE terms read above.
+
+## Market check moved off FRED, 2026-11-30
+
+`market_check.py` now reads every government series from the body that publishes it (`scripts/gov_sources.py`):
+Treasury yield curves (nominal and real) from the U.S. Treasury, the target range from the New York Fed's effective
+federal funds rate file, yen and yuan per dollar from the Federal Reserve Board's H.10 pages, and Brent from EIA. The
+5-year breakeven is computed here from the two Treasury curves. Before the switch, a one-off run set all ten series
+against FRED's copy over 250 common days: no value differed. The workflow no longer passes the FRED key to it.
+
+FRED is still the route for the score's inputs in `collect.py` (VIX, ICE high-yield spread, NFCI, S&P 500, and the
+Treasury series it uses). The third-party ones need the owners' answer first (draft inquiries to Cboe and ICE were
+written on 2026-11-30); the government ones can move the same way.
