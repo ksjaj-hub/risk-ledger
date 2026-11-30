@@ -6,6 +6,9 @@
     python scripts/own_run.py screen      first period of each candidate
     python scripts/own_run.py confirm     second period, only for those that passed the screen
     python scripts/own_run.py holdout     2020 on, only for those that passed the confirmation. Runs once.
+    python scripts/own_run.py diagnose | diagnose2   harder looks at the one candidate that passed, after its holdout. They cannot add a pass.
+    python scripts/own_run.py shadow      one reading of the two surviving candidates -> shadow.csv (not continued, see the README)
+    python scripts/own_run.py screen text a later batch (text, stability, filings, addendum, blocked, flows): build_<batch>.json, own result files
 
 The rules are in research/own/preregistration.json and were committed before the first candidate number existed.
 """
