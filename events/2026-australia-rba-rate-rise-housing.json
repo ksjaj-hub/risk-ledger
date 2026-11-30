@@ -1,0 +1,126 @@
+{
+ "schema": 1,
+ "id": "2026-australia-rba-rate-rise-housing",
+ "title": "Australia: Reserve Bank raises its cash rate to 4.85% while house prices fall",
+ "category": "monetary policy",
+ "markets": [
+  "AU"
+ ],
+ "first_recorded": "2026-11-29",
+ "event_started": "2026-11-03",
+ "status": "open",
+ "what_happened": "The Reserve Bank of Australia raised its cash rate target by 0.25 points to 4.85% on 2026-11-03, by six votes to three. It said inflation is broadly based and will stay above 3% for the coming year, while house prices have fallen significantly and unemployment has risen. The target stood at 4.35% after a rise on 2026-05-05.",
+ "how_it_reaches_markets": "Higher rates meet a housing market that is already falling: larger loan payments for households, weaker dwelling investment, and pressure on Australian banks, builders and retailers. Rate differences can move the Australian dollar.",
+ "sourced_facts": [
+  {
+   "text": "Reserve Bank of Australia, media release 2026-30 of 2026-11-03: the Board decided to 'increase the cash rate target by 25 basis points to 4.85 per cent'; six members voted for the increase and 'three members voted to leave the cash rate target unchanged at 4.60 per cent'",
+   "url": "https://www.rba.gov.au/media-releases/2026/mr-26-30.html",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Same release: 'Inflation remains elevated and recent data indicate that it is broadly based'; 'Inflation is now expected to remain above 3 per cent for the coming year' and 'is not expected to reach the top of the 2–3 per cent target range until late 2027'",
+   "url": "https://www.rba.gov.au/media-releases/2026/mr-26-30.html",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Same release: 'housing prices have fallen significantly'; 'falls in housing prices and turnover are expected to weigh on growth in dwelling investment'; 'the unemployment rate has risen'",
+   "url": "https://www.rba.gov.au/media-releases/2026/mr-26-30.html",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Same release: 'Global oil supply disruptions are maintaining upward pressure on global and domestic energy prices and inflation'; 'The Board will continue to do what it considers necessary to bring inflation sustainably back to target'",
+   "url": "https://www.rba.gov.au/media-releases/2026/mr-26-30.html",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Reserve Bank of Australia, media release 2026-12 of 2026-05-05: the Board decided to 'increase the cash rate target by 25 basis points to 4.35 per cent', by eight votes to one. The target has risen a further 0.50 points since then",
+   "url": "https://www.rba.gov.au/media-releases/2026/mr-26-12.html",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  }
+ ],
+ "resolution_conditions": {
+  "written_on": "2026-11-29",
+  "resolved_when_all": [
+   "The Reserve Bank of Australia does not raise the cash rate target at two consecutive scheduled Board meetings"
+  ],
+  "worsened_when_any": [
+   "The Reserve Bank of Australia raises the cash rate target by 0.5 percentage points or more at one meeting",
+   "The cash rate target reaches 5.35% or higher"
+  ]
+ },
+ "relief_headlines_that_do_not_resolve_it": [
+  "One meeting with no change in the cash rate target",
+  "One monthly rise in house prices: the Board expects falling prices and turnover to weigh on dwelling investment"
+ ],
+ "sources": [
+  "https://www.rba.gov.au/media-releases/2026/mr-26-30.html",
+  "https://www.rba.gov.au/media-releases/2026/mr-26-12.html"
+ ],
+ "history": [
+  {
+   "date": "2026-11-29",
+   "status": "open",
+   "note": "Card opened under selection criteria version 2, with numeric_criteria, counter_view and forecast 1 (by 2027-05-31: 50% resolved, 8% worsened)."
+  }
+ ],
+ "note": "Not investment advice. Forecasts are AFMX's own judgment, scored in public.",
+ "unconfirmed_facts": [
+  "Minutes of the meeting of 2 and 3 November 2026 (crude oil and refined products up 20 to 25% since August, lending for new housing down 'quite sharply', household loan payments near their 2024 peak, tighter funding for private credit lenders, unemployment forecast at 5.1% by the end of 2028): our tool returned an extraction of the minutes, not the page text, so these are not used as facts",
+  "Inflation figures: the decision statement gives none",
+  "The size of the fall in house prices: no figure was read at an official source, so no condition uses it",
+  "The date of the next Board meeting: not read"
+ ],
+ "condition_reading_notes": {
+  "written_on": "2026-11-29",
+  "note": "How the conditions above are read.",
+  "notes": [
+   "Meetings are the scheduled meetings of the Monetary Policy Board, read from the Reserve Bank's media releases. House prices are a fact on this card but not a condition, because we have no official figure to count with."
+  ]
+ },
+ "numeric_criteria": {
+  "version": 1,
+  "written_on": "2026-11-29",
+  "note": "How each condition is counted, in numbers, with the latest reading known when this was written. The resolution conditions above remain the test; where the two could be read differently, the original wording decides. 'latest' is a snapshot and is updated with a dated history line.",
+  "items": [
+   {
+    "side": "resolved",
+    "measure": "2 scheduled Board meetings in a row with no increase in the cash rate target",
+    "latest": "0 of 2. Raised to 4.85% on 2026-11-03",
+    "state": "not_met"
+   },
+   {
+    "side": "worsened",
+    "measure": "Cash rate target raised by 0.50 points or more at 1 meeting",
+    "latest": "0. The last rise was 0.25",
+    "state": "not_reached"
+   },
+   {
+    "side": "worsened",
+    "measure": "Cash rate target at 5.35% or higher",
+    "latest": "4.85%",
+    "state": "not_reached"
+   }
+  ]
+ },
+ "counter_view": {
+  "written_on": "2026-11-29",
+  "note": "The strongest reason this card's reading may be wrong. AFMX's own judgment, using the facts listed on the card.",
+  "text": "Three of nine members voted against the rise, unemployment is rising and house prices have already fallen significantly. A Board this divided, with the economy cooling, may be close to its last rise, and falling house prices slow spending, which is what brings inflation down."
+ },
+ "forecasts": [
+  {
+   "n": 1,
+   "written_on": "2026-11-29",
+   "deadline": "2027-05-31",
+   "p_resolved": 0.5,
+   "p_worsened": 0.08,
+   "basis": "The vote was six to three and the Board itself reports falling house prices and rising unemployment, yet it expects inflation above 3% for a year. Two meetings in a row without a rise by the end of May is about even. Worsening needs two more rises or one double step.",
+   "outcome": null
+  }
+ ]
+}

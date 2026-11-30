@@ -1,0 +1,97 @@
+{
+"event": {
+"what_happened": "Brazil's central bank kept its Selic rate at 13.75% on 2026-11-04, after cuts in June, August and September. It said inflation had accelerated to above the upper limit of its target tolerance interval and that inflation expectations had moved further from the target, to 5.2% for 2026 and 4.8% for 2027. In September it had said inflation was back below that limit.",
+"how_it_reaches_markets": "A policy rate near 14% for longer raises debt costs for Brazil's government, companies and households and slows an economy the central bank says is already decelerating; if expectations keep rising the next move could be up. The central bank also names fiscal policy and a weaker currency as inflation risks. Pressure on Brazilian banks, retailers and the real.",
+"sourced_facts": [
+{
+"text": "Banco Central do Brasil, statement of the 282nd Copom meeting, 2026-11-04: 'Copom decided to maintain the Selic rate at 13.75% p.a.'; the seven members listed all voted for the decision",
+"url": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "Same statement: 'headline inflation and the average underlying inflation measures accelerated, placed above the upper limit of the target tolerance interval'",
+"url": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "Same statement: Focus survey expectations for 2026 and 2027 'moved further away from the target', to 5.2% and 4.8%; Copom's own projections are 5.6% for 2026, 4.7% for 2027 and 3.5% for the second quarter of 2028",
+"url": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "Same statement: 'The global environment became more adverse due to the persistence of the armed conflicts in the Middle East'; risks to inflation have 'an upward asymmetry'; 'The Committee continues to monitor how developments of domestic fiscal policy impact monetary policy and financial assets'",
+"url": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "Statement of the 281st meeting, 2026-09-16: Copom lowered the Selic rate to 13.75%; inflation was then 'falling below the upper limit of the tolerance interval', and expectations for 2026 and 2027 were 4.9% and 4.3%",
+"url": "https://www.bcb.gov.br/en/pressdetail/2689/nota",
+"tier": "primary",
+"checked": "2026-11-29"
+}
+],
+"sources": [
+"https://www.bcb.gov.br/en/monetarypolicy/copomstatements",
+"https://www.bcb.gov.br/en/pressdetail/2689/nota"
+],
+"history": [
+{
+"date": "2026-11-29",
+"status": "open",
+"note": "Card opened under selection criteria version 2, with numeric_criteria, counter_view and forecast 1 (by 2027-06-30: 40% resolved, 12% worsened)."
+}
+],
+"unconfirmed_facts": [
+"The level of the inflation target and of its tolerance interval: not stated in the statements we read",
+"The latest monthly inflation figure from the statistics agency IBGE: not read",
+"The cuts of June and August 2026 (to 14.25% and 14.00%): read from the list of statement titles on the central bank's page, not from the statements themselves",
+"The date of the next Copom meeting: not read"
+],
+"condition_reading_notes": {
+"written_on": "2026-11-29",
+"notes": [
+"Decisions are read from the Copom statements on the central bank's own page. A cut or a rise of any size counts, at a scheduled or an unscheduled meeting."
+]
+},
+"numeric_criteria": {
+"version": 1,
+"written_on": "2026-11-29",
+"items": [
+{
+"side": "resolved",
+"measure": "1 Copom meeting that lowers the Selic rate",
+"latest": "0. Held at 13.75% on 2026-11-04 after cuts in June, August and September",
+"state": "not_met"
+},
+{
+"side": "worsened",
+"measure": "1 Copom meeting that raises the Selic rate",
+"latest": "0",
+"state": "not_reached"
+}
+]
+},
+"counter_view": {
+"written_on": "2026-11-29",
+"text": "The central bank calls its rate 'substantially contractionary' and reports a more pronounced slowdown in activity; its projection for the horizon it steers by is 3.5%. A pause after three cuts in the middle of an oil shock may be caution, not the start of new tightening, and a slowing economy pulls inflation down by itself."
+},
+"worsened_when_any": [
+"Copom raises the Selic rate at a meeting"
+]
+},
+"aids": {
+"links": {},
+"exposure": [
+"EWZ"
+],
+"card_factors": [],
+"past_none": {
+"en": "No past case is measured for this card. The measure used here is the US market after a shock, and we have not dated a comparable event at a primary source.",
+"ko": "이 카드에는 과거 사례를 재지 않았습니다. 여기서 쓰는 지표는 충격 뒤의 미국 시장인데, 견줄 만한 사건의 날짜를 1차 출처에서 아직 확인하지 못했습니다."
+}
+}
+}

@@ -11,6 +11,48 @@
    "date": "2026-12-11",
    "en": "US government funding expires",
    "ko": "미국 정부 예산 만료"
+  },
+  {
+   "event": "2026-uk-inflation-bank-rate",
+   "date": "2026-12-16",
+   "en": "UK inflation for November",
+   "ko": "영국 11월 물가 발표"
+  },
+  {
+   "event": "2026-uk-inflation-bank-rate",
+   "date": "2026-12-17",
+   "en": "Bank of England rate decision",
+   "ko": "영국 중앙은행 금리 결정"
+  },
+  {
+   "event": "2026-france-budget-deficit",
+   "date": "2027-02-28",
+   "en": "France: last day for a 2027 budget law on this card",
+   "ko": "프랑스: 이 카드가 정한 2027년 재정법 기한"
+  },
+  {
+   "event": "2026-india-rbi-rate-rise",
+   "date": "2026-12-04",
+   "en": "India: Reserve Bank rate decision",
+   "ko": "인도 중앙은행 금리 결정"
+  },
+  {
+   "event": "2026-canada-boc-rate-rise",
+   "date": "2026-12-09",
+   "en": "Bank of Canada rate announcement",
+   "ko": "캐나다 중앙은행 금리 발표"
+  },
+  {
+   "event": "2026-south-africa-inflation-sarb",
+   "date": "2026-12-15",
+   "en": "South Africa: inflation for November",
+   "ko": "남아공 11월 물가 발표"
+  },
+  {
+   "event": "2026-south-africa-inflation-sarb",
+   "date": "2027-01-28",
+   "en": "South African Reserve Bank rate decision",
+   "ko": "남아공 중앙은행 금리 결정"
   }
  ],
  "exposure": {
@@ -52,7 +94,8 @@
    "USO",
    "BNO",
    "XLE",
-   "JETS"
+   "JETS",
+   "KSA"
   ],
   "2027-us-debt-limit": [
    "TLT",
@@ -78,6 +121,45 @@
    "FXI",
    "MCHI",
    "KWEB"
+  ],
+  "2026-france-budget-deficit": [
+   "EWQ",
+   "EZU",
+   "EUFN",
+   "FXE"
+  ],
+  "2026-uk-inflation-bank-rate": [
+   "EWU",
+   "FXB"
+  ],
+  "2026-korea-bok-rate-rise": [
+   "EWY"
+  ],
+  "2026-india-rbi-rate-rise": [
+   "INDA"
+  ],
+  "2026-canada-boc-rate-rise": [
+   "EWC"
+  ],
+  "2026-australia-rba-rate-rise-housing": [
+   "EWA"
+  ],
+  "2026-indonesia-rupiah-bi-rate": [
+   "EIDO"
+  ],
+  "2026-brazil-copom-inflation-pause": [
+   "EWZ"
+  ],
+  "2026-turkiye-reserves-fund-stress": [
+   "TUR"
+  ],
+  "2026-south-africa-inflation-sarb": [
+   "EZA"
+  ],
+  "2022-russia-ukraine-war-oil-sanctions": [
+   "BNO",
+   "XLE",
+   "VGK"
   ]
  },
  "sector_names": {
@@ -205,6 +287,52 @@
     "consumer_discretionary",
     "technology"
    ]
+  },
+  "2026-france-budget-deficit": {
+   "market_wide": false,
+   "direct": []
+  },
+  "2026-uk-inflation-bank-rate": {
+   "market_wide": false,
+   "direct": []
+  },
+  "2026-korea-bok-rate-rise": {
+   "market_wide": false,
+   "direct": []
+  },
+  "2026-india-rbi-rate-rise": {
+   "market_wide": false,
+   "direct": []
+  },
+  "2026-canada-boc-rate-rise": {
+   "market_wide": false,
+   "direct": []
+  },
+  "2026-australia-rba-rate-rise-housing": {
+   "market_wide": false,
+   "direct": []
+  },
+  "2026-indonesia-rupiah-bi-rate": {
+   "market_wide": false,
+   "direct": []
+  },
+  "2026-brazil-copom-inflation-pause": {
+   "market_wide": false,
+   "direct": []
+  },
+  "2026-turkiye-reserves-fund-stress": {
+   "market_wide": false,
+   "direct": []
+  },
+  "2026-south-africa-inflation-sarb": {
+   "market_wide": false,
+   "direct": []
+  },
+  "2022-russia-ukraine-war-oil-sanctions": {
+   "market_wide": false,
+   "direct": [
+    "energy"
+   ]
   }
  },
  "factor_names": {
@@ -289,6 +417,21 @@
    "date": "2026-11-27",
    "en": "Every card now also shows its conditions counted in numbers, the case against its own reading, similar past events, and a check against market prices.",
    "ko": "모든 카드에 숫자로 센 기준, 틀릴 수 있는 이유, 과거 비슷한 사건, 시장 가격과 맞춰 본 결과를 더했습니다."
+  },
+  {
+   "date": "2026-11-29",
+   "en": "Three cards opened outside the US (France's budget, UK inflation and rates, Korea's rate rise). Selection criteria version 2 accepts any G20 government or central bank. Three older cards now list the other economies their own sources name.",
+   "ko": "미국 밖 카드 세 장을 열었습니다(프랑스 예산, 영국 물가와 금리, 한국 금리 인상). 선정 기준 2판은 G20 회원의 정부와 중앙은행을 모두 받습니다. 기존 카드 세 장에는 출처가 이름을 적은 다른 나라를 닿는 시장으로 더했습니다."
+  },
+  {
+   "date": "2026-11-29",
+   "en": "Every G20 member was read at its central bank or government. Seven more cards opened (India, Canada, Australia, Indonesia, Brazil, Türkiye, South Africa); Korea's card now rests on the full statement. What was read and left without a card is listed in coverage/g20.json.",
+   "ko": "G20 회원을 모두 중앙은행이나 정부 문서로 읽었습니다. 카드 일곱 장을 더 열었고(인도, 캐나다, 호주, 인도네시아, 브라질, 튀르키예, 남아공), 한국 카드는 발표문 전문에 근거하도록 고쳤습니다. 읽고도 카드를 열지 않은 곳은 coverage/g20.json 에 적었습니다."
+  },
+  {
+   "date": "2026-11-29",
+   "en": "A second pass read financial stability reports, growth statistics and budget documents. One more card opened (Russia-Ukraine war and oil sanctions); Türkiye's card now rests on the central bank's own release.",
+   "ko": "두 번째로 금융안정보고서, 성장 통계, 예산 문서를 읽었습니다. 카드 한 장을 더 열었고(러시아·우크라이나 전쟁과 석유 제재), 튀르키예 카드는 이제 중앙은행의 발표문에 근거합니다."
   }
  ],
  "glossary": {
@@ -595,11 +738,11 @@
   "residual": {
    "en": {
     "term": "Residual risk index",
-    "def": "One number for how much unresolved risk is on AFMX's open cards. Each card counts as its reach (how much of the market it touches) times its expected stage (0 resolved, 1 still open, 2 worsened, from AFMX's own odds). It adds up AFMX's judgment. It does not measure the market, and its relation to prices has not been tested."
+    "def": "One number for how much unresolved risk is on AFMX's open cards. Each card counts as its reach (how much of the market it touches) times its expected stage (0 resolved, 1 still open, 2 worsened, from AFMX's own odds). It adds up AFMX's judgment. It does not measure the market, and its relation to prices has not been tested. A second number counts cards that answer the same cause once (the largest of them); which cards share a cause is also AFMX's reading."
    },
    "ko": {
     "term": "남은 리스크 지수",
-    "def": "AFMX의 열린 카드에 풀리지 않은 리스크가 얼마나 쌓여 있는지를 숫자 하나로 나타낸 것입니다. 카드마다 닿는 범위(시장의 얼마만큼에 닿는지)에 기대 단계(해소 0, 그대로 1, 악화 2. AFMX가 적은 확률로 계산)를 곱해 더합니다. AFMX의 판단을 더한 값이고 시장을 잰 값이 아닙니다. 가격과의 관계는 아직 시험하지 않았습니다."
+    "def": "AFMX의 열린 카드에 풀리지 않은 리스크가 얼마나 쌓여 있는지를 숫자 하나로 나타낸 것입니다. 카드마다 닿는 범위(시장의 얼마만큼에 닿는지)에 기대 단계(해소 0, 그대로 1, 악화 2. AFMX가 적은 확률로 계산)를 곱해 더합니다. AFMX의 판단을 더한 값이고 시장을 잰 값이 아닙니다. 가격과의 관계는 아직 시험하지 않았습니다. 둘째 숫자는 같은 원인에 대응하는 카드를 한 번만(가장 큰 카드로) 셉니다. 어느 카드가 같은 원인인지도 AFMX가 읽은 것입니다."
    }
   }
  },
@@ -688,6 +831,50 @@
   "2026-us-excess-capacity-tariffs": {
    "en": "Excess-capacity tariffs",
    "ko": "과잉 설비 관세안"
+  },
+  "2026-france-budget-deficit": {
+   "en": "France budget",
+   "ko": "프랑스 예산"
+  },
+  "2026-uk-inflation-bank-rate": {
+   "en": "UK inflation, rates",
+   "ko": "영국 물가와 금리"
+  },
+  "2026-korea-bok-rate-rise": {
+   "en": "Korea rate rise",
+   "ko": "한국 금리 인상"
+  },
+  "2026-india-rbi-rate-rise": {
+   "en": "India rate rise",
+   "ko": "인도 금리 인상"
+  },
+  "2026-canada-boc-rate-rise": {
+   "en": "Canada rate rise",
+   "ko": "캐나다 금리 인상"
+  },
+  "2026-australia-rba-rate-rise-housing": {
+   "en": "Australia rate rise",
+   "ko": "호주 금리 인상"
+  },
+  "2026-indonesia-rupiah-bi-rate": {
+   "en": "Indonesia rupiah",
+   "ko": "인도네시아 루피아"
+  },
+  "2026-brazil-copom-inflation-pause": {
+   "en": "Brazil rate pause",
+   "ko": "브라질 금리 인하 중단"
+  },
+  "2026-turkiye-reserves-fund-stress": {
+   "en": "Türkiye reserves",
+   "ko": "튀르키예 외환보유액"
+  },
+  "2026-south-africa-inflation-sarb": {
+   "en": "South Africa inflation",
+   "ko": "남아공 물가"
+  },
+  "2022-russia-ukraine-war-oil-sanctions": {
+   "en": "Russia sanctions, peace talks",
+   "ko": "러시아 제재와 평화 회담"
   }
  }
 }

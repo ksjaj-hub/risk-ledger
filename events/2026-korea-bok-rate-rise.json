@@ -1,0 +1,152 @@
+{
+ "schema": 1,
+ "id": "2026-korea-bok-rate-rise",
+ "title": "Korea: Bank of Korea raises its Base Rate to 3.25%",
+ "category": "monetary policy",
+ "markets": [
+  "KR"
+ ],
+ "first_recorded": "2026-11-29",
+ "event_started": "2026-11-26",
+ "status": "open",
+ "what_happened": "The Bank of Korea raised its Base Rate by 0.25 points to 3.25% on 2026-11-26, by five votes to two. It said inflation will stay above target for a considerable time, that household loan growth has accelerated and that expectations of rising house prices around Seoul remain high. It raised its growth forecasts to 3.9% for 2026 and 4.1% for 2027 and said it will decide on the timing of further rises.",
+ "how_it_reaches_markets": "Higher Korean rates raise borrowing costs for indebted households and for companies; pressure on Korean banks, builders and consumer shares; rate differences can move the won and foreign holdings of Korean shares, where chip makers carry the most weight.",
+ "sourced_facts": [
+  {
+   "text": "Bank of Korea, 2026-11-26: 'The Monetary Policy Board of the Bank of Korea decided today to raise the Base Rate by 25 basis points from 3.00% to 3.25%.'",
+   "url": "https://www.bok.or.kr/eng/bbs/E0000634/view.do?depth=400423&depth2=400417&depth3=400423&menuNo=400423&nttId=11067086&oldMenuNo=400423&pageIndex=1&pageUnit=10&programType=newsDataEng&searchCnd=1",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Same statement: 'inflation is projected to remain above the target level for a considerable time', and 'financial stability risks persist'",
+   "url": "https://www.bok.or.kr/eng/bbs/E0000634/view.do?depth=400423&depth2=400417&depth3=400423&menuNo=400423&nttId=11067086&oldMenuNo=400423&pageIndex=1&pageUnit=10&programType=newsDataEng&searchCnd=1",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Same statement: 'Five Monetary Policy Board members supported the decision to raise the Base Rate, while two members, Hwang Kunil and Lee Soohyung, voted against the decision, proposing to keep the Base Rate unchanged at 3.00%'",
+   "url": "https://www.bok.or.kr/eng/bbs/E0000634/view.do?depth=400423&depth2=400417&depth3=400423&menuNo=400423&nttId=11067086&oldMenuNo=400423&pageIndex=1&pageUnit=10&programType=newsDataEng&searchCnd=1",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Same statement: 'Both consumer price inflation and core inflation (excluding food and energy) remained in the upper 2% range (2.8%) in October'; consumer price inflation is projected at 2.7% for 2026 and 2.4% for 2027",
+   "url": "https://www.bok.or.kr/eng/bbs/E0000634/view.do?depth=400423&depth2=400417&depth3=400423&menuNo=400423&nttId=11067086&oldMenuNo=400423&pageIndex=1&pageUnit=10&programType=newsDataEng&searchCnd=1",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Same statement: 'the growth rate is forecast at 3.9% for this year and 4.1% for next year, both significantly higher than the August forecasts of 3.3% and 2.9%'",
+   "url": "https://www.bok.or.kr/eng/bbs/E0000634/view.do?depth=400423&depth2=400417&depth3=400423&menuNo=400423&nttId=11067086&oldMenuNo=400423&pageIndex=1&pageUnit=10&programType=newsDataEng&searchCnd=1",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Same statement: 'Household loan growth accelerated, with increases in both housing-related loans and in other loans', and 'expectations of rising housing prices still remain high' in Seoul and its surrounding areas",
+   "url": "https://www.bok.or.kr/eng/bbs/E0000634/view.do?depth=400423&depth2=400417&depth3=400423&menuNo=400423&nttId=11067086&oldMenuNo=400423&pageIndex=1&pageUnit=10&programType=newsDataEng&searchCnd=1",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Same statement: 'Stock prices underwent a sizable correction as concerns over a slowdown in global AI investment increased'; despite 'outflows of foreign stock investment funds, the Korean won to US dollar exchange rate remained broadly stable'",
+   "url": "https://www.bok.or.kr/eng/bbs/E0000634/view.do?depth=400423&depth2=400417&depth3=400423&menuNo=400423&nttId=11067086&oldMenuNo=400423&pageIndex=1&pageUnit=10&programType=newsDataEng&searchCnd=1",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Same statement: 'the Board will decide on matters such as the timing of further increases in the Base Rate'. The Governor's remarks refer to 'the two rate hikes' already made before this one",
+   "url": "https://www.bok.or.kr/eng/bbs/E0000634/view.do?depth=400423&depth2=400417&depth3=400423&menuNo=400423&nttId=11067086&oldMenuNo=400423&pageIndex=1&pageUnit=10&programType=newsDataEng&searchCnd=1",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "The Bank of Korea's home page lists the decision of 2026-11-26 as its latest monetary policy decision (read 2026-11-29)",
+   "url": "https://www.bok.or.kr/eng/main/main.do",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  }
+ ],
+ "resolution_conditions": {
+  "written_on": "2026-11-29",
+  "resolved_when_all": [
+   "The Bank of Korea does not raise the Base Rate at two consecutive scheduled monetary policy meetings"
+  ],
+  "worsened_when_any": [
+   "The Bank of Korea raises the Base Rate by 0.5 percentage points or more at one meeting",
+   "The Base Rate reaches 3.75% or higher"
+  ]
+ },
+ "relief_headlines_that_do_not_resolve_it": [
+  "One meeting with no change in the Base Rate",
+  "Strong export or growth figures: they do not lower borrowing costs"
+ ],
+ "sources": [
+  "https://www.bok.or.kr/eng/bbs/E0000634/view.do?depth=400423&depth2=400417&depth3=400423&menuNo=400423&nttId=11067086&oldMenuNo=400423&pageIndex=1&pageUnit=10&programType=newsDataEng&searchCnd=1",
+  "https://www.bok.or.kr/eng/main/main.do"
+ ],
+ "history": [
+  {
+   "date": "2026-11-29",
+   "status": "open",
+   "note": "Card opened under selection criteria version 2 (door (a) widened to G20 members), with numeric_criteria, counter_view and forecast 1 (by 2027-05-31: 45% resolved, 12% worsened)."
+  },
+  {
+   "date": "2026-11-29",
+   "status": "open",
+   "note": "Statement read in full at the Bank of Korea: vote, October inflation, forecasts, household loans, housing and the won moved from unconfirmed to facts. Conditions and forecast unchanged."
+  }
+ ],
+ "note": "Not investment advice. Forecasts are AFMX's own judgment, scored in public.",
+ "unconfirmed_facts": [
+  "Dates of the next meetings and of the two earlier rises in 2026: not read"
+ ],
+ "condition_reading_notes": {
+  "written_on": "2026-11-29",
+  "note": "How the conditions above are read.",
+  "notes": [
+   "Meetings are the Monetary Policy Board's scheduled monetary policy decision meetings, read from the Bank of Korea's own press releases. The conditions stay as first written, on the Base Rate only: the statement, since read in full, gives no figure for household loans or house prices to count with."
+  ]
+ },
+ "numeric_criteria": {
+  "version": 1,
+  "written_on": "2026-11-29",
+  "note": "How each condition is counted, in numbers, with the latest reading known when this was written. The resolution conditions above remain the test; where the two could be read differently, the original wording decides. 'latest' is a snapshot and is updated with a dated history line.",
+  "items": [
+   {
+    "side": "resolved",
+    "measure": "2 scheduled monetary policy meetings in a row with no increase in the Base Rate",
+    "latest": "0 of 2. Raised to 3.25% on 2026-11-26",
+    "state": "not_met"
+   },
+   {
+    "side": "worsened",
+    "measure": "Base Rate raised by 0.50 points or more at 1 meeting",
+    "latest": "0. The last rise was 0.25",
+    "state": "not_reached"
+   },
+   {
+    "side": "worsened",
+    "measure": "Base Rate at 3.75% or higher",
+    "latest": "3.25%",
+    "state": "not_reached"
+   }
+  ]
+ },
+ "counter_view": {
+  "written_on": "2026-11-29",
+  "note": "The strongest reason this card's reading may be wrong. AFMX's own judgment, using the facts listed on the card.",
+  "text": "A central bank that raises rates because growth is strong is not the same as one forced to by a crisis. The step was the smallest one and two members voted against it. With growth forecast near 4% on chip exports, earnings may matter more to Korean shares than a quarter point of interest."
+ },
+ "forecasts": [
+  {
+   "n": 1,
+   "written_on": "2026-11-29",
+   "deadline": "2027-05-31",
+   "p_resolved": 0.45,
+   "p_worsened": 0.12,
+   "basis": "Two meetings in a row without a rise by the end of May is close to even: the Bank says inflation stays above target for a considerable time, but it moved by the smallest step. Worsening needs two more rises or one double step.",
+   "outcome": null
+  }
+ ]
+}

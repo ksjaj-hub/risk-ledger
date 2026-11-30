@@ -1,0 +1,138 @@
+{
+ "schema": 1,
+ "id": "2026-india-rbi-rate-rise",
+ "title": "India: Reserve Bank raises its repo rate to 5.50% and moves to 'calibrated tightening'",
+ "category": "monetary policy",
+ "markets": [
+  "IN"
+ ],
+ "first_recorded": "2026-11-29",
+ "event_started": "2026-10-07",
+ "status": "open",
+ "what_happened": "The Reserve Bank of India's Monetary Policy Committee voted unanimously on 2026-10-07 to raise the policy repo rate by 0.25 points to 5.50% and moved its stance to 'calibrated tightening'. Consumer price inflation rose to 4.8% in August and is projected at 5.2% for fiscal 2026-27. The Bank said rate cuts are off the table in the near term. The next meeting is on 2026-12-02 to 04.",
+ "how_it_reaches_markets": "Higher Indian rates raise borrowing costs for households and companies and weigh on rate-sensitive shares such as banks, property and autos. Costlier crude oil feeds Indian inflation, which is what the Bank says it is responding to; rate and inflation differences can move the rupee and foreign holdings of Indian shares.",
+ "sourced_facts": [
+  {
+   "text": "Reserve Bank of India, Monetary Policy Committee resolution of 2026-10-07: the Committee 'voted unanimously to increase the policy repo rate ... by 25 bps to 5.50 per cent'; the standing deposit facility rate is 5.25% and the marginal standing facility rate 5.75%",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63742",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Same resolution: the stance changed to 'calibrated tightening'; 'Two members - Dr. Nagesh Kumar and Prof. Ram Singh - were of the view that the stance be retained at neutral'",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63742",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Same resolution: 'CPI inflation increased to 4.8 per cent in August 2026 from 4.5 per cent in July'; core inflation rose to 4.2%; 'CPI inflation is projected to be 5.2 per cent for 2026-27'",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63742",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Same resolution: real GDP growth for 2026-27 is projected at 7.1%; 'rate cuts are off the table in the near term'; it cites 'sharp volatility in crude oil prices' and 'global bond yields at record high levels'",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63742",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Same resolution: 'The next meeting of the MPC is scheduled for December 2 to 4, 2026'",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63742",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Governor's Statement, 2026-10-07: 'As on October 2, 2026, India’s forex reserves stood at US$ 734.6 billion'; foreign portfolio investment 'recorded net outflows of US$ 10.3 billion'; the Indian crude basket 'increased to average US$ 90.2 per barrel in August and US $116.1 per barrel in September'; banks' gross non-performing asset ratio was 1.67% in June 2026",
+   "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63744",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Minutes of the meeting, published 2026-10-21, one member's statement: 'The balance of payments shows some vulnerabilities, particularly given the tight global financial environment'",
+   "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63839",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  }
+ ],
+ "resolution_conditions": {
+  "written_on": "2026-11-29",
+  "resolved_when_all": [
+   "The Reserve Bank of India does not raise the policy repo rate at two consecutive scheduled Monetary Policy Committee meetings"
+  ],
+  "worsened_when_any": [
+   "The Reserve Bank of India raises the policy repo rate by 0.5 percentage points or more at one meeting",
+   "The policy repo rate reaches 6.00% or higher"
+  ]
+ },
+ "relief_headlines_that_do_not_resolve_it": [
+  "One meeting with no change in the repo rate",
+  "One lower monthly inflation reading: the Bank projects 5.2% for the year"
+ ],
+ "sources": [
+  "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63742",
+  "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63744",
+  "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63839"
+ ],
+ "history": [
+  {
+   "date": "2026-11-29",
+   "status": "open",
+   "note": "Card opened under selection criteria version 2, with numeric_criteria, counter_view and forecast 1 (by 2027-04-30: 40% resolved, 12% worsened)."
+  }
+ ],
+ "note": "Not investment advice. Forecasts are AFMX's own judgment, scored in public.",
+ "unconfirmed_facts": [
+  "The rupee's exchange rate: no level was read. The period that the US$ 10.3 billion of portfolio outflows covers was not captured from the Governor's statement",
+  "The Reserve Bank's inflation target and tolerance band: not stated in the resolution we read",
+  "Dates of meetings after December 2026: not read"
+ ],
+ "condition_reading_notes": {
+  "written_on": "2026-11-29",
+  "note": "How the conditions above are read.",
+  "notes": [
+   "Meetings are the scheduled meetings of the Monetary Policy Committee, read from the Reserve Bank's own press releases. Conditions use only the repo rate: we have no rupee level, and one reserve figure, to count with."
+  ]
+ },
+ "numeric_criteria": {
+  "version": 1,
+  "written_on": "2026-11-29",
+  "note": "How each condition is counted, in numbers, with the latest reading known when this was written. The resolution conditions above remain the test; where the two could be read differently, the original wording decides. 'latest' is a snapshot and is updated with a dated history line.",
+  "items": [
+   {
+    "side": "resolved",
+    "measure": "2 scheduled Monetary Policy Committee meetings in a row with no increase in the repo rate",
+    "latest": "0 of 2. Raised to 5.50% on 2026-10-07; next meeting 2026-12-02 to 04",
+    "state": "not_met"
+   },
+   {
+    "side": "worsened",
+    "measure": "Repo rate raised by 0.50 points or more at 1 meeting",
+    "latest": "0. The last rise was 0.25",
+    "state": "not_reached"
+   },
+   {
+    "side": "worsened",
+    "measure": "Repo rate at 6.00% or higher",
+    "latest": "5.50%",
+    "state": "not_reached"
+   }
+  ]
+ },
+ "counter_view": {
+  "written_on": "2026-11-29",
+  "note": "The strongest reason this card's reading may be wrong. AFMX's own judgment, using the facts listed on the card.",
+  "text": "Growth is projected at 7.1%, and two members wanted to keep the stance neutral. A quarter point with growth that strong is a small step, and the resolution itself expects trade agreements to lift exports. The rise answers an energy shock; if crude falls, the case for more rises weakens quickly."
+ },
+ "forecasts": [
+  {
+   "n": 1,
+   "written_on": "2026-11-29",
+   "deadline": "2027-04-30",
+   "p_resolved": 0.4,
+   "p_worsened": 0.12,
+   "basis": "The stance is 'calibrated tightening' and the Bank says cuts are off the table, so at least one more rise is plausible; two meetings in a row without one by the end of April is somewhat less than even. Worsening needs two more rises or one double step in the meetings before the deadline.",
+   "outcome": null
+  }
+ ]
+}

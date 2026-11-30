@@ -1,0 +1,119 @@
+{
+"event": {
+"what_happened": "The Bank of England raised Bank Rate by 0.25 points to 4% on 2026-11-04 by 8 votes to 1 and said inflation is expected to rise to around 5% by the middle of 2027 as energy prices rise. Consumer prices rose 3.6% in the year to October. The Bank's stability report of 2026-11-26 says a typical borrower who refinances will pay around 100 pounds more a month, twice what it projected in July.",
+"how_it_reaches_markets": "Higher UK rates and gilt yields raise mortgage and company borrowing costs; pressure on UK banks, housebuilders and consumer shares; sharp moves in sterling and gilts can spill into other government bond markets.",
+"sourced_facts": [
+{
+"text": "Bank of England, meeting ending 2026-11-04: the committee 'voted by a majority of 8–1 to increase Bank Rate by 0.25 percentage points, to 4%'; one member voted for 4.25%. 'Monetary policy is not on a pre-set path'",
+"url": "https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy-summary-and-minutes/2026/monetary-policy-summary-and-minutes-november-2026.pdf",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "Same minutes: inflation 'is now expected to rise to around 5% by the middle of next year'; staff project around 4½% in 2027 Q1 and around 5% in 2027 Q2. Brent and UK gas averaged $108 a barrel and 216 pence a therm, '38% and 81% higher' than at the July report",
+"url": "https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy-summary-and-minutes/2026/monetary-policy-summary-and-minutes-november-2026.pdf",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "Office for National Statistics, 2026-11-18: 'The Consumer Prices Index (CPI) rose by 3.6% in the 12 months to October 2026, up from 3.5% the previous month'; core CPI rose 2.8%; motor fuel prices rose 33.2%",
+"url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/october2026",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "Bank of England Financial Stability Report, 2026-11-26: the median monthly repayment rise for a typical borrower refinancing over three years is 'around £100, around twice the increase projected at the time of the July FSR'; two-year fixed mortgage rates are 5.39% at 75% loan to value",
+"url": "https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "Same report: 'The UK 10-year gilt has increased by 40 basis points since the July FSR'; 'UK gilt and gilt repo markets have remained orderly'; 'these developments heighten the risk that multiple vulnerabilities crystallise simultaneously'",
+"url": "https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026",
+"tier": "primary",
+"checked": "2026-11-29"
+}
+],
+"sources": [
+"https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy-summary-and-minutes/2026/monetary-policy-summary-and-minutes-november-2026.pdf",
+"https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/october2026",
+"https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026"
+],
+"history": [
+{
+"date": "2026-11-29",
+"status": "open",
+"note": "Card opened with numeric_criteria, counter_view and forecast 1 (by 2027-06-30: 2% resolved, 40% worsened). Opened late: the rate decision is from 2026-11-04."
+}
+],
+"unconfirmed_facts": [
+"Gilt yield levels and the sterling exchange rate: the documents read give changes, not levels",
+"Number of mortgages due to refinance (about 7 million by end-2029): seen only in a summary of the report, not in the text we read"
+],
+"condition_reading_notes": {
+"written_on": "2026-11-29",
+"notes": [
+"CPI is the 12-month rate in the Office for National Statistics monthly bulletin, as first published. The next one is due 2026-12-16.",
+"Meetings are the Monetary Policy Committee's scheduled ones; the next ends 2026-12-16 and is published 2026-12-17.",
+"Gilt purchases count only if the Bank's own announcement gives market functioning or financial stability as the reason."
+]
+},
+"numeric_criteria": {
+"version": 1,
+"written_on": "2026-11-29",
+"items": [
+{
+"side": "resolved",
+"measure": "UK CPI 12-month rate lower than the month before, 3 monthly bulletins in a row",
+"latest": "0 of 3. 3.6% in October, up from 3.5% in September",
+"state": "not_met"
+},
+{
+"side": "resolved",
+"measure": "2 scheduled Monetary Policy Committee meetings in a row with no increase in Bank Rate",
+"latest": "0 of 2. Raised to 4% on 2026-11-04",
+"state": "not_met"
+},
+{
+"side": "worsened",
+"measure": "UK CPI 12-month rate at 5.0% or higher in any monthly bulletin",
+"latest": "3.6% in October. The Bank expects around 5% by mid-2027",
+"state": "not_reached"
+},
+{
+"side": "worsened",
+"measure": "Bank Rate raised by 0.50 points or more at 1 meeting",
+"latest": "0. The last rise was 0.25; 1 of 9 members voted for 0.50",
+"state": "not_reached"
+},
+{
+"side": "worsened",
+"measure": "1 Bank of England announcement of gilt purchases for market functioning or financial stability",
+"latest": "0. The Bank says gilt markets are orderly",
+"state": "not_reached"
+}
+]
+},
+"counter_view": {
+"written_on": "2026-11-29",
+"text": "Core inflation is 2.8% and the rise is mostly energy, which fades if oil keeps falling; Brent was $92 in the Bank's November report against $108 in its rate minutes. UK household debt is well below its average since 2000 and banks are well capitalized. The UK market is small for a US investor."
+},
+"worsened_when_any": [
+"UK CPI annual inflation reaches 5.0% or more",
+"The Bank of England raises Bank Rate by 0.5 percentage points or more at one meeting",
+"The Bank of England announces purchases of gilts to restore market functioning"
+]
+},
+"aids": {
+"links": {},
+"exposure": [
+"EWU",
+"FXB"
+],
+"card_factors": [],
+"past_none": {
+"en": "No past case is measured for this card. The measure used here is the US market after a shock, and we have not dated a comparable event at a primary source.",
+"ko": "이 카드에는 과거 사례를 재지 않았습니다. 여기서 쓰는 지표는 충격 뒤의 미국 시장인데, 견줄 만한 사건의 날짜를 1차 출처에서 아직 확인하지 못했습니다."
+}
+}
+}

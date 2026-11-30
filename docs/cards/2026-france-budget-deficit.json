@@ -1,0 +1,135 @@
+{
+"event": {
+"what_happened": "France's fiscal council said on 2026-09-25 that the 2026 deficit would be 5.4% of GDP, against 5.0% in the budget law, and that reaching 3% by 2029 is very unlikely. On 2026-11-04 the National Assembly rejected the revenue part of the 2027 budget bill, so the bill counts as rejected at first reading. The Bank of England reports that the gap between French and German 10-year yields about doubled between early September and October.",
+"how_it_reaches_markets": "Higher French government yields raise funding costs for French banks and companies and can spread to other euro area government bonds; a government that falls over the budget delays any deficit cut; pressure on euro area bank shares and the euro.",
+"sourced_facts": [
+{
+"text": "High Council of Public Finances, opinion of 2026-09-25 on the 2027 budget bills: the government expects a 2026 deficit of 5.4% of GDP 'contre 5,0 % en LFI'; at 5% of GDP in 2027 the deficit 'resterait voisin du niveau où il se situait déjà en 2025'",
+"url": "https://www.hcfp.fr/sites/default/files/2026-10/Avis%20HCFP%202026-5%20-%20PLF-PLFSS%202027.pdf",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "Same opinion: interest costs for all of general government rise by 12 billion euros to 91 billion in 2027; debt rises by more than 3.5 points of GDP in 2026 and nearly 2.5 points in 2027, approaching 122%",
+"url": "https://www.hcfp.fr/sites/default/files/2026-10/Avis%20HCFP%202026-5%20-%20PLF-PLFSS%202027.pdf",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "Same opinion: the 2027 growth assumption of 1.0% 'apparaît comme optimiste', and the return of the deficit below 3% in 2029 is 'très peu vraisemblable' without very favorable conditions",
+"url": "https://www.hcfp.fr/sites/default/files/2026-10/Avis%20HCFP%202026-5%20-%20PLF-PLFSS%202027.pdf",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "2026-11-04: the National Assembly rejected the first part (revenue) of the 2027 budget bill; the bill is 'considéré comme rejeté en première lecture'",
+"url": "https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/rejet-en-premiere-lecture-du-projet-de-loi-de-finances-pour-2027",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "Bank of England Financial Stability Report, 2026-11-26: the spread between French and German 10-year government bonds 'widened from around 86 basis points in early September to around 174 basis points in October'; spillover to UK gilts was limited",
+"url": "https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "ECB press release on its Financial Stability Review, 2026-11-18: 'Fiscal imbalances in major advanced economies could lead to global repricing of sovereign risk'; markets 'have continued to function in an orderly manner'. The release names no country",
+"url": "https://www.bde.es/f/webbe/GAP/Secciones/SalaPrensa/ComunicadosBCE/NotasInformativasBCE/26/presbce2026-151en.pdf",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "Eurostat flash estimate, 2026-11-13: French GDP fell 0.1% in the third quarter of 2026 from the previous quarter and was 0.1% lower than a year earlier, the only fall among the large euro area economies; the euro area grew 0.4% on the quarter",
+"url": "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/2-13112026-ap",
+"tier": "primary",
+"checked": "2026-11-29"
+}
+],
+"sources": [
+"https://www.hcfp.fr/sites/default/files/2026-10/Avis%20HCFP%202026-5%20-%20PLF-PLFSS%202027.pdf",
+"https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/rejet-en-premiere-lecture-du-projet-de-loi-de-finances-pour-2027",
+"https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026",
+"https://www.bde.es/f/webbe/GAP/Secciones/SalaPrensa/ComunicadosBCE/NotasInformativasBCE/26/presbce2026-151en.pdf",
+"https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/2-13112026-ap"
+],
+"history": [
+{
+"date": "2026-11-29",
+"status": "open",
+"note": "Card opened with numeric_criteria, counter_view and forecast 1 (by 2027-03-31: 40% resolved, 30% worsened). Opened late: the opinion is from 2026-09-25 and the vote from 2026-11-04."
+},
+{
+"date": "2026-11-29",
+"status": "open",
+"note": "One fact added: third-quarter GDP from Eurostat's flash estimate of 2026-11-13. Conditions and forecast unchanged."
+}
+],
+"unconfirmed_facts": [
+"French 10-year yield near 5% in early October 2026: press reports only; no yield level was read at an official source",
+"Budget calendar (Senate vote on 2026-12-09, the 70-day limit ending 2026-12-17): from the Senate's channel Public Sénat, not read in an official document",
+"The spread after October 2026: the Bank of England figure is the only reading we have. The ECB's monthly long-term rate statistics exist but could not be opened with our tools, so no condition uses the spread",
+"The 91 billion euro level of interest costs in 2027: a second reading of the opinion found the 12 billion rise word for word but the level only in a tool's summary"
+],
+"condition_reading_notes": {
+"written_on": "2026-11-29",
+"notes": [
+"'Promulgated' means published in the Journal officiel (legifrance.gouv.fr). A special law (loi spéciale) is not a finance law for this purpose.",
+"The deficit target is the general government balance for 2027 in the law's opening article (article liminaire); if the law has none, the figure in the fiscal council's opinion on the final text.",
+"'Falls' means a censure motion is adopted or a confidence vote is lost, as recorded by the National Assembly."
+]
+},
+"numeric_criteria": {
+"version": 1,
+"written_on": "2026-11-29",
+"items": [
+{
+"side": "resolved",
+"measure": "1 finance law for 2027 published in the Journal officiel",
+"latest": "0 of 1. Rejected at first reading in the Assembly on 2026-11-04; the Senate is examining it",
+"state": "not_met"
+},
+{
+"side": "resolved",
+"measure": "2027 general government deficit target in that law at or below 5.0% of GDP",
+"latest": "No law yet. The bill as tabled aims at about 5%; 2026 is expected at 5.4%",
+"state": "not_met"
+},
+{
+"side": "worsened",
+"measure": "1 censure motion adopted or 1 confidence vote lost in the National Assembly, from 2026-11-29",
+"latest": "0",
+"state": "not_reached"
+},
+{
+"side": "worsened",
+"measure": "No finance law for 2027 in the Journal officiel on 2027-02-28",
+"latest": "Not due yet",
+"state": "not_reached"
+}
+]
+},
+"counter_view": {
+"written_on": "2026-11-29",
+"text": "France began 2025 and 2026 without a budget too and markets stayed orderly, as the ECB and the Bank of England both say they are now. French debt is long-dated, so higher yields reach the budget slowly. For a US investor this may never be more than a local bond story."
+},
+"worsened_when_any": [
+"The French government falls on a vote in the National Assembly",
+"No finance law for 2027 has been promulgated by 2027-02-28"
+]
+},
+"aids": {
+"links": {},
+"exposure": [
+"EWQ",
+"EZU",
+"EUFN",
+"FXE"
+],
+"card_factors": [],
+"past_none": {
+"en": "No past case is measured for this card. The measure used here is the US market after a shock, and we have not dated a comparable event at a primary source.",
+"ko": "이 카드에는 과거 사례를 재지 않았습니다. 여기서 쓰는 지표는 충격 뒤의 미국 시장인데, 견줄 만한 사건의 날짜를 1차 출처에서 아직 확인하지 못했습니다."
+}
+}
+}

@@ -183,7 +183,7 @@
 "residual": {
 "en": {
 "term": "Residual risk index",
-"def": "One number for how much unresolved risk is on AFMX's open cards. Each card counts as its reach (how much of the market it touches) times its expected stage (0 resolved, 1 still open, 2 worsened, from AFMX's own odds). It adds up AFMX's judgment. It does not measure the market, and its relation to prices has not been tested."
+"def": "One number for how much unresolved risk is on AFMX's open cards. Each card counts as its reach (how much of the market it touches) times its expected stage (0 resolved, 1 still open, 2 worsened, from AFMX's own odds). It adds up AFMX's judgment. It does not measure the market, and its relation to prices has not been tested. A second number counts cards that answer the same cause once (the largest of them); which cards share a cause is also AFMX's reading."
 }
 }
 },
@@ -219,6 +219,18 @@
 {
 "date": "2026-11-27",
 "en": "Every card now also shows its conditions counted in numbers, the case against its own reading, similar past events, and a check against market prices."
+},
+{
+"date": "2026-11-29",
+"en": "Three cards opened outside the US (France's budget, UK inflation and rates, Korea's rate rise). Selection criteria version 2 accepts any G20 government or central bank. Three older cards now list the other economies their own sources name."
+},
+{
+"date": "2026-11-29",
+"en": "Every G20 member was read at its central bank or government. Seven more cards opened (India, Canada, Australia, Indonesia, Brazil, Türkiye, South Africa); Korea's card now rests on the full statement. What was read and left without a card is listed in coverage/g20.json."
+},
+{
+"date": "2026-11-29",
+"en": "A second pass read financial stability reports, growth statistics and budget documents. One more card opened (Russia-Ukraine war and oil sanctions); Türkiye's card now rests on the central bank's own release."
 }
 ]
 }

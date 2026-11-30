@@ -76,8 +76,8 @@ def page(crit, rows, stats):
     title_ko = lambda r: ko.get(r["id"], {}).get("title", r["title"])
     v, n = stats["by_verdict"], stats["cards"]
     b = [two("Why these cards", "왜 이 카드들인가", "h1"),
-         two("What gets a risk onto an AFMX card, what closes a card, and how the cards we already have measure up. Several cards fall short, and the page says which and why. Beta: these criteria are version 1.",
-             "어떤 리스크가 AFMX 카드가 되는지, 카드는 언제 닫히는지, 지금 있는 카드는 이 기준에 얼마나 맞는지 적습니다. 기준에 못 미치는 카드도 여럿 있고, 어느 카드가 왜 그런지 그대로 적었습니다. 지금은 베타이고 이 기준은 1판입니다.", cls="lead"),
+         two("What gets a risk onto an AFMX card, what closes a card, and how the cards we already have measure up. Several cards fall short, and the page says which and why. Beta: these criteria are version 2.",
+             "어떤 리스크가 AFMX 카드가 되는지, 카드는 언제 닫히는지, 지금 있는 카드는 이 기준에 얼마나 맞는지 적습니다. 기준에 못 미치는 카드도 여럿 있고, 어느 카드가 왜 그런지 그대로 적었습니다. 지금은 베타이고 이 기준은 2판입니다.", cls="lead"),
          two(f'Of {n} cards: {v["met"]} meet every criterion, {v["partly"]} meet them partly, {v["not_met"]} does not.',
              f'카드 {n}장 가운데 {v["met"]}장은 모든 기준을 충족하고, {v["partly"]}장은 일부만 충족하며, {v["not_met"]}장은 미달입니다.', cls="big"),
          two("1. What opens a card", "1. 카드를 여는 기준", "h2"),

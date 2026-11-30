@@ -1,0 +1,100 @@
+{
+"event": {
+"what_happened": "South Africa's central bank kept its repo rate at 7.25% on 2026-11-19, but three of the seven committee members voted for a rise. Inflation was 5.2% in October against a 3% target with a tolerance of 1 point, and the bank expects readings above 5% into early 2027, with fuel inflation near 40%. It said it will not hesitate to raise rates if needed.",
+"how_it_reaches_markets": "A rate rise would lift borrowing costs for South African households, companies and the government. The bank also points to a stronger dollar and higher global rates, which weaken the rand and make imported fuel dearer. Pressure on South African banks, retailers and the rand.",
+"sourced_facts": [
+{
+"text": "South African Reserve Bank, statement of the Monetary Policy Committee, November 2026: the committee kept the policy rate at 7.25%; 'Four members preferred no change, while three favoured an increase of 25 basis points'",
+"url": "https://www.resbank.co.za/en/home/publications/publication-detail-pages/statements/monetary-policy-statements/2026/november",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "Same page: current inflation rate 5.2% (October 2026); inflation target 3% with a tolerance band of plus or minus 1; 'High inflation prints, over 5%, are expected to persist into early next year'; 'Fuel inflation is around 40% currently'",
+"url": "https://www.resbank.co.za/en/home/publications/publication-detail-pages/statements/monetary-policy-statements/2026/november",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "Same statement: 'We assess inflation risks to the upside'; 'We are mindful of risks, and will not hesitate to raise rates if needed'; one scenario 'had oil peaking at $130 a barrel' and the policy rate 'moving higher by around two hikes'",
+"url": "https://www.resbank.co.za/en/home/publications/publication-detail-pages/statements/monetary-policy-statements/2026/november",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "Same statement: 'Global interest rates seem to be re-setting higher, with many currencies depreciating against a stronger dollar'; 'The rand is also less appreciated, which affects import prices'",
+"url": "https://www.resbank.co.za/en/home/publications/publication-detail-pages/statements/monetary-policy-statements/2026/november",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "Same statement: 'South Africa's fiscal position has improved, but global dynamics are challenging'; growth is seen 'picking up to about 2% annually' from just over 1%; the next statement is due on 2027-01-28 and the next inflation figure on 2026-12-15",
+"url": "https://www.resbank.co.za/en/home/publications/publication-detail-pages/statements/monetary-policy-statements/2026/november",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "South African Reserve Bank, forecast report for the MPC meeting of 2026-11-19: headline inflation is forecast to average 4.3% in 2026, 4.0% in 2027 and 3.2% in 2028; the model's policy rate path ends 2026 at 7.15% and 2027 at 6.39%; Brent is assumed at $90.6 a barrel in 2026 and $80.0 in 2027",
+"url": "https://www.resbank.co.za/content/dam/sarb/publications/statements/monetary-policy-statements/2026/november/forecast.pdf",
+"tier": "primary",
+"checked": "2026-11-29"
+}
+],
+"sources": [
+"https://www.resbank.co.za/en/home/publications/publication-detail-pages/statements/monetary-policy-statements/2026/november",
+"https://www.resbank.co.za/content/dam/sarb/publications/statements/monetary-policy-statements/2026/november/forecast.pdf"
+],
+"history": [
+{
+"date": "2026-11-29",
+"status": "open",
+"note": "Card opened under selection criteria version 2, with numeric_criteria, counter_view and forecast 1 (by 2027-05-31: 5% resolved, 30% worsened)."
+}
+],
+"unconfirmed_facts": [
+"Monthly inflation after October 2026: the next figure is due on 2026-12-15"
+],
+"condition_reading_notes": {
+"written_on": "2026-11-29",
+"notes": [
+"The inflation figure is the 'Current Inflation Rate' the Reserve Bank shows on its Monetary Policy Committee statement page (5.2% for October 2026 when this was written). 4.0% is the 3% target plus the 1-point tolerance."
+]
+},
+"numeric_criteria": {
+"version": 1,
+"written_on": "2026-11-29",
+"items": [
+{
+"side": "resolved",
+"measure": "Current inflation rate at or below 4.0% on the Reserve Bank's statement page",
+"latest": "5.2% for October 2026",
+"state": "not_met"
+},
+{
+"side": "worsened",
+"measure": "1 meeting that raises the policy rate",
+"latest": "0. Held at 7.25% on 2026-11-19 by 4 votes to 3",
+"state": "not_reached"
+}
+]
+},
+"counter_view": {
+"written_on": "2026-11-29",
+"text": "The bank's own model 'continues to show lower rates next year', the fiscal position has improved, and oil had eased in the weeks before the meeting. Fuel inflation of 40% falls out of the annual rate a year later if prices only stop rising. The majority chose to wait."
+},
+"worsened_when_any": [
+"The South African Reserve Bank raises its policy rate at a meeting"
+]
+},
+"aids": {
+"links": {},
+"exposure": [
+"EZA"
+],
+"card_factors": [],
+"past_none": {
+"en": "No past case is measured for this card. The measure used here is the US market after a shock, and we have not dated a comparable event at a primary source.",
+"ko": "이 카드에는 과거 사례를 재지 않았습니다. 여기서 쓰는 지표는 충격 뒤의 미국 시장인데, 견줄 만한 사건의 날짜를 1차 출처에서 아직 확인하지 못했습니다."
+}
+}
+}

@@ -1,0 +1,192 @@
+{
+ "schema": 1,
+ "id": "2026-turkiye-reserves-fund-stress",
+ "title": "Türkiye: repo auctions suspended again and reserves down $42 billion in 2026",
+ "category": "monetary policy",
+ "markets": [
+  "TR"
+ ],
+ "first_recorded": "2026-11-29",
+ "event_started": "2026-03-01",
+ "status": "open",
+ "what_happened": "The Central Bank of the Republic of Türkiye announced on 2026-11-26 that it had temporarily suspended its one-week repo auctions, and the same day raised the interest it pays on lira required reserves. IMF staff said the next day that the suspension raised the effective funding rate by 3 points and that reserves had fallen to $142 billion by 2026-11-20, $42 billion below the end of 2025, after capital outflows and a stress episode in investment funds in September. Inflation was 29.8% in October. The central bank had cut its policy rate to 36% on 2026-10-22.",
+ "how_it_reaches_markets": "Falling reserves leave less room to defend the lira; a weaker lira raises inflation and the cost of companies' foreign-currency debt, and emergency tightening raises funding costs for banks. Foreign holders of Turkish shares and bonds face currency and rate losses together. IMF staff name asset quality and non-bank funds as the weak points.",
+ "sourced_facts": [
+  {
+   "text": "IMF staff concluding statement of the 2026 Article IV mission, 2026-11-27, published with the authorities' consent: Türkiye 'faced a difficult year in 2026, marked by a large terms-of-trade shock from the conflict in the Middle East and September’s investment fund stress'",
+   "url": "https://www.imf.org/en/news/articles/2026/11/27/cs-2026-11-27-republic-turkiye-staff-concluding-statement-2026-article-iv-mission",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Same statement: foreign-exchange sales to meet capital outflows, together with lower gold prices, 'brought reserves to $142 billion as of November 20, $42 billion below end-2025'",
+   "url": "https://www.imf.org/en/news/articles/2026/11/27/cs-2026-11-27-republic-turkiye-staff-concluding-statement-2026-article-iv-mission",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Same statement: 'On November 26, the CBRT temporarily suspended 1-week repo auctions, raising the effective funding rate by 300 bps'",
+   "url": "https://www.imf.org/en/news/articles/2026/11/27/cs-2026-11-27-republic-turkiye-staff-concluding-statement-2026-article-iv-mission",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Same statement: inflation rose to 32.6% in May and was 29.8% in October; the current account deficit widened to 2.2% of GDP in the 12 months to September; staff project year-end inflation of 29.9% for 2026 and 23.7% for 2027",
+   "url": "https://www.imf.org/en/news/articles/2026/11/27/cs-2026-11-27-republic-turkiye-staff-concluding-statement-2026-article-iv-mission",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Same statement: 'The banking system has remained resilient despite successive shocks', but 'Risks in the financial system have nonetheless risen', particularly in asset quality and the non-bank financial sector",
+   "url": "https://www.imf.org/en/news/articles/2026/11/27/cs-2026-11-27-republic-turkiye-staff-concluding-statement-2026-article-iv-mission",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Central Bank of the Republic of Türkiye, release 2026-45 of 2026-10-22: it 'decided to reduce the policy rate (the one-week repo auction rate) from 37 percent to 36 percent'; 'In case of a significant and persistent deterioration in the inflation outlook, monetary policy stance will be tightened'",
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Press+Releases/2026/ANO2026-45",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Central Bank of the Republic of Türkiye, release 2026-35 of 2026-08-23: 'The CBRT decided to resume the one-week repo auctions that were suspended on March 1, 2026'",
+   "url": "https://tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Press+Releases/2026/ANO2026-35",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Central Bank of the Republic of Türkiye, release 2026-51 of 2026-11-26: it 'has decided to temporarily suspend one-week repo auctions conducted as part of its open market operations'. The release gives no reason and no end date",
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Press+Releases/2026/ANO2026-51",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Central Bank of the Republic of Türkiye, release 2026-52 of 2026-11-26: it 'has decided to raise the remuneration rate applied to required reserves maintained for Turkish lira deposits from 86% to 90% of the CBRT’s weighted average funding cost'",
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Press+Releases/2026/ANO2026-52",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Central Bank of the Republic of Türkiye, release 2026-49 of 2026-11-11: eight-week loan growth limits were raised, from 3% to 3.5% for general purpose consumer loans and from 5% to 5.5% for lira loans to small and medium-sized firms. That loosening came fifteen days before the suspension",
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Press+Releases/2026/ANO2026-49",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Central Bank of the Republic of Türkiye, summary of the Monetary Policy Committee meeting of 2026-10-22 (release 2026-47, 2026-10-30): 'Amid ongoing geopolitical developments, energy prices remain elevated and volatile'; 'Market pricing of policy rates suggests that expectations of rate hikes have been maintained in advanced economies'",
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Press+Releases/2026/ANO2026-47",
+   "tier": "primary",
+   "checked": "2026-11-29"
+  },
+  {
+   "text": "Central bank, summary of the Monetary Policy Committee meeting of 2026-10-22 (release 2026-47): 'The gross international reserves of the CBRT have decreased by USD 9.6 billion since September 11, reaching USD 169.1 billion as of October 16'; the five-year credit default swap premium stood at 251 basis points on 2026-10-21",
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Press+Releases/2026/ANO2026-47",
+   "tier": "primary",
+   "checked": "2026-11-30"
+  }
+ ],
+ "resolution_conditions": {
+  "written_on": "2026-11-29",
+  "resolved_when_all": [
+   "The Central Bank of the Republic of Türkiye announces that one-week repo auctions resume",
+   "It does not raise the policy rate at the two scheduled Monetary Policy Committee meetings after that announcement"
+  ],
+  "worsened_when_any": [
+   "The central bank raises the policy rate (the one-week repo auction rate) at any meeting",
+   "The central bank, the banking regulator or the government publishes a rule limiting the purchase of foreign currency or its transfer abroad"
+  ]
+ },
+ "relief_headlines_that_do_not_resolve_it": [
+  "A scheduled rate cut while the auctions stay suspended: the effective funding rate is what banks pay",
+  "One week of rising reserves",
+  "A statement that the banks are resilient: IMF staff said so in the same document that reports the fall in reserves"
+ ],
+ "sources": [
+  "https://www.imf.org/en/news/articles/2026/11/27/cs-2026-11-27-republic-turkiye-staff-concluding-statement-2026-article-iv-mission",
+  "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Press+Releases/2026/ANO2026-45",
+  "https://tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Press+Releases/2026/ANO2026-35",
+  "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Press+Releases/2026/ANO2026-51",
+  "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Press+Releases/2026/ANO2026-52",
+  "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Press+Releases/2026/ANO2026-49",
+  "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Press+Releases/2026/ANO2026-47"
+ ],
+ "history": [
+  {
+   "date": "2026-11-29",
+   "status": "open",
+   "note": "Card opened under selection criteria version 2, with numeric_criteria, counter_view and forecast 1 (by 2027-05-31: 15% resolved, 30% worsened)."
+  },
+  {
+   "date": "2026-11-29",
+   "status": "open",
+   "note": "The central bank's own releases of 2026-11-26 (2026-51: auctions suspended; 2026-52: reserve remuneration raised), release 2026-49 and the meeting summary 2026-47 were read and added as facts. Title and summary now name the central bank as the source of the suspension. Conditions and forecast unchanged."
+  },
+  {
+   "date": "2026-11-30",
+   "status": "open",
+   "note": "The central bank's own reserves figure added (USD 169.1 billion on 2026-10-16, release 2026-47). The later figure is still IMF staff's. Conditions and forecasts unchanged."
+  }
+ ],
+ "note": "Not investment advice. Forecasts are AFMX's own judgment, scored in public.",
+ "unconfirmed_facts": [
+  "Why the central bank suspended the auctions on 2026-11-26: its release gives no reason. The 3-point rise in the effective funding rate is IMF staff's figure, not the central bank's",
+  "What the September investment fund stress was (which funds, how large): the IMF statement does not say, and no Turkish official source was read",
+  "The central bank's reserves after 2026-10-16: its weekly series sits in a data application that needs an access key, so the $142 billion figure for 2026-11-20 is IMF staff's. The lira's exchange rate was not read; no condition uses either",
+  "The date of the next Monetary Policy Committee meeting: not read"
+ ],
+ "condition_reading_notes": {
+  "written_on": "2026-11-29",
+  "note": "How the conditions above are read.",
+  "notes": [
+   "'Resume' is read from a central bank press release on Turkish lira liquidity management, like release 2026-35 of 2026-08-23.",
+   "A rule limiting foreign currency means a published rule that restricts residents or non-residents from buying foreign currency or moving it abroad. Changes to reserve requirements do not count."
+  ]
+ },
+ "numeric_criteria": {
+  "version": 1,
+  "written_on": "2026-11-29",
+  "note": "How each condition is counted, in numbers, with the latest reading known when this was written. The resolution conditions above remain the test; where the two could be read differently, the original wording decides. 'latest' is a snapshot and is updated with a dated history line.",
+  "items": [
+   {
+    "side": "resolved",
+    "measure": "1 central bank announcement that one-week repo auctions resume",
+    "latest": "0. Suspended on 2026-11-26 (central bank release 2026-51). The earlier suspension ran from 2026-03-01 to 2026-08-23",
+    "state": "not_met"
+   },
+   {
+    "side": "resolved",
+    "measure": "2 scheduled Monetary Policy Committee meetings after that announcement with no increase in the policy rate",
+    "latest": "0 of 2. The auctions have not resumed",
+    "state": "not_met"
+   },
+   {
+    "side": "worsened",
+    "measure": "1 increase in the policy rate (one-week repo auction rate)",
+    "latest": "0. Last change: cut from 37% to 36% on 2026-10-22",
+    "state": "not_reached"
+   },
+   {
+    "side": "worsened",
+    "measure": "1 published rule limiting purchases of foreign currency or transfers abroad",
+    "latest": "0 read",
+    "state": "not_reached"
+   }
+  ]
+ },
+ "counter_view": {
+  "written_on": "2026-11-29",
+  "note": "The strongest reason this card's reading may be wrong. AFMX's own judgment, using the facts listed on the card.",
+  "text": "IMF staff also say the banking system has remained resilient, that confidence in the lira was preserved with no apparent rise in households' demand for foreign currency, and that inflation fell from 32.6% in May to 29.8% in October. The earlier suspension of repo auctions, from March to August, ended without a crisis. Reserves of $142 billion are lower, not gone."
+ },
+ "forecasts": [
+  {
+   "n": 1,
+   "written_on": "2026-11-29",
+   "deadline": "2027-05-31",
+   "p_resolved": 0.15,
+   "p_worsened": 0.3,
+   "basis": "The earlier suspension lasted almost six months (2026-03-01 to 2026-08-23), and resolution needs the auctions to resume and then two meetings without a rise, all by the end of May. Worsening needs a policy rate rise or currency limits; with reserves down $42 billion and the central bank already tightening by suspending auctions, we put that near one in three.",
+   "outcome": null
+  }
+ ]
+}

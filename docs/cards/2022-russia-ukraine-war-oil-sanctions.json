@@ -1,0 +1,220 @@
+{
+"event": {
+"what_happened": "On 2026-11-12 the UK government sanctioned Slavneft, Rosneft's Arctic project Vostok Oil, major coal companies and shadow fleet vessels carrying Russian oil and LNG, and said it was the first country to have sanctioned all ten of Russia's major oil producers. The same statement says peace talks were held in Abu Dhabi that week and 'have progressed', and calls for a full and immediate ceasefire. The EU's 20th sanctions package of 2026-04-23 lists 632 shadow fleet vessels and shuts 70 Russian banks out of its market. No ceasefire is announced in the documents read.",
+"how_it_reaches_markets": "Sanctions on producers, tankers and banks make Russian oil and gas harder to sell and ship, at a time when oil supply is already disrupted in the Strait of Hormuz; tighter enforcement can lift energy prices and Europe's energy costs. The other way round, a ceasefire headline can pull energy prices down while every sanction stays in force, which is why the card ends only when a sanction is lifted as well.",
+"sourced_facts": [
+{
+"text": "UK Prime Minister's Office, 2026-11-12: 'The UK has become the first country to sanction all ten of Russia’s major oil producers'; the package covers 'shadow fleet vessels involved in the transport of Russian oil and LNG, major coal companies, and Rosneft’s flagship Arctic oil and gas project LLC Vostok Oil', and Slavneft",
+"url": "https://www.gov.uk/government/news/ukraine-set-to-be-focus-of-epc-summit-as-uk-sanctions-russias-top-ten-oil-producers",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "Same statement: leaders met 'following peace talks in Abu Dhabi this week'; the Prime Minister said 'Peace talks on Ukraine have progressed but now is not the time for complacency' and that pressure must rise on Russia 'to agree a full and immediate ceasefire'",
+"url": "https://www.gov.uk/government/news/ukraine-set-to-be-focus-of-epc-summit-as-uk-sanctions-russias-top-ten-oil-producers",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "Same statement: the UK 'is targeting nearly every part of the energy revenue chain across the oil and gas sectors, including producers, trading networks, supply chains, and vessels'",
+"url": "https://www.gov.uk/government/news/ukraine-set-to-be-focus-of-epc-summit-as-uk-sanctions-russias-top-ten-oil-producers",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "UK government list of Russia sanctions notices, last updated 2026-11-20: notices are dated 3, 10, 12, 17 and 20 November 2026, after five dates in October",
+"url": "https://www.gov.uk/guidance/russia-list-of-designations-and-sanctions-notices",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "UK Foreign Office, 2026-10-01: 'The UK has announced a package of 31 sanctions against Russia'; 'The package comprises 23 individuals and entities and eight ships'",
+"url": "https://www.gov.uk/government/news/new-uk-sanctions-target-kremlin-war-chest-propagandists-and-torturers",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "European Commission, 2026-04-23, 20th package of sanctions: 'a total of 632 vessels in Russia's shadow fleet are now listed by the EU'; twenty more banks are added, which 'brings the number of Russian banks excluded from access to the EU internal market to 70'; it adds 'a new prohibition on maintenance services for Russian LNG tankers and icebreakers'",
+"url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_869/IP_26_869_EN.pdf",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "US Treasury, list of sanctions press releases read on 2026-11-29: no release dated from 2026-09-04 to 2026-11-23 has a title about Russia or Ukraine; the releases of those months concern Iran",
+"url": "https://ofac.treasury.gov/press-releases",
+"tier": "primary",
+"checked": "2026-11-29"
+},
+{
+"text": "President of Ukraine, address of 2026-11-09: 'Our negotiating team is already in the United Arab Emirates. The first meeting is tomorrow'; the format is 'trilateral', 'Ukraine, America, and Russia'; the team 'will propose de-escalatory steps'",
+"url": "https://www.president.gov.ua/en/news/nasha-peregovorna-grupa-vzhe-v-emiratah-zavtra-persha-zustri-107217",
+"tier": "primary",
+"checked": "2026-11-30"
+},
+{
+"text": "President of Ukraine's office, 2026-11-13, on the outcomes of that week's negotiations: 'prisoners will be released, and we are counting on the largest prisoner exchange since the start of this war'; the third outcome is 'preparations for further multilateral meetings'. No ceasefire is among the outcomes listed",
+"url": "https://www.president.gov.ua/en/news/volodimir-zelenskij-obgovoriv-zi-stivenom-vitkoffom-i-dzhare-107325",
+"tier": "primary",
+"checked": "2026-11-30"
+},
+{
+"text": "President of Ukraine, address of 2026-11-16: 'Everyone in the world can see that Russia does not want a fair end to the war'; Europe will be represented in negotiations with Russia by France, Germany, the United Kingdom, Italy, Poland, the EU and NATO",
+"url": "https://www.president.gov.ua/en/news/na-peremovinah-iz-rosiyanami-yevropu-predstavlyatimut-franci-107353",
+"tier": "primary",
+"checked": "2026-11-30"
+},
+{
+"text": "President of Ukraine's office, 2026-11-19, Berlin meeting with the US envoys and European advisers: 'Ukraine is counting on the American side to help organize the first multilateral meeting at the team level, with full European participation, as soon as possible'",
+"url": "https://www.president.gov.ua/en/news/glava-derzhavi-obgovoriv-iz-predstavnikami-prezidenta-ssha-t-107421",
+"tier": "primary",
+"checked": "2026-11-30"
+},
+{
+"text": "European Commission, 2026-07-23, 21st package of sanctions: '41 more vessels on top of the 632 already sanctioned'; 'More than 100 Russian banks in total are now subject to these bans'; the EU decided 'to suspend the adaptation of the price cap agreed in the 18th sanctions package for a full year'",
+"url": "https://finance.ec.europa.eu/news/eu-adopts-21st-package-sanctions-against-russia-2026-07-23_en",
+"tier": "primary",
+"checked": "2026-11-30"
+},
+{
+"text": "European Commission, 2026-10-12: the Council listed '1569 individuals and entities in Russia’s military and industrial complex', 'the single largest set of listings ever agreed by the EU'; total listings are 'close to 4600'",
+"url": "https://finance.ec.europa.eu/news/eu-adopts-largest-ever-package-listings-against-russia-2026-10-12_en",
+"tier": "primary",
+"checked": "2026-11-30"
+},
+{
+"text": "European Commission, overview of sanctions (read 2026-11-30): 'After 24 February 2022, in response to Russia’s military aggression against Ukraine, the EU massively expanded the sanctions'. This is the start date used on this card",
+"url": "https://finance.ec.europa.eu/eu-and-world/sanctions-restrictive-measures/sanctions-adopted-following-russias-military-aggression-against-ukraine_en",
+"tier": "primary",
+"checked": "2026-11-30"
+},
+{
+"text": "President of Russia, meeting with the US envoys in Moscow, 2026-11-12: 'I know that we have achieved a positive result in at least one area: the humanitarian track, particularly with regard to exchanges of detainees held by both sides'",
+"url": "http://en.kremlin.ru/events/president/news/81246",
+"tier": "primary",
+"checked": "2026-11-30"
+},
+{
+"text": "Kremlin aide's commentary on that meeting, 2026-11-12: Russia's security terms 'include the non-expansion of the NATO bloc'; of the Europeans, 'they must decide whether they want peace or the continuation of the war'. The commentary names no ceasefire and no date for one",
+"url": "http://en.kremlin.ru/events/president/news/81252",
+"tier": "primary",
+"checked": "2026-11-30"
+},
+{
+"text": "Kremlin record of the Russia-China-US meeting in Shenzhen, 2026-11-19: 'the Russia-China-US Heads of State Declaration toward Peace was adopted'. The declaration's four points cover UN reform, refined petroleum supply, the International Criminal Court and nuclear risk; it does not mention Ukraine, sanctions or a ceasefire. In the Kremlin's transcript the US President says of the war: 'I think that he, and I hope the other side, would like to see an end to that war'",
+"url": "http://en.kremlin.ru/events/president/news/81303",
+"tier": "primary",
+"checked": "2026-11-30"
+},
+{
+"text": "US Treasury (OFAC), 2026-11-19: 'OFAC is issuing Russia-related General License 131L', which authorizes negotiating contingent contracts 'for the Sale of Lukoil International GmbH'; earlier versions were issued on 2026-10-21 (131K), and General License 13S on 2026-10-08. These extend existing licences; none lifts a sanction on Russian oil producers, banks or shipping",
+"url": "https://ofac.treasury.gov/recent-actions/20261119",
+"tier": "primary",
+"checked": "2026-11-30"
+}
+],
+"sources": [
+"https://www.gov.uk/government/news/ukraine-set-to-be-focus-of-epc-summit-as-uk-sanctions-russias-top-ten-oil-producers",
+"https://www.gov.uk/guidance/russia-list-of-designations-and-sanctions-notices",
+"https://www.gov.uk/government/news/new-uk-sanctions-target-kremlin-war-chest-propagandists-and-torturers",
+"https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_869/IP_26_869_EN.pdf",
+"https://ofac.treasury.gov/press-releases",
+"https://www.president.gov.ua/en/news/nasha-peregovorna-grupa-vzhe-v-emiratah-zavtra-persha-zustri-107217",
+"https://www.president.gov.ua/en/news/volodimir-zelenskij-obgovoriv-zi-stivenom-vitkoffom-i-dzhare-107325",
+"https://www.president.gov.ua/en/news/na-peremovinah-iz-rosiyanami-yevropu-predstavlyatimut-franci-107353",
+"https://www.president.gov.ua/en/news/glava-derzhavi-obgovoriv-iz-predstavnikami-prezidenta-ssha-t-107421",
+"https://finance.ec.europa.eu/news/eu-adopts-21st-package-sanctions-against-russia-2026-07-23_en",
+"https://finance.ec.europa.eu/news/eu-adopts-largest-ever-package-listings-against-russia-2026-10-12_en",
+"https://finance.ec.europa.eu/eu-and-world/sanctions-restrictive-measures/sanctions-adopted-following-russias-military-aggression-against-ukraine_en",
+"http://en.kremlin.ru/events/president/news/81246",
+"http://en.kremlin.ru/events/president/news/81252",
+"http://en.kremlin.ru/events/president/news/81303",
+"https://ofac.treasury.gov/recent-actions/20261119"
+],
+"history": [
+{
+"date": "2026-11-29",
+"status": "open",
+"note": "Card opened under selection criteria version 2, with numeric_criteria, counter_view and forecast 1 (by 2027-05-31: 5% resolved, 20% worsened). Opened years late: the war began in 2022."
+},
+{
+"date": "2026-11-30",
+"status": "open",
+"note": "Pre-merge review. Seven facts added: the talks as described by Ukraine's president (2026-11-09 to 2026-11-19), the EU's 21st package (2026-07-23) and October listings, and the start date from the Commission's overview. Two earlier quotations were re-read in the original. Conditions and forecasts unchanged."
+},
+{
+"date": "2026-11-30",
+"status": "open",
+"note": "Four facts added from the Kremlin's site (2026-11-12 meeting and commentary, 2026-11-19 trilateral meeting) and US Treasury licences. All three sides are now read at their own sites. Conditions and forecasts unchanged."
+}
+],
+"unconfirmed_facts": [
+"The US government's own account of the talks: not read. The US President's words come from the Kremlin's transcript, and US Treasury pages show licences, not the talks",
+"The Council of the EU's own pages on sanctions: a bot check refuses automated reading. The 21st package and the October listings were read on the European Commission's pages instead",
+"The level of the oil price cap in dollars and how much Russian oil and LNG still reaches buyers: not read, so no condition uses them"
+],
+"condition_reading_notes": {
+"written_on": "2026-11-29",
+"notes": [
+"'In force' means both governments state that fighting has stopped under the ceasefire. An intention to agree, a holiday truce or a pause limited to energy sites does not count.",
+"'Lifted or suspended' is read from an official notice or press release. Removing single names for legal reasons does not count, and a general licence that only extends a wind-down period does not count.",
+"'Talks have ended' is read from a statement by one of the governments or bodies named, not from news reports."
+]
+},
+"numeric_criteria": {
+"version": 1,
+"written_on": "2026-11-29",
+"items": [
+{
+"side": "resolved",
+"measure": "2 governments (Russia and Ukraine) stating that a ceasefire is in force",
+"latest": "0 read. The UK said on 2026-11-12 that talks 'have progressed' and called for 'a full and immediate ceasefire'",
+"state": "not_met"
+},
+{
+"side": "resolved",
+"measure": "1 official announcement that a sanction on Russian oil producers, banks or shipping is lifted or suspended",
+"latest": "0 read. The UK published sanctions notices on five dates in November 2026",
+"state": "not_met"
+},
+{
+"side": "worsened",
+"measure": "1 official statement that the peace talks have ended or been suspended",
+"latest": "0 read",
+"state": "not_reached"
+},
+{
+"side": "worsened",
+"measure": "1 US Treasury press release announcing new sanctions on Russian energy companies or banks",
+"latest": "0 among the titles dated 2026-09-04 to 2026-11-23",
+"state": "not_reached"
+}
+]
+},
+"counter_view": {
+"written_on": "2026-11-29",
+"text": "The UK itself says the talks have progressed, and the US Treasury has announced nothing new on Russia in almost three months. The EU's April package was its twentieth, so one more list of names may change little that buyers and shippers have not already adjusted to. Oil prices in 2026 have moved with the Strait of Hormuz, not with these sanctions, and no figure read here shows how much Russian supply the new measures remove."
+},
+"worsened_when_any": [
+"The UK government, the European Commission or the Council of the EU, or the US government states that the peace talks have ended or been suspended",
+"The US Treasury publishes a press release announcing new sanctions on Russian energy companies or banks"
+]
+},
+"aids": {
+"links": {
+"energy": {
+"level": "unconfirmed",
+"direction": "lagged"
+}
+},
+"exposure": [
+"BNO",
+"XLE",
+"VGK"
+],
+"card_factors": [],
+"past_none": {
+"en": "No past case is measured for this card. The measure used here is the US market after a shock, and we have not dated a comparable event at a primary source.",
+"ko": "이 카드에는 과거 사례를 재지 않았습니다. 여기서 쓰는 지표는 충격 뒤의 미국 시장인데, 견줄 만한 사건의 날짜를 1차 출처에서 아직 확인하지 못했습니다."
+}
+}
+}

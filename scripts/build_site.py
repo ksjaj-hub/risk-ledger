@@ -259,6 +259,9 @@ if _rp.exists():
     _r = json.loads(_rp.read_text())
     aids["residual"] = {**{k: _r["latest"][k] for k in ("date", "index", "open_cards", "equal_reach")}, "max": _r["max_if_all_worsened"],
                         "cards": [[c["card"], c["share"]] for c in _r["cards"][:5]], "history": [[h["date"], h["index"]] for h in _r["history"]]}
+    if "v2" in _r:  # version 2 (residual/preregistration2.json): shared causes counted once; shown next to version 1
+        aids["residual"]["v2"] = {"index": _r["v2"]["latest"]["index"], "causes": _r["v2"]["latest"]["causes"],
+                                  "dropped": sum(g["cards"] - 1 for g in _r["v2"]["groups"])}
 # Page weight: the page file carries only what the page shows. Everything dropped here stays in the source files
 # (events/*.json and hindsight/cases.json), which are the record; docs/data.json is a copy for the screen.
 for _e in data["events"]:

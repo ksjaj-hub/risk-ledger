@@ -4,7 +4,21 @@
  "title": "Proposed US tariffs on 'excess industrial capacity'",
  "category": "trade policy",
  "markets": [
-  "US"
+  "US",
+  "CN",
+  "EU",
+  "JP",
+  "KR",
+  "TW",
+  "IN",
+  "SG",
+  "CH",
+  "ID",
+  "MY",
+  "KH",
+  "TH",
+  "VN",
+  "BD"
  ],
  "first_recorded": "2026-11-26",
  "event_started": "2026-11-24",
@@ -79,6 +93,11 @@
    "date": "2026-11-27",
    "status": "open",
    "note": "Added forecast 1: by 2027-06-30, 5% resolved, 30% worsened. Scored in public (forecasts/README.md). Conditions unchanged."
+  },
+  {
+   "date": "2026-11-29",
+   "status": "open",
+   "note": "Markets widened from US only to the 14 economies the USTR notice names (already on the card as its first fact). Conditions and forecasts unchanged."
   }
  ],
  "note": "Not investment advice. Forecasts are AFMX's own judgment, scored in public.",

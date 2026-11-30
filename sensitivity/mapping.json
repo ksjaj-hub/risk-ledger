@@ -92,6 +92,50 @@
    "factors": [
     "yuan_weakening"
    ]
+  },
+  "2026-france-budget-deficit": {
+   "group": "france_fiscal",
+   "factors": []
+  },
+  "2026-uk-inflation-bank-rate": {
+   "group": "uk_rates",
+   "factors": []
+  },
+  "2026-korea-bok-rate-rise": {
+   "group": "korea_rates",
+   "factors": []
+  },
+  "2026-india-rbi-rate-rise": {
+   "group": "india_rates",
+   "factors": []
+  },
+  "2026-canada-boc-rate-rise": {
+   "group": "canada_rates",
+   "factors": []
+  },
+  "2026-australia-rba-rate-rise-housing": {
+   "group": "australia_rates",
+   "factors": []
+  },
+  "2026-indonesia-rupiah-bi-rate": {
+   "group": "indonesia_fx",
+   "factors": []
+  },
+  "2026-brazil-copom-inflation-pause": {
+   "group": "brazil_rates",
+   "factors": []
+  },
+  "2026-turkiye-reserves-fund-stress": {
+   "group": "turkiye_fx",
+   "factors": []
+  },
+  "2026-south-africa-inflation-sarb": {
+   "group": "south_africa_rates",
+   "factors": []
+  },
+  "2022-russia-ukraine-war-oil-sanctions": {
+   "group": "russia_sanctions",
+   "factors": []
   }
  },
  "score": {
@@ -126,6 +170,21 @@
    "date": "2026-11-29",
    "version": 2,
    "change": "Score method 3. A direct link no longer counts toward a sector's score where the measured evidence (strong or moderate) points the other way. Written after a reader asked why energy was at the top level: the oil card counted for energy although on the 423 oil-spike days since 1990 energy beat the market by 1.37 points on average. Checked against every card and sector before applying: this one pair is the only one affected. Scores from before this date in sector_scores/snapshots carry score_version 2."
+  },
+  {
+   "date": "2026-11-29",
+   "version": 2,
+   "change": "Three cards added (France budget, UK inflation and rates, Korea rate rise) with no measured factor and no sector named: the sector table is measured on US sectors and no shock in it describes a French, UK or Korean event. They add nothing to any sector score."
+  },
+  {
+   "date": "2026-11-29",
+   "version": 2,
+   "change": "Seven cards added (India, Canada, Australia, Indonesia, Brazil, Türkiye, South Africa) with no measured factor and no sector named, for the same reason as the three before them: the sector table is measured on US sectors. They add nothing to any sector score."
+  },
+  {
+   "date": "2026-11-29",
+   "version": 2,
+   "change": "One card added (Russia-Ukraine war and oil sanctions) with no measured factor: no past case was dated for it. It adds nothing to any sector score."
   }
  ]
 }
