@@ -58,3 +58,76 @@ and the end of the Chicago Fed notice were read in summary only.
    A different government-only rule could be tried, but rounds 1 to 8 give little reason to expect one to pass, and
    trying until something passes is exactly what the fixed plans are there to prevent.
 5. Whatever is chosen, fetching should move from the FRED API to the publishing agencies before anything is sold.
+
+## Second reading, 2026-11-30: every source, checked against a paid launch
+
+Same caveat: a reading of published terms, **not legal advice**. Long pages were read word for word only for their
+first part; where a point rests on a summary it says so. The full table with links, in Korean, is in the project's
+"자료 이용 조건 점검" document.
+
+### What changed since the first reading
+
+| Input | First reading | Now |
+| --- | --- | --- |
+| VIX | "needs Cboe's permission" (from the FRED clause) | Cboe's own terms read. Website materials: "one copy ... for your personal non-commercial use"; no derivative work "(for example, a financial product, service or index)" without written consent. The index FAQ says end-of-day data is fee liable: "we consider End of Day data the same as delayed data." **The records publish the VIX close every day (`publish_value: true`), which appears to be outside these terms even while the ledger is free; Cboe has not been asked.** |
+| ICE BofA high-yield spread | "needs ICE's permission" | ICE Data Indices terms section 10(a): index data "cannot be redistributed or published in any form to any third party" without written consent; a subscriber's own use is internal only. Derived data from index values is allowed to subscribers under conditions, so a license is the only route. |
+| S&P 500 | "needs S&P's permission" | Unchanged. S&P's licensing page was read in summary only; end-of-day, historical and derived data licensing is handled by S&P (index_services@spglobal.com, per CME's FAQ). |
+| FRED as the route | "not as the route for a paid service" | Confirmed: the general license is "solely for your personal, non-commercial use", and FRED content may not be "incorporated in any other database or compilation or sold in any form". `market_check.py` reads government series **through the FRED API**; `market/README.md` reads as if they came from the agencies. Fetch from the Federal Reserve Board (H.15, H.10), the Treasury and EIA directly, and compute `T10Y3M` and the 5-year breakeven from H.15 yields. |
+| Kenneth R. French Data Library | not read | Read. The page states no terms of use and no copyright line at all. The underlying returns come from CRSP, a licensed commercial database. **Unknown, not allowed**: ask before sector sensitivity or waves are part of what is sold. |
+| SPDR fund NAV files (State Street) | not read | Read. Site terms forbid copying or redistributing beyond personal printouts and forbid derivative works. Not usable in a product; the shadow breadth record publishes a number derived from them. |
+| Yahoo Finance (research branch, index closes) | not listed | Terms 2.4(i): no collecting data "using any automated means" without permission; 2.5: no access "for any commercial purpose"; 2.8: no reproduction or distribution without written permission. Do not rerun the fetch; no values are in the repository. |
+| GitHub Pages (hosting) | not listed | "not intended for or allowed to be used as a free web-hosting service to run your online business, e-commerce site, or ... commercial software as a service". The site has to move before payments are taken. |
+
+### Sources that are clean for a paid service
+
+SEC EDGAR filings ("free to access and reuse"; at most 10 requests a second, declare a user agent), the Federal
+Reserve Board ("in the public domain ... may be copied and distributed without permission", cite the Board), EIA
+(public domain, cite with date), BLS and BEA (public domain), OFR (credit requested), Eurostat (commercial reuse
+allowed with the source; **not** for its non-EU data such as US, Japan or China figures), Japan's Cabinet Office
+and e-Stat (commercial use permitted, cite), the ECB (free reuse with the source quoted; read in summary only).
+
+### Sources with conditions
+
+- BIS statistics: unrestricted, provided that in a commercial product "their inclusion ... will not result in any
+  additional charge to subscribers". Fine for facts on free cards; not as a paid feature of its own.
+- IMF data: "For any potential commercial reuse of IMF Data, email copyright@imf.org to request permission."
+- Bank of Japan: copying "for commercial purposes" needs prior contact (post.prd8@boj.or.jp).
+- National Bureau of Statistics of China: data may be downloaded and used; reprinting is for "news or free public
+  information" with the prescribed credit line. Unclear for a paid product.
+- Kalshi: developer terms need written permission to store or share data and to mention Kalshi in promotion.
+  Polymarket's terms of use were not found and not read.
+
+Cards cite these as facts with a link, which is a much smaller use than republishing a dataset. The conditions
+above matter if a table or chart of the source's figures is ever shown.
+
+### Still in the public repository
+
+1. The VIX close and the NFCI value in every file under `records/us/` and in `docs/data.json`. Going forward they
+   can be withheld like the other two; the files already written are timestamped and chained, so removing them is
+   the owner's decision.
+2. A few real values in `tests/fixture/*.csv`. Small; replace with made-up numbers.
+3. Day-by-day levels (0 to 3) derived from VIX, the S&P 500, the ICE spread and NFCI since 1990 in
+   `backtest/*/daily.csv` and `research/v4/daily.csv`. They cannot be turned back into the source values, but
+   whether that is allowed is unknown; ask together with the license question.
+
+### Not read
+
+License fee schedules (none is public; Cboe, S&P and ICE quote on request), Polymarket, the individual notices of
+the Treasury, GAO, USTR, the White House, the Bank of England and the People's Bank of China, the eight academic
+sources used only in research (AAII, NAAIM, Shiller, Ritter, Baker-Wurgler, geopolitical risk, policy uncertainty,
+the Jorda-Schularick-Taylor database), Cloudflare and Google Fonts.
+
+Sources read on 2026-11-30: https://www.cboe.com/terms , https://www.cboe.com/use-of-content ,
+https://www.cboe.com/us/indices/faq/ , https://cdn.cboe.com/resources/us/indices/Information_License_Request_Form.pdf ,
+https://www.ice.com/publicdocs/IDI_-_Terms_and_Conditions_for_the_Index_Data_and_Custom_Index_Services.pdf ,
+https://fred.stlouisfed.org/legal/ , https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html ,
+https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html ,
+https://www.ssga.com/footer/terms-and-conditions ,
+https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits ,
+https://www.sec.gov/about/webmaster-frequently-asked-questions , https://federalreserve.gov/disclaimer.htm ,
+https://www.eia.gov/about/copyrights_reuse.php , https://www.bls.gov/opub/copyright-information.htm ,
+https://bea.gov/help/faq/147 , https://ec.europa.eu/eurostat/help/copyright-notice ,
+https://www.bis.org/terms_statistics.htm , https://www.imf.org/en/about/copyright-and-terms ,
+https://www.boj.or.jp/en/about/copyright.htm , https://www.cao.go.jp/en/notice-e.html ,
+https://www.e-stat.go.jp/en/node/308 , https://www.stats.gov.cn/english/nbs/200701/t20070104_59236.html ,
+https://www.newyorkfed.org/privacy/termsofuse .
