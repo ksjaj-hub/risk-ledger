@@ -464,8 +464,8 @@ function render(){
   const cn=id=>t.comp[id]||D.rule.components[id]||id;
   const L=D.latest,cs=document.getElementById("comps");cs.replaceChildren();
   if(L){
-    {const s=document.getElementById("stale"),r=L.recorded_at_utc?new Date(L.recorded_at_utc):null,late=r&&!isNaN(r)&&tdays(nyDate(r),nyDate(Date.now()))>3,p2=n=>String(n).padStart(2,"0");
-     s.hidden=!late;s.textContent=late?t.stale(fmt(r.getFullYear()+"-"+p2(r.getMonth()+1)+"-"+p2(r.getDate()))):""}
+    {const s=document.getElementById("stale"),r=L.recorded_at_utc?new Date(L.recorded_at_utc):null,late=r&&!isNaN(r)&&tdays(nyDate(r),nyDate(Date.now()))>3;
+     s.hidden=!late;s.textContent=late?t.stale(fmt(nyDate(r))):""}  // New York date, the same day the count starts from
     const si=STATES.indexOf(L.state);st.textContent=stName(L.state);st.style.color=SCOL[si];
     {const n2=document.getElementById("now2"),b=$("span","big",stName(L.state)),s2=$("span","scale");b.style.color=SCOL[si];s2.setAttribute("aria-hidden","true");scaleBar(s2,L.score,si);n2.replaceChildren(b,s2,$("span","bn","AFMX "+L.score+t.of+inBand(t,L,si)))}
     {let d0=null;const H=D.history||[];for(let i=H.length-1;i>=0&&H[i].state===L.state;i--)d0=H[i].date;document.getElementById("score").textContent="AFMX"+inBand(t,L,si)+(d0?" · "+t.since1(fmt(d0)):"")}gauge(document.getElementById("garc"),L.score,si);document.getElementById("gnum").textContent=L.score;

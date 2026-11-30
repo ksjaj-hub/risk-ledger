@@ -89,14 +89,14 @@ const st=document.getElementById("st");let state="";
 const set=()=>{document.documentElement.lang=lang;document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));if(state)st.textContent=M[lang][state]};
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;try{localStorage.setItem("lang",lang)}catch(e){}set()}));set();
 const f=document.getElementById("rf"),em=document.getElementById("em"),btn=f.querySelector(".btn"),say=k=>{state=k;st.textContent=M[lang][k]};
-// spam guard in this browser only: hidden field, one send a minute (last send time kept in this browser), stricter email check
+// spam guard in this browser only: hidden field (a removal is a right, so a filled one is still sent, marked "| hp", for a
+// person to look at), one send a minute (last send time kept in this browser), stricter email check
 const okMail=v=>v.length<=254&&/^[^\s@|,;"<>()]{1,64}@([\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?\.)+[\p{L}][\p{L}\p{N}-]*[\p{L}\p{N}]$/u.test(v)&&!/^\.|\.\.|\.@/.test(v);
 const recent=k=>{try{const d=Date.now()-(+localStorage.getItem(k)||0);return d>=0&&d<60000}catch(e){return false}},mark=k=>{try{localStorage.setItem(k,String(Date.now()))}catch(e){}};
 f.addEventListener("submit",ev=>{ev.preventDefault();const v=em.value.trim();if(!okMail(v)){say("bad");em.focus();return}
-  if(document.getElementById("rsite").value){say("ok");return}
   if(recent("sent:remove")){say("wait");return}
   btn.disabled=true;
-  fetch("https://docs.google.com/forms/d/e/1FAIpQLScYx3wNjWsTZgOAcSVpYizasiIc8ThT8n5nMW7SSsMjkU6Liw/formResponse",{method:"POST",mode:"no-cors",body:new URLSearchParams({"entry.709984895":v+" | remove"})})
+  fetch("https://docs.google.com/forms/d/e/1FAIpQLScYx3wNjWsTZgOAcSVpYizasiIc8ThT8n5nMW7SSsMjkU6Liw/formResponse",{method:"POST",mode:"no-cors",body:new URLSearchParams({"entry.709984895":v+" | remove"+(document.getElementById("rsite").value?" | hp":"")})})
     .then(()=>{mark("sent:remove");say("ok")}).catch(()=>{btn.disabled=false;say("err")})});
 </script>
 </body>
