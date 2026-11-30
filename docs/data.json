@@ -213,6 +213,7 @@
 {
 "id": "2022-russia-ukraine-war-oil-sanctions",
 "title": "Russia-Ukraine war: UK sanctions all ten major Russian oil producers while peace talks continue",
+"category": "geopolitical",
 "markets": [
 "RU",
 "EU",
@@ -250,6 +251,7 @@
 {
 "id": "2026-ai-buildout-financing",
 "title": "Debt-funded AI buildout and the November sell-off (the link is press-reported)",
+"category": "sector",
 "markets": [
 "US",
 "EU",
@@ -287,6 +289,7 @@
 {
 "id": "2026-australia-rba-rate-rise-housing",
 "title": "Australia: Reserve Bank raises its cash rate to 4.85% while house prices fall",
+"category": "monetary policy",
 "markets": [
 "AU"
 ],
@@ -320,6 +323,7 @@
 {
 "id": "2026-brazil-copom-inflation-pause",
 "title": "Brazil: central bank stops cutting at 13.75% as inflation moves above its tolerance interval",
+"category": "monetary policy",
 "markets": [
 "BR"
 ],
@@ -353,6 +357,7 @@
 {
 "id": "2026-canada-boc-rate-rise",
 "title": "Canada: Bank of Canada raises its policy rate to 2.5% and says more may be needed",
+"category": "monetary policy",
 "markets": [
 "CA"
 ],
@@ -386,6 +391,7 @@
 {
 "id": "2026-china-domestic-demand-property",
 "title": "China: weak domestic demand and property investment slump",
+"category": "macro",
 "markets": [
 "CN"
 ],
@@ -419,6 +425,7 @@
 {
 "id": "2026-eurozone-inflation-ecb",
 "title": "Eurozone inflation up to 3.8% with the ECB on hold",
+"category": "monetary policy",
 "markets": [
 "EU"
 ],
@@ -453,6 +460,7 @@
 {
 "id": "2026-fed-rate-hikes",
 "title": "Fed expected to raise rates as inflation re-accelerates",
+"category": "monetary policy",
 "markets": [
 "US"
 ],
@@ -486,6 +494,7 @@
 {
 "id": "2026-france-budget-deficit",
 "title": "France: 2027 budget rejected at first reading with the deficit at 5.4% of GDP",
+"category": "fiscal policy",
 "markets": [
 "FR",
 "EU"
@@ -522,6 +531,7 @@
 {
 "id": "2026-india-rbi-rate-rise",
 "title": "India: Reserve Bank raises its repo rate to 5.50% and moves to 'calibrated tightening'",
+"category": "monetary policy",
 "markets": [
 "IN"
 ],
@@ -555,6 +565,7 @@
 {
 "id": "2026-indonesia-rupiah-bi-rate",
 "title": "Indonesia: Bank Indonesia raises its rate to 6.00% to steady the rupiah",
+"category": "monetary policy",
 "markets": [
 "ID"
 ],
@@ -588,6 +599,7 @@
 {
 "id": "2026-japan-boj-tightening-yen",
 "title": "Japan: Bank of Japan rate rises and weak yen",
+"category": "monetary policy",
 "markets": [
 "JP",
 "US"
@@ -623,6 +635,7 @@
 {
 "id": "2026-korea-bok-rate-rise",
 "title": "Korea: Bank of Korea raises its Base Rate to 3.25%",
+"category": "monetary policy",
 "markets": [
 "KR"
 ],
@@ -656,6 +669,7 @@
 {
 "id": "2026-nvidia-sec-and-leadership",
 "title": "Nvidia: CEO turmoil and government inquiries (SEC probe reported, not confirmed)",
+"category": "company",
 "markets": [
 "US"
 ],
@@ -693,6 +707,7 @@
 {
 "id": "2026-south-africa-inflation-sarb",
 "title": "South Africa: inflation at 5.2% and three of seven policymakers vote to raise the repo rate",
+"category": "monetary policy",
 "markets": [
 "ZA"
 ],
@@ -726,6 +741,7 @@
 {
 "id": "2026-turkiye-reserves-fund-stress",
 "title": "Türkiye: repo auctions suspended again and reserves down $42 billion in 2026",
+"category": "monetary policy",
 "markets": [
 "TR"
 ],
@@ -761,6 +777,7 @@
 {
 "id": "2026-uk-inflation-bank-rate",
 "title": "UK: Bank Rate raised to 4% with inflation expected near 5% by mid-2027",
+"category": "monetary policy",
 "markets": [
 "GB"
 ],
@@ -796,6 +813,7 @@
 {
 "id": "2026-us-ai-chip-export-rules",
 "title": "New US license rules on advanced AI chip shipments",
+"category": "trade policy",
 "markets": [
 "US",
 "TW",
@@ -832,6 +850,7 @@
 {
 "id": "2026-us-appropriations-lapse",
 "title": "US government funding expires on 11 December 2026",
+"category": "fiscal policy",
 "markets": [
 "US"
 ],
@@ -864,6 +883,7 @@
 {
 "id": "2026-us-excess-capacity-tariffs",
 "title": "Proposed US tariffs on 'excess industrial capacity'",
+"category": "trade policy",
 "markets": [
 "US",
 "CN",
@@ -910,6 +930,7 @@
 {
 "id": "2026-us-iran-war-oil",
 "title": "US-Iran conflict and disrupted oil shipments through the Strait of Hormuz",
+"category": "geopolitical",
 "markets": [
 "US",
 "EU",
@@ -948,6 +969,7 @@
 {
 "id": "2026-us-private-credit-defaults",
 "title": "US private credit: fast growth, redemption limits and more loans not paying interest",
+"category": "credit",
 "markets": [
 "US"
 ],
@@ -990,6 +1012,7 @@
 {
 "id": "2027-us-debt-limit",
 "title": "US federal debt limit expected to be approached in fiscal year 2027",
+"category": "fiscal policy",
 "markets": [
 "US"
 ],
@@ -2503,6 +2526,66 @@ null,
 }
 ]
 },
+"map": {
+"g": {
+"GB": "EU",
+"FR": "EU",
+"DE": "EU",
+"IT": "EU",
+"CH": "EU",
+"KR": "AP",
+"IN": "AP",
+"ID": "AP",
+"AU": "AP",
+"TW": "AP",
+"SG": "AP",
+"MY": "AP",
+"KH": "AP",
+"TH": "AP",
+"VN": "AP",
+"BD": "AP",
+"CA": "AM",
+"MX": "AM",
+"BR": "AM",
+"AR": "AM"
+},
+"k": {
+"credit|EU": "watch",
+"fiscal policy|EU": "watch",
+"credit|JP": "calm",
+"fiscal policy|JP": "watch",
+"monetary policy|CN": "calm",
+"trade policy|CN": "watch",
+"macro|AP": "watch",
+"credit|AP": "calm",
+"monetary policy|AM": "calm",
+"trade policy|AM": "watch",
+"fiscal policy|AM": "watch",
+"monetary policy|XX": "watch",
+"fiscal policy|XX": "watch",
+"credit|CN": "watch",
+"fiscal policy|CN": "watch",
+"fiscal policy|AP": "calm",
+"trade policy|XX": "watch",
+"credit|AM": "watch",
+"credit|XX": "watch",
+"geopolitical|CN": "watch",
+"geopolitical|AP": "watch",
+"geopolitical|JP": "watch",
+"geopolitical|AM": "watch",
+"macro|US": "calm",
+"macro|EU": "watch",
+"macro|JP": "watch",
+"macro|AM": "watch",
+"macro|XX": "watch",
+"company|CN": "rule",
+"company|JP": "rule",
+"company|AP": "rule",
+"company|AM": "rule",
+"company|XX": "rule"
+},
+"checked": "2026-11-29"
+},
 "residual": {
 "date": "2026-11-29",
 "index": 6.47,
@@ -2803,6 +2886,8 @@ null,
 "cards/2027-us-debt-limit.json": "84638f",
 "cards/2027-us-debt-limit.ko.json": "39505e",
 "ko.json": "990a56",
+"tabs/map.en.json": "833c98",
+"tabs/map.ko.json": "020c18",
 "tabs/method.en.json": "0a06ff",
 "tabs/method.ko.json": "8fc1ce",
 "tabs/past.en.json": "77f7ca",

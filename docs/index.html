@@ -54,6 +54,20 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 .cd .w{color:var(--muted);font-size:13.5px}
 .none{color:var(--muted);font-size:14px;margin-top:8px}
 @media(max-width:640px){.cd b{font-size:38px}}
+.mgrid{display:grid;grid-template-columns:80px repeat(7,minmax(0,1fr));gap:3px;font-variant-numeric:tabular-nums;margin:12px 0 10px}
+.mgrid .mh{font-size:13px;color:var(--muted);display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;text-align:center;line-height:1.25;min-width:0;letter-spacing:-.01em}
+.mgrid .mr{font-size:13px;display:flex;align-items:center;min-height:44px;padding-right:2px;line-height:1.3;word-break:keep-all}
+.mc{min-height:44px;min-width:0;border:0;background:var(--panel);color:var(--fg);font:600 16px var(--sans);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.mc.lo{background:#3a3420}.mc.mid{background:#7a5a0c}.mc.hi{background:#b23a2c}
+.mc.seen{background:transparent;box-shadow:inset 0 0 0 1px var(--line2);color:var(--muted);font-weight:500;font-size:14px}
+.mc.none{cursor:default;color:var(--dim);font-weight:400}
+.mc[aria-pressed=true]{outline:2px solid var(--fg);outline-offset:-2px}.mc:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
+.mkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted);margin-bottom:10px}.mkey i{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-1px}.mkey .full{flex-basis:100%}.mkey b{color:var(--fg);font-weight:600;margin-right:4px}
+#mlist{border-top:1px solid var(--line);padding:12px 0 2px}#mlist h3{font-size:15px;margin:0 0 10px}#mlist .mhint{color:var(--muted);font-size:13.5px;margin:0 0 10px}
+.mit{display:grid;grid-template-columns:1fr auto;gap:2px 12px;border-bottom:1px solid var(--line);padding:0 0 10px;margin-bottom:10px;font-size:14px}
+.mit a.mt{color:var(--fg);min-height:44px;display:flex;align-items:center}.mit .mp{font-weight:700;font-size:17px;text-align:right;align-self:center}
+.mit .md{grid-column:1/-1;color:var(--muted);font-size:13.5px}.mit .mk{grid-column:1/-1;font-size:13px;font-weight:600}
+.mml{list-style:none;margin:4px 0 0;padding:0}.mml li{display:grid;grid-template-columns:1fr auto;gap:0 12px;font-size:13.5px;margin-bottom:10px}.mml .mo{color:var(--muted);white-space:nowrap}.mml .mrd{grid-column:1/-1;color:var(--muted)}
 .tally{color:var(--muted);font-size:13.5px;padding:12px 0 0;border-top:1px solid var(--line)}
 .mine{padding:0 0 14px}
 .secs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -258,6 +272,13 @@ a.row.th{display:block;padding:10px 0}.row.th .ti{font-weight:600}.row.th .one{w
   <section class="sec" data-v="home"><h2 id="thh"></h2><div id="theme"></div><p class="thn" id="thn"></p><div class="lbl bgl" id="bgl"></div><div id="bg" class="chips"></div><a id="alllink" class="morebtn" href="#risks"></a></section>
   <section class="sec" data-v="home"><div class="top1"><h2 class="lbl" data-t="up"></h2><div id="upcoming"></div></div></section>
   <section class="sec hsec" data-v="home"><div class="hsh"><h2 id="hsech"></h2><a class="more" id="hsall" href="#sectors"></a></div><div id="hsecs" class="secs"></div></section>
+  <section class="sec" data-v="risks" id="mapsec"><h2 data-t="mph"></h2><p id="mpsum"></p>
+    <div class="mgrid" id="mgrid" role="group"></div>
+    <div class="mkey" id="mkey"></div>
+    <div id="mlist" aria-live="polite"></div>
+    <details class="fold" id="mmem"><summary data-t="mpm"></summary><ul id="mmeml" class="mml"></ul></details>
+    <p class="hsnote" data-t="mpn"></p>
+  </section>
   <section class="sec" data-v="risks"><h2 data-t="ev"></h2><p data-t="evp"></p>
     <div class="tally" id="tally"></div>
     <details class="fold" id="residual" hidden><summary id="rsm"></summary><p id="rsp"></p><div id="rsd" class="pt"></div></details>
@@ -328,6 +349,33 @@ function route(user){
   // after the reader changes section, move keyboard and screen-reader focus to what they asked for
   if(user===true){const f=el&&to.startsWith("ev-")?el:el?el.querySelector("h2,summary"):document.getElementById(tab==="home"?"hh":"vh");if(f){if(f.tabIndex<0&&!f.hasAttribute("tabindex"))f.tabIndex=-1;f.focus({preventScroll:true})}}};
   if(!D||tabReady())land();else{const tb=tab,l=lang,done=()=>{if(tab===tb&&lang===l){render();land()}};loadTab().then(done,done)}}
+// risk map: rows are how a risk reaches markets, columns are where. Cells come from the cards' own category and markets; cells without a card show what was read (coverage/g20.json).
+let mapSel=null;const MP={};
+const loadMap=()=>MP[lang]?Promise.resolve(MP[lang]):get("tabs/map."+lang+".json").then(x=>MP[lang]=x);
+function rMap(){const t=T[lang],M=D.aids.map,sec=document.getElementById("mapsec");sec.hidden=!M;if(!M)return;
+  const COLS=["US","EU","CN","JP","AP","AM","XX"],ROWS=["monetary policy","fiscal policy","trade policy","credit","geopolitical","macro","company"];
+  const col=m=>COLS.includes(m)?m:(M.g[m]||"XX"),row=c=>c==="sector"?"company":c,cell={},live=D.events.filter(e=>e.status!=="resolved"&&e.category);
+  live.forEach(e=>{const f=(e.forecasts||[]).slice(-1)[0],pw=f?f.p_worsened:0,s=new Set();e.markets.forEach(m=>{const k=row(e.category)+"|"+col(m);if(s.has(k))return;s.add(k);(cell[k]=cell[k]||[]).push({e,pw,f})})});
+  const g=document.getElementById("mgrid"),L=document.getElementById("mlist");g.replaceChildren();g.setAttribute("aria-label",t.mpg);
+  const SYM={calm:"○",watch:"△",unread:"?",rule:"–"};let nC=0,nS=0,nR=0;
+  const show=k=>{mapSel=k;g.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k?"true":"false"));const [rk,ck]=k.split("|");
+    L.replaceChildren($("h3",null,t.mpc[ck]+" · "+t.mpr[rk]));
+    (cell[k]||[]).slice().sort((a,b)=>b.pw-a.pw).forEach(c=>{const ko=lang==="ko"&&D.ko&&D.ko[c.e.id],it=$("div","mit"),a=$("a","mt",ko?ko.title:c.e.title);a.href="#ev-"+c.e.id;it.append(a,$("div","mp",c.f?Math.round(c.pw*100)+"%":""));if(c.f)it.append($("div","md",t.mpd(fmt(c.f.deadline),c.e.markets.length)));L.append(it)});
+    if(!M.k[k])return;const w=$("p","mhint",t.mpl);L.append(w);const l=lang;
+    loadMap().then(x=>{if(mapSel!==k||lang!==l)return;w.remove();x.notes.filter(n=>n.c+"|"+n.g===k).forEach(n=>{const it=$("div","mit"),d=$("div","md",n.t+" "),a=$("a",null,t.mps);a.href=n.u;a.rel="noopener";d.append(a);it.append($("div","mk",SYM[n.k]+" "+(n.n?n.n+" · ":"")+t.mpk[n.k]),d);L.append(it)})},()=>{if(mapSel===k)w.textContent=t.ldf})};
+  g.append($("div","mh"));COLS.forEach(c=>{const h=$("div","mh",t.mph2[c]);h.setAttribute("aria-hidden","true");g.append(h)});
+  ROWS.forEach(rk=>{{const r=$("div","mr",t.mpr[rk]);r.setAttribute("aria-hidden","true");g.append(r)}COLS.forEach(ck=>{const k=rk+"|"+ck,cs=cell[k],kd=M.k[k];
+    if(!cs&&!kd){const d=$("div","mc none","·");d.setAttribute("role","img");d.setAttribute("aria-label",t.mpc[ck]+" "+t.mpr[rk]+": "+t.mpe);g.append(d);return}
+    const b=$("button","mc");b.type="button";b.dataset.k=k;b.setAttribute("aria-pressed","false");b.addEventListener("click",()=>show(k));
+    if(cs){nC++;const pw=Math.max(...cs.map(c=>c.pw));b.classList.add(pw>=.4?"hi":pw>=.15?"mid":"lo");b.textContent=cs.length;b.setAttribute("aria-label",t.mpa(t.mpc[ck],t.mpr[rk],cs.length,Math.round(pw*100)))}
+    else{kd==="rule"?nR++:nS++;b.classList.add("seen");b.textContent=SYM[kd];b.setAttribute("aria-label",t.mpc[ck]+" "+t.mpr[rk]+": "+t.mpk[kd])}
+    g.append(b)})});
+  document.getElementById("mpsum").textContent=t.mpsum(live.length,live.filter(e=>e.markets.includes("US")).length,nC,nS,nR,M.checked?fmt(M.checked):"");
+  const key=document.getElementById("mkey");key.replaceChildren();[["#b23a2c",t.mpx[0]],["#7a5a0c",t.mpx[1]],["#3a3420",t.mpx[2]]].forEach(([c,x])=>{const sp=$("span"),i=$("i");i.style.background=c;sp.append(i,x);key.append(sp)});
+  key.append($("span","full",t.mpx[3]));["calm","watch","rule"].forEach(k=>{const sp=$("span");sp.append($("b",null,SYM[k]),t.mpk[k]);key.append(sp)});
+  if(mapSel&&(cell[mapSel]||M.k[mapSel]))show(mapSel);else{mapSel=null;L.replaceChildren($("p","mhint",t.mpt))}
+  const mm=document.getElementById("mmem"),ul=document.getElementById("mmeml"),fill=()=>{if(!mm.open)return;const l=lang;loadMap().then(x=>{if(lang!==l)return;ul.replaceChildren();x.members.forEach(m=>{const n=live.filter(e=>e.markets.includes(m.m)).length,li=$("li");li.append($("span",null,m.n),$("span","mo",n?t.mpo(n):m.o==="not_covered"?t.mpu:t.mpv),$("span","mrd",m.r));ul.append(li)})},()=>{ul.replaceChildren($("li",null,t.ldf))})};
+  mm.ontoggle=fill;fill()}
 function head(){const t=T[lang];document.getElementById("vh").textContent=t.nav[tab];document.title=tab==="home"?"AFMX: "+t.h1.replace(/\.$/,""):t.nav[tab]+" · AFMX"}
 function mine(){let v="";try{v=localStorage.getItem("sectors")||""}catch(e){v=window._sc||""}return v?v.split(","):[]}
 function setMine(a){window._sc=a.join(",");try{localStorage.setItem("sectors",window._sc)}catch(e){}}
@@ -540,6 +588,7 @@ r.append(b);if(link)return [r];
   mm.replaceChildren();const show=tks.length?tks:Object.keys(SN).filter(x=>SS[x]&&SS[x].band==="high");if(show.length){const bx=$("div","scs"),cnt=[];if(!tks.length)mm.append($("div","lbl mmt",t.sechigh));show.forEach(x=>{const v=SS[x];if(!v)return;const r=$("div","sc");const h=$("div","sch");h.append($("b",null,sn(x)),tm("sector_band",t.band[v.band],"num "+v.band));r.append(h);const W=(A.why||{})[x]||{};const also=[];(v.reasons||[]).forEach((id,ri)=>{const e=D.events.find(e=>e.id===id),l=W[id];if(!e)return;if(ri){const x=$("a",null,shn(e));x.href="#ev-"+id;also.push(x);return}const a=$("div","whyr"),ta=$("a",null,shn(e));ta.href="#ev-"+id;a.append(ta);
       if(l){const fn=l.factor&&((A.factor_names||{})[l.factor]||{})[lang];a.append($("span",null,[l.level==="direct"?t.ldir2:"",l.factor?t.lfp(fn,l.mean_excess_pct,l.n):l.case?t.lcase(l["case_"+lang]||l.case_en,l.start,l.end,l.excess_pct):l.level==="direct"?"":t.lunc].filter(Boolean).join(" ")));if(l.fact){const f=$("span","wf",t.wfact+(l.fact[lang]||l.fact.en)+" "),x=$("a",null,new URL(l.fact.url).hostname.replace(/^www\./,""));x.href=l.fact.url;x.rel="noopener";f.append(x);a.append(f)}}r.append(a)});if(also.length){const d=$("div","also",t.also);also.forEach((x,k)=>{if(k)d.append(", ");d.append(x)});r.append(d)}
       cnt.push(sn(x)+": "+t.scline(v.open_cards,v.groups));bx.append(r)});const K=A.scorecard,g=K?K.graded_months:0,sf=$("details","fold");sf.id="scfold";sf.open=!!window._scf;sf.addEventListener("toggle",()=>{window._scf=sf.open});sf.append($("summary",null,t.scfold),$("div","su",cnt.join(" / ")),$("div","su",t.scnote),$("div","su",g?t.graded(g,K.as_expected_months):t.nograde));mm.append(bx,sf);if(tks.length)mm.append($("div","mmt",mineHits.length?t.minehit(mineHits.length,nmw,names):t.minenone(nmw,names)))}
+  rMap();
   ["tally"].forEach(id=>{const el=document.getElementById(id);el.replaceChildren();["open","worsened","easing","resolved"].forEach(k=>{const n=D.events.filter(e=>e.status===k).length;if(!n&&k!=="open")return;if(el.childNodes.length)el.append(" · ");const w=$("span");if(id==="tally")w.append(tm("card_status",(t.status[k]||k)+" "+n));else w.textContent=(t.status[k]||k)+" "+n;el.append(w)})});
   {const R=A.residual,f=document.getElementById("residual"),r1e={};f.hidden=!R;if(R){const x=R.index.toFixed(1),bx=document.getElementById("rsd");r1e.textContent=t.rs1(x);const V=R.v2,y=V?V.index.toFixed(1):null;document.getElementById("rsm").textContent=t.rsm(x,y);document.getElementById("rsp").textContent=t.rsp(x,R.open_cards,R.max.toFixed(1))+(V?" "+t.rs2(y,V.causes,V.dropped):"");bx.replaceChildren($("div","lbl",t.rsb));const mx=Math.max(...R.cards.map(c=>c[1]));R.cards.forEach(c=>{const e=D.events.find(e=>e.id===c[0]),r=$("div","br"),b=$("i"),w=$("div");b.style.width=Math.max(2,Math.round(100*c[1]/mx))+"%";w.append(b);r.append($("span",null,e?title(e):c[0]),w,$("b",null,Math.round(100*c[1])+"%"));bx.append(r)});bx.append($("div","lbl",t.rsh));const ul=$("ul","wk");R.history.forEach(h=>{const li=$("li"),tm=$("time",null,fmt(h[0]));tm.dateTime=h[0];li.append(tm,$("span",null,h[1].toFixed(2)));ul.append(li)});const nt=$("p","hsnote",t.rsn(R.equal_reach.toFixed(1))+" "),a=$("a","",t.rsl);a.href="https://github.com/ksjaj-hub/risk-ledger/blob/main/residual/README.md";nt.append(a);bx.append(ul,nt)}}
   const hi=document.getElementById("hist");hi.replaceChildren();((TD.method[lang]||{}).history||[]).forEach(h=>{const li=$("li");const tm=$("time",null,fmt(h.date));tm.dateTime=h.date;li.append(tm,$("span",null,h[lang]||h.en));hi.append(li)});

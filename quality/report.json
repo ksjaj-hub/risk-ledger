@@ -1,7 +1,7 @@
 {
- "checked_at_utc": "2026-11-30T04:48Z",
- "passed": 18,
- "total": 18,
+ "checked_at_utc": "2026-11-30T05:05Z",
+ "passed": 19,
+ "total": 19,
  "checks": [
   {
    "area": "content",
@@ -9,6 +9,13 @@
    "pass": true,
    "now": "23/23 cards have 2+ sources",
    "bar": "every card has 2 or more sources"
+  },
+  {
+   "area": "content",
+   "id": "map_notes_primary",
+   "pass": true,
+   "now": "0 map notes without a primary source",
+   "bar": "every note on the risk map links to a primary source"
   },
   {
    "area": "content",
@@ -126,7 +133,7 @@
    "area": "screen",
    "id": "page_weight",
    "pass": true,
-   "now": "first screen 156 KB in English, 170 KB in Korean; with every card and tab opened 352 KB and 467 KB",
+   "now": "first screen 166 KB in English, 180 KB in Korean; with every card and tab opened 384 KB and 501 KB",
    "bar": "300 KB or less on the first screen, in both languages"
   }
  ],

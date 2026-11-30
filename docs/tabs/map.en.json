@@ -1,0 +1,484 @@
+{
+"notes": [
+{
+"c": "credit",
+"g": "EU",
+"k": "calm",
+"n": "European Union (euro area)",
+"t": "ECB, 2026-11-18: euro area banks are 'well positioned to absorb potential shocks'; weak points are 'more pronounced in certain non-banks'.",
+"u": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261118~83c5c60158.en.html"
+},
+{
+"c": "credit",
+"g": "EU",
+"k": "watch",
+"n": "Germany",
+"t": "Bundesbank, 2026-11-12: commercial property risks 'remain elevated', bad loans keep rising, some open-end property funds suspended redemptions; almost 40% of new home loans exceed 90% of the property's value. No card: the release has no figure to count an ending with.",
+"u": "https://www.bundesbank.de/en/press/press-releases/bundesbank-risks-to-financial-stability-remain-elevated-1014714"
+},
+{
+"c": "credit",
+"g": "EU",
+"k": "calm",
+"n": "Italy",
+"t": "Bank of Italy, 2026-11-13: 'risks for financial stability are low'; bank capital and profits 'remain strong, and credit quality is good'.",
+"u": "https://www.bancaditalia.it/media/notizia/financial-stability-report-no-2-2026/"
+},
+{
+"c": "fiscal policy",
+"g": "EU",
+"k": "calm",
+"n": "Italy",
+"t": "Bank of Italy, 2026-11-13: the yield spread to Germany 'has widened' but 'remains below the average for the last 20 years'. No figure read.",
+"u": "https://www.bancaditalia.it/media/notizia/financial-stability-report-no-2-2026/"
+},
+{
+"c": "fiscal policy",
+"g": "EU",
+"k": "watch",
+"n": "United Kingdom",
+"t": "Office for Budget Responsibility, 2026-10-28: the fiscal rule is met 'by a margin of £15 billion', and one point on interest rates moves debt interest by £16 billion. No card: no event since, and the next test is the next official forecast.",
+"u": "https://obr.uk/efo/economic-and-fiscal-outlook-october-2026/"
+},
+{
+"c": "credit",
+"g": "JP",
+"k": "calm",
+"n": "Japan",
+"t": "Bank of Japan, 2026-10-23: the financial system 'has been maintaining stability on the whole'; valuation losses on yen bonds 'have been increasing'.",
+"u": "https://www.boj.or.jp/en/research/brp/fsr/fsr261023.htm"
+},
+{
+"c": "fiscal policy",
+"g": "JP",
+"k": "watch",
+"n": "Japan",
+"t": "Japan's 10-year yield reached 2.927% on 2026-11-16 (Ministry of Finance). No separate card: the yield is already a condition of the Bank of Japan card.",
+"u": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv"
+},
+{
+"c": "monetary policy",
+"g": "CN",
+"k": "calm",
+"n": "China",
+"t": "People's Bank of China, committee meeting of 2026-09-19: policy stays 'moderately loose' and the yuan 'basically stable'.",
+"u": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026092416074632670/index.html"
+},
+{
+"c": "trade policy",
+"g": "CN",
+"k": "watch",
+"n": "China",
+"t": "Ministry of Commerce and customs, 2026-11-09: six export control announcements of 2025 stay suspended until 2027-01-10. The notice does not say what they control. Date to watch: 2027-01-10.",
+"u": "http://exportcontrol.mofcom.gov.cn/article/zcfg/gnzcfg/zcfggzqd/202611/1338.html"
+},
+{
+"c": "macro",
+"g": "AP",
+"k": "watch",
+"n": "Korea",
+"t": "Bank of Korea, 2026-11-26: household loan growth 'accelerated' and expectations of rising house prices around Seoul 'still remain high'. Listed as facts on the Korea rate card; no figure to count with.",
+"u": "https://www.bok.or.kr/eng/bbs/E0000634/view.do?depth=400423&depth2=400417&depth3=400423&menuNo=400423&nttId=11067086&oldMenuNo=400423&pageIndex=1&pageUnit=10&programType=newsDataEng&searchCnd=1"
+},
+{
+"c": "macro",
+"g": "AP",
+"k": "watch",
+"n": "Australia",
+"t": "Reserve Bank of Australia, 2026-11-03: 'housing prices have fallen significantly'. A fact on the Australia rate card; no figure read.",
+"u": "https://www.rba.gov.au/media-releases/2026/mr-26-30.html"
+},
+{
+"c": "credit",
+"g": "AP",
+"k": "calm",
+"n": "Indonesia",
+"t": "Bank Indonesia, 2026-11-18: bank capital ratio 24.30% and gross bad loans 2.07% in September.",
+"u": "https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2825426.aspx"
+},
+{
+"c": "monetary policy",
+"g": "AM",
+"k": "calm",
+"n": "Mexico",
+"t": "Bank of Mexico, 2026-11-05: rate cut to 6.25% by three votes to two; inflation 3.62%. It lists a weaker peso and trade policy as upside risks.",
+"u": "https://www.banxico.org.mx/publications-and-press/announcements-of-monetary-policy-decisions/%7B2E04D4F1-397A-2B77-F666-252D80D8EC69%7D.pdf"
+},
+{
+"c": "trade policy",
+"g": "AM",
+"k": "watch",
+"n": "Canada",
+"t": "Bank of Canada, 2026-10-28: 'Owing to new US tariffs, growth is expected to slow in the fourth quarter of 2026'. The tariff card's own sources do not name Canada, so Canada is not on it.",
+"u": "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/"
+},
+{
+"c": "fiscal policy",
+"g": "AM",
+"k": "watch",
+"n": "Brazil",
+"t": "Brazil's central bank, 2026-11-04: it 'continues to monitor how developments of domestic fiscal policy impact monetary policy and financial assets'. No fiscal document was read.",
+"u": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements"
+},
+{
+"c": "fiscal policy",
+"g": "AM",
+"k": "calm",
+"n": "Argentina",
+"t": "IMF staff, 2026-10-27: reserves beat the program target by about $4 billion; a primary surplus of 1.4% of GDP in 2026. Argentina's own sources were not read.",
+"u": "https://www.imf.org/en/news/articles/2026/10/27/pr26342-argentina-imf-reaches-sla-on-3rd-rev-under-eff-arrangement"
+},
+{
+"c": "monetary policy",
+"g": "XX",
+"k": "watch",
+"n": "Russia",
+"t": "Bank of Russia, 2026-10-23: key rate kept at 14.00%, inflation 6.8%, next meeting 2026-12-18. No card: we know of no listed fund for outside investors to watch.",
+"u": "https://www.cbr.ru/eng/press/keypr/"
+},
+{
+"c": "fiscal policy",
+"g": "XX",
+"k": "watch",
+"n": "Saudi Arabia",
+"t": "Saudi Ministry of Finance, 2026-10-01: 2027 deficit about 3.6% of GDP; oil activity down about 21.8% in 2026. Added to the oil card as a fact (same cause).",
+"u": "https://mof.gov.sa/en/w/saudi-ministry-of-finance-announces-pre-budget-statement-for-fy2027-expenditures-estimated-at-sar-1-392-bn-and-revenues-at-sar-1-202-bn"
+},
+{
+"c": "fiscal policy",
+"g": "XX",
+"k": "calm",
+"n": "South Africa",
+"t": "South African Reserve Bank, 2026-11-19: 'South Africa's fiscal position has improved'. No budget document was read.",
+"u": "https://www.resbank.co.za/en/home/publications/publication-detail-pages/statements/monetary-policy-statements/2026/november"
+},
+{
+"c": "credit",
+"g": "CN",
+"k": "watch",
+"n": "China",
+"t": "Central bank, 2026-11-13: household loans fell 1.46 trillion yuan in January to October. Regulator, 2026-11-20: banks' bad loans 1.54% of loans, up 0.02 points in the quarter, with provisions at 199.49% of bad loans. No separate card: same cause as the China domestic demand card, where these are now facts.",
+"u": "https://www.nfra.gov.cn/en/view/pages/ItemDetail.html?docId=1280114&itemId=983"
+},
+{
+"c": "fiscal policy",
+"g": "CN",
+"k": "watch",
+"n": "China",
+"t": "Ministry of Finance, 2026-10-23: budget revenue up 5.1% in the first three quarters, but land sale revenue down 27.9%; local government debt 60.65 trillion yuan at the end of September. No separate card: the fall in land revenue has the same cause as the China domestic demand card.",
+"u": "https://www.mof.gov.cn/zhengwuxinxi/caizhengxinwen/202610/t20261023_4003429.htm"
+},
+{
+"c": "fiscal policy",
+"g": "AP",
+"k": "calm",
+"n": "Korea",
+"t": "Korean government, 2027 budget proposal (cabinet decision of 2026-09-01): spending of 820.9 trillion won, up 12.8%, with the managed fiscal balance at -0.1% of GDP and government debt falling from 51.6% to 48.3% of GDP on higher chip-sector tax revenue. Read on the government's policy briefing site, not in the budget document.",
+"u": "https://www.korea.kr/news/policyFocusView.do?newsId=148970973&pkgId=49500845"
+},
+{
+"c": "fiscal policy",
+"g": "AP",
+"k": "calm",
+"n": "India",
+"t": "Indian government accounts to August 2026 (2026-09-30): receipts at 37.5% and spending at 38.9% of the year's budget. The page gives no deficit figure.",
+"u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2317034&lang=1&reg=6"
+},
+{
+"c": "trade policy",
+"g": "XX",
+"k": "watch",
+"n": "South Africa",
+"t": "US Trade Representative, 2026-11-02: South Africa's AGOA trade benefits end 'as of January 1, 2027'. South Africa's government says about 10% of its exports to the US, 1.7 billion dollars in 2025, used them. No card: too small a route to a listed market. Date to watch: 2027-01-01.",
+"u": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ambassador-greer-issues-statement-president-trumps-intent-terminate-rwanda-and-south-africa-agoa"
+},
+{
+"c": "credit",
+"g": "AM",
+"k": "calm",
+"n": "Canada",
+"t": "Bank of Canada Financial Stability Report, 2026-05-28: 'The Canadian financial system continues to be resilient'; large banks' capital ratio 13.7%. It also notes that a typical home price is down 20% from the 2022 peak. Six months old.",
+"u": "https://www.bankofcanada.ca/publications/financial-stability-report/financial-stability-report-2026/overall-assessment/"
+},
+{
+"c": "credit",
+"g": "AM",
+"k": "watch",
+"n": "Brazil",
+"t": "Brazil's central bank, Financial Stability Report (English release 2026-11-17): 'there is no relevant risk to financial stability', but bad household loans are at their highest since 2012 in most categories and are expected to stay under upward pressure. No card: no figure read to count an ending with.",
+"u": "https://www.bcb.gov.br/en/pressdetail/2697/nota"
+},
+{
+"c": "credit",
+"g": "XX",
+"k": "calm",
+"n": "South Africa",
+"t": "South African Reserve Bank Financial Stability Review, 2026-11-25: 'the South African financial system remains resilient'; the gap between credit and GDP widened to 2.6 points, above its 2-point guide for the first time since 2020. Only the first third was read in the original.",
+"u": "https://www.resbank.co.za/en/home/publications/publication-detail-pages/reviews/finstab-review/2026/second-edition"
+},
+{
+"c": "credit",
+"g": "XX",
+"k": "watch",
+"n": "Russia",
+"t": "Bank of Russia, 2026-01-30: 13.0% of unsecured consumer loans were non-performing; bank capital adequacy 13.3%. Ten months old; the next Financial Stability Review is due on 2026-12-04. No card: no listed route for outside investors.",
+"u": "https://www.cbr.ru/eng/press/PR/?file=639059686270504034FINSTAB_E.htm"
+},
+{
+"c": "geopolitical",
+"g": "CN",
+"k": "watch",
+"n": "China",
+"t": "Taiwan's defence ministry, 2026-11-12: a Chinese 'joint combat readiness patrol' with 29 aircraft sorties, 22 of them across the median line of the Taiwan Strait. Such patrols recur. No card: nothing to count an ending with. No Chinese government source was read.",
+"u": "https://www.mnd.gov.tw/en/News/PressRelease/88213"
+},
+{
+"c": "geopolitical",
+"g": "AP",
+"k": "watch",
+"n": "",
+"t": "Taiwan's defence ministry, 2026-11-12: 29 Chinese military aircraft sorties, 22 across the median line; Taiwan 'dispatched aircraft and naval vessels and deployed shore-based missile systems'. Same event as the China cell.",
+"u": "https://www.mnd.gov.tw/en/News/PressRelease/88213"
+},
+{
+"c": "geopolitical",
+"g": "JP",
+"k": "watch",
+"n": "Japan",
+"t": "Japan's foreign ministry: North Korea launched ballistic missiles on 2026-10-12; Japan, the US and Korea spoke the next day and called on it to stop. No card: no market route in an official source and nothing to count an ending with. The foreign minister's press conference of 2026-11-24 had no text yet.",
+"u": "https://www.mofa.go.jp/press/release/pressite_000001_02732.html"
+},
+{
+"c": "geopolitical",
+"g": "AP",
+"k": "watch",
+"n": "Korea",
+"t": "Japan's foreign ministry: North Korean ballistic missile launches on 2026-10-12. Same event as the Japan cell. No Korean government source was read.",
+"u": "https://www.mofa.go.jp/press/release/pressite_000001_02732.html"
+},
+{
+"c": "geopolitical",
+"g": "AM",
+"k": "watch",
+"n": "Mexico",
+"t": "US Treasury (OFAC), read 2026-11-30: on 2026-11-05 it published a determination under Executive Order 14404 that allows sanctions on foreign persons in the manufacturing, technology, electronics and marine sectors of the Cuban economy, with new Cuba designations; on 2026-11-04 it issued Venezuela General License 5AA on the Petróleos de Venezuela 2020 bond for dates on or after 2026-12-18. No official source read names a route from these to market prices, so no card. Statements by Latin American governments were not read.",
+"u": "https://ofac.treasury.gov/recent-actions/20261105"
+},
+{
+"c": "macro",
+"g": "US",
+"k": "calm",
+"n": "United States",
+"t": "Bureau of Economic Analysis, 2026-11-25: real GDP grew at an annual rate of 4.3% in the third quarter (2.2% in the second); final sales to private domestic buyers up 5.8%. Next estimate: 2026-12-23.",
+"u": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026"
+},
+{
+"c": "macro",
+"g": "EU",
+"k": "calm",
+"n": "European Union (euro area)",
+"t": "Eurostat, 2026-11-13: euro area GDP up 0.4% in the third quarter (0.6% in the second), Germany 0.2%, Italy 0.0%, Spain 0.6%. Next release: 2027-02-15.",
+"u": "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/2-13112026-ap"
+},
+{
+"c": "macro",
+"g": "EU",
+"k": "watch",
+"n": "France",
+"t": "Eurostat, 2026-11-13: French GDP fell 0.1% in the third quarter and is 0.1% below a year earlier. One quarter; added to the France budget card as a fact.",
+"u": "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/2-13112026-ap"
+},
+{
+"c": "macro",
+"g": "JP",
+"k": "watch",
+"n": "Japan",
+"t": "Cabinet Office, first estimate of 2026-11-16, read in its own data file on 2026-11-30: real GDP -0.0% in July to September (-0.1% at an annual rate) after +0.4%; private consumption down 0.3%, imports up 2.5%. An earlier reading here (+0.6%) came from a table with lost labels and was wrong. One flat quarter does not meet the card criteria; the second estimate is due 2026-12-08.",
+"u": "https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2026/qe263/tables/ritu-jk2631.csv"
+},
+{
+"c": "macro",
+"g": "AM",
+"k": "watch",
+"n": "Canada",
+"t": "Statistics Canada, 2026-10-30: GDP was flat in August and early information points to -0.1% in September and +0.3% for the third quarter. The third-quarter accounts are due on 2026-11-30. No card: growth is already a fact on the Canada rate card.",
+"u": "https://www150.statcan.gc.ca/n1/daily-quotidien/261030/dq261030a-eng.pdf"
+},
+{
+"c": "macro",
+"g": "XX",
+"k": "watch",
+"n": "Saudi Arabia",
+"t": "Saudi Ministry of Finance, 2026-10-01: real GDP is estimated to have fallen 3.6% in 2026 because oil activity fell about 21.8%. No separate card: same cause as the oil card, where it is a fact.",
+"u": "https://mof.gov.sa/en/w/saudi-ministry-of-finance-announces-pre-budget-statement-for-fy2027-expenditures-estimated-at-sar-1-392-bn-and-revenues-at-sar-1-202-bn"
+},
+{
+"c": "company",
+"g": "CN",
+"k": "rule",
+"n": "",
+"t": "Not looked at, by rule: the selection criteria open a card on a single company only if it is among the ten largest in the S&P 500 and the facts come from SEC filings (door d). No company outside the United States qualifies, so none was read. This is a limit of the criteria, not a finding.",
+"u": "https://github.com/ksjaj-hub/risk-ledger/blob/main/selection/criteria.json"
+},
+{
+"c": "company",
+"g": "JP",
+"k": "rule",
+"n": "",
+"t": "Not looked at, by rule: the selection criteria open a card on a single company only if it is among the ten largest in the S&P 500 and the facts come from SEC filings (door d). No company outside the United States qualifies, so none was read. This is a limit of the criteria, not a finding.",
+"u": "https://github.com/ksjaj-hub/risk-ledger/blob/main/selection/criteria.json"
+},
+{
+"c": "company",
+"g": "AP",
+"k": "rule",
+"n": "",
+"t": "Not looked at, by rule: the selection criteria open a card on a single company only if it is among the ten largest in the S&P 500 and the facts come from SEC filings (door d). No company outside the United States qualifies, so none was read. This is a limit of the criteria, not a finding.",
+"u": "https://github.com/ksjaj-hub/risk-ledger/blob/main/selection/criteria.json"
+},
+{
+"c": "company",
+"g": "AM",
+"k": "rule",
+"n": "",
+"t": "Not looked at, by rule: the selection criteria open a card on a single company only if it is among the ten largest in the S&P 500 and the facts come from SEC filings (door d). No company outside the United States qualifies, so none was read. This is a limit of the criteria, not a finding.",
+"u": "https://github.com/ksjaj-hub/risk-ledger/blob/main/selection/criteria.json"
+},
+{
+"c": "company",
+"g": "XX",
+"k": "rule",
+"n": "",
+"t": "Not looked at, by rule: the selection criteria open a card on a single company only if it is among the ten largest in the S&P 500 and the facts come from SEC filings (door d). No company outside the United States qualifies, so none was read. This is a limit of the criteria, not a finding.",
+"u": "https://github.com/ksjaj-hub/risk-ledger/blob/main/selection/criteria.json"
+}
+],
+"members": [
+{
+"m": "US",
+"n": "United States",
+"o": "cards",
+"r": "Cards opened earlier; not re-read in this pass. Second pass: third-quarter GDP (second estimate, 2026-11-25), read in full."
+},
+{
+"m": "EU",
+"n": "European Union (euro area)",
+"o": "cards",
+"r": "ECB press release on its Financial Stability Review, 2026-11-18, read in full. The Review itself was seen only in a tool's summary. Second pass: Eurostat GDP flash estimate of 2026-11-13 in full; Commission press releases on the 20th and 21st Russia sanctions packages (2026-04-23, 2026-07-23) and the listings of 2026-10-12. The Council's pages refuse automated reading."
+},
+{
+"m": "DE",
+"n": "Germany",
+"o": "reviewed",
+"r": "Bundesbank press release on its Financial Stability Review, 2026-11-12, read in full. The Review itself and the federal budget were not read."
+},
+{
+"m": "FR",
+"n": "France",
+"o": "cards",
+"r": "Fiscal council opinion of 2026-09-25 (to page 27) and the National Assembly's page on the vote of 2026-11-04. Second pass: third-quarter GDP from Eurostat's flash estimate."
+},
+{
+"m": "IT",
+"n": "Italy",
+"o": "reviewed",
+"r": "Bank of Italy's summary page for Financial Stability Report 2/2026, 2026-11-13. The full report and the budget were not read."
+},
+{
+"m": "GB",
+"n": "United Kingdom",
+"o": "cards",
+"r": "Bank of England decision of 2026-11-04 and Financial Stability Report of 2026-11-26 (first half in the original), statistics office inflation release; budget office outlook of 2026-10-28 (first third in the original). Second pass: Prime Minister's Office statement on Russia sanctions of 2026-11-12 in full, the government's list of sanctions notices, and the release of 2026-10-01."
+},
+{
+"m": "JP",
+"n": "Japan",
+"o": "cards",
+"r": "Bank of Japan outlook of 2026-10-30 and Financial System Report page of 2026-10-23 (summary PDF to about 70%); Ministry of Finance yields. Second pass: Cabinet Office GDP estimate of 2026-11-16 (read again in the data file on 2026-11-30); foreign ministry release on North Korea of 2026-10-13."
+},
+{
+"m": "CN",
+"n": "China",
+"o": "cards",
+"r": "Statistics bureau property release of 2026-11-16, central bank committee statement of 2026-09-19, commerce ministry notice of 2026-11-09, each in full. The central bank's quarterly report could not be opened. Second pass: central bank financial statistics for October (2026-11-13) and the regulator's third-quarter bank statistics (2026-11-20) in full; Ministry of Finance press conference and local debt page of 2026-10-23. Taiwan's defence ministry release of 2026-11-12. The central bank's quarterly report (PDF) still could not be opened."
+},
+{
+"m": "KR",
+"n": "Korea",
+"o": "cards",
+"r": "Bank of Korea decision and the Governor's remarks of 2026-11-26, read in full. Second pass: the 2027 budget proposal on the government's policy briefing site. The budget document itself was not read."
+},
+{
+"m": "IN",
+"n": "India",
+"o": "cards",
+"r": "Reserve Bank resolution of 2026-10-07 in full; parts of the Governor's statement and of the minutes. Second pass: government accounts to August 2026 (press release of 2026-09-30)."
+},
+{
+"m": "ID",
+"n": "Indonesia",
+"o": "cards",
+"r": "Bank Indonesia release of 2026-11-18, read in full; top of the release of 2026-06-09."
+},
+{
+"m": "AU",
+"n": "Australia",
+"o": "cards",
+"r": "Reserve Bank decision statements of 2026-11-03 and 2026-05-05 in full. The minutes came back only as a tool's extraction."
+},
+{
+"m": "CA",
+"n": "Canada",
+"o": "cards",
+"r": "Bank of Canada decision of 2026-10-28 and summary of deliberations of 2026-11-10, in full. Its Financial Stability Report was not read. Second pass: Financial Stability Report 2026 (overall assessment, households, banks) in full; Statistics Canada GDP for the second quarter and for August."
+},
+{
+"m": "MX",
+"n": "Mexico",
+"o": "reviewed",
+"r": "Bank of Mexico statement of 2026-11-05, read in full."
+},
+{
+"m": "BR",
+"n": "Brazil",
+"o": "cards",
+"r": "Central bank statements of 2026-11-04 and 2026-09-16, read in full. Second pass: the central bank's English release on its Financial Stability Report (2026-11-17), in full. The report itself was not read."
+},
+{
+"m": "AR",
+"n": "Argentina",
+"o": "reviewed",
+"r": "IMF press release of 2026-10-27 on the staff-level agreement, in full. No Argentine official source was read."
+},
+{
+"m": "TR",
+"n": "Türkiye",
+"o": "cards",
+"r": "IMF staff statement of 2026-11-27 (about half in the original), central bank releases of 2026-10-22 and 2026-08-23. Second pass: the central bank's releases 2026-43 to 2026-52 were opened by number; 2026-51 and 2026-52 (2026-11-26), 2026-49 and the top of the meeting summary 2026-47 were read. Weekly reserve data were not read."
+},
+{
+"m": "SA",
+"n": "Saudi Arabia",
+"o": "cards",
+"r": "Ministry of Finance news page on the 2027 pre-budget statement, 2026-10-01. The full statement was not read."
+},
+{
+"m": "ZA",
+"n": "South Africa",
+"o": "cards",
+"r": "Reserve Bank statement and forecast report of 2026-11-19, read in full. Second pass: Financial Stability Review of 2026-11-25 (page in full, first third of the report); US Trade Representative and South African government statements on AGOA of 2026-11-02."
+},
+{
+"m": "RU",
+"n": "Russia",
+"o": "cards",
+"r": "Bank of Russia key rate release of 2026-10-23, in full. EU sanctions pages could not be read. Second pass: the Bank of Russia's macroprudential decisions of 2026-01-30 and its publication calendar; UK, Commission and US Treasury pages on sanctions. No Russian government source on the war or the talks was read."
+},
+{
+"m": "AU_UNION",
+"n": "African Union",
+"o": "not_covered",
+"r": "Not covered: it has no single central bank or budget to read."
+}
+]
+}
