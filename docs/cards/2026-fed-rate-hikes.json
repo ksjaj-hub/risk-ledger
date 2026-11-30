@@ -211,9 +211,9 @@
 "en": "2-year Treasury yield minus the top of the Fed's target range",
 "ko": "2년 국채 금리에서 연준 목표 범위 상단을 뺀 값",
 "unit": "pt",
-"value": 0.61,
-"as_of": "2026-11-25",
-"percentile_5y": 80,
+"value": 0.69,
+"as_of": "2026-11-27",
+"percentile_5y": 82,
 "shows": true,
 "rule": "above_zero"
 },
