@@ -5,9 +5,18 @@
     python scripts/own_blocked.py flows    B3 from Federal Reserve Z.1 on FRED      -> research/own/build_flows.json
 
 Definitions are in research/own/catalog.json (later_batches), fixed before the files were read. `build` needs
-OWN_PRIVATE to point at a folder holding aaii.csv (date,bull,bear: the AAII history, fetched in a browser) and
-SENTIMENT.xlsx (the Baker-Wurgler file). Those files and the three rank series stay out of the repository
-(.gitignore); only the results are committed. Judged with "own_run.py screen|confirm|holdout blocked" and "... flows".
+OWN_PRIVATE to point at a folder holding aaii.csv (date,bull,bear) and SENTIMENT.xlsx. Neither file nor the rank
+series made from them is committed; only the results are. To rebuild them:
+
+    SENTIMENT.xlsx  fetched by `build` itself from the authors' repository (BW_URL) when it is not in the folder.
+    aaii.csv        AAII does not serve scripts. Download https://www.aaii.com/files/surveys/sentiment.xls in a
+                    browser, then: python scripts/own_blocked.py aaii path/to/sentiment.xls
+                    (first sheet; date in column A, bullish in B, bearish in D; weeks with all three answers).
+
+The files used on 2026-11-30 (sha256): aaii.csv 0663442c6bd6...a703ae, 2,050 weeks 1987-07-24 to 2026-11-19;
+SENTIMENT.xlsx 786bb263ce58...ed68dc. Both sources add rows and the authors revise theirs, so a later download
+will not match these hashes; build_blocked.json records the span that was read.
+Judged with "own_run.py screen|confirm|holdout blocked" and "... flows".
 """
 import csv, json, os, pathlib, sys
 
@@ -17,6 +26,7 @@ import own_core as C
 import own_data as D
 
 OUT = D.ROOT / "research" / "own"
+BW_URL = "https://raw.githubusercontent.com/BWInvestorSentimentIndex/BakerandWurglerInvestorSentimentIndex/main/SENTIMENT.xlsx"
 CAT = {x["id"]: x for x in json.loads((OUT / "catalog.json").read_text())["later_batches"]}
 
 
@@ -37,6 +47,8 @@ def build():
     a = [(r["date"], float(r["bull"]) - float(r["bear"])) for r in csv.DictReader(open(priv / "aaii.csv"))]
     obs = [(a[i][0], float(np.mean([v for _, v in a[i - 3:i + 1]]))) for i in range(3, len(a))]  # mean of the last four surveys
     log["B1"] = _log(R, M, "B1", D.asof(obs, M.days, 1, 21), {"surveys": len(a), "data_first": a[0][0], "data_last": a[-1][0]})
+    if not (priv / "SENTIMENT.xlsx").exists():
+        (priv / "SENTIMENT.xlsx").write_bytes(D.http(BW_URL))
     ws = openpyxl.load_workbook(priv / "SENTIMENT.xlsx", read_only=True, data_only=True)["DATA"]
     rows = list(ws.iter_rows(values_only=True))
     col = {h: i for i, h in enumerate(rows[0]) if h}
@@ -69,5 +81,24 @@ def flows():
     print(json.dumps(log))
 
 
+def aaii(path):
+    """sentiment.xls as downloaded -> aaii.csv in OWN_PRIVATE (shares of 1 with three decimals, as the screen read it)."""
+    import datetime
+    import xlrd
+    sh, rows = xlrd.open_workbook(path).sheet_by_index(0), []
+    for i in range(sh.nrows):
+        d, bull, neutral, bear = (sh.cell_value(i, j) if j < sh.ncols else "" for j in range(4))
+        if all(isinstance(v, float) for v in (d, bull, neutral, bear)) and 20000 < d < 80000 and bull + neutral + bear > 0:
+            day = datetime.date(1899, 12, 30) + datetime.timedelta(days=int(d))
+            k = 1 if max(bull, neutral, bear) <= 1 else 100  # the file holds shares of 1
+            rows.append((day.isoformat(), "%.3f" % (bull / k), "%.3f" % (bear / k)))
+    out = pathlib.Path(os.environ["OWN_PRIVATE"]) / "aaii.csv"
+    with open(out, "w") as f:
+        f.write("date,bull,bear\n")
+        for r in rows:
+            f.write("%s,%s,%s\n" % r)
+    print(len(rows), rows[0], rows[-1])
+
+
 if __name__ == "__main__":
-    {"build": build, "flows": flows}[sys.argv[1]]()
+    {"build": build, "flows": flows, "aaii": aaii}[sys.argv[1]](*sys.argv[2:])

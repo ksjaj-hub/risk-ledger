@@ -520,6 +520,8 @@ def save_series(name, M, rk):
 
 def load_series(name, M):
     rk = np.full(M.N, nan)
+    if not (SER / f"{name}.csv").exists():  # the series are not committed (see research/own/README.md, "How it is run")
+        raise SystemExit(f"research/own/series/{name}.csv is missing: run the build command of its batch first, in the same job")
     for line in (SER / f"{name}.csv").read_text().splitlines()[1:]:
         d, v = line.split(",")
         i = M.ix(d)

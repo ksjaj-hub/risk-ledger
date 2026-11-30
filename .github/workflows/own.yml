@@ -23,8 +23,12 @@ jobs:
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
-        # research/own/stage.txt names the script and its arguments, one run per push
-        run: python scripts/$(head -1 research/own/stage.txt)
+        # research/own/stage.txt names a script and its arguments on each line; the lines run in order in
+        # one job, because the rank series (research/own/series/) are not committed and must be built first
+        run: |
+          grep -v '^[[:space:]]*$' research/own/stage.txt | while read -r line; do
+            echo "== $line"; python scripts/$line || exit 1
+          done
       - name: Commit
         if: always()
         run: |

@@ -167,7 +167,7 @@
    "name": "vvix",
    "higher_means_riskier": "VVIX level",
    "source": "Cboe VVIX_History.csv",
-   "basis": "Park 2015 (J. Futures Markets), volatility of volatility and tail risk.",
+   "basis": "Park 2015 (J. Financial Markets), volatility of volatility and tail risk.",
    "clock": "fast",
    "history_from": "2006"
   },
