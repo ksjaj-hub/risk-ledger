@@ -250,6 +250,8 @@ a.row.th{display:block;padding:10px 0}.row.th .ti{font-weight:600}.row.th .one{w
 .sbar{height:6px;background:var(--line2);margin:7px 0 3px;max-width:340px}.sbar i{display:block;height:6px}
 .also{color:var(--muted);font-size:13.5px;padding:6px 0 2px}.also a{display:inline-flex;align-items:center;min-height:44px;color:var(--fg)}
 #thh[hidden]{display:none}
+.stale{margin:4px 0 10px;padding:10px 12px;border:1px solid var(--watch);border-left-width:4px;color:var(--fg);font-size:15px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 </style>
 </head>
 <body>
@@ -266,6 +268,7 @@ a.row.th{display:block;padding:10px 0}.row.th .ti{font-weight:600}.row.th .one{w
   <section class="hero" data-v="home">
     <div class="lbl" data-t="kick"></div>
     <h1 id="hh" tabindex="-1" data-t="h1"></h1>
+    <p class="stale" id="stale" role="status" hidden></p>
     <a class="gz" href="#backdrop"><span class="garc"><svg id="garc" viewBox="0 0 220 122" aria-hidden="true"></svg><span class="gzn"><b id="gnum">…</b><span id="state">…</span></span></span><span id="gmean" class="gm"></span><span id="score" class="bn"></span><span id="dur1" hidden></span></a>
     <a class="ins" href="#backdrop" id="ins"></a>
   </section>
@@ -306,7 +309,7 @@ a.row.th{display:block;padding:10px 0}.row.th .ti{font-weight:600}.row.th .one{w
   <section id="history" data-v="method"><details><summary><h2 data-t="hist"></h2></summary><ul id="hist" class="wk"></ul></details></section>
   <p class="glk" data-v="home risks sectors past record"><a class="more" href="#glossary" data-t="glk"></a><a class="more" href="#method" data-t="mthk"></a></p>
   <section class="sec" data-v="weekly"><h2 data-t="wkh"></h2><p data-t="wkp"></p><ul id="issues" class="iss"></ul></section>
-  <section class="sub" data-v="home weekly"><p><b data-t="subh"></b> <span data-t="subp"></span> <a id="subr" href="weekly/1.html" data-t="subr"></a></p><form id="subf" novalidate><input id="subm" type="email" name="email" autocomplete="email" inputmode="email" required aria-label="Email address"><select id="subl" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option></select><button class="btn" type="submit" data-t="subb"></button><span id="subs" role="status" aria-live="polite"></span></form></section>
+  <section class="sub" data-v="home weekly"><p><b data-t="subh"></b> <span data-t="subp"></span> <a id="subr" href="weekly/1.html" data-t="subr"></a></p><form id="subf" novalidate><input id="subm" type="email" name="email" autocomplete="email" inputmode="email" required aria-label="Email address"><select id="subl" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option></select><div class="hp" aria-hidden="true"><label for="ssite">Leave this empty</label><input id="ssite" name="website" type="text" tabindex="-1" autocomplete="off"></div><button class="btn" type="submit" data-t="subb"></button><span id="subs" role="status" aria-live="polite"></span></form></section>
   <p class="wl" data-v="home weekly"><span data-t="wlp"></span> <a class="more" href="alerts.html" data-t="wlk"></a> · <a class="more" href="privacy.html" data-t="prv"></a></p>
 </main>
 <footer class="foot"><div class="wrap" data-t="foot"></div></footer>
@@ -379,6 +382,12 @@ function rMap(){const t=T[lang],M=D.aids.map,sec=document.getElementById("mapsec
 function head(){const t=T[lang];document.getElementById("vh").textContent=t.nav[tab];document.title=tab==="home"?"AFMX: "+t.h1.replace(/\.$/,""):t.nav[tab]+" · AFMX"}
 function mine(){let v="";try{v=localStorage.getItem("sectors")||""}catch(e){v=window._sc||""}return v?v.split(","):[]}
 function setMine(a){window._sc=a.join(",");try{localStorage.setItem("sectors",window._sc)}catch(e){}}
+// Data-delay warning: shown above the gauge when more than 3 US trading days have passed since the last record.
+// Days are counted on New York dates; NYSE full-day holidays are listed through NYSE_LAST (weekdays only after that;
+// scripts/quality_check.js fails once the list runs out).
+const NYSE_OFF="2026-01-01 2026-01-19 2026-02-16 2026-04-03 2026-05-25 2026-06-19 2026-07-03 2026-09-07 2026-11-26 2026-12-25 2027-01-01 2027-01-18 2027-02-15 2027-03-26 2027-05-31 2027-06-18 2027-07-05 2027-09-06 2027-11-25 2027-12-24".split(" "),NYSE_LAST=2027;
+const nyDate=ms=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(ms);
+const tdays=(a,b)=>{let n=0;const d=new Date(a+"T12:00:00Z"),e=new Date(b+"T12:00:00Z");while(d<e){d.setUTCDate(d.getUTCDate()+1);const w=d.getUTCDay();if(w&&w<6&&!NYSE_OFF.includes(d.toISOString().slice(0,10)))n++}return n};
 const fmt=d=>lang==="ko"?d.replaceAll("-","."):new Date(d+"T00:00:00Z").toLocaleDateString(T[lang].loc,{year:"numeric",month:"short",day:"numeric",timeZone:"UTC"});
 // a term the reader can tap: its meaning opens right under it, read from the same glossary the Method page shows
 function tm(key,label,cls){const b=$("button","tm"+(cls?" "+cls:""),label);b.type="button";b.setAttribute("aria-expanded","false");
@@ -455,6 +464,8 @@ function render(){
   const cn=id=>t.comp[id]||D.rule.components[id]||id;
   const L=D.latest,cs=document.getElementById("comps");cs.replaceChildren();
   if(L){
+    {const s=document.getElementById("stale"),r=L.recorded_at_utc?new Date(L.recorded_at_utc):null,late=r&&!isNaN(r)&&tdays(nyDate(r),nyDate(Date.now()))>3,p2=n=>String(n).padStart(2,"0");
+     s.hidden=!late;s.textContent=late?t.stale(fmt(r.getFullYear()+"-"+p2(r.getMonth()+1)+"-"+p2(r.getDate()))):""}
     const si=STATES.indexOf(L.state);st.textContent=stName(L.state);st.style.color=SCOL[si];
     {const n2=document.getElementById("now2"),b=$("span","big",stName(L.state)),s2=$("span","scale");b.style.color=SCOL[si];s2.setAttribute("aria-hidden","true");scaleBar(s2,L.score,si);n2.replaceChildren(b,s2,$("span","bn","AFMX "+L.score+t.of+inBand(t,L,si)))}
     {let d0=null;const H=D.history||[];for(let i=H.length-1;i>=0&&H[i].state===L.state;i--)d0=H[i].date;document.getElementById("score").textContent="AFMX"+inBand(t,L,si)+(d0?" · "+t.since1(fmt(d0)):"")}gauge(document.getElementById("garc"),L.score,si);document.getElementById("gnum").textContent=L.score;
@@ -650,14 +661,19 @@ document.getElementById("skip").addEventListener("click",ev=>{ev.preventDefault(
   const f=document.getElementById("subf"),m=document.getElementById("subm"),st=document.getElementById("subs"),b=f.querySelector("button");
   const U="https://docs.google.com/forms/d/e/1FAIpQLScYx3wNjWsTZgOAcSVpYizasiIc8ThT8n5nMW7SSsMjkU6Liw/formResponse";
   const say=k=>{window.subState=k;const l=document.documentElement.lang==="ko"?"ko":"en";st.textContent=(T[l]||{})[k]||""};
+  // spam guard in this browser only: hidden field, one send a minute (last send time kept in this browser), stricter email check
+  const okMail=v=>v.length<=254&&/^[^\s@|,;"<>()]{1,64}@([\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?\.)+[\p{L}][\p{L}\p{N}-]*[\p{L}\p{N}]$/u.test(v)&&!/^\.|\.\.|\.@/.test(v);
+  const recent=k=>{try{const d=Date.now()-(+localStorage.getItem(k)||0);return d>=0&&d<60000}catch(e){return false}},mark=k=>{try{localStorage.setItem(k,String(Date.now()))}catch(e){}};
   const sl=document.getElementById("subl"),LANG_ENTRY="";sl.addEventListener("change",()=>{sl.dataset.touched="1"});
   f.addEventListener("submit",ev=>{
     ev.preventDefault();
     const v=m.value.trim();
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){say("subbad");m.focus();return}
+    if(!okMail(v)){say("subbad");m.focus();return}
+    if(document.getElementById("ssite").value){f.classList.add("done");say("subok");return}  // hidden field filled: a bot
+    if(recent("sent:weekly")){say("subwait");return}
     b.disabled=true;
     fetch(U,{method:"POST",mode:"no-cors",body:new URLSearchParams(LANG_ENTRY?{"entry.709984895":v,[LANG_ENTRY]:sl.value}:{"entry.709984895":v})})
-      .then(()=>{f.classList.add("done");say("subok")})
+      .then(()=>{mark("sent:weekly");f.classList.add("done");say("subok")})
       .catch(()=>{b.disabled=false;say("suberr")});
   });
 })();

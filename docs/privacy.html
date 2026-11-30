@@ -40,13 +40,14 @@ input::placeholder{color:var(--muted)}
 .btn{background:var(--fg);color:var(--bg);border:1px solid var(--fg);font:inherit;font-weight:600;font-size:14px;padding:0 16px;min-height:44px;cursor:pointer;border-radius:0}
 .btn:disabled{opacity:.6}
 #st{flex-basis:100%;margin:10px 0 0;font-size:15px}#st:empty{display:none}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 </style>
 </head>
 <body>
 <div class="bar"><div class="wrap"><a class="brand" href="./">AFMX</a><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ko">한국어</button></div></div></div>
 <main class="wrap">
 <h1><span lang="en">Privacy notice</span><span lang="ko">개인정보 안내</span></h1>
-<p class="lead"><span lang="en">AFMX is a beta run by one person in the Republic of Korea. This page says what is collected when you subscribe to the weekly note or join the alerts waitlist, where it is kept, for how long, and how to have it removed. Written 2026-11-28.</span><span lang="ko">AFMX는 대한민국에서 한 사람이 운영하는 베타 서비스입니다. 주간 글을 구독하거나 알림 대기 명단에 등록할 때 무엇을 받고, 어디에 얼마나 보관하며, 어떻게 지울 수 있는지 적습니다. 2026년 11월 28일 작성.</span></p>
+<p class="lead"><span lang="en">AFMX is a beta run by one person in the Republic of Korea. This page says what is collected when you subscribe to the weekly note or join the alerts waitlist, where it is kept, for how long, and how to have it removed. Written 2026-11-28, last changed 2026-11-30.</span><span lang="ko">AFMX는 대한민국에서 한 사람이 운영하는 베타 서비스입니다. 주간 글을 구독하거나 알림 대기 명단에 등록할 때 무엇을 받고, 어디에 얼마나 보관하며, 어떻게 지울 수 있는지 적습니다. 2026년 11월 28일 작성, 2026년 11월 30일 수정.</span></p>
 <p class="big"><span lang="en">We collect only what you type into a form. No cookies, no ad or analytics trackers, and nothing is sold or shared for marketing.</span><span lang="ko">양식에 직접 적은 것만 받습니다. 쿠키와 광고·분석 추적 도구를 쓰지 않고, 받은 정보를 팔거나 마케팅용으로 넘기지 않습니다.</span></p>
 
 <h2><span lang="en">1. What is collected and why</span><span lang="ko">1. 받는 정보와 목적</span></h2>
@@ -59,7 +60,7 @@ input::placeholder{color:var(--muted)}
 
 <h2><span lang="en">2. Where it is kept</span><span lang="ko">2. 보관하는 곳</span></h2>
 <p><span lang="en">Form answers are sent over an encrypted connection to Google Forms and kept in the operator's Google account (Google LLC, United States). This means your data is transferred to and stored in the United States, at the moment you send the form, for the period in section 3. Only the operator can read the answers.</span><span lang="ko">양식에 적은 내용은 암호화된 연결로 Google Forms에 전송되어 운영자의 Google 계정에 보관됩니다(Google LLC, 미국). 즉 양식을 보내는 시점에 위 항목이 미국으로 이전되어 3번의 기간 동안 보관됩니다. 운영자만 응답을 볼 수 있습니다.</span></p>
-<p><span lang="en">The site itself is served by GitHub Pages and loads fonts from Google Fonts. Like any web host, those services see your IP address when a page loads; AFMX does not receive or keep it. Your language and sector choices on the main page are saved in your own browser only.</span><span lang="ko">사이트는 GitHub Pages로 제공되고 글꼴은 Google Fonts에서 불러옵니다. 다른 웹 호스팅과 마찬가지로 페이지를 불러올 때 이 서비스들이 IP 주소를 보게 되지만, AFMX는 그것을 받거나 보관하지 않습니다. 메인 페이지에서 고른 언어와 섹터는 사용하시는 브라우저에만 저장됩니다.</span></p>
+<p><span lang="en">The site itself is served by GitHub Pages and loads fonts from Google Fonts. Like any web host, those services see your IP address when a page loads; AFMX does not receive or keep it. Your language and sector choices on the main page are saved in your own browser only, and so is the time you last sent each form, which is used only to stop the same form being sent twice within a minute. None of these is a cookie, and none of them is sent to AFMX.</span><span lang="ko">사이트는 GitHub Pages로 제공되고 글꼴은 Google Fonts에서 불러옵니다. 다른 웹 호스팅과 마찬가지로 페이지를 불러올 때 이 서비스들이 IP 주소를 보게 되지만, AFMX는 그것을 받거나 보관하지 않습니다. 메인 페이지에서 고른 언어와 섹터, 그리고 각 양식을 마지막으로 보낸 시각도 사용하시는 브라우저에만 저장됩니다. 보낸 시각은 같은 양식이 1분 안에 두 번 전송되는 것을 막는 데에만 씁니다. 이 중 어느 것도 쿠키가 아니며 AFMX로 전송되지 않습니다.</span></p>
 
 <h2><span lang="en">3. How long</span><span lang="ko">3. 보관 기간</span></h2>
 <ul>
@@ -69,7 +70,7 @@ input::placeholder{color:var(--muted)}
 
 <h2 id="remove"><span lang="en">4. Remove me, or see what is held</span><span lang="ko">4. 삭제와 열람</span></h2>
 <p><span lang="en">You can ask to see, correct or delete what is held about you, or withdraw consent. To be removed from both lists, enter the address you signed up with. Removal is done by hand, within 10 days.</span><span lang="ko">보관된 내 정보의 열람, 정정, 삭제나 동의 철회를 요청할 수 있습니다. 두 명단에서 모두 빠지려면 등록한 주소를 적어 주세요. 삭제는 손으로 처리하며 10일 안에 끝냅니다.</span></p>
-<form id="rf" novalidate><input id="em" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com" aria-label="Email address"><button class="btn" type="submit"><span lang="en">Remove me</span><span lang="ko">삭제 요청</span></button><p id="st" role="status" aria-live="polite"></p></form>
+<form id="rf" novalidate><input id="em" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com" aria-label="Email address"><div class="hp" aria-hidden="true"><label for="rsite">Leave this empty</label><input id="rsite" name="website" type="text" tabindex="-1" autocomplete="off"></div><button class="btn" type="submit"><span lang="en">Remove me</span><span lang="ko">삭제 요청</span></button><p id="st" role="status" aria-live="polite"></p></form>
 <p style="margin-top:14px"><span lang="en">Contact for anything about your data, including requests to see or correct it: <a href="mailto:AFMX.risk@gmail.com">AFMX.risk@gmail.com</a></span><span lang="ko">열람·정정 요청을 포함해 개인정보에 관한 문의: <a href="mailto:AFMX.risk@gmail.com">AFMX.risk@gmail.com</a></span></p>
 
 <h2><span lang="en">5. Other things to know</span><span lang="ko">5. 그 밖에</span></h2>
@@ -81,16 +82,22 @@ input::placeholder{color:var(--muted)}
 <p class="su"><a href="./"><span lang="en">Back to the record</span><span lang="ko">기록으로 돌아가기</span></a></p>
 </main>
 <script>
-const M={en:{bad:"Please enter a valid email address.",ok:"Request received. You will be removed within 10 days.",err:"Could not send it. Please try again in a moment."},ko:{bad:"이메일 주소를 다시 확인해 주세요.",ok:"요청을 받았습니다. 10일 안에 삭제하겠습니다.",err:"보내지 못했습니다. 잠시 뒤 다시 시도해 주세요."}};
+const M={en:{bad:"Please enter a valid email address.",ok:"Request received. You will be removed within 10 days.",err:"Could not send it. Please try again in a moment.",wait:"This browser sent a request less than a minute ago. Please wait a minute and try again."},ko:{bad:"이메일 주소를 다시 확인해 주세요.",ok:"요청을 받았습니다. 10일 안에 삭제하겠습니다.",err:"보내지 못했습니다. 잠시 뒤 다시 시도해 주세요.",wait:"이 브라우저에서 1분 안에 이미 요청을 보냈습니다. 1분 뒤 다시 시도해 주세요."}};
 let lang="en";try{lang=localStorage.getItem("lang")||((navigator.language||"").startsWith("ko")?"ko":"en")}catch(e){if((navigator.language||"").startsWith("ko"))lang="ko"}
 {const q=new URLSearchParams(location.search).get("lang");if(q==="ko"||q==="en")lang=q}
 const st=document.getElementById("st");let state="";
 const set=()=>{document.documentElement.lang=lang;document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));if(state)st.textContent=M[lang][state]};
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;try{localStorage.setItem("lang",lang)}catch(e){}set()}));set();
 const f=document.getElementById("rf"),em=document.getElementById("em"),btn=f.querySelector(".btn"),say=k=>{state=k;st.textContent=M[lang][k]};
-f.addEventListener("submit",ev=>{ev.preventDefault();const v=em.value.trim();if(!/^[^\s@|]+@[^\s@|]+\.[^\s@|]{2,}$/.test(v)){say("bad");em.focus();return}btn.disabled=true;
+// spam guard in this browser only: hidden field, one send a minute (last send time kept in this browser), stricter email check
+const okMail=v=>v.length<=254&&/^[^\s@|,;"<>()]{1,64}@([\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?\.)+[\p{L}][\p{L}\p{N}-]*[\p{L}\p{N}]$/u.test(v)&&!/^\.|\.\.|\.@/.test(v);
+const recent=k=>{try{const d=Date.now()-(+localStorage.getItem(k)||0);return d>=0&&d<60000}catch(e){return false}},mark=k=>{try{localStorage.setItem(k,String(Date.now()))}catch(e){}};
+f.addEventListener("submit",ev=>{ev.preventDefault();const v=em.value.trim();if(!okMail(v)){say("bad");em.focus();return}
+  if(document.getElementById("rsite").value){say("ok");return}
+  if(recent("sent:remove")){say("wait");return}
+  btn.disabled=true;
   fetch("https://docs.google.com/forms/d/e/1FAIpQLScYx3wNjWsTZgOAcSVpYizasiIc8ThT8n5nMW7SSsMjkU6Liw/formResponse",{method:"POST",mode:"no-cors",body:new URLSearchParams({"entry.709984895":v+" | remove"})})
-    .then(()=>say("ok")).catch(()=>{btn.disabled=false;say("err")})});
+    .then(()=>{mark("sent:remove");say("ok")}).catch(()=>{btn.disabled=false;say("err")})});
 </script>
 </body>
 </html>

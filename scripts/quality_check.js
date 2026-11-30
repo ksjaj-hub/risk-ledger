@@ -27,6 +27,9 @@ const facts=ev.flatMap(e=>e.sourced_facts),linked=facts.filter(f=>typeof f==="ob
 add("content","fact_links",linked===facts.length,`${linked}/${facts.length} facts carry their own link`,"every fact links to its article");
 const fresh=live.filter(e=>(today-new Date(e.history[e.history.length-1].date+"T00:00:00Z"))/day<=8).length;
 add("content","freshness",fresh===live.length,`${fresh}/${live.length} open cards reviewed in the last 7 days`,"all open cards");
+// the data-delay warning on the home page skips NYSE holidays only as far as its list goes (NYSE_LAST in docs/index.html)
+{const m=fs.readFileSync(path.join(ROOT,"docs/index.html"),"utf8").match(/NYSE_LAST=(\d{4})/),y=new Date().getUTCFullYear(),last=m?+m[1]:0;
+ add("content","holiday_list",last>=y+(new Date().getUTCMonth()>=10?1:0),`NYSE holidays listed through ${last||"(not found)"}`,"this year, and next year from November on (docs/index.html NYSE_OFF)")}
 const L=Object.values(D.aids.links||{}).flatMap(o=>Object.values(o)),unc=L.filter(l=>l.level==="unconfirmed").length;
 add("content","judgment_only_share",unc/L.length<0.3,`${unc}/${L.length} (${Math.round(100*unc/L.length)}%)`,"under 30%");
 const cs=(D.hindsight.cases||[]),ok=cs.filter(c=>c.outcome==="ok").length;
