@@ -518,7 +518,7 @@
    "2022-russia-ukraine-war-oil-sanctions": {
     "door": "a",
     "results": {
-     "S1": "partly",
+     "S1": "met",
      "S2": "met",
      "S3": "met",
      "S4": "met",
@@ -526,8 +526,8 @@
      "S6": "met"
     },
     "gap": {
-     "en": "The state of the peace talks is known only from the UK government's statement; no Russian, Ukrainian or US government source was read, and the Council of the EU's pages refuse automated reading. The war began in 2022 and the card opened on 2026-11-29, so its conditions were written years in. It reaches prices through oil, like the US-Iran card, though the cause is a different war.",
-     "ko": "평화 회담의 상태는 영국 정부 발표문으로만 알고 있습니다. 러시아·우크라이나·미국 정부의 출처는 읽지 못했고, 유럽연합 이사회 페이지는 자동 읽기를 막습니다. 전쟁은 2022년에 시작됐는데 카드는 2026-11-29에 열어, 조건을 여러 해가 지난 뒤에 썼습니다. 원인은 다른 전쟁이지만 미국·이란 카드처럼 유가를 통해 가격에 닿습니다."
+     "en": "The talks are known from the UK government and from Ukraine's president (read 2026-11-30); no Russian or US government source was read, so the account is one-sided. The war began in 2022 and the card opened on 2026-11-29, so its conditions were written years in. It reaches prices through oil, like the US-Iran card, though the cause is a different war.",
+     "ko": "회담 상태는 영국 정부와 우크라이나 대통령의 발표로 압니다(2026-11-30에 읽음). 러시아나 미국 정부의 출처는 읽지 못해 한쪽의 설명입니다. 전쟁은 2022년에 시작됐는데 카드는 2026-11-29에 열어, 조건을 여러 해가 지난 뒤에 썼습니다. 원인은 다른 전쟁이지만 미국·이란 카드처럼 유가를 통해 가격에 닿습니다."
     },
     "fix": {
      "en": "Cannot be fixed afterwards. Later cards are opened within the 24-hour rule.",
@@ -765,6 +765,10 @@
   {
    "date": "2026-11-29",
    "note": "Second pass. Türkiye's card now rests on the central bank's release of 2026-11-26 (S1 met). One more card opened and audited (Russia-Ukraine war and oil sanctions; S1 and S5 partly). Facts added to the China and France cards. Six more events looked at and left out, and non-US companies recorded as outside the criteria. The Russia-Ukraine line above (S1, not read) is closed by the new card."
+  },
+  {
+   "date": "2026-11-30",
+   "note": "Pre-merge review. Russia card: talks read at Ukraine's presidential site, EU 21st package and October listings at the Commission (S1 met; S5 stays partly). Japan Q3 GDP read in the Cabinet Office data file and corrected in the coverage file (-0.0%, not +0.6%). No card opened or closed."
   }
  ],
  "stage": "beta",

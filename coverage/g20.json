@@ -39,8 +39,8 @@
     "2022-russia-ukraine-war-oil-sanctions"
    ],
    "read": {
-    "en": "ECB press release on its Financial Stability Review, 2026-11-18, read in full. The Review itself was seen only in a tool's summary. Second pass: Eurostat GDP flash estimate of 2026-11-13 in full; Commission press release on the 20th Russia sanctions package (2026-04-23). The Council's pages refuse automated reading.",
-    "ko": "유럽중앙은행 금융안정보고서 보도자료(2026-11-18) 전문. 보고서 본문은 도구의 요약으로만 봤습니다. 두 번째: 유럽연합 통계청 2026-11-13 국내총생산 속보 전문, 러시아 20차 제재에 관한 집행위원회 보도자료(2026-04-23). 이사회 페이지는 자동 읽기를 막습니다."
+    "en": "ECB press release on its Financial Stability Review, 2026-11-18, read in full. The Review itself was seen only in a tool's summary. Second pass: Eurostat GDP flash estimate of 2026-11-13 in full; Commission press releases on the 20th and 21st Russia sanctions packages (2026-04-23, 2026-07-23) and the listings of 2026-10-12. The Council's pages refuse automated reading.",
+    "ko": "유럽중앙은행 금융안정보고서 보도자료(2026-11-18) 전문. 보고서 본문은 도구의 요약으로만 봤습니다. 두 번째: 유럽연합 통계청 2026-11-13 국내총생산 속보 전문, 러시아 20차·21차 제재(2026-04-23, 2026-07-23)와 2026-10-12 명단에 관한 집행위원회 보도자료. 이사회 페이지는 자동 읽기를 막습니다."
    }
   },
   {
@@ -111,8 +111,8 @@
     "2026-japan-boj-tightening-yen"
    ],
    "read": {
-    "en": "Bank of Japan outlook of 2026-10-30 and Financial System Report page of 2026-10-23 (summary PDF to about 70%); Ministry of Finance yields. Second pass: Cabinet Office GDP estimate of 2026-11-16 (tables only, labels partly lost); foreign ministry release on North Korea of 2026-10-13.",
-    "ko": "일본은행 2026-10-30 전망과 2026-10-23 금융시스템 보고서 페이지(요약 PDF는 70%쯤까지), 재무성 금리 자료. 두 번째: 내각부 2026-11-16 국내총생산 속보(표만, 행 이름 일부 깨짐), 2026-10-13 북한 관련 외무성 발표."
+    "en": "Bank of Japan outlook of 2026-10-30 and Financial System Report page of 2026-10-23 (summary PDF to about 70%); Ministry of Finance yields. Second pass: Cabinet Office GDP estimate of 2026-11-16 (read again in the data file on 2026-11-30); foreign ministry release on North Korea of 2026-10-13.",
+    "ko": "일본은행 2026-10-30 전망과 2026-10-23 금융시스템 보고서 페이지(요약 PDF는 70%쯤까지), 재무성 금리 자료. 두 번째: 내각부 2026-11-16 국내총생산 속보(2026-11-30에 자료 파일로 다시 읽음), 2026-10-13 북한 관련 외무성 발표."
    }
   },
   {
@@ -612,10 +612,10 @@
   {
    "category": "macro",
    "market": "JP",
-   "kind": "calm",
-   "en": "Cabinet Office, first estimate of 2026-11-16: real GDP up 0.6% in July to September (2.3% at an annual rate) after -0.2%; private consumption down 0.3%. Read from a table whose row labels did not all survive, so treat the GDP figure with care. Second estimate: 2026-12-08.",
-   "ko": "일본 내각부 1차 속보(2026-11-16): 7~9월 실질 국내총생산은 0.6% 늘었습니다(연율 2.3%). 앞 분기는 -0.2%였고, 민간 소비는 0.3% 줄었습니다. 행 이름이 일부 깨진 표에서 읽은 것이라 국내총생산 수치는 조심해서 봐야 합니다. 2차 속보는 2026-12-08입니다.",
-   "url": "https://www.esri.cao.go.jp/en/sna/data/sokuhou/files/2026/qe263/pdf/gaiyou2631_e.pdf"
+   "kind": "watch",
+   "en": "Cabinet Office, first estimate of 2026-11-16, read in its own data file on 2026-11-30: real GDP -0.0% in July to September (-0.1% at an annual rate) after +0.4%; private consumption down 0.3%, imports up 2.5%. An earlier reading here (+0.6%) came from a table with lost labels and was wrong. One flat quarter does not meet the card criteria; the second estimate is due 2026-12-08.",
+   "ko": "일본 내각부 1차 속보(2026-11-16)를 2026-11-30에 내각부 자료 파일로 읽었습니다. 7~9월 실질 국내총생산은 전기 대비 -0.0%(연율 -0.1%), 앞 분기는 +0.4%였습니다. 민간 소비는 0.3% 줄고 수입은 2.5% 늘었습니다. 전에 여기 적었던 +0.6%는 행 이름이 깨진 표에서 읽은 값이라 틀렸습니다. 제자리걸음 한 분기로는 카드 기준에 닿지 않습니다. 2차 속보는 2026-12-08입니다.",
+   "url": "https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2026/qe263/tables/ritu-jk2631.csv"
   },
   {
    "category": "macro",

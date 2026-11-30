@@ -1,6 +1,6 @@
 {
  "note": "Arithmetic on the card forecasts. Part A scores them; part B reads past events as a second opinion. Thin evidence: see the limits on docs/odds.html.",
- "as_of": "2026-11-29",
+ "as_of": "2026-11-30",
  "cards_open": 23,
  "scoring": {
   "settled": 0,
@@ -153,15 +153,15 @@
     1099
    ],
    "started": "2026-09-17",
-   "running_days": 73,
+   "running_days": 74,
    "deadline_day": 195,
    "past_cases_that_ran_this_long": 5,
    "of_those_ended_by_deadline_day": 0,
    "km_ends_by_deadline": 0.0,
-   "constant_rate_ends_by_deadline": 0.208,
+   "constant_rate_ends_by_deadline": 0.206,
    "range90": [
     0.098,
-    0.341
+    0.338
    ]
   },
   {
@@ -192,15 +192,15 @@
     946
    ],
    "started": "2026-06-17",
-   "running_days": 165,
+   "running_days": 166,
    "deadline_day": 287,
    "past_cases_that_ran_this_long": 3,
    "of_those_ended_by_deadline_day": 0,
    "km_ends_by_deadline": 0.0,
-   "constant_rate_ends_by_deadline": 0.215,
+   "constant_rate_ends_by_deadline": 0.213,
    "range90": [
-    0.082,
-    0.383
+    0.081,
+    0.381
    ]
   },
   {
@@ -234,7 +234,7 @@
  "own_cards": {
   "cards": 23,
   "resolved": 0,
-  "card_days": 36,
+  "card_days": 59,
   "curve": null,
   "note": "A curve is drawn from 10 resolved cards on."
  }

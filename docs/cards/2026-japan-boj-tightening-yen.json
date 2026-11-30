@@ -32,6 +32,12 @@
 "url": "https://www.boj.or.jp/en/research/brp/fsr/fsr261023.htm",
 "tier": "primary",
 "checked": "2026-11-29"
+},
+{
+"text": "Cabinet Office, first preliminary GDP estimate for July to September 2026 (released 2026-11-16), real, seasonally adjusted: GDP -0.0% from the previous quarter (-0.1% at an annual rate) after +0.4%; private consumption -0.3%, private non-residential investment +1.6%, exports -0.2%, imports +2.5%. Second estimate: 2026-12-08",
+"url": "https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2026/qe263/tables/ritu-jk2631.csv",
+"tier": "primary",
+"checked": "2026-11-30"
 }
 ],
 "sources": [
@@ -39,7 +45,8 @@
 "https://www.federalreserve.gov/releases/h10/current/",
 "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
 "https://www.boj.or.jp/en/mopo/outlook/gor2610a.pdf",
-"https://www.boj.or.jp/en/research/brp/fsr/fsr261023.htm"
+"https://www.boj.or.jp/en/research/brp/fsr/fsr261023.htm",
+"https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2026/qe263/tables/ritu-jk2631.csv"
 ],
 "history": [
 {
@@ -86,12 +93,16 @@
 "date": "2026-11-29",
 "status": "open",
 "note": "Two facts added from the Bank of Japan's October outlook and Financial System Report. Conditions and forecasts unchanged."
+},
+{
+"date": "2026-11-30",
+"status": "open",
+"note": "Pre-merge review. Q3 GDP read in the Cabinet Office's own data file: -0.0% on the quarter, -0.1% annualized. It moves from unconfirmed to a sourced fact. Conditions and forecasts unchanged."
 }
 ],
 "unconfirmed_facts": [
 "2026-11-12: USD/JPY briefly above 160: an intraday high cannot be settled from the Federal Reserve's noon rates, which stayed below 160 in the week of 2026-11-16",
 "2026-11-20: Nikkei 225 -3,007.81 points to 56,436.65: not confirmed at a primary or wire source",
-"Q3 GDP: outlets report an annualized -0.1%. The Cabinet Office release of 2026-11-16 was opened but its table could not be read reliably, and what was extracted did not match that figure. Treated as unverified until the table is read properly",
 "Reuters survey expecting 1.5% in December: original not read. Press reports that the 10-year yield touched 3% around 2026-09-01, before this card opened: the Ministry of Finance history file could not be read that far"
 ],
 "condition_reading_notes": {

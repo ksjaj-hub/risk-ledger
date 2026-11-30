@@ -44,6 +44,48 @@
 "url": "https://ofac.treasury.gov/press-releases",
 "tier": "primary",
 "checked": "2026-11-29"
+},
+{
+"text": "President of Ukraine, address of 2026-11-09: 'Our negotiating team is already in the United Arab Emirates. The first meeting is tomorrow'; the format is 'trilateral', 'Ukraine, America, and Russia'; the team 'will propose de-escalatory steps'",
+"url": "https://www.president.gov.ua/en/news/nasha-peregovorna-grupa-vzhe-v-emiratah-zavtra-persha-zustri-107217",
+"tier": "primary",
+"checked": "2026-11-30"
+},
+{
+"text": "President of Ukraine's office, 2026-11-13, on the outcomes of that week's negotiations: 'prisoners will be released, and we are counting on the largest prisoner exchange since the start of this war'; the third outcome is 'preparations for further multilateral meetings'. No ceasefire is among the outcomes listed",
+"url": "https://www.president.gov.ua/en/news/volodimir-zelenskij-obgovoriv-zi-stivenom-vitkoffom-i-dzhare-107325",
+"tier": "primary",
+"checked": "2026-11-30"
+},
+{
+"text": "President of Ukraine, address of 2026-11-16: 'Everyone in the world can see that Russia does not want a fair end to the war'; Europe will be represented in negotiations with Russia by France, Germany, the United Kingdom, Italy, Poland, the EU and NATO",
+"url": "https://www.president.gov.ua/en/news/na-peremovinah-iz-rosiyanami-yevropu-predstavlyatimut-franci-107353",
+"tier": "primary",
+"checked": "2026-11-30"
+},
+{
+"text": "President of Ukraine's office, 2026-11-19, Berlin meeting with the US envoys and European advisers: 'Ukraine is counting on the American side to help organize the first multilateral meeting at the team level, with full European participation, as soon as possible'",
+"url": "https://www.president.gov.ua/en/news/glava-derzhavi-obgovoriv-iz-predstavnikami-prezidenta-ssha-t-107421",
+"tier": "primary",
+"checked": "2026-11-30"
+},
+{
+"text": "European Commission, 2026-07-23, 21st package of sanctions: '41 more vessels on top of the 632 already sanctioned'; 'More than 100 Russian banks in total are now subject to these bans'; the EU decided 'to suspend the adaptation of the price cap agreed in the 18th sanctions package for a full year'",
+"url": "https://finance.ec.europa.eu/news/eu-adopts-21st-package-sanctions-against-russia-2026-07-23_en",
+"tier": "primary",
+"checked": "2026-11-30"
+},
+{
+"text": "European Commission, 2026-10-12: the Council listed '1569 individuals and entities in Russia’s military and industrial complex', 'the single largest set of listings ever agreed by the EU'; total listings are 'close to 4600'",
+"url": "https://finance.ec.europa.eu/news/eu-adopts-largest-ever-package-listings-against-russia-2026-10-12_en",
+"tier": "primary",
+"checked": "2026-11-30"
+},
+{
+"text": "European Commission, overview of sanctions (read 2026-11-30): 'After 24 February 2022, in response to Russia’s military aggression against Ukraine, the EU massively expanded the sanctions'. This is the start date used on this card",
+"url": "https://finance.ec.europa.eu/eu-and-world/sanctions-restrictive-measures/sanctions-adopted-following-russias-military-aggression-against-ukraine_en",
+"tier": "primary",
+"checked": "2026-11-30"
 }
 ],
 "sources": [
@@ -51,21 +93,32 @@
 "https://www.gov.uk/guidance/russia-list-of-designations-and-sanctions-notices",
 "https://www.gov.uk/government/news/new-uk-sanctions-target-kremlin-war-chest-propagandists-and-torturers",
 "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_869/IP_26_869_EN.pdf",
-"https://ofac.treasury.gov/press-releases"
+"https://ofac.treasury.gov/press-releases",
+"https://www.president.gov.ua/en/news/nasha-peregovorna-grupa-vzhe-v-emiratah-zavtra-persha-zustri-107217",
+"https://www.president.gov.ua/en/news/volodimir-zelenskij-obgovoriv-zi-stivenom-vitkoffom-i-dzhare-107325",
+"https://www.president.gov.ua/en/news/na-peremovinah-iz-rosiyanami-yevropu-predstavlyatimut-franci-107353",
+"https://www.president.gov.ua/en/news/glava-derzhavi-obgovoriv-iz-predstavnikami-prezidenta-ssha-t-107421",
+"https://finance.ec.europa.eu/news/eu-adopts-21st-package-sanctions-against-russia-2026-07-23_en",
+"https://finance.ec.europa.eu/news/eu-adopts-largest-ever-package-listings-against-russia-2026-10-12_en",
+"https://finance.ec.europa.eu/eu-and-world/sanctions-restrictive-measures/sanctions-adopted-following-russias-military-aggression-against-ukraine_en"
 ],
 "history": [
 {
 "date": "2026-11-29",
 "status": "open",
 "note": "Card opened under selection criteria version 2, with numeric_criteria, counter_view and forecast 1 (by 2027-05-31: 5% resolved, 20% worsened). Opened years late: the war began in 2022."
+},
+{
+"date": "2026-11-30",
+"status": "open",
+"note": "Pre-merge review. Seven facts added: the talks as described by Ukraine's president (2026-11-09 to 2026-11-19), the EU's 21st package (2026-07-23) and October listings, and the start date from the Commission's overview. Two earlier quotations were re-read in the original. Conditions and forecasts unchanged."
 }
 ],
 "unconfirmed_facts": [
-"What was discussed or agreed in Abu Dhabi, and who took part: the UK statement does not say, and no Russian, Ukrainian or US government source was read",
-"The Council of the EU's pages on sanctions since April 2026: a bot check refuses automated reading, so whether a 21st package exists is not known here",
+"What was agreed in Abu Dhabi beyond the prisoner release Ukraine's president names: no Russian or US government source was read, so the account of the talks is Ukraine's and the UK's only",
+"The Council of the EU's own pages on sanctions: a bot check refuses automated reading. The 21st package and the October listings were read on the European Commission's pages instead",
 "US Treasury notices on Russia-related general licences dated 2026-10-08, 2026-10-21 and 2026-11-19: seen as list entries only, not read",
-"The level of the oil price cap and how much Russian oil and LNG still reaches buyers: not read, so no condition uses them",
-"The start date 2022-02-24 is the commonly cited date of the full-scale invasion; it does not appear in the documents read for this card"
+"The level of the oil price cap in dollars and how much Russian oil and LNG still reaches buyers: not read, so no condition uses them"
 ],
 "condition_reading_notes": {
 "written_on": "2026-11-29",
