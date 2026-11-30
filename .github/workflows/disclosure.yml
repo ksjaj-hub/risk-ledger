@@ -24,7 +24,7 @@ jobs:
         run: |
           # one line of research/disclosure/stage.txt per step, for example "fetch --round2"
           while read -r line; do
-            [ -z "$line" ] && continue
+            case "$line" in ""|"#"*) continue;; esac  # a closed round keeps only a note and runs nothing
             echo "== $line"; python scripts/disclosure_index.py $line
           done < research/disclosure/stage.txt
       - name: Commit

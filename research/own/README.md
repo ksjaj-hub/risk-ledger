@@ -40,7 +40,8 @@ on about 7,100 made-up signals first; the summary is in `criteria_were_tested_fi
 ## How it is run
 
 `stage.txt` names a script and its arguments on each line. Pushing that file runs the lines in order in one GitHub
-Actions job (`.github/workflows/own.yml`), which commits what it wrote under `research/`.
+Actions job (`.github/workflows/own.yml`), which commits what it wrote under `research/`. Blank lines and lines starting with `#`
+are skipped. Since the search closed (2026-11-30) the file holds only a note, so a push that touches it runs nothing.
 
 The rank series a stage reads (`research/own/series/`) are not committed, so a rerun must build before it judges, in
 the same job or on the same machine: for example a `stage.txt` of `own_run.py build` then `own_run.py screen`. They

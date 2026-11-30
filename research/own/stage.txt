@@ -1,1 +1,3 @@
-own_run.py screen flows
+# The own-indicator search closed on 2026-11-30 (own-indicator-search results are committed under research/own/).
+# A stage line here reruns on any push that changes this file, including a branch restarted from main, and the
+# rank series it reads are not committed. Write build lines before judge lines only when a new round is opened.

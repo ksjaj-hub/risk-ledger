@@ -1,2 +1,3 @@
-fetch --round3
-analyze --round3
+# The disclosure-index rounds are closed (round 3 results are committed under research/disclosure/).
+# A stage line here reruns its fetch on any push that changes this file, including a branch restarted from main.
+# Put "fetch --roundN" then "analyze --roundN" here only when a new round is opened.
