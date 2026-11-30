@@ -28,7 +28,7 @@ jobs:
         timeout-minutes: 10
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
-        run: python scripts/gov_sources.py --compare --only=DEXJPUS,DEXCHUS --diagnose
+        run: python scripts/gov_sources.py --compare
       - name: Compute
         run: python scripts/market_check.py
       - name: Rebuild the public page data

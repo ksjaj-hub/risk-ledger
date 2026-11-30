@@ -82,13 +82,13 @@ def fed_target_upper():
 
 
 def _date(s):
-    """D-Mon-YY or D-Mon-YYYY, YYYY-MM-DD, or MM/DD/YYYY; None for anything else."""
+    """D-MON-YY or D-Mon-YYYY, YYYY-MM-DD, or MM/DD/YYYY; None for anything else."""
     s = html.unescape(s).strip()
-    m = re.fullmatch(r"(\d{1,2})-([A-Z][a-z]{2})-(\d{2}|\d{4})", s)
-    if m and m.group(2) in MON:
+    m = re.fullmatch(r"(\d{1,2})-([A-Za-z]{3})-(\d{2}|\d{4})", s)  # the H.10 pages write 3-JAN-00
+    if m and m.group(2).title() in MON:
         y = int(m.group(3))
         y += 0 if y >= 100 else 2000 if y < 70 else 1900
-        return f"{y}-{MON[m.group(2)]:02d}-{int(m.group(1)):02d}"
+        return f"{y}-{MON[m.group(2).title()]:02d}-{int(m.group(1)):02d}"
     m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", s)
     if m:
         return s
