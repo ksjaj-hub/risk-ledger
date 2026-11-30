@@ -100,7 +100,7 @@
 "observation_date": "2026-11-26",
 "level": 2,
 "label": "High",
-"value": 26.8
+"value_withheld": "source terms do not allow republishing"
 },
 "credit_stress": {
 "observation_date": "2026-11-26",
@@ -118,7 +118,7 @@
 "observation_date": "2026-11-20",
 "level": 1,
 "label": "Moderate",
-"value": -0.444
+"value_withheld": "source terms do not allow republishing"
 },
 "equity_drawdown": {
 "observation_date": "2026-11-25",
@@ -272,7 +272,7 @@
 "Single-day rebounds in AI shares",
 "One company's strong results"
 ],
-"last_date": "2026-11-29",
+"last_date": "2026-11-30",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -479,7 +479,7 @@
 "A single softer inflation reading",
 "A hike that was fully priced in being delivered as expected"
 ],
-"last_date": "2026-11-27",
+"last_date": "2026-11-30",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -2410,7 +2410,6 @@ null,
 "top": {
 "en": "Equity volatility, VIX (AFMX record)",
 "ko": "주식 변동성 VIX (AFMX 기록)",
-"value": 26.8,
 "as_of": "2026-11-26",
 "steps": 2,
 "shows": true,
@@ -2841,8 +2840,8 @@ null,
 "v": {
 "cards/2022-russia-ukraine-war-oil-sanctions.json": "e94c1e",
 "cards/2022-russia-ukraine-war-oil-sanctions.ko.json": "773b4d",
-"cards/2026-ai-buildout-financing.json": "77f071",
-"cards/2026-ai-buildout-financing.ko.json": "5841b0",
+"cards/2026-ai-buildout-financing.json": "27a5de",
+"cards/2026-ai-buildout-financing.ko.json": "9f0325",
 "cards/2026-australia-rba-rate-rise-housing.json": "20f39e",
 "cards/2026-australia-rba-rate-rise-housing.ko.json": "41e1b9",
 "cards/2026-brazil-copom-inflation-pause.json": "48f616",
@@ -2853,8 +2852,8 @@ null,
 "cards/2026-china-domestic-demand-property.ko.json": "f3af84",
 "cards/2026-eurozone-inflation-ecb.json": "07a5cc",
 "cards/2026-eurozone-inflation-ecb.ko.json": "4b06c9",
-"cards/2026-fed-rate-hikes.json": "1cf17a",
-"cards/2026-fed-rate-hikes.ko.json": "ba212b",
+"cards/2026-fed-rate-hikes.json": "def9fd",
+"cards/2026-fed-rate-hikes.ko.json": "0f0d3d",
 "cards/2026-france-budget-deficit.json": "feba53",
 "cards/2026-france-budget-deficit.ko.json": "59f7a4",
 "cards/2026-india-rbi-rate-rise.json": "fc6652",

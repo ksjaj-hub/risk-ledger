@@ -12,12 +12,27 @@ def load(pattern):
 rule_path = sorted((ROOT / "rules").glob("v*.json"), key=lambda p: int(p.stem[1:]))[-1]
 rule = json.loads(rule_path.read_text())
 records = load("records/us/*/*.json")
+WITHHOLD = set(json.loads((ROOT / "rights" / "withhold.json").read_text())["components"])
+
+
+def shown(rec):
+    """A record as the page shows it: values on the withhold list are left out, even in records written before it."""
+    if not rec:
+        return rec
+    comps = {}
+    for k, c in rec["components"].items():
+        if k in WITHHOLD and "value" in c:
+            c = {x: v for x, v in c.items() if x != "value"} | {"value_withheld": "source terms do not allow republishing"}
+        comps[k] = c
+    return rec | {"components": comps}
+
+
 data = {
     "rule": {"version": rule["version"], "components": {c["id"]: c["name"] for c in rule["components"]},
              "labels": rule["level_labels"],
              "cuts": {c["id"]: c["thresholds"] for c in rule["components"]},
              "states": [{"name": x["name"], "min_score": x["min_score"]} for x in rule.get("states", [])]},
-    "latest": records[-1] if records else None,
+    "latest": shown(records[-1]) if records else None,
     "history": [{"date": r["recorded_at_utc"][:10], "state": r["state"], "score": r["score"]} for r in records],
     "alerts": load("alerts/us/*/*.json"),
     "events": [e for e in load("events/*.json")],

@@ -11,7 +11,7 @@ generated_at_utc is the time the values on file were read, so a scheduled run th
 import bisect, datetime as dt, json, sys, pathlib
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from collect import ROOT, fetch_series  # noqa: E402
+from collect import ROOT, WITHHOLD, fetch_series  # noqa: E402
 
 
 def main():
@@ -39,7 +39,7 @@ def main():
                     comp = rec["components"][r["ledger"]]
                     e |= {"steps": comp["level"], "as_of": comp["observation_date"], "shows": comp["level"] >= 2,
                           "record": rec_path.relative_to(ROOT).as_posix()}
-                    if "value" in comp:
+                    if "value" in comp and r["ledger"] not in WITHHOLD:  # rights/withhold.json: step only
                         e["value"] = comp["value"]
                 else:
                     a = get(r["series"][0])

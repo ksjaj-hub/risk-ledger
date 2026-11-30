@@ -1,7 +1,7 @@
 {
- "checked_at_utc": "2026-11-30T05:05Z",
- "passed": 19,
- "total": 19,
+ "checked_at_utc": "2026-11-30T05:19Z",
+ "passed": 20,
+ "total": 20,
  "checks": [
   {
    "area": "content",
@@ -82,6 +82,13 @@
   },
   {
    "area": "content",
+   "id": "withheld_values",
+   "pass": true,
+   "now": "0 withheld values shown",
+   "bar": "0 (VIX, NFCI, S&P 500, ICE, Nasdaq, Nikkei values stay off the page)"
+  },
+  {
+   "area": "content",
    "id": "advice_wording",
    "pass": true,
    "now": "0 sentences flagged",
@@ -133,7 +140,7 @@
    "area": "screen",
    "id": "page_weight",
    "pass": true,
-   "now": "first screen 166 KB in English, 180 KB in Korean; with every card and tab opened 384 KB and 501 KB",
+   "now": "first screen 166 KB in English, 180 KB in Korean; with every card and tab opened 385 KB and 502 KB",
    "bar": "300 KB or less on the first screen, in both languages"
   }
  ],

@@ -131,3 +131,19 @@ https://www.bis.org/terms_statistics.htm , https://www.imf.org/en/about/copyrigh
 https://www.boj.or.jp/en/about/copyright.htm , https://www.cao.go.jp/en/notice-e.html ,
 https://www.e-stat.go.jp/en/node/308 , https://www.stats.gov.cn/english/nbs/200701/t20070104_59236.html ,
 https://www.newyorkfed.org/privacy/termsofuse .
+
+## Decision, 2026-11-30
+
+The owner decided two things after the second reading:
+
+1. **The score is a free reference, not part of what is sold.** Membership is built on the event cards, company
+   filings and the alerts drawn from them (`docs/alerts.html` says so). The score keeps its five inputs and rule v3;
+   nothing about how it is computed changed.
+2. **Values of third-party series are no longer shown.** `rights/withhold.json` lists them. `collect.py` writes only
+   the step for those components from now on, whatever the rule's `publish_value` says (rule files are append-only);
+   `build_site.py` leaves the values out of the record the page shows, including older records; `market_check.py`
+   keeps only the step for ledger readings; card readings give steps or percent changes. The three records written
+   before the decision keep their values, because the guard forbids changing them and they are chained.
+
+Still open: whether the score may be shown at all, even free, without the owners' permission (VIX, ICE, S&P,
+Chicago Fed). Showing a step derived from their data is a derived use under the Cboe and ICE terms read above.

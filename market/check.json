@@ -175,8 +175,7 @@
      "steps": 2,
      "as_of": "2026-11-26",
      "shows": true,
-     "record": "records/us/2026/2026-11-27.json",
-     "value": 26.8
+     "record": "records/us/2026/2026-11-27.json"
     },
     {
      "id": "equity_drawdown",
