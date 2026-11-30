@@ -14,15 +14,19 @@ describes. It is **not** part of the ledger, not a forecast and not a recommenda
 
 ## Sources and rights
 
-- Fetched here: Brent spot (U.S. Energy Information Administration), Treasury yields, the federal funds target
-  range and exchange rates (Board of Governors of the Federal Reserve System, H.15 and H.10), and the 5-year
-  breakeven rate computed by the Federal Reserve Bank of St. Louis from those yields. These are works of US
-  government bodies or derived from them.
-- Not fetched here: series owned by third parties (Cboe, ICE Data Indices, S&P Dow Jones Indices, Nasdaq). The
-  FRED API terms say such data needs the owner's permission for anything beyond personal use. For those the check
-  reuses only the step already published in the AFMX record.
-- This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.
-  Terms: https://fred.stlouisfed.org/docs/api/terms_of_use.html
+- Fetched here, each from the body that publishes it (`scripts/gov_sources.py`), not through FRED:
+  - Treasury yields, nominal and real: U.S. Department of the Treasury, daily par and real yield curves.
+  - The 5-year breakeven: computed here as the 5-year par yield minus the 5-year real yield. This is how the
+    published breakeven series is made; on 250 common days to 2026-11-25 the two agree to the hundredth.
+  - The top of the federal funds target range: Federal Reserve Bank of New York, from its effective federal funds
+    rate file. Subject to the Terms of Use posted at newyorkfed.org; the New York Fed is not responsible for
+    publication of the information by AFMX, nor does it endorse AFMX.
+  - Yen and yuan per dollar: Board of Governors of the Federal Reserve System, H.10 historical pages.
+  - Brent spot: U.S. Energy Information Administration.
+- Before the switch on 2026-11-30 every series was set against FRED's copy over 250 common days (a temporary
+  step in the workflow); the values matched.
+- Not fetched here: series owned by third parties (Cboe, ICE Data Indices, S&P Dow Jones Indices, Nasdaq). For
+  those the check reuses only the step already published in the AFMX record (`rights/withhold.json`).
 
 ## When it runs
 
@@ -32,6 +36,6 @@ The workflow `market check` runs by itself three times each weekday and writes o
 - 22:10 UTC, after the Federal Reserve posts its daily interest rate release (H.15) at 4:15 p.m. Eastern.
   On the day after a jobs, inflation or Fed release this is the first run that can see the market's response.
 
-The official sources publish a day's yields and exchange rates on the next business day or later, so a reading is
+The agencies publish a day's yields and exchange rates on the next business day or later, so a reading is
 never from the same hour as a release. Each reading on the page carries the date it is for, and the note under
 them gives the time the values were last read. To run it by hand: Actions, "market check", Run workflow.

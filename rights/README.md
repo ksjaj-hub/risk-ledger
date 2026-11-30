@@ -147,3 +147,15 @@ The owner decided two things after the second reading:
 
 Still open: whether the score may be shown at all, even free, without the owners' permission (VIX, ICE, S&P,
 Chicago Fed). Showing a step derived from their data is a derived use under the Cboe and ICE terms read above.
+
+## Market check moved off FRED, 2026-11-30
+
+`market_check.py` now reads every government series from the body that publishes it (`scripts/gov_sources.py`):
+Treasury yield curves (nominal and real) from the U.S. Treasury, the target range from the New York Fed's effective
+federal funds rate file, yen and yuan per dollar from the Federal Reserve Board's H.10 pages, and Brent from EIA. The
+5-year breakeven is computed here from the two Treasury curves. Before the switch, a one-off run set all ten series
+against FRED's copy over 250 common days: no value differed. The workflow no longer passes the FRED key to it.
+
+FRED is still the route for the score's inputs in `collect.py` (VIX, ICE high-yield spread, NFCI, S&P 500, and the
+Treasury series it uses). The third-party ones need the owners' answer first (draft inquiries to Cboe and ICE were
+written on 2026-11-30); the government ones can move the same way.

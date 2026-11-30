@@ -13,7 +13,10 @@ published. Each function returns [(YYYY-MM-DD, float)] ascending, skipping missi
 The series ids are FRED's names for the same numbers, kept so that market/config.json does not change meaning.
 Standard library only.
 
-  python scripts/gov_sources.py --compare     # set each series against FRED (needs FRED_API_KEY); exits 1 on a mismatch
+  python scripts/gov_sources.py               # fetch each series and print its first and last day
+  python scripts/gov_sources.py --compare     # set each series against FRED's copy (needs FRED_API_KEY); exits 1 on a
+                                              # mismatch. Run once on 2026-11-30 before the switch: all ten matched on
+                                              # 250 common days with no gap. Run it again only if a source changes.
 """
 import datetime as dt, html, json, re, sys, time, urllib.request
 
@@ -108,16 +111,6 @@ def h10(code):
         if len(cells) >= 2 and _date(cells[0]) and _num(cells[1]) is not None:
             out.append((_date(cells[0]), _num(cells[1])))
     if not out:
-        if "--diagnose" in sys.argv:  # what the page looks like, for fixing the parser
-            print("  rows:", len(re.findall(r"<tr", page, re.I)), "tables:", len(re.findall(r"<table", page, re.I)))
-            for word in ("Japan", "JAPAN", "yen", "China", "<table", "<tr"):
-                i = page.find(word)
-                print(f"  first {word!r} at {i}:", repr(page[max(i - 200, 0):i + 900]) if i >= 0 else "-", flush=True)
-            try:
-                z = _get("https://www.federalreserve.gov/datadownload/Output.aspx?rel=H10&filetype=zip")
-                print("  package starts:", repr(z[:300]))
-            except Exception as e:
-                print("  package:", e)
         raise RuntimeError(f"H.10 page dat00_{code} has no rows of date and rate")
     return sorted(set(out))
 

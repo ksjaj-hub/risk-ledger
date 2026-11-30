@@ -3,7 +3,7 @@ on:
   schedule:
     # Weekdays, three times. 03:07 UTC = 12:07 in Korea and 15:07 UTC = 00:07 in Korea, with the event checks.
     # 22:10 UTC follows the Federal Reserve's daily H.15 release at 4:15 p.m. Eastern.
-    # The script writes nothing when no reading has changed.
+    # The script writes nothing when no reading has changed. It reads the agencies directly, not FRED.
     - cron: "7 3 * * 1-5"
     - cron: "7 15 * * 0-4"
     - cron: "10 22 * * 1-5"
@@ -24,11 +24,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Check the agency files against FRED (temporary, while moving off FRED)
-        timeout-minutes: 10
-        env:
-          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
-        run: python scripts/gov_sources.py --compare
       - name: Compute
         run: python scripts/market_check.py
       - name: Rebuild the public page data
