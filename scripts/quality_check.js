@@ -12,12 +12,15 @@ add("content","sources_per_card",twoSrc===ev.length,`${twoSrc}/${ev.length} card
 // source tiers (owner's rule, 2026-11-26): primary = government, central bank, regulator, statute, company filings and IR;
 // allowed secondary = major wires and financial papers; everything else does not count as support.
 const host=u=>new URL(u).hostname.replace(/^www\./,"");
-const PRIMARY=/(\.gov$|\.gov\.[a-z]{2}$|^gov\.uk$|federalreserve\.gov|stlouisfed\.org|federalreservehistory\.org|newyorkfed\.org|ecb\.europa\.eu|europa\.eu$|boj\.or\.jp|mof\.go\.jp|bankofengland\.co\.uk|imf\.org|bis\.org|stats\.gov\.cn|pbc\.gov\.cn|cao\.go\.jp|snb\.ch|finma\.ch|bok\.or\.kr|rbi\.org\.in|bankofcanada\.ca|bi\.go\.id|resbank\.co\.za|banxico\.org\.mx|cbr\.ru|bundesbank\.de|bancaditalia\.it|obr\.uk|bde\.es|banque-france\.fr|hcfp\.fr|assemblee-nationale\.fr|gouv\.fr$|kremlin\.ru$)/;
+const PRIMARY=/(\.gov$|\.gov\.[a-z]{2}$|^gov\.uk$|federalreserve\.gov|stlouisfed\.org|federalreservehistory\.org|newyorkfed\.org|ecb\.europa\.eu|europa\.eu$|boj\.or\.jp|mof\.go\.jp|bankofengland\.co\.uk|imf\.org|bis\.org|stats\.gov\.cn|pbc\.gov\.cn|cao\.go\.jp|snb\.ch|finma\.ch|bok\.or\.kr|rbi\.org\.in|bankofcanada\.ca|bi\.go\.id|resbank\.co\.za|banxico\.org\.mx|cbr\.ru|bundesbank\.de|bancaditalia\.it|obr\.uk|bde\.es|banque-france\.fr|hcfp\.fr|assemblee-nationale\.fr|gouv\.fr$|kremlin\.ru$|mofa\.go\.jp$|statcan\.gc\.ca$|^korea\.kr$)/;
 const EXTRA=new Set((D.aids.primary_hosts||[]));  // company investor-relations hosts, listed by hand in aids/reading.json
 const SECOND=/(^|\.)(reuters\.com|bloomberg\.com|ft\.com|wsj\.com|apnews\.com|nikkei\.com)$/;
 const tier=u=>{const h=host(u);return PRIMARY.test(h)||EXTRA.has(h)?1:SECOND.test(h)?2:3};
 const allSrc=[...ev.map(e=>[e.id,e.sources]),...(D.hindsight.cases||[]).map(c=>["case:"+c.id,c.sources])];
 const noPrim=allSrc.filter(([,s])=>!s.some(u=>tier(u)===1)).length,weak=allSrc.flatMap(([,s])=>s).filter(u=>tier(u)===3);
+// risk map notes (coverage/g20.json) are shown on the page with their link, so they meet the same bar; a "rule" cell links to our own criteria
+const cov=JSON.parse(fs.readFileSync(path.join(ROOT,"coverage/g20.json"),"utf8")),covWeak=[...cov.cells,...(cov.rules||[]).map(x=>({...x,kind:"rule"}))].filter(x=>x.kind!=="rule"&&tier(x.url)!==1);
+add("content","map_notes_primary",covWeak.length===0,`${covWeak.length} map notes without a primary source${covWeak.length?": "+covWeak.slice(0,3).map(x=>x.market+" "+host(x.url)).join(", "):""}`,"every note on the risk map links to a primary source");
 add("content","primary_source_per_card",noPrim===0,`${allSrc.length-noPrim}/${allSrc.length} cards and cases have a primary source`,"every card and case has at least one primary source");
 add("content","no_weak_sources",weak.length===0,`${weak.length} links from sources below the bar (${[...new Set(weak.map(host))].join(", ")})`,"0 (no Wikipedia, blogs, newsletters or fund commentary)");
 const facts=ev.flatMap(e=>e.sourced_facts),linked=facts.filter(f=>typeof f==="object"&&f.url).length;
@@ -52,7 +55,12 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
       for(const u of ["/","/#risks","/#sectors","/#past","/#record","/#method","/#weekly","/weekly/1.html","/weekly/1.ko.html","/odds.html","/selection.html","/alerts.html","/privacy.html"]){await p.goto("http://localhost:8791"+u);await p.waitForTimeout(500);
         if(u==="/#sectors")await p.evaluate(()=>document.querySelector("#secs button")?.click());
         if(u==="/#risks"&&w===390){await p.evaluate(()=>document.querySelectorAll("#events button.row").forEach(r=>r.click()));await p.waitForLoadState("networkidle").catch(()=>{});await p.waitForTimeout(300);  // card details arrive when opened
-          const empty=await p.evaluate(()=>[...document.querySelectorAll("#events .det")].filter(d=>!d.querySelector(".closebtn")).length);if(empty)kbd.push(empty+" cards did not open")}
+          const empty=await p.evaluate(()=>[...document.querySelectorAll("#events .det")].filter(d=>!d.querySelector(".closebtn")).length);if(empty)kbd.push(empty+" cards did not open");
+          const m=await p.evaluate(async()=>{const g=document.querySelectorAll("#mgrid .mc");if(g.length!==49)return ["map has "+g.length+" cells, not 49"];const bad=[];
+            const n={},col=x=>["US","EU","CN","JP","AP","AM","XX"].includes(x)?x:(D.aids.map.g[x]||"XX");D.events.filter(e=>e.status!=="resolved").forEach(e=>{const r=e.category==="sector"?"company":e.category;new Set(e.markets.map(col)).forEach(c=>{n[r+"|"+c]=(n[r+"|"+c]||0)+1})});
+            g.forEach(c=>{const k=c.dataset.k;if(k&&n[k]&&+c.textContent!==n[k])bad.push("map cell "+k+" shows "+c.textContent+", cards "+n[k]);if(k&&!n[k]&&!D.aids.map.k[k])bad.push("map cell "+k+" has no card and no reading")});
+            const s=document.querySelector("#mgrid .mc.seen");if(s){s.click();for(let i=0;i<20&&!document.querySelector("#mlist .md a");i++)await new Promise(r=>setTimeout(r,100));if(!document.querySelector("#mlist .md a"))bad.push("map note did not open with its source")}
+            return bad});kbd.push(...m)}
         if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))scroll++;
         if(w===390){const r=await p.evaluate(()=>{document.querySelectorAll(".det").forEach(d=>d.hidden=false);document.querySelectorAll("details").forEach(d=>d.open=true);
           const P=s=>s.match(/[\d.]+/g).map(Number),L=c=>{const a=c.map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*a[0]+.7152*a[1]+.0722*a[2]};

@@ -253,6 +253,24 @@ def _patterns():
 aids["patterns"] = _patterns()
 sc_path = ROOT / "sector_scores" / "scorecard.json"
 aids["scorecard"] = json.loads(sc_path.read_text()) if sc_path.exists() else None
+# risk map (coverage/g20.json): which region and route each open card sits in, and what was read where there is no card.
+# The grid's marks go in data.json; the notes and the member list are fetched when a cell is opened (tabs/map.<lang>.json).
+MAP_COLS = ("US", "EU", "CN", "JP", "AP", "AM", "XX")
+MAP_GROUP = {"GB": "EU", "FR": "EU", "DE": "EU", "IT": "EU", "CH": "EU", "KR": "AP", "IN": "AP", "ID": "AP", "AU": "AP", "TW": "AP", "SG": "AP",
+             "MY": "AP", "KH": "AP", "TH": "AP", "VN": "AP", "BD": "AP", "CA": "AM", "MX": "AM", "BR": "AM", "AR": "AM"}
+_map_col = lambda m: m if m in MAP_COLS else MAP_GROUP.get(m, "XX")
+_cp, _cov = ROOT / "coverage" / "g20.json", None
+if _cp.exists():
+    _cov = json.loads(_cp.read_text(encoding="utf-8"))
+    _rank, _mk = ("rule", "calm", "unread", "watch"), {}
+    for _x in _cov["cells"]:
+        _k = _x["category"] + "|" + _map_col(_x["market"])
+        _mk[_k] = max(_mk.get(_k, "rule"), _x["kind"], key=_rank.index)
+    for _x in _cov.get("rules", []):
+        for _g in _x["regions"]:
+            _mk.setdefault(_x["category"] + "|" + _g, "rule")
+    aids["map"] = {"g": MAP_GROUP, "k": _mk, "checked": _cov.get("checked_on")}
+
 # residual risk index (residual/preregistration.json): a sum of AFMX's own judgment, shown with its limits
 _rp = ROOT / "residual" / "index.json"
 if _rp.exists():
@@ -265,7 +283,7 @@ if _rp.exists():
 # Page weight: the page file carries only what the page shows. Everything dropped here stays in the source files
 # (events/*.json and hindsight/cases.json), which are the record; docs/data.json is a copy for the screen.
 for _e in data["events"]:
-    for _k in ("superseded_sources", "conditions_as_first_written", "_path", "schema", "note", "category", "first_recorded"):
+    for _k in ("superseded_sources", "conditions_as_first_written", "_path", "schema", "note", "first_recorded"):
         _e.pop(_k, None)
     for _k in ("numeric_criteria", "counter_view", "condition_reading_notes"):
         if isinstance(_e.get(_k), dict):
@@ -281,7 +299,7 @@ for _k in ("withdrawn", "source_rule", "note"):
 # Nothing is dropped: full() below puts the pieces back together, and scripts that need a whole card read it from there.
 import hashlib, shutil
 DOCS = ROOT / "docs"
-SUMMARY = ("id", "title", "markets", "event_started", "status", "forecasts", "selection_mark", "relief_headlines_that_do_not_resolve_it")
+SUMMARY = ("id", "title", "category", "markets", "event_started", "status", "forecasts", "selection_mark", "relief_headlines_that_do_not_resolve_it")
 KO_SUMMARY = ("title", "relief", "resolved")
 
 
@@ -337,6 +355,12 @@ def split(data):
         files[f"tabs/past.{lang}.json"] = {"cases": [one(c, lang) for c in data["hindsight"].get("cases", [])]}
         files[f"tabs/method.{lang}.json"] = {"glossary": {k: one(g, lang) for k, g in (aids.get("glossary") or {}).items()},
                                              "history": [one(h, lang) for h in aids.get("history") or []]}
+        if _cov:
+            nm = {m["member"]: m["name"][lang] for m in _cov["members"]}
+            files[f"tabs/map.{lang}.json"] = {
+                "notes": [{"c": x["category"], "g": _map_col(x["market"]), "k": x["kind"], "n": nm.get(x["market"], ""), "t": x[lang], "u": x["url"]} for x in _cov["cells"]]
+                         + [{"c": x["category"], "g": g, "k": "rule", "n": "", "t": x[lang], "u": x["url"]} for x in _cov.get("rules", []) for g in x["regions"]],
+                "members": [{"m": m["member"], "n": m["name"][lang], "o": m["outcome"], "r": m["read"][lang]} for m in _cov["members"]]}
     aids.pop("glossary", None); aids.pop("history", None)
     files["ko.json"] = {c: {k: v[k] for k in KO_SUMMARY if k in v} for c, v in ko.items()}
     core = {k: v for k, v in data.items() if k not in ("ko", "hindsight", "events", "aids")} | {"events": events, "aids": aids}
