@@ -22,14 +22,18 @@ MON = {m: i for i, m in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Ju
 YEARS = 6  # the market check ranks against the last 1,260 observations, about five years
 
 
-def _get(url, timeout=60):
+def _get(url, timeout=30):
     last = None
-    for attempt in range(4):
+    for attempt in range(3):
+        t0 = time.time()
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
-                return r.read().decode("utf-8", "replace")
+                body = r.read().decode("utf-8", "replace")
+            print(f"  fetched {url.split('?')[0]} in {time.time() - t0:.1f}s, {len(body)} chars", flush=True)
+            return body
         except Exception as e:  # network errors: retry with backoff
-            last = type(e).__name__ + (f" {e.code}" if hasattr(e, "code") else "")
+            last = type(e).__name__ + (f" {e.code}" if hasattr(e, "code") else f" {e}"[:80])
+            print(f"  failed {url.split('?')[0]} after {time.time() - t0:.1f}s: {last}", flush=True)
             time.sleep(5 * 2 ** attempt)
     raise RuntimeError(f"could not fetch {url.split('?')[0]}: {last}")
 
@@ -77,19 +81,36 @@ def fed_target_upper():
     return out
 
 
+def _date(s):
+    """D-Mon-YY or D-Mon-YYYY, YYYY-MM-DD, or MM/DD/YYYY; None for anything else."""
+    s = html.unescape(s).strip()
+    m = re.fullmatch(r"(\d{1,2})-([A-Z][a-z]{2})-(\d{2}|\d{4})", s)
+    if m and m.group(2) in MON:
+        y = int(m.group(3))
+        y += 0 if y >= 100 else 2000 if y < 70 else 1900
+        return f"{y}-{MON[m.group(2)]:02d}-{int(m.group(1)):02d}"
+    m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", s)
+    if m:
+        return s
+    m = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", s)
+    if m:
+        return f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}"
+    return None
+
+
 def h10(code):
-    """code: the H.10 historical page suffix, 'ja' for yen per dollar, 'ch' for yuan per dollar."""
-    text = re.sub(r"<[^>]+>", " ", _get(f"https://www.federalreserve.gov/releases/h10/hist/dat00_{code}.htm"))
+    """code: the H.10 historical page suffix, 'ja' for yen per dollar, 'ch' for yuan per dollar.
+    The page is a table of date and rate; 'ND' marks a day with no rate."""
+    page = _get(f"https://www.federalreserve.gov/releases/h10/hist/dat00_{code}.htm")
     out = []
-    for d, v in re.findall(r"(\d{1,2}-[A-Z][a-z]{2}-\d{2,4})\s+([\d.]+|ND)", html.unescape(text)):
-        x = _num(v)
-        if x is None:
-            continue
-        day, mon, yr = d.split("-")
-        yr = int(yr) + (0 if len(yr) == 4 else 2000 if int(yr) < 70 else 1900)
-        out.append((f"{yr}-{MON[mon]:02d}-{int(day):02d}", x))
+    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", page, re.S | re.I):
+        cells = [re.sub(r"<[^>]+>", "", c).strip() for c in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", tr, re.S | re.I)]
+        if len(cells) >= 2 and _date(cells[0]) and _num(cells[1]) is not None:
+            out.append((_date(cells[0]), _num(cells[1])))
     if not out:
-        raise RuntimeError(f"H.10 page dat00_{code} has no rates")
+        text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", page))
+        i = max(text.find("Rate"), 0)
+        raise RuntimeError(f"H.10 page dat00_{code} has no rates; page reads: {text[i:i + 300]!r}")
     return sorted(set(out))
 
 
@@ -153,7 +174,7 @@ def compare():
         try:
             mine, fred = dict(get(sid)), dict(fetch_series(sid, start))
         except Exception as e:
-            print(f"{sid:13} ERROR {e}")
+            print(f"{sid:13} ERROR {e}", flush=True)
             bad += 1
             continue
         both = sorted(set(mine) & set(fred))[-250:]
@@ -162,12 +183,14 @@ def compare():
         only_fred = [d for d in sorted(fred) if d >= (both[0] if both else start) and d not in mine
                      and dt.date.fromisoformat(d).weekday() < 5]
         last_m, last_f = max(mine), max(fred)
-        allowed = 12 if sid == "DFEDTARU" else 3
-        ok = bool(both) and len(both) >= 200 and gap <= 0.011 and len(only_fred) <= allowed and last_m >= last_f
+        # FRED carries the target range to every calendar day; the EFFR file is one business day behind
+        allowed, lag = (12, 6) if sid == "DFEDTARU" else (3, 0)
+        ok = (bool(both) and len(both) >= 200 and gap <= 0.011 and len(only_fred) <= allowed
+              and dt.date.fromisoformat(last_m) >= dt.date.fromisoformat(last_f) - dt.timedelta(days=lag))
         bad += not ok
         print(f"{sid:13} {'ok' if ok else 'MISMATCH'}  {len(both)} common days, largest gap {gap}, "
               f"days only FRED has {len(only_fred)} {only_fred[:3]}, last here {last_m} ({mine[last_m]}), "
-              f"last FRED {last_f} ({fred[last_f]})  [{label}]")
+              f"last FRED {last_f} ({fred[last_f]})  [{label}]", flush=True)
     return 1 if bad else 0
 
 
