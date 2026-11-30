@@ -68,6 +68,12 @@
 "url": "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Press+Releases/2026/ANO2026-47",
 "tier": "primary",
 "checked": "2026-11-29"
+},
+{
+"text": "Central bank, summary of the Monetary Policy Committee meeting of 2026-10-22 (release 2026-47): 'The gross international reserves of the CBRT have decreased by USD 9.6 billion since September 11, reaching USD 169.1 billion as of October 16'; the five-year credit default swap premium stood at 251 basis points on 2026-10-21",
+"url": "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Press+Releases/2026/ANO2026-47",
+"tier": "primary",
+"checked": "2026-11-30"
 }
 ],
 "sources": [
@@ -89,12 +95,17 @@
 "date": "2026-11-29",
 "status": "open",
 "note": "The central bank's own releases of 2026-11-26 (2026-51: auctions suspended; 2026-52: reserve remuneration raised), release 2026-49 and the meeting summary 2026-47 were read and added as facts. Title and summary now name the central bank as the source of the suspension. Conditions and forecast unchanged."
+},
+{
+"date": "2026-11-30",
+"status": "open",
+"note": "The central bank's own reserves figure added (USD 169.1 billion on 2026-10-16, release 2026-47). The later figure is still IMF staff's. Conditions and forecasts unchanged."
 }
 ],
 "unconfirmed_facts": [
 "Why the central bank suspended the auctions on 2026-11-26: its release gives no reason. The 3-point rise in the effective funding rate is IMF staff's figure, not the central bank's",
 "What the September investment fund stress was (which funds, how large): the IMF statement does not say, and no Turkish official source was read",
-"The lira's exchange rate and the central bank's weekly reserve figures: not read, so no condition uses them",
+"The central bank's reserves after 2026-10-16: its weekly series sits in a data application that needs an access key, so the $142 billion figure for 2026-11-20 is IMF staff's. The lira's exchange rate was not read; no condition uses either",
 "The date of the next Monetary Policy Committee meeting: not read"
 ],
 "condition_reading_notes": {

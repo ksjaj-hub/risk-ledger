@@ -580,10 +580,10 @@
   {
    "category": "geopolitical",
    "market": "MX",
-   "kind": "unread",
-   "en": "Not read: no government statement on security or conflict in the Americas was read. Only the titles of US Treasury sanctions releases from September to November 2026 were seen; they concern Iran.",
-   "ko": "읽지 못함: 미주 지역의 안보나 분쟁에 관한 정부 발표를 읽지 못했습니다. 2026년 9~11월 미국 재무부 제재 보도자료의 제목만 봤고, 이란에 관한 것이었습니다.",
-   "url": "https://ofac.treasury.gov/press-releases"
+   "kind": "watch",
+   "en": "US Treasury (OFAC), read 2026-11-30: on 2026-11-05 it published a determination under Executive Order 14404 that allows sanctions on foreign persons in the manufacturing, technology, electronics and marine sectors of the Cuban economy, with new Cuba designations; on 2026-11-04 it issued Venezuela General License 5AA on the Petróleos de Venezuela 2020 bond for dates on or after 2026-12-18. No official source read names a route from these to market prices, so no card. Statements by Latin American governments were not read.",
+   "ko": "미국 재무부 해외자산통제국을 2026-11-30에 읽었습니다. 2026-11-05에 행정명령 14404에 따른 결정을 내, 쿠바 경제의 제조·기술·전자·해양 부문에서 활동하는 외국인을 제재할 수 있게 했고 쿠바 관련 지정도 새로 했습니다. 2026-11-04에는 베네수엘라 국영 석유회사 2020년 채권에 관한 일반 허가 5AA(2026-12-18 이후 거래)를 냈습니다. 읽은 공식 출처 가운데 이것이 시장 가격에 닿는 경로를 적은 것은 없어 카드를 열지 않았습니다. 중남미 정부들의 발표는 읽지 못했습니다.",
+   "url": "https://ofac.treasury.gov/recent-actions/20261105"
   },
   {
    "category": "macro",

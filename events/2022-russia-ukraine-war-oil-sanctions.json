@@ -97,6 +97,30 @@
    "url": "https://finance.ec.europa.eu/eu-and-world/sanctions-restrictive-measures/sanctions-adopted-following-russias-military-aggression-against-ukraine_en",
    "tier": "primary",
    "checked": "2026-11-30"
+  },
+  {
+   "text": "President of Russia, meeting with the US envoys in Moscow, 2026-11-12: 'I know that we have achieved a positive result in at least one area: the humanitarian track, particularly with regard to exchanges of detainees held by both sides'",
+   "url": "http://en.kremlin.ru/events/president/news/81246",
+   "tier": "primary",
+   "checked": "2026-11-30"
+  },
+  {
+   "text": "Kremlin aide's commentary on that meeting, 2026-11-12: Russia's security terms 'include the non-expansion of the NATO bloc'; of the Europeans, 'they must decide whether they want peace or the continuation of the war'. The commentary names no ceasefire and no date for one",
+   "url": "http://en.kremlin.ru/events/president/news/81252",
+   "tier": "primary",
+   "checked": "2026-11-30"
+  },
+  {
+   "text": "Kremlin record of the Russia-China-US meeting in Shenzhen, 2026-11-19: 'the Russia-China-US Heads of State Declaration toward Peace was adopted'. The declaration's four points cover UN reform, refined petroleum supply, the International Criminal Court and nuclear risk; it does not mention Ukraine, sanctions or a ceasefire. In the Kremlin's transcript the US President says of the war: 'I think that he, and I hope the other side, would like to see an end to that war'",
+   "url": "http://en.kremlin.ru/events/president/news/81303",
+   "tier": "primary",
+   "checked": "2026-11-30"
+  },
+  {
+   "text": "US Treasury (OFAC), 2026-11-19: 'OFAC is issuing Russia-related General License 131L', which authorizes negotiating contingent contracts 'for the Sale of Lukoil International GmbH'; earlier versions were issued on 2026-10-21 (131K), and General License 13S on 2026-10-08. These extend existing licences; none lifts a sanction on Russian oil producers, banks or shipping",
+   "url": "https://ofac.treasury.gov/recent-actions/20261119",
+   "tier": "primary",
+   "checked": "2026-11-30"
   }
  ],
  "resolution_conditions": {
@@ -127,7 +151,11 @@
   "https://www.president.gov.ua/en/news/glava-derzhavi-obgovoriv-iz-predstavnikami-prezidenta-ssha-t-107421",
   "https://finance.ec.europa.eu/news/eu-adopts-21st-package-sanctions-against-russia-2026-07-23_en",
   "https://finance.ec.europa.eu/news/eu-adopts-largest-ever-package-listings-against-russia-2026-10-12_en",
-  "https://finance.ec.europa.eu/eu-and-world/sanctions-restrictive-measures/sanctions-adopted-following-russias-military-aggression-against-ukraine_en"
+  "https://finance.ec.europa.eu/eu-and-world/sanctions-restrictive-measures/sanctions-adopted-following-russias-military-aggression-against-ukraine_en",
+  "http://en.kremlin.ru/events/president/news/81246",
+  "http://en.kremlin.ru/events/president/news/81252",
+  "http://en.kremlin.ru/events/president/news/81303",
+  "https://ofac.treasury.gov/recent-actions/20261119"
  ],
  "history": [
   {
@@ -139,13 +167,17 @@
    "date": "2026-11-30",
    "status": "open",
    "note": "Pre-merge review. Seven facts added: the talks as described by Ukraine's president (2026-11-09 to 2026-11-19), the EU's 21st package (2026-07-23) and October listings, and the start date from the Commission's overview. Two earlier quotations were re-read in the original. Conditions and forecasts unchanged."
+  },
+  {
+   "date": "2026-11-30",
+   "status": "open",
+   "note": "Four facts added from the Kremlin's site (2026-11-12 meeting and commentary, 2026-11-19 trilateral meeting) and US Treasury licences. All three sides are now read at their own sites. Conditions and forecasts unchanged."
   }
  ],
  "note": "Not investment advice. Forecasts are AFMX's own judgment, scored in public.",
  "unconfirmed_facts": [
-  "What was agreed in Abu Dhabi beyond the prisoner release Ukraine's president names: no Russian or US government source was read, so the account of the talks is Ukraine's and the UK's only",
+  "The US government's own account of the talks: not read. The US President's words come from the Kremlin's transcript, and US Treasury pages show licences, not the talks",
   "The Council of the EU's own pages on sanctions: a bot check refuses automated reading. The 21st package and the October listings were read on the European Commission's pages instead",
-  "US Treasury notices on Russia-related general licences dated 2026-10-08, 2026-10-21 and 2026-11-19: seen as list entries only, not read",
   "The level of the oil price cap in dollars and how much Russian oil and LNG still reaches buyers: not read, so no condition uses them"
  ],
  "condition_reading_notes": {
