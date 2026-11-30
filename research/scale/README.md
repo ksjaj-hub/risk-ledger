@@ -132,6 +132,10 @@ too shallow. Plan and criteria: `preregistration4.json`, committed before any nu
 `scripts/research_scale4.py`. Results: `results4.json`, one file per section in `deep/`, daily values in
 `daily4.csv`. Hindsight; not a forecast; no rule change.
 
+On 2026-11-30 the VIX rank column was taken out of `daily4.csv` (a rank of one series is close to a copy of it, and
+Cboe's index is not ours to republish); the two scores stay. The script was run again in Actions after that edit
+and `results4.json` came out the same except for its timestamp.
+
 **F2**: 100 x the plain average of two ranks against their own past, equal weights, nothing fitted.
 F2v uses the VIX and the fall from the 252-day high (1990 on). F2r uses 21-day realized volatility in place
 of the VIX so it can be computed from prices alone: US from 1930-09, and ten non-US indices. Prices and the
