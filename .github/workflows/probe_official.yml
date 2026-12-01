@@ -11,10 +11,14 @@ jobs:
       - name: fetch
         run: |
           UA="AFMX risk ledger (AFMX.risk@gmail.com)"
-          for u in https://www.bls.gov/schedule/news_release/bls.ics https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm" https://www.federalreserve.gov/feeds/press_monetary.xml; do
-            echo "=== $u"; curl -sS -m 30 -A "$UA" -o out.txt -w "%{http_code} %{size_download}\n" "$u" || true
-            head -c 600 out.txt; echo; echo "--- grep"
-            grep -o -iE "(SUMMARY:[^\r]{0,80}|DTSTART[^\r]{0,30}|fomc-meeting__month[^<]{0,60}|[A-Z][a-z]+ [0-9]{1,2}-[0-9]{1,2}\*?|target range[^.]{0,120}|<title>[^<]{0,120}|<link>[^<]{0,120})" out.txt | head -60
-          done
-          echo "=== BLS API"
-          curl -sS -m 30 -A "$UA" -X POST -H 'Content-Type: application/json' -d '{"seriesid":["LNS14000000","CES0000000001","CES0500000003","CUSR0000SA0","CUSR0000SA0L1E"],"startyear":"2026","endyear":"2026"}' https://api.bls.gov/publicAPI/v1/timeseries/data/ | head -c 3000
+          mkdir p
+          curl -sS -m 30 -A "$UA" -o p/bls.ics https://www.bls.gov/schedule/news_release/bls.ics
+          curl -sS -m 30 -A "$UA" -o p/fomc.html https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+          curl -sS -m 30 -A "$UA" -o p/stmt.html https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm
+          curl -sS -m 30 -A "$UA" -o p/feed.xml https://www.federalreserve.gov/feeds/press_monetary.xml
+          curl -sS -m 30 -A "$UA" -X POST -H 'Content-Type: application/json' -d '{"seriesid":["LNS14000000","CES0000000001","CES0500000003","CUSR0000SA0","CUSR0000SA0L1E"],"startyear":"2026","endyear":"2026"}' -o p/bls_api.json https://api.bls.gov/publicAPI/v1/timeseries/data/
+          ls -la p
+      - uses: actions/upload-artifact@v4
+        with:
+          name: probe
+          path: p
