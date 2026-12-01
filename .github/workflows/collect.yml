@@ -4,6 +4,9 @@ on:
     # 13:23 and 22:47 UTC every day. The collector writes nothing when inputs have not changed.
     - cron: "23 13 * * *"
     - cron: "47 22 * * *"
+    # Backups two hours after each: GitHub skips or delays scheduled runs by hours when busy.
+    - cron: "23 15 * * *"
+    - cron: "47 0 * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -46,4 +49,5 @@ jobs:
           git diff --cached --quiet && { echo "nothing new"; exit 0; }
           git commit -m "record: $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase origin main
+          bash scripts/guard.sh FETCH_HEAD   # the workflow token's push does not start guard.yml, so check here
           git push
