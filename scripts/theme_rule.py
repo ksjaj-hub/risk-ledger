@@ -3,9 +3,9 @@
 
 Every day the rule looks at the last 7 days (today and the 6 days before, UTC) and picks at most one open card.
 
-  Tier 1, a condition changed. A card history line carries a criteria_change object written by the weekday
-  card check (by = "weekday-check"), naming a numeric_criteria item, its old and new state, the primary document
-  that moved it (doc, an https link) and that document's date (doc_date). It counts only when both the line's
+  Tier 1, a condition changed. A card history line carries a criteria_change object marked as written by the
+  weekday card check (by = "weekday-check"; a self-declared value that code cannot prove), naming a numeric_criteria item, its old and new state, the primary document
+  that moved it (doc, an https link on a host the card already lists among its sources) and that document's date (doc_date). It counts only when both the line's
   date and doc_date fall in the window and doc_date is not after the line's date. Order: more changes toward
   worsening first, then more changes, then the latest doc_date, then the price tie-break, then the card id.
   Tier 2, a decision is coming. No tier 1 card. An official date in the next 7 days (today to today+6) that
@@ -28,6 +28,7 @@ import json
 import pathlib
 import subprocess
 import sys
+import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DAYS = ROOT / "theme" / "days.json"
@@ -54,6 +55,12 @@ def worsening(side, old, new):
     return False
 
 
+def card_hosts(card):
+    """Hosts of the card's own listed sources: a criteria_change link must point to one of them."""
+    urls = list(card.get("sources") or []) + [f.get("url") for f in card.get("sourced_facts") or [] if isinstance(f, dict)]
+    return {urllib.parse.urlparse(u).hostname for u in urls if isinstance(u, str) and u.startswith("https://")}
+
+
 def valid_change(card, line, today):
     """The criteria_change of one history line if it counts for today's window, else None."""
     c = line.get("criteria_change")
@@ -68,7 +75,7 @@ def valid_change(card, line, today):
         written, doc_day = day(line["date"]), day(c["doc_date"])
     except (KeyError, ValueError):
         return None
-    if not doc.startswith("https://") or doc_day > written or not (in_window(written, today) and in_window(doc_day, today)):
+    if not doc.startswith("https://") or urllib.parse.urlparse(doc).hostname not in card_hosts(card) or doc_day > written or not (in_window(written, today) and in_window(doc_day, today)):
         return None
     return {"item": i, "worse": worsening(items[i].get("side"), c.get("from"), c.get("to")),
             "doc": doc, "doc_date": doc_day.isoformat()}
@@ -123,8 +130,13 @@ def load(root):
     return cards, cal, aids, market
 
 
+def head_sha(root):
+    r = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 else None
+
+
 def today_row(root, today):
-    row = {"date": today.isoformat()}
+    row = {"date": today.isoformat(), "commit": head_sha(root)}
     row.update(pick(*load(root), today))
     return row
 
@@ -183,7 +195,7 @@ def selftest():
     T = dt.date(2026, 12, 10)
 
     def card(cid, items, history, status="open"):
-        return {"id": cid, "status": status, "numeric_criteria": {"items": [{"side": s, "state": st} for s, st in items]},
+        return {"id": cid, "status": status, "sources": ["https://www.bls.gov/cpi/"], "numeric_criteria": {"items": [{"side": s, "state": st} for s, st in items]},
                 "history": [{"date": "2026-11-26", "status": "open", "note": "opened"}] + history}
 
     def cc(date, item, old, new, doc_date, by=BY, doc="https://www.bls.gov/x"):
@@ -209,6 +221,7 @@ def selftest():
                 cc("2026-12-09", 0, "not_met", "met", "2026-12-01"),
                 cc("2026-12-08", 0, "not_met", "met", "2026-12-09"),
                 cc("2026-12-09", 0, "not_met", "met", "2026-12-09", doc="see the minutes"),
+                cc("2026-12-09", 0, "not_met", "met", "2026-12-09", doc="https://example.com/fake"),  # not a host the card lists
                 cc("2026-12-09", 5, "not_met", "met", "2026-12-09"),
                 cc("2026-12-02", 0, "not_met", "met", "2026-12-02")):  # 9 days before: outside the window
         assert pick([card("x", [("resolved", "not_met")], [bad])], [], [], none_market, T)["label"] == "none", bad

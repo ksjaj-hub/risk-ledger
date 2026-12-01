@@ -9,13 +9,19 @@
   "window": "Today (UTC) and the 6 days before for tier 1; today and the 6 days after for tier 2.",
   "candidates": "Every card whose status is open, and every card closed inside the window.",
   "by": "weekday-check",
-  "tier_1": "A card history line with a criteria_change object (item, from, to, doc, doc_date, by). It counts only when by is weekday-check, doc is an https link, from differs from to, the item exists, the line's date and doc_date are both inside the window, and doc_date is not after the line's date. A state changed by hand, or one whose document is older than the window, does not count. scripts/theme_rule.py --guard fails any numeric_criteria state change that has no criteria_change line naming it.",
+  "tier_1": "A card history line with a criteria_change object (item, from, to, doc, doc_date, by). It counts only when by is weekday-check, doc is an https link on a host the card already lists in sources or sourced_facts, from differs from to, the item exists, the line's date and doc_date are both inside the window, and doc_date is not after the line's date. by is a value the writer states; code cannot prove that the weekday check wrote the line, because anyone with write access to the repository can write the same value. What code does enforce: scripts/theme_rule.py --guard fails any numeric_criteria state change that has no criteria_change line naming it, and every row of theme/days.json records the repository commit it was computed from, so each pick can be traced to the line and commit behind it.",
   "tier_1_order": "More changes toward worsening first (a worsened-side condition reached, or a resolved-side condition that held stops holding), then more changes, then the latest doc_date, then the price tie-break, then the card id.",
   "tier_2": "Only when no card is in tier 1. An official date in the window ahead that decides one of the card's conditions: calendar/official.json items with a non-empty decides list (written by scripts/official_calendar.py from calendar/sources.json), or aids/reading.json dates with decides and an https source. Shown as 'decision ahead', never as Main.",
   "tier_2_order": "Nearest date, then the price tie-break, then the card id.",
   "price_tie_break": "A card whose market check verdict is 'shows' (market/check.json) goes first. Price is used nowhere else. Text-volume measures are not used: EMV and EMU failed preregistration 6 as risk signals (internal results 6, 2026-12-01).",
   "none": "Neither tier has a card: 'no main theme this week'.",
-  "record": "theme/days.json, one row per day, rows only added (scripts/theme_rule.py --guard)."
+  "record": "theme/days.json, one row per day, rows only added (scripts/theme_rule.py --guard).",
+  "decides_method": {
+   "fixed": "2026-12-01, before the first run and before any date was added for a card other than the Fed card.",
+   "rule": "For every open card, each numeric_criteria item whose measure names a scheduled official release or meeting (a policy decision, a statement, a statistics release, a legal or budget deadline) gets decides on the dates of that release or meeting, taken from the responsible institution's own published calendar, with that calendar page as source. An item that names no scheduled release gets no date. A date is added only when the calendar page has been opened and shows it.",
+   "when": "All dates that exist on 2026-12-01 for the 8 weeks of test 2 are added in one commit before 2026-12-07. After that, dates are added only for a new card, a new calendar entry published later, or a corrected date, by the same rule, each with a history or commit line giving the reason. No date is added or removed because of how the 40% bar is going.",
+   "where": "calendar/sources.json for calendars read automatically; aids/reading.json dates (with decides and source) for the rest."
+  }
  },
  "test_1_past_reconstruction": {
   "period": "2019-05-01 to 2025-12-31. It starts with the first Federal Reserve Financial Stability Report that has the box 'Salient Shocks to Financial Stability Cited in Market Outreach' (May 2019, read 2026-12-01 at https://www.federalreserve.gov/publications/2019-may-financial-stability-report-near-term-risks.htm). The November 2018 report names risks in the Board's own words, not from a survey, so it is not used.",
@@ -42,7 +48,7 @@
   "period": "2026-12-07 to 2027-01-31, 8 weeks, on the live cards. Rows before 2026-12-07 are kept but not counted.",
   "shown": "Not on the home page. theme/days.json only.",
   "pass_all_of": [
-   "Every tier 1 row's doc link opens and its doc_date is inside the window (100%).",
+   "Every tier 1 row's doc link opens, is on a host the card lists, and its doc_date is inside the window (100%).",
    "'No main theme' on at most 50% of days.",
    "No card is Main or 'decision ahead' on more than 40% of days (tier 1 and tier 2 together).",
    "No gap of more than 3 days between rows."
@@ -53,7 +59,7 @@
   "Passing says the pick matched the week's news topic, not that it helps an investor or predicts a fall.",
   "Past cards are written today; choosing them from the Fed survey removes our choice of risks, but the wording of conditions can still carry hindsight.",
   "EMV is monthly and from US newspapers; cards outside the US and weekly accuracy are not judged by it.",
-  "Tier 1 depends on the weekday card check writing criteria_change lines; when that check stops (as on 2026-11-30), real changes are missed.",
-  "Tier 2 can only use dates with a decides list; today only the Fed card's CPI and FOMC dates have one, which favours that card."
+  "Tier 1 depends on the weekday card check writing criteria_change lines; when that check stops (as on 2026-11-30), real changes are missed. The by value is self-declared: a person or session with write access could write a tier 1 line by hand that the code accepts. The commit recorded in each row lets that be found afterwards, not prevented.",
+  "Tier 2 can only use dates with a decides list. On 2026-12-01 only the Fed card's CPI and FOMC dates have one; until the dates in decides_method are added, that card is favoured."
  ]
 }
