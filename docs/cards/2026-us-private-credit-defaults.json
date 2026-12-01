@@ -222,18 +222,9 @@
 "credit_widening"
 ],
 "market": {
-"verdict": "does_not_show",
+"verdict": "not_checked",
 "none": null,
-"readings": [
-{
-"en": "High-yield bond spread (AFMX record)",
-"ko": "하이일드 채권 스프레드 (AFMX 기록)",
-"as_of": "2026-11-27",
-"steps": 1,
-"shows": false,
-"rule": "ledger_step_2"
-}
-]
+"readings": []
 },
 "past": [
 {

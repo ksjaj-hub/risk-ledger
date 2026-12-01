@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at_utc": "2026-12-01T05:47:52Z",
+  "generated_at_utc": "2026-12-01T20:52:37Z",
   "config_version": 1,
   "rules": {
    "high_in_5y": "The latest value is in the top fifth of its own last 1,260 observations (about five years).",
@@ -11,12 +11,7 @@
   "sources": {
    "DCOILBRENTEU": "U.S. Energy Information Administration, Brent spot (RBRTE)",
    "DEXCHUS": "Federal Reserve Board, H.10 (yuan per dollar)",
-   "DEXJPUS": "Federal Reserve Board, H.10 (yen per dollar)",
-   "DFEDTARU": "Federal Reserve Bank of New York, EFFR file (top of the target range)",
-   "DGS1MO": "U.S. Treasury, daily par yield curve (1 Mo)",
-   "DGS2": "U.S. Treasury, daily par yield curve (2 Yr)",
-   "DGS3MO": "U.S. Treasury, daily par yield curve (3 Mo)",
-   "T5YIE": "Computed here: 5-year par yield minus 5-year real yield, both U.S. Treasury"
+   "DEXJPUS": "Federal Reserve Board, H.10 (yen per dollar)"
   }
  },
  "cards": {
@@ -45,14 +40,7 @@
      "ko": "5년 국채에 반영된 기대 물가",
      "unit": "pct",
      "owner": "Computed by AFMX from U.S. Treasury nominal and real yields",
-     "value": 2.17,
-     "as_of": "2026-11-30",
-     "percentile_5y": 11,
-     "observations": 1260,
-     "series": [
-      "T5YIE"
-     ],
-     "shows": false
+     "error": "could not fetch https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021"
     }
    ],
    "verdict": "does_not_show"
@@ -66,15 +54,7 @@
      "ko": "2년 국채 금리에서 연준 목표 범위 상단을 뺀 값",
      "unit": "pt",
      "owner": "U.S. Treasury (yield) and Federal Reserve Bank of New York (target range)",
-     "value": 0.74,
-     "as_of": "2026-11-30",
-     "percentile_5y": 83,
-     "observations": 1260,
-     "series": [
-      "DGS2",
-      "DFEDTARU"
-     ],
-     "shows": true
+     "error": "could not fetch https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021"
     },
     {
      "id": "breakeven_5y",
@@ -83,17 +63,10 @@
      "ko": "5년 국채에 반영된 기대 물가",
      "unit": "pct",
      "owner": "Computed by AFMX from U.S. Treasury nominal and real yields",
-     "value": 2.17,
-     "as_of": "2026-11-30",
-     "percentile_5y": 11,
-     "observations": 1260,
-     "series": [
-      "T5YIE"
-     ],
-     "shows": false
+     "error": "could not fetch https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021"
     }
    ],
-   "verdict": "shows"
+   "verdict": "not_checked"
   },
   "2026-japan-boj-tightening-yen": {
    "readings": [
@@ -146,18 +119,10 @@
      "ko": "1개월 국채 금리에서 3개월 금리를 뺀 값",
      "unit": "pt",
      "owner": "U.S. Department of the Treasury",
-     "value": -0.04,
-     "as_of": "2026-11-30",
-     "percentile_5y": 46,
-     "observations": 1260,
-     "series": [
-      "DGS1MO",
-      "DGS3MO"
-     ],
-     "shows": false
+     "error": "could not fetch https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021"
     }
    ],
-   "verdict": "does_not_show"
+   "verdict": "not_checked"
   },
   "2026-us-private-credit-defaults": {
    "readings": [
@@ -166,13 +131,10 @@
      "rule": "ledger_step_2",
      "en": "High-yield bond spread (AFMX record)",
      "ko": "하이일드 채권 스프레드 (AFMX 기록)",
-     "steps": 1,
-     "as_of": "2026-11-27",
-     "shows": false,
-     "record": "records/us/2026/2026-12-01.json"
+     "unavailable": "not read under rule v4"
     }
    ],
-   "verdict": "does_not_show"
+   "verdict": "not_checked"
   },
   "2026-ai-buildout-financing": {
    "readings": [
@@ -181,23 +143,17 @@
      "rule": "ledger_step_2",
      "en": "Equity volatility, VIX (AFMX record)",
      "ko": "주식 변동성 VIX (AFMX 기록)",
-     "steps": 2,
-     "as_of": "2026-11-27",
-     "shows": true,
-     "record": "records/us/2026/2026-12-01.json"
+     "unavailable": "not read under rule v4"
     },
     {
      "id": "equity_drawdown",
      "rule": "ledger_step_2",
      "en": "S&P 500 fall from its one-year high (AFMX record)",
      "ko": "S&P 500의 1년 고점 대비 하락 (AFMX 기록)",
-     "steps": 1,
-     "as_of": "2026-11-30",
-     "shows": false,
-     "record": "records/us/2026/2026-12-01.json"
+     "unavailable": "not read under rule v4"
     }
    ],
-   "verdict": "shows"
+   "verdict": "not_checked"
   },
   "2026-eurozone-inflation-ecb": {
    "verdict": "not_checked",

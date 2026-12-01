@@ -2206,27 +2206,13 @@
 },
 "market": {
 "as_of": "2026-12-01",
-"at": "05:47",
+"at": "20:52",
 "cards": {
 "2026-us-iran-war-oil": {
 "verdict": "does_not_show"
 },
 "2026-fed-rate-hikes": {
-"verdict": "shows",
-"top": {
-"en": "2-year Treasury yield minus the top of the Fed's target range",
-"ko": "2년 국채 금리에서 연준 목표 범위 상단을 뺀 값",
-"unit": "pt",
-"value": 0.74,
-"as_of": "2026-11-30",
-"percentile_5y": 83,
-"shows": true,
-"rule": "above_zero"
-},
-"k": [
-1,
-2
-]
+"verdict": "not_checked"
 },
 "2026-japan-boj-tightening-yen": {
 "verdict": "shows",
@@ -2249,25 +2235,13 @@
 "verdict": "does_not_show"
 },
 "2027-us-debt-limit": {
-"verdict": "does_not_show"
+"verdict": "not_checked"
 },
 "2026-us-private-credit-defaults": {
-"verdict": "does_not_show"
+"verdict": "not_checked"
 },
 "2026-ai-buildout-financing": {
-"verdict": "shows",
-"top": {
-"en": "Equity volatility, VIX (AFMX record)",
-"ko": "주식 변동성 VIX (AFMX 기록)",
-"as_of": "2026-11-27",
-"steps": 2,
-"shows": true,
-"rule": "ledger_step_2"
-},
-"k": [
-1,
-2
-]
+"verdict": "not_checked"
 },
 "2026-eurozone-inflation-ecb": {
 "verdict": "not_checked"
@@ -2691,7 +2665,7 @@
 "v": {
 "cards/2022-russia-ukraine-war-oil-sanctions.json": "e94c1e",
 "cards/2022-russia-ukraine-war-oil-sanctions.ko.json": "773b4d",
-"cards/2026-ai-buildout-financing.json": "a4da32",
+"cards/2026-ai-buildout-financing.json": "734abf",
 "cards/2026-ai-buildout-financing.ko.json": "9f0325",
 "cards/2026-australia-rba-rate-rise-housing.json": "20f39e",
 "cards/2026-australia-rba-rate-rise-housing.ko.json": "41e1b9",
@@ -2703,7 +2677,7 @@
 "cards/2026-china-domestic-demand-property.ko.json": "f3af84",
 "cards/2026-eurozone-inflation-ecb.json": "07a5cc",
 "cards/2026-eurozone-inflation-ecb.ko.json": "4b06c9",
-"cards/2026-fed-rate-hikes.json": "4e02cb",
+"cards/2026-fed-rate-hikes.json": "38c4ef",
 "cards/2026-fed-rate-hikes.ko.json": "0f0d3d",
 "cards/2026-france-budget-deficit.json": "feba53",
 "cards/2026-france-budget-deficit.ko.json": "59f7a4",
@@ -2729,11 +2703,11 @@
 "cards/2026-us-appropriations-lapse.ko.json": "2f4401",
 "cards/2026-us-excess-capacity-tariffs.json": "c9f12a",
 "cards/2026-us-excess-capacity-tariffs.ko.json": "ff1b60",
-"cards/2026-us-iran-war-oil.json": "09b6f7",
+"cards/2026-us-iran-war-oil.json": "ae169d",
 "cards/2026-us-iran-war-oil.ko.json": "7cc8e7",
-"cards/2026-us-private-credit-defaults.json": "e0007b",
+"cards/2026-us-private-credit-defaults.json": "a15516",
 "cards/2026-us-private-credit-defaults.ko.json": "676711",
-"cards/2027-us-debt-limit.json": "985c5f",
+"cards/2027-us-debt-limit.json": "d8ce7d",
 "cards/2027-us-debt-limit.ko.json": "39505e",
 "ko.json": "990a56",
 "tabs/map.en.json": "833c98",
