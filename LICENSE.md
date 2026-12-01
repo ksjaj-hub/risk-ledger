@@ -18,6 +18,13 @@ This repository is public so that anyone can check the record. It is **not** ope
   to build or operate another product, service or dataset.
 - Present this work, or work derived from it, as your own, or use the name AFMX for another product or service.
 
+## Third-party code
+
+The `.claude/` folder holds the ECC Claude Code setup (https://github.com/affaan-m/ECC), copyright (c) 2026
+Affaan Mustafa and its contributors, under the MIT License (see `.claude/ECC-LICENSE`). A few skills inside it carry
+their own license file (for example `.claude/skills/osint-investigation/LICENSE.txt`, CC BY-SA 4.0). This notice
+does not apply to those files; their own licenses do.
+
 ## Third-party data
 
 Market and economic data come from third parties (including FRED and the Kenneth R. French Data Library) and
@@ -40,5 +47,8 @@ Copyright (c) 2026 ksjaj-hub (AFMX). 모든 권리를 보유합니다.
 - 서면 허락 없이 금지: 코드, 사건 카드, 페이지와 문구의 전부 또는 상당 부분을 복제, 재배포, 재게시하는 것.
   기록, 카드, 점수의 전부 또는 상당 부분을(반복적이거나 체계적인 추출 포함) 다른 제품, 서비스, 데이터 세트를
   만들거나 운영하는 데 쓰는 것. 이 저작물이나 파생물을 자기 것으로 표시하거나 AFMX 이름을 다른 제품에 쓰는 것.
+- `.claude/` 폴더는 ECC Claude Code 설정(https://github.com/affaan-m/ECC, 저작권 Affaan Mustafa와 기여자)이며
+  MIT 라이선스를 따릅니다(`.claude/ECC-LICENSE`). 그 안의 일부 스킬은 자체 라이선스 파일을 따릅니다
+  (예: `.claude/skills/osint-investigation/LICENSE.txt`, CC BY-SA 4.0). 이 안내는 그 파일들에 적용되지 않습니다.
 - 시장과 경제 데이터는 제3자(FRED, Kenneth R. French Data Library 등)의 것이며 각자의 조건을 따릅니다.
 - 여기 있는 어떤 내용도 투자 자문이나 매수, 매도 추천이 아닙니다.
