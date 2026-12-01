@@ -159,6 +159,9 @@ const SM={en:{subj:t=>`[Sample] ${t}: good news, but the risk is still open`,fro
  ko:{subj:t=>`[견본] ${t}: 호재가 나왔지만 리스크는 남아 있습니다`,from:"AFMX가 보내는 메일",why:l=>`받는 이유: 고르신 섹터 '${l}'에 직접 걸린 리스크입니다.`,whyall:"받는 이유: 시장 전체에 걸린 리스크입니다.",whyno:"고르신 섹터에 직접 걸린 열린 카드가 없어, 홈의 카드로 견본을 보여 드립니다.",whyhome:"아래에서 섹터를 고르면 그 섹터에 걸린 카드로 견본이 바뀝니다.",rel:"이것으로는 해소되지 않는 호재",need:"해소로 보려면 아직 필요한 것",cnt:(m,n)=>`숫자로 세면 해소 기준 ${n}개 중 ${m}개 충족.`,odds:(d,p)=>`AFMX가 적고 공개 채점하는 확률: ${d}까지 해소될 확률 ${p}%.`,card:"카드 전체 보기",more:n=>`외 ${n}개`,foot:d=>`공개 기록(마지막 점검 ${d})으로 이 페이지가 만든 견본입니다. 실제 메일은 회원제가 열린 뒤, 해소 조건이 남은 채 호재가 나온 날에 보냅니다. 투자 자문이 아니며 사거나 팔라는 말은 하지 않습니다.`}};
 let SD=null,SK={};
 const sfmt=d=>lang==="ko"?d.replaceAll("-","."):new Date(d+"T00:00:00Z").toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric",timeZone:"UTC"});
+// Card text is written for the record: drop a note addressed to the record keeper, and show dates the way this page does.
+const OPN=[/;\s*record [^;)]*in history/i,/(이며)?,\s*[^,()]*기록에 남김/];
+const tx=t=>OPN.reduce((a,r)=>a.replace(r,""),t).replace(/\b(\d{4}-\d{2}-\d{2})\b/g,(_,d)=>sfmt(d));
 const sel=(tag,txt)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;return e};
 function sample(){
   if(!SD)return;const m=SM[lang],A=SD.aids||{},S=A.sectors||{},ko=lang==="ko";
@@ -176,11 +179,11 @@ function sample(){
   const b=document.getElementById("smpb");b.replaceChildren();
   const kp=t=>{const x=sel("p",t);x.className="k";return x},wide=(S[e.id]||{}).market_wide;
   if(hit)b.append(sel("p",m.why(SN[hit][ko?1:0])));else if(wide)b.append(sel("p",m.whyall));
-  b.append(kp(m.rel),sel("p",rel[0]),kp(m.need));
-  const u=sel("ul");cond.slice(0,3).forEach(c=>u.append(sel("li",c)));if(cond.length>3)u.append(sel("li",m.more(cond.length-3)));b.append(u,sel("p",m.cnt(e.nres[0],e.nres[1])));
+  b.append(kp(m.rel),sel("p",tx(rel[0])),kp(m.need));
+  const u=sel("ul");cond.slice(0,3).forEach(c=>u.append(sel("li",tx(c))));if(cond.length>3)u.append(sel("li",m.more(cond.length-3)));b.append(u,sel("p",m.cnt(e.nres[0],e.nres[1])));
   const f=(e.forecasts||[]).slice(-1)[0];if(f)b.append(sel("p",m.odds(sfmt(f.deadline),Math.round(f.p_resolved*100))));
   const a=sel("a",m.card);a.href="./#ev-"+encodeURIComponent(e.id);const pa=sel("p");pa.style.margin="0";pa.append(a);b.append(pa);
-  document.getElementById("smpf").textContent=m.foot(sfmt(e.last_date));
+  document.getElementById("smpf").textContent=m.foot(sfmt(e.checked||e.last_date));
   document.getElementById("smp").hidden=false}
 Promise.all([fetch("data.json").then(r=>r.ok?r.json():Promise.reject()),fetch("ko.json").then(r=>r.ok?r.json():{}).catch(()=>({}))])
   .then(([d,k])=>{SD=d;SK=k||{};sample()}).catch(()=>{});
