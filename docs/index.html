@@ -149,6 +149,7 @@ a.morebtn{display:flex;align-items:center}a.morebtn:hover{text-decoration:none}
 .scale span{height:100%;min-width:0;background:var(--line2)}.scale i{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:var(--fg);border-radius:1px}.now .scale{flex-basis:100%}
 @media(max-width:560px){.hero h1{font-size:24px}.glance .big{font-size:28px}}
 .asof{color:var(--muted);font-size:13.5px;margin:0 0 4px}
+.stale{color:var(--watch);font-size:13.5px;margin:10px 0 0}
 .comps{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:10px}
 .comp{padding:14px 12px 14px 0;border-right:1px solid var(--line);margin-right:12px;min-width:0}
 .comp:last-child{border-right:0;margin-right:0}
@@ -268,6 +269,7 @@ a.row.th{display:block;padding:10px 0}.row.th .ti{font-weight:600}.row.th .one{w
     <h1 id="hh" tabindex="-1" data-t="h1"></h1>
     <a class="gz" href="#backdrop"><span class="garc"><svg id="garc" viewBox="0 0 220 122" aria-hidden="true"></svg><span class="gzn"><b id="gnum">…</b><span id="state">…</span></span></span><span id="gmean" class="gm"></span><span id="score" class="bn"></span><span id="dur1" hidden></span></a>
     <a class="ins" href="#backdrop" id="ins"></a>
+    <p class="stale" id="stale" role="status" hidden></p>
   </section>
   <section class="sec" data-v="home"><h2 id="thh"></h2><div id="theme"></div><p class="thn" id="thn"></p><div class="lbl bgl" id="bgl"></div><div id="bg" class="chips"></div><a id="alllink" class="morebtn" href="#risks"></a></section>
   <section class="sec" data-v="home"><div class="top1"><h2 class="lbl" data-t="up"></h2><div id="upcoming"></div></div></section>
@@ -460,7 +462,7 @@ function render(){
     {let d0=null;const H=D.history||[];for(let i=H.length-1;i>=0&&H[i].state===L.state;i--)d0=H[i].date;document.getElementById("score").textContent="AFMX"+inBand(t,L,si)+(d0?" · "+t.since1(fmt(d0)):"")}gauge(document.getElementById("garc"),L.score,si);document.getElementById("gnum").textContent=L.score;
     {const R=D.aids.state_ranges,x=R&&R.states.find(y=>y.state===L.state);document.getElementById("gmean").textContent=x?t.hl(stName(L.state),Math.round(100*x.share)):""}
     {const ins=document.getElementById("ins"),g=$("span","insg"),cv=Object.entries(L.components),sm=cv.reduce((a,c)=>a+c[1].level,0);cv.forEach(([id,c])=>{const k=$("span","in1"),dots=$("span","dots");dots.setAttribute("aria-hidden","true");for(let i=0;i<3;i++){const x=$("i");if(i<c.level)x.style.background=COLORS[c.level];dots.append(x)}k.append($("span",null,t.comps[id]||cn(id)),dots,$("b","sr",t.stepn(c.level)));g.append(k)});ins.replaceChildren(g,$("span","bn go",t.sumline(sm,3*cv.length,L.score)+" ›"))}
-    {const dt=new Date(L.recorded_at_utc),p2=n=>String(n).padStart(2,"0");document.getElementById("asof").textContent=t.rec(fmt(dt.getFullYear()+"-"+p2(dt.getMonth()+1)+"-"+p2(dt.getDate())),p2(dt.getHours())+":"+p2(dt.getMinutes()),L.rule_version,D.history.length)+(L.indicated_state&&L.indicated_state!==L.state?" "+t.held(stName(L.indicated_state)):"")}
+    {const dt=new Date(L.recorded_at_utc),p2=n=>String(n).padStart(2,"0");{let wd=0;const d0=new Date(Date.UTC(dt.getUTCFullYear(),dt.getUTCMonth(),dt.getUTCDate())),now=new Date();for(let x=new Date(d0.getTime()+864e5);x<=now;x=new Date(x.getTime()+864e5)){const g=x.getUTCDay();if(g&&g<6)wd++}const se=document.getElementById("stale");se.hidden=wd<=2;se.textContent=wd>2?t.stale(fmt(dt.getFullYear()+"-"+p2(dt.getMonth()+1)+"-"+p2(dt.getDate()))):""}document.getElementById("asof").textContent=t.rec(fmt(dt.getFullYear()+"-"+p2(dt.getMonth()+1)+"-"+p2(dt.getDate())),p2(dt.getHours())+":"+p2(dt.getMinutes()),L.rule_version,D.history.length)+(L.indicated_state&&L.indicated_state!==L.state?" "+t.held(stName(L.indicated_state)):"")}
     {const cv=Object.values(L.components),sm=cv.reduce((a,c)=>a+c.level,0),mx=3*cv.length;document.getElementById("sumline").textContent=Math.round(100*sm/mx)===L.score?t.sumline(sm,mx,L.score):""}
     {const R=D.aids.state_ranges,x=R&&R.states.find(y=>y.state===L.state);document.getElementById("hl").textContent=x?t.hl(stName(L.state),Math.round(100*x.share)):""}
     Object.entries(L.components).forEach(([id,c])=>{

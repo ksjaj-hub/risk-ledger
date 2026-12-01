@@ -1,5 +1,5 @@
 // Screen text, English. Loaded by index.html only when the page is shown in this language. After editing, run python3 scripts/build_site.py.
-T.en={pth:"What tended to repeat",ptp:"Not a forecast. This is what has happened in the US market since 1990. Five measurements were computed; only the two that passed a rule fixed in advance are shown.",
+T.en={stale:d=>"Not updated since "+d+". Updates are running late, so the numbers on this page may be out of date.",pth:"What tended to repeat",ptp:"Not a forecast. This is what has happened in the US market since 1990. Five measurements were computed; only the two that passed a rule fixed in advance are shown.",
 ptm:"Method and scorecard",ptst:{oil:"oil",rates:"long rates",credit:"credit spread",vol:"volatility (VIX)"},
 poh:"Overlap",poNow:(n,names,d)=>"Of oil, long rates, credit spread and volatility, "+(n?n+" moved sharply over the last 20 trading days ("+names+")":"none moved sharply over the last 20 trading days")+", as of "+d+".",
 poPast:(f,g,s)=>"When two or more moved sharply at once, the largest market fall over the next three months had a median of "+g(f[2])+"%. With one it was "+g(f[1])+"%, with none "+g(f[0])+"%. That happened in "+s+" separate stretches.",

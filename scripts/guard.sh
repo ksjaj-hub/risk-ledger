@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Append-only guard: published records, alerts, rule versions, residual preregistrations,
+# forecasts and questions may be added but never changed or removed since BASE.
+#   bash scripts/guard.sh BASE
+# Run by guard.yml on pushes and pull requests, and by every workflow that commits, just before
+# its push: a push made with the workflow token does not start guard.yml, so the check runs there.
+set -euo pipefail
+base="${1:-}"
+cd "$(dirname "$0")/.."
+if [ -z "$base" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then echo "no base commit; skipping"; exit 0; fi
+changed=$(git diff --name-only --diff-filter=MDRT "$base" HEAD -- records alerts 'rules/v*' 'residual/preregistration*.json' | grep -v '\.ots$' || true)
+if [ -n "$changed" ]; then echo "Changed or removed:"; echo "$changed"; exit 1; fi
+python scripts/forecast_math.py --guard "$base"
+python scripts/questions.py --guard "$base"
+echo "append-only guard passed against $(git rev-parse --short "$base")"

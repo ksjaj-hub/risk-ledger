@@ -26,4 +26,5 @@ jobs:
           git diff --cached --quiet && { echo "nothing new"; exit 0; }
           git commit -m "backtest: $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase origin main
+          bash scripts/guard.sh FETCH_HEAD   # the workflow token's push does not start guard.yml, so check here
           git push
