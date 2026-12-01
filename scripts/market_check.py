@@ -37,7 +37,10 @@ def main():
         for r in c["readings"]:
             e = {k: r[k] for k in ("id", "rule", "en", "ko", "unit", "owner") if k in r}
             try:
-                if "ledger" in r:
+                if "ledger" in r and r["ledger"] not in rec["components"]:
+                    # the rule in force no longer reads this measure (rule v4 reads the OFR index only)
+                    e |= {"unavailable": f"not read under rule {rec['rule_version']}"}
+                elif "ledger" in r:
                     comp = rec["components"][r["ledger"]]
                     e |= {"steps": comp["level"], "as_of": comp["observation_date"], "shows": comp["level"] >= 2,
                           "record": rec_path.relative_to(ROOT).as_posix()}
