@@ -1,44 +1,18 @@
 {
 "rule": {
-"version": "v3",
+"version": "v4",
 "components": {
-"equity_volatility": "Equity volatility",
-"credit_stress": "Credit stress",
-"yield_curve": "Yield curve",
-"financial_conditions": "Financial conditions",
-"equity_drawdown": "Equity drawdown"
+"financial_stress": "Financial stress (OFR)"
 },
 "labels": [
 "Low",
 "Moderate",
-"High",
-"Extreme"
+"High"
 ],
 "cuts": {
-"equity_volatility": [
-15,
-20,
-30
-],
-"credit_stress": [
-3.5,
-5,
-7
-],
-"yield_curve": [
-0.5,
-0,
--0.5
-],
-"financial_conditions": [
--0.5,
-0,
-0.5
-],
-"equity_drawdown": [
-5,
-10,
-20
+"financial_stress": [
+50,
+90
 ]
 },
 "states": [
@@ -47,33 +21,35 @@
 "min_score": 0
 },
 {
-"name": "Guarded",
-"min_score": 15
-},
-{
 "name": "Watch",
-"min_score": 30
-},
-{
-"name": "Elevated",
 "min_score": 50
 },
 {
-"name": "Stress",
-"min_score": 75
+"name": "Elevated",
+"min_score": 90
 }
-]
+],
+"score_from": "financial_stress",
+"first_record": "2026-12-01"
 },
 "latest": {
 "schema": 1,
 "market": "US",
-"recorded_at_utc": "2026-12-01T03:58:33Z",
-"rule_version": "v3",
-"rule_sha256": "e138d7b24c9fc22d9c626419f56458721bb7e556d4e3a5b3ab526958ea409305",
+"recorded_at_utc": "2026-12-01T11:13:42Z",
+"rule_version": "v4",
+"rule_sha256": "02cd8acb9402434157b0307f477b6da9b15f50fdf094f9ed200cb2233f0e4581",
 "state": "Watch",
-"score": 33,
+"score": 51,
 "indicated_state": "Watch",
 "recent_indicated_states": [
+{
+"date": "2026-11-20",
+"indicated": "Watch"
+},
+{
+"date": "2026-11-23",
+"indicated": "Watch"
+},
 {
 "date": "2026-11-24",
 "indicated": "Watch"
@@ -85,54 +61,27 @@
 {
 "date": "2026-11-26",
 "indicated": "Watch"
-},
-{
-"date": "2026-11-27",
-"indicated": "Watch"
-},
-{
-"date": "2026-11-30",
-"indicated": "Watch"
 }
 ],
 "components": {
-"equity_volatility": {
-"observation_date": "2026-11-27",
-"level": 2,
-"label": "High",
-"value_withheld": "source license does not allow republishing"
-},
-"credit_stress": {
-"observation_date": "2026-11-27",
+"financial_stress": {
+"observation_date": "2026-11-26",
 "level": 1,
 "label": "Moderate",
-"value_withheld": "source license does not allow republishing"
-},
-"yield_curve": {
-"observation_date": "2026-11-30",
-"level": 0,
-"label": "Low",
-"value": 0.61
-},
-"financial_conditions": {
-"observation_date": "2026-11-20",
-"level": 1,
-"label": "Moderate",
-"value_withheld": "source license does not allow republishing"
-},
-"equity_drawdown": {
-"observation_date": "2026-11-30",
-"level": 1,
-"label": "Moderate",
-"value_withheld": "source license does not allow republishing"
+"value": 51,
+"index_value": -1.126,
+"ranked_against": {
+"from": "2000-01-03",
+"observations": 6811
+}
 }
 },
 "previous_record": {
-"path": "records/us/2026/2026-11-27.json",
-"sha256": "0d18b2eb714c981eb5e1fc364418986c5ffc197caad5cfec0ab3fae30577f3ce"
+"path": "records/us/2026/2026-12-01.json",
+"sha256": "9191ae9e65c5c88e22a5fde64dcddf57e289b21551ac7d80847fb9506f24215b"
 },
 "note": "Risk state only. Not a forecast and not investment advice.",
-"_path": "records/us/2026/2026-12-01.json"
+"_path": "records/us/2026/2026-12-01T1113Z.json"
 },
 "history": [
 {
@@ -164,6 +113,12 @@
 "state": "Watch",
 "score": 33,
 "rule": "v3"
+},
+{
+"date": "2026-12-01",
+"state": "Watch",
+"score": 51,
+"rule": "v4"
 }
 ],
 "alerts": [
@@ -217,6 +172,25 @@
 "record": "records/us/2026/2026-11-26T1503Z.json",
 "note": "Risk state only. Not a forecast and not investment advice.",
 "_path": "alerts/us/2026/2026-11-26T1503Z.json"
+},
+{
+"schema": 1,
+"market": "US",
+"issued_at_utc": "2026-12-01T11:13:42Z",
+"type": "change",
+"rule_version": "v4",
+"state": "Watch",
+"score": 51,
+"changes": [
+{
+"what": "rule_version",
+"from": "v3",
+"to": "v4"
+}
+],
+"record": "records/us/2026/2026-12-01T1113Z.json",
+"note": "Risk state only. Not a forecast and not investment advice.",
+"_path": "alerts/us/2026/2026-12-01T1113Z.json"
 }
 ],
 "events": [
@@ -1564,348 +1538,78 @@
 "next_deadline": "2026-12-12"
 },
 "state_ranges": {
-"first": "2007-01-03",
+"first": "2003-12-29",
 "last": "2026-07-01",
 "horizon_trading_days": 63,
 "fall_pct": 10,
+"source": "research/ofr",
 "states": [
 {
 "state": "Calm",
-"days": 1579,
-"share": 0.103,
-"worst5": -13.785
-},
-{
-"state": "Guarded",
-"days": 1346,
-"share": 0.148,
-"worst5": -15.668
+"days": 4081,
+"share": 0.101,
+"worst5": -13.854
 },
 {
 "state": "Watch",
-"days": 821,
-"share": 0.163,
-"worst5": -14.583
+"days": 1171,
+"share": 0.127,
+"worst5": -13.197
 },
 {
 "state": "Elevated",
-"days": 841,
-"share": 0.218,
-"worst5": -26.068
+"days": 410,
+"share": 0.568,
+"worst5": -38.029
+}
+],
+"recent": {
+"first": "2020-01-02",
+"last": "2026-07-01",
+"states": [
+{
+"state": "Calm",
+"days": 995,
+"share": 0.14
 },
 {
-"state": "Stress",
-"days": 317,
-"share": 0.366,
-"worst5": -28.444
+"state": "Watch",
+"days": 600,
+"share": 0.185
+},
+{
+"state": "Elevated",
+"days": 37,
+"share": 0.081
 }
 ]
+}
 },
 "state_durations": {
-"since": 1990,
+"since": 2004,
 "states": [
 {
 "state": "Calm",
-"spells": 85,
-"median": 16.0,
-"upper_quartile": 49.0,
-"moved_up_share": 1.0
-},
-{
-"state": "Guarded",
-"spells": 142,
-"median": 10.0,
-"upper_quartile": 19.0,
-"moved_up_share": 0.394
+"spells": 29,
+"median": 59,
+"upper_quartile": null,
+"moved_up_share": null
 },
 {
 "state": "Watch",
-"spells": 94,
-"median": 9.0,
-"upper_quartile": 19.0,
-"moved_up_share": 0.468
+"spells": 32,
+"median": 15,
+"upper_quartile": null,
+"moved_up_share": null
 },
 {
 "state": "Elevated",
-"spells": 74,
-"median": 11.0,
-"upper_quartile": 29.0,
-"moved_up_share": 0.297
-},
-{
-"state": "Stress",
-"spells": 24,
-"median": 8.5,
-"upper_quartile": 22.25,
-"moved_up_share": 0.0
+"spells": 4,
+"median": 31,
+"upper_quartile": null,
+"moved_up_share": null
 }
 ]
-},
-"score_bands": {
-"first": "2007-01-03",
-"last": "2026-07-01",
-"long_first": "1990-01-02",
-"bands": [
-{
-"from": 0,
-"to": 9,
-"days": 1743,
-"share": 0.108,
-"worst5": -13.912,
-"thin": false,
-"mix": [
-0.727,
-0.165,
-0.086,
-0.022
-],
-"days_to_fall": 43.5,
-"long_share": 0.05
-},
-{
-"from": 10,
-"to": 19,
-"days": 809,
-"share": 0.158,
-"worst5": -15.396,
-"thin": false,
-"mix": [
-0.634,
-0.208,
-0.142,
-0.016
-],
-"days_to_fall": 32.0,
-"long_share": 0.121
-},
-{
-"from": 20,
-"to": 29,
-"days": 617,
-"share": 0.146,
-"worst5": -15.497,
-"thin": false,
-"mix": [
-0.666,
-0.188,
-0.133,
-0.013
-],
-"days_to_fall": 38.5,
-"long_share": 0.163
-},
-{
-"from": 30,
-"to": 39,
-"days": 487,
-"share": 0.129,
-"worst5": -15.159,
-"thin": false,
-"mix": [
-0.694,
-0.177,
-0.125,
-0.004
-],
-"days_to_fall": 27.0,
-"long_share": 0.213
-},
-{
-"from": 40,
-"to": 49,
-"days": 286,
-"share": 0.196,
-"worst5": -14.415,
-"thin": false,
-"mix": [
-0.615,
-0.189,
-0.189,
-0.007
-],
-"days_to_fall": 23.5,
-"long_share": 0.25
-},
-{
-"from": 50,
-"to": 59,
-"days": 609,
-"share": 0.256,
-"worst5": -32.938,
-"thin": false,
-"mix": [
-0.471,
-0.273,
-0.171,
-0.085
-],
-"days_to_fall": 33.0,
-"long_share": 0.285
-},
-{
-"from": 60,
-"to": 69,
-"days": 76,
-"share": 0.013,
-"worst5": -6.441,
-"thin": true,
-"mix": [
-0.776,
-0.211,
-0.0,
-0.013
-],
-"days_to_fall": 9.0,
-"long_share": 0.221
-},
-{
-"from": 70,
-"to": 79,
-"days": 277,
-"share": 0.404,
-"worst5": -32.148,
-"thin": false,
-"mix": [
-0.509,
-0.087,
-0.188,
-0.217
-],
-"days_to_fall": 12.5,
-"long_share": 0.325
-}
-]
-},
-"component_stats": {
-"last": "2026-07-01",
-"all": 0.162,
-"c": {
-"equity_volatility": {
-"first": "2007-01-03",
-"steps": [
-[
-0.315,
-0.074,
-1545
-],
-[
-0.325,
-0.178,
-1592
-],
-[
-0.269,
-0.194,
-1318
-],
-[
-0.092,
-0.31,
-449
-]
-]
-},
-"credit_stress": {
-"first": "2023-11-27",
-"steps": [
-[
-0.897,
-0.103,
-583
-],
-[
-0.103,
-null,
-67
-],
-[
-0.0,
-null,
-0
-],
-[
-0.0,
-null,
-0
-]
-]
-},
-"yield_curve": {
-"first": "2007-01-03",
-"steps": [
-[
-0.716,
-0.177,
-3509
-],
-[
-0.11,
-0.25,
-537
-],
-[
-0.072,
-0.102,
-354
-],
-[
-0.103,
-null,
-504
-]
-]
-},
-"financial_conditions": {
-"first": "2007-01-03",
-"steps": [
-[
-0.447,
-0.114,
-2190
-],
-[
-0.431,
-0.139,
-2114
-],
-[
-0.046,
-null,
-224
-],
-[
-0.077,
-null,
-376
-]
-]
-},
-"equity_drawdown": {
-"first": "2007-01-03",
-"steps": [
-[
-0.673,
-0.111,
-3300
-],
-[
-0.135,
-0.244,
-663
-],
-[
-0.128,
-0.249,
-630
-],
-[
-0.063,
-0.347,
-311
-]
-]
-}
-}
 },
 "shadow_breadth": {
 "sector_funds": {
