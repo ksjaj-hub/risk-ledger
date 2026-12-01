@@ -1,5 +1,5 @@
 {
- "checked_at_utc": "2026-12-01T15:39Z",
+ "checked_at_utc": "2026-12-01T15:45Z",
  "passed": 22,
  "total": 22,
  "checks": [
@@ -154,7 +154,7 @@
    "area": "screen",
    "id": "page_weight",
    "pass": true,
-   "now": "first screen 178 KB in English, 193 KB in Korean; with every card and tab opened 404 KB and 515 KB",
+   "now": "first screen 179 KB in English, 193 KB in Korean; with every card and tab opened 405 KB and 515 KB",
    "bar": "300 KB or less on the first screen, in both languages"
   }
  ],

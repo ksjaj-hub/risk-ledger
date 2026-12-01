@@ -1,5 +1,5 @@
 {
- "measured_at_utc": "2026-12-01T15:41Z",
+ "measured_at_utc": "2026-12-01T15:45Z",
  "label": "risk map as a world map",
  "viewport": "390x844",
  "tabs": {
@@ -26,12 +26,12 @@
     "title": "AFMX: 뉴스가 지나간 뒤에 남은 것"
    },
    "risks": {
-    "screens": 7.2,
-    "chars": 4959,
+    "screens": 6.4,
+    "chars": 4409,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
-    "targets": 57,
+    "targets": 51,
     "small_targets": 0,
     "small_target_list": [],
     "jargon": [
@@ -168,12 +168,12 @@
     "title": "AFMX: What is left after the news"
    },
    "risks": {
-    "screens": 8.6,
-    "chars": 9458,
+    "screens": 7.6,
+    "chars": 8408,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
-    "targets": 57,
+    "targets": 51,
     "small_targets": 0,
     "small_target_list": [],
     "jargon": [

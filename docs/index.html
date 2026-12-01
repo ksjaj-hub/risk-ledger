@@ -55,7 +55,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 .cd .w{color:var(--muted);font-size:13.5px}
 .none{color:var(--muted);font-size:14px;margin-top:8px}
 @media(max-width:640px){.cd b{font-size:38px}}
-.wmap{position:relative;margin:12px 0 8px}.wmap svg{display:block;width:100%;height:auto}.wmap path{fill:#262b33;stroke:var(--bg);stroke-width:.6;cursor:pointer}.wmap path.on{fill:#5c4a22}
+.wmap{position:relative;margin:12px 0 8px}.wmap svg{display:block;width:100%;height:auto}.wmap path{fill:#262b33;stroke:var(--bg);stroke-width:.6;cursor:pointer}.wmap path[data-k=EU],.wmap path[data-k=AP]{fill:#30363f}.wmap path[data-k=CN],.wmap path[data-k=AM]{fill:#1f232a}.wmap path.on{fill:#5c4a22}
 .wb{position:absolute;transform:translate(-50%,-50%);min-width:26px;height:26px;padding:0 5px;box-sizing:border-box;border-radius:13px;background:var(--panel);border:1px solid var(--line2);color:var(--fg);font:700 14px/24px var(--sans);text-align:center;pointer-events:none}.wb.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .mreg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 0 12px}.mreg button{min-height:52px;border:1px solid var(--line2);background:transparent;color:var(--fg);font:500 13.5px/1.2 var(--sans);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:4px 2px;word-break:keep-all}
 .mreg button b{font-size:17px;font-weight:700}.mreg button.all{border-style:dashed}.mreg button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
@@ -354,7 +354,7 @@ function route(user){
 // risk map: a world map split into seven regions (aids/map_regions.json). Tapping a region lists the cards that reach it,
 // still open or resolved; cards that reach more than one region are also gathered under "several regions".
 // Counts are of cards, not a score. Regions without a card show what was read there (coverage/g20.json).
-let mapSel="ALL";const MP={},MREG=["US","EU","CN","JP","AP","AM","XX"];
+let mapSel=null;const MP={},MREG=["US","EU","CN","JP","AP","AM","XX"];
 const loadMap=()=>MP[lang]?Promise.resolve(MP[lang]):get("tabs/map."+lang+".json").then(x=>MP[lang]=x);
 function rMap(){const t=T[lang],M=D.aids.map,sec=document.getElementById("mapsec");sec.hidden=!M;if(!M)return;
   const reg=m=>MREG.includes(m)?m:(M.g[m]||"XX"),route=c=>c==="sector"?"company":c,regs=e=>[...new Set(e.markets.map(reg))].sort((a,b)=>MREG.indexOf(a)-MREG.indexOf(b));
@@ -369,7 +369,7 @@ function rMap(){const t=T[lang],M=D.aids.map,sec=document.getElementById("mapsec
   const show=k=>{mapSel=k;B.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===k)));
     W.querySelectorAll("path").forEach(p=>p.classList.toggle("on",p.dataset.k===k));
     W.querySelectorAll(".wb").forEach(b=>b.classList.toggle("on",b.dataset.k===k));
-    const lv=at(k,live),gn=at(k,gone);L.replaceChildren($("h3",null,k==="ALL"?t.mpallh:t.mph3(t.mpc[k],lv.length)));
+    const lv=at(k,live),gn=at(k,gone);L.replaceChildren($("h3",null,k==="ALL"?t.mpallh:t.mph3(t.mpc[k],lv.length)));if(t.mpex[k])L.append($("p","mhint",t.mpex[k]));
     if(k==="ALL")group(t.mpg0(lv.length),lv);else{const one=lv.filter(x=>!multi(x)),sh=lv.filter(multi);if(one.length||!sh.length)group(t.mpg1(one.length),one);if(sh.length)group(t.mpg2(sh.length),sh)}
     group(t.mpg3(gn.length),gn);
     const nk=k==="ALL"?0:cov(k);if(!nk)return;const d=$("details","fold mcov"),s=$("summary",null,t.mpcov(nk)),box=$("div");d.append(s,box);L.append(d);const l=lang;
@@ -382,8 +382,8 @@ function rMap(){const t=T[lang],M=D.aids.map,sec=document.getElementById("mapsec
   const draw=w=>{if(W.dataset.l===lang+mapSel&&W.querySelector("svg"))return;W.replaceChildren();const NS="http://www.w3.org/2000/svg",svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox","0 0 "+w.w+" "+w.h);svg.setAttribute("aria-hidden","true");
     Object.entries(w.paths).forEach(([k,d])=>{const p=document.createElementNS(NS,"path");p.setAttribute("d",d);p.dataset.k=k;p.addEventListener("click",()=>show(k));svg.append(p)});W.append(svg);
     MREG.forEach(k=>{const n=at(k,live).length,pn=w.pins[k];if(!pn)return;const b=$("span","wb",String(n));b.dataset.k=k;b.setAttribute("aria-hidden","true");b.style.left=pn[0]+"%";b.style.top=pn[1]+"%";W.append(b)});W.dataset.l=lang+mapSel};
-  if(tab==="risks")get("tabs/world.json").then(w=>{draw(w);show(mapSel)},()=>{W.hidden=true});
-  show(MREG.includes(mapSel)||mapSel==="ALL"?mapSel:"ALL");
+  if(tab==="risks")get("tabs/world.json").then(w=>{draw(w);if(mapSel)show(mapSel)},()=>{W.hidden=true});
+  if(mapSel)show(mapSel);else{B.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed","false"));W.querySelectorAll("path,.wb").forEach(x=>x.classList.remove("on"));L.replaceChildren($("p","mhint",t.mpt))}
   const mm=document.getElementById("mmem"),ul=document.getElementById("mmeml"),fill=()=>{if(!mm.open)return;const l=lang;loadMap().then(x=>{if(lang!==l)return;ul.replaceChildren();x.members.forEach(m=>{const n=live.filter(y=>y.e.markets.includes(m.m)).length,li=$("li");li.append($("span",null,m.n),$("span","mo",n?t.mpo(n):m.o==="not_covered"?t.mpu:t.mpv),$("span","mrd",m.r));ul.append(li)})},()=>{ul.replaceChildren($("li",null,t.ldf))})};
   mm.ontoggle=fill;fill()}
 function head(){const t=T[lang];document.getElementById("vh").textContent=t.nav[tab];document.title=tab==="home"?"AFMX: "+t.h1.replace(/\.$/,""):t.nav[tab]+" · AFMX"}
