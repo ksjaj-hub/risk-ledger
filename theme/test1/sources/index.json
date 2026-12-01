@@ -1,5 +1,5 @@
 {
- "read_at_utc": "2026-12-01T11:04Z",
+ "read_at_utc": "2026-12-01T11:05Z",
  "fsr": [
   {
    "report": "2019-05",
@@ -52,6 +52,92 @@
    "url": "https://www.policyuncertainty.com/media/EMV_Data.xlsx",
    "file": "emv/EMV_Data.xlsx",
    "bytes": 437626
+  }
+ ],
+ "fsr_pdf": [
+  {
+   "report": "2019-05",
+   "published": null,
+   "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-201905.pdf",
+   "file": "fsr-pdf-2019-05.txt"
+  },
+  {
+   "report": "2019-11",
+   "published": "2019-11-15",
+   "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20191115.pdf",
+   "file": "fsr-pdf-2019-11.txt"
+  },
+  {
+   "report": "2020-05",
+   "published": "2020-05-15",
+   "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20200515.pdf",
+   "file": "fsr-pdf-2020-05.txt"
+  },
+  {
+   "report": "2020-11",
+   "published": "2020-11-09",
+   "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20201109.pdf",
+   "file": "fsr-pdf-2020-11.txt"
+  },
+  {
+   "report": "2021-05",
+   "published": "2021-05-06",
+   "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20210506.pdf",
+   "file": "fsr-pdf-2021-05.txt"
+  },
+  {
+   "report": "2021-11",
+   "published": "2021-11-08",
+   "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20211108.pdf",
+   "file": "fsr-pdf-2021-11.txt"
+  },
+  {
+   "report": "2022-05",
+   "published": "2022-05-09",
+   "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20220509.pdf",
+   "file": "fsr-pdf-2022-05.txt"
+  },
+  {
+   "report": "2022-11",
+   "published": "2022-11-04",
+   "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20221104.pdf",
+   "file": "fsr-pdf-2022-11.txt"
+  },
+  {
+   "report": "2023-05",
+   "published": "2023-05-08",
+   "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20230508.pdf",
+   "file": "fsr-pdf-2023-05.txt"
+  },
+  {
+   "report": "2023-10",
+   "published": "2023-10-20",
+   "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20231020.pdf",
+   "file": "fsr-pdf-2023-10.txt"
+  },
+  {
+   "report": "2024-04",
+   "published": "2024-04-19",
+   "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20240419.pdf",
+   "file": "fsr-pdf-2024-04.txt"
+  },
+  {
+   "report": "2024-11",
+   "published": "2024-11-22",
+   "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20241122.pdf",
+   "file": "fsr-pdf-2024-11.txt"
+  },
+  {
+   "report": "2025-04",
+   "published": "2025-04-25",
+   "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20250425.pdf",
+   "file": "fsr-pdf-2025-04.txt"
+  },
+  {
+   "report": "2025-11",
+   "published": "2025-11-07",
+   "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20251107.pdf",
+   "file": "fsr-pdf-2025-11.txt"
   }
  ],
  "fsr_list_pages": [
