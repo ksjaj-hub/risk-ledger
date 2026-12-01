@@ -46,8 +46,13 @@ one; the 49-industry one is the reference and is late. Its lateness is visible i
 
 **Not part of the rule, the score or the page.** `ciss.csv` keeps the ECB's Composite Indicator of Systemic Stress
 exactly as published, one line per series per day, added and never changed (`scripts/shadow_ciss.py`, workflow
-`shadow CISS`). It starts at the latest day; earlier days are not written as if they had been read live. A value the
-ECB later revises stays as it was read.
+`shadow CISS`). It starts at the latest day; earlier days are not written as if they had been read live. The value
+kept for a day is the one first read; a later ECB revision of that day is not recorded. Lines are guarded
+(`scripts/guard.sh`): an earlier line that changes or disappears fails the check.
+
+Limit: each read asks the ECB for the last 30 observations, so a break of more than 30 business days could never be
+filled in. The run turns red when a series cannot be read or its latest day is more than 5 business days old
+(Chinese and UK holidays can trip this; it is then a false alarm, not a gap).
 
 | Column | Meaning |
 |---|---|

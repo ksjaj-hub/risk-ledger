@@ -19,10 +19,13 @@ jobs:
         with:
           python-version: "3.12"
       - name: Selftest on made-up numbers
-        run: python scripts/shadow_ciss.py --fixture tests/fixture/ciss --out "$RUNNER_TEMP/ciss.csv"
+        run: python scripts/shadow_ciss.py --selftest
       - name: Record CISS as published (outside the rule, the score and the page)
+        # fails (red) when a series is not read or is more than 5 business days old; lines read are still written
+        id: record
         run: python scripts/shadow_ciss.py
       - name: Commit
+        if: ${{ !cancelled() && steps.record.outcome != 'skipped' }}
         run: |
           git config user.name "risk-ledger-bot"
           git config user.email "actions@users.noreply.github.com"
