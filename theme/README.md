@@ -13,3 +13,10 @@ is meant to replace it, and the record of what that rule would have picked. Noth
 - Test 1 rebuilds 2019-2025 from the Federal Reserve's market outreach surveys and judges the picks against the
   Equity Market Volatility tracker's categories. Test 2 is the shadow run, 2026-12-07 to 2027-01-31.
   The home page changes only after both pass, by the owner's decision.
+- Test 1 could not measure anything (`test1/result.json`): its truth, the largest EMV category, was
+  "Macroeconomic News and Outlook" in 65 of 80 months. `preregistration2.json` (test 1b) keeps the rule and the
+  pass bars and takes the largest of the narrowest categories instead. It was written after that distribution was
+  seen, and says so.
+- `test1/`: the sources as read by `.github/workflows/theme_test1.yml` (Fed Financial Stability Reports as text with
+  each PDF's sha256, the EMV data file) and the 28 past cards taken from the reports' market outreach surveys
+  (`test1/fsr_cards.json`).
