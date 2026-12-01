@@ -15,6 +15,10 @@ One file per event. Each card says what happened, how it reaches markets, and, m
 - `numeric_criteria` says how each condition is counted in numbers (measure, threshold, latest reading, state). It is
   versioned and dated, and it never replaces `resolution_conditions`: if the two could be read differently, the
   original wording decides. A new way of counting is a new version with a history line, not an edit.
+- When the weekday card check changes a `numeric_criteria` state, the history line it appends carries
+  `criteria_change`: `{"item": <index>, "from": "<old state>", "to": "<new state>", "doc": "<https link to the primary
+  document>", "doc_date": "YYYY-MM-DD", "by": "weekday-check"}`. The main theme rule (`theme/preregistration1.json`)
+  counts only these lines; `scripts/theme_rule.py --guard` fails a state change that has none.
 - `counter_view` is one short statement of why the card's reading may be wrong.
 - A `latest` reading or a new fact for a series in `rights/withhold.json` gives the step, a direction or a change in
   percent, never the value (owner's decision, 2026-11-30). `quality_check.js` (`withheld_values`) fails on a decimal value there.
