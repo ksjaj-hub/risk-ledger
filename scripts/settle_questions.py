@@ -108,7 +108,8 @@ def settle(qs, auto, now, series, meetings, get):
             waiting.append(q["id"])
             continue
         q["outcome"] = {"value": v, "answer": int(v >= q["threshold"]), "settled_on": now.astimezone(ET).date().isoformat(),
-                        "source": src, "how": how + "; settled by scripts/settle_questions.py"}
+                        "source": src, "retrieved": now.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
+                        "how": how + "; settled by scripts/settle_questions.py"}
         done.append(q["id"])
     return done, waiting, problems
 
@@ -176,6 +177,13 @@ def selftest():
     assert new["2026-12-09-fomc-hike"] == got["2026-12-09-fomc-hike"] and new["2026-12-04-jobs-payrolls"] is None
     # every entry names a question that exists, and only questions not yet settled by hand get filled
     assert set(auto) <= {q["id"] for q in qs}, set(auto) - {q["id"] for q in qs}
+    # the questions page says how an automatic result was reached, with the wording BLS's API terms require
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import questions as qmod
+    pages = {i: qmod.auto_note(got[i]) for i in ("2026-12-04-jobs-earnings", "2026-12-04-jobs-unemployment", "2026-12-09-fomc-hike")}
+    assert qmod.BLS_CITE in pages["2026-12-04-jobs-earnings"] and "computed from the printed levels" in pages["2026-12-04-jobs-earnings"]
+    assert qmod.BLS_CITE in pages["2026-12-04-jobs-unemployment"] and "computed" not in pages["2026-12-04-jobs-unemployment"]
+    assert "FOMC statement" in pages["2026-12-09-fomc-hike"] and "2026-12-10" in pages["2026-12-09-fomc-hike"]
     print("settle questions selftest passed")
 
 

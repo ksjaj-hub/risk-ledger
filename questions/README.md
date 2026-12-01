@@ -41,7 +41,8 @@ Writing questions and probabilities stays a person's job; only settling is autom
 - The month asked about must be the newest one BLS returns, so the figure is the first print.
 - A percent change is computed from printed levels. When it falls within `band` of a rounding edge it is not settled:
   the run fails, the owner gets GitHub's email, and a person settles it from the release text.
-- Each outcome records `how` it was settled. A question without an entry in `auto.json` is settled by hand as before.
+- Each outcome records `how` it was settled and when the figure was `retrieved`. The questions page shows both, and for a BLS figure the statement BLS's API terms require: "BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov." A percent change is marked as computed from printed levels.
+- A question without an entry in `auto.json` is settled by hand as before.
 - Cross-check: if a person reads the release and the figure differs, the recorded outcome is not changed (rule 2);
   the difference is written in a new line of `notes.md` beside this file and the script is fixed.
 
