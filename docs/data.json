@@ -138,27 +138,32 @@
 {
 "date": "2026-11-26",
 "state": "Watch",
-"score": 33
+"score": 33,
+"rule": "v1"
 },
 {
 "date": "2026-11-26",
 "state": "Watch",
-"score": 33
+"score": 33,
+"rule": "v2"
 },
 {
 "date": "2026-11-26",
 "state": "Watch",
-"score": 33
+"score": 33,
+"rule": "v3"
 },
 {
 "date": "2026-11-27",
 "state": "Watch",
-"score": 33
+"score": 33,
+"rule": "v3"
 },
 {
 "date": "2026-12-01",
 "state": "Watch",
-"score": 33
+"score": 33,
+"rule": "v3"
 }
 ],
 "alerts": [
@@ -2939,8 +2944,8 @@ null,
 "ko.json": "990a56",
 "tabs/map.en.json": "833c98",
 "tabs/map.ko.json": "020c18",
-"tabs/method.en.json": "0a06ff",
-"tabs/method.ko.json": "8fc1ce",
+"tabs/method.en.json": "15b21d",
+"tabs/method.ko.json": "0aa636",
 "tabs/past.en.json": "77f7ca",
 "tabs/past.ko.json": "01b091"
 }

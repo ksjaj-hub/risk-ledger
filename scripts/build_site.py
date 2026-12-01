@@ -9,9 +9,12 @@ def load(pattern):
     return [json.loads(p.read_text()) | {"_path": p.relative_to(ROOT).as_posix()} for p in sorted(ROOT.glob(pattern))]
 
 
-rule_path = sorted((ROOT / "rules").glob("v*.json"), key=lambda p: int(p.stem[1:]))[-1]
-rule = json.loads(rule_path.read_text())
 records = load("records/us/*/*.json")
+# the page describes the rule the latest record was made under, so a newer rule file shows only once it has a record
+rule_path = (ROOT / "rules" / f"{records[-1]['rule_version']}.json") if records else \
+    sorted((ROOT / "rules").glob("v*.json"), key=lambda p: int(p.stem[1:]))[-1]
+rule = json.loads(rule_path.read_text())
+V4 = bool(rule.get("score_from"))
 WITHHOLD = set(json.loads((ROOT / "rights" / "withhold.json").read_text())["components"])
 
 
@@ -31,9 +34,11 @@ data = {
     "rule": {"version": rule["version"], "components": {c["id"]: c["name"] for c in rule["components"]},
              "labels": rule["level_labels"],
              "cuts": {c["id"]: c["thresholds"] for c in rule["components"]},
-             "states": [{"name": x["name"], "min_score": x["min_score"]} for x in rule.get("states", [])]},
+             "states": [{"name": x["name"], "min_score": x["min_score"]} for x in rule.get("states", [])],
+             **({"score_from": rule["score_from"], "first_record": next(r["recorded_at_utc"][:10] for r in records if r["rule_version"] == rule["version"])}
+                if V4 else {})},
     "latest": shown(records[-1]) if records else None,
-    "history": [{"date": r["recorded_at_utc"][:10], "state": r["state"], "score": r["score"]} for r in records],
+    "history": [{"date": r["recorded_at_utc"][:10], "state": r["state"], "score": r["score"], "rule": r["rule_version"]} for r in records],
     "alerts": load("alerts/us/*/*.json"),
     "events": [e for e in load("events/*.json")],
     # reading aids and hindsight cases: editorial, not part of the record
@@ -62,21 +67,35 @@ case_names = {c["id"]: c for c in _j("cases.json", {"cases": []})["cases"]}
 aids = data["aids"]
 # what each state was followed by: hindsight from research/v4 (rule v3 on long series, test period only). Reading aid.
 _rp = ROOT / "research" / "v4" / "results.json"
-if _rp.exists():
+_ofr = ROOT / "research" / "ofr" / "results.json"
+if V4 and _ofr.exists():
+    # rule v4: published v4 states from the first scored day (research/ofr, checked against v3 before adoption)
+    _oj = json.loads(_ofr.read_text())
+    _o, _o20 = _oj["page"], _oj.get("since_2020")
+    aids["state_ranges"] = {"first": _o["first"], "last": _o["last"], "horizon_trading_days": 63, "fall_pct": 10, "source": "research/ofr",
+                            "states": [{"state": b["state"], "days": b["days"], "share": b["share_O1"], "worst5": b["fall63_5th_percentile"]}
+                                       for b in _o["states"]],
+                            # the same table from 2020 on, shown beside the long one: the long one is mostly 2008
+                            "recent": {"first": _o20["first"], "last": _o20["last"],
+                                       "states": [{"state": b["state"], "days": b["days"], "share": b["share_O1"]} for b in _o20["states"]]}
+                            if _o20 else None}
+    aids["state_durations"] = {"since": int(_o["first"][:4]) + (_o["first"][5:7] == "12"), "states": [{"state": b["state"], "spells": b["spells"], "median": b["median_spell_trading_days"],
+                                                                         "upper_quartile": None, "moved_up_share": None} for b in _o["states"]]}
+elif _rp.exists():
     _t = json.loads(_rp.read_text())["test"]
     aids["state_ranges"] = {"first": _t["first"], "last": _t["last"], "horizon_trading_days": 63, "fall_pct": 10,
                             "states": [{"state": b["state"], "days": b["days"], "share": b["share_O1"], "worst5": b["fall63_5th_percentile"]}
                                        for b in _t["states"]["v3_long"]["by_state"]]}
 # how long each state has lasted: hindsight from research/v4 round 5 (rule v3 from 1990). Reading aid.
 _r5 = ROOT / "research" / "v4" / "results5.json"
-if _r5.exists():
+if _r5.exists() and not V4:
     _d = json.loads(_r5.read_text())["part_D_state_durations_since_1990"]
     aids["state_durations"] = {"since": 1990, "states": [{"state": k, "spells": v["spells"], "median": v["median_trading_days"],
                                                           "upper_quartile": v["upper_quartile"], "moved_up_share": v["share_ended_by_moving_up"]}
                                                          for k, v in _d.items()]}
 # what followed past days at each ten-point band of the score (research/v4/score_bins.json). Reading aid.
 _bn = ROOT / "research" / "v4" / "score_bins.json"
-if _bn.exists():
+if _bn.exists() and not V4:  # ten-point bands are a v3 reading; v4 shows coarse states only
     _b = json.loads(_bn.read_text())
     _long = {x["from"]: x for x in _b["since_1990"]["bands"]}
     aids["score_bands"] = {"first": _b["since_2007"]["first"], "last": _b["since_2007"]["last"], "long_first": _b["since_1990"]["first"],
@@ -85,7 +104,7 @@ if _bn.exists():
                                      for x in _b["since_2007"]["bands"]]}
 # what followed past days at each step of each input, read alone (research/v4/component_stats.json). Reading aid.
 _cs = ROOT / "research" / "v4" / "component_stats.json"
-if _cs.exists():
+if _cs.exists() and not V4:
     _c = json.loads(_cs.read_text())
     aids["component_stats"] = {"last": _c["last"], "all": _c["share_fall10_all_days"], "c": {
         k: {"first": v["first"], "steps": [[x["share_of_days"], None if x["thin"] else x["share_fall10"], x["days"]] for x in v["steps"]]}

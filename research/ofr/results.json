@@ -1,0 +1,152 @@
+{
+ "generated_at_utc": "2026-12-01T10:17Z",
+ "warning": "Hindsight on today's OFR vintage. Not part of the ledger. Not a forecast. Plan: preregistration.json.",
+ "fixture": false,
+ "ofr_file": {
+  "rows": 6811,
+  "first": "2000-01-03",
+  "last": "2026-11-26"
+ },
+ "judged_sample": {
+  "from": "2007-01-03",
+  "to": "2026-07-01",
+  "days": 4904,
+  "share_O1": 0.162
+ },
+ "criteria": {
+  "N1": {
+   "v4": 0.677,
+   "v3_long": 0.625,
+   "difference": 0.052,
+   "interval_95": [
+    -0.015,
+    0.112
+   ],
+   "pass": true
+  },
+  "N2": {
+   "share_O1_by_state": {
+    "Calm": 0.124,
+    "Watch": 0.127,
+    "Elevated": 0.568
+   },
+   "pass": true
+  },
+  "N3": {
+   "v4_changes_per_year": 3.289,
+   "v3_long_changes_per_year": 12.538,
+   "pass": true
+  }
+ },
+ "verdict": "pass",
+ "also": {
+  "auroc_other_outcomes": {
+   "O2": {
+    "v4": 0.655,
+    "v3_long": 0.655
+   },
+   "O3": {
+    "v4": 0.693,
+    "v3_long": 0.724
+   }
+  },
+  "v4_by_state_judged_sample": [
+   {
+    "state": "Calm",
+    "days": 3323,
+    "days_with_outcome": 3323,
+    "share_O1": 0.124,
+    "fall63_5th_percentile": -15.114,
+    "spells": 29,
+    "median_spell_trading_days": 59
+   },
+   {
+    "state": "Watch",
+    "days": 1171,
+    "days_with_outcome": 1171,
+    "share_O1": 0.127,
+    "fall63_5th_percentile": -13.197,
+    "spells": 32,
+    "median_spell_trading_days": 15
+   },
+   {
+    "state": "Elevated",
+    "days": 410,
+    "days_with_outcome": 410,
+    "share_O1": 0.568,
+    "fall63_5th_percentile": -38.029,
+    "spells": 4,
+    "median_spell_trading_days": 31
+   }
+  ]
+ },
+ "page": {
+  "first": "2003-12-29",
+  "last": "2026-07-01",
+  "horizon_trading_days": 63,
+  "fall_pct": 10,
+  "share_O1_all_days": 0.14,
+  "states": [
+   {
+    "state": "Calm",
+    "days": 4081,
+    "days_with_outcome": 4081,
+    "share_O1": 0.101,
+    "fall63_5th_percentile": -13.854,
+    "spells": 29,
+    "median_spell_trading_days": 59
+   },
+   {
+    "state": "Watch",
+    "days": 1171,
+    "days_with_outcome": 1171,
+    "share_O1": 0.127,
+    "fall63_5th_percentile": -13.197,
+    "spells": 32,
+    "median_spell_trading_days": 15
+   },
+   {
+    "state": "Elevated",
+    "days": 410,
+    "days_with_outcome": 410,
+    "share_O1": 0.568,
+    "fall63_5th_percentile": -38.029,
+    "spells": 4,
+    "median_spell_trading_days": 31
+   }
+  ]
+ },
+ "since_2020": {
+  "first": "2020-01-02",
+  "last": "2026-07-01",
+  "states": [
+   {
+    "state": "Calm",
+    "days": 995,
+    "days_with_outcome": 995,
+    "share_O1": 0.14,
+    "fall63_5th_percentile": -18.673,
+    "spells": 13,
+    "median_spell_trading_days": 43
+   },
+   {
+    "state": "Watch",
+    "days": 600,
+    "days_with_outcome": 600,
+    "share_O1": 0.185,
+    "fall63_5th_percentile": -17.152,
+    "spells": 13,
+    "median_spell_trading_days": 9
+   },
+   {
+    "state": "Elevated",
+    "days": 37,
+    "days_with_outcome": 37,
+    "share_O1": 0.081,
+    "fall63_5th_percentile": -11.823,
+    "spells": 1,
+    "median_spell_trading_days": 37
+   }
+  ]
+ }
+}

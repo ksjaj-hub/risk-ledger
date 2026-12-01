@@ -400,10 +400,13 @@ function tm(key,label,cls){const b=$("button","tm"+(cls?" "+cls:""),label);b.typ
     const bx=$("div","tdef",t.ldg);bx.dataset.k=key;bx.setAttribute("role","note");host.after(bx);b.setAttribute("aria-expanded","true");
     get("tabs/method."+l+".json").then(m=>{const g=m.glossary[key],d=g&&(g[l]||g.en);if(!d)throw 0;const a=$("a",null,t.glall);a.href="#glossary";bx.replaceChildren($("b",null,d.term+". "),d.def+" ",a)}).catch(()=>{bx.textContent=t.ldf})});return b}
 // share of all past days (every state together) followed by a 10% fall: the base the state's own share is read against
+const yr0=d=>d.slice(5,7)==="12"?String(+d.slice(0,4)+1):d.slice(0,4);// a table that starts in late December is read as "since" the next year
+const hlx=(t,R,x)=>{let s=t.hl(stName(x.state),Math.round(100*x.share),baseFall(R),yr0(R.first));if(R.source==="research/ofr"&&t.hl4){const r=R.recent&&R.recent.states.find(y=>y.state===x.state);s+=t.hl4(Math.round(100*x.share),baseFall(R),r?Math.round(100*r.share):null,R.recent?baseFall(R.recent):null)}return s};
 const baseFall=R=>{const n=R.states.reduce((a,y)=>a+y.days,0);return n?Math.round(100*R.states.reduce((a,y)=>a+y.days*y.share,0)/n):null};
 const th=(title,key)=>{const h=$("h3","lbl");h.append(tm(key,title));return h};
 function list(title,items,key){const f=document.createDocumentFragment();if(!items||!items.length)return f;f.append(key?th(title,key):$("h3","lbl",title));const ul=$("ul");items.forEach(i=>ul.append($("li",null,i)));f.append(ul);return f}
-const steps=k=>{const w=$("div","st"),dots=$("span","dots");dots.setAttribute("aria-hidden","true");for(let i=0;i<3;i++){const x=$("i");if(i<k)x.style.background=COLORS[k];dots.append(x)}w.append(dots,$("b","",T[lang].stepn(k)));return w};
+const steps=(k,n=3)=>{const w=$("div","st"),dots=$("span","dots");dots.setAttribute("aria-hidden","true");for(let i=0;i<n;i++){const x=$("i");if(i<k)x.style.background=COLORS[k+(n<3)];dots.append(x)}w.append(dots,$("b","",T[lang].stepn(k,n)));return w};
+const nSteps=id=>((D&&D.rule.cuts||{})[id]||[0,0,0]).length;
 function clampAll(){const t=T[lang];document.querySelectorAll("main p,main div.su").forEach(e=>{
   if(e.dataset.cl||!e.offsetParent||e.closest(".det,a,button,summary,details.case,.gls,form"))return;const cs=getComputedStyle(e),lh=parseFloat(cs.lineHeight)||21;
   if((e.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom))/lh<4.6)return;
@@ -414,11 +417,14 @@ function foldCloses(){const t=T[lang];document.querySelectorAll("details.fold,de
   if(!b){b=$("button","closebtn fclose");b.type="button";b.setAttribute("aria-expanded","true");b.addEventListener("click",()=>{const sm=d.querySelector("summary");d.open=false;sm.focus({preventScroll:true});sm.scrollIntoView({block:"center"})});d.append(b)}
   else if(b!==d.lastElementChild)d.append(b);b.textContent=t.lessl})}
 document.addEventListener("toggle",()=>requestAnimationFrame(()=>{clampAll();foldCloses()}),true);
+// colour index of the rule's i-th state on the five-colour scale (v4 has three of the five names)
+const sx=i=>{const n=((D&&D.rule.states)||[])[i];const j=n?STATES.indexOf(n.name):-1;return j<0?i:j};
+const sxn=s=>{const j=STATES.indexOf(s);return j<0?0:j};
 function gauge(el,score,si){const R=(D.rule.states||[]).map((x,i,a)=>[x.min_score,i+1<a.length?a[i+1].min_score:100]),NS="http://www.w3.org/2000/svg",cx=110,cy=112,r=96,mk=(n,o)=>{const e=document.createElementNS(NS,n);Object.entries(o).forEach(([k,v])=>e.setAttribute(k,v));el.append(e)};el.replaceChildren();
   const pt=v=>{const a=Math.PI*(1-v/100);return (cx+r*Math.cos(a)).toFixed(1)+" "+(cy-r*Math.sin(a)).toFixed(1)};
-  R.forEach(([a,b],i)=>mk("path",{d:"M"+pt(a+(i?1.1:0))+"A"+r+" "+r+" 0 0 1 "+pt(b-(i<R.length-1?1.1:0)),fill:"none",stroke:SCOL[i],"stroke-width":i===si?13:7,opacity:i===si?1:.4}));
+  R.forEach(([a,b],i)=>mk("path",{d:"M"+pt(a+(i?1.1:0))+"A"+r+" "+r+" 0 0 1 "+pt(b-(i<R.length-1?1.1:0)),fill:"none",stroke:SCOL[sx(i)],"stroke-width":sx(i)===si?13:7,opacity:sx(i)===si?1:.4}));
   const [x,y]=pt(score).split(" ");mk("circle",{cx:x,cy:y,r:7.5,fill:"#07080a",stroke:"#e9ebee","stroke-width":3})}
-function scaleBar(el,score,si){el.replaceChildren();const R=(D.rule.states||[]).map((x,i,a)=>[x.min_score,i+1<a.length?a[i+1].min_score:100]);if(R.length!==STATES.length){STATES.forEach((x,i)=>{const y=$("span");y.style.flex="1";if(i<=si)y.style.background=SCOL[si];el.append(y)});return}
+function scaleBar(el,score,si){el.replaceChildren();const R=(D.rule.states||[]).map((x,i,a)=>[x.min_score,i+1<a.length?a[i+1].min_score:100]);if(!R.length){STATES.forEach((x,i)=>{const y=$("span");y.style.flex="1";if(i<=si)y.style.background=SCOL[si];el.append(y)});return}
   R.forEach(([lo,hi])=>{const y=$("span"),p=Math.max(0,Math.min(100,100*(score-lo)/(hi-lo)));y.style.flex=(hi-lo)+" 1 0";y.style.background=`linear-gradient(90deg,${SCOL[si]} ${p}%,var(--line2) ${p}%)`;el.append(y)});const m=$("i");m.style.left=Math.max(0,Math.min(100,score))+"%";el.append(m)}
 const inBand=(t,L,si)=>{const R=D.rule.states||[],j=R.findIndex(x=>x.name===L.state);return j<0?t.stepof(si+1,STATES.length):t.inband(stName(L.state),R[j].min_score,j+1<R.length?R[j+1].min_score-1:100)};
 const stName=s=>T[lang].states[STATES.indexOf(s)]||s, lvName=(c)=>T[lang].levels[c.level]||c.label;
@@ -469,22 +475,25 @@ function render(){
   if(!D){st.textContent="…";return}
   const cn=id=>t.comp[id]||D.rule.components[id]||id;
   const L=D.latest,cs=document.getElementById("comps");cs.replaceChildren();
+  // rule v4: one official index ranked against its own past; no AFMX number is shown as a score
+  const V4=!!(D.rule.score_from&&L&&L.rule_version===D.rule.version),C4=V4?L.components[D.rule.score_from]:null;
+  if(V4){const bp=document.querySelector('[data-t="bdp"]'),ft=document.querySelectorAll('[data-t="foot"]');if(bp)bp.textContent=t.bdp4;ft.forEach(e=>e.textContent=t.foot4)}
   if(L){
     {const s=document.getElementById("stale"),r=L.recorded_at_utc?new Date(L.recorded_at_utc):null,late=r&&!isNaN(r)&&tdays(nyDate(r),nyDate(Date.now()))>3;
      s.hidden=!late;s.textContent=late?t.stale(fmt(nyDate(r))):""}  // New York date, the same day the count starts from
     {const lt=document.getElementById("late"),lim=((D.aids||{}).check_days||{}).cards,od=lim==null?[]:D.events.filter(e=>e.status!=="resolved"&&ageD(e.checked||e.last_date)>lim).map(e=>e.checked||e.last_date).sort();
      lt.hidden=!od.length;lt.textContent=od.length?t.late(od.length,fmt(od[0])):""}  // cards not checked within checks/cards.json max_days (UTC dates)
     const si=STATES.indexOf(L.state);st.textContent=stName(L.state);st.style.color=SCOL[si];
-    {const n2=document.getElementById("now2"),b=$("span","big",stName(L.state)),s2=$("span","scale");b.style.color=SCOL[si];s2.setAttribute("aria-hidden","true");scaleBar(s2,L.score,si);n2.replaceChildren(b,s2,$("span","bn","AFMX "+L.score+t.of+inBand(t,L,si)))}
-    {let d0=null;const H=D.history||[];for(let i=H.length-1;i>=0&&H[i].state===L.state;i--)d0=H[i].date;document.getElementById("score").textContent="AFMX"+inBand(t,L,si)+(d0?" · "+t.since1(fmt(d0)):"")}gauge(document.getElementById("garc"),L.score,si);document.getElementById("gnum").textContent=L.score;
-    {const R=D.aids.state_ranges,x=R&&R.states.find(y=>y.state===L.state);document.getElementById("gmean").textContent=x?t.hl(stName(L.state),Math.round(100*x.share),baseFall(R),R.first.slice(0,4)):""}
-    {const ins=document.getElementById("ins"),g=$("span","insg"),cv=Object.entries(L.components),sm=cv.reduce((a,c)=>a+c[1].level,0);cv.forEach(([id,c])=>{const k=$("span","in1"),dots=$("span","dots");dots.setAttribute("aria-hidden","true");for(let i=0;i<3;i++){const x=$("i");if(i<c.level)x.style.background=COLORS[c.level];dots.append(x)}k.append($("span",null,t.comps[id]||cn(id)),dots,$("b","sr",t.stepn(c.level)));g.append(k)});ins.replaceChildren(g,$("span","bn go",t.sumline(sm,3*cv.length,L.score)+" ›"))}
+    {const n2=document.getElementById("now2"),b=$("span","big",stName(L.state)),s2=$("span","scale");b.style.color=SCOL[si];s2.setAttribute("aria-hidden","true");scaleBar(s2,L.score,si);n2.replaceChildren(b,s2,$("span","bn",V4?t.v4line(L.score)+" · "+t.v4src(fmt(C4.observation_date)):"AFMX "+L.score+t.of+inBand(t,L,si)))}
+    {let d0=null;const H=D.history||[];for(let i=H.length-1;i>=0&&H[i].state===L.state&&(!H[i].rule||H[i].rule===L.rule_version);i--)d0=H[i].date;document.getElementById("score").textContent=(V4?t.v4line(L.score)+" · "+t.v4src(fmt(C4.observation_date)):"AFMX"+inBand(t,L,si))+(d0?" · "+t.since1(fmt(d0)):"")}gauge(document.getElementById("garc"),L.score,si);document.getElementById("gnum").textContent=V4?t.v4g:L.score;
+    {const R=D.aids.state_ranges,x=R&&R.states.find(y=>y.state===L.state);document.getElementById("gmean").textContent=x?hlx(t,R,x):""}
+    {const ins=document.getElementById("ins"),g=$("span","insg"),cv=Object.entries(L.components),sm=cv.reduce((a,c)=>a+c[1].level,0);cv.forEach(([id,c])=>{const k=$("span","in1"),dots=$("span","dots"),n=nSteps(id);dots.setAttribute("aria-hidden","true");for(let i=0;i<n;i++){const x=$("i");if(i<c.level)x.style.background=COLORS[c.level+(n<3)];dots.append(x)}k.append($("span",null,t.comps[id]||cn(id)),dots,$("b","sr",t.stepn(c.level,n)));g.append(k)});ins.replaceChildren(g,$("span","bn go",(V4?t.v4ins:t.sumline(sm,3*cv.length,L.score))+" ›"))}
     {const dt=new Date(L.recorded_at_utc),p2=n=>String(n).padStart(2,"0");document.getElementById("asof").textContent=t.rec(fmt(dt.getFullYear()+"-"+p2(dt.getMonth()+1)+"-"+p2(dt.getDate())),p2(dt.getHours())+":"+p2(dt.getMinutes()),L.rule_version,D.history.length)+(L.indicated_state&&L.indicated_state!==L.state?" "+t.held(stName(L.indicated_state)):"")}
-    {const cv=Object.values(L.components),sm=cv.reduce((a,c)=>a+c.level,0),mx=3*cv.length;document.getElementById("sumline").textContent=Math.round(100*sm/mx)===L.score?t.sumline(sm,mx,L.score):""}
-    {const R=D.aids.state_ranges,x=R&&R.states.find(y=>y.state===L.state);document.getElementById("hl").textContent=x?t.hl(stName(L.state),Math.round(100*x.share),baseFall(R),R.first.slice(0,4)):""}
+    {const cv=Object.values(L.components),sm=cv.reduce((a,c)=>a+c.level,0),mx=3*cv.length;document.getElementById("sumline").textContent=V4?t.v4note(fmt(D.rule.first_record)):Math.round(100*sm/mx)===L.score?t.sumline(sm,mx,L.score):""}
+    {const R=D.aids.state_ranges,x=R&&R.states.find(y=>y.state===L.state);document.getElementById("hl").textContent=x?hlx(t,R,x):""}
     Object.entries(L.components).forEach(([id,c])=>{
       const d=$("details","comp"),sm=$("summary"),ch=$("div","ch");d.open=openK.has(id);d.addEventListener("toggle",()=>{d.open?openK.add(id):openK.delete(id)});
-      ch.append($("div","lbl",cn(id)),steps(c.level));sm.append(ch,$("div","val",(c.value!=null?(t.compu[id]?t.compu[id](c.value):c.value):t.withheld)+" · "+t.asof+fmt(c.observation_date)));d.append(sm);
+      ch.append($("div","lbl",cn(id)),steps(c.level,nSteps(id)));sm.append(ch,$("div","val",(c.value!=null?(t.compu[id]?t.compu[id](c.value):c.value):t.withheld)+(c.index_value!=null&&t.v4idx?" · "+t.v4idx(c.index_value):"")+" · "+t.asof+fmt(c.observation_date)));d.append(sm);
       // opened: what it measures, where each step begins (rules/), and what followed past days at each step of this input read alone
       if(t.compd[id])d.append($("div","ds",t.compd[id]));if(t.compn[id])d.append($("div","ds slow",t.compn[id]));
       const cu=(D.rule.cuts||{})[id];if(cu&&t.cuts[id])d.append($("div","ds",t.cuth+t.cuts[id](cu.map(v=>String(v).replace("-","−")))));
@@ -623,17 +632,17 @@ r.append(b);if(link)return [r];
    if(f){const r=$("div","brow");r.append(steps(f.level),$("span","",t.brv(f.below,f.members)+" · "+t.asof+fmt(f.as_of)));box.append(r);const w=B.industries_49;if(w)box.append($("p","brs",t.brs(w.below,w.members,fmt(w.as_of))));
     const nt=$("p","hsnote",t.brn+" "),a=$("a","",t.brl);a.href="https://github.com/ksjaj-hub/risk-ledger/blob/main/shadow/README.md";nt.append(a);box.append(nt)}}
   // home: since when the state has held (from the AFMX record) and how long such spells typically lasted (hindsight)
-  {const U=D.aids.state_durations,cur=U&&D.latest&&U.states.find(s=>s.state===D.latest.state),H=D.history||[];let d0=null;for(let i=H.length-1;i>=0&&D.latest&&H[i].state===D.latest.state;i--)d0=H[i].date;
+  {const U=D.aids.state_durations,cur=U&&D.latest&&U.states.find(s=>s.state===D.latest.state),H=D.history||[];let d0=null;for(let i=H.length-1;i>=0&&D.latest&&H[i].state===D.latest.state&&(!H[i].rule||H[i].rule===D.latest.rule_version);i--)d0=H[i].date;
    document.getElementById("dur1").textContent=cur&&d0?t.since(fmt(d0),Math.round(cur.median)):""}
   // what each state means: the one place the two headline numbers are shown (hindsight, research/v4)
   {const R=D.aids.state_ranges,U=D.aids.state_durations,sec=document.getElementById("stages"),box=document.getElementById("stg"),SR=(D.rule.states||[]);box.replaceChildren();sec.hidden=!(R&&U);
-   if(R&&U)R.states.forEach((x,i)=>{const u=U.states.find(y=>y.state===x.state),r=$("details","sg"),sm=$("summary"),h=$("div","sgh"),n=$("b","",stName(x.state));n.style.color=SCOL[i];h.append(n);
-    const j=SR.findIndex(y=>y.name===x.state);if(j>=0)h.append($("span","sgr",t.pts(SR[j].min_score,j+1<SR.length?SR[j+1].min_score-1:100)));
+   if(R&&U)R.states.forEach((x,i)=>{const u=U.states.find(y=>y.state===x.state),r=$("details","sg"),sm=$("summary"),h=$("div","sgh"),n=$("b","",stName(x.state));n.style.color=SCOL[sxn(x.state)];h.append(n);
+    const j=SR.findIndex(y=>y.name===x.state);if(j>=0)h.append($("span","sgr",R.source==="research/ofr"&&t.pos4?t.pos4[x.state]:t.pts(SR[j].min_score,j+1<SR.length?SR[j+1].min_score-1:100)));if(R.source==="research/ofr"&&t.spn&&u&&u.spells<10)h.append($("span","sgr",t.spn(u.spells,U.since)));
     if(D.latest&&D.latest.state===x.state){r.classList.add("cur");h.append($("span","sgn",t.sgnow));if(!openS.has("-"+x.state))r.open=true}else r.open=openS.has(x.state);
     r.addEventListener("toggle",()=>{const c=r.classList.contains("cur");(r.open?(c?openS.delete("-"+x.state):openS.add(x.state)):(c?openS.add("-"+x.state):openS.delete(x.state)))});
-    {const bw=$("div","sbar"),bi=$("i");bi.style.width=Math.min(100,Math.round(250*x.share))+"%";bi.style.background=SCOL[i];bw.append(bi);sm.append(h,bw)}sm.append($("div","sgf",t.sgf(Math.round(100*x.share),u?Math.round(u.median):"?")));r.append(sm,$("p","",t.sgd[x.state]));box.append(r)})}
+    {const bw=$("div","sbar"),bi=$("i");bi.style.width=Math.min(100,Math.round(250*x.share))+"%";bi.style.background=SCOL[sxn(x.state)];bw.append(bi);sm.append(h,bw)}sm.append($("div","sgf",t.sgf(Math.round(100*x.share),u?Math.round(u.median):"?")));{const q=R.recent&&R.recent.states.find(y=>y.state===x.state);if(q&&t.sg20)sm.append($("div","sgf",t.sg20(Math.round(100*q.share),q.days,R.recent.first.slice(0,4))))}r.append(sm,$("p","",((R.source==="research/ofr"&&t.sgd4)||t.sgd)[x.state]));box.append(r)})}
   // folded: the rest of the per-state numbers (worst case, long spells, how spells ended)
-  {const R=D.aids.state_ranges,U=D.aids.state_durations,sec=document.getElementById("ranges"),box=document.getElementById("rng");box.replaceChildren();sec.hidden=!(R&&U);
+  {const R=D.aids.state_ranges,U=D.aids.state_durations,sec=document.getElementById("ranges"),box=document.getElementById("rng");box.replaceChildren();sec.hidden=!(R&&U)||R.source==="research/ofr";
    if(R&&U){const hd=$("div","rg d4 hd");t.mgc.forEach(x=>hd.append($("span","",x)));box.append(hd);
     R.states.forEach((s,i)=>{const u=U.states.find(y=>y.state===s.state)||{},r=$("div","rg d4"),n=$("b","",stName(s.state));n.style.color=SCOL[i];
      r.append(n,$("span","","-"+Math.abs(Math.round(s.worst5))+"%"),$("span","",u.upper_quartile==null?"–":t.dud(Math.round(u.upper_quartile))),$("span","",i===0||i===R.states.length-1||u.moved_up_share==null?"–":Math.round(100*u.moved_up_share)+"%"));box.append(r)});

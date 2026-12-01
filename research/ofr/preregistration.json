@@ -1,0 +1,41 @@
+{
+ "written": "2026-12-01, before scripts/research_ofr.py existed and before any number in this plan was computed.",
+ "why": "The v3 market score rests on five inputs. Four of them (Cboe VIX, ICE BofA high-yield spread, Chicago Fed NFCI, S&P 500) are under terms that do not let AFMX republish them or things derived from them (rights/README.md, second reading). The owner asked for a score built on published official indices instead. The OFR Financial Stress Index is published daily by the US Office of Financial Research; works by federal employees carry no copyright (financialresearch.gov/legal-notices). The change is made for rights, so v4 does not have to beat v3. It must not be worse.",
+ "already_seen": "Not blind on one point: research/scale/results2.json (2026-11-30) already reported the O1 AUROC of the OFR index ranked against its own past on 2007-2026 days (0.664) next to v3_long (0.625). The state bands, the confirmation step, the state ladder and the count of state changes below have not been computed for this score before.",
+ "v4_score": {
+  "input": "OFR FSI, column 'OFR FSI' of https://www.financialresearch.gov/financial-stress-index/data/fsi.csv",
+  "lag": "2 business days: a value dated d is used from the second trading day after d (the OFR page says the index publishes with data current from two business days prior).",
+  "score": "round(100 x rank of the day's value among all values since the first OFR observation (2000-01-03) up to and including that day), rank = (count below + half the count equal) / count. Nothing is fitted.",
+  "warm_up": "No score until 1,000 observations exist (as in research/scale).",
+  "states": [
+   {"name": "Calm", "min_score": 0, "why": "below the median of its own past"},
+   {"name": "Watch", "min_score": 50, "why": "above the median"},
+   {"name": "Elevated", "min_score": 90, "why": "top tenth of its own past"}
+  ],
+  "states_why": "Three coarse states, because round 4 of research/scale found no basis for finer bands or for two-digit numbers. Cut points are plain quantiles (median, top tenth): our judgment, not fitted, not taken from a paper.",
+  "confirmation": "Same as v3: up on the first day, down only after 5 trading days in a row below, and then to the highest of those days."
+ },
+ "comparison": {
+  "against": "v3_long as built by scripts/research_v4.py (v3 thresholds on the long stand-in series), with the v3 confirmation step.",
+  "outcome": "O1 of research/v4: the market (Fama-French Mkt+RF) falls 10% or more within the next 63 trading days.",
+  "sample": "Every trading day from 2007-01-03 on where both scores and O1 exist (the research/v4 test period).",
+  "interval": "95% moving-block bootstrap, 63-day blocks, 2,000 draws, seed 20261201. Reported, not used for the verdict."
+ },
+ "criteria": {
+  "N1": "O1 AUROC of the v4 score minus that of v3_long is -0.01 or more (point estimate).",
+  "N2": "Share of days followed by O1 rises from Calm to Watch to Elevated, on published (confirmed) v4 states. A state with fewer than 60 days fails this.",
+  "N3": "Published v4 state changes per year are no more than 1.25 times those of v3_long on the same days."
+ },
+ "verdict": "All three pass: v4 may replace v3 on the home page (owner decision delegated to the pre-merge verification thread, 2026-12-01). Any fails: v3 is not replaced by this score; report and propose hiding the market score instead. No band, lag or window is changed after seeing the results.",
+ "also_reported_not_judged": [
+  "O2 and O3 AUROC as in research/v4.",
+  "For the page: by published v4 state, from the first scored day to the last day with a known outcome: days, share followed by O1, 5th percentile of the 63-day fall, and median spell length in trading days.",
+  "The same table for 2020 on."
+ ],
+ "weaknesses_known_now": [
+  "OFR may re-estimate past values; the downloaded file is today's vintage, so this is hindsight on possibly revised data.",
+  "The OFR file starts in 2000, so with the warm-up the score starts around 2004. Only 2007-2009, 2011, 2015-16, 2018, 2020, 2022 and 2025 are in the sample.",
+  "It is a thermometer of stress already present, like the VIX (research/scale round 4). It is not a forecast.",
+  "The OFR index is built from 33 market variables; the vendors behind them are not named on the OFR page. Whether OFR's published index carries their terms is unconfirmed."
+ ]
+}
