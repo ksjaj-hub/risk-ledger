@@ -269,6 +269,7 @@ a.row.th{display:block;padding:10px 0}.row.th .ti{font-weight:600}.row.th .one{w
     <div class="lbl" data-t="kick"></div>
     <h1 id="hh" tabindex="-1" data-t="h1"></h1>
     <p class="stale" id="stale" role="status" hidden></p>
+    <p class="stale" id="late" role="status" hidden></p>
     <a class="gz" href="#backdrop"><span class="garc"><svg id="garc" viewBox="0 0 220 122" aria-hidden="true"></svg><span class="gzn"><b id="gnum">…</b><span id="state">…</span></span></span><span id="gmean" class="gm"></span><span id="score" class="bn"></span><span id="dur1" hidden></span></a>
     <a class="ins" href="#backdrop" id="ins"></a>
   </section>
@@ -387,6 +388,7 @@ function setMine(a){window._sc=a.join(",");try{localStorage.setItem("sectors",wi
 // scripts/quality_check.js fails once the list runs out).
 const NYSE_OFF="2026-01-01 2026-01-19 2026-02-16 2026-04-03 2026-05-25 2026-06-19 2026-07-03 2026-09-07 2026-11-26 2026-12-25 2027-01-01 2027-01-18 2027-02-15 2027-03-26 2027-05-31 2027-06-18 2027-07-05 2027-09-06 2027-11-25 2027-12-24".split(" "),NYSE_LAST=2027;
 const nyDate=ms=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(ms);
+const ageD=s=>{const d=new Date(String(s).slice(0,10)+"T00:00:00Z"),n=new Date();return isNaN(d)?Infinity:Math.floor((Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate())-d)/864e5)};
 const tdays=(a,b)=>{let n=0;const d=new Date(a+"T12:00:00Z"),e=new Date(b+"T12:00:00Z");while(d<e){d.setUTCDate(d.getUTCDate()+1);const w=d.getUTCDay();if(w&&w<6&&!NYSE_OFF.includes(d.toISOString().slice(0,10)))n++}return n};
 const fmt=d=>lang==="ko"?d.replaceAll("-","."):new Date(d+"T00:00:00Z").toLocaleDateString(T[lang].loc,{year:"numeric",month:"short",day:"numeric",timeZone:"UTC"});
 // a term the reader can tap: its meaning opens right under it, read from the same glossary the Method page shows
@@ -466,6 +468,8 @@ function render(){
   if(L){
     {const s=document.getElementById("stale"),r=L.recorded_at_utc?new Date(L.recorded_at_utc):null,late=r&&!isNaN(r)&&tdays(nyDate(r),nyDate(Date.now()))>3;
      s.hidden=!late;s.textContent=late?t.stale(fmt(nyDate(r))):""}  // New York date, the same day the count starts from
+    {const lt=document.getElementById("late"),lim=((D.aids||{}).check_days||{}).cards,od=lim==null?[]:D.events.filter(e=>e.status!=="resolved"&&ageD(e.checked||e.last_date)>lim).map(e=>e.checked||e.last_date).sort();
+     lt.hidden=!od.length;lt.textContent=od.length?t.late(od.length,fmt(od[0])):""}  // cards not checked within checks/cards.json max_days (UTC dates)
     const si=STATES.indexOf(L.state);st.textContent=stName(L.state);st.style.color=SCOL[si];
     {const n2=document.getElementById("now2"),b=$("span","big",stName(L.state)),s2=$("span","scale");b.style.color=SCOL[si];s2.setAttribute("aria-hidden","true");scaleBar(s2,L.score,si);n2.replaceChildren(b,s2,$("span","bn","AFMX "+L.score+t.of+inBand(t,L,si)))}
     {let d0=null;const H=D.history||[];for(let i=H.length-1;i>=0&&H[i].state===L.state;i--)d0=H[i].date;document.getElementById("score").textContent="AFMX"+inBand(t,L,si)+(d0?" · "+t.since1(fmt(d0)):"")}gauge(document.getElementById("garc"),L.score,si);document.getElementById("gnum").textContent=L.score;
@@ -582,9 +586,9 @@ r.append(b);if(link)return [r];
   const top=(feat.length?feat:live).slice(0,3);
   // home: which open risks show in prices now (market/README.md decides, not AFMX's opinion); the rest is background
   const MK=(A.market||{}).cards||{},shown=live.filter(e=>(MK[e.id]||{}).verdict==="shows"),thb=document.getElementById("theme"),TH=A.theme||{},SH=A.short||{},shn=e=>(SH[e.id]||{})[lang]||(SH[e.id]||{}).en||title(e);thb.replaceChildren();
-  {const hh=document.getElementById("thh"),main=shown.find(e=>e.id===TH.main),rdg=x=>x?(x[lang]||x.en)+" · "+(x.steps!=null?t.stepn(x.steps):(t.mku[x.unit]?t.mku[x.unit](x.value):String(x.value))+(x.rule==="high_in_5y"?" · "+t.mkr(x.percentile_5y):"")):"";hh.hidden=!shown.length;hh.replaceChildren(tm("market_check",t.thh));
+  {const hh=document.getElementById("thh"),main=ageD(TH.reviewed)<=((A.check_days||{}).theme??-1)?shown.find(e=>e.id===TH.main):null,rdg=x=>x?(x[lang]||x.en)+" · "+(x.steps!=null?t.stepn(x.steps):(t.mku[x.unit]?t.mku[x.unit](x.value):String(x.value))+(x.rule==="high_in_5y"?" · "+t.mkr(x.percentile_5y):"")):"";hh.hidden=!shown.length;hh.replaceChildren(tm("market_check",t.thh));
     (main?[main,...shown.filter(e=>e!==main)]:shown).forEach(e=>{const a=$("a","row th"+(e===main?" mainr":"")),b=$("div","body");a.href="#ev-"+e.id;
-      if(e===main)b.append($("span","tag open",t.thm));b.append($("div",e===main?"ti big":"ti",shn(e)));if(e===main&&TH[lang])b.append($("div","why",TH[lang]));b.append($("div","su",rdg(MK[e.id].top)));a.append(b);thb.append(a)});
+      if(e===main)b.append($("span","tag open",t.thm));b.append($("div",e===main?"ti big":"ti",shn(e)));if(e===main){const k=MK[e.id].k;if(k)b.append($("div","why",t.thw(k[0],k[1])))}b.append($("div","su",rdg(MK[e.id].top)));a.append(b);thb.append(a)});
     const rest=live.filter(e=>!shown.includes(e)),bg=document.getElementById("bg");bg.replaceChildren();document.getElementById("bgl").textContent=rest.length?t.bgl(rest.length):"";
     rest.forEach(e=>{const a=$("a",hitsOf(e).length?"hit":"",shn(e));a.href="#ev-"+e.id;bg.append(a)});
     document.getElementById("thn").textContent=shown.length?t.thn(fmt(A.market.as_of)):""}

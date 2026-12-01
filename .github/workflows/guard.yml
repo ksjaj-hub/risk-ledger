@@ -28,6 +28,8 @@ jobs:
           python scripts/residual.py --check
       - name: The page asks for the current copy of its screen text
         run: python scripts/build_site.py --check-strings
+      - name: The card check-age arithmetic still holds, and the check file names only real cards
+        run: python scripts/card_age.py --selftest
       - name: Every card is checked against the selection criteria
         run: python scripts/selection_check.py --check
       - name: Published records, alerts, rule versions and forecasts may be added but never changed or removed

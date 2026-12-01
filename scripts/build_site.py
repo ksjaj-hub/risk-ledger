@@ -226,6 +226,12 @@ def _past():
             out["cards"][cid] = rows
     return out
 aids["past"] = _past()
+# how old a check may get before the home page says so (checks/cards.json, scripts/card_age.py)
+_ck = json.loads((ROOT / "checks" / "cards.json").read_text())
+aids["check_days"] = {"cards": _ck["max_days"], "theme": _ck["theme_max_days"]}
+if aids.get("theme", {}).get("main"):
+    aids["theme"] = {k: v for k, v in aids["theme"].items() if k not in ("note", "log")}
+    aids["theme"]["reviewed"] = max(aids["theme"].get("since", ""), (_ck.get("theme") or "")[:10])
 _mk = ROOT / "market" / "check.json"
 if _mk.exists():
     _m = json.loads(_mk.read_text())
@@ -314,6 +320,7 @@ for _k in ("withdrawn", "source_rule", "note"):
 # Nothing is dropped: full() below puts the pieces back together, and scripts that need a whole card read it from there.
 import hashlib, shutil
 DOCS = ROOT / "docs"
+CHECKS = json.loads((ROOT / "checks" / "cards.json").read_text())
 SUMMARY = ("id", "title", "category", "markets", "event_started", "status", "forecasts", "selection_mark", "relief_headlines_that_do_not_resolve_it")
 KO_SUMMARY = ("title", "relief", "resolved")
 
@@ -330,6 +337,8 @@ def split(data):
         rc = e["resolution_conditions"]
         s = {k: e[k] for k in SUMMARY if k in e}
         s["last_date"] = e["history"][-1]["date"]
+        # last check, including checks that recorded nothing (checks/cards.json, scripts/card_age.py)
+        s["checked"] = max(s["last_date"], (CHECKS.get("cards") or {}).get(cid, "")[:10])
         s["resolution_conditions"] = {k: v for k, v in rc.items() if k != "worsened_when_any"}
         s["nres"] = [sum(x["state"] == "met" for x in its), len(its)]
         events.append(s)
@@ -361,7 +370,8 @@ def split(data):
     aids["waves"] = {c: {k: v for k, v in w.items() if k != "series"} for c, w in A["waves"].items()}
     aids["exposure"], aids["card_factors"] = {}, {}
     if market:
-        aids["market"] = {**market, "cards": {c: {"verdict": v["verdict"]} | ({"top": next(r for r in v["readings"] if r["shows"])} if v["verdict"] == "shows" else {})
+        aids["market"] = {**market, "cards": {c: {"verdict": v["verdict"]} | ({"top": next(r for r in v["readings"] if r["shows"]), "k": [sum(bool(r["shows"]) for r in v["readings"]), len(v["readings"])]}
+                                                                                  if v["verdict"] == "shows" else {})
                                               for c, v in market["cards"].items()}}
     if past:
         aids["past"] = {"base_fall": past.get("base_fall")}
