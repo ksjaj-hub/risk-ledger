@@ -41,3 +41,21 @@ one; the 49-industry one is the reference and is late. Its lateness is visible i
   difference above zero, and the shares rise with the level. Otherwise it stays here or is stopped. Either way the
   result is published.
 - With one or two falls in the window the interval will be wide and the honest answer may be "cannot tell yet".
+
+# Shadow record: ECB CISS (from 2026-12-01)
+
+**Not part of the rule, the score or the page.** `ciss.csv` keeps the ECB's Composite Indicator of Systemic Stress
+exactly as published, one line per series per day, added and never changed (`scripts/shadow_ciss.py`, workflow
+`shadow CISS`). It starts at the latest day; earlier days are not written as if they had been read live. A value the
+ECB later revises stays as it was read.
+
+| Column | Meaning |
+|---|---|
+| `recorded_at_utc` | when the line was written |
+| `as_of` | the day the value is for |
+| `series` | ECB key in dataset `CISS` (euro area, and the US, UK and China where the ECB serves them) |
+| `value` | the published value, unchanged |
+
+Source: European Central Bank, ECB Data Portal, dataset CISS. Why it is kept but not shown: the ECB's reuse terms
+ask that statistics are not modified, and whether ranking them against their past counts as modifying is not
+settled (`rules/v4.md`). Keeping the published values is allowed with the source quoted.
