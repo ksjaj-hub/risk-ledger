@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "market": "US",
+  "recorded_at_utc": "2026-12-01T03:58:33Z",
+  "rule_version": "v3",
+  "rule_sha256": "e138d7b24c9fc22d9c626419f56458721bb7e556d4e3a5b3ab526958ea409305",
+  "state": "Watch",
+  "score": 33,
+  "indicated_state": "Watch",
+  "recent_indicated_states": [
+    {
+      "date": "2026-11-24",
+      "indicated": "Watch"
+    },
+    {
+      "date": "2026-11-25",
+      "indicated": "Watch"
+    },
+    {
+      "date": "2026-11-26",
+      "indicated": "Watch"
+    },
+    {
+      "date": "2026-11-27",
+      "indicated": "Watch"
+    },
+    {
+      "date": "2026-11-30",
+      "indicated": "Watch"
+    }
+  ],
+  "components": {
+    "equity_volatility": {
+      "observation_date": "2026-11-27",
+      "level": 2,
+      "label": "High",
+      "value_withheld": "source license does not allow republishing"
+    },
+    "credit_stress": {
+      "observation_date": "2026-11-27",
+      "level": 1,
+      "label": "Moderate",
+      "value_withheld": "source license does not allow republishing"
+    },
+    "yield_curve": {
+      "observation_date": "2026-11-30",
+      "level": 0,
+      "label": "Low",
+      "value": 0.61
+    },
+    "financial_conditions": {
+      "observation_date": "2026-11-20",
+      "level": 1,
+      "label": "Moderate",
+      "value_withheld": "source license does not allow republishing"
+    },
+    "equity_drawdown": {
+      "observation_date": "2026-11-30",
+      "level": 1,
+      "label": "Moderate",
+      "value_withheld": "source license does not allow republishing"
+    }
+  },
+  "previous_record": {
+    "path": "records/us/2026/2026-11-27.json",
+    "sha256": "0d18b2eb714c981eb5e1fc364418986c5ffc197caad5cfec0ab3fae30577f3ce"
+  },
+  "note": "Risk state only. Not a forecast and not investment advice."
+}
