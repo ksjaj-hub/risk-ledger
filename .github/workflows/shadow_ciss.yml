@@ -1,0 +1,37 @@
+name: shadow CISS
+on:
+  schedule:
+    # 06:41 UTC Tuesday to Saturday: the ECB publishes the daily CISS for the previous business days.
+    - cron: "41 6 * * 2-6"
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["scripts/shadow_ciss.py", ".github/workflows/shadow_ciss.yml"]
+permissions:
+  contents: write
+concurrency: shadow
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Selftest on made-up numbers
+        run: python scripts/shadow_ciss.py --selftest
+      - name: Record CISS as published (outside the rule, the score and the page)
+        # fails (red) when a series is not read or is more than 5 business days old; lines read are still written
+        id: record
+        run: python scripts/shadow_ciss.py
+      - name: Commit
+        if: ${{ !cancelled() && steps.record.outcome != 'skipped' }}
+        run: |
+          git config user.name "risk-ledger-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add shadow
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -m "shadow CISS: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase origin "${{ github.ref_name }}"
+          bash scripts/guard.sh FETCH_HEAD   # the workflow token's push does not start guard.yml, so check here
+          git push origin "HEAD:${{ github.ref_name }}"
