@@ -15,6 +15,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: sudo apt-get install -y poppler-utils
       # plan: theme/preregistration1.json test_1; the files land in theme/test1/sources/
       - run: python scripts/theme_test1_fetch.py
       - name: Commit

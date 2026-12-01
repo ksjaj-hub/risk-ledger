@@ -90,6 +90,23 @@ def main():
             (OUT / name).write_text(f"source: {url}\nread_at_utc: {now}\n\n" + text_of(r3) + "\n", encoding="utf-8")
             index["fsr"].append({"report": key, "url": url, "file": name}); seen.add(url)
             print("fsr", key, url)
+    # the full report as published (PDF): its file name carries the publication date; saved as text with the PDF's sha256
+    import hashlib, subprocess, tempfile
+    index["fsr_pdf"] = []
+    for url in reports:
+        m = re.search(r"financial-stability-report-(\d{4})(\d{2})(\d{2})?\.pdf$", url)
+        if not m or f"{m[1]}-{m[2]}" < "2019-05":
+            continue
+        c4, r4 = get(url)
+        if c4 != 200:
+            continue
+        with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
+            f.write(r4); f.flush()
+            txt = subprocess.run(["pdftotext", "-layout", f.name, "-"], capture_output=True, text=True, check=True).stdout
+        name = f"fsr-pdf-{m[1]}-{m[2]}.txt"
+        (OUT / name).write_text(f"source: {url}\nsha256: {hashlib.sha256(r4).hexdigest()}\nread_at_utc: {now}\n\n{txt}", encoding="utf-8")
+        index["fsr_pdf"].append({"report": f"{m[1]}-{m[2]}", "published": f"{m[1]}-{m[2]}-{m[3]}" if m[3] else None, "url": url, "file": name})
+        print("fsr pdf", name)
     index["fsr"].sort(key=lambda x: x["report"])
     index["fsr_list_pages"] = reports
     links = set()
