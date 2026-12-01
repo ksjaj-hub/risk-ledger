@@ -31,6 +31,20 @@ Beta. Target: 40 to 60 settled questions by the end of February 2027.
    last time", so that the set cannot be filled with easy calls.
 6. Every question written is listed and scored. None is dropped.
 
+## Settling without a person (from 2026-12-01)
+
+`questions/auto.json` says, for each question, where its figure comes from: a BLS series and month, or an FOMC
+meeting. `.github/workflows/settle.yml` runs `scripts/settle_questions.py` after the 08:30 and 14:00 Eastern release
+times on weekdays and fills the outcome from the agency itself (BLS public data API, the Fed's statement page).
+Writing questions and probabilities stays a person's job; only settling is automatic.
+
+- The month asked about must be the newest one BLS returns, so the figure is the first print.
+- A percent change is computed from printed levels. When it falls within `band` of a rounding edge it is not settled:
+  the run fails, the owner gets GitHub's email, and a person settles it from the release text.
+- Each outcome records `how` it was settled. A question without an entry in `auto.json` is settled by hand as before.
+- Cross-check: if a person reads the release and the figure differs, the recorded outcome is not changed (rule 2);
+  the difference is written in a new line of `notes.md` beside this file and the script is fixed.
+
 ## Score
 
 `python scripts/forecast_score.py` scores the cards and then these questions (`scripts/questions.py`), and writes

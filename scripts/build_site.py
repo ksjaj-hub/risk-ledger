@@ -226,6 +226,12 @@ def _past():
             out["cards"][cid] = rows
     return out
 aids["past"] = _past()
+# official release dates read from the agencies' calendars (calendar/official.json) join the hand-written ones
+_oc = ROOT / "calendar" / "official.json"
+if _oc.exists():
+    _seen = {(d["event"], d["date"]) for d in aids.get("dates", [])}
+    aids["dates"] = aids.get("dates", []) + [{k: d[k] for k in ("event", "date", "en", "ko")} for d in json.loads(_oc.read_text())["items"]
+                                             if (d["event"], d["date"]) not in _seen]
 # how old a check may get before the home page says so (checks/cards.json, scripts/card_age.py)
 _ck = json.loads((ROOT / "checks" / "cards.json").read_text())
 aids["check_days"] = {"cards": _ck["max_days"], "theme": _ck["theme_max_days"]}
