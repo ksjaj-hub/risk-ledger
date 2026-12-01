@@ -87,8 +87,12 @@ def selftest():
     ids = {c["id"] for c in cards}
     extra = set(checks.get("cards") or {}) - ids
     assert not extra, f"checks/cards.json names cards that do not exist: {sorted(extra)}"
-    for v in (checks.get("cards") or {}).values():
-        day(v)
+    # every stamp parses, and none is later than now (a check cannot be dated before it ran)
+    now = dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=5)
+    for k, v in list((checks.get("cards") or {}).items()) + [("theme", checks.get("theme"))]:
+        if v:
+            at = dt.datetime.fromisoformat(v.replace("Z", "+00:00"))
+            assert at.tzinfo and at <= now, f"checks/cards.json {k}: {v} is in the future or has no time zone"
     print("card_age selftest passed")
 
 
