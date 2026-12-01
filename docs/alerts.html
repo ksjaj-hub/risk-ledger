@@ -58,6 +58,13 @@ input::placeholder{color:var(--muted)}
 form.done fieldset,form.done .btn,form.done .ck{display:none}
 form.done #st{font-size:19px;font-weight:600}
 .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.mail{border:1px solid var(--line2);margin:0 0 12px}
+.mail .mh{border-bottom:1px solid var(--line);padding:10px 14px;font-size:14px;color:var(--muted)}
+.mail .mh b{color:var(--fg);font-size:16px;display:block;line-height:1.4;margin-top:2px}
+.mail .mb{padding:12px 14px}
+.mail .k{font-size:13px;font-weight:600;color:var(--muted);margin:10px 0 2px}.mail .k:first-child{margin-top:0}
+.mail ul{margin:0}
+#smpn:empty{display:none}
 </style>
 </head>
 <body>
@@ -75,6 +82,12 @@ form.done #st{font-size:19px;font-weight:600}
 <li><span lang="en">Every judgment goes on the public record first. An alert only filters that record for you. It is not investment advice and never says to buy or sell.</span><span lang="ko">모든 판정은 공개 기록에 먼저 올립니다. 알림은 그 기록에서 내 것만 걸러 보내는 것입니다. 투자 자문이 아니며, 사거나 팔라는 말은 하지 않습니다.</span></li>
 <li><span lang="en">Alerts are built from the event cards and company filings. The market gauge on the home page stays a free reference for everyone and is not part of membership.</span><span lang="ko">알림은 사건 카드와 회사 공시로 만듭니다. 홈의 시장 게이지는 누구나 보는 무료 참고로 두고, 회원제에 넣지 않습니다.</span></li>
 </ul>
+<section id="smp" hidden aria-labelledby="smph">
+<h2 id="smph"><span lang="en">What one of these emails looks like</span><span lang="ko">이런 메일이 갑니다</span></h2>
+<p class="hint" id="smpn"></p>
+<div class="mail"><div class="mh" id="smps"></div><div class="mb" id="smpb"></div></div>
+<p class="su" id="smpf"></p>
+</section>
 <div class="price"><p><b>$49</b> <span lang="en">a year, or $7 a month (planned).</span><span lang="ko">(1년), 또는 월 7달러 (계획).</span></p>
 <p class="su" style="margin:0"><span lang="en">The first 100 members keep the $49 price; the planned price after that is $79 a year. Full refund within 30 days. People on this list are invited first. The plan may change before launch, and we will say so in the invitation.</span><span lang="ko">처음 100명은 연 49달러를 그대로 유지하고, 그 뒤의 계획 가격은 연 79달러입니다. 30일 안에는 전액 환불합니다. 이 명단에 있는 분께 먼저 안내합니다. 계획은 출시 전에 바뀔 수 있고, 바뀌면 안내 메일에 적겠습니다.</span></p></div>
 
@@ -137,6 +150,42 @@ f.addEventListener("submit",ev=>{
     .then(()=>{mark(K);f.classList.add("done");say("ok")})
     .catch(()=>{btn.disabled=false;say("err",1)});
 });
+
+// Sample email: built in this browser from the public record (data.json, ko.json), so it always shows a real open card.
+// Only cards with none of their resolution measures met, so "still needed" is true of every condition listed.
+// Which card: one tied directly to a ticked sector (newest check first); with no sector ticked, or no card for it,
+// the first of the home page's "risks to look at first". Nothing here is sent anywhere.
+const SM={en:{subj:t=>`[Sample] ${t}: good news, but the risk is still open`,from:"From AFMX",why:l=>`Why you get it: tied directly to ${l}, which you picked.`,whyall:"Why you get it: it bears on the whole market.",whyno:"No open card is tied directly to the sectors you picked, so this sample uses a card from the home page.",whyhome:"Tick a sector below and this sample changes to a card tied to it.",rel:"Good news that does not resolve it",need:"Still needed for it to count as resolved",cnt:(m,n)=>`Counted in numbers: ${m} of ${n} resolution measures met.`,odds:(d,p)=>`AFMX's odds, scored in public: ${p}% that it is resolved by ${d}.`,card:"Read the full card",more:n=>`and ${n} more`,foot:d=>`A sample this page builds from the public record (last checked ${d}). Real emails start when membership opens, on the day good news arrives while conditions are unmet. Not investment advice; it never says to buy or sell.`},
+ ko:{subj:t=>`[견본] ${t}: 호재가 나왔지만 리스크는 남아 있습니다`,from:"AFMX가 보내는 메일",why:l=>`받는 이유: 고르신 섹터 '${l}'에 직접 걸린 리스크입니다.`,whyall:"받는 이유: 시장 전체에 걸린 리스크입니다.",whyno:"고르신 섹터에 직접 걸린 열린 카드가 없어, 홈의 카드로 견본을 보여 드립니다.",whyhome:"아래에서 섹터를 고르면 그 섹터에 걸린 카드로 견본이 바뀝니다.",rel:"이것으로는 해소되지 않는 호재",need:"해소로 보려면 아직 필요한 것",cnt:(m,n)=>`숫자로 세면 해소 기준 ${n}개 중 ${m}개 충족.`,odds:(d,p)=>`AFMX가 적고 공개 채점하는 확률: ${d}까지 해소될 확률 ${p}%.`,card:"카드 전체 보기",more:n=>`외 ${n}개`,foot:d=>`공개 기록(마지막 점검 ${d})으로 이 페이지가 만든 견본입니다. 실제 메일은 회원제가 열린 뒤, 해소 조건이 남은 채 호재가 나온 날에 보냅니다. 투자 자문이 아니며 사거나 팔라는 말은 하지 않습니다.`}};
+let SD=null,SK={};
+const sfmt=d=>lang==="ko"?d.replaceAll("-","."):new Date(d+"T00:00:00Z").toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric",timeZone:"UTC"});
+const sel=(tag,txt)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;return e};
+function sample(){
+  if(!SD)return;const m=SM[lang],A=SD.aids||{},S=A.sectors||{},ko=lang==="ko";
+  const ok=e=>e.status!=="resolved"&&(e.relief_headlines_that_do_not_resolve_it||[]).length&&e.nres&&e.nres[0]===0&&e.nres[1]>0;
+  const live=SD.events.filter(ok),ss=[...box.querySelectorAll("input:checked")].map(i=>i.value);
+  let e=null,hit=null,note=m.whyhome;
+  if(ss.length){const c=live.filter(x=>((S[x.id]||{}).direct||[]).some(k=>ss.includes(k))).sort((a,b)=>b.last_date.localeCompare(a.last_date)||a.id.localeCompare(b.id));
+    if(c.length){e=c[0];hit=(S[e.id].direct||[]).find(k=>ss.includes(k));note=""}else note=m.whyno}
+  if(!e)e=(A.featured||[]).map(id=>live.find(x=>x.id===id)).find(Boolean)||live[0];
+  if(!e){document.getElementById("smp").hidden=true;return}
+  const k=SK[e.id]||{},sh=(A.short||{})[e.id],title=sh?sh[lang]:(ko&&k.title)||e.title;
+  const rel=(ko&&k.relief)||e.relief_headlines_that_do_not_resolve_it,cond=(ko&&k.resolved)||e.resolution_conditions.resolved_when_all;
+  document.getElementById("smpn").textContent=note;
+  const hd=document.getElementById("smps");hd.replaceChildren(sel("span",m.from),sel("b",m.subj(title)));
+  const b=document.getElementById("smpb");b.replaceChildren();
+  const kp=t=>{const x=sel("p",t);x.className="k";return x},wide=(S[e.id]||{}).market_wide;
+  if(hit)b.append(sel("p",m.why(SN[hit][ko?1:0])));else if(wide)b.append(sel("p",m.whyall));
+  b.append(kp(m.rel),sel("p",rel[0]),kp(m.need));
+  const u=sel("ul");cond.slice(0,3).forEach(c=>u.append(sel("li",c)));if(cond.length>3)u.append(sel("li",m.more(cond.length-3)));b.append(u,sel("p",m.cnt(e.nres[0],e.nres[1])));
+  const f=(e.forecasts||[]).slice(-1)[0];if(f)b.append(sel("p",m.odds(sfmt(f.deadline),Math.round(f.p_resolved*100))));
+  const a=sel("a",m.card);a.href="./#ev-"+encodeURIComponent(e.id);const pa=sel("p");pa.style.margin="0";pa.append(a);b.append(pa);
+  document.getElementById("smpf").textContent=m.foot(sfmt(e.last_date));
+  document.getElementById("smp").hidden=false}
+Promise.all([fetch("data.json").then(r=>r.ok?r.json():Promise.reject()),fetch("ko.json").then(r=>r.ok?r.json():{}).catch(()=>({}))])
+  .then(([d,k])=>{SD=d;SK=k||{};sample()}).catch(()=>{});
+box.addEventListener("change",sample);
+document.querySelectorAll("[data-lang]").forEach(x=>x.addEventListener("click",sample));
 </script>
 </body>
 </html>
