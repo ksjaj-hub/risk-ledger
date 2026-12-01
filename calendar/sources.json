@@ -1,0 +1,16 @@
+{
+ "version": 1,
+ "note": "Which official releases go on the home page's 'Coming up', and which card each belongs to. Read by scripts/official_calendar.py, which writes calendar/official.json from the agencies' own calendars. Only releases a card's resolution conditions or forecasts depend on are listed. Hand-written dates stay in aids/reading.json for agencies outside the US, whose calendars are not read automatically yet.",
+ "days_ahead": 45,
+ "bls": {
+  "url": "https://www.bls.gov/schedule/news_release/bls.ics",
+  "releases": {
+   "Employment Situation": {"card": "2026-fed-rate-hikes", "en": "US jobs report (BLS)", "ko": "미국 고용 발표 (BLS)"},
+   "Consumer Price Index": {"card": "2026-fed-rate-hikes", "en": "US consumer prices (BLS)", "ko": "미국 소비자물가 발표 (BLS)"}
+  }
+ },
+ "fomc": {
+  "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "card": "2026-fed-rate-hikes", "en": "Fed rate decision (FOMC)", "ko": "미국 연준 금리 결정 (FOMC)"
+ }
+}

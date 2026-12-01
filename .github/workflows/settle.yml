@@ -1,0 +1,55 @@
+name: settle questions
+# Short questions settled from the agency's own numbers (questions/auto.json, scripts/settle_questions.py).
+# A question the script cannot settle safely makes the run fail; a failed scheduled run emails the owner.
+on:
+  schedule:
+    - cron: "47 13 * * 1-5"   # BLS releases at 08:30 Eastern (13:30 UTC in winter, 12:30 in summer)
+    - cron: "47 15 * * 1-5"   # backup
+    - cron: "23 19 * * 1-5"   # FOMC statements at 14:00 Eastern (19:00 UTC in winter, 18:00 in summer)
+    - cron: "23 21 * * 1-5"   # backup
+  workflow_dispatch:
+  pull_request:               # on a pull request: fetch and print, write nothing
+    paths: [scripts/official.py, scripts/settle_questions.py, questions/auto.json, .github/workflows/settle.yml]
+permissions:
+  contents: write
+concurrency: settle
+jobs:
+  settle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/settle_questions.py --selftest
+      - name: Dry run against the live sources
+        if: github.event_name == 'pull_request'
+        run: |
+          python - <<'PY'
+          import sys; sys.path.insert(0, "scripts")
+          import official as off
+          s = off.bls_series(["LNS14000000", "CES0000000001", "CES0500000003", "CUSR0000SA0", "CUSR0000SA0L1E"], 2026)
+          for k, v in s.items():
+              newest = [p for p, (x, latest) in v.items() if latest]
+              print(k, newest, v[newest[0]][0] if newest else None)
+          m = off.fomc_meetings(off.fetch(off.FOMC_CAL))
+          last = [x for x in m if x[1]][-1]
+          print("last statement", last, off.fomc_decision(off.fetch(last[1])))
+          PY
+      - name: Settle what is due
+        if: github.event_name != 'pull_request'
+        run: python scripts/settle_questions.py
+      - name: Rebuild and commit
+        if: always() && github.event_name != 'pull_request'
+        run: |
+          python scripts/build_site.py
+          git config user.name "risk-ledger-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add questions docs
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -m "questions settled: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase origin "${{ github.ref_name }}"
+          bash scripts/guard.sh FETCH_HEAD
+          git push origin "HEAD:${{ github.ref_name }}"

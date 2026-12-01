@@ -127,6 +127,21 @@ def num(v, unit):
     return (f"{v}%", f"{v}%")
 
 
+BLS_CITE = "BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov."
+
+
+def auto_note(o):
+    """Settled by scripts/settle_questions.py: say so, with the retrieval date and, for BLS, the wording BLS's API terms require."""
+    when, how = o.get("retrieved", o["settled_on"])[:10], o["how"]
+    calc = ("computed from the printed levels and rounded as the release rounds it. ", "공표된 수준값으로 계산해 보도자료처럼 반올림한 값입니다. ") if "(pct)" in how else ("", "")
+    if "BLS" in how:
+        return two(f"Settled automatically from the BLS public data API, retrieved {when} (UTC); {calc[0] or 'the value as printed. '}{BLS_CITE}",
+                   f"BLS 공개 자료 API에서 {when}(UTC)에 받아 자동으로 채점했습니다. {calc[1] or '공표된 값 그대로입니다. '}"
+                   f"BLS.gov는 BLS.gov에서 받아 간 뒤의 자료와 그 자료로 낸 분석을 보증하지 않습니다 (원문: {BLS_CITE})", cls="su")
+    return two(f"Settled automatically from the FOMC statement, retrieved {when} (UTC): change in the upper end of the target range from the meeting before.",
+               f"FOMC 성명을 {when}(UTC)에 읽어 자동으로 채점했습니다: 직전 회의 대비 목표 범위 위쪽 끝의 변화.", cls="su")
+
+
 def qcard(q):
     o, r, pv = q.get("outcome"), q["release"], num(q["previous"]["value"], q["unit"])
     b = ['<section class="card">' + two(e(q["question"]["en"]), e(q["question"]["ko"]), "h3")]
@@ -138,6 +153,8 @@ def qcard(q):
     elif o:
         v, a = num(o["value"], q["unit"]), (("Yes", "그렇다") if o["answer"] else ("No", "아니다"))
         b.append(two(f'Result: {v[0]}. {a[0]}. Brier {(q["p"] - o["answer"]) ** 2:.3f}.', f'결과: {v[1]}. {a[1]}. 브라이어 점수 {(q["p"] - o["answer"]) ** 2:.3f}.', cls="big2"))
+        if o.get("how"):
+            b.append(auto_note(o))
     src = (o or {}).get("source") or r["url"]
     b.append(f'<p class="su">{two(e(r["agency"]) + ", " + den(r["date"]) + " " + r["time_et"] + " ET. Written " + den(q["written_on"]) + ".", e(r["agency"]) + ", " + dko(r["date"]) + " " + r["time_et"] + " 미국 동부 시간. " + dko(q["written_on"]) + " 작성.", "span")} <a href="{e(src)}" rel="noopener">{two("source", "출처", "span")}</a></p></section>')
     return "\n".join(b)

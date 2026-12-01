@@ -1,0 +1,12 @@
+{
+ "version": 1,
+ "note": "How scripts/settle_questions.py reads the settling figure of each question from the agency, so that settling needs no person. Writing the question and its probability stays a person's job; this file only says where the number comes from. A question missing here is settled by hand as before. Added with the question, before its release; an entry is not changed after the release.",
+ "questions": {
+  "2026-12-04-jobs-unemployment": {"source": "bls", "series": "LNS14000000", "period": "2026-M11", "calc": "level", "decimals": 1},
+  "2026-12-04-jobs-payrolls": {"source": "bls", "series": "CES0000000001", "period": "2026-M11", "calc": "change", "decimals": 0},
+  "2026-12-04-jobs-earnings": {"source": "bls", "series": "CES0500000003", "period": "2026-M11", "calc": "pct", "decimals": 1, "band": 0.03},
+  "2026-12-09-fomc-hike": {"source": "fomc", "meeting": "2026-12-09"},
+  "2026-12-10-cpi-all-items": {"source": "bls", "series": "CUSR0000SA0", "period": "2026-M11", "calc": "pct", "decimals": 1, "band": 0.01},
+  "2026-12-10-cpi-core": {"source": "bls", "series": "CUSR0000SA0L1E", "period": "2026-M11", "calc": "pct", "decimals": 1, "band": 0.01}
+ }
+}
