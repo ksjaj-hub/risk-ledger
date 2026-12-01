@@ -38,7 +38,16 @@ LEFT_OUT = {
     "Macroeconomic News and Outlook": "Macro – Inflation", "Fiscal Policy": "Government Spending, Deficits, and Debt",
     "Regulation": "Financial Regulation", "Commodity Markets": "Petroleum Markets", "Healthcare Matters": "Healthcare Policy",
     "Intellectual Property Matters": "Intellectual Property Policy", "Litigation Matters": "Lawsuit and Tort Reform, Supreme Court Decisions",
+    "Macro – Labor Markets": "Labor Regulations", "Macro – Real Estate Markets": "Housing and Land Management",
+    "Petroleum Markets": "Energy and Environmental Regulation",
 }
+# Pairs on one subject that were looked at and kept: the first is not at least as large as the second in every month.
+KEPT_SAME_SUBJECT = [("Macro – Trade", "Trade Policy"), ("Trade Policy", "Macro – Trade"),
+                     ("Macro – Interest Rates", "Monetary Policy"), ("Monetary Policy", "Macro – Interest Rates"),
+                     ("Competition Matters", "Competition Policy"), ("Labor Disputes", "Labor Regulations"),
+                     ("Taxes", "Government Spending, Deficits, and Debt")]
+# Pairs where the first is at least as large in every month but the subjects differ, so the first is kept.
+KEPT_OTHER_SUBJECT = [("Macro – Broad Quantity Indicators", "Macro – Business Investment and Sentiment")]
 START, END = (2019, 5), (2025, 12)
 
 
@@ -104,6 +113,11 @@ def selftest():
         if s:
             assert all(v[t] >= v[s] for _, _, v in data), (t, s)
     assert all(v["Overall"] >= v["Macroeconomic News and Outlook"] for _, _, v in data)
+    assert all(v["Macro – Labor Markets"] >= v["Labor Disputes"] for _, _, v in data)
+    for a, b in KEPT_SAME_SUBJECT:
+        assert not all(v[a] >= v[b] for _, _, v in data), (a, b)
+    for a, b in KEPT_OTHER_SUBJECT:
+        assert a not in LEFT_OUT and all(v[a] >= v[b] for _, _, v in data), (a, b)
     cards = build_cards()
     assert len({c["risk"] for c in cards if c["closes"] is None}) == 4
     pre = json.loads((ROOT / "theme" / "preregistration2.json").read_text())

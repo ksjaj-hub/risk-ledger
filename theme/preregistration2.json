@@ -12,8 +12,8 @@
  },
  "truth": {
   "source": "theme/test1/sources/emv/EMV_Data.xlsx, policyuncertainty.com, Baker, Bloom, Davis and Kost (2019), CC BY 4.0, read 2026-12-01 by .github/workflows/theme_test1.yml.",
-  "definition": "For each month, the category tracker with the largest value, leaving out every tracker that is at least as large as another tracker on the same subject in every month of the file (1985 onward), because that other tracker is part of it. Left out, with the tracker inside each: Overall (Macroeconomic News and Outlook), Policy-Related (Government Spending, Deficits, and Debt), Macroeconomic News and Outlook (the Macro – trackers), Fiscal Policy (Government Spending, Deficits, and Debt), Regulation (Financial Regulation), Commodity Markets (Petroleum Markets), Healthcare Matters (Healthcare Policy), Intellectual Property Matters (Intellectual Property Policy), Litigation Matters (Lawsuit and Tort Reform, Supreme Court Decisions). scripts/theme_test1b.py --selftest checks each pair over every month. When two or more trackers tie for the largest value, each of them is the truth for that month (2023-05: Infectious Disease and Macro – Interest Rates, both 9.18).",
-  "seen_before_writing": "Yes. Under the first draft of this file (five trackers left out, 28 cards) the winners were Infectious Disease 25 months, Commodity Markets 23, Macro – Inflation 17 and others, and 40 of 80 months had an open card mapped to the winner. The verifier found on 2026-12-01 that Commodity Markets contains Petroleum Markets in every month and that 2023-05 was a tie; the definition above follows. Under it (scripts/theme_test1b.py --truth): Infectious Disease 28 months, Macro – Inflation 22, Taxes 9, Macro – Broad Quantity Indicators 6, Macro – Interest Rates 6, Monetary Policy 3, Trade Policy 3, National Security Policy 2, Macro – Labor Markets 2, Macro – Real Estate Markets 1 (a tie counts for both); 47 of 80 months have an open card mapped to a winner. 'Persistent inflation; monetary tightening' alone accounts for 20 of those 47. All of this was seen before the mapping was fixed in this file.",
+  "definition": "For each month, the category tracker with the largest value, leaving out every tracker that is at least as large as another tracker on the same subject in every month of the file (1985 onward), because that other tracker is part of it. Left out, with the tracker inside each: Overall (Macroeconomic News and Outlook), Policy-Related (Government Spending, Deficits, and Debt), Macroeconomic News and Outlook (the Macro – trackers), Fiscal Policy (Government Spending, Deficits, and Debt), Regulation (Financial Regulation), Commodity Markets (Petroleum Markets), Healthcare Matters (Healthcare Policy), Intellectual Property Matters (Intellectual Property Policy), Litigation Matters (Lawsuit and Tort Reform, Supreme Court Decisions), Macro – Labor Markets (Labor Disputes and Labor Regulations), Macro – Real Estate Markets (Housing and Land Management), Petroleum Markets (Energy and Environmental Regulation); twelve in all. scripts/theme_test1b.py --selftest checks each pair over every month. When two or more trackers tie for the largest value, each of them is the truth for that month (2023-05: Infectious Disease and Macro – Interest Rates, both 9.18).",
+  "seen_before_writing": "Yes. Under the first draft of this file (five trackers left out, 28 cards) the winners were Infectious Disease 25 months, Commodity Markets 23, Macro – Inflation 17 and others, and 40 of 80 months had an open card mapped to the winner. The verifier found on 2026-12-01 that Commodity Markets contains Petroleum Markets in every month, that 2023-05 was a tie, and then that three more trackers met the same condition; the definition above follows. Under it (scripts/theme_test1b.py --truth): Infectious Disease 28 months, Macro – Inflation 23, Taxes 10, Macro – Broad Quantity Indicators 6, Macro – Interest Rates 6, Monetary Policy 3, Trade Policy 3, National Security Policy 2 (a tie counts for both); 47 of 80 months have an open card mapped to a winner. 'Persistent inflation; monetary tightening' alone accounts for 21 of those 47. All of this was seen before the mapping was fixed in this file.",
   "left_out": [
    "Overall",
    "Policy-Related",
@@ -23,11 +23,28 @@
    "Commodity Markets",
    "Healthcare Matters",
    "Intellectual Property Matters",
-   "Litigation Matters"
-  ]
+   "Litigation Matters",
+   "Macro – Labor Markets",
+   "Macro – Real Estate Markets",
+   "Petroleum Markets"
+  ],
+  "pairs_judged": {
+   "left_out": "The twelve above: the first tracker is at least as large as the one inside it in every month of the file.",
+   "kept_same_subject_not_every_month": [
+    "Macro – Trade / Trade Policy (Trade Policy is larger in 381 of 503 months, not all)",
+    "Macro – Interest Rates / Monetary Policy (274 and 231 of 503)",
+    "Competition Matters / Competition Policy (440 of 503)",
+    "Labor Disputes / Labor Regulations (408 of 503)",
+    "Taxes / Government Spending, Deficits, and Debt (499 of 503)"
+   ],
+   "kept_other_subject": [
+    "Macro – Broad Quantity Indicators is at least as large as Macro – Business Investment and Sentiment in every month, but sentiment surveys are not a quantity measure, so both stay. Judged by the writer; a reader may disagree."
+   ],
+   "checked_by": "scripts/theme_test1b.py --selftest"
+  }
  },
  "card_to_category": {
-  "rule": "The narrowest category whose subject is the first subject named in the card's label (for 'Persistent inflation; monetary tightening', inflation). Tensions or war between states: National Security Policy. A label that names no single subject of one category maps to none and counts as a miss whenever it is the month main.",
+  "rule": "The narrowest category whose subject is the first subject named in the card's label (for 'Persistent inflation; monetary tightening', inflation). Tensions or war between states: National Security Policy. A label that names no single subject of one category maps to none and counts as a miss whenever it is the month main. When the tracker for that subject is left out of the truth because it contains a narrower one, the narrower one is used (real estate: Housing and Land Management; energy prices: Energy and Environmental Regulation).",
   "map": {
    "Trade frictions": "Trade Policy",
    "Fed policy risks": "Monetary Policy",
@@ -50,14 +67,14 @@
    "Market liquidity strains and volatility": "Macro – Other Financial Indicators",
    "Banking-sector stress": "Financial Crises",
    "U.S.-China tensions": "National Security Policy",
-   "Commercial and residential real estate": "Macro – Real Estate Markets",
+   "Commercial and residential real estate": "Housing and Land Management",
    "Policy uncertainty": null,
    "Fiscal debt sustainability": "Government Spending, Deficits, and Debt",
    "Middle East tensions": "National Security Policy",
    "Risks to global trade": "Trade Policy",
    "Geopolitical risks": "National Security Policy",
    "Higher long-term rates": "Macro – Interest Rates",
-   "Higher energy prices": "Petroleum Markets",
+   "Higher energy prices": "Energy and Environmental Regulation",
    "Persistent inflation": "Macro – Inflation"
   }
  },
@@ -76,7 +93,7 @@
  "known_weaknesses": [
   "The truth definition was chosen after the category winners were seen, and the card mapping after the reachable months were seen. That knowledge can lean the mapping; the mapping rule is the guard, and the table is fixed here before any condition or pick.",
   "Only 47 of 80 months can be matched by any card; the rest are mostly Taxes, 2020-11 to 2021-04 Infectious Disease and months whose winner no Fed survey card names. The pass bar is applied to months with a month main, so a rule that leaves those months without a Main is not penalised for them, only by the 50% bar on days with no main.",
-  "One card, 'Persistent inflation; monetary tightening', can match 20 of the 47 reachable months; the 40% bar and the line without it are there so that one long card cannot carry the result.",
+  "One card, 'Persistent inflation; monetary tightening', can match 21 of the 47 reachable months; the 40% bar and the line without it are there so that one long card cannot carry the result.",
   "Past conditions and changes are written today, with hindsight on outcomes, even when each comes from a document of its own date.",
   "Labels such as 'Policy uncertainty' and 'Efficacy of global policy response' map to no category and can only miss.",
   "EMV is monthly and from US newspapers; weekly accuracy and cards outside the US are not judged by it."
