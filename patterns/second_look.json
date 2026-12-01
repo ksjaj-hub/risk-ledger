@@ -918,10 +918,10 @@
  },
  "aftershocks_nikkei": {
   "first_day": "1949-05-17",
-  "last_day": "2026-11-25",
+  "last_day": "2026-11-30",
   "main_shocks": 120,
   "with_full_window": 118,
-  "background_share_of_2pct_days": 9.01,
+  "background_share_of_2pct_days": 9.02,
   "ratio_to_background": {
    "1-5": 3.14,
    "6-21": 2.0,
@@ -934,7 +934,7 @@
    3.22,
    1.75
   ],
-  "half_split_day": "1987-09-04",
+  "half_split_day": "1987-09-08",
   "headline": {
    "kind": "ratio",
    "value": 2.27,
@@ -948,7 +948,7 @@
  "reverberation_nikkei": {
   "period": [
    "1949-05-17",
-   "2026-11-25"
+   "2026-11-30"
   ],
   "summary": {
    "n": 21,
@@ -1320,7 +1320,7 @@
   }
  },
  "meta": {
-  "generated_at_utc": "2026-11-26T12:03:13Z",
+  "generated_at_utc": "2026-12-01T07:44:40Z",
   "warning": "Hindsight statistics. A range of what happened, not a forecast and not a recommendation.",
   "first_day": "1926-07-01",
   "last_equity_day": "2026-09-30",
