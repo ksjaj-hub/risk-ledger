@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Append-only guard: published records, alerts, rule versions, residual and theme preregistrations, theme days,
+# theme test 1 sources, past cards and result,
 # forecasts and questions may be added but never changed or removed since BASE.
 #   bash scripts/guard.sh BASE
 # Run by guard.yml on pushes and pull requests, and by every workflow that commits, just before
@@ -8,7 +9,7 @@ set -euo pipefail
 base="${1:-}"
 cd "$(dirname "$0")/.."
 if [ -z "$base" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then echo "no base commit; skipping"; exit 0; fi
-changed=$(git diff --name-only --diff-filter=MDRT "$base" HEAD -- records alerts 'rules/v*' 'residual/preregistration*.json' 'theme/preregistration*.json' | grep -v '\.ots$' || true)
+changed=$(git diff --name-only --diff-filter=MDRT "$base" HEAD -- records alerts 'rules/v*' 'residual/preregistration*.json' 'theme/preregistration*.json' theme/test1/sources theme/test1/fsr_cards.json theme/test1/result.json | grep -v '\.ots$' || true)
 if [ -n "$changed" ]; then echo "Changed or removed:"; echo "$changed"; exit 1; fi
 python scripts/forecast_math.py --guard "$base"
 python scripts/questions.py --guard "$base"
