@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
 """Builds one weekly note from weekly/N.json into docs/weekly/N.html (English first, with a language switch)
 and docs/weekly/N.ko.html (Korean). Usage: python3 scripts/build_weekly.py 1
+(--snapshot and --checks print the snapshot blocks for a new issue; --email N writes the email edition.)
 The JSON holds the wording and a snapshot of the numbers on the day of writing, so a note does not drift
 when the record moves on. Section order is fixed here; see weekly/README.md. Reading aid, not part of the record."""
-import html, json, pathlib, sys
+import html, json, math, pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://ksjaj-hub.github.io/risk-ledger/"
 STATES = {"en": ["Calm", "Guarded", "Watch", "Elevated", "Stress"], "ko": ["평온", "관심", "주의", "경계", "위기"]}
+# Rule v4 (rules/v4.md, from 2026-12-01): three states from the OFR Financial Stress Index rank. Issues No. 1 and No. 2
+# carry rule v3 snapshots and are built as published; a snapshot with "rule": "v4" uses these instead.
+STATES4 = {"en": ["Calm", "Watch", "Elevated"], "ko": ["평온", "주의", "경계"]}
+jr = lambda v: math.floor(v + 0.5)  # JavaScript's Math.round, as the home page rounds (Python's round(18.5) is 18)
+KO_ED = lambda w: w + ("이었던" if (ord(w[-1]) - 0xAC00) % 28 else "였던")  # 주의였던, 평온이었던
 COMP = {"en": {"equity_volatility": "Equity volatility", "credit_stress": "Credit stress", "financial_conditions": "Financial conditions",
                "equity_drawdown": "Equity drawdown", "yield_curve": "Yield curve"},
         "ko": {"equity_volatility": "주식 변동성", "credit_stress": "신용 불안", "financial_conditions": "금융 여건",
@@ -23,7 +29,15 @@ T = {"en": dict(lbl=lambda n, d: f"AFMX Weekly · No. {n} · {d}", of="out of 10
                 h_counter="The case against one of our cards", h_relief="Good news that left the risk in place",
                 h_new="New facts this week", src="Sources", h_sectors="Sectors", strained="Strained", quiet="Quiet", normal="Normal",
                 changed="Changed this week", all_sectors="All sector steps", h_dates="Dates ahead", sample="Sample briefing",
-                h_about="What this is and is not", all_cards="See all 12 cards", cta="Get the next one by email", ko_note=""),
+                h_about="What this is and is not", all_cards="See all 12 cards", cta="Get the next one by email", ko_note="",
+                of4=lambda r, d: f"OFR rank: financial stress higher than on {r}% of days since 2000 (data of {d})",
+                not_warn="That is no more than on an average day, so this state is not a warning by itself.",
+                but_recent=lambda r, a: f"Since 2020, though, it was a little more often ({r}% against {a}%).",
+                h_state=lambda w: f"What {w} days have meant",
+                pf=lambda w, y: f"{w} days since {y}", pf_any=lambda y: f"Any day since {y}",
+                pf_unit="Share of days followed by a fall of more than 10% within three months.",
+                pf_line=lambda w, n, a, y: f"Past frequency, not a forecast: {n}% of {w} days since {y} were followed by a fall of more than 10% within three months (any day: {a}%).",
+                ofr=lambda d, r: f"OFR Financial Stress Index, data of {d}: higher than on {r}% of days since 2000."),
      "ko": dict(lbl=lambda n, d: f"AFMX 주간 글 · {n}호 · {d}", of="100점 중",
                 since=lambda d, m, s: f"{d}부터 · 과거 {s}는 보통 {m}거래일",
                 h_score=lambda a, b: f"{a}~{b}점 뒤에 과거에 있었던 일", mix=["5% 안쪽", "5~10% 조정", "10~20% 하락", "20% 넘게 하락"],
@@ -35,7 +49,15 @@ T = {"en": dict(lbl=lambda n, d: f"AFMX Weekly · No. {n} · {d}", of="out of 10
                 h_new="이번 주 새로 확인한 사실", src="출처", h_sectors="섹터", strained="긴장", quiet="잠잠", normal="평소",
                 changed="이번 주 바뀜", all_sectors="섹터 단계 전체", h_dates="다가오는 날짜", sample="브리핑 견본",
                 h_about="이 글이 하는 것과 하지 않는 것", all_cards="카드 12건 모두 보기", cta="다음 글을 이메일로 받기",
-                ko_note="영어 원문을 옮긴 것입니다.")}
+                ko_note="영어 원문을 옮긴 것입니다.",
+                of4=lambda r, d: f"OFR 순위: 금융 스트레스가 2000년 이후 날의 {r}%보다 높음({d} 자료)",
+                not_warn="아무 날보다 많지 않아, 이 상태만으로는 경고가 아닙니다.",
+                but_recent=lambda r, a: f"다만 2020년 이후로는 조금 많았습니다({r}% 대 {a}%).",
+                h_state=lambda w: f"{KO_ED(w)} 날 뒤에 과거에 있었던 일",
+                pf=lambda w, y: f"{y}년 이후 {KO_ED(w)} 날", pf_any=lambda y: f"{y}년 이후 아무 날",
+                pf_unit="석 달 안에 10% 넘게 하락한 날의 비율입니다.",
+                pf_line=lambda w, n, a, y: f"예측이 아니라 과거 빈도: {y}년 이후 {KO_ED(w)} 날의 {n}%가 석 달 안에 10% 넘게 하락했습니다(평소 {a}%).",
+                ofr=lambda d, r: f"OFR 금융 스트레스 지수, {d} 자료: 2000년 이후 날의 {r}%보다 높음.")}
 CSS = """:root{color-scheme:dark;--bg:#07080a;--line:#1c2026;--line2:#2b3139;--fg:#e9ebee;--muted:#8d959e;--link:#86b4ee;--watch:#e2a43a;--sans:"Archivo","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
 html,body{background:var(--bg);margin:0}
@@ -91,6 +113,10 @@ details .in{color:#c3c8ce;font-size:15px;padding:0 0 4px}details .in p{margin:0 
 [data-l]{display:none}
 html[lang="en"] [data-l="en"],html[lang="ko"] [data-l="ko"]{display:block}
 @media(max-width:600px){h1{font-size:26px}.dt .d{width:96px}}"""
+# rule v4 issues only, so that No. 1 and No. 2 rebuild byte for byte as published
+CSS4 = """
+.pf li{display:flex;align-items:center;gap:10px;padding:7px 0;border:0;font-size:15px}.pf li span{flex:1;min-width:0}.pf li b{flex:none;width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
+.pf .bar{flex:none;width:28%;height:8px;background:var(--line2)}.pf .bar i{display:block;height:8px;background:#59626d}.pf .bar i.on{background:var(--watch)}.pf li:nth-child(3){margin-top:10px}"""
 E = html.escape
 
 
@@ -108,22 +134,12 @@ def fold(t, paras, srcs=()):
     return f'<details><summary><span class="m">{t["more"]}</span><span class="l">{t["less"]}</span></summary><div class="in">{body}</div></details>'
 
 
-def article(I, lang, names):
+def section1_v3(I, lang):
+    """Rule v3: the four outcome groups for the current ten-point score band, and the five measures in cells out of 3."""
     t, c, s = T[lang], I[lang], I["snapshot"]
-    st, band = STATES[lang], s["band"]
+    band = s["band"]
     pct = lambda v: t["under1"] if v < 1 else f"{v:g}%"
-    o = [f'<article lang="{lang}" data-l="{lang}">', f'<div class="lbl">{t["lbl"](I["n"], fmt(I["date"], lang))}</div>']
-    o.append('<div class="now"><p class="st">%s <span>· %d</span> <small>%s</small></p>' % (st[s["state_index"]], s["score"], t["of"]))
-    o.append('<div class="steps" aria-hidden="true">' + "".join(f'<i{" class=on" if i == s["state_index"] else ""}></i>' for i in range(5)) + "</div>")
-    o.append('<div class="stn" aria-hidden="true">' + "".join(f'<span{" class=on" if i == s["state_index"] else ""}>{x}</span>' for i, x in enumerate(st)) + "</div>")
-    o.append(f'<p class="since">{t["since"](fmt(s["since"], lang), s["typical_days"], st[s["state_index"]])}</p></div>')
-    o.append(f'<h1>{E(c["title"])}</h1><p class="lead">{E(c["lead"])}</p>')
-    if t["ko_note"]:
-        o.append(f'<p class="note">{t["ko_note"]}</p>')
-    if c.get("revised"):
-        o.append(f'<p class="note">{E(c["revised"])}</p>')
-    # 1. what the score has meant
-    o.append(f'<h2>{t["h_score"](band["from"], band["to"])}</h2><p>{E(c["score_p"])}</p>')
+    o = [f'<h2>{t["h_score"](band["from"], band["to"])}</h2><p>{E(c["score_p"])}</p>']
     o.append('<div class="mixbar" aria-hidden="true">' + "".join(f'<i class="m{i}" style="flex:{max(v, .5)}"></i>' for i, v in enumerate(band["mix"])) + "</div>")
     o.append('<ul class="mix">' + "".join(f'<li><i class="m{i}"></i><span>{t["mix"][i]}</span><b>{pct(v)}</b></li>' for i, v in enumerate(band["mix"])) + "</ul>")
     o.append(f'<p class="note">{E(c["score_note"])}</p>')
@@ -131,6 +147,73 @@ def article(I, lang, names):
         f'<li><span>{COMP[lang][k]}</span><span><span class="cells" aria-hidden="true">' + "".join(f'<i{" class=on" if j < n else ""}></i>' for j in range(3)) + f'</span>{t["cells"](n)}</span></li>'
         for k, n in s["components"]) + "</ul>"
     o.append(fold(t, [c["score_more"]]).replace("</div></details>", comp + "</div></details>"))
+    return "\n".join(o)
+
+
+# Rule v3 wording that must not reach a rule v4 note (the 0 to 100 score, its bands and its cells)
+V3_WORDS = ("cell", "out of 100", "score has been", "score of", "between 30", "칸", "100점", "점수가", "점이던")
+
+
+def check_v4_text(I):
+    """A v4 note copied from a v3 one would build without error and keep "five of 15 cells gives 33" beside the rank.
+    Stop the build instead."""
+    bad = [(lang, k, w) for lang in ("en", "ko") for k in ("score_p", "score_note", "score_more")
+           for w in V3_WORDS if w in I[lang].get(k, "").lower()]
+    if bad:
+        raise SystemExit("rule v4 note still has rule v3 wording: " + "; ".join(f"{l}.{k}: {w!r}" for l, k, w in bad)
+                         + ". Under rule v4 the number is the OFR rank: write 'OFR rank' / 'OFR 순위', not 'score' / '점수', and no cells or bands.")
+
+
+def not_warning(s):
+    """True when days in the current state fell no more often than any day: then the note says so in plain words."""
+    return s["past"]["share"] <= s["past"]["any"]
+
+
+def warn_line(t, s):
+    """The "not a warning" sentence, with the since-2020 exception when the recent share is above the recent any-day share,
+    so the line does not contradict the rows under it. Empty when the state's share is above any day's."""
+    if not not_warning(s):
+        return ""
+    R = s["past"]["recent"]
+    return " " + t["not_warn"] + (" " + t["but_recent"](R["share"], R["any"]) if R["share"] > R["any"] else "")
+
+
+def section1_v4(I, lang):
+    """Rule v4: the share of days in the current state that were followed by a fall of more than 10% within three
+    months, beside the share for any day, over the full test period and since 2020 (snapshot.past, from --snapshot).
+    The same numbers the home page shows; past counts only."""
+    t, c, s = T[lang], I[lang], I["snapshot"]
+    w, P = STATES4[lang][s["state_index"]], s["past"]
+    top = max(P["share"], P["any"], P["recent"]["share"], P["recent"]["any"], 1)
+    row = lambda label, v, on: (f'<li><span>{label}</span><span class="bar" aria-hidden="true"><i{" class=on" if on else ""} '
+                                f'style="width:{round(100 * v / top)}%"></i></span><b>{v}%</b></li>')
+    o = [f'<h2>{t["h_state"](w)}</h2><p>{E(c["score_p"])}</p><ul class="pf">',
+         row(t["pf"](w, P["first_year"]), P["share"], True), row(t["pf_any"](P["first_year"]), P["any"], False),
+         row(t["pf"](w, P["recent"]["first_year"]), P["recent"]["share"], True), row(t["pf_any"](P["recent"]["first_year"]), P["recent"]["any"], False),
+         f'</ul><p class="note">{t["pf_unit"]}{warn_line(t, s)} {E(c["score_note"])}</p>']
+    o.append(fold(t, [t["ofr"](fmt(s["ofr_date"], lang), s["score"]), c["score_more"]]))
+    return "\n".join(o)
+
+
+def article(I, lang, names):
+    t, c, s = T[lang], I[lang], I["snapshot"]
+    v4 = s.get("rule") == "v4"
+    st = (STATES4 if v4 else STATES)[lang]
+    o = [f'<article lang="{lang}" data-l="{lang}">', f'<div class="lbl">{t["lbl"](I["n"], fmt(I["date"], lang))}</div>']
+    if v4:  # the number is the OFR rank, not an AFMX score; say so on the same screen, as the home gauge does
+        o.append('<div class="now"><p class="st">%s <span>· %d</span></p><p class="since">%s</p>' % (st[s["state_index"]], s["score"], t["of4"](s["score"], fmt(s["ofr_date"], lang))))
+    else:
+        o.append('<div class="now"><p class="st">%s <span>· %d</span> <small>%s</small></p>' % (st[s["state_index"]], s["score"], t["of"]))
+    o.append('<div class="steps" aria-hidden="true">' + "".join(f'<i{" class=on" if i == s["state_index"] else ""}></i>' for i in range(len(st))) + "</div>")
+    o.append('<div class="stn" aria-hidden="true">' + "".join(f'<span{" class=on" if i == s["state_index"] else ""}>{x}</span>' for i, x in enumerate(st)) + "</div>")
+    o.append(f'<p class="since">{t["since"](fmt(s["since"], lang), s["typical_days"], st[s["state_index"]])}</p></div>')
+    o.append(f'<h1>{E(c["title"])}</h1><p class="lead">{E(c["lead"])}</p>')
+    if t["ko_note"]:
+        o.append(f'<p class="note">{t["ko_note"]}</p>')
+    if c.get("revised"):
+        o.append(f'<p class="note">{E(c["revised"])}</p>')
+    # 1. what the score (v3) or the state (v4) has meant
+    o.append(section1_v4(I, lang) if v4 else section1_v3(I, lang))
     # 2. event cards
     o.append(f'<h2>{t["h_cards"]}</h2><div class="counts">' + "".join(f'<div><b>{s["cards"][k]}</b>{t["counts"][i]}</div>' for i, k in enumerate(["open", "worse", "eased", "resolved"])) + "</div>")
     ck = s.get("checks")  # from No. 2 on: the cards' numeric count and price check, see weekly/README.md
@@ -166,6 +249,8 @@ def article(I, lang, names):
 
 
 def page(I, fixed, names):
+    if I["snapshot"].get("rule") == "v4":
+        check_v4_text(I)
     n, c = I["n"], I[fixed or "en"]
     url = f"{SITE}weekly/{n}{'.ko' if fixed else ''}.html"
     head_title = (f"AFMX 주간 글 {n}호: " if fixed else f"AFMX Weekly No. {n}: ") + c["title"]
@@ -190,7 +275,7 @@ def page(I, fixed, names):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
-{CSS}
+{CSS}{CSS4 if I["snapshot"].get("rule") == "v4" else ""}
 </style>
 </head>
 <body>
@@ -227,6 +312,31 @@ def checks():
                      indent=1, ensure_ascii=False))
 
 
+def snapshot():
+    """Prints the top of snapshot for a new rule v4 issue from the current docs/data.json: state, rank, since, typical
+    spell, and the past-frequency shares, rounded the way the home page rounds them, so the note and the home agree."""
+    D = json.loads((ROOT / "docs" / "data.json").read_text(encoding="utf-8"))
+    L, A = D["latest"], D["aids"]
+    if L.get("rule_version") != "v4":
+        sys.exit("latest record is not rule v4; write the snapshot by hand as in No. 1 and No. 2")
+    R, H = A["state_ranges"], D.get("history") or []
+    since = None
+    for h in reversed(H):  # same walk as the home page: back while the state and the rule are the same
+        if h["state"] != L["state"] or (h.get("rule") and h["rule"] != L["rule_version"]):
+            break
+        since = h["date"]
+    base = lambda B: jr(100 * sum(x["days"] * x["share"] for x in B["states"]) / sum(x["days"] for x in B["states"]))
+    pick = lambda B: next(x for x in B["states"] if x["state"] == L["state"])
+    yr = lambda d: int(d[:4]) + (d[5:7] == "12")  # a series that starts in late December counts from the next year
+    dur = next(x for x in A["state_durations"]["states"] if x["state"] == L["state"])
+    fs = L["components"]["financial_stress"]
+    print(json.dumps({"rule": "v4", "record": L["_path"], "state": L["state"], "state_index": STATES4["en"].index(L["state"]),
+                      "score": L["score"], "ofr_date": fs["observation_date"], "since": since, "typical_days": jr(dur["median"]),
+                      "past": {"first_year": yr(R["first"]), "share": jr(100 * pick(R)["share"]), "any": base(R),
+                               "recent": {"first_year": yr(R["recent"]["first"]), "share": jr(100 * pick(R["recent"])["share"]), "any": base(R["recent"])}}},
+                     indent=1, ensure_ascii=False))
+
+
 # ---- email edition -------------------------------------------------------------------------------------------
 # Mail apps drop <style> blocks, CSS variables, web fonts, scripts and <details>, so the page cannot be mailed as it is.
 # The email is a shorter cut of the same JSON: tables, inline styles, system fonts, one language per file, no folds.
@@ -248,7 +358,13 @@ FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Apple SD Gothic Neo'
 def email(I, lang, names):
     """Returns (subject, html, text) for one language."""
     t, e, c, s = T[lang], ET[lang], I[lang], I["snapshot"]
-    n, st = I["n"], STATES[lang][s["state_index"]]
+    v4 = s.get("rule") == "v4"
+    n, st = I["n"], (STATES4 if v4 else STATES)[lang][s["state_index"]]
+    if v4:
+        check_v4_text(I)
+    of = t["of4"](s["score"], fmt(s["ofr_date"], lang)) if v4 else t["of"]
+    pf = (t["pf_line"](STATES4[lang][s["state_index"]], s["past"]["share"], s["past"]["any"], s["past"]["first_year"])
+          + warn_line(t, s)) if v4 else ""
     url = f"{SITE}weekly/{n}{'.ko' if lang == 'ko' else ''}.html"
     home = SITE + ("?lang=ko" if lang == "ko" else "")
     kb = "word-break:keep-all;overflow-wrap:anywhere;" if lang == "ko" else ""
@@ -258,8 +374,9 @@ def email(I, lang, names):
     item = lambda h, p, link="": f'<p style="{P}"><b>{E(h)}</b><br>{E(p)}{link}</p>'
     sec = s["sectors"]
     o = [f'<p style="margin:0 0 14px;font:13px/1.4 {FONT};color:#8d959e">{t["lbl"](n, fmt(I["date"], lang))}</p>',
-         f'<p style="margin:0 0 4px;font:700 28px/1.15 {FONT};color:#e2a43a">{st} <span style="color:#e9ebee;font-weight:600;font-size:20px">· {s["score"]}</span> <span style="color:#8d959e;font-weight:400;font-size:14px">{t["of"]}</span></p>',
-         f'<p style="margin:0 0 22px;padding-bottom:16px;border-bottom:1px solid #2b3139;font:14px/1.5 {FONT};color:#8d959e">{t["since"](fmt(s["since"], lang), s["typical_days"], st)}</p>',
+         f'<p style="margin:0 0 4px;font:700 28px/1.15 {FONT};color:#e2a43a">{st} <span style="color:#e9ebee;font-weight:600;font-size:20px">· {s["score"]}</span> <span style="color:#8d959e;font-weight:400;font-size:14px">{"" if v4 else of}</span></p>',
+         *([f'<p style="{kb}margin:0 0 4px;font:14px/1.5 {FONT};color:#8d959e">{of}</p>'] if v4 else []),
+         f'<p style="margin:0 0 22px;padding-bottom:16px;border-bottom:1px solid #2b3139;font:14px/1.5 {FONT};color:#8d959e">{t["since"](fmt(s["since"], lang), s["typical_days"], st)}{f"<br>{pf}" if v4 else ""}</p>',
          f'<h1 style="{kb}margin:0 0 10px;font:700 24px/1.25 {FONT};color:#e9ebee">{E(c["title"])}</h1>',
          f'<p style="{P}">{E(c["cards_p"])}</p>',
          f'<p style="{H}">{e["left"]}</p>'] + [item(r["h"], r["p"]) for r in c["relief"]]
@@ -281,7 +398,7 @@ def email(I, lang, names):
              f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#07080a" style="background:#07080a"><tr><td align="center" style="padding:24px 16px">'
              f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px"><tr><td align="left">'
              f'<p style="margin:0 0 22px;font:700 13px/1 {FONT};color:#e9ebee;letter-spacing:.09em">AFMX</p>' + "\n".join(o) + "</td></tr></table></td></tr></table></body></html>\n")
-    tx = [t["lbl"](n, fmt(I["date"], lang)), f'{st} · {s["score"]} {t["of"]}', "", c["title"], "", c["cards_p"], "", e["left"].upper()]
+    tx = [t["lbl"](n, fmt(I["date"], lang)), f'{st} · {s["score"]}' + (f'\n{of}\n{pf}' if v4 else f' {t["of"]}'), "", c["title"], "", c["cards_p"], "", e["left"].upper()]
     tx += [f'- {r["h"]} {r["p"]}' for r in c["relief"]] + ["", e["new"].upper()] + [f'- {r["h"]} {r["p"]} {r["src"][1]}' for r in c["new"]]
     tx += ["", e["dates"].upper()] + [f'- {d["d"]} {d["t"]}: {d["h"]}'.replace(" :", ":") for d in c["dates"]]
     tx += ["", f'{e["full"]}: {url}', "", e["not_advice"], f'{e["why"]} {e["stop"]}', f'{SITE}privacy.html', CONTACT]
@@ -301,9 +418,53 @@ def emails(n):
     print("built email", n)
 
 
+def selftest():
+    """Published issues rebuild byte for byte; the v4 snapshot rounds as the home page does; a v4 issue builds."""
+    names = json.loads((ROOT / "aids" / "reading.json").read_text(encoding="utf-8"))["sector_names"]
+    for f in sorted((ROOT / "docs" / "weekly").glob("*.html")):
+        n, fixed = f.name.split(".")[0], "ko" if f.name.endswith(".ko.html") else None
+        I = json.loads((ROOT / "weekly" / f"{n}.json").read_text(encoding="utf-8"))
+        assert page(I, fixed, names) == f.read_text(encoding="utf-8"), f"{f.name} no longer rebuilds as published"
+    assert (jr(18.5), jr(12.7), jr(14.0), jr(0.5)) == (19, 13, 14, 1)
+    assert (KO_ED("주의"), KO_ED("평온"), KO_ED("경계")) == ("주의였던", "평온이었던", "경계였던")
+    I = json.loads((ROOT / "weekly" / "2.json").read_text(encoding="utf-8"))
+    I["snapshot"] = {**{k: v for k, v in I["snapshot"].items() if k not in ("band", "components")},
+                     "rule": "v4", "state": "Watch", "state_index": 1, "score": 51, "ofr_date": "2026-11-26", "since": "2026-12-01",
+                     "typical_days": 15, "past": {"first_year": 2004, "share": 13, "any": 14, "recent": {"first_year": 2020, "share": 19, "any": 16}}}
+    for f in (lambda: page(I, None, names), lambda: email(I, "ko", names)):  # No. 2's v3 wording left in: the build stops
+        try:
+            f()
+            raise AssertionError("v3 wording in a v4 note was not stopped")
+        except SystemExit as x:
+            assert "rule v3 wording" in str(x) and "OFR 순위" in str(x) and "en.score_p" in str(x) and "ko.score_more" in str(x), x
+    for lang, w in (("en", "Watch"), ("ko", "주의")):
+        I[lang].update(score_p=f"{w} past days.", score_note="Past counts, not a forecast." if lang == "en" else "과거에 센 것입니다.",
+                       score_more="Rule v4 began on December 1, 2026." if lang == "en" else "규칙 v4는 2026년 12월 1일 시작했습니다.")
+    h = page(I, None, names)
+    for x in ("higher than on 51% of days since 2000 (data of November 26, 2026)", "51%보다 높음(2026.11.26 자료)",
+              "What Watch days have meant", "Watch days since 2004", "<b>19%</b>", "주의였던 날 뒤에", T["en"]["not_warn"], T["ko"]["not_warn"]):
+        assert x in h, x
+    assert "out of 100" not in h and "100점 중" not in h and h.count('<div class="steps"') == 2 and h.count("<i class=on></i>") >= 2
+    for lang in ("en", "ko"):
+        _, eh, tx = email(I, lang, names)
+        for x in ((T[lang]["not_warn"], "(2026.11.26 자료)" if lang == "ko" else "(data of November 26, 2026)") + (("13% of Watch days since 2004", "(any day: 14%)") if lang == "en" else ())):
+            assert x in eh and x in tx, (lang, x)
+        assert "out of 100" not in tx and "100점 중" not in tx
+    assert T["en"]["but_recent"](19, 16) in h and T["ko"]["but_recent"](19, 16) in h and T["en"]["but_recent"](19, 16) in email(I, "en", names)[2]
+    I["snapshot"]["past"] = {**I["snapshot"]["past"], "recent": {"first_year": 2020, "share": 15, "any": 16}}  # recent not above: no "though"
+    assert "Since 2020, though" not in page(I, None, names) and T["en"]["not_warn"] in page(I, None, names)
+    I["snapshot"]["past"] = {**I["snapshot"]["past"], "share": 57}  # Elevated-like: share above any day, no "not a warning" line
+    assert T["en"]["not_warn"] not in page(I, None, names) and T["en"]["not_warn"] not in email(I, "en", names)[2]
+    print("build_weekly selftest ok")
+
+
 def main():
+    if sys.argv[1] == "--selftest":
+        return selftest()
     if sys.argv[1] == "--checks":
         return checks()
+    if sys.argv[1] == "--snapshot":
+        return snapshot()
     if sys.argv[1] == "--email":
         return emails(sys.argv[2])
     n = sys.argv[1]
