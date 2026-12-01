@@ -55,17 +55,13 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 .cd .w{color:var(--muted);font-size:13.5px}
 .none{color:var(--muted);font-size:14px;margin-top:8px}
 @media(max-width:640px){.cd b{font-size:38px}}
-.mgrid{display:grid;grid-template-columns:80px repeat(7,minmax(0,1fr));gap:3px;font-variant-numeric:tabular-nums;margin:12px 0 10px}
-.mgrid .mh{font-size:13px;color:var(--muted);display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;text-align:center;line-height:1.25;min-width:0;letter-spacing:-.01em}
-.mgrid .mr{font-size:13px;display:flex;align-items:center;min-height:44px;padding-right:2px;line-height:1.3;word-break:keep-all}
-.mc{min-height:44px;min-width:0;border:0;background:var(--panel);color:var(--fg);font:600 16px var(--sans);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
-.mc.lo{background:#3a3420}.mc.mid{background:#7a5a0c}.mc.hi{background:#b23a2c}
-.mc.seen{background:transparent;box-shadow:inset 0 0 0 1px var(--line2);color:var(--muted);font-weight:500;font-size:14px}
-.mc.none{cursor:default;color:var(--dim);font-weight:400}
-.mc[aria-pressed=true]{outline:2px solid var(--fg);outline-offset:-2px}.mc:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
-.mkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted);margin-bottom:10px}.mkey i{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-1px}.mkey .full{flex-basis:100%}.mkey b{color:var(--fg);font-weight:600;margin-right:4px}
+.wmap{position:relative;margin:12px 0 8px}.wmap svg{display:block;width:100%;height:auto}.wmap path{fill:#262b33;stroke:var(--bg);stroke-width:.6;cursor:pointer}.wmap path.on{fill:#5c4a22}
+.wb{position:absolute;transform:translate(-50%,-50%);min-width:26px;height:26px;padding:0 5px;box-sizing:border-box;border-radius:13px;background:var(--panel);border:1px solid var(--line2);color:var(--fg);font:700 14px/24px var(--sans);text-align:center;pointer-events:none}.wb.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.mreg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 0 12px}.mreg button{min-height:52px;border:1px solid var(--line2);background:transparent;color:var(--fg);font:500 13.5px/1.2 var(--sans);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:4px 2px;word-break:keep-all}
+.mreg button b{font-size:17px;font-weight:700}.mreg button.all{border-style:dashed}.mreg button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.mgh{margin:14px 0 6px}#mlist>p.md{color:var(--muted);font-size:13.5px;margin:0 0 6px}.mcov{margin-top:12px}
 #mlist{border-top:1px solid var(--line);padding:12px 0 2px}#mlist h3{font-size:15px;margin:0 0 10px}#mlist .mhint{color:var(--muted);font-size:13.5px;margin:0 0 10px}
-.mit{display:grid;grid-template-columns:1fr auto;gap:2px 12px;border-bottom:1px solid var(--line);padding:0 0 10px;margin-bottom:10px;font-size:14px}
+.mit{display:grid;grid-template-columns:1fr auto;gap:0 12px;border-bottom:1px solid var(--line);padding:0 0 8px;margin-bottom:8px;font-size:14px}
 .mit a.mt{color:var(--fg);min-height:44px;display:flex;align-items:center}.mit .mp{font-weight:700;font-size:17px;text-align:right;align-self:center}
 .mit .md{grid-column:1/-1;color:var(--muted);font-size:13.5px}.mit .mk{grid-column:1/-1;font-size:13px;font-weight:600}
 .mml{list-style:none;margin:4px 0 0;padding:0}.mml li{display:grid;grid-template-columns:1fr auto;gap:0 12px;font-size:13.5px;margin-bottom:10px}.mml .mo{color:var(--muted);white-space:nowrap}.mml .mrd{grid-column:1/-1;color:var(--muted)}
@@ -279,8 +275,8 @@ a.row.th{display:block;padding:10px 0}.row.th .ti{font-weight:600}.row.th .one{w
   <section class="sec" data-v="home"><div class="top1"><h2 class="lbl" data-t="up"></h2><div id="upcoming"></div></div></section>
   <section class="sec hsec" data-v="home"><div class="hsh"><h2 id="hsech"></h2><a class="more" id="hsall" href="#sectors"></a></div><div id="hsecs" class="secs"></div></section>
   <section class="sec" data-v="risks" id="mapsec"><h2 data-t="mph"></h2><p id="mpsum"></p>
-    <div class="mgrid" id="mgrid" role="group"></div>
-    <div class="mkey" id="mkey"></div>
+    <div class="wmap" id="wmap"></div>
+    <div class="mreg" id="mreg" role="group"></div>
     <div id="mlist" aria-live="polite"></div>
     <details class="fold" id="mmem"><summary data-t="mpm"></summary><ul id="mmeml" class="mml"></ul></details>
     <p class="hsnote" data-t="mpn"></p>
@@ -355,32 +351,40 @@ function route(user){
   // after the reader changes section, move keyboard and screen-reader focus to what they asked for
   if(user===true){const f=el&&to.startsWith("ev-")?el:el?el.querySelector("h2,summary"):document.getElementById(tab==="home"?"hh":"vh");if(f){if(f.tabIndex<0&&!f.hasAttribute("tabindex"))f.tabIndex=-1;f.focus({preventScroll:true})}}};
   if(!D||tabReady())land();else{const tb=tab,l=lang,done=()=>{if(tab===tb&&lang===l){render();land()}};loadTab().then(done,done)}}
-// risk map: rows are how a risk reaches markets, columns are where. Cells come from the cards' own category and markets; cells without a card show what was read (coverage/g20.json).
-let mapSel=null;const MP={};
+// risk map: a world map split into seven regions (aids/map_regions.json). Tapping a region lists the cards that reach it,
+// still open or resolved; cards that reach more than one region are also gathered under "several regions".
+// Counts are of cards, not a score. Regions without a card show what was read there (coverage/g20.json).
+let mapSel="ALL";const MP={},MREG=["US","EU","CN","JP","AP","AM","XX"];
 const loadMap=()=>MP[lang]?Promise.resolve(MP[lang]):get("tabs/map."+lang+".json").then(x=>MP[lang]=x);
 function rMap(){const t=T[lang],M=D.aids.map,sec=document.getElementById("mapsec");sec.hidden=!M;if(!M)return;
-  const COLS=["US","EU","CN","JP","AP","AM","XX"],ROWS=["monetary policy","fiscal policy","trade policy","credit","geopolitical","macro","company"];
-  const col=m=>COLS.includes(m)?m:(M.g[m]||"XX"),row=c=>c==="sector"?"company":c,cell={},live=D.events.filter(e=>e.status!=="resolved"&&e.category);
-  live.forEach(e=>{const f=(e.forecasts||[]).slice(-1)[0],pw=f?f.p_worsened:0,s=new Set();e.markets.forEach(m=>{const k=row(e.category)+"|"+col(m);if(s.has(k))return;s.add(k);(cell[k]=cell[k]||[]).push({e,pw,f})})});
-  const g=document.getElementById("mgrid"),L=document.getElementById("mlist");g.replaceChildren();g.setAttribute("aria-label",t.mpg);
-  const SYM={calm:"○",watch:"△",unread:"?",rule:"–"};let nC=0,nS=0,nR=0;
-  const show=k=>{mapSel=k;g.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k?"true":"false"));const [rk,ck]=k.split("|");
-    L.replaceChildren($("h3",null,t.mpc[ck]+" · "+t.mpr[rk]));
-    (cell[k]||[]).slice().sort((a,b)=>b.pw-a.pw).forEach(c=>{const ko=lang==="ko"&&D.ko&&D.ko[c.e.id],it=$("div","mit"),a=$("a","mt",ko?ko.title:c.e.title);a.href="#ev-"+c.e.id;it.append(a,$("div","mp",c.f?Math.round(c.pw*100)+"%":""));if(c.f)it.append($("div","md",t.mpd(fmt(c.f.deadline),c.e.markets.length)));L.append(it)});
-    if(!M.k[k])return;const w=$("p","mhint",t.mpl);L.append(w);const l=lang;
-    loadMap().then(x=>{if(mapSel!==k||lang!==l)return;w.remove();x.notes.filter(n=>n.c+"|"+n.g===k).forEach(n=>{const it=$("div","mit"),d=$("div","md",n.t+" "),a=$("a",null,t.mps);a.href=n.u;a.rel="noopener";d.append(a);it.append($("div","mk",SYM[n.k]+" "+(n.n?n.n+" · ":"")+t.mpk[n.k]),d);L.append(it)})},()=>{if(mapSel===k)w.textContent=t.ldf})};
-  g.append($("div","mh"));COLS.forEach(c=>{const h=$("div","mh",t.mph2[c]);h.setAttribute("aria-hidden","true");g.append(h)});
-  ROWS.forEach(rk=>{{const r=$("div","mr",t.mpr[rk]);r.setAttribute("aria-hidden","true");g.append(r)}COLS.forEach(ck=>{const k=rk+"|"+ck,cs=cell[k],kd=M.k[k];
-    if(!cs&&!kd){const d=$("div","mc none","·");d.setAttribute("role","img");d.setAttribute("aria-label",t.mpc[ck]+" "+t.mpr[rk]+": "+t.mpe);g.append(d);return}
-    const b=$("button","mc");b.type="button";b.dataset.k=k;b.setAttribute("aria-pressed","false");b.addEventListener("click",()=>show(k));
-    if(cs){nC++;const pw=Math.max(...cs.map(c=>c.pw));b.classList.add(pw>=.4?"hi":pw>=.15?"mid":"lo");b.textContent=cs.length;b.setAttribute("aria-label",t.mpa(t.mpc[ck],t.mpr[rk],cs.length,Math.round(pw*100)))}
-    else{kd==="rule"?nR++:nS++;b.classList.add("seen");b.textContent=SYM[kd];b.setAttribute("aria-label",t.mpc[ck]+" "+t.mpr[rk]+": "+t.mpk[kd])}
-    g.append(b)})});
-  document.getElementById("mpsum").textContent=t.mpsum(live.length,live.filter(e=>e.markets.includes("US")).length,nC,nS,nR,M.checked?fmt(M.checked):"");
-  const key=document.getElementById("mkey");key.replaceChildren();[["#b23a2c",t.mpx[0]],["#7a5a0c",t.mpx[1]],["#3a3420",t.mpx[2]]].forEach(([c,x])=>{const sp=$("span"),i=$("i");i.style.background=c;sp.append(i,x);key.append(sp)});
-  key.append($("span","full",t.mpx[3]));["calm","watch","rule"].forEach(k=>{const sp=$("span");sp.append($("b",null,SYM[k]),t.mpk[k]);key.append(sp)});
-  if(mapSel&&(cell[mapSel]||M.k[mapSel]))show(mapSel);else{mapSel=null;L.replaceChildren($("p","mhint",t.mpt))}
-  const mm=document.getElementById("mmem"),ul=document.getElementById("mmeml"),fill=()=>{if(!mm.open)return;const l=lang;loadMap().then(x=>{if(lang!==l)return;ul.replaceChildren();x.members.forEach(m=>{const n=live.filter(e=>e.markets.includes(m.m)).length,li=$("li");li.append($("span",null,m.n),$("span","mo",n?t.mpo(n):m.o==="not_covered"?t.mpu:t.mpv),$("span","mrd",m.r));ul.append(li)})},()=>{ul.replaceChildren($("li",null,t.ldf))})};
+  const reg=m=>MREG.includes(m)?m:(M.g[m]||"XX"),route=c=>c==="sector"?"company":c,regs=e=>[...new Set(e.markets.map(reg))].sort((a,b)=>MREG.indexOf(a)-MREG.indexOf(b));
+  const all=D.events.filter(e=>e.category).map(e=>({e,r:regs(e),f:(e.forecasts||[]).slice(-1)[0]})),live=all.filter(x=>x.e.status!=="resolved"),gone=all.filter(x=>x.e.status==="resolved");
+  const multi=x=>x.r.length>1,at=(k,a)=>k==="ALL"?a.filter(multi):a.filter(x=>x.r.includes(k)),pw=x=>x.f?x.f.p_worsened:0;
+  const cov=k=>Object.keys(M.k).filter(c=>c.endsWith("|"+k)).length,title=e=>{const ko=lang==="ko"&&D.ko&&D.ko[e.id];return ko?ko.title:e.title};
+  const B=document.getElementById("mreg"),L=document.getElementById("mlist"),W=document.getElementById("wmap");B.setAttribute("aria-label",t.mph);
+  const row=x=>{const e=x.e,it=$("div","mit"),a=$("a","mt",title(e));a.href="#ev-"+e.id;it.append(a,$("div","mp",x.f&&e.status!=="resolved"?Math.round(pw(x)*100)+"%":""));
+    const n=e.nres||[0,0],m1=[...(e.status==="open"?[]:[t.status[e.status]||e.status]),t.mpr[route(e.category)]];if(multi(x))m1.push(t.mpat+x.r.map(r=>t.mph2[r]).join(", "));
+    it.append($("div","md",m1.join(" · ")),$("div","md",e.status==="resolved"?fmt(e.last_date):t.rowm(n[0],n[1])+(x.f?" · "+t.mpd(fmt(x.f.deadline)):"")));return it};
+  const group=(h,xs)=>{L.append($("h4","lbl mgh",h));if(!xs.length)L.append($("p","md",t.mpnone));xs.slice().sort((a,b)=>pw(b)-pw(a)).forEach(x=>L.append(row(x)))};
+  const show=k=>{mapSel=k;B.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===k)));
+    W.querySelectorAll("path").forEach(p=>p.classList.toggle("on",p.dataset.k===k));
+    W.querySelectorAll(".wb").forEach(b=>b.classList.toggle("on",b.dataset.k===k));
+    const lv=at(k,live),gn=at(k,gone);L.replaceChildren($("h3",null,k==="ALL"?t.mpallh:t.mph3(t.mpc[k],lv.length)));
+    if(k==="ALL")group(t.mpg0(lv.length),lv);else{const one=lv.filter(x=>!multi(x)),sh=lv.filter(multi);if(one.length||!sh.length)group(t.mpg1(one.length),one);if(sh.length)group(t.mpg2(sh.length),sh)}
+    group(t.mpg3(gn.length),gn);
+    const nk=k==="ALL"?0:cov(k);if(!nk)return;const d=$("details","fold mcov"),s=$("summary",null,t.mpcov(nk)),box=$("div");d.append(s,box);L.append(d);const l=lang;
+    d.addEventListener("toggle",()=>{if(!d.open||box.childNodes.length)return;box.append($("p","mhint",t.mpl));loadMap().then(x=>{if(mapSel!==k||lang!==l)return;box.replaceChildren();
+      const SYM={calm:"○",watch:"△",unread:"?",rule:"–"};x.notes.filter(n=>n.g===k).sort((a,b)=>Object.keys(t.mpr).indexOf(a.c)-Object.keys(t.mpr).indexOf(b.c)).forEach(n=>{const it=$("div","mit"),dd=$("div","md",n.t+" "),a=$("a",null,t.mps);a.href=n.u;a.rel="noopener";dd.append(a);it.append($("div","mk",SYM[n.k]+" "+t.mpr[route(n.c)]+(n.n?" · "+n.n:"")+" · "+t.mpk[n.k]),dd);box.append(it)})},()=>{if(mapSel===k)box.replaceChildren($("p","mhint",t.ldf))})})};
+  B.replaceChildren();["ALL",...MREG].forEach(k=>{const n=at(k,live).length,b=$("button",k==="ALL"?"all":"");b.type="button";b.dataset.k=k;b.append($("span",null,k==="ALL"?t.mpall:t.mph2[k]),$("b",null,String(n)));
+    b.setAttribute("aria-label",k==="ALL"?t.mpbs(n):t.mpba(t.mpc[k],n,live.filter(x=>x.r.length===1&&x.r[0]===k).length));b.addEventListener("click",()=>show(k));B.append(b)});
+  document.getElementById("mpsum").textContent=t.mpsum(live.length,gone.length);
+  // the outline is fetched only on the Risks tab; until it arrives (or if it fails) the region buttons work on their own
+  const draw=w=>{if(W.dataset.l===lang+mapSel&&W.querySelector("svg"))return;W.replaceChildren();const NS="http://www.w3.org/2000/svg",svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox","0 0 "+w.w+" "+w.h);svg.setAttribute("aria-hidden","true");
+    Object.entries(w.paths).forEach(([k,d])=>{const p=document.createElementNS(NS,"path");p.setAttribute("d",d);p.dataset.k=k;p.addEventListener("click",()=>show(k));svg.append(p)});W.append(svg);
+    MREG.forEach(k=>{const n=at(k,live).length,pn=w.pins[k];if(!pn)return;const b=$("span","wb",String(n));b.dataset.k=k;b.setAttribute("aria-hidden","true");b.style.left=pn[0]+"%";b.style.top=pn[1]+"%";W.append(b)});W.dataset.l=lang+mapSel};
+  if(tab==="risks")get("tabs/world.json").then(w=>{draw(w);show(mapSel)},()=>{W.hidden=true});
+  show(MREG.includes(mapSel)||mapSel==="ALL"?mapSel:"ALL");
+  const mm=document.getElementById("mmem"),ul=document.getElementById("mmeml"),fill=()=>{if(!mm.open)return;const l=lang;loadMap().then(x=>{if(lang!==l)return;ul.replaceChildren();x.members.forEach(m=>{const n=live.filter(y=>y.e.markets.includes(m.m)).length,li=$("li");li.append($("span",null,m.n),$("span","mo",n?t.mpo(n):m.o==="not_covered"?t.mpu:t.mpv),$("span","mrd",m.r));ul.append(li)})},()=>{ul.replaceChildren($("li",null,t.ldf))})};
   mm.ontoggle=fill;fill()}
 function head(){const t=T[lang];document.getElementById("vh").textContent=t.nav[tab];document.title=tab==="home"?"AFMX: "+t.h1.replace(/\.$/,""):t.nav[tab]+" · AFMX"}
 function mine(){let v="";try{v=localStorage.getItem("sectors")||""}catch(e){v=window._sc||""}return v?v.split(","):[]}

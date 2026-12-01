@@ -304,9 +304,10 @@ aids["scorecard"] = json.loads(sc_path.read_text()) if sc_path.exists() else Non
 # risk map (coverage/g20.json): which region and route each open card sits in, and what was read where there is no card.
 # The grid's marks go in data.json; the notes and the member list are fetched when a cell is opened (tabs/map.<lang>.json).
 MAP_COLS = ("US", "EU", "CN", "JP", "AP", "AM", "XX")
-MAP_GROUP = {"GB": "EU", "FR": "EU", "DE": "EU", "IT": "EU", "CH": "EU", "KR": "AP", "IN": "AP", "ID": "AP", "AU": "AP", "TW": "AP", "SG": "AP",
-             "MY": "AP", "KH": "AP", "TH": "AP", "VN": "AP", "BD": "AP", "CA": "AM", "MX": "AM", "BR": "AM", "AR": "AM"}
-_map_col = lambda m: m if m in MAP_COLS else MAP_GROUP.get(m, "XX")
+# aids/map_regions.json says which region each market code belongs to; scripts/world_map.js draws the map from the same file
+_regions = json.loads((ROOT / "aids" / "map_regions.json").read_text(encoding="utf-8"))
+_REG = {m: g for g, ms in _regions.items() if g in MAP_COLS for m in ms if m != g}
+_map_col = lambda m: m if m in MAP_COLS else _REG.get(m, "XX")
 _cp, _cov = ROOT / "coverage" / "g20.json", None
 if _cp.exists():
     _cov = json.loads(_cp.read_text(encoding="utf-8"))
@@ -317,7 +318,9 @@ if _cp.exists():
     for _x in _cov.get("rules", []):
         for _g in _x["regions"]:
             _mk.setdefault(_x["category"] + "|" + _g, "rule")
-    aids["map"] = {"g": MAP_GROUP, "k": _mk, "checked": _cov.get("checked_on")}
+    # only the codes that cards or the G20 reading use go to the page, so the first download stays small
+    _used = {m for e in data["events"] for m in e["markets"]} | {m["member"] for m in _cov["members"]}
+    aids["map"] = {"g": {m: _map_col(m) for m in sorted(_used) if m not in MAP_COLS}, "k": _mk, "checked": _cov.get("checked_on")}
 
 # residual risk index (residual/preregistration.json): a sum of AFMX's own judgment, shown with its limits
 _rp = ROOT / "residual" / "index.json"
@@ -413,6 +416,9 @@ def split(data):
                 "notes": [{"c": x["category"], "g": _map_col(x["market"]), "k": x["kind"], "n": nm.get(x["market"], ""), "t": x[lang], "u": x["url"]} for x in _cov["cells"]]
                          + [{"c": x["category"], "g": g, "k": "rule", "n": "", "t": x[lang], "u": x["url"]} for x in _cov.get("rules", []) for g in x["regions"]],
                 "members": [{"m": m["member"], "n": m["name"][lang], "o": m["outcome"], "r": m["read"][lang]} for m in _cov["members"]]}
+    _wp = ROOT / "aids" / "world_map.json"
+    if _wp.exists():  # the world outline for the risk map (scripts/world_map.js), one file for both languages
+        files["tabs/world.json"] = json.loads(_wp.read_text(encoding="utf-8"))
     aids.pop("glossary", None); aids.pop("history", None)
     files["ko.json"] = {c: {k: v[k] for k in KO_SUMMARY if k in v} for c, v in ko.items()}
     core = {k: v for k, v in data.items() if k not in ("ko", "hindsight", "events", "aids")} | {"events": events, "aids": aids}

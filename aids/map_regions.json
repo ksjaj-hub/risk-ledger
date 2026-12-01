@@ -1,0 +1,10 @@
+{
+  "note": "Which world-map region each market code (ISO 3166 alpha-2) belongs to. Used by scripts/build_site.py to place cards on the risk map and by scripts/world_map.js to draw the map, so the two always agree. Markets not listed fall in XX (other). 'none' is land drawn without a region. Editorial grouping for navigation, not a statement about any country.",
+  "US": ["US", "PR"],
+  "EU": ["GB", "IE", "FR", "DE", "IT", "ES", "PT", "NL", "BE", "LU", "CH", "AT", "DK", "SE", "NO", "FI", "IS", "PL", "CZ", "SK", "HU", "SI", "HR", "BA", "RS", "ME", "MK", "AL", "XK", "GR", "BG", "RO", "MD", "UA", "BY", "LT", "LV", "EE", "CY"],
+  "CN": ["CN", "HK", "MO"],
+  "JP": ["JP"],
+  "AP": ["KR", "KP", "TW", "MN", "IN", "PK", "BD", "LK", "NP", "BT", "MM", "TH", "KH", "LA", "VN", "MY", "SG", "BN", "ID", "TL", "PH", "AU", "NZ", "PG", "SB", "VU", "NC", "FJ"],
+  "AM": ["CA", "MX", "GT", "BZ", "SV", "HN", "NI", "CR", "PA", "CU", "JM", "HT", "DO", "BS", "TT", "CO", "VE", "GY", "SR", "EC", "PE", "BO", "BR", "PY", "UY", "AR", "CL", "FK"],
+  "none": ["GL", "AQ", "TF"]
+}
