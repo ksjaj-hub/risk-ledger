@@ -1,0 +1,23 @@
+name: card check age
+# Event cards are checked by hand (a Claude session) twice each weekday. A check that finds nothing
+# writes only its date in checks/cards.json, so this can tell a quiet check from a missed one.
+# Fails when an open card has not been checked for more than max_days, or the home page's main
+# theme pick has not been reviewed for more than theme_max_days. A failed scheduled run emails the
+# repository owner. The page shows the same warning on its own; nothing here writes to the repository.
+on:
+  schedule:
+    - cron: "17 6 * * *"   # 15:17 in Korea, every day, after the 12:00 weekday check
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/card_age.py --selftest
+      - name: Every open card was checked within the limit
+        run: python scripts/card_age.py --check
