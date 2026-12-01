@@ -247,6 +247,8 @@ def _past():
 aids["past"] = _past()
 # official release dates read from the agencies' calendars (calendar/official.json) join the hand-written ones
 _oc = ROOT / "calendar" / "official.json"
+# the page needs only these fields; decides and source are for scripts/theme_rule.py
+aids["dates"] = [{k: d[k] for k in ("event", "date", "en", "ko")} for d in aids.get("dates", [])]
 if _oc.exists():
     _seen = {(d["event"], d["date"]) for d in aids.get("dates", [])}
     aids["dates"] = aids.get("dates", []) + [{k: d[k] for k in ("event", "date", "en", "ko")} for d in json.loads(_oc.read_text())["items"]

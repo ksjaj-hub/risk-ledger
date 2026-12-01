@@ -274,6 +274,13 @@ def selftest():
     # the real files load and give an answer
     row = today_row(ROOT, dt.datetime.now(dt.timezone.utc).date())
     assert row["label"] in ("main", "decision_ahead", "none")
+    # every decides list on a real date names an existing condition of an existing card, with an official link
+    cards_by_id = {c["id"]: c for c in load(ROOT)[0]}
+    for x in load(ROOT)[1] + load(ROOT)[2]:
+        if x.get("decides"):
+            n = len(cards_by_id[x["event"]]["numeric_criteria"]["items"])
+            assert all(isinstance(i, int) and 0 <= i < n for i in x["decides"]), x
+            assert str(x.get("source") or "").startswith("https://"), x
     pre = json.loads((ROOT / "theme" / "preregistration1.json").read_text())
     assert pre["rule"]["window_days"] == WINDOW and pre["rule"]["by"] == BY
     print("theme rule selftest passed")

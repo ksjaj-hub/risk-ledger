@@ -1134,6 +1134,96 @@
 "ko": "남아공 중앙은행 금리 결정"
 },
 {
+"event": "2026-australia-rba-rate-rise-housing",
+"date": "2026-12-08",
+"en": "Reserve Bank of Australia rate decision",
+"ko": "호주 중앙은행 금리 결정"
+},
+{
+"event": "2026-brazil-copom-inflation-pause",
+"date": "2026-12-09",
+"en": "Brazil: Copom rate decision",
+"ko": "브라질 중앙은행 금리 결정"
+},
+{
+"event": "2026-turkiye-reserves-fund-stress",
+"date": "2026-12-10",
+"en": "Central Bank of Türkiye rate decision",
+"ko": "튀르키예 중앙은행 금리 결정"
+},
+{
+"event": "2026-china-domestic-demand-property",
+"date": "2026-12-15",
+"en": "China: November retail sales and property investment",
+"ko": "중국 11월 소매판매·부동산 투자 발표"
+},
+{
+"event": "2026-indonesia-rupiah-bi-rate",
+"date": "2026-12-16",
+"en": "Bank Indonesia rate decision",
+"ko": "인도네시아 중앙은행 금리 결정"
+},
+{
+"event": "2026-eurozone-inflation-ecb",
+"date": "2026-12-17",
+"en": "Euro area inflation for November, final (Eurostat)",
+"ko": "유로 지역 11월 물가 확정치 (Eurostat)"
+},
+{
+"event": "2026-eurozone-inflation-ecb",
+"date": "2026-12-17",
+"en": "ECB rate decision",
+"ko": "유럽중앙은행 금리 결정"
+},
+{
+"event": "2026-japan-boj-tightening-yen",
+"date": "2026-12-18",
+"en": "Bank of Japan rate decision",
+"ko": "일본은행 금리 결정"
+},
+{
+"event": "2026-eurozone-inflation-ecb",
+"date": "2027-01-06",
+"en": "Euro area inflation for December, flash (Eurostat)",
+"ko": "유로 지역 12월 물가 속보치 (Eurostat)"
+},
+{
+"event": "2026-eurozone-inflation-ecb",
+"date": "2027-01-19",
+"en": "Euro area inflation for December, final (Eurostat)",
+"ko": "유로 지역 12월 물가 확정치 (Eurostat)"
+},
+{
+"event": "2026-uk-inflation-bank-rate",
+"date": "2027-01-20",
+"en": "UK inflation for December",
+"ko": "영국 12월 물가 발표"
+},
+{
+"event": "2026-turkiye-reserves-fund-stress",
+"date": "2027-01-21",
+"en": "Central Bank of Türkiye rate decision",
+"ko": "튀르키예 중앙은행 금리 결정"
+},
+{
+"event": "2026-japan-boj-tightening-yen",
+"date": "2027-01-22",
+"en": "Bank of Japan rate decision",
+"ko": "일본은행 금리 결정"
+},
+{
+"event": "2026-brazil-copom-inflation-pause",
+"date": "2027-01-27",
+"en": "Brazil: Copom rate decision",
+"ko": "브라질 중앙은행 금리 결정"
+},
+{
+"event": "2026-canada-boc-rate-rise",
+"date": "2027-01-27",
+"en": "Bank of Canada rate announcement",
+"ko": "캐나다 중앙은행 금리 발표"
+},
+{
 "event": "2026-fed-rate-hikes",
 "date": "2026-12-04",
 "en": "US jobs report (BLS)",
