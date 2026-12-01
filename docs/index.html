@@ -519,8 +519,10 @@ function render(){
   // coming up
   const up=document.getElementById("upcoming");up.replaceChildren();
   const today=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));
-  const dates=(A.dates||[]).map(x=>({...x,n:Math.round((new Date(x.date+"T00:00:00Z")-today)/day)})).filter(x=>x.n>=0&&D.events.some(e=>e.id===x.event&&e.status!=="resolved")).sort((x,y)=>x.n-y.n).slice(0,2);
-  dates.forEach(x=>{const a=$("a","cd");a.href="#ev-"+x.event;const b=$("b",null,x.n?String(x.n):t.today);if(x.n)b.append($("small",null,t.days));const w=$("div");w.append($("div","t",x[lang]||x.en),$("div","w",fmt(x.date)));a.append(b,w);
+  // the home is US first: inside the next 7 days (today and 6 more), dates of cards that reach the US market come first, then the nearest
+  const evm=id=>D.events.find(e=>e.id===id&&e.status!=="resolved"),usd=x=>x.n<7&&(x.e.markets||[]).includes("US")?0:1;
+  const dates=(A.dates||[]).map(x=>({...x,n:Math.round((new Date(x.date+"T00:00:00Z")-today)/day),e:evm(x.event)})).filter(x=>x.n>=0&&x.e).sort((x,y)=>(usd(x)-usd(y))||(x.n-y.n)).slice(0,2).sort((x,y)=>x.n-y.n);
+  dates.forEach(x=>{const a=$("a","cd");a.href="#ev-"+x.event;const b=$("b",null,x.n?String(x.n):t.today);if(x.n)b.append($("small",null,t.days(x.n)));const w=$("div");w.append($("div","t",x[lang]||x.en),$("div","w",fmt(x.date)));a.append(b,w);
     up.append(a)});
   if(!dates.length)up.append($("div","none",t.nodate));
   // events
