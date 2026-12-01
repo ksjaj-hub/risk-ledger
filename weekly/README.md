@@ -18,13 +18,15 @@ The layout is fixed, in this order:
 
 1. **One line at the top**: state, score, since when (from the latest record and `state_durations`).
    From No. 3 on (rule v4, `rules/v4.md`), the number is the OFR rank, not an AFMX score, and the line under it says so:
-   "OFR rank: financial stress higher than on 51% of days since 2000". Three states: Calm, Watch, Elevated.
+   "OFR rank: financial stress higher than on 51% of days since 2000 (data of November 26, 2026)", with the OFR data date,
+   on the page and in the email. Three states: Calm, Watch, Elevated.
 2. **What the score has meant**: the four outcome groups for the current ten-point band (`score_bands` in `docs/data.json`).
    Past counts only. The "not a forecast" line appears once, here.
    From No. 3 on this is **What Watch days have meant** (the current state): the share of days in that state followed by a fall
    of more than 10% within three months, beside the share for any day, since 2004 and since 2020. These are the numbers on
-   the home page (`state_ranges`), rounded the same way. When the state's share is no higher than any day's, `score_note`
-   says so in plain words. Inside "Read more": the OFR reading and its data date.
+   the home page (`state_ranges`), rounded the same way. When the state's share is no higher than any day's, the builder adds
+   "That is no more than on an average day, so this state is not a warning by itself." on the page and in the email.
+   Inside "Read more": the OFR reading and its data date.
 3. **Event cards**: counts of open, worse, eased, resolved. Then good news that left the risk in place, and new facts of the week.
    From No. 2 on, this section also carries the cards' new fields:
    - `snapshot.checks`: how many resolution measures are met and on how many cards prices show the risk. Print it with
@@ -38,8 +40,10 @@ The layout is fixed, in this order:
 6. **What this is and is not.**
 
 For a rule v4 issue, start `snapshot` with the output of `python3 scripts/build_weekly.py --snapshot` (state, rank, OFR data
-date, since, typical spell, past shares), then add `cards`, `sectors` and `checks` as before. Write `score_p`, `score_note`
-and `score_more` about the state, not a score band. `python3 scripts/build_weekly.py --selftest` (run by `guard.yml`)
+date, since, typical spell, past shares), then add `cards`, `sectors` and `checks` as before. Run `--snapshot` again on the
+morning of publication and paste it over the draft's numbers: the rank moves daily and 51 sits on the Calm/Watch line.
+Write `score_p`, `score_note` and `score_more` about the state, not a score band: the build stops if they still carry
+rule v3 words (cells, out of 100, "the score has been between", 칸, 100점, 점수가). `python3 scripts/build_weekly.py --selftest` (run by `guard.yml`)
 checks that No. 1 and No. 2 still rebuild byte for byte and that a v4 note carries the home page's numbers.
 
 Rules of writing:
