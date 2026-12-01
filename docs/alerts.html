@@ -76,7 +76,7 @@ form.done #st{font-size:19px;font-weight:600}
 
 <h2><span lang="en">What is planned</span><span lang="ko">계획하고 있는 것</span></h2>
 <ul>
-<li><span lang="en">A risk map for up to 30 stocks you follow, and a quiet alert: sent only on a change. In a month with no change, one note saying so.</span><span lang="ko">관심 종목 30개까지의 리스크 지도와 조용한 알림. 바뀔 때만 보내고, 바뀐 것이 없는 달에는 그렇다고 한 통만 보냅니다.</span></li>
+<li><span lang="en">A risk map for up to 30 stocks you follow (this waitlist asks for up to 10, only to count demand), and a quiet alert: sent only on a change. In a month with no change, one note saying so.</span><span lang="ko">관심 종목 30개까지의 리스크 지도와 조용한 알림(대기 명단에서는 수요를 세려고 10개까지만 받습니다). 바뀔 때만 보내고, 바뀐 것이 없는 달에는 그렇다고 한 통만 보냅니다.</span></li>
 <li><span lang="en">A short briefing before a dated event, such as a budget deadline or a central bank meeting, that bears on what you picked.</span><span lang="ko">예산 시한이나 중앙은행 회의처럼 날짜가 정해진 사건이 내가 고른 것과 관련되면, 그 전에 짧은 브리핑을 보냅니다.</span></li>
 <li><span lang="en">A same-day note when good news arrives but the conditions for a risk to be resolved are still unmet.</span><span lang="ko">호재가 나왔지만 리스크의 해소 조건이 아직 채워지지 않았을 때, 그날 알려 드립니다.</span></li>
 <li><span lang="en">Every judgment goes on the public record first. An alert only filters that record for you. It is not investment advice and never says to buy or sell.</span><span lang="ko">모든 판정은 공개 기록에 먼저 올립니다. 알림은 그 기록에서 내 것만 걸러 보내는 것입니다. 투자 자문이 아니며, 사거나 팔라는 말은 하지 않습니다.</span></li>
@@ -155,9 +155,11 @@ f.addEventListener("submit",ev=>{
 // Only cards with none of their resolution measures met, so "still needed" is true of every condition listed.
 // Which card: one tied directly to a ticked sector (newest check first); with no sector ticked, or no card for it,
 // the first of the home page's "risks to look at first". Nothing here is sent anywhere.
-const SM={en:{subj:t=>`[Sample] ${t}: good news, but the risk is still open`,from:"From AFMX",why:l=>`Why you get it: tied directly to ${l}, which you picked.`,whyall:"Why you get it: it bears on the whole market.",whyno:"No open card is tied directly to the sectors you picked, so this sample uses a card from the home page.",whyhome:"Tick a sector below and this sample changes to a card tied to it.",rel:"Good news that does not resolve it",need:"Still needed for it to count as resolved",cnt:(m,n)=>`Counted in numbers: ${m} of ${n} resolution measures met.`,odds:(d,p)=>`AFMX's odds, scored in public: ${p}% that it is resolved by ${d}.`,card:"Read the full card",more:n=>`and ${n} more`,foot:d=>`A sample this page builds from the public record (last checked ${d}). Real emails start when membership opens, on the day good news arrives while conditions are unmet. Not investment advice; it never says to buy or sell.`},
- ko:{subj:t=>`[견본] ${t}: 호재가 나왔지만 리스크는 남아 있습니다`,from:"AFMX가 보내는 메일",why:l=>`받는 이유: 고르신 섹터 '${l}'에 직접 걸린 리스크입니다.`,whyall:"받는 이유: 시장 전체에 걸린 리스크입니다.",whyno:"고르신 섹터에 직접 걸린 열린 카드가 없어, 홈의 카드로 견본을 보여 드립니다.",whyhome:"아래에서 섹터를 고르면 그 섹터에 걸린 카드로 견본이 바뀝니다.",rel:"이것으로는 해소되지 않는 호재",need:"해소로 보려면 아직 필요한 것",cnt:(m,n)=>`숫자로 세면 해소 기준 ${n}개 중 ${m}개 충족.`,odds:(d,p)=>`AFMX가 적고 공개 채점하는 확률: ${d}까지 해소될 확률 ${p}%.`,card:"카드 전체 보기",more:n=>`외 ${n}개`,foot:d=>`공개 기록(마지막 점검 ${d})으로 이 페이지가 만든 견본입니다. 실제 메일은 회원제가 열린 뒤, 해소 조건이 남은 채 호재가 나온 날에 보냅니다. 투자 자문이 아니며 사거나 팔라는 말은 하지 않습니다.`}};
+const SM={en:{subj:t=>`[Sample] ${t}: good news, but the risk is still open`,from:"From AFMX",why:l=>`Why you get it: tied directly to ${l}, which you picked.`,whyall:"Why you get it: it bears on the whole market.",whyno:"No open card is tied directly to the sectors you picked, so this sample uses a card from the home page.",whyhome:"Tick a sector below and this sample changes to a card tied to it.",whycard:"This sample uses the card you came from.",cardsec:" The sectors it is tied to are ticked below, so joining with them covers this card.",cardall:" It bears on the whole market, so it would reach you whatever you pick.",rel:"Good news that does not resolve it",need:"Still needed for it to count as resolved",cnt:(m,n)=>`Counted in numbers: ${m} of ${n} resolution measures met.`,odds:(d,p)=>`AFMX's odds, scored in public: ${p}% that it is resolved by ${d}.`,card:"Read the full card",more:n=>`and ${n} more`,foot:d=>`A sample this page builds from the public record (last checked ${d}). Real emails start when membership opens, on the day good news arrives while conditions are unmet. Not investment advice; it never says to buy or sell.`},
+ ko:{subj:t=>`[견본] ${t}: 호재가 나왔지만 리스크는 남아 있습니다`,from:"AFMX가 보내는 메일",why:l=>`받는 이유: 고르신 섹터 '${l}'에 직접 걸린 리스크입니다.`,whyall:"받는 이유: 시장 전체에 걸린 리스크입니다.",whyno:"고르신 섹터에 직접 걸린 열린 카드가 없어, 홈의 카드로 견본을 보여 드립니다.",whyhome:"아래에서 섹터를 고르면 그 섹터에 걸린 카드로 견본이 바뀝니다.",whycard:"보고 오신 카드로 만든 견본입니다.",cardsec:" 이 카드에 걸린 섹터를 아래에 미리 골라 두었으니, 그대로 등록하면 이 카드가 바뀔 때 받습니다.",cardall:" 시장 전체에 걸린 카드라 무엇을 고르든 받습니다.",rel:"이것으로는 해소되지 않는 호재",need:"해소로 보려면 아직 필요한 것",cnt:(m,n)=>`숫자로 세면 해소 기준 ${n}개 중 ${m}개 충족.`,odds:(d,p)=>`AFMX가 적고 공개 채점하는 확률: ${d}까지 해소될 확률 ${p}%.`,card:"카드 전체 보기",more:n=>`외 ${n}개`,foot:d=>`공개 기록(마지막 점검 ${d})으로 이 페이지가 만든 견본입니다. 실제 메일은 회원제가 열린 뒤, 해소 조건이 남은 채 호재가 나온 날에 보냅니다. 투자 자문이 아니며 사거나 팔라는 말은 하지 않습니다.`}};
 let SD=null,SK={};
+// a card page links here as alerts.html?card=<id>: that card becomes the sample, until a sector is ticked
+const CARD=(new URLSearchParams(location.search).get("card")||"").replace(/[^a-z0-9-]/g,"");
 const sfmt=d=>lang==="ko"?d.replaceAll("-","."):new Date(d+"T00:00:00Z").toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric",timeZone:"UTC"});
 // Card text is written for the record: drop a note addressed to the record keeper, and show dates the way this page does.
 const OPN=[/;\s*record [^;)]*in history/i,/(이며)?,\s*[^,()]*기록에 남김/];
@@ -168,7 +170,8 @@ function sample(){
   const ok=e=>e.status!=="resolved"&&(e.relief_headlines_that_do_not_resolve_it||[]).length&&e.nres&&e.nres[0]===0&&e.nres[1]>0;
   const live=SD.events.filter(ok),ss=[...box.querySelectorAll("input:checked")].map(i=>i.value);
   let e=null,hit=null,note=m.whyhome;
-  if(ss.length){const c=live.filter(x=>((S[x.id]||{}).direct||[]).some(k=>ss.includes(k))).sort((a,b)=>b.last_date.localeCompare(a.last_date)||a.id.localeCompare(b.id));
+  if(CARD&&!box.dataset.touched){const c=live.find(x=>x.id===CARD);if(c){e=c;const S0=S[c.id]||{};note=m.whycard+(S0.market_wide?m.cardall:(S0.direct||[]).length?m.cardsec:"")}}
+  if(!e&&ss.length){const c=live.filter(x=>((S[x.id]||{}).direct||[]).some(k=>ss.includes(k))).sort((a,b)=>b.last_date.localeCompare(a.last_date)||a.id.localeCompare(b.id));
     if(c.length){e=c[0];hit=(S[e.id].direct||[]).find(k=>ss.includes(k));note=""}else note=m.whyno}
   if(!e)e=(A.featured||[]).map(id=>live.find(x=>x.id===id)).find(Boolean)||live[0];
   if(!e){document.getElementById("smp").hidden=true;return}
@@ -186,8 +189,11 @@ function sample(){
   document.getElementById("smpf").textContent=m.foot(sfmt(e.checked||e.last_date));
   document.getElementById("smp").hidden=false}
 Promise.all([fetch("data.json").then(r=>r.ok?r.json():Promise.reject()),fetch("ko.json").then(r=>r.ok?r.json():{}).catch(()=>({}))])
-  .then(([d,k])=>{SD=d;SK=k||{};sample()}).catch(()=>{});
-box.addEventListener("change",sample);
+  .then(([d,k])=>{SD=d;SK=k||{};
+    // coming from a card: tick the sectors it is tied to, so the waitlist entry would cover that card
+    if(CARD){const dir=(((d.aids||{}).sectors||{})[CARD]||{}).direct||[];box.querySelectorAll("input").forEach(i=>{if(dir.includes(i.value))i.checked=true})}
+    sample()}).catch(()=>{});
+box.addEventListener("change",()=>{box.dataset.touched="1";sample()});
 document.querySelectorAll("[data-lang]").forEach(x=>x.addEventListener("click",sample));
 </script>
 </body>
