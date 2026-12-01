@@ -9,7 +9,7 @@
 "risk_state": {
 "en": {
 "term": "Risk state",
-"def": "What the record says about market stress right now, in five steps: Calm, Guarded, Watch, Elevated, Stress. It describes conditions. It is not a forecast and not advice to buy or sell."
+"def": "What the record says about market stress right now. Since rule v4 (December 2026) it has three states, Calm, Watch and Elevated, read from one official index: the OFR Financial Stress Index against its own past since 2000. Records made under rule v3 used five states (Calm, Guarded, Watch, Elevated, Stress) and keep them. It describes conditions. It is not a forecast and not advice to buy or sell."
 }
 },
 "event_card": {
@@ -87,7 +87,7 @@
 "component_steps": {
 "en": {
 "term": "Steps (of a backdrop measure)",
-"def": "Each of the five backdrop measures is shown as 0 to 3 filled steps. Record and rule files call them Low (0), Moderate (1), High (2) and Extreme (3); card conditions call them Quiet, Normal, Strained and Extreme. The AFMX score is the filled steps out of 15, as a number out of 100."
+"def": "Under rule v4 the one measure, the OFR index, is shown as 0 to 2 filled steps: one step when it is above the middle of its own past, two when it is in the top tenth. Under rule v3 each of five measures had 0 to 3 steps (Low, Moderate, High, Extreme in the files; Quiet, Normal, Strained, Extreme in card conditions), and the AFMX score was the filled steps out of 15 as a number out of 100. Card conditions written under v3 keep that meaning."
 }
 },
 "ma200": {

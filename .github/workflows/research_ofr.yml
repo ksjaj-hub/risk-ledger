@@ -1,0 +1,33 @@
+name: v4 OFR check
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["scripts/research_ofr.py", ".github/workflows/research_ofr.yml"]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy openpyxl xlrd
+      - name: Compute
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        # plan: research/ofr/preregistration.json; run once, results land in research/ofr/results.json
+        run: python scripts/research_ofr.py
+      - name: Commit
+        run: |
+          git config user.name "risk-ledger-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add research
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -m "v4 OFR check: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase origin "${{ github.ref_name }}"
+          bash scripts/guard.sh FETCH_HEAD   # the workflow token's push does not start guard.yml, so check here
+          git push origin "HEAD:${{ github.ref_name }}"

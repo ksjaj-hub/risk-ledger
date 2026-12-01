@@ -1,0 +1,55 @@
+{
+  "version": "v4",
+  "effective_from": "the first record written under this file (after it is merged)",
+  "market": "US",
+  "level_labels": [
+    "Low",
+    "Moderate",
+    "High"
+  ],
+  "components": [
+    {
+      "id": "financial_stress",
+      "name": "Financial stress (OFR)",
+      "series": "OFR_FSI",
+      "source": "OFR Financial Stress Index (Office of Financial Research, US Treasury), daily, read from financialresearch.gov",
+      "transform": "past_rank",
+      "transform_meaning": "Rank of the latest value among every value since the first OFR observation (2000-01-03): count below plus half the count equal, over the count, times 100, rounded.",
+      "publish_value": true,
+      "direction": "higher_is_riskier",
+      "thresholds": [50, 90]
+    }
+  ],
+  "score_from": "financial_stress",
+  "score": "the financial_stress rank (0 to 100): where today's OFR index stands against its own past since 2000",
+  "states": [
+    {"name": "Calm", "min_score": 0},
+    {"name": "Watch", "min_score": 50},
+    {"name": "Elevated", "min_score": 90}
+  ],
+  "floors": [],
+  "alert_on": [
+    "state_change"
+  ],
+  "confirmation": {
+    "escalate_after_days": 1,
+    "deescalate_after_days": 5,
+    "meaning": "As in v3: the state moves up on the first day the rule says so, and down only after the rule has said a lower state for 5 trading days in a row, then to the highest state seen in those days.",
+    "starting_point": "v4 does not carry the v3 state over: the scales differ. The first v4 record walks the last 30 OFR dates from no state, with the step above.",
+    "trading_days": "Dates of OFR observations."
+  },
+  "carry_state_from_previous_rule": false,
+  "why": "Four of v3's five inputs (VIX, ICE BofA high-yield spread, Chicago Fed NFCI, S&P 500) are under terms that do not let AFMX republish them or things derived from them (rights/README.md). The OFR index is published by a US government office; works by federal employees carry no copyright. Checked before adoption against v3 on the same days: research/ofr/preregistration.json and results.json.",
+  "changes_from_v3": [
+    "One published official index instead of five inputs. VIX, high-yield spread, yield curve, NFCI and S&P 500 drawdown are no longer read.",
+    "The score is a rank against the index's own past, not a count of level steps. No weight, threshold or window is fitted.",
+    "Three states instead of five: Calm (below the median of its own past), Watch (above the median), Elevated (top tenth). Guarded and Stress are not used.",
+    "No floors. The confirmation step is unchanged."
+  ],
+  "limits": [
+    "OFR publishes with data current from two business days earlier, so the state is two business days late.",
+    "OFR may re-estimate past values; the rank uses the file as it is on the day.",
+    "It reads stress that is already in markets, like the VIX. It is not a forecast.",
+    "OFR does not endorse AFMX and says its index should not be relied upon for financial decisions."
+  ]
+}

@@ -644,11 +644,11 @@
   "risk_state": {
    "en": {
     "term": "Risk state",
-    "def": "What the record says about market stress right now, in five steps: Calm, Guarded, Watch, Elevated, Stress. It describes conditions. It is not a forecast and not advice to buy or sell."
+    "def": "What the record says about market stress right now. Since rule v4 (December 2026) it has three states, Calm, Watch and Elevated, read from one official index: the OFR Financial Stress Index against its own past since 2000. Records made under rule v3 used five states (Calm, Guarded, Watch, Elevated, Stress) and keep them. It describes conditions. It is not a forecast and not advice to buy or sell."
    },
    "ko": {
     "term": "리스크 상태",
-    "def": "지금 시장의 긴장 정도를 평온, 관심, 주의, 경계, 위기의 다섯 단계로 적은 것입니다. 상황을 설명할 뿐, 전망이나 매매 권유가 아닙니다."
+    "def": "지금 시장의 긴장 정도를 적은 것입니다. 규칙 v4(2026년 12월)부터는 공식 지수 하나, 미국 금융연구청(OFR) 금융 스트레스 지수를 2000년 이후 자기 과거와 비교해 평온, 주의, 경계의 세 단계로 적습니다. 규칙 v3로 만든 기록은 다섯 단계(평온, 관심, 주의, 경계, 위기)를 그대로 갖고 있습니다. 상황을 설명할 뿐, 전망이나 매매 권유가 아닙니다."
    }
   },
   "event_card": {
@@ -774,11 +774,11 @@
   "component_steps": {
    "en": {
     "term": "Steps (of a backdrop measure)",
-    "def": "Each of the five backdrop measures is shown as 0 to 3 filled steps. Record and rule files call them Low (0), Moderate (1), High (2) and Extreme (3); card conditions call them Quiet, Normal, Strained and Extreme. The AFMX score is the filled steps out of 15, as a number out of 100."
+    "def": "Under rule v4 the one measure, the OFR index, is shown as 0 to 2 filled steps: one step when it is above the middle of its own past, two when it is in the top tenth. Under rule v3 each of five measures had 0 to 3 steps (Low, Moderate, High, Extreme in the files; Quiet, Normal, Strained, Extreme in card conditions), and the AFMX score was the filled steps out of 15 as a number out of 100. Card conditions written under v3 keep that meaning."
    },
    "ko": {
     "term": "칸 (시장 배경 지표)",
-    "def": "시장 배경의 다섯 지표는 각각 0칸에서 3칸까지 채워집니다. 기록 파일과 규칙 문서에는 Low(0칸), Moderate(1칸), High(2칸), Extreme(3칸)으로 적혀 있고, 카드 조건에서는 잠잠, 평소, 긴장, 극심이라고 부릅니다. AFMX 점수는 15칸 중 채워진 칸의 비율을 100점 만점으로 바꾼 것입니다."
+    "def": "규칙 v4에서는 지표가 OFR 지수 하나이고 0칸에서 2칸까지 채워집니다. 자기 과거의 가운데보다 위면 1칸, 위쪽 10% 안이면 2칸입니다. 규칙 v3에서는 지표 다섯 개가 각각 0칸에서 3칸(파일에는 Low, Moderate, High, Extreme, 카드 조건에서는 잠잠, 평소, 긴장, 극심)이었고, AFMX 점수는 15칸 중 채워진 칸의 비율을 100점 만점으로 바꾼 것이었습니다. v3 때 쓴 카드 조건은 그 뜻 그대로입니다."
    }
   },
   "ma200": {
