@@ -1,5 +1,5 @@
 {
- "read_at_utc": "2026-12-01T11:02Z",
+ "read_at_utc": "2026-12-01T11:04Z",
  "fsr": [
   {
    "report": "2019-05",
@@ -53,5 +53,46 @@
    "file": "emv/EMV_Data.xlsx",
    "bytes": 437626
   }
+ ],
+ "fsr_list_pages": [
+  "https://www.federalreserve.gov/publications/2019-may-financial-stability-report-accessible.htm",
+  "https://www.federalreserve.gov/publications/2019-may-financial-stability-report-purpose.htm",
+  "https://www.federalreserve.gov/publications/2019-november-financial-stability-report-accessible.htm",
+  "https://www.federalreserve.gov/publications/2019-november-financial-stability-report-purpose.htm",
+  "https://www.federalreserve.gov/publications/2020-may-financial-stability-report-accessible-version.htm",
+  "https://www.federalreserve.gov/publications/2020-may-financial-stability-report-purpose.htm",
+  "https://www.federalreserve.gov/publications/2020-november-financial-stability-report-accessible-version.htm",
+  "https://www.federalreserve.gov/publications/2020-november-financial-stability-report-purpose.htm",
+  "https://www.federalreserve.gov/publications/2021-november-financial-stability-report-accessible-version.htm",
+  "https://www.federalreserve.gov/publications/2021-november-financial-stability-report-purpose.htm",
+  "https://www.federalreserve.gov/publications/2022-may-financial-stability-report-accessible.htm",
+  "https://www.federalreserve.gov/publications/2022-may-financial-stability-report-purpose.htm",
+  "https://www.federalreserve.gov/publications/2022-november-financial-stability-report-accessibility-tables.htm",
+  "https://www.federalreserve.gov/publications/2022-november-financial-stability-report-purpose-and-framework.htm",
+  "https://www.federalreserve.gov/publications/2023-may-financial-stability-report-accessibility-tables.htm",
+  "https://www.federalreserve.gov/publications/2023-may-financial-stability-report-purpose-and-framework.htm",
+  "https://www.federalreserve.gov/publications/2023-october-financial-stability-report-accessibility-tables.htm",
+  "https://www.federalreserve.gov/publications/2023-october-financial-stability-report-purpose-and-framework.htm",
+  "https://www.federalreserve.gov/publications/2025-financial-stability-report-accessibility-tables.htm",
+  "https://www.federalreserve.gov/publications/April-2024-financial-stability-report-accessibility-tables.htm",
+  "https://www.federalreserve.gov/publications/April-2024-financial-stability-report-purpose-and-framework.htm",
+  "https://www.federalreserve.gov/publications/files/financial-stability-report-201905.pdf",
+  "https://www.federalreserve.gov/publications/files/financial-stability-report-20191115.pdf",
+  "https://www.federalreserve.gov/publications/files/financial-stability-report-20200515.pdf",
+  "https://www.federalreserve.gov/publications/files/financial-stability-report-20201109.pdf",
+  "https://www.federalreserve.gov/publications/files/financial-stability-report-20210506.pdf",
+  "https://www.federalreserve.gov/publications/files/financial-stability-report-20211108.pdf",
+  "https://www.federalreserve.gov/publications/files/financial-stability-report-20220509.pdf",
+  "https://www.federalreserve.gov/publications/files/financial-stability-report-20221104.pdf",
+  "https://www.federalreserve.gov/publications/files/financial-stability-report-20230508.pdf",
+  "https://www.federalreserve.gov/publications/files/financial-stability-report-20231020.pdf",
+  "https://www.federalreserve.gov/publications/files/financial-stability-report-20240419.pdf",
+  "https://www.federalreserve.gov/publications/files/financial-stability-report-20241122.pdf",
+  "https://www.federalreserve.gov/publications/files/financial-stability-report-20250425.pdf",
+  "https://www.federalreserve.gov/publications/files/financial-stability-report-20251107.pdf",
+  "https://www.federalreserve.gov/publications/november-2024-financial-stability-report-accessibility-tables.htm",
+  "https://www.federalreserve.gov/publications/november-2024-financial-stability-report-purpose-and-framework.htm",
+  "https://www.federalreserve.gov/publications/november-2025-financial-stability-report-accessibility-tables.htm",
+  "https://www.federalreserve.gov/publications/november-2025-financial-stability-report-purpose-and-framework.htm"
  ]
 }
