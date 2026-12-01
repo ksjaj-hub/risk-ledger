@@ -1,0 +1,15 @@
+# Main theme rule (shadow run)
+
+The home page's main theme is still an editorial pick (`aids/reading.json` theme). This folder holds the rule that
+is meant to replace it, and the record of what that rule would have picked. Nothing here is on the home page yet.
+
+- `preregistration1.json`: the rule and the two tests it must pass, fixed on 2026-12-01 before the first run.
+  Append-only (`scripts/guard.sh`).
+- `days.json`: one row per day, appended by `.github/workflows/theme.yml` (`scripts/theme_rule.py --write`).
+  Rows are never changed or removed (`scripts/theme_rule.py --guard`).
+- The rule in one line: a card whose condition changed this week on an official document first; otherwise a card
+  with a deciding official date in the next 7 days ("decision ahead", not Main); otherwise no main theme.
+  The price check only breaks ties.
+- Test 1 rebuilds 2019-2025 from the Federal Reserve's market outreach surveys and judges the picks against the
+  Equity Market Volatility tracker's categories. Test 2 is the shadow run, 2026-12-07 to 2027-01-31.
+  The home page changes only after both pass, by the owner's decision.

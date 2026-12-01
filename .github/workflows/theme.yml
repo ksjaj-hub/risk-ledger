@@ -1,0 +1,33 @@
+name: theme shadow
+# The main theme rule's daily pick (theme/preregistration1.json), appended to theme/days.json. Not on the home page.
+on:
+  schedule:
+    - cron: "53 7 * * *"    # 16:53 in Korea, every day, after the calendar run
+    - cron: "53 10 * * *"   # backup: GitHub skips or delays scheduled runs when busy; a second run the same day writes nothing
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: theme
+jobs:
+  theme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/theme_rule.py --selftest
+      - name: Today's pick
+        run: python scripts/theme_rule.py --write
+      - name: Commit
+        run: |
+          git config user.name "risk-ledger-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add theme
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -m "theme shadow: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase origin "${{ github.ref_name }}"
+          bash scripts/guard.sh FETCH_HEAD   # the workflow token's push does not start guard.yml, so check here
+          git push origin "HEAD:${{ github.ref_name }}"
