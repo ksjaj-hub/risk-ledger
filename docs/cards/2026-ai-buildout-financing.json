@@ -234,7 +234,7 @@
 {
 "en": "Equity volatility, VIX (AFMX record)",
 "ko": "주식 변동성 VIX (AFMX 기록)",
-"as_of": "2026-11-26",
+"as_of": "2026-11-27",
 "steps": 2,
 "shows": true,
 "rule": "ledger_step_2"
@@ -242,7 +242,7 @@
 {
 "en": "S&P 500 fall from its one-year high (AFMX record)",
 "ko": "S&P 500의 1년 고점 대비 하락 (AFMX 기록)",
-"as_of": "2026-11-25",
+"as_of": "2026-11-30",
 "steps": 1,
 "shows": false,
 "rule": "ledger_step_2"

@@ -229,9 +229,9 @@
 "en": "Yuan per dollar",
 "ko": "달러당 위안화",
 "unit": "yuan",
-"value": 6.68,
-"as_of": "2026-11-20",
-"percentile_5y": 12,
+"value": 6.65,
+"as_of": "2026-11-27",
+"percentile_5y": 10,
 "shows": false,
 "rule": "high_in_5y"
 }
