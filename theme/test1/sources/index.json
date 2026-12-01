@@ -1,0 +1,57 @@
+{
+ "read_at_utc": "2026-12-01T11:02Z",
+ "fsr": [
+  {
+   "report": "2019-05",
+   "url": "https://www.federalreserve.gov/publications/2019-may-financial-stability-report-near-term-risks.htm",
+   "file": "fsr-2019-05.txt"
+  },
+  {
+   "report": "2019-11",
+   "url": "https://www.federalreserve.gov/publications/2019-november-financial-stability-report-near-term-risks.htm",
+   "file": "fsr-2019-11.txt"
+  },
+  {
+   "report": "2020-05",
+   "url": "https://www.federalreserve.gov/publications/2020-may-financial-stability-report-near-term-risks.htm",
+   "file": "fsr-2020-05.txt"
+  },
+  {
+   "report": "2020-11",
+   "url": "https://www.federalreserve.gov/publications/2020-november-financial-stability-report-near-term-risks.htm",
+   "file": "fsr-2020-11.txt"
+  },
+  {
+   "report": "2021-11",
+   "url": "https://www.federalreserve.gov/publications/2021-november-financial-stability-report-near-term-risks.htm",
+   "file": "fsr-2021-11.txt"
+  },
+  {
+   "report": "2022-05",
+   "url": "https://www.federalreserve.gov/publications/2022-may-financial-stability-report-near-term-risks.htm",
+   "file": "fsr-2022-05.txt"
+  },
+  {
+   "report": "2022-11",
+   "url": "https://www.federalreserve.gov/publications/2022-november-financial-stability-report-near-term-risks.htm",
+   "file": "fsr-2022-11.txt"
+  },
+  {
+   "report": "2023-05",
+   "url": "https://www.federalreserve.gov/publications/2023-may-financial-stability-report-near-term-risks.htm",
+   "file": "fsr-2023-05.txt"
+  },
+  {
+   "report": "2023-10",
+   "url": "https://www.federalreserve.gov/publications/2023-october-financial-stability-report-near-term-risks.htm",
+   "file": "fsr-2023-10.txt"
+  }
+ ],
+ "emv": [
+  {
+   "url": "https://www.policyuncertainty.com/media/EMV_Data.xlsx",
+   "file": "emv/EMV_Data.xlsx",
+   "bytes": 437626
+  }
+ ]
+}
