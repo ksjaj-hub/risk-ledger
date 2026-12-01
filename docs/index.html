@@ -59,7 +59,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 .wb{position:absolute;transform:translate(-50%,-50%);min-width:26px;height:26px;padding:0 5px;box-sizing:border-box;border-radius:13px;background:var(--panel);border:1px solid var(--line2);color:var(--fg);font:700 14px/24px var(--sans);text-align:center;pointer-events:none}.wb.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .mreg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 0 12px}.mreg button{min-height:52px;border:1px solid var(--line2);background:transparent;color:var(--fg);font:500 13.5px/1.2 var(--sans);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:4px 2px;word-break:keep-all}
 .mreg button b{font-size:17px;font-weight:700}.mreg button.all{border-style:dashed}.mreg button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.mgh{margin:14px 0 6px}#mlist>p.md{color:var(--muted);font-size:13.5px;margin:0 0 6px}.mcov{margin-top:12px}
+.mgh{margin:14px 0 6px}.mcov{margin-top:12px}
 #mlist{border-top:1px solid var(--line);padding:12px 0 2px}#mlist h3{font-size:15px;margin:0 0 10px}#mlist .mhint{color:var(--muted);font-size:13.5px;margin:0 0 10px}
 .mit{display:grid;grid-template-columns:1fr auto;gap:0 12px;border-bottom:1px solid var(--line);padding:0 0 8px;margin-bottom:8px;font-size:14px}
 .mit a.mt{color:var(--fg);min-height:44px;display:flex;align-items:center}.mit .mp{font-weight:700;font-size:17px;text-align:right;align-self:center}
@@ -365,7 +365,7 @@ function rMap(){const t=T[lang],M=D.aids.map,sec=document.getElementById("mapsec
   const row=x=>{const e=x.e,it=$("div","mit"),a=$("a","mt",title(e));a.href="#ev-"+e.id;it.append(a,$("div","mp",x.f&&e.status!=="resolved"?Math.round(pw(x)*100)+"%":""));
     const n=e.nres||[0,0],m1=[...(e.status==="open"?[]:[t.status[e.status]||e.status]),t.mpr[route(e.category)]];if(multi(x))m1.push(t.mpat+x.r.map(r=>t.mph2[r]).join(", "));
     it.append($("div","md",m1.join(" · ")),$("div","md",e.status==="resolved"?fmt(e.last_date):t.rowm(n[0],n[1])+(x.f?" · "+t.mpd(fmt(x.f.deadline)):"")));return it};
-  const group=(h,xs)=>{L.append($("h4","lbl mgh",h));if(!xs.length)L.append($("p","md",t.mpnone));xs.slice().sort((a,b)=>pw(b)-pw(a)).forEach(x=>L.append(row(x)))};
+  const group=(h,xs)=>{L.append($("h4","lbl mgh",h));xs.slice().sort((a,b)=>pw(b)-pw(a)).forEach(x=>L.append(row(x)))};
   const show=k=>{mapSel=k;B.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===k)));
     W.querySelectorAll("path").forEach(p=>p.classList.toggle("on",p.dataset.k===k));
     W.querySelectorAll(".wb").forEach(b=>b.classList.toggle("on",b.dataset.k===k));

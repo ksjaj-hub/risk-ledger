@@ -1,5 +1,5 @@
 {
- "measured_at_utc": "2026-12-01T15:45Z",
+ "measured_at_utc": "2026-12-01T15:54Z",
  "label": "risk map as a world map",
  "viewport": "390x844",
  "tabs": {
@@ -26,8 +26,8 @@
     "title": "AFMX: 뉴스가 지나간 뒤에 남은 것"
    },
    "risks": {
-    "screens": 6.4,
-    "chars": 4409,
+    "screens": 6.3,
+    "chars": 4435,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
@@ -169,7 +169,7 @@
    },
    "risks": {
     "screens": 7.6,
-    "chars": 8408,
+    "chars": 8447,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
