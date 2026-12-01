@@ -646,7 +646,7 @@
    ],
    "kind": "rule",
    "en": "Not looked at, by rule: the selection criteria open a card on a single company only if it is among the ten largest in the S&P 500 and the facts come from SEC filings (door d). No company outside the United States qualifies, so none was read. This is a limit of the criteria, not a finding.",
-   "ko": "선정 기준상 살펴보지 않음: 개별 기업 카드는 S&P 500 상위 10개 기업에 대해서만, 사실이 SEC 공시로 확인될 때 엽니다(기준 라). 미국 밖 기업은 이 기준에 들지 않아 읽지 않았습니다. 기준의 한계이지, 살펴본 결과가 아닙니다.",
+   "ko": "개별 기업 카드는 S&P 500 상위 10개 기업에 대해서만, 사실이 SEC 공시로 확인될 때 엽니다(기준 라). 미국 밖 기업은 이 기준에 들지 않아 읽지 않았습니다. 기준의 한계이지, 살펴본 결과가 아닙니다.",
    "url": "https://github.com/ksjaj-hub/risk-ledger/blob/main/selection/criteria.json"
   }
  ]
