@@ -6,7 +6,8 @@ Only primary sources run by the US government (public domain, 17 U.S.C. 105):
   BLS public data API    https://api.bls.gov/publicAPI/v1/timeseries/data/   (version 1: no key, 25 requests a day)
   FOMC meeting calendar  https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
   FOMC statements        https://www.federalreserve.gov/newsevents/pressreleases/monetaryYYYYMMDDa.htm
-BLS refuses anonymous automated clients, so requests name the project and its public repository.
+BLS refuses automated clients without contact details (403 with a name and repository URL only, checked
+2026-12-01), so requests carry the project's public contact address, the same one its SEC requests use.
 The cloud container that writes the cards cannot reach these hosts; GitHub Actions can (checked 2026-12-01).
 Standard library only.
 """
@@ -16,7 +17,7 @@ import json
 import re
 import urllib.request
 
-UA = "AFMX-risk-ledger/1.0 (+https://github.com/ksjaj-hub/risk-ledger)"
+UA = "AFMX risk ledger AFMX.risk@gmail.com"
 BLS_ICS = "https://www.bls.gov/schedule/news_release/bls.ics"
 BLS_API = "https://api.bls.gov/publicAPI/v1/timeseries/data/"
 FOMC_CAL = "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
@@ -94,5 +95,7 @@ def parse_bls_api(text):
     j = json.loads(text)
     if j.get("status") != "REQUEST_SUCCEEDED":
         raise RuntimeError(f"BLS API: {j.get('status')} {j.get('message')}")
-    return {s["seriesID"]: {f"{d['year']}-{d['period']}": (float(d["value"]), d.get("latest") == "true") for d in s["data"]}
+    # a month BLS could not collect is printed as "-" (October 2025, during the shutdown): left out, never read as zero
+    return {s["seriesID"]: {f"{d['year']}-{d['period']}": (float(d["value"]), d.get("latest") == "true") for d in s["data"]
+                            if re.fullmatch(r"-?\d+(\.\d+)?", d["value"].strip())}
             for s in j["Results"]["series"]}

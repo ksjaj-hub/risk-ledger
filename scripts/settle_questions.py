@@ -130,6 +130,8 @@ def selftest():
     t = ROOT / "tests" / "official"
     series = off.parse_bls_api((t / "bls_api.json").read_text())
     assert series["LNS14000000"]["2026-M10"] == (4.1, True), series["LNS14000000"]
+    gap = off.parse_bls_api('{"status":"REQUEST_SUCCEEDED","Results":{"series":[{"seriesID":"X","data":[{"year":"2025","period":"M10","value":"-"},{"year":"2025","period":"M09","value":"4.4"}]}]}}')
+    assert gap == {"X": {"2025-M09": (4.4, False)}}, gap
     assert off.fomc_decision((t / "stmt_maintain.html").read_text()) == ("maintain", 3.75, 4.0)
     raise_ = "<p>The Committee decided to raise the target range for the federal funds rate to 4 to 4-1/4 percent.</p>"
     assert off.fomc_decision(raise_) == ("raise", 4.0, 4.25)
