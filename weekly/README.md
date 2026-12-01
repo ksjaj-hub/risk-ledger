@@ -25,7 +25,8 @@ The layout is fixed, in this order:
    From No. 3 on this is **What Watch days have meant** (the current state): the share of days in that state followed by a fall
    of more than 10% within three months, beside the share for any day, since 2004 and since 2020. These are the numbers on
    the home page (`state_ranges`), rounded the same way. When the state's share is no higher than any day's, the builder adds
-   "That is no more than on an average day, so this state is not a warning by itself." on the page and in the email.
+   "That is no more than on an average day, so this state is not a warning by itself." on the page and in the email,
+   and, when the since-2020 share is above that period's any-day share, "Since 2020, though, it was a little more often (19% against 16%)."
    Inside "Read more": the OFR reading and its data date.
 3. **Event cards**: counts of open, worse, eased, resolved. Then good news that left the risk in place, and new facts of the week.
    From No. 2 on, this section also carries the cards' new fields:

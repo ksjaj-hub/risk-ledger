@@ -32,6 +32,7 @@ T = {"en": dict(lbl=lambda n, d: f"AFMX Weekly · No. {n} · {d}", of="out of 10
                 h_about="What this is and is not", all_cards="See all 12 cards", cta="Get the next one by email", ko_note="",
                 of4=lambda r, d: f"OFR rank: financial stress higher than on {r}% of days since 2000 (data of {d})",
                 not_warn="That is no more than on an average day, so this state is not a warning by itself.",
+                but_recent=lambda r, a: f"Since 2020, though, it was a little more often ({r}% against {a}%).",
                 h_state=lambda w: f"What {w} days have meant",
                 pf=lambda w, y: f"{w} days since {y}", pf_any=lambda y: f"Any day since {y}",
                 pf_unit="Share of days followed by a fall of more than 10% within three months.",
@@ -51,6 +52,7 @@ T = {"en": dict(lbl=lambda n, d: f"AFMX Weekly · No. {n} · {d}", of="out of 10
                 ko_note="영어 원문을 옮긴 것입니다.",
                 of4=lambda r, d: f"OFR 순위: 금융 스트레스가 2000년 이후 날의 {r}%보다 높음({d} 자료)",
                 not_warn="아무 날보다 많지 않아, 이 상태만으로는 경고가 아닙니다.",
+                but_recent=lambda r, a: f"다만 2020년 이후로는 조금 많았습니다({r}% 대 {a}%).",
                 h_state=lambda w: f"{KO_ED(w)} 날 뒤에 과거에 있었던 일",
                 pf=lambda w, y: f"{y}년 이후 {KO_ED(w)} 날", pf_any=lambda y: f"{y}년 이후 아무 날",
                 pf_unit="석 달 안에 10% 넘게 하락한 날의 비율입니다.",
@@ -158,12 +160,22 @@ def check_v4_text(I):
     bad = [(lang, k, w) for lang in ("en", "ko") for k in ("score_p", "score_note", "score_more")
            for w in V3_WORDS if w in I[lang].get(k, "").lower()]
     if bad:
-        raise SystemExit("rule v4 note still has rule v3 wording: " + "; ".join(f"{l}.{k}: {w!r}" for l, k, w in bad))
+        raise SystemExit("rule v4 note still has rule v3 wording: " + "; ".join(f"{l}.{k}: {w!r}" for l, k, w in bad)
+                         + ". Under rule v4 the number is the OFR rank: write 'OFR rank' / 'OFR 순위', not 'score' / '점수', and no cells or bands.")
 
 
 def not_warning(s):
     """True when days in the current state fell no more often than any day: then the note says so in plain words."""
     return s["past"]["share"] <= s["past"]["any"]
+
+
+def warn_line(t, s):
+    """The "not a warning" sentence, with the since-2020 exception when the recent share is above the recent any-day share,
+    so the line does not contradict the rows under it. Empty when the state's share is above any day's."""
+    if not not_warning(s):
+        return ""
+    R = s["past"]["recent"]
+    return " " + t["not_warn"] + (" " + t["but_recent"](R["share"], R["any"]) if R["share"] > R["any"] else "")
 
 
 def section1_v4(I, lang):
@@ -178,7 +190,7 @@ def section1_v4(I, lang):
     o = [f'<h2>{t["h_state"](w)}</h2><p>{E(c["score_p"])}</p><ul class="pf">',
          row(t["pf"](w, P["first_year"]), P["share"], True), row(t["pf_any"](P["first_year"]), P["any"], False),
          row(t["pf"](w, P["recent"]["first_year"]), P["recent"]["share"], True), row(t["pf_any"](P["recent"]["first_year"]), P["recent"]["any"], False),
-         f'</ul><p class="note">{t["pf_unit"]}{" " + t["not_warn"] if not_warning(s) else ""} {E(c["score_note"])}</p>']
+         f'</ul><p class="note">{t["pf_unit"]}{warn_line(t, s)} {E(c["score_note"])}</p>']
     o.append(fold(t, [t["ofr"](fmt(s["ofr_date"], lang), s["score"]), c["score_more"]]))
     return "\n".join(o)
 
@@ -352,7 +364,7 @@ def email(I, lang, names):
         check_v4_text(I)
     of = t["of4"](s["score"], fmt(s["ofr_date"], lang)) if v4 else t["of"]
     pf = (t["pf_line"](STATES4[lang][s["state_index"]], s["past"]["share"], s["past"]["any"], s["past"]["first_year"])
-          + (" " + t["not_warn"] if not_warning(s) else "")) if v4 else ""
+          + warn_line(t, s)) if v4 else ""
     url = f"{SITE}weekly/{n}{'.ko' if lang == 'ko' else ''}.html"
     home = SITE + ("?lang=ko" if lang == "ko" else "")
     kb = "word-break:keep-all;overflow-wrap:anywhere;" if lang == "ko" else ""
@@ -424,7 +436,7 @@ def selftest():
             f()
             raise AssertionError("v3 wording in a v4 note was not stopped")
         except SystemExit as x:
-            assert "rule v3 wording" in str(x) and "en.score_p" in str(x) and "ko.score_more" in str(x), x
+            assert "rule v3 wording" in str(x) and "OFR 순위" in str(x) and "en.score_p" in str(x) and "ko.score_more" in str(x), x
     for lang, w in (("en", "Watch"), ("ko", "주의")):
         I[lang].update(score_p=f"{w} past days.", score_note="Past counts, not a forecast." if lang == "en" else "과거에 센 것입니다.",
                        score_more="Rule v4 began on December 1, 2026." if lang == "en" else "규칙 v4는 2026년 12월 1일 시작했습니다.")
@@ -438,6 +450,9 @@ def selftest():
         for x in ((T[lang]["not_warn"], "(2026.11.26 자료)" if lang == "ko" else "(data of November 26, 2026)") + (("13% of Watch days since 2004", "(any day: 14%)") if lang == "en" else ())):
             assert x in eh and x in tx, (lang, x)
         assert "out of 100" not in tx and "100점 중" not in tx
+    assert T["en"]["but_recent"](19, 16) in h and T["ko"]["but_recent"](19, 16) in h and T["en"]["but_recent"](19, 16) in email(I, "en", names)[2]
+    I["snapshot"]["past"] = {**I["snapshot"]["past"], "recent": {"first_year": 2020, "share": 15, "any": 16}}  # recent not above: no "though"
+    assert "Since 2020, though" not in page(I, None, names) and T["en"]["not_warn"] in page(I, None, names)
     I["snapshot"]["past"] = {**I["snapshot"]["past"], "share": 57}  # Elevated-like: share above any day, no "not a warning" line
     assert T["en"]["not_warn"] not in page(I, None, names) and T["en"]["not_warn"] not in email(I, "en", names)[2]
     print("build_weekly selftest ok")
