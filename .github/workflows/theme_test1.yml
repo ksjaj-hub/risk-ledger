@@ -1,0 +1,29 @@
+name: theme test 1 sources
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["scripts/theme_test1_fetch.py", ".github/workflows/theme_test1.yml"]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # plan: theme/preregistration1.json test_1; the files land in theme/test1/sources/
+      - run: python scripts/theme_test1_fetch.py
+      - name: Commit
+        run: |
+          git config user.name "risk-ledger-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add theme/test1
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -m "theme test 1 sources: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase origin "${{ github.ref_name }}"
+          bash scripts/guard.sh FETCH_HEAD   # the workflow token's push does not start guard.yml, so check here
+          git push origin "HEAD:${{ github.ref_name }}"
