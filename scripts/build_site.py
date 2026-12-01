@@ -70,11 +70,16 @@ _rp = ROOT / "research" / "v4" / "results.json"
 _ofr = ROOT / "research" / "ofr" / "results.json"
 if V4 and _ofr.exists():
     # rule v4: published v4 states from the first scored day (research/ofr, checked against v3 before adoption)
-    _o = json.loads(_ofr.read_text())["page"]
+    _oj = json.loads(_ofr.read_text())
+    _o, _o20 = _oj["page"], _oj.get("since_2020")
     aids["state_ranges"] = {"first": _o["first"], "last": _o["last"], "horizon_trading_days": 63, "fall_pct": 10, "source": "research/ofr",
                             "states": [{"state": b["state"], "days": b["days"], "share": b["share_O1"], "worst5": b["fall63_5th_percentile"]}
-                                       for b in _o["states"]]}
-    aids["state_durations"] = {"since": int(_o["first"][:4]), "states": [{"state": b["state"], "spells": b["spells"], "median": b["median_spell_trading_days"],
+                                       for b in _o["states"]],
+                            # the same table from 2020 on, shown beside the long one: the long one is mostly 2008
+                            "recent": {"first": _o20["first"], "last": _o20["last"],
+                                       "states": [{"state": b["state"], "days": b["days"], "share": b["share_O1"]} for b in _o20["states"]]}
+                            if _o20 else None}
+    aids["state_durations"] = {"since": int(_o["first"][:4]) + (_o["first"][5:7] == "12"), "states": [{"state": b["state"], "spells": b["spells"], "median": b["median_spell_trading_days"],
                                                                          "upper_quartile": None, "moved_up_share": None} for b in _o["states"]]}
 elif _rp.exists():
     _t = json.loads(_rp.read_text())["test"]
