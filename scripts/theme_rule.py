@@ -20,6 +20,7 @@ Every day the rule looks at the last 7 days (today and the 6 days before, UTC) a
   python scripts/theme_rule.py --write       append today's pick to theme/days.json (once per day)
   python scripts/theme_rule.py --guard BASE  fail if theme/days.json lost or changed a row since BASE, or a
                                              numeric_criteria state changed with no matching criteria_change line
+                                             (a new numeric_criteria version needs only a history line)
   python scripts/theme_rule.py --selftest
 Standard library only.
 """
@@ -170,9 +171,16 @@ def guard_problems(old_days, new_days, old_cards, new_cards):
         old = old_cards.get(cid)
         if not old:
             continue
+        added_lines = new.get("history", [])[len(old.get("history", [])):]
+        if (old.get("numeric_criteria") or {}).get("version") != (new.get("numeric_criteria") or {}).get("version"):
+            # A new way of counting (events/README.md): items may be added, removed or reordered, so states are
+            # not compared one by one; the new version needs its own history line.
+            if not added_lines:
+                out.append(f"{cid}: numeric_criteria has a new version with no history line for it")
+            continue
         before = [x.get("state") for x in (old.get("numeric_criteria") or {}).get("items", [])]
         after = [x.get("state") for x in (new.get("numeric_criteria") or {}).get("items", [])]
-        added = [h.get("criteria_change") or {} for h in new.get("history", [])[len(old.get("history", [])):]]
+        added = [h.get("criteria_change") or {} for h in added_lines]
         for i, (a, b) in enumerate(zip(before, after)):
             if a != b and not any(c.get("item") == i and c.get("from") == a and c.get("to") == b for c in added):
                 out.append(f"{cid}: numeric_criteria item {i} went from {a} to {b} with no criteria_change line for it")
@@ -254,6 +262,15 @@ def selftest():
     logged = card("k", [("resolved", "met")], [cc("2026-12-09", 0, "not_met", "met", "2026-12-09")])
     assert guard_problems(None, None, {"k": old}, {"k": silent})
     assert guard_problems(None, None, {"k": old}, {"k": logged}) == []
+    # a new numeric_criteria version may add or reorder items; it needs a history line, not a state-by-state match
+    v1 = dict(card("v", [("resolved", "not_met"), ("worsened", "not_reached")], []), numeric_criteria={"version": 1, "items": [
+        {"side": "resolved", "state": "not_met"}, {"side": "worsened", "state": "not_reached"}]})
+    v2_items = [{"side": "added", "state": "info"}] + v1["numeric_criteria"]["items"]
+    v2_logged = dict(v1, numeric_criteria={"version": 2, "items": v2_items},
+                     history=v1["history"] + [{"date": "2026-12-09", "status": "open", "note": "numeric_criteria version 2"}])
+    v2_silent = dict(v1, numeric_criteria={"version": 2, "items": v2_items})
+    assert guard_problems(None, None, {"v": v1}, {"v": v2_logged}) == []
+    assert guard_problems(None, None, {"v": v1}, {"v": v2_silent})
     # the real files load and give an answer
     row = today_row(ROOT, dt.datetime.now(dt.timezone.utc).date())
     assert row["label"] in ("main", "decision_ahead", "none")
