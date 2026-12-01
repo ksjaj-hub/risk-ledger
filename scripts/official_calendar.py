@@ -25,11 +25,12 @@ def items(cfg, ics, fomc_page, today):
     for day, name in off.bls_releases(ics):
         if name in rel and today <= day <= end:
             out.append({"date": day.isoformat(), "event": rel[name]["card"], "en": rel[name]["en"], "ko": rel[name]["ko"],
-                        "source": cfg["bls"]["url"]})
+                        "source": cfg["bls"]["url"], "decides": rel[name].get("decides", [])})
     f = cfg["fomc"]
     for day, _ in off.fomc_meetings(fomc_page):
         if today <= day <= end:
-            out.append({"date": day.isoformat(), "event": f["card"], "en": f["en"], "ko": f["ko"], "source": f["url"]})
+            out.append({"date": day.isoformat(), "event": f["card"], "en": f["en"], "ko": f["ko"], "source": f["url"],
+                        "decides": f.get("decides", [])})
     return sorted(out, key=lambda x: (x["date"], x["en"]))
 
 
@@ -48,6 +49,7 @@ def selftest():
     got = items(cfg, ics, page, dt.date(2026, 12, 1))
     assert [(x["date"], x["en"]) for x in got] == [("2026-12-04", "US jobs report (BLS)"), ("2026-12-09", "Fed rate decision (FOMC)"),
                                                    ("2026-12-10", "US consumer prices (BLS)")], got
+    assert [x["decides"] for x in got] == [[], [0, 2], [1]], got  # which card conditions each release can settle
     assert [x["date"] for x in items(cfg, ics, page, dt.date(2026, 12, 15))] == ["2027-01-27"]  # past dates drop, 45 days ahead
     cards = {p.stem for p in (ROOT / "events").glob("*.json")}
     used = {r["card"] for r in cfg["bls"]["releases"].values()} | {cfg["fomc"]["card"]}

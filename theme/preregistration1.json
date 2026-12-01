@@ -1,0 +1,59 @@
+{
+ "written": "2026-12-01, before scripts/theme_rule.py produced any pick on real data and before any past card of test 1 was written.",
+ "status": "Fixed. Not edited after the first run; scripts/guard.sh fails any change or removal. A failed test is recorded as failed; the rule is not adjusted and re-tested (a new candidate needs a new file).",
+ "asked_for": "The owner (2026-11-30): the main theme follows the order of that week's issues, sorted by a consistent rule. PR 45 (ranking by the size of price moves) was closed on 2026-12-01 (https://github.com/ksjaj-hub/risk-ledger/pull/45#issuecomment-7307125240). The verifier chose format A (tiered rule) on 2026-12-01, the owner having left the choice to the verifier, and asked for five additions, all included below.",
+ "summary_ko": "메인 주제 규칙 A(단계 규칙)와 그 시험 기준. 1단: 지난 7일 안에 평일 점검이 공식 문서로 조건 상태 변화를 기록한 카드(악화 먼저). 2단: 앞으로 7일 안에 조건을 판정하는 공식 일정이 있는 카드, 이름표는 '이번 주 결정 예정'. 동점만 가격 점검. 없으면 '이번 주 메인 없음'. 시험 1(과거 재구성)과 시험 2(그림자 운영 8주)를 모두 통과해야 사용자 결정으로 홈에 올림.",
+ "rule": {
+  "code": "scripts/theme_rule.py",
+  "window_days": 7,
+  "window": "Today (UTC) and the 6 days before for tier 1; today and the 6 days after for tier 2.",
+  "candidates": "Every card whose status is open, and every card closed inside the window.",
+  "by": "weekday-check",
+  "tier_1": "A card history line with a criteria_change object (item, from, to, doc, doc_date, by). It counts only when by is weekday-check, doc is an https link, from differs from to, the item exists, the line's date and doc_date are both inside the window, and doc_date is not after the line's date. A state changed by hand, or one whose document is older than the window, does not count. scripts/theme_rule.py --guard fails any numeric_criteria state change that has no criteria_change line naming it.",
+  "tier_1_order": "More changes toward worsening first (a worsened-side condition reached, or a resolved-side condition that held stops holding), then more changes, then the latest doc_date, then the price tie-break, then the card id.",
+  "tier_2": "Only when no card is in tier 1. An official date in the window ahead that decides one of the card's conditions: calendar/official.json items with a non-empty decides list (written by scripts/official_calendar.py from calendar/sources.json), or aids/reading.json dates with decides and an https source. Shown as 'decision ahead', never as Main.",
+  "tier_2_order": "Nearest date, then the price tie-break, then the card id.",
+  "price_tie_break": "A card whose market check verdict is 'shows' (market/check.json) goes first. Price is used nowhere else. Text-volume measures are not used: EMV and EMU failed preregistration 6 as risk signals (internal results 6, 2026-12-01).",
+  "none": "Neither tier has a card: 'no main theme this week'.",
+  "record": "theme/days.json, one row per day, rows only added (scripts/theme_rule.py --guard)."
+ },
+ "test_1_past_reconstruction": {
+  "period": "2019-05-01 to 2025-12-31. It starts with the first Federal Reserve Financial Stability Report that has the box 'Salient Shocks to Financial Stability Cited in Market Outreach' (May 2019, read 2026-12-01 at https://www.federalreserve.gov/publications/2019-may-financial-stability-report-near-term-risks.htm). The November 2018 report names risks in the Board's own words, not from a survey, so it is not used.",
+  "cards_chosen_mechanically": "AFMX does not choose the past cards. From each report's market outreach box, the three risks cited by the largest share of respondents; where a box gives no shares, the risks its first summary sentence names, in that order, up to three. A risk becomes a card on that report's publication date and stays open until the first later report in which it is not among the three. The same risk in consecutive reports is one card.",
+  "card_contents": "Resolution and worsening conditions, and the dates that decide them, are taken only from official documents dated on or before the card's opening date (the central bank, finance ministry, statistics office or regulator responsible). Condition changes are taken from official documents dated inside each week, with their links. The list of cards, their conditions and their dates are committed before any pick is computed.",
+  "truth": "For each month, the category with the largest value among the category trackers of the Equity Market Volatility tracker (Baker, Bloom, Davis and Kost 2019, NBER Working Paper 25720), read from policyuncertainty.com (CC BY 4.0, cited). The truth is written by researchers outside AFMX from US newspapers.",
+  "card_to_category": "Each card is mapped to one EMV category before any pick is computed, in the same commit as the cards. A card with no matching category is kept and counted as a miss whenever it is the main theme.",
+  "month_main": "The card that is Main (tier 1) on the most days of the month. Ties: the earlier card id. A month with no Main day has no month main.",
+  "baselines": {
+   "a_calendar_only": "Each day, the open card with the nearest deciding date ahead.",
+   "b_document_count_only": "Each day, the open card with the most official documents dated in the last 7 days.",
+   "c_random": "Each day, an open card drawn at random; the expected match rate is computed exactly from the number of open cards each month, no draws."
+  },
+  "pass_all_of": [
+   "The month main matches the month's top EMV category in at least 60% of months that have a month main.",
+   "That match rate is at least 10 percentage points above each of the three baselines (a), (b) and (c), measured on the same months.",
+   "The match rate is at least 55% in 2019-05 to 2021-12 and at least 55% in 2022-01 to 2025-12.",
+   "Days with no main theme are between 10% and 50% of all days."
+  ],
+  "reported_apart": "Months whose month main is a card outside the US are counted in their own row of the results table and stated in the results as 'the truth is US newspaper coverage'. They stay in the pass rate above.",
+  "reported_not_judged": "The Bank of England Systemic Risk Survey's most cited risks, set beside the month mains of the six months before each survey."
+ },
+ "test_2_shadow_run": {
+  "period": "2026-12-07 to 2027-01-31, 8 weeks, on the live cards. Rows before 2026-12-07 are kept but not counted.",
+  "shown": "Not on the home page. theme/days.json only.",
+  "pass_all_of": [
+   "Every tier 1 row's doc link opens and its doc_date is inside the window (100%).",
+   "'No main theme' on at most 50% of days.",
+   "No card is Main or 'decision ahead' on more than 40% of days (tier 1 and tier 2 together).",
+   "No gap of more than 3 days between rows."
+  ]
+ },
+ "home_page": "Only after test 1 and test 2 both pass, and by the owner's decision. Until then the editorial pick in aids/reading.json stays.",
+ "known_weaknesses": [
+  "Passing says the pick matched the week's news topic, not that it helps an investor or predicts a fall.",
+  "Past cards are written today; choosing them from the Fed survey removes our choice of risks, but the wording of conditions can still carry hindsight.",
+  "EMV is monthly and from US newspapers; cards outside the US and weekly accuracy are not judged by it.",
+  "Tier 1 depends on the weekday card check writing criteria_change lines; when that check stops (as on 2026-11-30), real changes are missed.",
+  "Tier 2 can only use dates with a decides list; today only the Fed card's CPI and FOMC dates have one, which favours that card."
+ ]
+}
