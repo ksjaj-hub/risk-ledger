@@ -1,7 +1,7 @@
 {
- "checked_at_utc": "2026-11-30T05:19Z",
- "passed": 20,
- "total": 20,
+ "checked_at_utc": "2026-11-30T06:34Z",
+ "passed": 21,
+ "total": 21,
  "checks": [
   {
    "area": "content",
@@ -44,6 +44,13 @@
    "pass": true,
    "now": "23/23 open cards reviewed in the last 7 days",
    "bar": "all open cards"
+  },
+  {
+   "area": "content",
+   "id": "holiday_list",
+   "pass": true,
+   "now": "NYSE holidays listed through 2027",
+   "bar": "this year, and next year from November on (docs/index.html NYSE_OFF)"
   },
   {
    "area": "content",
@@ -140,7 +147,7 @@
    "area": "screen",
    "id": "page_weight",
    "pass": true,
-   "now": "first screen 166 KB in English, 180 KB in Korean; with every card and tab opened 385 KB and 502 KB",
+   "now": "first screen 169 KB in English, 183 KB in Korean; with every card and tab opened 387 KB and 504 KB",
    "bar": "300 KB or less on the first screen, in both languages"
   }
  ],
