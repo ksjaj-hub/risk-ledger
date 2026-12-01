@@ -3,7 +3,7 @@ on:
   pull_request:
     paths: [.github/workflows/probe_official.yml]
 permissions:
-  contents: read
+  contents: write
 jobs:
   probe:
     runs-on: ubuntu-latest
@@ -18,7 +18,12 @@ jobs:
           curl -sS -m 30 -A "$UA" -o p/feed.xml https://www.federalreserve.gov/feeds/press_monetary.xml
           curl -sS -m 30 -A "$UA" -X POST -H 'Content-Type: application/json' -d '{"seriesid":["LNS14000000","CES0000000001","CES0500000003","CUSR0000SA0","CUSR0000SA0L1E"],"startyear":"2026","endyear":"2026"}' -o p/bls_api.json https://api.bls.gov/publicAPI/v1/timeseries/data/
           ls -la p
-      - uses: actions/upload-artifact@v4
+      - uses: actions/checkout@v4
         with:
-          name: probe
-          path: p
+          ref: ${{ github.head_ref }}
+          path: repo
+      - name: keep pages on the branch (temporary)
+        run: |
+          mkdir -p repo/tests/official/raw && cp p/* repo/tests/official/raw/
+          cd repo && git config user.name "risk-ledger-bot" && git config user.email "actions@users.noreply.github.com"
+          git add tests/official/raw && git commit -m "probe: fetched pages (temporary)" && git push origin "HEAD:${{ github.head_ref }}"
