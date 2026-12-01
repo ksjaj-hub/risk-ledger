@@ -61,6 +61,37 @@ def main():
             (OUT / name).write_text(f"source: {url}\nread_at_utc: {now}\n\n" + text_of(raw) + "\n", encoding="utf-8")
             index["fsr"].append({"report": f"{y}-{mi + 1:02d}", "url": url, "file": name})
             print("fsr", y, m)
+    # later reports moved to other addresses: follow the report list and each report's own link to its near-term risks page
+    seen = {x["url"] for x in index["fsr"]}
+    code, raw = get("https://www.federalreserve.gov/publications/financial-stability-report.htm")
+    reports = sorted({urllib.request.urljoin("https://www.federalreserve.gov/", h) for h in re.findall(r'href="([^"]+)"', raw.decode("utf-8", "replace"))
+                      if re.search(r"financial-stability-report", h, re.I) and re.search(r"20(19|2[0-5])", h)}) if code == 200 else []
+    for rep in reports:
+        c2, r2 = get(rep)
+        if c2 != 200:
+            continue
+        body = r2.decode("utf-8", "replace")
+        cands = [rep] if re.search(r"near-term", rep, re.I) else [urllib.request.urljoin(rep, h) for h in re.findall(r'href="([^"]+)"', body) if re.search(r"near-term", h, re.I)]
+        for url in dict.fromkeys(cands):
+            if url in seen:
+                continue
+            c3, r3 = (c2, r2) if url == rep else get(url)
+            if c3 != 200 or b"Salient Shocks" not in r3:
+                continue
+            m = re.search(r"(20\d\d)[-_/]?(" + "|".join(MONTHS) + ")", url, re.I) or re.search(r"(" + "|".join(MONTHS) + r")[-_ ]?(20\d\d)", url + " " + text_of(r3)[:400], re.I)
+            if not m:
+                print("no date for", url); continue
+            g = [x.lower() for x in m.groups()]
+            y, mon = (g[0], g[1]) if g[0].isdigit() else (g[1], g[0])
+            key = f"{y}-{MONTHS.index(mon) + 1:02d}"
+            if key < "2019-05" or any(x["report"] == key for x in index["fsr"]):
+                continue
+            name = f"fsr-{key}.txt"
+            (OUT / name).write_text(f"source: {url}\nread_at_utc: {now}\n\n" + text_of(r3) + "\n", encoding="utf-8")
+            index["fsr"].append({"report": key, "url": url, "file": name}); seen.add(url)
+            print("fsr", key, url)
+    index["fsr"].sort(key=lambda x: x["report"])
+    index["fsr_list_pages"] = reports
     links = set()
     for page in EMV_PAGES:
         code, raw = get(page)
