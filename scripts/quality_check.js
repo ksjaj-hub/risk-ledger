@@ -67,9 +67,8 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
       const c=await b.newContext({viewport:{width:w,height:900},locale:loc});const p=await c.newPage();p.on("pageerror",()=>errs++);
       for(const u of ["/","/#risks","/#sectors","/#past","/#record","/#method","/#weekly","/weekly/1.html","/weekly/1.ko.html","/odds.html","/selection.html","/alerts.html","/privacy.html"]){await p.goto("http://localhost:8791"+u);await p.waitForTimeout(500);
         if(u==="/#sectors")await p.evaluate(()=>document.querySelector("#secs button")?.click());
-        if(u==="/#risks"&&w===390){await p.evaluate(()=>document.querySelectorAll("#events button.row").forEach(r=>r.click()));await p.waitForLoadState("networkidle").catch(()=>{});await p.waitForTimeout(300);  // card details arrive when opened
-          const empty=await p.evaluate(()=>[...document.querySelectorAll("#events .det")].filter(d=>!d.querySelector(".closebtn")).length);if(empty)kbd.push(empty+" cards did not open");
-          const m=await p.evaluate(async()=>{const R=["US","EU","CN","JP","AP","AM","XX"],g=document.querySelectorAll("#mreg button");if(g.length!==8)return ["map has "+g.length+" region buttons, not 8"];const bad=[];
+        // the world risk map sits on the home page (2026-12-02): region buttons, badges and lists against the cards
+        if(u==="/"&&w===390){const m=await p.evaluate(async()=>{const R=["US","EU","CN","JP","AP","AM","XX"],g=document.querySelectorAll("#mreg button");if(g.length!==8)return ["map has "+g.length+" region buttons, not 8"];const bad=[];
             for(let i=0;i<30&&!document.querySelector("#wmap svg path");i++)await new Promise(r=>setTimeout(r,100));if(document.querySelectorAll("#wmap svg path").length!==7)bad.push("world map outline did not draw 7 regions");
             const col=x=>R.includes(x)?x:(D.aids.map.g[x]||"XX"),live=D.events.filter(e=>e.status!=="resolved"&&e.category),rs=e=>new Set(e.markets.map(col)),n={ALL:live.filter(e=>rs(e).size>1).length};
             live.forEach(e=>rs(e).forEach(c=>{n[c]=(n[c]||0)+1}));
@@ -80,6 +79,9 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
               for(let i=0;i<20&&!d.querySelector(".md a");i++)await new Promise(r=>setTimeout(r,100));if(!d.querySelector(".md a"))bad.push("map note did not open with its source")}}
             document.querySelector('#mreg button[data-k="ALL"]').click();
             return bad});kbd.push(...m)}
+        if(u==="/#risks"&&w===390){await p.evaluate(()=>document.querySelectorAll("#events button.row").forEach(r=>r.click()));await p.waitForLoadState("networkidle").catch(()=>{});await p.waitForTimeout(300);  // card details arrive when opened
+          const empty=await p.evaluate(()=>[...document.querySelectorAll("#events .det")].filter(d=>!d.querySelector(".closebtn")).length);if(empty)kbd.push(empty+" cards did not open");
+          }
         if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))scroll++;
         if(w===390){const r=await p.evaluate(()=>{document.querySelectorAll(".det").forEach(d=>d.hidden=false);document.querySelectorAll("details").forEach(d=>d.open=true);
           const P=s=>s.match(/[\d.]+/g).map(Number),L=c=>{const a=c.map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*a[0]+.7152*a[1]+.0722*a[2]};

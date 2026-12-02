@@ -1,23 +1,19 @@
 {
- "measured_at_utc": "2026-12-01T15:54Z",
- "label": "risk map as a world map",
+ "measured_at_utc": "2026-12-02T03:03Z",
+ "label": "home: world risk map instead of the score",
  "viewport": "390x844",
  "tabs": {
   "ko": {
    "home": {
-    "screens": 2.9,
-    "chars": 1035,
+    "screens": 2.3,
+    "chars": 1010,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
-    "targets": 53,
+    "targets": 64,
     "small_targets": 0,
     "small_target_list": [],
-    "jargon": [
-     "VIX",
-     "%p",
-     "변동성"
-    ],
+    "jargon": [],
     "h1": 1,
     "heading_skips": 0,
     "first_heading": 1,
@@ -26,12 +22,12 @@
     "title": "AFMX: 뉴스가 지나간 뒤에 남은 것"
    },
    "risks": {
-    "screens": 6.3,
-    "chars": 4435,
+    "screens": 5.6,
+    "chars": 4115,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
-    "targets": 51,
+    "targets": 40,
     "small_targets": 0,
     "small_target_list": [],
     "jargon": [
@@ -148,18 +144,15 @@
   },
   "en": {
    "home": {
-    "screens": 3.2,
-    "chars": 1877,
+    "screens": 2.4,
+    "chars": 1832,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
-    "targets": 53,
+    "targets": 64,
     "small_targets": 0,
     "small_target_list": [],
-    "jargon": [
-     "VIX",
-     "volatility"
-    ],
+    "jargon": [],
     "h1": 1,
     "heading_skips": 0,
     "first_heading": 1,
@@ -168,12 +161,12 @@
     "title": "AFMX: What is left after the news"
    },
    "risks": {
-    "screens": 7.6,
-    "chars": 8447,
+    "screens": 6.9,
+    "chars": 7896,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
-    "targets": 51,
+    "targets": 40,
     "small_targets": 0,
     "small_target_list": [],
     "jargon": [
