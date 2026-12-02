@@ -182,9 +182,20 @@
 "credit_widening"
 ],
 "market": {
-"verdict": "not_checked",
+"verdict": "does_not_show",
 "none": null,
-"readings": []
+"readings": [
+{
+"en": "1-month Treasury yield minus 3-month",
+"ko": "1개월 국채 금리에서 3개월 금리를 뺀 값",
+"unit": "pt",
+"value": -0.02,
+"as_of": "2026-12-01",
+"percentile_5y": 51,
+"shows": false,
+"rule": "high_in_5y"
+}
+]
 },
 "past": [
 {
