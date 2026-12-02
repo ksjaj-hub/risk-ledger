@@ -26,7 +26,7 @@ def probe(url, ua):
     h = {"User-Agent": ua} if ua else {}
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=60) as r:
-            body = r.read(4000)
+            body = r.read()
             return r.status, r.geturl(), r.headers.get("Content-Type"), body
     except urllib.error.HTTPError as e:
         return e.code, url, e.headers.get("Content-Type"), e.read(1500)
@@ -43,8 +43,10 @@ def main():
             code, final, ctype, body = probe(url, ua)
             print(f"{code} [{name}] {url}\n    -> {final} {ctype}\n    {body[:300]!r}\n", flush=True)
             if code == 200 and b"<html" in body.lower():
-                links |= set(re.findall(rb'href="([^"]*(?:csv|xml|TextView)[^"]*)"', body))
-    print("links seen:", sorted(links)[:40])
+                links |= set(re.findall(rb'href=["\']?([^"\' >]*(?:csv|xml|CSV|XML|download|_format|data-chart-center)[^"\' >]*)', body))
+                print(f"    {len(body)} bytes, {body.lower().count(b'<tr')} table rows, first row:",
+                      re.sub(rb"<[^>]+>|\s+", b" ", (re.findall(rb"<tr.*?</tr>", body, re.S) or [b""])[1 if body.count(b"<tr") > 1 else 0])[:300])
+    print("links seen:", *sorted(links)[:80], sep="\n  ")
     import io, zipfile
     code, final, ctype, body = probe("https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip", AGENTS["repo"])
     print("H.15 zip", code, ctype, len(body))
