@@ -1,0 +1,417 @@
+{
+ "from": "theme/preregistration2.json cards; built by scripts/theme_test1b.py --cards",
+ "note": "Top risks of each report's market outreach box (from May 2022 'Survey of Salient Risks to Financial Stability'), read from theme/test1/sources/fsr-pdf-*.txt. Ties for third place: every tied risk is a card. A card opens on the publication date and closes on the first later report where it is not among them; closes null means open past 2025-12-31. Publication dates from the PDF file names, except May 2019 (no day in the file name; 2019-05-06, to be checked).",
+ "same_risk": {
+  "Russia's invasion of Ukraine": "Russian invasion of Ukraine",
+  "U.S. fiscal debt sustainability": "Fiscal debt sustainability"
+ },
+ "reports": [
+  {
+   "report": "2019-05",
+   "published": "2019-05-06",
+   "read_from": "chart 'Potential Shocks Cited in Market Outreach', bars by share; no values printed",
+   "top": [
+    "Trade frictions",
+    "Fed policy risks",
+    "China sharp slowdown"
+   ]
+  },
+  {
+   "report": "2019-11",
+   "published": "2019-11-15",
+   "read_from": "chart 'Potential Shocks Cited in Market Outreach', bars by share; no values printed",
+   "top": [
+    "Trade frictions",
+    "Global monetary policy efficacy",
+    "Market liquidity"
+   ]
+  },
+  {
+   "report": "2020-05",
+   "published": "2020-05-15",
+   "read_from": "chart 'Most Cited Potential Shocks over Next 12-18 months'; no values printed",
+   "top": [
+    "COVID-19",
+    "Efficacy of global policy response",
+    "Corporate debt/credit cycle turn"
+   ]
+  },
+  {
+   "report": "2020-11",
+   "published": "2020-11-09",
+   "read_from": "chart 'Most Cited Potential Shocks over Next 12 to 18 months'; no values printed",
+   "top": [
+    "U.S. political uncertainty",
+    "Corporate & SME stress/defaults",
+    "Insufficient fiscal stimulus"
+   ]
+  },
+  {
+   "report": "2021-05",
+   "published": "2021-05-06",
+   "read_from": "chart 'Spring 2021: Most Cited Potential Shocks'; no values printed",
+   "top": [
+    "Vaccine-resistant variants",
+    "Sharp rise in real interest rates",
+    "Inflation surge"
+   ]
+  },
+  {
+   "report": "2021-11",
+   "published": "2021-11-08",
+   "read_from": "chart 'Fall 2021: Most Cited Potential Shocks'; no values printed",
+   "top": [
+    "Persistent inflation; monetary tightening",
+    "Vaccine-resistant variants",
+    "China regulatory/property risks"
+   ]
+  },
+  {
+   "report": "2022-05",
+   "published": "2022-05-09",
+   "read_from": "overview figure, 77/68/50%",
+   "top": [
+    "Russian invasion of Ukraine",
+    "Persistent inflation; monetary tightening",
+    "Risk asset valuations/correction"
+   ]
+  },
+  {
+   "report": "2022-11",
+   "published": "2022-11-04",
+   "read_from": "overview figure, 62/62/54/54%: tie for third",
+   "top": [
+    "Persistent inflation; monetary tightening",
+    "Russia's invasion of Ukraine",
+    "Market liquidity strains and volatility",
+    "Higher energy prices"
+   ]
+  },
+  {
+   "report": "2023-05",
+   "published": "2023-05-08",
+   "read_from": "overview figure, 56/56/56/52%",
+   "top": [
+    "Persistent inflation; monetary tightening",
+    "Banking-sector stress",
+    "U.S.-China tensions"
+   ]
+  },
+  {
+   "report": "2023-10",
+   "published": "2023-10-20",
+   "read_from": "overview figure, 72/72/56/56%: tie for third",
+   "top": [
+    "Persistent inflation; monetary tightening",
+    "Commercial and residential real estate",
+    "Banking-sector stress",
+    "Market liquidity strains and volatility"
+   ]
+  },
+  {
+   "report": "2024-04",
+   "published": "2024-04-19",
+   "read_from": "overview figure, 72/60/56%",
+   "top": [
+    "Persistent inflation; monetary tightening",
+    "Policy uncertainty",
+    "Commercial and residential real estate"
+   ]
+  },
+  {
+   "report": "2024-11",
+   "published": "2024-11-22",
+   "read_from": "overview figure, 54/46/46/38%",
+   "top": [
+    "Fiscal debt sustainability",
+    "Middle East tensions",
+    "Policy uncertainty"
+   ]
+  },
+  {
+   "report": "2025-04",
+   "published": "2025-04-25",
+   "read_from": "overview figure, 73/50/50/41%",
+   "top": [
+    "Risks to global trade",
+    "U.S. fiscal debt sustainability",
+    "Policy uncertainty"
+   ]
+  },
+  {
+   "report": "2025-11",
+   "published": "2025-11-07",
+   "read_from": "overview figure, 61/48/43/43%: tie for third",
+   "top": [
+    "Policy uncertainty",
+    "Geopolitical risks",
+    "Higher long-term rates",
+    "Persistent inflation"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "risk": "Trade frictions",
+   "opens": "2019-05-06",
+   "closes": "2020-05-15",
+   "reports": [
+    "2019-05",
+    "2019-11"
+   ]
+  },
+  {
+   "risk": "Fed policy risks",
+   "opens": "2019-05-06",
+   "closes": "2019-11-15",
+   "reports": [
+    "2019-05"
+   ]
+  },
+  {
+   "risk": "China sharp slowdown",
+   "opens": "2019-05-06",
+   "closes": "2019-11-15",
+   "reports": [
+    "2019-05"
+   ]
+  },
+  {
+   "risk": "Global monetary policy efficacy",
+   "opens": "2019-11-15",
+   "closes": "2020-05-15",
+   "reports": [
+    "2019-11"
+   ]
+  },
+  {
+   "risk": "Market liquidity",
+   "opens": "2019-11-15",
+   "closes": "2020-05-15",
+   "reports": [
+    "2019-11"
+   ]
+  },
+  {
+   "risk": "COVID-19",
+   "opens": "2020-05-15",
+   "closes": "2020-11-09",
+   "reports": [
+    "2020-05"
+   ]
+  },
+  {
+   "risk": "Efficacy of global policy response",
+   "opens": "2020-05-15",
+   "closes": "2020-11-09",
+   "reports": [
+    "2020-05"
+   ]
+  },
+  {
+   "risk": "Corporate debt/credit cycle turn",
+   "opens": "2020-05-15",
+   "closes": "2020-11-09",
+   "reports": [
+    "2020-05"
+   ]
+  },
+  {
+   "risk": "U.S. political uncertainty",
+   "opens": "2020-11-09",
+   "closes": "2021-05-06",
+   "reports": [
+    "2020-11"
+   ]
+  },
+  {
+   "risk": "Corporate & SME stress/defaults",
+   "opens": "2020-11-09",
+   "closes": "2021-05-06",
+   "reports": [
+    "2020-11"
+   ]
+  },
+  {
+   "risk": "Insufficient fiscal stimulus",
+   "opens": "2020-11-09",
+   "closes": "2021-05-06",
+   "reports": [
+    "2020-11"
+   ]
+  },
+  {
+   "risk": "Vaccine-resistant variants",
+   "opens": "2021-05-06",
+   "closes": "2022-05-09",
+   "reports": [
+    "2021-05",
+    "2021-11"
+   ]
+  },
+  {
+   "risk": "Sharp rise in real interest rates",
+   "opens": "2021-05-06",
+   "closes": "2021-11-08",
+   "reports": [
+    "2021-05"
+   ]
+  },
+  {
+   "risk": "Inflation surge",
+   "opens": "2021-05-06",
+   "closes": "2021-11-08",
+   "reports": [
+    "2021-05"
+   ]
+  },
+  {
+   "risk": "Persistent inflation; monetary tightening",
+   "opens": "2021-11-08",
+   "closes": "2024-11-22",
+   "reports": [
+    "2021-11",
+    "2022-05",
+    "2022-11",
+    "2023-05",
+    "2023-10",
+    "2024-04"
+   ]
+  },
+  {
+   "risk": "China regulatory/property risks",
+   "opens": "2021-11-08",
+   "closes": "2022-05-09",
+   "reports": [
+    "2021-11"
+   ]
+  },
+  {
+   "risk": "Russian invasion of Ukraine",
+   "opens": "2022-05-09",
+   "closes": "2023-05-08",
+   "reports": [
+    "2022-05",
+    "2022-11"
+   ]
+  },
+  {
+   "risk": "Risk asset valuations/correction",
+   "opens": "2022-05-09",
+   "closes": "2022-11-04",
+   "reports": [
+    "2022-05"
+   ]
+  },
+  {
+   "risk": "Market liquidity strains and volatility",
+   "opens": "2022-11-04",
+   "closes": "2023-05-08",
+   "reports": [
+    "2022-11"
+   ]
+  },
+  {
+   "risk": "Higher energy prices",
+   "opens": "2022-11-04",
+   "closes": "2023-05-08",
+   "reports": [
+    "2022-11"
+   ]
+  },
+  {
+   "risk": "Banking-sector stress",
+   "opens": "2023-05-08",
+   "closes": "2024-04-19",
+   "reports": [
+    "2023-05",
+    "2023-10"
+   ]
+  },
+  {
+   "risk": "U.S.-China tensions",
+   "opens": "2023-05-08",
+   "closes": "2023-10-20",
+   "reports": [
+    "2023-05"
+   ]
+  },
+  {
+   "risk": "Commercial and residential real estate",
+   "opens": "2023-10-20",
+   "closes": "2024-11-22",
+   "reports": [
+    "2023-10",
+    "2024-04"
+   ]
+  },
+  {
+   "risk": "Market liquidity strains and volatility",
+   "opens": "2023-10-20",
+   "closes": "2024-04-19",
+   "reports": [
+    "2023-10"
+   ]
+  },
+  {
+   "risk": "Policy uncertainty",
+   "opens": "2024-04-19",
+   "closes": null,
+   "reports": [
+    "2024-04",
+    "2024-11",
+    "2025-04",
+    "2025-11"
+   ]
+  },
+  {
+   "risk": "Fiscal debt sustainability",
+   "opens": "2024-11-22",
+   "closes": "2025-11-07",
+   "reports": [
+    "2024-11",
+    "2025-04"
+   ]
+  },
+  {
+   "risk": "Middle East tensions",
+   "opens": "2024-11-22",
+   "closes": "2025-04-25",
+   "reports": [
+    "2024-11"
+   ]
+  },
+  {
+   "risk": "Risks to global trade",
+   "opens": "2025-04-25",
+   "closes": "2025-11-07",
+   "reports": [
+    "2025-04"
+   ]
+  },
+  {
+   "risk": "Geopolitical risks",
+   "opens": "2025-11-07",
+   "closes": null,
+   "reports": [
+    "2025-11"
+   ]
+  },
+  {
+   "risk": "Higher long-term rates",
+   "opens": "2025-11-07",
+   "closes": null,
+   "reports": [
+    "2025-11"
+   ]
+  },
+  {
+   "risk": "Persistent inflation",
+   "opens": "2025-11-07",
+   "closes": null,
+   "reports": [
+    "2025-11"
+   ]
+  }
+ ]
+}

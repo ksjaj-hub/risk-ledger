@@ -34,6 +34,8 @@ jobs:
         run: python scripts/official_calendar.py --selftest && python scripts/settle_questions.py --selftest
       - name: The main theme rule picks as its preregistration says, and its record only grows
         run: python scripts/theme_rule.py --selftest
+      - name: Main theme test 1b's cards and truth match the saved Fed reports and EMV file
+        run: pip install openpyxl && python scripts/theme_test1b.py --selftest
       - name: The CISS shadow copy keeps lines as first read and goes red when a series stops
         run: python scripts/shadow_ciss.py --selftest
       - name: Weekly notes already out rebuild as published, and a rule v4 note matches the home page's numbers
