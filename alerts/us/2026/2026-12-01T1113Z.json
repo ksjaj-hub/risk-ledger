@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "market": "US",
+  "issued_at_utc": "2026-12-01T11:13:42Z",
+  "type": "change",
+  "rule_version": "v4",
+  "state": "Watch",
+  "score": 51,
+  "changes": [
+    {
+      "what": "rule_version",
+      "from": "v3",
+      "to": "v4"
+    }
+  ],
+  "record": "records/us/2026/2026-12-01T1113Z.json",
+  "note": "Risk state only. Not a forecast and not investment advice."
+}

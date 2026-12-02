@@ -36,6 +36,10 @@ jobs:
         run: python scripts/theme_rule.py --selftest
       - name: Main theme test 1b's cards and truth match the saved Fed reports and EMV file
         run: pip install openpyxl && python scripts/theme_test1b.py --selftest
+      - name: The CISS shadow copy keeps lines as first read and goes red when a series stops
+        run: python scripts/shadow_ciss.py --selftest
+      - name: Weekly notes already out rebuild as published, and a rule v4 note matches the home page's numbers
+        run: python scripts/build_weekly.py --selftest
       - name: Every card is checked against the selection criteria
         run: python scripts/selection_check.py --check
       - name: Published records, alerts, rule versions and forecasts may be added but never changed or removed

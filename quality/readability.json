@@ -1,20 +1,22 @@
 {
- "measured_at_utc": "2026-11-28T14:07Z",
- "label": "home trimmed to 2.5 screens",
+ "measured_at_utc": "2026-12-01T15:54Z",
+ "label": "risk map as a world map",
  "viewport": "390x844",
  "tabs": {
   "ko": {
    "home": {
-    "screens": 2.5,
-    "chars": 1164,
+    "screens": 2.9,
+    "chars": 1035,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
-    "targets": 30,
+    "targets": 53,
     "small_targets": 0,
     "small_target_list": [],
     "jargon": [
-     "거래일"
+     "VIX",
+     "%p",
+     "변동성"
     ],
     "h1": 1,
     "heading_skips": 0,
@@ -24,12 +26,12 @@
     "title": "AFMX: 뉴스가 지나간 뒤에 남은 것"
    },
    "risks": {
-    "screens": 3.4,
-    "chars": 2400,
+    "screens": 6.3,
+    "chars": 4435,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
-    "targets": 28,
+    "targets": 51,
     "small_targets": 0,
     "small_target_list": [],
     "jargon": [
@@ -41,18 +43,21 @@
     "landmarks": 4,
     "skip_link": true,
     "title": "리스크 · AFMX",
-    "first_card_open_screens": 4.3
+    "first_card_open_screens": 4.5
    },
    "sectors": {
-    "screens": 2,
-    "chars": 1007,
+    "screens": 2.5,
+    "chars": 1338,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
-    "targets": 30,
+    "targets": 42,
     "small_targets": 0,
     "small_target_list": [],
-    "jargon": [],
+    "jargon": [
+     "스프레드",
+     "%p"
+    ],
     "h1": 1,
     "heading_skips": 0,
     "first_heading": 1,
@@ -61,8 +66,8 @@
     "title": "섹터 · AFMX"
    },
    "past": {
-    "screens": 2.4,
-    "chars": 3138,
+    "screens": 2.5,
+    "chars": 3126,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
@@ -71,7 +76,6 @@
     "small_target_list": [],
     "jargon": [
      "스프레드",
-     "VIX",
      "중간값",
      "거래일",
      "변동성",
@@ -85,21 +89,16 @@
     "title": "과거 · AFMX"
    },
    "record": {
-    "screens": 3,
-    "chars": 2974,
+    "screens": 2.3,
+    "chars": 2088,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
-    "targets": 22,
+    "targets": 23,
     "small_targets": 0,
     "small_target_list": [],
     "jargon": [
-     "VIX",
-     "%p",
      "거래일",
-     "금리 곡선",
-     "금융 여건",
-     "낙폭",
      "변동성"
     ],
     "h1": 1,
@@ -110,8 +109,8 @@
     "title": "기록 · AFMX"
    },
    "method": {
-    "screens": 3.2,
-    "chars": 4304,
+    "screens": 3.3,
+    "chars": 4986,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13.5,
@@ -131,11 +130,11 @@
    },
    "weekly": {
     "screens": 1,
-    "chars": 297,
+    "chars": 295,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13.5,
-    "targets": 16,
+    "targets": 19,
     "small_targets": 0,
     "small_target_list": [],
     "jargon": [],
@@ -149,16 +148,17 @@
   },
   "en": {
    "home": {
-    "screens": 2.9,
-    "chars": 2274,
+    "screens": 3.2,
+    "chars": 1877,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
-    "targets": 31,
+    "targets": 53,
     "small_targets": 0,
     "small_target_list": [],
     "jargon": [
-     "trading day"
+     "VIX",
+     "volatility"
     ],
     "h1": 1,
     "heading_skips": 0,
@@ -168,12 +168,12 @@
     "title": "AFMX: What is left after the news"
    },
    "risks": {
-    "screens": 3.9,
-    "chars": 4623,
+    "screens": 7.6,
+    "chars": 8447,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
-    "targets": 28,
+    "targets": 51,
     "small_targets": 0,
     "small_target_list": [],
     "jargon": [
@@ -187,15 +187,17 @@
     "title": "Risks · AFMX"
    },
    "sectors": {
-    "screens": 2.3,
-    "chars": 2236,
+    "screens": 2.7,
+    "chars": 2781,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
-    "targets": 31,
+    "targets": 42,
     "small_targets": 0,
     "small_target_list": [],
-    "jargon": [],
+    "jargon": [
+     "spread"
+    ],
     "h1": 1,
     "heading_skips": 0,
     "first_heading": 1,
@@ -205,7 +207,7 @@
    },
    "past": {
     "screens": 2.7,
-    "chars": 5833,
+    "chars": 5817,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
@@ -214,7 +216,6 @@
     "small_target_list": [],
     "jargon": [
      "spread",
-     "VIX",
      "median",
      "trading day",
      "volatility",
@@ -228,8 +229,8 @@
     "title": "Past · AFMX"
    },
    "record": {
-    "screens": 3.3,
-    "chars": 5491,
+    "screens": 2.5,
+    "chars": 3858,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
@@ -237,11 +238,8 @@
     "small_targets": 0,
     "small_target_list": [],
     "jargon": [
-     "VIX",
      "trading day",
-     "drawdown",
-     "volatility",
-     "hindsight"
+     "volatility"
     ],
     "h1": 1,
     "heading_skips": 0,
@@ -251,8 +249,8 @@
     "title": "Record · AFMX"
    },
    "method": {
-    "screens": 3.3,
-    "chars": 8313,
+    "screens": 3.4,
+    "chars": 9577,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13.5,
@@ -274,11 +272,11 @@
    },
    "weekly": {
     "screens": 1,
-    "chars": 485,
+    "chars": 453,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13.5,
-    "targets": 17,
+    "targets": 18,
     "small_targets": 0,
     "small_target_list": [],
     "jargon": [],

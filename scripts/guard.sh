@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Append-only guard: published records, alerts, rule versions, residual and theme preregistrations, theme days,
+# Append-only guard: published records, alerts, rule versions, residual and theme preregistrations, theme days, shadow/ciss.csv,
 # theme test 1 sources, past cards and result,
 # forecasts and questions may be added but never changed or removed since BASE.
 #   bash scripts/guard.sh BASE
@@ -14,4 +14,5 @@ if [ -n "$changed" ]; then echo "Changed or removed:"; echo "$changed"; exit 1; 
 python scripts/forecast_math.py --guard "$base"
 python scripts/questions.py --guard "$base"
 python scripts/theme_rule.py --guard "$base"
+python scripts/shadow_ciss.py --guard "$base"
 echo "append-only guard passed against $(git rev-parse --short "$base")"
