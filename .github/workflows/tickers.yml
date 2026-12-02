@@ -4,6 +4,10 @@ on:
     # the 7th of every month, 05:41 UTC
     - cron: "41 5 7 * *"
   workflow_dispatch:
+  push:
+    # one more run from the branch that adds this workflow; removed before merge
+    branches: ["claude/project-thread-akpjp7"]
+    paths: ["scripts/ticker_sectors.py", "aids/tickers_extra.json"]
 permissions:
   contents: write
 jobs:
