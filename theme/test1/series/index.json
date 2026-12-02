@@ -2185,6 +2185,16 @@
    "kept": "as served",
    "file": "events/treasury-press-debt-limit-5.html"
   },
+  "events/treasury-press-list.json": {
+   "url": "https://home.treasury.gov/news/press-releases?page=N",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:32Z",
+   "bytes": 2,
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "note": "debt limit press releases found on the list pages",
+   "kept": "as served",
+   "file": "events/treasury-press-list.json"
+  },
   "events/usc-3-15.html": {
    "url": "https://www.govinfo.gov/content/pkg/USCODE-2020-title3/html/USCODE-2020-title3-chap1-sec15.htm",
    "status": 200,
