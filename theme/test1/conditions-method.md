@@ -1,98 +1,129 @@
-# Test 1b: how the 31 past cards get their conditions (draft for review, 2026-12-02)
+# Test 1b: how the 31 past cards get their conditions (fixed 2026-12-02, before any card is written)
 
-Plan: `theme/preregistration2.json`. This file says how each past card's conditions, deciding dates and condition
-changes are written. It is fixed before any condition is written and before any pick is computed. No card file
-exists yet.
+Plan: `theme/preregistration2.json`. This file fixes how each past card's measure, conditions, deciding dates and
+condition changes are made. It was written before any value was fetched and before any card or pick exists.
+Append-only once merged (`scripts/guard.sh`).
 
-한국어 요약: 과거 카드 31장의 조건을 사람이 한 장씩 쓰지 않고, 카드마다 공식 통계 하나를 정해 같은 공식으로 기준선을
-계산합니다. 조건 상태가 바뀐 날은 그 통계가 발표된 날이고, 근거 문서는 그 발표문입니다. 통계로 잴 수 없는 카드 다섯
-장은 법·인증 같은 공식 문서 사건으로 조건을 정하고, 표에 그 문서 종류를 미리 적습니다. 한 장('정책 불확실성')은
-잴 것이 없어 조건이 없습니다. 그래서 그 카드는 메인이 될 수 없습니다.
+한국어 요약: 과거 카드 31장의 조건을 사람이 쓰지 않고 규칙으로 만듭니다. 카드의 측정 통계는 그 카드에 고정된 EMV
+분야의 기본 통계(표 A)로 정합니다. 모든 통계는 월 단위로 맞추고, 개장 전 5년 자료로 같은 공식의 문턱을 계산합니다.
+문턱을 넘은 뒤에는 개장 때 값까지 돌아와야 상태가 풀립니다. 작성자가 고른 통계 표(표 B)로도 똑같이 돌려서, 두 표
+모두에서 통과해야 통과로 적습니다. 상수를 바꾼 민감도는 판정 없이 따로 보고합니다.
 
-## Why a formula, not hand-written conditions
+## Two tables, both must pass
 
-The rule's Main (tier 1) depends only on when a card's condition changes state. If conditions were written card by
-card today, their thresholds would carry hindsight about when things happened. So each card gets one measure from an
-official series, chosen in the table below, and one formula sets both of its conditions from data published before
-the card opened.
+- Table A (primary, by rule): each card's measure is the default statistic of the EMV category the card is mapped
+  to in `theme/preregistration2.json` (card_to_category). The writer chooses nothing per card.
+- Table B (check): the writer's per-card choice, kept because a category default can be a poor measure of a
+  particular card.
+- Test 1b is recorded as passed only if every pass bar of `preregistration2.json` holds with Table A and with
+  Table B. Both results are published.
 
-## The formula (series cards)
+## The formula
 
-- x: the measure as the agency publishes it, in the form named in the table (12-month change for price indexes;
-  level for rates and indexes).
-- v0: the last value published before the card's opening date.
-- s: the standard deviation of the 3-month change in x over the 5 years before the opening date (13 weeks for
-  weekly series; quarterly series use 1-quarter changes).
-- Worsened condition: x is at or beyond v0 + 1.5 s in the risk direction. State "reached" or "not_reached".
-- Resolved condition: x is at or beyond v0 − 1.5 s against the risk direction. State "met" or "not_met".
-- A condition changes state only on a release, using the value in that release as first published. The
-  `criteria_change` line has the release's own page as `doc` and its release date as `doc_date`.
-- Deciding dates (tier 2): the series' scheduled release dates inside the card's open period, from the agency's
-  release calendar or release archive.
-- Revisions: where the agency archives each release (BLS CPI, FOMC statements, Treasury yields, EIA prices), the first
-  published value is used. Where it does not, the current vintage is used and the card says so.
+- Monthly only. Every series is turned into one value per month: the monthly mean for daily and weekly series, the
+  monthly sum for weekly counts (CDC cases), the month's value for monthly series, the end-of-month value for the
+  FOMC range, the 12-month change or 12-month sum where the table says so.
+- A month's value is judged once, on its decision date: the release date of the agency's first publication of that
+  month's value (monthly series), or the first business day after the month ends (daily and weekly series, whose
+  last value for the month is out by then). The `criteria_change` line has that release's page (or the agency's data
+  page for daily and weekly series) as `doc` and the decision date as `doc_date`.
+- v0: the last monthly value whose decision date is before the card's opening date.
+- s: the standard deviation of 3-month changes of the monthly value over the 60 months before the opening.
+  If fewer than 8 three-month changes exist in that window (a series that did not exist), the card has no
+  condition from that series.
+- Worsened condition: becomes "reached" when the value is at or beyond v0 + 1.5 s in the card's risk direction;
+  returns to "not_reached" only when the value is back at or behind v0.
+- Resolved condition: becomes "met" when the value is at or beyond v0 − 1.5 s against the risk direction; returns
+  to "not_met" only when the value is back at or beyond v0.
+- Risk direction: the direction the card's label names; where it names none, the direction the box text names first
+  for that risk (card 2, "Fed policy risks": "overly restrictive", up).
+- Deciding dates (tier 2): the decision dates of the card's series inside the card's open period.
+- First releases: where the agency keeps each release (BLS CPI, FOMC statements, Treasury yields, EIA prices, MTS),
+  the first published value is used; otherwise the current vintage, and the card says so.
 
-Constants (1.5, 3 months, 5 years) are fixed here for every card; they are not tuned.
+Constants (1.5, 3-month changes, 60 months, 8 changes) are fixed here for every card.
 
-## The formula (event cards)
+## Event cards
 
-Five cards are about events with no fitting series. Their conditions are the official documents named in the table,
-known in kind on the opening date (an election certification, a law, a debt limit action). The document's date is the
-change date; its scheduled date, where one was published before the opening, is the deciding date.
+A card whose category default is an event (Table A: card 9; Table B: cards 9, 11, 22, 26) has one condition: the
+named official document. Its date is the change date; a date for it published before the opening is its deciding
+date. Card 22 (Table B) counts the first final rule after opening only; later rules do not change it again.
 
-## Per card
+## Table A: category defaults
 
-| # | Card (opens) | Measure, source | Risk direction | Form |
+| EMV category | Default statistic, source | Risk direction unless the label says otherwise |
+|---|---|---|
+| Macro – Inflation | CPI-U all items, 12-month change, BLS | up |
+| Macro – Interest Rates | 10-year Treasury par yield, monthly mean, Treasury | up |
+| Monetary Policy | FOMC target range upper bound, end of month, Federal Reserve | from the label or box |
+| Macro – Broad Quantity Indicators | Industrial production, 12-month change, of the card's country (China: NBS value added of industry) | down |
+| Infectious Disease | New cases, CDC, monthly sum | up |
+| Macro – Other Financial Indicators | OFR Financial Stress Index, monthly mean | up |
+| Financial Crises | Deposits, all commercial banks, H.8 monthly, Federal Reserve | down |
+| National Security Policy | Brent spot price, monthly mean, EIA | up |
+| Trade Policy | Customs duties, 12-month sum, Monthly Treasury Statement | up |
+| Elections and Political Governance | Event: the electoral vote count in Congress (Congressional Record) | — |
+| Government Spending, Deficits, and Debt | Federal deficit, 12-month sum, Monthly Treasury Statement | from the label |
+| Housing and Land Management | FHFA House Price Index, 12-month change | down |
+| Energy and Environmental Regulation | CPI-U energy, 12-month change, BLS | up |
+| Other Regulation, none | no default: the card has no condition and cannot be Main | — |
+
+## Both tables per card
+
+| # | Card (opens) | Category | Table A measure | Table B measure |
 |---|---|---|---|---|
-| 1 | Trade frictions (2019-05-06) | Customs duties, Monthly Treasury Statement (Treasury) | up | 12-month sum |
-| 2 | Fed policy risks (2019-05-06) | FOMC target range upper bound, FOMC statements (Fed) | change either way | level |
-| 3 | China sharp slowdown (2019-05-06) | Real GDP, year on year, NBS quarterly release | down | quarterly |
-| 4 | Global monetary policy efficacy (2019-11-15) | FOMC target range upper bound (Fed) | down | level |
-| 5 | Market liquidity (2019-11-15) | OFR Financial Stress Index, funding category (OFR) | up | weekly mean |
-| 6 | COVID-19 (2020-05-15) | New cases, weekly, CDC | up | weekly |
-| 7 | Efficacy of global policy response (2020-05-15) | FOMC target range upper bound (Fed) | down | level |
-| 8 | Corporate debt/credit cycle turn (2020-05-15) | OFR FSI, credit category | up | weekly mean |
-| 9 | U.S. political uncertainty (2020-11-09) | Event: electoral votes counted by Congress (Congressional Record) | — | event |
-| 10 | Corporate & SME stress/defaults (2020-11-09) | OFR FSI, credit category | up | weekly mean |
-| 11 | Insufficient fiscal stimulus (2020-11-09) | Event: a federal relief law enacted (govinfo public law) | — | event |
-| 12 | Vaccine-resistant variants (2021-05-06) | New cases, weekly, CDC | up | weekly |
-| 13 | Sharp rise in real interest rates (2021-05-06) | 10-year TIPS real yield, Treasury real yield curve | up | monthly mean |
-| 14 | Inflation surge (2021-05-06) | CPI-U all items, 12-month change, BLS | up | monthly |
-| 15 | Persistent inflation; monetary tightening (2021-11-08) | CPI-U all items, 12-month change, BLS | up | monthly |
-| 16 | China regulatory/property risks (2021-11-08) | NBS 70-city new home prices, number of cities falling month on month | up | monthly |
-| 17 | Russian invasion of Ukraine (2022-05-09) | Brent spot price, EIA | up | monthly mean |
-| 18 | Risk asset valuations/correction (2022-05-09) | OFR FSI, equity valuation category | up | weekly mean |
-| 19 | Market liquidity strains and volatility (2022-11-04) | OFR FSI, volatility category | up | weekly mean |
-| 20 | Higher energy prices (2022-11-04) | CPI-U energy, 12-month change, BLS | up | monthly |
-| 21 | Banking-sector stress (2023-05-08) | Deposits, all commercial banks, H.8 (Fed) | down | weekly |
-| 22 | U.S.-China tensions (2023-05-08) | Event: export-control or investment rules naming China (Federal Register) | — | event |
-| 23 | Market liquidity strains and volatility (2023-10-20) | OFR FSI, volatility category | up | weekly mean |
-| 24 | Commercial and residential real estate (2023-10-20) | FHFA House Price Index, 12-month change | down | monthly |
-| 25 | Policy uncertainty (2024-04-19) | none | — | no condition; cannot be Main |
-| 26 | Fiscal debt sustainability (2024-11-22) | Event: debt limit actions (Treasury letters to Congress, public law) | — | event |
-| 27 | Middle East tensions (2024-11-22) | Brent spot price, EIA | up | monthly mean |
-| 28 | Risks to global trade (2025-04-25) | Customs duties, Monthly Treasury Statement | up | 12-month sum |
-| 29 | Geopolitical risks (2025-11-07) | Brent spot price, EIA | up | monthly mean |
-| 30 | Higher long-term rates (2025-11-07) | 10-year Treasury par yield, Treasury | up | monthly mean |
-| 31 | Persistent inflation (2025-11-07) | CPI-U all items, 12-month change, BLS | up | monthly |
-
-Card 2 ("Fed policy risks") was cited in both directions in the May 2019 box (too restrictive, then too
-accommodative), so any change of the target range counts as a change; no resolved or worsened side.
+| 1 | Trade frictions (2019-05-06) | Trade Policy | customs duties | customs duties |
+| 2 | Fed policy risks (2019-05-06) | Monetary Policy | FOMC range, up | FOMC range, up |
+| 3 | China sharp slowdown (2019-05-06) | Broad Quantity | NBS industry value added, down | NBS industry value added, down |
+| 4 | Global monetary policy efficacy (2019-11-15) | Monetary Policy | FOMC range, down | FOMC range, down |
+| 5 | Market liquidity (2019-11-15) | Other Financial | OFR FSI | OFR FSI volatility category |
+| 6 | COVID-19 (2020-05-15) | Infectious Disease | CDC cases (short history: no condition) | CDC cases (no condition) |
+| 7 | Efficacy of global policy response (2020-05-15) | none | no condition | Fed total assets, H.4.1 monthly mean, down |
+| 8 | Corporate debt/credit cycle turn (2020-05-15) | Other Financial | OFR FSI | OFR FSI credit category |
+| 9 | U.S. political uncertainty (2020-11-09) | Elections | event: electoral count | event: electoral count |
+| 10 | Corporate & SME stress/defaults (2020-11-09) | Other Financial | OFR FSI | OFR FSI credit category |
+| 11 | Insufficient fiscal stimulus (2020-11-09) | Government Spending | federal deficit, down | event: a federal relief law enacted |
+| 12 | Vaccine-resistant variants (2021-05-06) | Infectious Disease | CDC cases | CDC cases |
+| 13 | Sharp rise in real interest rates (2021-05-06) | Interest Rates | 10-year par yield | 10-year TIPS real yield |
+| 14 | Inflation surge (2021-05-06) | Inflation | CPI | CPI |
+| 15 | Persistent inflation; monetary tightening (2021-11-08) | Inflation | CPI | CPI |
+| 16 | China regulatory/property risks (2021-11-08) | Other Regulation | no condition | NBS 70-city new home prices, cities falling month on month |
+| 17 | Russian invasion of Ukraine (2022-05-09) | National Security | Brent | Brent |
+| 18 | Risk asset valuations/correction (2022-05-09) | Other Financial | OFR FSI | OFR FSI equity valuation category |
+| 19 | Market liquidity strains and volatility (2022-11-04) | Other Financial | OFR FSI | OFR FSI volatility category |
+| 20 | Higher energy prices (2022-11-04) | Energy | CPI energy | CPI energy |
+| 21 | Banking-sector stress (2023-05-08) | Financial Crises | H.8 deposits | H.8 deposits |
+| 22 | U.S.-China tensions (2023-05-08) | National Security | Brent | event: first export-control or investment rule naming China (Federal Register) |
+| 23 | Market liquidity strains and volatility (2023-10-20) | Other Financial | OFR FSI | OFR FSI volatility category |
+| 24 | Commercial and residential real estate (2023-10-20) | Housing | FHFA HPI | FHFA HPI |
+| 25 | Policy uncertainty (2024-04-19) | none | no condition | no condition |
+| 26 | Fiscal debt sustainability (2024-11-22) | Government Spending | federal deficit, up | event: debt limit actions (Treasury letters, public law) |
+| 27 | Middle East tensions (2024-11-22) | National Security | Brent | Brent |
+| 28 | Risks to global trade (2025-04-25) | Trade Policy | customs duties | customs duties |
+| 29 | Geopolitical risks (2025-11-07) | National Security | Brent | Brent |
+| 30 | Higher long-term rates (2025-11-07) | Interest Rates | 10-year par yield | 10-year par yield |
+| 31 | Persistent inflation (2025-11-07) | Inflation | CPI | CPI |
 
 ## Baselines with these cards
 
-- (a) calendar only: the open card with the nearest deciding date ahead, from the dates above.
-- (b) document count only: the open card with the most releases or event documents dated in the last 7 days.
+- (a) calendar only: the open card with the nearest deciding date ahead.
+- (b) document count only: the open card with the most decision dates or event documents in the last 7 days.
 - (c) random: exact, from the number of open cards.
 
-## Weaknesses of this method
+## Reported, not judged
 
+The full run repeated with 1.0 and 2.0 in place of 1.5, and with 6-month changes in place of 3-month changes, for
+both tables. If test 1b passes at 1.5 but not at 1.0 or 2.0, the results will say the pass is unstable.
+
+## Weaknesses
+
+- The test uses conditions made by formula; the live cards use conditions written by people. Passing says the rule
+  works on formula conditions, not that it works on the live cards as written.
 - One measure per card is narrow: a war card measured by the oil price says when energy moved, not when the war did.
-- Weekly series (OFR, CDC, H.8) can change state more often than monthly ones, so their cards can be Main more often.
-  The 1.5 s band is the same for all; it is not tuned to even this out.
-- The measure for each card is still chosen by the writer, after the outcomes are known. The table is fixed here,
-  before any value is fetched.
-- OFR FSI categories are revised as the index is re-estimated; first releases are not archived.
-- NBS releases are read from NBS English press releases; the 70-city count is computed from the release table.
-- Data are read by GitHub Actions (this container cannot reach the agencies), and every release link is opened by the
+- Table B is the writer's choice, made after the outcomes are known. Table A removes that choice but uses category
+  defaults that can fit a card badly.
+- Cards with no condition (Table A: 6, 7, 16, 25) can never be Main, so they can never miss; that helps the rate.
+- OFR FSI is re-estimated, and its first releases are not archived; the current vintage is used.
+- NBS values come from NBS English press releases.
+- Data are read by GitHub Actions (this container cannot reach the agencies); every release link is opened by the
   workflow and its date checked before the run.
