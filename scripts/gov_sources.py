@@ -114,7 +114,9 @@ def treasury(kind, column):
     if kind not in _tcache:
         rows = {}
         try:
-            manifest = json.loads(_get(TREASURY_SITE + "/api/rates/manifest.json"))
+            if "manifest" not in _tcache:
+                _tcache["manifest"] = json.loads(_get(TREASURY_SITE + "/api/rates/manifest.json"))
+            manifest = _tcache["manifest"]
             this = dt.date.today().year
             for path in treasury_files(manifest, SLUG[kind], this - YEARS + 1, this):
                 rows.update(treasury_rows(_get(TREASURY_SITE + path)))
