@@ -25,7 +25,10 @@ jobs:
           python-version: "3.12"
       # plan: theme/test1/conditions-method.md; the files land in theme/test1/series/ (this container cannot reach the agencies)
       - run: sudo apt-get install -y poppler-utils
-      - run: python scripts/theme_test1b_fetch.py ${{ github.event.inputs.groups }}
+      # on a push, only the groups named here are fetched again (the others are already in theme/test1/series/)
+      - run: python scripts/theme_test1b_fetch.py ${{ github.event.inputs.groups || env.PUSH_GROUPS }}
+        env:
+          PUSH_GROUPS: treasury fed fhfa_news nbs_archive
       - name: Commit
         run: |
           git config user.name "risk-ledger-bot"

@@ -90,12 +90,20 @@ TREASURY_UA = {"User-Agent": "AFMX risk ledger (https://github.com/ksjaj-hub/ris
 
 
 def treasury():
+    """The yearly CSV first; when Treasury does not serve it (the market check saw the same on 2026-12-02), the
+    yearly XML feed of the same table."""
     for kind, tag in (("daily_treasury_yield_curve", "par"), ("daily_treasury_real_yield_curve", "real")):
         for y in range(2013, 2026):
             url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
                    f"daily-treasury-rates.csv/{y}/all?type={kind}&field_tdr_date_value={y}&page&_format=csv")
             code, raw, lm = get(url, headers=TREASURY_UA)
-            save(f"treasury/{tag}-{y}.csv", url, raw, status=code)
+            if code == 200 and raw:
+                save(f"treasury/{tag}-{y}.csv", url, raw, status=code)
+                continue
+            url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml"
+                   f"?data={kind}&field_tdr_date_value={y}")
+            code, raw, lm = get(url, headers=TREASURY_UA)
+            save(f"treasury/{tag}-{y}.xml", url, raw, status=code)
 
 
 # ---------- Federal Reserve: FOMC target range changes; H.8 and H.4.1 packages ----------
@@ -104,7 +112,7 @@ def fed():
     for y in range(2014, 2026):
         fetch(f"fed/fomc-historical-{y}.html", f"https://www.federalreserve.gov/monetarypolicy/fomchistorical{y}.htm")
     fetch("fed/fomccalendars.html", "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm")
-    for rel, want in (("H8", re.compile(r"^Deposits, all commercial banks", re.I)), ("H41", re.compile(r"^Total assets", re.I))):
+    for rel, want in (("H8", re.compile(r"^Deposits, all commercial banks", re.I)), ("H41", re.compile(r"^(?!Discontinued).*Total assets.*Wednesday level", re.I))):
         url = f"https://www.federalreserve.gov/datadownload/Output.aspx?rel={rel}&filetype=zip"
         code, raw, lm = get(url)
         ext = None
@@ -320,12 +328,18 @@ def mts_pdfs():
 
 def fhfa_news():
     """FHFA news releases list, pages until mid-2023: the monthly House Price Index releases and their dates."""
-    out = []
+    out, misses = [], 0
     for p in range(0, 120):
         url = f"https://www.fhfa.gov/news/news-release?page={p}"
         code, raw, lm = get(url)
+        print("  fhfa list page", p, code, flush=True)
         if code != 200:
-            break
+            misses += 1
+            if misses >= 4:
+                break
+            time.sleep(10)
+            continue
+        misses = 0
         body = text(raw)
         if p == 0:
             save("fhfa/news-release-0.html", url, raw)
@@ -361,9 +375,48 @@ def events2():
               f"https://home.treasury.gov/news/press-releases?title=debt+limit&publication-start-date=2024-11-22&publication-end-date=2025-12-31&page={p}")
 
 
+def nbs_archive():
+    """The NBS English list pages go back only to mid-2024. Older press release addresses are found in the Internet
+    Archive's index of www.stats.gov.cn/english/PressRelease/ (used only to find addresses); each release is then
+    read from www.stats.gov.cn itself and kept if its title is industrial production or 70-city prices."""
+    cdx = ("https://web.archive.org/cdx/search/cdx?url=www.stats.gov.cn/english/PressRelease/&matchType=prefix"
+           "&from=2014&to=2023&output=json&fl=original&filter=statuscode:200&collapse=urlkey&limit=200000")
+    code, raw, lm = get(cdx)
+    urls = set()
+    if code == 200:
+        for row in json.loads(raw)[1:]:
+            m = re.search(r"/english/PressRelease/(\d{6})/t(\d{8})_(\d+)\.html?$", row[0], re.I)
+            if m:
+                urls.add((m.group(2), f"https://www.stats.gov.cn/english/PressRelease/{m.group(1)}/t{m.group(2)}_{m.group(3)}.html"))
+    save("nbs/archive-index.json", cdx, json.dumps(sorted(urls), indent=0).encode(), status=200 if urls else code,
+         note="addresses only, from the Internet Archive index; every release is read from www.stats.gov.cn")
+    want = re.compile(r"industrial production|value[- ]added of (the )?industr|70 (medium|large)", re.I)
+    for day, url in sorted(urls):
+        if not ("20140101" <= day <= "20220630" and 9 <= int(day[6:]) <= 22):
+            continue
+        code, raw, lm = get(url)
+        if code != 200:
+            continue
+        t = re.search(r"<title>(.*?)</title>", text(raw), re.S)
+        title = html_unescape(re.sub(r"\s+", " ", t.group(1))).strip() if t else ""
+        if want.search(title):
+            body = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", text(raw))
+            body = re.sub(r"(?i)</t[dh]>", " | ", body)
+            body = re.sub(r"(?i)<br\s*/?>|</(p|div|tr|h\d|table)>", "\n", body)
+            body = html_unescape(re.sub(r"<[^>]+>", " ", body))
+            body = "\n".join(re.sub(r"[ \t\xa0]+", " ", l).strip() for l in body.splitlines() if l.strip())
+            save(f"nbs/release/{day}-{re.sub(r'[^a-z0-9]+', '-', title.lower())[:60]}.txt", url, raw, extract=title + "\n" + body + "\n",
+                 note="the page as text")
+
+
+def html_unescape(s):
+    import html
+    return html.unescape(s)
+
+
 GROUPS = {"bls": bls, "treasury": treasury, "fed": fed, "h8": h8_releases, "ofr": ofr, "eia": eia, "mts": mts,
           "fhfa": fhfa, "cdc": cdc, "nbs": nbs, "events": events,
-          "mts_pdfs": mts_pdfs, "fhfa_news": fhfa_news, "events2": events2}
+          "mts_pdfs": mts_pdfs, "fhfa_news": fhfa_news, "events2": events2, "nbs_archive": nbs_archive}
 
 
 def main(names):
