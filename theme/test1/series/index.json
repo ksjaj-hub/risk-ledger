@@ -2198,9 +2198,9 @@
   "fed/fomc-historical-2014.html": {
    "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2014.htm",
    "status": 200,
-   "read_at_utc": "2026-12-02T03:27Z",
+   "read_at_utc": "2026-12-02T03:32Z",
    "bytes": 96265,
-   "sha256": "f77be9f8ae70179b7c7733da01f87af1294bcc7ccdb427049b637cf723633cf3",
+   "sha256": "75e78456f95c8e2364b629a45ffad6027fe902011e5af1afd64291d154192653",
    "last_modified": "Thu, 17 Sep 2026 14:53:50 GMT",
    "kept": "as served",
    "file": "fed/fomc-historical-2014.html"
@@ -2208,9 +2208,9 @@
   "fed/fomc-historical-2015.html": {
    "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2015.htm",
    "status": 200,
-   "read_at_utc": "2026-12-02T03:27Z",
+   "read_at_utc": "2026-12-02T03:32Z",
    "bytes": 95417,
-   "sha256": "81b932a31f1430457c3452e0c6946b3e6ad3812634042047a05fcf6afe5925a8",
+   "sha256": "751808e624cde059b9c912a8c4d90574c5759b92cf704560caec5075bb06110b",
    "last_modified": "Thu, 17 Sep 2026 14:53:50 GMT",
    "kept": "as served",
    "file": "fed/fomc-historical-2015.html"
@@ -2218,9 +2218,9 @@
   "fed/fomc-historical-2016.html": {
    "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2016.htm",
    "status": 200,
-   "read_at_utc": "2026-12-02T03:27Z",
+   "read_at_utc": "2026-12-02T03:32Z",
    "bytes": 96005,
-   "sha256": "b09b8a744591907df385eee8130ae73df5883e3d2f28688110c590dfd6d31258",
+   "sha256": "a17b3952e88787d263639cefd8b328ac68c6948974fa82878b308a6cc5224f7c",
    "last_modified": "Thu, 17 Sep 2026 14:53:50 GMT",
    "kept": "as served",
    "file": "fed/fomc-historical-2016.html"
@@ -2228,9 +2228,9 @@
   "fed/fomc-historical-2017.html": {
    "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2017.htm",
    "status": 200,
-   "read_at_utc": "2026-12-02T03:27Z",
+   "read_at_utc": "2026-12-02T03:32Z",
    "bytes": 95376,
-   "sha256": "f2a784948aac07260aaea88c7efd45db0c31c57cc1eb950cd3635c71822bf0f7",
+   "sha256": "0df506cefd8d720dea275f05b5fad92a973635deba91b9a66c40d36851b08d76",
    "last_modified": "Thu, 17 Sep 2026 14:53:49 GMT",
    "kept": "as served",
    "file": "fed/fomc-historical-2017.html"
@@ -2238,9 +2238,9 @@
   "fed/fomc-historical-2018.html": {
    "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2018.htm",
    "status": 200,
-   "read_at_utc": "2026-12-02T03:27Z",
+   "read_at_utc": "2026-12-02T03:32Z",
    "bytes": 95881,
-   "sha256": "640431c597eed0190b059ff6f489d5c73ed8e13cbf560dbcbdbec1b6dd00be20",
+   "sha256": "2b1d6df50d9bacaea5fc03e300add4a916c45a7ae327ab419c3d32e3fa35d068",
    "last_modified": "Thu, 17 Sep 2026 14:53:50 GMT",
    "kept": "as served",
    "file": "fed/fomc-historical-2018.html"
@@ -2248,9 +2248,9 @@
   "fed/fomc-historical-2019.html": {
    "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2019.htm",
    "status": 200,
-   "read_at_utc": "2026-12-02T03:27Z",
+   "read_at_utc": "2026-12-02T03:32Z",
    "bytes": 97520,
-   "sha256": "cf555b2419591c5e6d6eadad1bec8b673964ab38e3c891d63cd55a6801d71acc",
+   "sha256": "dd91659cd38d7f718bd0bda1891d84171c68ce379942858ab1bf9c37fdcdafd1",
    "last_modified": "Thu, 17 Sep 2026 14:53:49 GMT",
    "kept": "as served",
    "file": "fed/fomc-historical-2019.html"
@@ -2258,9 +2258,9 @@
   "fed/fomc-historical-2020.html": {
    "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2020.htm",
    "status": 200,
-   "read_at_utc": "2026-12-02T03:27Z",
+   "read_at_utc": "2026-12-02T03:32Z",
    "bytes": 98731,
-   "sha256": "a112e07afdbf161744f39fa6351b6984e339175988be8c5995730c1fe89c4fb5",
+   "sha256": "fd1271d3933246b09fa86cd9a1b649adf7ce2ab5a0b23a167cf0df9d1d3e33ce",
    "last_modified": "Thu, 17 Sep 2026 14:53:49 GMT",
    "kept": "as served",
    "file": "fed/fomc-historical-2020.html"
@@ -2268,44 +2268,44 @@
   "fed/fomc-historical-2021.html": {
    "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2021.htm",
    "status": 404,
-   "read_at_utc": "2026-12-02T03:27Z",
+   "read_at_utc": "2026-12-02T03:32Z",
    "bytes": 0,
    "sha256": null
   },
   "fed/fomc-historical-2022.html": {
    "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2022.htm",
    "status": 404,
-   "read_at_utc": "2026-12-02T03:27Z",
+   "read_at_utc": "2026-12-02T03:32Z",
    "bytes": 0,
    "sha256": null
   },
   "fed/fomc-historical-2023.html": {
    "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2023.htm",
    "status": 404,
-   "read_at_utc": "2026-12-02T03:27Z",
+   "read_at_utc": "2026-12-02T03:32Z",
    "bytes": 0,
    "sha256": null
   },
   "fed/fomc-historical-2024.html": {
    "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2024.htm",
    "status": 404,
-   "read_at_utc": "2026-12-02T03:27Z",
+   "read_at_utc": "2026-12-02T03:32Z",
    "bytes": 0,
    "sha256": null
   },
   "fed/fomc-historical-2025.html": {
    "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2025.htm",
    "status": 404,
-   "read_at_utc": "2026-12-02T03:27Z",
+   "read_at_utc": "2026-12-02T03:32Z",
    "bytes": 0,
    "sha256": null
   },
   "fed/fomccalendars.html": {
    "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
    "status": 200,
-   "read_at_utc": "2026-12-02T03:27Z",
+   "read_at_utc": "2026-12-02T03:32Z",
    "bytes": 166359,
-   "sha256": "699b78742685c5e8ca9b556874d3a0d53d95e2d081f0b1293d43bb58ac2a7151",
+   "sha256": "2b6c1027a8a96a99089060ccb4ee9d98f395d219a6604ac2623e9edc58e914ec",
    "last_modified": "Wed, 18 Nov 2026 19:00:32 GMT",
    "kept": "as served",
    "file": "fed/fomccalendars.html"
@@ -2313,7 +2313,7 @@
   "fed/h41-series.csv": {
    "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H41&filetype=zip",
    "status": 200,
-   "read_at_utc": "2026-12-02T03:27Z",
+   "read_at_utc": "2026-12-02T03:32Z",
    "bytes": 9118062,
    "sha256": "edf10dfde7ab910de0cbc0f0b5bc2855193c1b61f5a7f9019f4fb2c58e5cb0d9",
    "note": "Data Download Program, the whole release as one zip; only the series whose description matches are kept",
@@ -2323,7 +2323,7 @@
   "fed/h8-series.csv": {
    "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H8&filetype=zip",
    "status": 200,
-   "read_at_utc": "2026-12-02T03:27Z",
+   "read_at_utc": "2026-12-02T03:32Z",
    "bytes": 8464082,
    "sha256": "33f29c80f2c9055926d45f42d7a03eedcd262e4ad7b4231c3a5761095f7f1033",
    "note": "Data Download Program, the whole release as one zip; only the series whose description matches are kept",
@@ -3015,9 +3015,9 @@
   "fed/openmarket.html": {
    "url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm",
    "status": 200,
-   "read_at_utc": "2026-12-02T03:27Z",
+   "read_at_utc": "2026-12-02T03:32Z",
    "bytes": 106396,
-   "sha256": "16440b6b6b4f546556c64a1cdb13933de6c84b768feda278e8cd45b13835b3c2",
+   "sha256": "13a41724563cb2ce11da85bbf47f06f429e94caea53c6927f13be7f9dd743534",
    "last_modified": "Wed, 16 Sep 2026 18:13:03 GMT",
    "kept": "as served",
    "file": "fed/openmarket.html"
@@ -3048,7 +3048,7 @@
   "fhfa/news-release-0.html": {
    "url": "https://www.fhfa.gov/news/news-release?page=0",
    "status": 200,
-   "read_at_utc": "2026-12-02T03:27Z",
+   "read_at_utc": "2026-12-02T03:32Z",
    "bytes": 98579,
    "sha256": "fb4806fe144dc069f19be69fb3810d2762e7d8935c6d3718726d4882d3cc2df6",
    "kept": "as served",
@@ -3057,7 +3057,7 @@
   "fhfa/news-releases.json": {
    "url": "https://www.fhfa.gov/news/news-release?page=N",
    "status": 200,
-   "read_at_utc": "2026-12-02T03:27Z",
+   "read_at_utc": "2026-12-02T03:32Z",
    "bytes": 6789,
    "sha256": "d0d3e9c50f88da05b9a30dec31c326f4204c44e52b81764d26d331587c702ec5",
    "note": "links, titles and dates read from the list pages; pages are not kept",
@@ -3553,6 +3553,16 @@
    "kept": "as served",
    "file": "mts/release-calendar.json"
   },
+  "nbs/archive-index.json": {
+   "url": "https://web.archive.org/cdx/search/cdx?url=www.stats.gov.cn/english/PressRelease/&matchType=prefix&from=2014&to=2023&output=json&fl=original&filter=statuscode:200&collapse=urlkey&limit=200000",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 192247,
+   "sha256": "86d6c4a5e568d1fb2060493b66f390ba34151889e46dd3a0c570a3f58a64e5dd",
+   "note": "addresses only, from the Internet Archive index; every release is read from www.stats.gov.cn",
+   "kept": "as served",
+   "file": "nbs/archive-index.json"
+  },
   "nbs/list-0.html": {
    "url": "https://www.stats.gov.cn/english/PressRelease/index.html",
    "status": 200,
@@ -3612,6 +3622,1696 @@
    "read_at_utc": "2026-12-02T03:27Z",
    "links": 506
   },
+  "nbs/release/20140120-industrial-production-operation-in-december-2013.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201401/t20140120_502500.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 163051,
+   "sha256": "5674757526c929858309d16ff837a64cb513db157fc06490dccf2928511a849f",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20140120-industrial-production-operation-in-december-2013.txt"
+  },
+  "nbs/release/20140120-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201401/t20140120_502522.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1282772,
+   "sha256": "0bcf5b0de342c207bca2e1a3a6475ffd5c57d46c495518253d9bee7ec749a838",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20140120-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20140314-industrial-production-operation-in-the-first-two-months-of-2.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201403/t20140314_524610.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 136402,
+   "sha256": "9fb08014f70d399ba1840a50a3d54c408f70753a5a7c11086a13e73d7adee189",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20140314-industrial-production-operation-in-the-first-two-months-of-2.txt"
+  },
+  "nbs/release/20140320-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201403/t20140320_527351.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1269723,
+   "sha256": "0442692d1c76b64b1e654ae964e47875eb835ab91ef747f880b6c4d1d61881c8",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20140320-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20140416-industrial-production-operation-in-march-2014.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201404/t20140416_540261.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 201518,
+   "sha256": "e5a16a7d48a6f8d197668d34702bf927e7acc7d13d413dfc4869d00b9693232e",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20140416-industrial-production-operation-in-march-2014.txt"
+  },
+  "nbs/release/20140422-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201404/t20140422_542963.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1287258,
+   "sha256": "19c51ccc63494e2ff7b0efbc585df8cb9539459ca18c8d906ec5b591b8686b97",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20140422-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20140513-industrial-production-operation-in-april-2014.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201405/t20140513_552584.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 205449,
+   "sha256": "8c68fcfd88f451145572f667154ac638dda69966fd8d48cff7aa5e080162b05b",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20140513-industrial-production-operation-in-april-2014.txt"
+  },
+  "nbs/release/20140519-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201405/t20140519_555182.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1287218,
+   "sha256": "b67a2bbb9869bbe3f3fb7e8b3707d6272b8c391096c4432df7798021f1667db5",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20140519-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20140613-industrial-production-operation-in-may-2014.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201406/t20140613_568399.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 201174,
+   "sha256": "c8fba53a437e7addd1cc1e6e9b880bf35bd78812be021258503f8e61fd2ed5c8",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20140613-industrial-production-operation-in-may-2014.txt"
+  },
+  "nbs/release/20140717-industrial-production-operation-in-june-2014.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201407/t20140717_582819.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 201265,
+   "sha256": "6ee3a4483157ad54679aa1d4633a0a0ddf74fd055ea404a456779683745bf502",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20140717-industrial-production-operation-in-june-2014.txt"
+  },
+  "nbs/release/20140718-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201407/t20140718_583878.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1286803,
+   "sha256": "3660d7ead2d809fd85cb8db7b9f04dc031f98fa2ea290115d67478a2e00f9f65",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20140718-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20140813-industrial-production-operation-in-july-2014.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201408/t20140813_595829.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 192521,
+   "sha256": "7f4b882bec08058cef8b7a3c3d08c350d0d69c6ce8a0e9165ccca864a6123825",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20140813-industrial-production-operation-in-july-2014.txt"
+  },
+  "nbs/release/20140818-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201408/t20140818_597509.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1285732,
+   "sha256": "7793ceda8d4bbb0fa15388f9b2224df297c834817e943c369b0d18cf4f6a3709",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20140818-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20140915-industrial-production-operation-in-august-2014.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201409/t20140915_609430.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 205586,
+   "sha256": "818753f58465cf8f581ae686c3048b516767dd159cbb9bb615efcc75eb69aa20",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20140915-industrial-production-operation-in-august-2014.txt"
+  },
+  "nbs/release/20140918-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201409/t20140918_611951.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1285808,
+   "sha256": "472961be2b125c149b3a3918e4a86b3b00b81b7d1d9e7f299762f6fbd6f527fe",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20140918-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20141021-industrial-production-operation-in-september-2014.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201410/t20141021_627158.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 201055,
+   "sha256": "4f89ae25b0508dff807d49945691dc814c51e5d8e8fc5ee0e6a77ca1e1228aa2",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20141021-industrial-production-operation-in-september-2014.txt"
+  },
+  "nbs/release/20141113-industrial-production-operation-in-october-2014.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201411/t20141113_637326.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 201575,
+   "sha256": "1b044d059314245ba2994e2f12aed29596179fdb09ae8ad2ef611a121eebe5f8",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20141113-industrial-production-operation-in-october-2014.txt"
+  },
+  "nbs/release/20141118-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201411/t20141118_639840.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1286451,
+   "sha256": "8f10070c1d8ecc03396ff1f5cb6d8b66e25eb3bedb7f95d15caa9674c29a3ab8",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20141118-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20141216-industrial-production-operation-in-november-2014.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201412/t20141216_653855.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 201391,
+   "sha256": "9647d085a6f0802de34c914a1d40262a44f8dd3c9e0ce08d9471168ed924a865",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20141216-industrial-production-operation-in-november-2014.txt"
+  },
+  "nbs/release/20141219-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201412/t20141219_656339.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1285478,
+   "sha256": "9d83c6de6d43e25a6d3820594f8a7d56d9a1db23bd8f65d1ba9f79219bda533f",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20141219-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20150120-industrial-production-operation-in-december-2014.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201501/t20150120_671528.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 200386,
+   "sha256": "d364b5e955646f994589077c507aba1fd0b2e9ccd7b4c1309d63776167c06cad",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20150120-industrial-production-operation-in-december-2014.txt"
+  },
+  "nbs/release/20150120-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201501/t20150120_671509.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1285792,
+   "sha256": "5ebd329e8c91c9a16dfa46e9b0701a68cffa26af4a17ee5717f23c84bbcd6cc0",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20150120-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20150217-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201502/t20150217_684850.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1251345,
+   "sha256": "babdba7c6d4e45138e9da13f8e30da7affd625ca594cae490403a1b3c3e433d6",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20150217-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20150311-industrial-production-operation-in-the-first-two-months-of-2.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201503/t20150311_692835.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 134115,
+   "sha256": "e9f725935327e1e3c16b017347a9d88a5600d8ba7062e41f03c0ea94e12c5e02",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20150311-industrial-production-operation-in-the-first-two-months-of-2.txt"
+  },
+  "nbs/release/20150318-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201503/t20150318_696450.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1285865,
+   "sha256": "0f420d5aec38d1da1de12520bab4df17fd31776f57a2354843e299dcea58a579",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20150318-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20150415-industrial-production-operation-in-march-2015.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201504/t20150415_712755.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 202756,
+   "sha256": "5345798ad15caa6783e593f9a53ea6e33d51adff59043b13e31b11054e6ce39b",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20150415-industrial-production-operation-in-march-2015.txt"
+  },
+  "nbs/release/20150420-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201504/t20150420_717800.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1286401,
+   "sha256": "1ef95b7aa4c316d0752530fe8250a1137b337327c173384da57ff823f2eca084",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20150420-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20150513-industrial-production-operation-in-april-2015.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201505/t20150513_813888.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 206946,
+   "sha256": "cc7f97700b14abaa9e60eb63d04e3d30c57a60ede5c6619fcbad4e9d6137780f",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20150513-industrial-production-operation-in-april-2015.txt"
+  },
+  "nbs/release/20150518-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201505/t20150518_834071.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1286998,
+   "sha256": "83797a7323e6da2a7e317dbee7ee9f6d84c9001917473b0a83a44af836ede3c6",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20150518-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20150612-industrial-production-operation-in-may-2015.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201506/t20150612_1158161.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 205340,
+   "sha256": "8ad6e90ac8037979fbfd9395e37369c3f17d6bf22e05a797cf56316a05dda70c",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20150612-industrial-production-operation-in-may-2015.txt"
+  },
+  "nbs/release/20150619-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201506/t20150619_1181136.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1286607,
+   "sha256": "b4d418e4cd05578a85ae217111b81237545f308fa2bfd44f3b0326a03f9119c4",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20150619-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20150715-industrial-production-operation-in-june-2015.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201507/t20150715_1215426.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 205425,
+   "sha256": "5115bbeb98a804c1856674fa9a51212d64923e93a6dcf1ff32f3fef9d6800094",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20150715-industrial-production-operation-in-june-2015.txt"
+  },
+  "nbs/release/20150720-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201507/t20150720_1217565.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1304650,
+   "sha256": "ae8a1ffc191e076f83027be6446196796adce0e4e061109b921bd4af03cd8538",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20150720-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20150812-industrial-production-operation-in-july-2015.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201508/t20150812_1229404.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 205413,
+   "sha256": "509b59ef1b9180ebba161b7ad9bc620b64f2a90091d95f49d22b458735a5093f",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20150812-industrial-production-operation-in-july-2015.txt"
+  },
+  "nbs/release/20150915-industrial-production-operation-in-august-2015.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201509/t20150915_1245026.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 202406,
+   "sha256": "b9faff87fa1f1e5199384608f68577bf201a807f6d558815da5588338ef9ac56",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20150915-industrial-production-operation-in-august-2015.txt"
+  },
+  "nbs/release/20151019-industrial-production-operation-in-september-2015.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201510/t20151019_1258086.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 205073,
+   "sha256": "d6f97770d65bf7afa987e0cac772674bf22a97b81f36681e9dd2e5d96eaca52d",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20151019-industrial-production-operation-in-september-2015.txt"
+  },
+  "nbs/release/20151111-industrial-production-operation-in-october-2015.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201511/t20151111_1271430.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 207405,
+   "sha256": "d3971d28e374f8e5f2791abea77e835fb3e170bd43f0af27a6fd5f269c208b80",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20151111-industrial-production-operation-in-october-2015.txt"
+  },
+  "nbs/release/20151118-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201511/t20151118_1277591.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1269622,
+   "sha256": "3e371f34a3148395777938e86160dbcb201572fae9fb44611a654c18c1583f39",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20151118-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20151216-industrial-production-operation-in-november-2015.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201512/t20151216_1290606.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 207615,
+   "sha256": "3cd08243eb4373cc5379ccd19a5a87336d6ee5b8e0601289a35a762247ba6dea",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20151216-industrial-production-operation-in-november-2015.txt"
+  },
+  "nbs/release/20151221-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201512/t20151221_1293029.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1269602,
+   "sha256": "1ce13b6f0e1d4ea994907ddf739622d34b3d9cfa5f99926c0c297fbb0620373b",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20151221-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20160118-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201601/t20160118_1305668.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1267739,
+   "sha256": "12727b76444d2afe43fc1ac747f99b50f2adb50e5c08d70db1299237bdeb1546",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20160118-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20160119-industrial-production-operation-in-december-2015.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201601/t20160119_1306463.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 206612,
+   "sha256": "8430f71b00d90b53d5389f10b23632b71b108d1d6b24527fac1dcb78f52204ce",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20160119-industrial-production-operation-in-december-2015.txt"
+  },
+  "nbs/release/20160316-industrial-production-operation-in-first-two-months-of-2016.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201603/t20160316_1331846.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 152645,
+   "sha256": "56e491f25941b9a895ef2b8ed2cb0b72b0aa6d17032843ca17445d32fc5a04fc",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20160316-industrial-production-operation-in-first-two-months-of-2016.txt"
+  },
+  "nbs/release/20160322-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201603/t20160322_1334062.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1262674,
+   "sha256": "e7248425365f10234c3c04ad0bec202cf13b87cce06efd73d87c29feadd2e672",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20160322-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20160418-industrial-production-operation-in-march-2016.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201604/t20160418_1345131.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 213667,
+   "sha256": "2320178ed8f211da20f05d2f7578e2a55eeae8560d83523ee2f778db2528f9ac",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20160418-industrial-production-operation-in-march-2016.txt"
+  },
+  "nbs/release/20160418-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201604/t20160418_1345163.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1270128,
+   "sha256": "f426fcf8af0043b2fcaf7546b94172d2092ea0e864f18e66b3851c2475a9c620",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20160418-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20160519-industrial-production-operation-in-april-2016.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201605/t20160519_1358223.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 217088,
+   "sha256": "b3fa58b5a97aa5f462753d1758c562e2c9f1cc9c9b1e080b182202931ab3d580",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20160519-industrial-production-operation-in-april-2016.txt"
+  },
+  "nbs/release/20160520-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201605/t20160520_1358744.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1269766,
+   "sha256": "5e4b3cde2285a75eb0f1fd4570388c84a667dd0d8948113d0d4aafd8b2d8f719",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20160520-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20160613-industrial-production-operation-in-may-2016.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201606/t20160613_1366848.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 215071,
+   "sha256": "4a276ca3d3ff4794a31f9a4524af1122a8357f4c8a51cfe2b571e350dcbc975f",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20160613-industrial-production-operation-in-may-2016.txt"
+  },
+  "nbs/release/20160622-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201606/t20160622_1369871.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1264761,
+   "sha256": "540066bc896619b10f32b53368682454a4c150ff33dd08fc07b8d3bf560258c7",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20160622-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20160715-industrial-production-operation-in-june-2016.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201607/t20160715_1378001.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 223130,
+   "sha256": "9410d40ca00c9d2158cb603b2bb42f70f9bc56c10538fe7adc72bce2d4ae373b",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20160715-industrial-production-operation-in-june-2016.txt"
+  },
+  "nbs/release/20160718-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201607/t20160718_1378781.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1264487,
+   "sha256": "ee1f94f5cd8fc6b81f47367b55436d3c0b3dad200039f9f510c13a23c2414119",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20160718-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20160817-industrial-production-operation-in-july-2016.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201608/t20160817_1389471.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 226524,
+   "sha256": "21842939a248c793d1d60d26fbb36ca8e639674be521d01564967fc145491235",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20160817-industrial-production-operation-in-july-2016.txt"
+  },
+  "nbs/release/20160920-industrial-production-operation-in-august-2016.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201609/t20160920_1401700.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 227533,
+   "sha256": "e76d158f13af3ee4429cba86099c74f576f7b476322391b1ded2566045f045f9",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20160920-industrial-production-operation-in-august-2016.txt"
+  },
+  "nbs/release/20160920-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201609/t20160920_1401939.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1262741,
+   "sha256": "dc7a1599552f7e537d2b97564530201bf3a9830313988c34d9031f12ad210843",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20160920-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20161020-industrial-production-operation-in-september-2016.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201610/t20161020_1411993.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 222601,
+   "sha256": "ac541c114f44fa7af8935c74904895199446fd5326f965d366ebb72c45327ecb",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20161020-industrial-production-operation-in-september-2016.txt"
+  },
+  "nbs/release/20161115-industrial-production-operation-in-october-2016.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201611/t20161115_1429462.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 224949,
+   "sha256": "ed56c3f52043ab46deb4ad3778406b1d552dfa39a520e4696534d8c764981f1f",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20161115-industrial-production-operation-in-october-2016.txt"
+  },
+  "nbs/release/20161214-industrial-production-operation-in-november-2016.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201612/t20161214_1441601.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 223444,
+   "sha256": "722d67bbd2e0a9bab504a9af4ecc165a96261d480700e99f7808582459b0e382",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20161214-industrial-production-operation-in-november-2016.txt"
+  },
+  "nbs/release/20161219-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201612/t20161219_1443281.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1323768,
+   "sha256": "59cfa984c32df936bdcd5f1fe3d45c6e31fa9f6a2947624979572a2dbcf1dc34",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20161219-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20170119-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201701/t20170119_1455425.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1328835,
+   "sha256": "3b57d6a0552d4dc3af6f741d6e351f7e9e9616cb1fb3cd2190b9e3ffac1dddf4",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20170119-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20170122-industrial-production-operation-in-december-2016.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201701/t20170122_1456800.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 227523,
+   "sha256": "c0caa729ee3729a8b2f9e4b7b706c7d351c8f5bfccb9744182a5444523845150",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20170122-industrial-production-operation-in-december-2016.txt"
+  },
+  "nbs/release/20170222-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201702/t20170222_1465428.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1294803,
+   "sha256": "8355a40c531324c8d6314f9abd5f527672bfd9320aab6175e332445d39f4af23",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20170222-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20170315-industrial-production-operation-in-the-first-two-months-of-2.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201703/t20170315_1473217.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 153968,
+   "sha256": "093babaca3f50085931180fff2490b478baa08ecda4d530fd7c8b7378a25eaf2",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20170315-industrial-production-operation-in-the-first-two-months-of-2.txt"
+  },
+  "nbs/release/20170320-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201703/t20170320_1475184.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1307925,
+   "sha256": "cf44742db1954c1c9ccde2e0220ded068959c678c90dc401075697dde42bfe2c",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20170320-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20170418-industrial-production-operation-in-march-2017.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201704/t20170418_1485733.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 223106,
+   "sha256": "a21b915c26a8263b9453fb365490be900b54e887db06734a065b35bde739b56a",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20170418-industrial-production-operation-in-march-2017.txt"
+  },
+  "nbs/release/20170418-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201704/t20170418_1485787.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1334500,
+   "sha256": "bdd7859ce25edc022c8c5b980c4cc816e5e34d63742dea10aaa19434a1db52ed",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20170418-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20170516-industrial-production-operation-in-april-2017.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201705/t20170516_1494798.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 228002,
+   "sha256": "16ffba472d98fa0d6618cecd76c8bdad8b032e9040fb6810f69507ee962c8da2",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20170516-industrial-production-operation-in-april-2017.txt"
+  },
+  "nbs/release/20170518-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201705/t20170518_1495578.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1330077,
+   "sha256": "b884a11e2ff47604a88a1e83a0a8ce4c603d18e470d3951f5289f4ab52a7c1d8",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20170518-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20170615-industrial-production-operation-in-may-2017.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201706/t20170615_1503726.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 227556,
+   "sha256": "8ae1345d51bdd5faeb7f1efd46b9f6e03565c430f88eba1132c9e7af1d346cd0",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20170615-industrial-production-operation-in-may-2017.txt"
+  },
+  "nbs/release/20170619-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201706/t20170619_1504947.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1330352,
+   "sha256": "70a1f3d8bf5d02671388c6cf773b16752f9ace18b13f192a150cf796a06080e5",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20170619-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20170718-industrial-production-operation-in-june-2017.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201707/t20170718_1514096.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 223859,
+   "sha256": "f591e898659003d3b0803090febad3983c252de0c594f9d1d188b1701f714b82",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20170718-industrial-production-operation-in-june-2017.txt"
+  },
+  "nbs/release/20170718-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201707/t20170718_1514193.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1411168,
+   "sha256": "cdf4036b784b7ecd54d59b70b0207a5a919c4cbd2b37240a999f6f4cac31c69e",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20170718-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20170815-industrial-production-operation-in-july-2017.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201708/t20170815_1523562.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 235910,
+   "sha256": "5b8c9b74485fe226f9c3c3617fba10723c2059214456cddbe455ceb6b536bd01",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20170815-industrial-production-operation-in-july-2017.txt"
+  },
+  "nbs/release/20170818-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201708/t20170818_1525330.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1388962,
+   "sha256": "92d119154dbac5a5e198b47ab239d176818bd1c5bf21ceaffb259a062d010f6a",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20170818-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20170915-industrial-production-operation-in-august-2017.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201709/t20170915_1534523.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 239385,
+   "sha256": "df1941a84944c7d33390a73d1bdccfda21879339ab4dcc80c5b704e8a62f303b",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20170915-industrial-production-operation-in-august-2017.txt"
+  },
+  "nbs/release/20170918-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201709/t20170918_1535229.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1409601,
+   "sha256": "afee8d39edc7e5c9204b01b5395b37a2173c293445410b1e016f4cb9ed140780",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20170918-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20171115-industrial-production-operation-in-october-2017.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201711/t20171115_1553760.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 237670,
+   "sha256": "dff3d2589b3137beab40204df4f473ce6e21e5ec1c74328c3b4301dcc2e75dc9",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20171115-industrial-production-operation-in-october-2017.txt"
+  },
+  "nbs/release/20171120-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201711/t20171120_1555155.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1389400,
+   "sha256": "91bac34045446c9470bace07160168efc8526295d6e54a4c45943d980b9e101c",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20171120-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20171214-industrial-production-operation-in-november-2017.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201712/t20171214_1563301.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 233661,
+   "sha256": "5961db013ea4ffa3b66135b1ac8cc2e81078bfa057e1282ef521d3a491c3feeb",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20171214-industrial-production-operation-in-november-2017.txt"
+  },
+  "nbs/release/20171220-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201712/t20171220_1565199.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1361588,
+   "sha256": "86bfcec121a92bf13a81d173f50e608355d3894f565ac5fd9272a9d53bf081ad",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20171220-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20180118-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201801/t20180118_1574960.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1387479,
+   "sha256": "0441996baef71b2307256501b64945a50c3e818176d97e9158076b1b51235961",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20180118-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20180316-industrial-production-operation-in-the-first-two-months-of-2.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201803/t20180316_1588382.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 161158,
+   "sha256": "1f5d87abf1a316365a3fc760c09acb9dfb3e7669eb5283af1192517dd8f8f049",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20180316-industrial-production-operation-in-the-first-two-months-of-2.txt"
+  },
+  "nbs/release/20180319-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201803/t20180319_1588820.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1233420,
+   "sha256": "1ca54412d029a38df7eb2aa773b5dd50715c919f8a180e03ce1545b2beb8a54a",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20180319-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20180418-industrial-production-operation-in-march-2018.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201804/t20180418_1594699.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 238071,
+   "sha256": "f567038f889727bf33e9c4de6784bb744ecf042c1585f25d641a085993463280",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20180418-industrial-production-operation-in-march-2018.txt"
+  },
+  "nbs/release/20180419-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201804/t20180419_1595004.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1230014,
+   "sha256": "a13a0a0a50c768c457ca810fd87e89dbecebb70f25107f9a3466b3f1e2092b78",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20180419-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20180516-industrial-production-operation-in-april-2018.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201805/t20180516_1599740.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 233225,
+   "sha256": "0673ed88b8f0a1d835e4e72eff6282c9736d5a9706817a1add1ac8060316e16f",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20180516-industrial-production-operation-in-april-2018.txt"
+  },
+  "nbs/release/20180516-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201805/t20180516_1599748.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1227545,
+   "sha256": "884243f5c6feda854c4651797ca77f205d14c7a7e6845e654b00d4e605fe75a6",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20180516-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20180615-industrial-production-operation-in-may-2018.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201806/t20180615_1604837.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 235150,
+   "sha256": "dffcbfe28a0c825388049998a84fa0473d10d7643a5a4169174ab15da8f1fab8",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20180615-industrial-production-operation-in-may-2018.txt"
+  },
+  "nbs/release/20180615-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201806/t20180615_1604841.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1227543,
+   "sha256": "8c0282019f5fff180f2ac1e84ee2a413b04e8b54f803ce0ca004fa370b7251e6",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20180615-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20180718-industrial-production-operation-in-june-2018.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201807/t20180718_1610627.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 238190,
+   "sha256": "3040e3590a4199007341dc90a32eae92beb563c3ab8f39a52a2c28f5ea672fab",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20180718-industrial-production-operation-in-june-2018.txt"
+  },
+  "nbs/release/20180719-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201807/t20180719_1610877.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1227058,
+   "sha256": "308c989e9dbce7f867fff5ff45579182f5161a591db11ebc708b9b98c785b6bf",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20180719-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20180814-industrial-production-operation-in-july-2018.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201808/t20180814_1615858.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 235053,
+   "sha256": "22ed03773286104998bd53175235de7e8860a1b50bc8232d13c24328775ce186",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20180814-industrial-production-operation-in-july-2018.txt"
+  },
+  "nbs/release/20180815-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201808/t20180815_1616081.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1227507,
+   "sha256": "ff445eb02f20c7ce9e7beddac8a334408a292ea220668c9e3e1bc93315f4aa88",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20180815-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20180914-industrial-production-operation-in-august-2018.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201809/t20180914_1623013.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 233588,
+   "sha256": "61a3aa0e117b716fd5c85269d933095d17d0dd7a0398e581075b954f59c7a324",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20180914-industrial-production-operation-in-august-2018.txt"
+  },
+  "nbs/release/20180917-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201809/t20180917_1623226.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1241659,
+   "sha256": "5b9dea627251562ea5ce04f443d8023c74db565511be3584e9d0af04ea38472f",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20180917-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20181019-industrial-production-operation-in-september-2018.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201810/t20181019_1628727.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 239582,
+   "sha256": "c27358922d35f69b0967316d7a7029da153b39d4c14da2f5cb6ee50610515542",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20181019-industrial-production-operation-in-september-2018.txt"
+  },
+  "nbs/release/20181022-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201810/t20181022_1629019.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1214616,
+   "sha256": "503ad794a0a590c6037037e87da52509a333f5a8c0e6db5dc3904454a7b13517",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20181022-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20181115-industrial-production-operation-in-october-2018.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201811/t20181115_1633819.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 228250,
+   "sha256": "5f27437ef9b0986cce44196f096b96803d15396c10ec87862e977ba984dc53ee",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20181115-industrial-production-operation-in-october-2018.txt"
+  },
+  "nbs/release/20181115-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201811/t20181115_1633772.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1199155,
+   "sha256": "e499cbfd42897b02ddd9c5dfeb4bad77b1da0c60a9f96620cf4733b4221c0636",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20181115-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20181217-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201812/t20181217_1639809.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1199455,
+   "sha256": "5aea013a0ad97037cdeef6d3f2ea2fd79abf8d7b5a2b5f29920031c7f0d3df5e",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20181217-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20181219-industrial-production-operation-in-november-2018.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201812/t20181219_1640302.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 229369,
+   "sha256": "a1202b4319f1b59f78326ed1b3aebad6b63b159215e2f20358a39adabd6712b7",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20181219-industrial-production-operation-in-november-2018.txt"
+  },
+  "nbs/release/20190117-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201901/t20190117_1645410.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1197075,
+   "sha256": "717a78e3cff4ac87d03eff894cc97fbbf7bebcf70b996f7487149d94161aa3b5",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20190117-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20190122-industrial-production-operation-in-december-2018.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201901/t20190122_1646108.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 229236,
+   "sha256": "73cd8df8dd93836641f1a72be346b620006d1a860866765c7189cf7b917d6202",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20190122-industrial-production-operation-in-december-2018.txt"
+  },
+  "nbs/release/20190222-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201902/t20190222_1650311.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1132178,
+   "sha256": "e9eb5b43026c886cddb619a29b01bd1cf79191544cc48d1683b96c21e2b57a29",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20190222-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20190315-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201903/t20190315_1654102.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 2125237,
+   "sha256": "ebc843b6d8884e91165a720d63c20ae17629fab20e1e0a5b22d3b3b130d7acb9",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20190315-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20190319-industrial-production-operation-in-the-first-two-months-of-2.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201903/t20190319_1654963.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 253866,
+   "sha256": "d079da581a608f377a61165c5d412a6b514e841c579f852ba9f2b1363b7fc6c4",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20190319-industrial-production-operation-in-the-first-two-months-of-2.txt"
+  },
+  "nbs/release/20190416-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201904/t20190416_1659789.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 2126359,
+   "sha256": "c855800089490199366b1023ba325321cc612513086f4935505c53dfaaa1e5e0",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20190416-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20190417-industrial-production-operation-in-march-2019.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201904/t20190417_1660114.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 399753,
+   "sha256": "5758d325a9ee5d8d7486b29319c28ccc1a3a09d390e9c7233af03aa657d32d2b",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20190417-industrial-production-operation-in-march-2019.txt"
+  },
+  "nbs/release/20190515-industrial-production-operation-in-april-2019.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201905/t20190515_1665171.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 232214,
+   "sha256": "e31004519774dce96efc639111ac3720968f4a1aa3037b8224a82357e14f3b28",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20190515-industrial-production-operation-in-april-2019.txt"
+  },
+  "nbs/release/20190522-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201905/t20190522_1666352.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1120609,
+   "sha256": "d5c0896d1ea2f35266ed10d1ff4a46f9cc6147ce49b38bfbff406ad96130524c",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20190522-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20190617-industrial-production-operation-in-may-2019.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201906/t20190617_1670875.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 281099,
+   "sha256": "e9d542be274d10ea792feca422c57cbe10f7ce6b9af0d3e819994580edfd326d",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20190617-industrial-production-operation-in-may-2019.txt"
+  },
+  "nbs/release/20190618-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201906/t20190618_1671088.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1439181,
+   "sha256": "973aae69e681ee0e5c52be5e2dee42eaeb5e08d4657e12061fe1a4d00f4b3dcc",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20190618-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20190716-industrial-production-operation-in-june-2019.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201907/t20190716_1676440.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 228935,
+   "sha256": "efc057a03f9d8935651c29032ebf5abf432524d706a3447e2c4b5cdab5eb23f0",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20190716-industrial-production-operation-in-june-2019.txt"
+  },
+  "nbs/release/20190716-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201907/t20190716_1676345.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1135661,
+   "sha256": "c5cdaca1cdb562fab36946242c43f134e1cd0c5df72a0bc9ebcd4154a98623f0",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20190716-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20190815-industrial-production-operation-in-july-2019.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201908/t20190815_1691517.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 232893,
+   "sha256": "8685357504527207174ae13a79d4a499240204ece772a9003a7eb0320f2ad1b4",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20190815-industrial-production-operation-in-july-2019.txt"
+  },
+  "nbs/release/20190917-industrial-production-operation-in-august-2019.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201909/t20190917_1697963.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 229916,
+   "sha256": "32eb41bbf8790aef6a6b74fa3533370d835bea29e13d4225ceb79a9b2c85b822",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20190917-industrial-production-operation-in-august-2019.txt"
+  },
+  "nbs/release/20190917-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201909/t20190917_1698040.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1104909,
+   "sha256": "62405a38e866ff78d9f689e34124fe6cd5c3d0ebc592c136bf37ea0dfe4905ef",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20190917-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20191021-industrial-production-operation-in-september-2019.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201910/t20191021_1704090.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 231298,
+   "sha256": "4a3e802ecf3ad7ebc9e25b4ea8de590ba221f499a0f222ec30f99d65f996b4b9",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20191021-industrial-production-operation-in-september-2019.txt"
+  },
+  "nbs/release/20191021-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201910/t20191021_1704333.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1100881,
+   "sha256": "5c1856594e7b730616b836ab1590afe2b1637a6768c0a9539f6e28e170a3c47f",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20191021-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20191115-industrial-production-operation-in-october-2019.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201911/t20191115_1709585.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 229695,
+   "sha256": "7dc3fdc947651d2c5951a8c3ae0845a755991672c3c1784b343a6dbc84e2e363",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20191115-industrial-production-operation-in-october-2019.txt"
+  },
+  "nbs/release/20191118-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201911/t20191118_1709829.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1104818,
+   "sha256": "e9fc158281e3de7367c3d796eb515fef04ce8a27916c3ab2e7507a192160a80a",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20191118-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20191216-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201912/t20191216_1717707.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1104783,
+   "sha256": "3fb12187211304c082f80a0bf9215dd2122ac228ae34cfc5d495443605db8953",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20191216-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20191217-industrial-production-operation-in-november-2019.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/201912/t20191217_1717989.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 231285,
+   "sha256": "a3b82fc00d3776d973b7cffd4f5420affda43ff237f30a73712a4bea76b19450",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20191217-industrial-production-operation-in-november-2019.txt"
+  },
+  "nbs/release/20200116-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202001/t20200116_1723191.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1102825,
+   "sha256": "9270fa9f9af6a550f00b1f69cf41f0ffdd16cb837295a5bb9d24ee27ecd43acf",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20200116-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20200119-industrial-production-operation-in-december-2019.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202001/t20200119_1723613.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 231974,
+   "sha256": "3ee0b18f57eaf743a0f9030f40c5e65f9c222b0de029a223fd6b88867604de04",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20200119-industrial-production-operation-in-december-2019.txt"
+  },
+  "nbs/release/20200217-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202002/t20200217_1726742.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1140169,
+   "sha256": "b5387db7f10847ee28b83b4bc89c711e3d5a37ff643e903e83fdae5594924607",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20200217-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20200316-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202003/t20200316_1732288.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1108732,
+   "sha256": "e0eeec8d1e6948d9dd140e8ca419ad058c6d135238d3305193cc167786a5dd2b",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20200316-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20200317-industrial-production-operation-in-the-first-two-months-of-2.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202003/t20200317_1732640.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 161708,
+   "sha256": "77462b0558dc1506287706f5d02dcd639f7d6bfcf294e1a37d040883db782f7e",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20200317-industrial-production-operation-in-the-first-two-months-of-2.txt"
+  },
+  "nbs/release/20200416-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202004/t20200416_1739083.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1104739,
+   "sha256": "bcd0ae528f9f2ec5d3c503e70dedac9f98816ef5391a7d8ce8c559ef739f637a",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20200416-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20200420-industrial-production-operation-in-march-2020.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202004/t20200420_1739746.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 226930,
+   "sha256": "b8e0cfdebddc8e96974b0a5f51a7035346bbf7c46a9728bf73a6e2d6c1baa356",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20200420-industrial-production-operation-in-march-2020.txt"
+  },
+  "nbs/release/20200518-industrial-production-operation-in-april-2020.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202005/t20200518_1745951.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 231044,
+   "sha256": "c1fcf1990f3973edded4fc671169534adb631df2ff4817df129fc3e576fe5bf9",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20200518-industrial-production-operation-in-april-2020.txt"
+  },
+  "nbs/release/20200518-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202005/t20200518_1745998.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1104782,
+   "sha256": "48377966375efa406489ebc7cdd7c0f2de54a198ac09646432e5d92ce57ee58f",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20200518-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20200615-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202006/t20200615_1760113.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1100809,
+   "sha256": "40b67d16b9fe4957bcbf4b9ac28facbb35dd6dfa47b005a6da4ed0f1176aaf6f",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20200615-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20200616-industrial-production-operation-in-may-2020.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202006/t20200616_1760429.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 231170,
+   "sha256": "a7c6b92d2e5deb5ea57fb6754635faa38ce18594f9623ac57fd664205245df6c",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20200616-industrial-production-operation-in-may-2020.txt"
+  },
+  "nbs/release/20200716-industrial-production-operation-in-june-2020.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202007/t20200716_1776318.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 346403,
+   "sha256": "d89e0016a76c102e6229cc80b7a806f819b8b471b9cda469980c74aa1a6bf63d",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20200716-industrial-production-operation-in-june-2020.txt"
+  },
+  "nbs/release/20200716-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202007/t20200716_1776239.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1104815,
+   "sha256": "d0b95c2d094bbefc3ed7f803598928e6c3d1f0261b698789f6ad369c60c32178",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20200716-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20200814-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202008/t20200814_1783026.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1104812,
+   "sha256": "4805286f17fbbe4af5aefbd51c390de567f1defd54802b280b228d7fa5e5dc85",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20200814-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20200817-industrial-production-operation-in-july-2020.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202008/t20200817_1783463.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 229637,
+   "sha256": "72f654a940ccf5f45228c8180d86cb24e458916ef4de28942243fc871166f91d",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20200817-industrial-production-operation-in-july-2020.txt"
+  },
+  "nbs/release/20200914-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202009/t20200914_1789200.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1104408,
+   "sha256": "81246fb3ca70b510cce5a6cf8ff8e84e98e706b458d45f01b6b04e7f6cc89a37",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20200914-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20200916-industrial-production-operation-in-august-2020.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202009/t20200916_1789764.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 237263,
+   "sha256": "c288d2a3510172d2b685f7e467facf76ca7b875a7cc605f93ae376ffbce4ad3b",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20200916-industrial-production-operation-in-august-2020.txt"
+  },
+  "nbs/release/20201020-industrial-production-operation-in-september-2020.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202010/t20201020_1794926.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 234450,
+   "sha256": "fbf072450e03208cddd587eaf9cf503b2c10b4e050b618b88644ce2c3924c466",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20201020-industrial-production-operation-in-september-2020.txt"
+  },
+  "nbs/release/20201116-sales-price-of-residential-buildings-in-70-large-and-medium-.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202011/t20201116_1803010.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1104581,
+   "sha256": "f0ae894045d413c4875a63f2e388f9d85118d320b4ab0f51cfd61d9d91477983",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20201116-sales-price-of-residential-buildings-in-70-large-and-medium-.txt"
+  },
+  "nbs/release/20201117-industrial-production-operation-in-october-2020.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202011/t20201117_1803428.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 236158,
+   "sha256": "84527e1938f6c1d00f285c503b23f6b0541119bdd0c0cbc22902361d5c4dc0fb",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20201117-industrial-production-operation-in-october-2020.txt"
+  },
+  "nbs/release/20201216-industrial-production-operation-in-november-2020.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202012/t20201216_1809569.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 242851,
+   "sha256": "fdd2eea0c3e6b2b42491ac78464406e3ef5ea4ada47c535037e4373b7cafe4ef",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20201216-industrial-production-operation-in-november-2020.txt"
+  },
+  "nbs/release/20210119-industrial-production-operation-in-december-2020.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202101/t20210119_1812509.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 242178,
+   "sha256": "e112daa16170d32018592c6ab42f4e178dfb8c9f73d60fc3075d90f2d0e461c7",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20210119-industrial-production-operation-in-december-2020.txt"
+  },
+  "nbs/release/20210315-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202103/t20210315_1814788.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1106146,
+   "sha256": "4df5597ccff427a8e3e7756b9ed59ce30500f80856c4a7f47458238dc83ecc76",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20210315-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20210316-industrial-production-operation-from-january-to-february-202.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202103/t20210316_1814916.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 262249,
+   "sha256": "d9c2a8cd4b5993ce78dd483542f755f4a4dd2d8537efd7323033fb36bd2f505d",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20210316-industrial-production-operation-from-january-to-february-202.txt"
+  },
+  "nbs/release/20210419-industrial-production-operation-in-march-2021.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202104/t20210419_1816550.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 385219,
+   "sha256": "9b73b77ca2433b0cd2d2479e24e400b133a8911e83351aa34cb20103185385fc",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20210419-industrial-production-operation-in-march-2021.txt"
+  },
+  "nbs/release/20210518-industrial-production-operation-in-april-2021.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202105/t20210518_1817626.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 376683,
+   "sha256": "2da40ee282198b11e2043e4dc504a05b04284c77bfcdbcaca1d1d034ffe81af6",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20210518-industrial-production-operation-in-april-2021.txt"
+  },
+  "nbs/release/20210617-industrial-production-operation-in-may-2021.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202106/t20210617_1818498.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 354406,
+   "sha256": "54ff741c08aa54422e901be21d1d04efbce41b69716613e7d937057d8ec9e5de",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20210617-industrial-production-operation-in-may-2021.txt"
+  },
+  "nbs/release/20210715-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202107/t20210715_1819485.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1080698,
+   "sha256": "e1485a97f79556285cf8e1092a530e8b7aed4d3518f84918065679cf7580577d",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20210715-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20210716-industrial-production-operation-in-june-2021.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202107/t20210716_1819535.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 389141,
+   "sha256": "c1ccd0fa0da17e32e253c1c541612c6ac338916fa5cca4262783c32286994b56",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20210716-industrial-production-operation-in-june-2021.txt"
+  },
+  "nbs/release/20210817-industrial-production-operation-in-july-2021.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202108/t20210817_1820683.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 379258,
+   "sha256": "79439e5bdc4e38a5a7f20181fa015f51c6150e3ce8920b867f1a3599bbb86124",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20210817-industrial-production-operation-in-july-2021.txt"
+  },
+  "nbs/release/20210916-industrial-production-operation-in-august-2021.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202109/t20210916_1822201.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 338565,
+   "sha256": "437c875584016570094190638eef68bf1c138e3569faffd0ec94cb7cc7e88edc",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20210916-industrial-production-operation-in-august-2021.txt"
+  },
+  "nbs/release/20210916-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202109/t20210916_1822203.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1081135,
+   "sha256": "30cc668ddf11b5cbc86761f2cd895ad0103254eb25344e52c01b17d6d69bac80",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20210916-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20211019-industrial-production-operation-in-september-2021.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202110/t20211019_1823029.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 372732,
+   "sha256": "db8e5ae6caae6b06c383daa05088263fe7c49c7b2c5aaf87fcbdfc97654dc5e2",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20211019-industrial-production-operation-in-september-2021.txt"
+  },
+  "nbs/release/20211020-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202110/t20211020_1823639.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1080617,
+   "sha256": "34a9de418095ee359e780a4ae9cd4cb23863056ef16ad4f498849884edd78c17",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20211020-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20211115-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202111/t20211115_1824484.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1081071,
+   "sha256": "e50cd28177b3aa3a657df5274dbf85c24594b8cb8351e6effe5f34532c1c423f",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20211115-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20211116-industrial-production-operation-in-october-2021.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202111/t20211116_1824570.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 378894,
+   "sha256": "f951c2e72964bf735428b1a1dff60f8890f2ca225bd5caca5757e868f2908a13",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20211116-industrial-production-operation-in-october-2021.txt"
+  },
+  "nbs/release/20220117-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202201/t20220117_1826410.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1086603,
+   "sha256": "b53ffcedd0d24f101f6a5f283bce8d65e2e0be5a13799e1a7094263396af0552",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20220117-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20220118-industrial-production-operation-in-december-2021.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202201/t20220118_1826495.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 243346,
+   "sha256": "fec70547fed9095875b847ddf04325deb0c2672404c4944dbb7b2466c15df1ca",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20220118-industrial-production-operation-in-december-2021.txt"
+  },
+  "nbs/release/20220221-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202202/t20220221_1827777.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1111506,
+   "sha256": "5b5b60713eb259a41fc51a88a411ab288aea071bb729ebaff0a4bd60d73a09b4",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20220221-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20220317-industrial-production-operation-from-january-to-february-202.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202203/t20220317_1828814.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 174772,
+   "sha256": "4b77c3b7a98b814f3acd9463035652395bedd218b707ce0473f0eb3ad58d62cc",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20220317-industrial-production-operation-from-january-to-february-202.txt"
+  },
+  "nbs/release/20220317-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202203/t20220317_1828830.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1109766,
+   "sha256": "b9307ed3208f5d1ece84be081957d79b8b86eceb617039df2ae2469af84ed2f8",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20220317-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20220420-industrial-production-operation-in-march-2022.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202204/t20220420_1829898.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 232929,
+   "sha256": "a62d1280b4249e75089fd3a4c11aec9e5ca058d0362dcb517fe6b88cf1644feb",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20220420-industrial-production-operation-in-march-2022.txt"
+  },
+  "nbs/release/20220517-industrial-production-operation-in-april-2022.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202205/t20220517_1855509.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 355171,
+   "sha256": "259801305b97b552ab7c07e66a09d620f1279c96c2a145d4389eb09d7e6de231",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20220517-industrial-production-operation-in-april-2022.txt"
+  },
+  "nbs/release/20220518-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202205/t20220518_1857581.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1446843,
+   "sha256": "003ac1828dd49b076d3b27a7ea06f4722c3b00a6cfc4cf4be1aeab793a0f2c36",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20220518-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
+  "nbs/release/20220616-industrial-production-operation-in-may-2022.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202206/t20220616_1858424.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 245352,
+   "sha256": "11824c09ee787e8d9f5a083a92a26e0f4d83bac523eb2847b01ce1c0df4db159",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20220616-industrial-production-operation-in-may-2022.txt"
+  },
+  "nbs/release/20220616-sales-prices-of-residential-buildings-in-70-medium-and-large.txt": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/202206/t20220616_1858376.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 1137425,
+   "sha256": "05b3fa88ad167b31b8821f5e82e123a6203bfde5f222968d57e73e86ae515d3a",
+   "note": "the page as text",
+   "kept": "extract",
+   "file": "nbs/release/20220616-sales-prices-of-residential-buildings-in-70-medium-and-large.txt"
+  },
   "ofr/fsi.csv": {
    "url": "https://www.financialresearch.gov/financial-stress-index/data/fsi.csv",
    "status": 200,
@@ -3629,10 +5329,24 @@
    "bytes": 0,
    "sha256": null
   },
+  "treasury/par-2013.xml": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2013",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 0,
+   "sha256": null
+  },
   "treasury/par-2014.csv": {
    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2014/all?type=daily_treasury_yield_curve&field_tdr_date_value=2014&page&_format=csv",
    "status": 404,
    "read_at_utc": "2026-12-02T03:27Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/par-2014.xml": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2014",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:32Z",
    "bytes": 0,
    "sha256": null
   },
@@ -3643,10 +5357,24 @@
    "bytes": 0,
    "sha256": null
   },
+  "treasury/par-2015.xml": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2015",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 0,
+   "sha256": null
+  },
   "treasury/par-2016.csv": {
    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2016/all?type=daily_treasury_yield_curve&field_tdr_date_value=2016&page&_format=csv",
    "status": 404,
    "read_at_utc": "2026-12-02T03:27Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/par-2016.xml": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2016",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:32Z",
    "bytes": 0,
    "sha256": null
   },
@@ -3657,10 +5385,24 @@
    "bytes": 0,
    "sha256": null
   },
+  "treasury/par-2017.xml": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2017",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 0,
+   "sha256": null
+  },
   "treasury/par-2018.csv": {
    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2018/all?type=daily_treasury_yield_curve&field_tdr_date_value=2018&page&_format=csv",
    "status": 404,
    "read_at_utc": "2026-12-02T03:27Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/par-2018.xml": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2018",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:32Z",
    "bytes": 0,
    "sha256": null
   },
@@ -3671,10 +5413,24 @@
    "bytes": 0,
    "sha256": null
   },
+  "treasury/par-2019.xml": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2019",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 0,
+   "sha256": null
+  },
   "treasury/par-2020.csv": {
    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2020/all?type=daily_treasury_yield_curve&field_tdr_date_value=2020&page&_format=csv",
    "status": 404,
    "read_at_utc": "2026-12-02T03:27Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/par-2020.xml": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2020",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:32Z",
    "bytes": 0,
    "sha256": null
   },
@@ -3685,10 +5441,24 @@
    "bytes": 0,
    "sha256": null
   },
+  "treasury/par-2021.xml": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2021",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 0,
+   "sha256": null
+  },
   "treasury/par-2022.csv": {
    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2022/all?type=daily_treasury_yield_curve&field_tdr_date_value=2022&page&_format=csv",
    "status": 404,
    "read_at_utc": "2026-12-02T03:27Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/par-2022.xml": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2022",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:32Z",
    "bytes": 0,
    "sha256": null
   },
@@ -3699,10 +5469,24 @@
    "bytes": 0,
    "sha256": null
   },
+  "treasury/par-2023.xml": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2023",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 0,
+   "sha256": null
+  },
   "treasury/par-2024.csv": {
    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2024/all?type=daily_treasury_yield_curve&field_tdr_date_value=2024&page&_format=csv",
    "status": 404,
    "read_at_utc": "2026-12-02T03:27Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/par-2024.xml": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2024",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:32Z",
    "bytes": 0,
    "sha256": null
   },
@@ -3713,10 +5497,24 @@
    "bytes": 0,
    "sha256": null
   },
+  "treasury/par-2025.xml": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2025",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 0,
+   "sha256": null
+  },
   "treasury/real-2013.csv": {
    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2013/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2013&page&_format=csv",
    "status": 404,
    "read_at_utc": "2026-12-02T03:27Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/real-2013.xml": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_real_yield_curve&field_tdr_date_value=2013",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:32Z",
    "bytes": 0,
    "sha256": null
   },
@@ -3727,10 +5525,24 @@
    "bytes": 0,
    "sha256": null
   },
+  "treasury/real-2014.xml": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_real_yield_curve&field_tdr_date_value=2014",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 0,
+   "sha256": null
+  },
   "treasury/real-2015.csv": {
    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2015/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2015&page&_format=csv",
    "status": 404,
    "read_at_utc": "2026-12-02T03:27Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/real-2015.xml": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_real_yield_curve&field_tdr_date_value=2015",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:32Z",
    "bytes": 0,
    "sha256": null
   },
@@ -3741,10 +5553,24 @@
    "bytes": 0,
    "sha256": null
   },
+  "treasury/real-2016.xml": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_real_yield_curve&field_tdr_date_value=2016",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 0,
+   "sha256": null
+  },
   "treasury/real-2017.csv": {
    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2017/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2017&page&_format=csv",
    "status": 404,
    "read_at_utc": "2026-12-02T03:27Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/real-2017.xml": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_real_yield_curve&field_tdr_date_value=2017",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:32Z",
    "bytes": 0,
    "sha256": null
   },
@@ -3755,10 +5581,24 @@
    "bytes": 0,
    "sha256": null
   },
+  "treasury/real-2018.xml": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_real_yield_curve&field_tdr_date_value=2018",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 0,
+   "sha256": null
+  },
   "treasury/real-2019.csv": {
    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2019/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2019&page&_format=csv",
    "status": 404,
    "read_at_utc": "2026-12-02T03:27Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/real-2019.xml": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_real_yield_curve&field_tdr_date_value=2019",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:32Z",
    "bytes": 0,
    "sha256": null
   },
@@ -3769,10 +5609,24 @@
    "bytes": 0,
    "sha256": null
   },
+  "treasury/real-2020.xml": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_real_yield_curve&field_tdr_date_value=2020",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 0,
+   "sha256": null
+  },
   "treasury/real-2021.csv": {
    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2021&page&_format=csv",
    "status": 404,
    "read_at_utc": "2026-12-02T03:27Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/real-2021.xml": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_real_yield_curve&field_tdr_date_value=2021",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:32Z",
    "bytes": 0,
    "sha256": null
   },
@@ -3783,10 +5637,24 @@
    "bytes": 0,
    "sha256": null
   },
+  "treasury/real-2022.xml": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_real_yield_curve&field_tdr_date_value=2022",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 0,
+   "sha256": null
+  },
   "treasury/real-2023.csv": {
    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2023/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2023&page&_format=csv",
    "status": 404,
    "read_at_utc": "2026-12-02T03:27Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/real-2023.xml": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_real_yield_curve&field_tdr_date_value=2023",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:32Z",
    "bytes": 0,
    "sha256": null
   },
@@ -3797,10 +5665,24 @@
    "bytes": 0,
    "sha256": null
   },
+  "treasury/real-2024.xml": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_real_yield_curve&field_tdr_date_value=2024",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:32Z",
+   "bytes": 0,
+   "sha256": null
+  },
   "treasury/real-2025.csv": {
    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2025&page&_format=csv",
    "status": 404,
    "read_at_utc": "2026-12-02T03:27Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/real-2025.xml": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_real_yield_curve&field_tdr_date_value=2025",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:32Z",
    "bytes": 0,
    "sha256": null
   }
