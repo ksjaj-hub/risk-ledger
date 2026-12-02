@@ -1,16 +1,16 @@
 {
- "measured_at_utc": "2026-12-02T03:11Z",
+ "measured_at_utc": "2026-12-02T07:35Z",
  "label": "",
  "viewport": "390x844",
  "tabs": {
   "ko": {
    "home": {
-    "screens": 2.3,
-    "chars": 1010,
+    "screens": 1.8,
+    "chars": 490,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
-    "targets": 64,
+    "targets": 36,
     "small_targets": 0,
     "small_target_list": [],
     "jargon": [],
@@ -19,11 +19,11 @@
     "first_heading": 1,
     "landmarks": 4,
     "skip_link": true,
-    "title": "AFMX: 뉴스가 지나간 뒤에 남은 것"
+    "title": "AFMX: 내 종목에 걸린 리스크 보기"
    },
    "risks": {
     "screens": 5.6,
-    "chars": 4115,
+    "chars": 4111,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
@@ -105,12 +105,12 @@
     "title": "기록 · AFMX"
    },
    "method": {
-    "screens": 3.3,
-    "chars": 4986,
+    "screens": 3.4,
+    "chars": 5004,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13.5,
-    "targets": 44,
+    "targets": 46,
     "small_targets": 2,
     "small_target_list": [
      "왜 이 카드들인가: 선정 기준 15",
@@ -125,12 +125,12 @@
     "title": "방법 · AFMX"
    },
    "weekly": {
-    "screens": 1,
-    "chars": 295,
+    "screens": 1.1,
+    "chars": 301,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13.5,
-    "targets": 19,
+    "targets": 20,
     "small_targets": 0,
     "small_target_list": [],
     "jargon": [],
@@ -144,12 +144,12 @@
   },
   "en": {
    "home": {
-    "screens": 2.4,
-    "chars": 1832,
+    "screens": 1.9,
+    "chars": 803,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
-    "targets": 64,
+    "targets": 36,
     "small_targets": 0,
     "small_target_list": [],
     "jargon": [],
@@ -158,11 +158,11 @@
     "first_heading": 1,
     "landmarks": 4,
     "skip_link": true,
-    "title": "AFMX: What is left after the news"
+    "title": "AFMX: See which open risks touch your stocks"
    },
    "risks": {
     "screens": 6.9,
-    "chars": 7896,
+    "chars": 7879,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
@@ -242,12 +242,12 @@
     "title": "Record · AFMX"
    },
    "method": {
-    "screens": 3.4,
-    "chars": 9577,
+    "screens": 3.5,
+    "chars": 9619,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13.5,
-    "targets": 44,
+    "targets": 46,
     "small_targets": 2,
     "small_target_list": [
      "Why these cards: sel 15",
@@ -264,12 +264,12 @@
     "title": "Method · AFMX"
    },
    "weekly": {
-    "screens": 1,
-    "chars": 453,
+    "screens": 1.1,
+    "chars": 473,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13.5,
-    "targets": 18,
+    "targets": 19,
     "small_targets": 0,
     "small_target_list": [],
     "jargon": [],

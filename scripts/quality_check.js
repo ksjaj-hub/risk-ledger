@@ -26,8 +26,8 @@ const MR=JSON.parse(fs.readFileSync(path.join(ROOT,"aids/map_regions.json"),"utf
 const unplaced=[...new Set(ev.flatMap(e=>e.markets))].filter(m=>!known.has(m));
 add("content","map_regions",unplaced.length===0,`${unplaced.length} card markets with no map region${unplaced.length?": "+unplaced.join(", "):""}`,"every card market is placed on the world map (aids/map_regions.json)");
 // the share preview and the first paint describe the event record, not the retired market-state score; data-dependent home parts start hidden
-{const H=fs.readFileSync(path.join(ROOT,"docs/index.html"),"utf8"),meta=[...H.matchAll(/<meta (?:name|property)="(?:description|og:description|twitter:description)" content="([^"]*)"/g)].map(x=>x[1]),bad=meta.filter(x=>/risk states|Calm|Stress/.test(x)),pre=["mapsec","bgf"].filter(id=>!new RegExp(`id="${id}"[^>]*\\shidden`).test(H));
- add("content","share_text",meta.length===3&&!bad.length&&!pre.length,`${meta.length} descriptions, ${bad.length} still about market states; ${pre.length?"not hidden before data: "+pre.join(", "):"map and folded chips start hidden"}`,"page descriptions match the event-risk home; the map and the chip fold stay hidden until data arrive");}
+{const H=fs.readFileSync(path.join(ROOT,"docs/index.html"),"utf8"),meta=[...H.matchAll(/<meta (?:name|property)="(?:description|og:description|twitter:description)" content="([^"]*)"/g)].map(x=>x[1]),bad=meta.filter(x=>/risk states|Calm|Stress/.test(x)),pre=["mapsec"].filter(id=>!new RegExp(`id="${id}"[^>]*\\shidden`).test(H));
+ add("content","share_text",meta.length===3&&!bad.length&&!pre.length,`${meta.length} descriptions, ${bad.length} still about market states; ${pre.length?"not hidden before data: "+pre.join(", "):"map starts hidden"}`,"page descriptions match the event-risk home; the map and the chip fold stay hidden until data arrive");}
 add("content","primary_source_per_card",noPrim===0,`${allSrc.length-noPrim}/${allSrc.length} cards and cases have a primary source`,"every card and case has at least one primary source");
 add("content","no_weak_sources",weak.length===0,`${weak.length} links from sources below the bar (${[...new Set(weak.map(host))].join(", ")})`,"0 (no Wikipedia, blogs, newsletters or fund commentary)");
 const facts=ev.flatMap(e=>e.sourced_facts),linked=facts.filter(f=>typeof f==="object"&&f.url).length;
@@ -64,7 +64,7 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
 // screen
 (async()=>{
   const srv=spawn("python3",["-m","http.server","8791"],{cwd:path.join(ROOT,"docs"),stdio:"ignore"});await new Promise(r=>setTimeout(r,900));
-  const b=await chromium.launch();let errs=0,scroll=0,missing=[],broken=[],lowc=[],kbd=[];
+  const b=await chromium.launch();let errs=0,scroll=0,missing=[],broken=[],lowc=[],kbd=[],home=["home entrance not checked"];
   try{
     for(const [w,loc] of [[390,"ko-KR"],[390,"en-US"],[1200,"en-US"]]){
       const c=await b.newContext({viewport:{width:w,height:900},locale:loc});const p=await c.newPage();p.on("pageerror",()=>errs++);
@@ -77,11 +77,21 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
             live.forEach(e=>rs(e).forEach(c=>{n[c]=(n[c]||0)+1}));
             g.forEach(b=>{const k=b.dataset.k,v=+b.querySelector("b").textContent;if(v!==(n[k]||0))bad.push("map region "+k+" shows "+v+", cards "+(n[k]||0));
               const w=document.querySelector('#wmap .wb[data-k="'+k+'"]');if(k!=="ALL"&&w&&+w.textContent!==v)bad.push("map badge "+k+" shows "+w.textContent+", button "+v)});
-            for(const b of g){b.click();const k=b.dataset.k,rows=document.querySelectorAll("#mlist .mit").length;if(rows!==(n[k]||0))bad.push("map region "+k+" lists "+rows+" cards, not "+(n[k]||0))}
+            for(const b of g){b.click();const k=b.dataset.k,rows=document.querySelectorAll("#mlist .mit,#mlist .hr").length;if(rows!==Math.min(n[k]||0,5))bad.push("map region "+k+" lists "+rows+" cards, not "+Math.min(n[k]||0,5))}
             const c=[...g].find(b=>b.dataset.k!=="ALL"&&Object.keys(D.aids.map.k).some(x=>x.endsWith("|"+b.dataset.k)));if(c){c.click();const d=document.querySelector("#mlist details.mcov");if(!d)bad.push("map region without its reading fold");else{d.open=true;d.dispatchEvent(new Event("toggle"));
               for(let i=0;i<20&&!d.querySelector(".md a");i++)await new Promise(r=>setTimeout(r,100));if(!d.querySelector(".md a"))bad.push("map note did not open with its source")}}
             document.querySelector('#mreg button[data-k="ALL"]').click();
             return bad});kbd.push(...m)}
+        // the home entrance (design of 2026-12-02): ticker box on the first screen, one email field, the page within two phone screens,
+        // every ticker a card names gives its cards, and NVDA gives the three cards that name it
+        if(u==="/"&&w===390&&loc==="en-US"){const q=await b.newContext({viewport:{width:375,height:812},locale:loc}),h=await q.newPage();await h.goto("http://localhost:8791/");await h.waitForTimeout(700);
+          home=await h.evaluate(async()=>{const bad=[],vis=e=>e.getBoundingClientRect().height>0&&!e.closest(".hp"),sc=document.documentElement.scrollHeight/812;if(sc>2)bad.push("home is "+sc.toFixed(2)+" screens");
+            if(document.querySelector(".tkc").getBoundingClientRect().bottom>812)bad.push("ticker box below the first screen");
+            const f=[...document.querySelectorAll("main input,main select")].filter(vis);if(f.length!==2)bad.push(f.length+" fields on home, not 2 (ticker, email)");
+            const sm=[...document.querySelectorAll("a,button,input,summary")].filter(vis).filter(e=>e.getBoundingClientRect().height<44);if(sm.length)bad.push(sm.length+" tap targets under 44px: "+sm[0].textContent.slice(0,20));
+            await loadTk();for(const k of Object.keys(TK.x)){tkGo(k);if(!document.querySelector("#tkr .hr"))bad.push("no card for "+k)}
+            tkGo("NVDA");const h3=document.querySelector("#tkr h3"),n=[...document.querySelectorAll("#tkr h3 ~ *")];let d=0;for(const e of n){if(e.tagName==="H3")break;if(e.classList.contains("hr"))d++}if(d!==3)bad.push("NVDA names "+d+" cards, not 3");
+            tkGo("zzzz");if(!document.querySelector("#tkr h2"))bad.push("unknown ticker shows nothing");tkGo("");return bad});await q.close()}
         if(u==="/#risks"&&w===390){await p.evaluate(()=>document.querySelectorAll("#events button.row").forEach(r=>r.click()));await p.waitForLoadState("networkidle").catch(()=>{});await p.waitForTimeout(300);  // card details arrive when opened
           const empty=await p.evaluate(()=>[...document.querySelectorAll("#events .det")].filter(d=>!d.querySelector(".closebtn")).length);if(empty)kbd.push(empty+" cards did not open");
           }
@@ -106,6 +116,7 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
       await c.close()}
   }finally{await b.close();srv.kill()}
   add("screen","no_script_errors",errs===0,`${errs} errors`,"0");
+  add("screen","home_entrance",home.length===0,`${home.length} problems${home.length?": "+home.slice(0,3).join("; "):""}`,"0 (ticker box on the first phone screen, home within 2 screens, one email field, every named ticker gives its cards)");
   add("screen","no_sideways_scroll",scroll===0,`${scroll} pages scroll sideways`,"0");
   add("screen","internal_links",broken.length===0,`${broken.length} broken${broken.length?": "+[...new Set(broken)].slice(0,3).join(", "):""}`,"0 (links inside the site; outside links are not checked)");
   add("screen","text_contrast",lowc.length===0,`${lowc.length} texts below the AA contrast ratio${lowc.length?": "+[...new Set(lowc)].slice(0,3).join("; "):""}`,"0 (4.5:1 for normal text, 3:1 for large)");

@@ -3,21 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AFMX: what is left after the news</title>
+<title>AFMX: see which open risks touch your stocks</title>
 <meta name="description" content="A public, dated record of event risks around the world: which are still open and which have resolved. Conditions written down before the outcome is known.">
 <link rel="canonical" href="https://ksjaj-hub.github.io/risk-ledger/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AFMX">
 <meta property="og:url" content="https://ksjaj-hub.github.io/risk-ledger/">
-<meta property="og:title" content="AFMX: what is left after the news">
+<meta property="og:title" content="AFMX: see which open risks touch your stocks">
 <meta property="og:description" content="A public, dated record of event risks around the world: which are still open and which have resolved. Conditions written down before the outcome is known.">
 <meta property="og:image" content="https://ksjaj-hub.github.io/risk-ledger/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AFMX: what is left after the news">
+<meta name="twitter:title" content="AFMX: see which open risks touch your stocks">
 <meta name="twitter:description" content="A public, dated record of event risks around the world: which are still open and which have resolved. Conditions written down before the outcome is known.">
 <meta name="twitter:image" content="https://ksjaj-hub.github.io/risk-ledger/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="data.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
@@ -54,7 +55,6 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 .cd .t{font-weight:600;font-size:15.5px}
 .cd .w{color:var(--muted);font-size:13.5px}
 .none{color:var(--muted);font-size:14px;margin-top:8px}
-@media(max-width:640px){.cd b{font-size:38px}}
 .wmap{position:relative;margin:12px 0 8px}.wmap svg{display:block;width:100%;height:auto}.wmap path{fill:#262b33;stroke:var(--bg);stroke-width:.6;cursor:pointer}.wmap path[data-k=EU],.wmap path[data-k=AP]{fill:#30363f}.wmap path[data-k=CN],.wmap path[data-k=AM]{fill:#1f232a}.wmap path.on{fill:#5c4a22}
 .wb{position:absolute;transform:translate(-50%,-50%);min-width:26px;height:26px;padding:0 5px;box-sizing:border-box;border-radius:13px;background:var(--panel);border:1px solid var(--line2);color:var(--fg);font:700 14px/24px var(--sans);text-align:center;pointer-events:none}.wb.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .mreg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 0 12px}.mreg button{min-height:52px;border:1px solid var(--line2);background:transparent;color:var(--fg);font:500 13.5px/1.2 var(--sans);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:4px 2px;word-break:keep-all}
@@ -144,7 +144,7 @@ a.morebtn{display:flex;align-items:center}a.morebtn:hover{text-decoration:none}
 .iss{list-style:none;margin:0;padding:0}.iss li{border-top:1px solid var(--line)}.iss a{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 12px;padding:12px 0;color:var(--fg);min-height:44px;font-size:16px;font-weight:600}.iss a span{color:var(--muted);font-size:13.5px;font-weight:400;padding-top:2px}
 .scale{display:flex;gap:2px;width:100%;max-width:230px;height:8px;position:relative;margin:2px 0 4px}
 .scale span{height:100%;min-width:0;background:var(--line2)}.scale i{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:var(--fg);border-radius:1px}.now .scale{flex-basis:100%}
-@media(max-width:560px){.hero h1{font-size:24px}.glance .big{font-size:28px}}
+@media(max-width:560px){.glance .big{font-size:28px}}
 .asof{color:var(--muted);font-size:13.5px;margin:0 0 4px}
 .comps{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:10px}
 .comp{padding:14px 12px 14px 0;border-right:1px solid var(--line);margin-right:12px;min-width:0}
@@ -189,7 +189,6 @@ button.row:hover{background:var(--hover)}
 .sub input{flex:1;min-width:0;background:transparent;border:1px solid var(--line2);border-right:0;color:var(--fg);font:inherit;font-size:17px;padding:10px 12px;min-height:44px;border-radius:0;outline:none}
 .sub input:focus{border-color:var(--fg)}
 .sub select{background:var(--bg);border:1px solid var(--line2);border-right:0;color:var(--fg);font:inherit;font-size:15px;padding:0 8px;min-height:44px;border-radius:0;max-width:110px}
-.sub form.done select{display:none}
 .sub input::placeholder{color:var(--muted)}
 .sub button.btn{width:auto;background:var(--fg);color:var(--bg);border:1px solid var(--fg);font-weight:600;font-size:14px;padding:0 16px;min-height:44px;white-space:nowrap;cursor:pointer;border-radius:0}
 .sub button.btn:hover{background:#fff}
@@ -245,6 +244,18 @@ a.row.th{display:block;padding:10px 0}.row.th .ti{font-weight:600}.row.th .one{w
 #thh[hidden]{display:none}
 .stale{margin:4px 0 10px;padding:10px 12px;border:1px solid var(--watch);border-left-width:4px;color:var(--fg);font-size:15px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
 .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.hero{padding:18px 0 4px}.hero h1{font-size:21px;line-height:1.25;font-weight:700;font-stretch:100%;letter-spacing:0;color:var(--fg);margin:0 0 12px}
+.tkf{display:flex;border:1px solid #5a626c}.tkf input{flex:1;min-width:0;background:transparent;border:0;color:var(--fg);font:inherit;font-size:17px;padding:0 12px;min-height:48px;border-radius:0}.tkf input:focus-visible{outline:2px solid var(--link);outline-offset:-2px}
+.tkf button{width:auto;flex:none;background:var(--fg);color:var(--bg);border:0;font:inherit;font-weight:700;font-size:15px;padding:0 18px;cursor:pointer;border-radius:0}
+.tkc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0;font-size:13.5px;color:var(--muted)}#tkc{display:flex;gap:6px}.tkc{gap:6px}.tkc button{width:auto;padding:0 10px}.tkc button,.tkp button{border:1px solid var(--line2);background:transparent;color:var(--fg);font:inherit;font-size:14px;font-weight:600;min-height:44px;min-width:44px;padding:0 12px;cursor:pointer;text-align:left}
+.tkc a{margin-left:auto}.tkp{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+#tkr:not(:empty){margin-top:16px;border-top:1px solid var(--line);padding-top:12px}#tkr h2{font-size:17px;margin:0 0 2px;overflow-wrap:anywhere}#tkr h3{margin:16px 0 0}#tkr p{color:var(--muted);font-size:13.5px;margin:2px 0 0;max-width:64ch}#tkr p.say{color:var(--fg);font-size:14.5px;margin-top:6px}
+.hr{display:block;text-decoration:none;padding:11px 0;border-bottom:1px solid var(--line);color:var(--fg)}.hr:hover{text-decoration:none}.hr:hover .ht{text-decoration:underline}
+.hm{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);margin-bottom:3px}.hm span:last-child{white-space:nowrap}.hm .due{color:var(--watch);font-weight:700}
+.ht{font-weight:600;line-height:1.3}.hn{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;margin-top:5px;color:var(--muted)}.hn b{color:var(--fg);font-size:15px}
+.tkcta{display:flex;align-items:center;justify-content:center;min-height:48px;margin:12px 0 0;border:1px solid var(--fg);color:var(--fg);font-weight:700;text-align:center;padding:4px 12px}
+.cd b{font-size:15px;line-height:1.3;font-stretch:100%;min-width:52px;align-self:start;padding-top:1px}.cd{align-items:start;padding:6px 0;margin-top:0}
+.mreg button small{font-size:13px;color:var(--muted);font-weight:400}.mreg button[aria-pressed=true] small{color:inherit}.sub p .more{margin-left:6px}.subt{flex:1;min-width:220px}#subr{display:block;padding:8px 0 4px;min-height:44px;box-sizing:border-box;font-weight:600;color:var(--fg)}section[data-v=home].sec{padding:14px 0 2px}section[data-v=home] .top1{padding-top:12px}.hero{padding-bottom:0}.mps{display:flex;justify-content:space-between;align-items:center;gap:12px}.sec .mps p{margin:0}.mps a{white-space:nowrap}#mlist:empty{display:none}.lang button{min-width:44px}.sub{margin-top:8px}
 </style>
 </head>
 <body>
@@ -259,22 +270,21 @@ a.row.th{display:block;padding:10px 0}.row.th .ti{font-weight:600}.row.th .one{w
   <h1 class="sr" id="vh" tabindex="-1" data-v="risks sectors past record method weekly"></h1>
   <p class="su" id="tabmsg" data-v="past method" role="status" hidden></p>
   <section class="hero" data-v="home">
-    <div class="lbl" data-t="kick"></div>
     <h1 id="hh" tabindex="-1" data-t="h1"></h1>
-    <p class="lead" data-t="lead"></p>
+    <form class="tkf" id="tkf" role="search" novalidate><input id="tkq" type="search" name="q" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search" aria-label="Ticker or company"><button type="submit" data-t="tkb"></button></form>
+    <div class="tkc"><span data-t="tktry"></span><span id="tkc" role="group"></span><a class="more" href="#sectors" data-t="tksec"></a></div>
+    <div id="tkr" aria-live="polite"></div>
     <p class="stale" id="stale" role="status" hidden></p>
     <p class="stale" id="late" role="status" hidden></p>
 </section>
-  <section class="sec" data-v="home" id="mapsec" hidden><h2 data-t="mph"></h2><p id="mpsum"></p>
+  <section class="sec" data-v="home"><div class="top1"><h2 class="lbl" data-t="up"></h2><div id="upcoming"></div></div></section>
+  <section class="sec" data-v="home" id="mapsec" hidden><h2 data-t="mph"></h2><div class="mps"><p id="mpsum"></p><a id="alllink" class="more" href="#risks"></a></div>
     <div class="wmap" id="wmap"></div>
     <div class="mreg" id="mreg" role="group"></div>
     <div id="mlist" aria-live="polite"></div>
-    <details class="fold" id="mmem"><summary data-t="mpm"></summary><ul id="mmeml" class="mml"></ul></details>
-    <p class="hsnote" data-t="mpn"></p>
+    <p class="mhint" data-t="mpn"></p>
   </section>
-  <section class="sec" data-v="home"><h2 id="thh"></h2><div id="theme"></div><p class="thn" id="thn"></p><details class="fold bgf" id="bgf" hidden><summary id="bgl"></summary><div id="bg" class="chips"></div></details><a id="alllink" class="morebtn" href="#risks"></a></section>
-  <section class="sec" data-v="home"><div class="top1"><h2 class="lbl" data-t="up"></h2><div id="upcoming"></div></div></section>
-  <section class="sec hsec" data-v="home"><div class="hsh"><h2 id="hsech"></h2><a class="more" id="hsall" href="#sectors"></a></div><div id="hsecs" class="secs"></div></section>
+  <section class="sec" data-v="home"><h2 id="thh" data-t="thh"></h2><div id="theme" class="chips"></div><p class="thn" id="thn"></p></section>
   <section class="sec" data-v="risks"><h2 data-t="ev"></h2><p data-t="evp"></p>
     <div class="tally" id="tally"></div>
     <details class="fold" id="residual" hidden><summary id="rsm"></summary><p id="rsp"></p><div id="rsd" class="pt"></div></details>
@@ -297,13 +307,14 @@ a.row.th{display:block;padding:10px 0}.row.th .ti{font-weight:600}.row.th .one{w
   </section>
   <section class="sec" data-v="record"><h2 data-t="chg"></h2><p data-t="chgp"></p><div id="alerts"></div></section>
   <section class="sec" data-v="method"><h2 id="verh"></h2><p class="sum" data-t="verl"></p><ol id="verify" class="verify"></ol></section>
+  <section class="sec" data-v="method"><details class="fold" id="mmem"><summary data-t="mpm"></summary><ul id="mmeml" class="mml"></ul></details></section>
   <section class="sec" data-v="method"><h2 data-t="crh"></h2><p data-t="crp"></p><ol id="cread" class="verify"></ol><p><a href="selection.html" data-t="selk"></a></p><p><a href="questions.html" data-t="qsk"></a></p></section>
   <section id="glossary" data-v="method"><h2 data-t="glh"></h2><div id="gl" class="gls"></div></section>
   <section id="history" data-v="method"><details><summary><h2 data-t="hist"></h2></summary><ul id="hist" class="wk"></ul></details></section>
-  <p class="glk" data-v="home risks sectors past record"><a class="more" href="#glossary" data-t="glk"></a><a class="more" href="#method" data-t="mthk"></a></p>
+  <p class="glk" data-v="risks sectors past record"><a class="more" href="#glossary" data-t="glk"></a><a class="more" href="#method" data-t="mthk"></a></p>
   <section class="sec" data-v="weekly"><h2 data-t="wkh"></h2><p data-t="wkp"></p><ul id="issues" class="iss"></ul></section>
-  <section class="sub" data-v="home weekly"><p><b data-t="subh"></b> <span data-t="subp"></span> <a id="subr" href="weekly/1.html" data-t="subr"></a></p><form id="subf" novalidate><input id="subm" type="email" name="email" autocomplete="email" inputmode="email" required aria-label="Email address"><select id="subl" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option></select><div class="hp" aria-hidden="true"><label for="ssite">Leave this empty</label><input id="ssite" name="website" type="text" tabindex="-1" autocomplete="off"></div><button class="btn" type="submit" data-t="subb"></button><span id="subs" role="status" aria-live="polite"></span></form></section>
-  <p class="wl" data-v="home weekly"><span data-t="wlp"></span> <a class="more" href="alerts.html" data-t="wlk"></a> · <a class="more" href="privacy.html" data-t="prv"></a></p>
+  <section class="sub" data-v="home weekly"><div class="subt"><a id="subr" href="weekly/1.html"></a><p><span data-t="subp"></span> <a class="more" href="privacy.html" data-t="prv"></a></p></div><form id="subf" novalidate><input id="subm" type="email" name="email" autocomplete="email" inputmode="email" required aria-label="Email address"><div class="hp" aria-hidden="true"><label for="ssite">Leave this empty</label><input id="ssite" name="website" type="text" tabindex="-1" autocomplete="off"></div><button class="btn" type="submit" data-t="subb"></button><span id="subs" role="status" aria-live="polite"></span></form></section>
+  <p class="wl" data-v="weekly"><span data-t="wlp"></span> <a class="more" href="alerts.html" data-t="wlk"></a> · <a class="more" href="privacy.html" data-t="prv"></a></p>
 </main>
 <footer class="foot"><div class="wrap" data-t="foot"></div></footer>
 <script>
@@ -348,38 +359,76 @@ function route(user){
 // risk map: a world map split into seven regions (aids/map_regions.json). Tapping a region lists the cards that reach it,
 // still open or resolved; cards that reach more than one region are also gathered under "several regions".
 // Counts are of cards, not a score. Regions without a card show what was read there (coverage/g20.json).
-let mapSel=null;const MP={},MREG=["US","EU","CN","JP","AP","AM","XX"];
+let mapSel=null;const MAPMAX=5,MP={},MREG=["US","EU","CN","JP","AP","AM","XX"];
 const loadMap=()=>MP[lang]?Promise.resolve(MP[lang]):get("tabs/map."+lang+".json").then(x=>MP[lang]=x);
 function rMap(){const t=T[lang],M=D.aids.map,sec=document.getElementById("mapsec");sec.hidden=!M;if(!M)return;
   const reg=m=>MREG.includes(m)?m:(M.g[m]||"XX"),route=c=>c==="sector"?"company":c,regs=e=>[...new Set(e.markets.map(reg))].sort((a,b)=>MREG.indexOf(a)-MREG.indexOf(b));
   const all=D.events.filter(e=>e.category).map(e=>({e,r:regs(e),f:(e.forecasts||[]).slice(-1)[0]})),live=all.filter(x=>x.e.status!=="resolved"),gone=all.filter(x=>x.e.status==="resolved");
   const multi=x=>x.r.length>1,at=(k,a)=>k==="ALL"?a.filter(multi):a.filter(x=>x.r.includes(k)),pw=x=>x.f?x.f.p_worsened:0;
   const cov=k=>Object.keys(M.k).filter(c=>c.endsWith("|"+k)).length,title=e=>{const ko=lang==="ko"&&D.ko&&D.ko[e.id];return ko?ko.title:e.title};
-  const B=document.getElementById("mreg"),L=document.getElementById("mlist"),W=document.getElementById("wmap");B.setAttribute("aria-label",t.mph);
+  const td=new Date().toISOString().slice(0,10),B=document.getElementById("mreg"),L=document.getElementById("mlist"),W=document.getElementById("wmap");B.setAttribute("aria-label",t.mph);
   const row=x=>{const e=x.e,it=$("div","mit"),a=$("a","mt",title(e));a.href="#ev-"+e.id;it.append(a,$("div","mp",x.f&&e.status!=="resolved"?Math.round(pw(x)*100)+"%":""));
     const n=e.nres||[0,0],m1=[...(e.status==="open"?[]:[t.status[e.status]||e.status]),t.mpr[route(e.category)]];if(multi(x))m1.push(t.mpat+x.r.map(r=>t.mph2[r]).join(", "));
     it.append($("div","md",m1.join(" · ")),$("div","md",e.status==="resolved"?fmt(e.last_date):t.rowm(n[0],n[1])+(x.f?" · "+t.mpd(fmt(x.f.deadline)):"")));return it};
-  const group=(h,xs)=>{L.append($("h4","lbl mgh",h));xs.slice().sort((a,b)=>pw(b)-pw(a)).forEach(x=>L.append(row(x)))};
+  let left=0;const group=(h,xs)=>{const sh=xs.slice().sort((a,b)=>pw(b)-pw(a)).slice(0,left);left-=sh.length;if(!sh.length&&xs.length)return;L.append($("h4","lbl mgh",h));sh.forEach(x=>L.append(x.e.status==="resolved"?row(x):hrow(x.e)))};
   const show=k=>{mapSel=k;B.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===k)));
     W.querySelectorAll("path").forEach(p=>p.classList.toggle("on",p.dataset.k===k));
     W.querySelectorAll(".wb").forEach(b=>b.classList.toggle("on",b.dataset.k===k));
     const lv=at(k,live),gn=at(k,gone);L.replaceChildren($("h3",null,k==="ALL"?t.mpallh:t.mph3(t.mpc[k],lv.length)));if(t.mpex[k])L.append($("p","mhint",t.mpex[k]));
-    if(k==="ALL")group(t.mpg0(lv.length),lv);else{const one=lv.filter(x=>!multi(x)),sh=lv.filter(multi);if(one.length||!sh.length)group(t.mpg1(one.length),one);if(sh.length)group(t.mpg2(sh.length),sh)}
-    group(t.mpg3(gn.length),gn);
+    left=MAPMAX;if(k==="ALL")group(t.mpg0(lv.length),lv);else{const one=lv.filter(x=>!multi(x)),sh=lv.filter(multi);if(one.length||!sh.length)group(t.mpg1(one.length),one);if(sh.length)group(t.mpg2(sh.length),sh)}
+    if(lv.length>MAPMAX){const a=$("a","morebtn",t.mpmore(lv.length));a.href="#risks";L.append(a)}
+    left=gn.length;if(gn.length)group(t.mpg3(gn.length),gn);
     const nk=k==="ALL"?0:cov(k);if(!nk)return;const d=$("details","fold mcov"),s=$("summary",null,t.mpcov(nk)),box=$("div");d.append(s,box);L.append(d);const l=lang;
     d.addEventListener("toggle",()=>{if(!d.open||box.childNodes.length)return;box.append($("p","mhint",t.mpl));loadMap().then(x=>{if(mapSel!==k||lang!==l)return;box.replaceChildren();
       const SYM={calm:"○",watch:"△",unread:"?",rule:"–"};x.notes.filter(n=>n.g===k).sort((a,b)=>Object.keys(t.mpr).indexOf(a.c)-Object.keys(t.mpr).indexOf(b.c)).forEach(n=>{const it=$("div","mit"),dd=$("div","md",n.t+" "),a=$("a",null,t.mps);a.href=n.u;a.rel="noopener";dd.append(a);it.append($("div","mk",SYM[n.k]+" "+t.mpr[route(n.c)]+(n.n?" · "+n.n:"")+" · "+t.mpk[n.k]),dd);box.append(it)})},()=>{if(mapSel===k)box.replaceChildren($("p","mhint",t.ldf))})})};
-  B.replaceChildren();["ALL",...MREG].forEach(k=>{const n=at(k,live).length,b=$("button",k==="ALL"?"all":"");b.type="button";b.dataset.k=k;b.append($("span",null,k==="ALL"?t.mpall:t.mph2[k]),$("b",null,String(n)));
+  B.replaceChildren();["ALL",...MREG].forEach(k=>{const n=at(k,live).length,b=$("button",k==="ALL"?"all":"");b.type="button";b.dataset.k=k;b.append($("span",null,k==="ALL"?t.mpall:t.mph2[k]),$("b",null,String(n)));{const ids=at(k,live).map(x=>x.e.id),nx=(D.aids.dates||[]).filter(d=>ids.includes(d.event)&&d.date>=td).map(d=>d.date).sort()[0];if(nx)b.append($("small",null,fmtS(nx)))}
     b.setAttribute("aria-label",k==="ALL"?t.mpbs(n):t.mpba(t.mpc[k],n,live.filter(x=>x.r.length===1&&x.r[0]===k).length));b.addEventListener("click",()=>show(k));B.append(b)});
-  document.getElementById("mpsum").textContent=t.mpsum(live.length,gone.length);
+  document.getElementById("mpsum").textContent=t.mpsum(live.length,fmt(((D.history||[])[0]||{}).date||"2026-11-26"));
   // the outline is fetched only on the Risks tab; until it arrives (or if it fails) the region buttons work on their own
   const draw=w=>{if(W.dataset.l===lang+mapSel&&W.querySelector("svg"))return;W.replaceChildren();const NS="http://www.w3.org/2000/svg",svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox","0 0 "+w.w+" "+w.h);svg.setAttribute("aria-hidden","true");
     Object.entries(w.paths).forEach(([k,d])=>{const p=document.createElementNS(NS,"path");p.setAttribute("d",d);p.dataset.k=k;p.addEventListener("click",()=>show(k));svg.append(p)});W.append(svg);
-    MREG.forEach(k=>{const n=at(k,live).length,pn=w.pins[k];if(!pn)return;const b=$("span","wb",String(n));b.dataset.k=k;b.setAttribute("aria-hidden","true");b.style.left=pn[0]+"%";b.style.top=pn[1]+"%";W.append(b)});W.dataset.l=lang+mapSel};
+    W.dataset.l=lang+mapSel};
   if(tab==="home")get("tabs/world.json").then(w=>{draw(w);if(mapSel)show(mapSel)},()=>{W.hidden=true});
-  if(mapSel)show(mapSel);else{B.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed","false"));W.querySelectorAll("path,.wb").forEach(x=>x.classList.remove("on"));L.replaceChildren($("p","mhint",t.mpt))}
+  if(mapSel)show(mapSel);else{B.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed","false"));W.querySelectorAll("path,.wb").forEach(x=>x.classList.remove("on"));L.replaceChildren()}
   const mm=document.getElementById("mmem"),ul=document.getElementById("mmeml"),fill=()=>{if(!mm.open)return;const l=lang;loadMap().then(x=>{if(lang!==l)return;ul.replaceChildren();x.members.forEach(m=>{const n=live.filter(y=>y.e.markets.includes(m.m)).length,li=$("li");li.append($("span",null,m.n),$("span","mo",n?t.mpo(n):m.o==="not_covered"?t.mpu:t.mpv),$("span","mrd",m.r));ul.append(li)})},()=>{ul.replaceChildren($("li",null,t.ldf))})};
   mm.ontoggle=fill;fill()}
+// Ticker box (home): a ticker or company name gives the open cards that name it (aids/reading.json exposure) and, for a company,
+// the cards that reach its sector the way the Sectors tab counts them. The sector comes from the SEC's industry code and
+// French's industry ranges (scripts/ticker_sectors.py); nothing here is a score. A card title also works as a search.
+let tkSel="",TK=null;try{tkSel=localStorage.getItem("tk")||""}catch(e){}
+const TKTRY=["NVDA","JPM","XOM","SPY"],TKMAX=5,nrm=k=>k.toUpperCase().replace(/[^A-Z0-9]/g,"");
+const loadTk=()=>TK?Promise.resolve(TK):get("tabs/tickers.json").then(x=>{x.k={};Object.keys(x.c).concat(Object.keys(x.x)).forEach(k=>x.k[nrm(k)]=k);return TK=x});
+function tkGo(q){tkSel=(q||"").trim().slice(0,60);try{localStorage.setItem("tk",tkSel)}catch(e){}rTk()}
+function hrow(e,tag){const t=T[lang],G=(D.aids.map||{g:{}}).g,ko=lang==="ko"&&D.ko&&D.ko[e.id],f=(e.forecasts||[]).slice(-1)[0],n=e.nres||[0,0];
+  const rg=[...new Set(e.markets.map(m=>MREG.includes(m)?m:(G[m]||"XX")))].sort((a,b)=>MREG.indexOf(a)-MREG.indexOf(b)),a=$("a","hr"),m=$("div","hm"),nu=$("div","hn");a.href="#ev-"+e.id;
+  m.append($("span",null,[rg.length>3?t.mpall:rg.map(r=>t.mph2[r]).join(", "),t.mpr[e.category==="sector"?"company":e.category],tag].filter(Boolean).join(" · ")));
+  if(f){const d=Math.round((new Date(f.deadline+"T00:00:00Z")-new Date(new Date().toISOString().slice(0,10)+"T00:00:00Z"))/864e5);m.append(d>=0&&d<=14?$("span","due",t.left(d)):$("span",null,t.by(fmt(f.deadline))));
+    const p=(l,v)=>{const s=$("span",null,l+" ");s.append($("b",null,Math.round(v*100)+"%"));return s};nu.append(p(t.pres,f.p_resolved),p(t.pwor,f.p_worsened))}
+  nu.append($("span",null,t.met(n[0],n[1])));a.append(m,$("div","ht",ko?ko.title:e.title),nu);return a}
+function rTk(){const t=T[lang],box=document.getElementById("tkr"),inp=document.getElementById("tkq"),ch=document.getElementById("tkc");
+  inp.placeholder=t.tkph;inp.setAttribute("aria-label",t.tkl);ch.setAttribute("aria-label",t.tktry);if(document.activeElement!==inp)inp.value=tkSel;
+  ch.replaceChildren();TKTRY.forEach(x=>{const b=$("button",null,x);b.type="button";b.addEventListener("click",()=>{inp.value=x;tkGo(x)});ch.append(b)});
+  box.replaceChildren();if(!tkSel||!D)return;
+  if(!TK){box.append($("p",null,t.tkld));const q=tkSel;loadTk().then(()=>{if(q===tkSel)rTk()},()=>{if(q===tkSel)box.replaceChildren($("p",null,t.ldf))});return}
+  const q=tkSel,lq=q.toLowerCase(),live=D.events.filter(e=>e.status!=="resolved"),ttl=e=>{const k=lang==="ko"&&D.ko&&D.ko[e.id];return k?k.title:e.title};
+  const all=()=>{const a=$("a","morebtn",t.tkall(live.length));a.href="#risks";return a};
+  let key=TK.k[nrm(q)];
+  if(!key){const hits=lq.length>1?Object.keys(TK.c).filter(k=>TK.c[k][0].toLowerCase().includes(lq)):[];hits.sort((a,b)=>TK.c[b][0].toLowerCase().startsWith(lq)-TK.c[a][0].toLowerCase().startsWith(lq));
+    if(hits.length===1)key=hits[0];
+    else if(hits.length){const g=$("div","tkp");hits.slice(0,6).forEach(k=>{const b=$("button",null,k+" · "+TK.c[k][0]);b.type="button";b.addEventListener("click",()=>{inp.value=k;tkGo(k)});g.append(b)});box.append($("h2",null,t.tkpick(q)),g);return}
+    else{const cs=lq.length>2?live.filter(e=>(e.title+" "+ttl(e)).toLowerCase().includes(lq)):[];
+      if(cs.length){box.append($("h2",null,t.tkcards(q,cs.length)));cs.slice(0,TKMAX).forEach(e=>box.append(hrow(e)));if(cs.length>TKMAX)box.append(all());return}
+      box.append($("h2",null,t.tkno(q)),$("p",null,t.tknop(Object.keys(TK.c).length)),all());return}}
+  const co=TK.c[key],sec=co&&co[1],A=D.aids,LK=A.links||{},PT=A.score_points||{},SN=A.sector_names||{},sn=(SN[sec]||{})[lang]||(SN[sec]||{}).en||sec,pw=e=>((e.forecasts||[]).slice(-1)[0]||{}).p_worsened||0;
+  const dir=live.filter(e=>(TK.x[key]||[]).includes(e.id)).sort((a,b)=>pw(b)-pw(a)),lk=e=>(LK[e.id]||{})[sec],hit=l=>l&&!l.lm&&(l.direction==="lagged"||l.level==="direct");
+  const via=sec?live.filter(e=>!dir.includes(e)&&hit(lk(e))).sort((a,b)=>((PT[lk(b).level]||0)-(PT[lk(a).level]||0))||(pw(b)-pw(a))):[],n=dir.length+via.length;
+  box.append($("h2",null,key+(co?" · "+co[0]:"")),$("p","say",t.tkn(dir.length,via.length,!!sec)),$("p",null,n?t.tksub:t.tkz));
+  if(dir.length||co){box.append($("h3","lbl",t.tkd(dir.length)));dir.forEach(e=>box.append(hrow(e)));if(!dir.length)box.append($("p","say",t.tkdn))}
+  if(co){box.append($("h3","lbl",sec?t.tks(sn,via.length):t.tks0));box.append($("p",null,sec?t.tksrc(co[2]):t.tksn(co[2])));
+    via.slice(0,TKMAX).forEach(e=>box.append(hrow(e,t.tklv[lk(e).level]||"")));
+    if(via.length>TKMAX){const a=$("a","morebtn",t.tkmore(via.length-TKMAX,sn));a.href="#sectors";a.addEventListener("click",()=>setMine([sec]));box.append(a)}}
+  if(n){const c=$("a","tkcta",t.tkcta);c.href="alerts.html";box.append(c)}else box.append(all())}
+document.getElementById("tkf").addEventListener("submit",e=>{e.preventDefault();const i=document.getElementById("tkq");tkGo(i.value);i.blur()});
 function head(){const t=T[lang];document.getElementById("vh").textContent=t.nav[tab];document.title=tab==="home"?"AFMX: "+t.h1.replace(/\.$/,""):t.nav[tab]+" · AFMX"}
 function mine(){let v="";try{v=localStorage.getItem("sectors")||""}catch(e){v=window._sc||""}return v?v.split(","):[]}
 function setMine(a){window._sc=a.join(",");try{localStorage.setItem("sectors",window._sc)}catch(e){}}
@@ -390,6 +439,7 @@ const NYSE_OFF="2026-01-01 2026-01-19 2026-02-16 2026-04-03 2026-05-25 2026-06-1
 const nyDate=ms=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(ms);
 const ageD=s=>{const d=new Date(String(s).slice(0,10)+"T00:00:00Z"),n=new Date();return isNaN(d)?Infinity:Math.floor((Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate())-d)/864e5)};
 const tdays=(a,b)=>{let n=0;const d=new Date(a+"T12:00:00Z"),e=new Date(b+"T12:00:00Z");while(d<e){d.setUTCDate(d.getUTCDate()+1);const w=d.getUTCDay();if(w&&w<6&&!NYSE_OFF.includes(d.toISOString().slice(0,10)))n++}return n};
+const fmtS=d=>lang==="ko"?+d.slice(5,7)+"."+ +d.slice(8):new Date(d+"T00:00:00Z").toLocaleDateString(T[lang].loc,{month:"short",day:"numeric",timeZone:"UTC"});
 const fmt=d=>lang==="ko"?d.replaceAll("-","."):new Date(d+"T00:00:00Z").toLocaleDateString(T[lang].loc,{year:"numeric",month:"short",day:"numeric",timeZone:"UTC"});
 // a term the reader can tap: its meaning opens right under it, read from the same glossary the Method page shows
 function tm(key,label,cls){const b=$("button","tm"+(cls?" "+cls:""),label);b.type="button";b.setAttribute("aria-expanded","false");
@@ -456,7 +506,7 @@ function waveBlock(w,t,lang){
 function render(){
   const t=T[lang];document.documentElement.lang=lang;
   document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
-  document.getElementById("subm").placeholder=t.subph;document.getElementById("subr").href=ISSUES[ISSUES.length-1][lang][0];{const sl=document.getElementById("subl");if(!sl.dataset.touched)sl.value=lang;sl.setAttribute("aria-label",t.subl)}if(window.subState)document.getElementById("subs").textContent=t[window.subState];
+  document.getElementById("subm").placeholder=t.subph;{const i=ISSUES[ISSUES.length-1][lang],a=document.getElementById("subr");a.href=i[0];a.textContent=t.subw(i[1])}if(window.subState)document.getElementById("subs").textContent=t[window.subState];
   document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
   head();document.getElementById("langg").setAttribute("aria-label",t.langl);document.getElementById("comps").setAttribute("aria-label",t.bdh);document.getElementById("subm").setAttribute("aria-label",t.subml);
   document.getElementById("tabs").setAttribute("aria-label",t.navl);document.querySelectorAll("#tabs a").forEach(a=>a.textContent=t.nav[a.dataset.tab]);
@@ -518,11 +568,11 @@ function render(){
   // coming up
   const up=document.getElementById("upcoming");up.replaceChildren();
   const today=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));
-  // the home is US first: inside the next 7 days (today and 6 more), dates of cards that reach the US market come first, then the nearest
-  const evm=id=>D.events.find(e=>e.id===id&&e.status!=="resolved"),usd=x=>x.n<7&&(x.e.markets||[]).includes("US")?0:1;
-  const dates=(A.dates||[]).map(x=>({...x,n:Math.round((new Date(x.date+"T00:00:00Z")-today)/day),e:evm(x.event)})).filter(x=>x.n>=0&&x.e).sort((x,y)=>(usd(x)-usd(y))||(x.n-y.n)).slice(0,2).sort((x,y)=>x.n-y.n);
-  dates.forEach(x=>{const a=$("a","cd");a.href="#ev-"+x.event;const b=$("b",null,x.n?String(x.n):t.today);if(x.n)b.append($("small",null,t.days(x.n)));const w=$("div");w.append($("div","t",x[lang]||x.en),$("div","w",fmt(x.date)));a.append(b,w);
-    up.append(a)});
+  // the next 7 days (today and 6 more), each date with the card whose condition it bears on; if the week is empty, the nearest date
+  const evm=id=>D.events.find(e=>e.id===id&&e.status!=="resolved"),shs=e=>((A.short||{})[e.id]||{})[lang]||((A.short||{})[e.id]||{}).en||title(e);
+  const alld=(A.dates||[]).map(x=>({...x,n:Math.round((new Date(x.date+"T00:00:00Z")-today)/day),e:evm(x.event)})).filter(x=>x.n>=0&&x.e).sort((x,y)=>x.n-y.n),wk=alld.filter(x=>x.n<7),dates=wk.length?wk.slice(0,4):alld.slice(0,1);
+  if(!wk.length&&dates.length)up.append($("div","none",t.upn));
+  dates.forEach(x=>{const a=$("a","cd");a.href="#ev-"+x.event;const w=$("div");w.append($("div","t",x[lang]||x.en),$("div","w",t.upc(shs(x.e))+" · "+(x.n?t.ind(x.n):t.today)));a.append($("b",null,fmtS(x.date)),w);up.append(a)});if(wk.length>4)up.append($("div","none",t.upm(wk.length-4)));
   if(!dates.length)up.append($("div","none",t.nodate));
   // events
   const ev=document.getElementById("events"),mc=document.getElementById("minecards");ev.replaceChildren();mc.replaceChildren();
@@ -596,24 +646,18 @@ r.append(b);if(link)return [r];
   const top=(feat.length?feat:live).slice(0,3);
   // home: which open risks show in prices now (market/README.md decides, not AFMX's opinion); the rest is background
   const MK=(A.market||{}).cards||{},shown=live.filter(e=>(MK[e.id]||{}).verdict==="shows"),thb=document.getElementById("theme"),TH=A.theme||{},SH=A.short||{},shn=e=>(SH[e.id]||{})[lang]||(SH[e.id]||{}).en||title(e);thb.replaceChildren();
-  {const hh=document.getElementById("thh"),main=ageD(TH.reviewed)<=((A.check_days||{}).theme??-1)?shown.find(e=>e.id===TH.main):null,rdg=x=>x?(x[lang]||x.en)+" · "+(x.steps!=null?t.stepn(x.steps):(t.mku[x.unit]?t.mku[x.unit](x.value):String(x.value))+(x.rule==="high_in_5y"?" · "+t.mkr(x.percentile_5y):"")):"";hh.hidden=!shown.length;hh.replaceChildren(tm("market_check",t.thh));
-    (main?[main,...shown.filter(e=>e!==main)]:shown).forEach(e=>{const a=$("a","row th"+(e===main?" mainr":"")),b=$("div","body");a.href="#ev-"+e.id;
-      if(e===main)b.append($("span","tag open",t.thm));b.append($("div",e===main?"ti big":"ti",shn(e)));if(e===main){const k=MK[e.id].k;if(k)b.append($("div","why",t.thw(k[0],k[1])))}b.append($("div","su",rdg(MK[e.id].top)));a.append(b);thb.append(a)});
-    const rest=live.filter(e=>!shown.includes(e)),bg=document.getElementById("bg");bg.replaceChildren();document.getElementById("bgl").textContent=rest.length?t.bgl(rest.length):"";document.getElementById("bgf").hidden=!rest.length;
-    rest.forEach(e=>{const a=$("a",hitsOf(e).length?"hit":"",shn(e));a.href="#ev-"+e.id;bg.append(a)});
+  {document.getElementById("thh").hidden=!shown.length;shown.forEach(e=>{const a=$("a",null,shn(e));a.href="#ev-"+e.id;thb.append(a)});
     document.getElementById("thn").textContent=shown.length?t.thn(fmt(A.market.as_of)):""}
   sorted.forEach(e=>ev.append(...mk(e,1,false)));mineHits.forEach(e=>mc.append(...mk(e,0,true)));
   if(window._io)window._io.disconnect();if("IntersectionObserver" in window){window._io=new IntersectionObserver(es=>es.forEach(x=>{const dd=x.target.nextElementSibling;if(dd)dd.classList.toggle("past",!x.isIntersecting&&x.boundingClientRect.bottom<60)}),{rootMargin:"-45px 0px 0px 0px"});ev.querySelectorAll("button.row").forEach(x=>window._io.observe(x))}
   document.getElementById("alllink").textContent=t.all(live.length);
   const mm=document.getElementById("minemsg"),sb=document.getElementById("secs");sb.setAttribute("aria-label",t.mine);sb.replaceChildren();
   Object.keys(SN).forEach(x=>{const bt=$("button",null,sn(x));if(SS[x])bt.append($("small","bd "+SS[x].band,t.band[SS[x].band]));bt.type="button";bt.setAttribute("aria-pressed",String(tks.includes(x)));bt.addEventListener("click",()=>{const c=mine();setMine(c.includes(x)?c.filter(y=>y!==x):[...c,x]);render()});sb.append(bt)});
-  {const hb=document.getElementById("hsecs"),hot=Object.keys(SN).filter(x=>SS[x]&&SS[x].band==="high"),sh=tks.length?tks:hot;hb.replaceChildren();document.getElementById("hsech").textContent=tks.length?t.hsecm:t.sechigh;document.getElementById("hsall").textContent=t.hsecall(Object.keys(SN).length);
-   sh.forEach(x=>{const a=$("a",null,sn(x));a.href="#sectors";if(SS[x]&&tks.length)a.append($("small",SS[x].band,t.band[SS[x].band]));if(!tks.length)a.addEventListener("click",()=>setMine([x]));hb.append(a)})}
   const nmw=live.filter(e=>isMW(e)&&!hitsOf(e).length).length, names=tks.map(sn).join(", ");
   mm.replaceChildren();const show=tks.length?tks:Object.keys(SN).filter(x=>SS[x]&&SS[x].band==="high");if(show.length){const bx=$("div","scs"),cnt=[];if(!tks.length)mm.append($("div","lbl mmt",t.sechigh));show.forEach(x=>{const v=SS[x];if(!v)return;const r=$("div","sc");const h=$("div","sch");h.append($("b",null,sn(x)),tm("sector_band",t.band[v.band],"num "+v.band));r.append(h);const W=(A.why||{})[x]||{};const also=[];(v.reasons||[]).forEach((id,ri)=>{const e=D.events.find(e=>e.id===id),l=W[id];if(!e)return;if(ri){const x=$("a",null,shn(e));x.href="#ev-"+id;also.push(x);return}const a=$("div","whyr"),ta=$("a",null,shn(e));ta.href="#ev-"+id;a.append(ta);
       if(l){const fn=l.factor&&((A.factor_names||{})[l.factor]||{})[lang];a.append($("span",null,[l.level==="direct"?t.ldir2:"",l.factor?t.lfp(fn,l.mean_excess_pct,l.n):l.case?t.lcase(l["case_"+lang]||l.case_en,l.start,l.end,l.excess_pct):l.level==="direct"?"":t.lunc].filter(Boolean).join(" ")));if(l.fact){const f=$("span","wf",t.wfact+(l.fact[lang]||l.fact.en)+" "),x=$("a",null,new URL(l.fact.url).hostname.replace(/^www\./,""));x.href=l.fact.url;x.rel="noopener";f.append(x);a.append(f)}}r.append(a)});if(also.length){const d=$("div","also",t.also);also.forEach((x,k)=>{if(k)d.append(", ");d.append(x)});r.append(d)}
       cnt.push(sn(x)+": "+t.scline(v.open_cards,v.groups));bx.append(r)});const K=A.scorecard,g=K?K.graded_months:0,sf=$("details","fold");sf.id="scfold";sf.open=!!window._scf;sf.addEventListener("toggle",()=>{window._scf=sf.open});sf.append($("summary",null,t.scfold),$("div","su",cnt.join(" / ")),$("div","su",t.scnote),$("div","su",g?t.graded(g,K.as_expected_months):t.nograde));mm.append(bx,sf);if(tks.length)mm.append($("div","mmt",mineHits.length?t.minehit(mineHits.length,nmw,names):t.minenone(nmw,names)))}
-  rMap();
+  rMap();rTk();
   ["tally"].forEach(id=>{const el=document.getElementById(id);el.replaceChildren();["open","worsened","easing","resolved"].forEach(k=>{const n=D.events.filter(e=>e.status===k).length;if(!n&&k!=="open")return;if(el.childNodes.length)el.append(" · ");const w=$("span");if(id==="tally")w.append(tm("card_status",(t.status[k]||k)+" "+n));else w.textContent=(t.status[k]||k)+" "+n;el.append(w)})});
   {const R=A.residual,f=document.getElementById("residual"),r1e={};f.hidden=!R;if(R){const x=R.index.toFixed(1),bx=document.getElementById("rsd");r1e.textContent=t.rs1(x);const V=R.v2,y=V?V.index.toFixed(1):null;document.getElementById("rsm").textContent=t.rsm(x,y);document.getElementById("rsp").textContent=t.rsp(x,R.open_cards,R.max.toFixed(1))+(V?" "+t.rs2(y,V.causes,V.dropped):"");bx.replaceChildren($("div","lbl",t.rsb));const mx=Math.max(...R.cards.map(c=>c[1]));R.cards.forEach(c=>{const e=D.events.find(e=>e.id===c[0]),r=$("div","br"),b=$("i"),w=$("div");b.style.width=Math.max(2,Math.round(100*c[1]/mx))+"%";w.append(b);r.append($("span",null,e?title(e):c[0]),w,$("b",null,Math.round(100*c[1])+"%"));bx.append(r)});bx.append($("div","lbl",t.rsh));const ul=$("ul","wk");R.history.forEach(h=>{const li=$("li"),tm=$("time",null,fmt(h[0]));tm.dateTime=h[0];li.append(tm,$("span",null,h[1].toFixed(2)));ul.append(li)});const nt=$("p","hsnote",t.rsn(R.equal_reach.toFixed(1))+" "),a=$("a","",t.rsl);a.href="https://github.com/ksjaj-hub/risk-ledger/blob/main/residual/README.md";nt.append(a);bx.append(ul,nt)}}
   const hi=document.getElementById("hist");hi.replaceChildren();((TD.method[lang]||{}).history||[]).forEach(h=>{const li=$("li");const tm=$("time",null,fmt(h.date));tm.dateTime=h.date;li.append(tm,$("span",null,h[lang]||h.en));hi.append(li)});
@@ -675,15 +719,14 @@ document.getElementById("skip").addEventListener("click",ev=>{ev.preventDefault(
   // spam guard in this browser only: hidden field, one send a minute (last send time kept in this browser), stricter email check
   const okMail=v=>v.length<=254&&/^[^\s@|,;"<>()]{1,64}@([\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?\.)+[\p{L}][\p{L}\p{N}-]*[\p{L}\p{N}]$/u.test(v)&&!/^\.|\.\.|\.@/.test(v);
   const recent=k=>{try{const d=Date.now()-(+localStorage.getItem(k)||0);return d>=0&&d<60000}catch(e){return false}},mark=k=>{try{localStorage.setItem(k,String(Date.now()))}catch(e){}};
-  const sl=document.getElementById("subl"),LANG_ENTRY="";sl.addEventListener("change",()=>{sl.dataset.touched="1"});
-  f.addEventListener("submit",ev=>{
+    f.addEventListener("submit",ev=>{
     ev.preventDefault();
     const v=m.value.trim();
     if(!okMail(v)){say("subbad");m.focus();return}
     if(document.getElementById("ssite").value){f.classList.add("done");say("subok");return}  // hidden field filled: a bot
     if(recent("sent:weekly")){say("subwait");return}
     b.disabled=true;
-    fetch(U,{method:"POST",mode:"no-cors",body:new URLSearchParams(LANG_ENTRY?{"entry.709984895":v,[LANG_ENTRY]:sl.value}:{"entry.709984895":v})})
+    fetch(U,{method:"POST",mode:"no-cors",body:new URLSearchParams({"entry.709984895":v})})
       .then(()=>{mark("sent:weekly");f.classList.add("done");say("subok")})
       .catch(()=>{b.disabled=false;say("suberr")});
   });

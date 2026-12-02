@@ -1,7 +1,7 @@
 {
- "checked_at_utc": "2026-12-02T03:13Z",
- "passed": 23,
- "total": 23,
+ "checked_at_utc": "2026-12-02T07:35Z",
+ "passed": 24,
+ "total": 24,
  "checks": [
   {
    "area": "content",
@@ -28,7 +28,7 @@
    "area": "content",
    "id": "share_text",
    "pass": true,
-   "now": "3 descriptions, 0 still about market states; map and folded chips start hidden",
+   "now": "3 descriptions, 0 still about market states; map starts hidden",
    "bar": "page descriptions match the event-risk home; the map and the chip fold stay hidden until data arrive"
   },
   {
@@ -124,6 +124,13 @@
   },
   {
    "area": "screen",
+   "id": "home_entrance",
+   "pass": true,
+   "now": "0 problems",
+   "bar": "0 (ticker box on the first phone screen, home within 2 screens, one email field, every named ticker gives its cards)"
+  },
+  {
+   "area": "screen",
    "id": "no_sideways_scroll",
    "pass": true,
    "now": "0 pages scroll sideways",
@@ -161,7 +168,7 @@
    "area": "screen",
    "id": "page_weight",
    "pass": true,
-   "now": "first screen 174 KB in English, 189 KB in Korean; with every card and tab opened 399 KB and 510 KB",
+   "now": "first screen 184 KB in English, 199 KB in Korean; with every card and tab opened 452 KB and 520 KB",
    "bar": "300 KB or less on the first screen, in both languages"
   }
  ],

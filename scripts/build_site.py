@@ -419,6 +419,15 @@ def split(data):
     _wp = ROOT / "aids" / "world_map.json"
     if _wp.exists():  # the world outline for the risk map (scripts/world_map.js), one file for both languages
         files["tabs/world.json"] = json.loads(_wp.read_text(encoding="utf-8"))
+    # the ticker box on the home page: which cards name a ticker (aids/reading.json exposure) and each company's name,
+    # sector and SEC industry (aids/tickers.json, written by scripts/ticker_sectors.py). Fetched when the box is first used.
+    _tp = ROOT / "aids" / "tickers.json"
+    _tk = json.loads(_tp.read_text(encoding="utf-8")) if _tp.exists() else {"companies": {}}
+    _x = {}
+    for c, ts in A["exposure"].items():
+        for tk in ts:
+            _x.setdefault(tk, []).append(c)
+    files["tabs/tickers.json"] = {"asof": _tk.get("read_on"), "x": _x, "c": {k: [v["name"], v["sector"] or "", v["sic_name"]] for k, v in _tk["companies"].items()}}
     aids.pop("glossary", None); aids.pop("history", None)
     files["ko.json"] = {c: {k: v[k] for k in KO_SUMMARY if k in v} for c, v in ko.items()}
     core = {k: v for k, v in data.items() if k not in ("ko", "hindsight", "events", "aids")} | {"events": events, "aids": aids}
