@@ -244,7 +244,7 @@ a.row.th{display:block;padding:10px 0}.row.th .ti{font-weight:600}.row.th .one{w
 #thh[hidden]{display:none}
 .stale{margin:4px 0 10px;padding:10px 12px;border:1px solid var(--watch);border-left-width:4px;color:var(--fg);font-size:15px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
 .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
-.hero{padding:18px 0 4px}.hero h1{font-size:21px;line-height:1.25;font-weight:700;font-stretch:100%;letter-spacing:0;color:var(--fg);margin:0 0 12px}
+.hero{padding:14px 0 4px}.hero h1{font-size:21px;line-height:1.25;font-weight:700;font-stretch:100%;letter-spacing:0;color:var(--fg);margin:0 0 10px}
 .tkf{display:flex;border:1px solid #5a626c}.tkf input{flex:1;min-width:0;background:transparent;border:0;color:var(--fg);font:inherit;font-size:17px;padding:0 12px;min-height:48px;border-radius:0}.tkf input:focus-visible{outline:2px solid var(--link);outline-offset:-2px}
 .tkf button{width:auto;flex:none;background:var(--fg);color:var(--bg);border:0;font:inherit;font-weight:700;font-size:15px;padding:0 18px;cursor:pointer;border-radius:0}
 .tkc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0;font-size:13.5px;color:var(--muted)}#tkc{display:flex;gap:6px}.tkc{gap:6px}.tkc button{width:auto;padding:0 10px}.tkc button,.tkp button{border:1px solid var(--line2);background:transparent;color:var(--fg);font:inherit;font-size:14px;font-weight:600;min-height:44px;min-width:44px;padding:0 12px;cursor:pointer;text-align:left}
@@ -253,6 +253,7 @@ a.row.th{display:block;padding:10px 0}.row.th .ti{font-weight:600}.row.th .one{w
 .hr{display:block;text-decoration:none;padding:11px 0;border-bottom:1px solid var(--line);color:var(--fg)}.hr:hover{text-decoration:none}.hr:hover .ht{text-decoration:underline}
 .hm{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);margin-bottom:3px}.hm span:last-child{white-space:nowrap}.hm .due{color:var(--watch);font-weight:700}
 .ht{font-weight:600;line-height:1.3}.hn{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;margin-top:5px;color:var(--muted)}.hn b{color:var(--fg);font-size:15px}
+#thh small{font-size:13px;font-weight:400;color:var(--muted);white-space:nowrap}.mreg button{min-height:48px}.mreg button i{font-style:normal;display:flex;gap:6px;align-items:baseline}section[data-v=home] .cd{padding:4px 0}section.sub[data-v~=home]{padding:12px 0}.foot{margin-top:10px}.tkv{margin-top:10px}.tkv summary{min-height:44px;display:flex;align-items:center;font-weight:600}.thr{display:block;padding:6px 0;border-top:1px solid var(--line);color:var(--fg);text-decoration:none;min-height:44px;box-sizing:border-box}.thr b{font-weight:600}.thr span{display:block;color:var(--muted);font-size:13.5px}.thr:hover b{text-decoration:underline}
 .tkcta{display:flex;align-items:center;justify-content:center;min-height:48px;margin:12px 0 0;border:1px solid var(--fg);color:var(--fg);font-weight:700;text-align:center;padding:4px 12px}
 .cd b{font-size:15px;line-height:1.3;font-stretch:100%;min-width:52px;align-self:start;padding-top:1px}.cd{align-items:start;padding:6px 0;margin-top:0}
 .mreg button small{font-size:13px;color:var(--muted);font-weight:400}.mreg button[aria-pressed=true] small{color:inherit}.sub p .more{margin-left:6px}.subt{flex:1;min-width:220px}#subr{display:block;padding:8px 0 4px;min-height:44px;box-sizing:border-box;font-weight:600;color:var(--fg)}section[data-v=home].sec{padding:14px 0 2px}section[data-v=home] .top1{padding-top:12px}.hero{padding-bottom:0}.mps{display:flex;justify-content:space-between;align-items:center;gap:12px}.sec .mps p{margin:0}.mps a{white-space:nowrap}#mlist:empty{display:none}.lang button{min-width:44px}.sub{margin-top:8px}
@@ -284,7 +285,7 @@ a.row.th{display:block;padding:10px 0}.row.th .ti{font-weight:600}.row.th .one{w
     <div id="mlist" aria-live="polite"></div>
     <p class="mhint" data-t="mpn"></p>
   </section>
-  <section class="sec" data-v="home"><h2 id="thh" data-t="thh"></h2><div id="theme" class="chips"></div><p class="thn" id="thn"></p></section>
+  <section class="sec" data-v="home"><h2 id="thh"><span data-t="thh"></span> <small id="thn"></small></h2><div id="theme"></div></section>
   <section class="sec" data-v="risks"><h2 data-t="ev"></h2><p data-t="evp"></p>
     <div class="tally" id="tally"></div>
     <details class="fold" id="residual" hidden><summary id="rsm"></summary><p id="rsp"></p><div id="rsd" class="pt"></div></details>
@@ -381,7 +382,7 @@ function rMap(){const t=T[lang],M=D.aids.map,sec=document.getElementById("mapsec
     const nk=k==="ALL"?0:cov(k);if(!nk)return;const d=$("details","fold mcov"),s=$("summary",null,t.mpcov(nk)),box=$("div");d.append(s,box);L.append(d);const l=lang;
     d.addEventListener("toggle",()=>{if(!d.open||box.childNodes.length)return;box.append($("p","mhint",t.mpl));loadMap().then(x=>{if(mapSel!==k||lang!==l)return;box.replaceChildren();
       const SYM={calm:"○",watch:"△",unread:"?",rule:"–"};x.notes.filter(n=>n.g===k).sort((a,b)=>Object.keys(t.mpr).indexOf(a.c)-Object.keys(t.mpr).indexOf(b.c)).forEach(n=>{const it=$("div","mit"),dd=$("div","md",n.t+" "),a=$("a",null,t.mps);a.href=n.u;a.rel="noopener";dd.append(a);it.append($("div","mk",SYM[n.k]+" "+t.mpr[route(n.c)]+(n.n?" · "+n.n:"")+" · "+t.mpk[n.k]),dd);box.append(it)})},()=>{if(mapSel===k)box.replaceChildren($("p","mhint",t.ldf))})})};
-  B.replaceChildren();["ALL",...MREG].forEach(k=>{const n=at(k,live).length,b=$("button",k==="ALL"?"all":"");b.type="button";b.dataset.k=k;b.append($("span",null,k==="ALL"?t.mpall:t.mph2[k]),$("b",null,String(n)));{const ids=at(k,live).map(x=>x.e.id),nx=(D.aids.dates||[]).filter(d=>ids.includes(d.event)&&d.date>=td).map(d=>d.date).sort()[0];if(nx)b.append($("small",null,fmtS(nx)))}
+  B.replaceChildren();["ALL",...MREG].forEach(k=>{const n=at(k,live).length,b=$("button",k==="ALL"?"all":"");b.type="button";b.dataset.k=k;{const ids=at(k,live).map(x=>x.e.id),nx=(D.aids.dates||[]).filter(d=>ids.includes(d.event)&&d.date>=td).map(d=>d.date).sort()[0],r=$("i");r.append($("b",null,String(n)));if(nx)r.append($("small",null,fmtS(nx)));b.append($("span",null,k==="ALL"?t.mpall:t.mph2[k]),r)}
     b.setAttribute("aria-label",k==="ALL"?t.mpbs(n):t.mpba(t.mpc[k],n,live.filter(x=>x.r.length===1&&x.r[0]===k).length));b.addEventListener("click",()=>show(k));B.append(b)});
   document.getElementById("mpsum").textContent=t.mpsum(live.length,fmt(((D.history||[])[0]||{}).date||"2026-11-26"));
   // the outline is fetched only on the Risks tab; until it arrives (or if it fails) the region buttons work on their own
@@ -410,23 +411,30 @@ function rTk(){const t=T[lang],box=document.getElementById("tkr"),inp=document.g
   ch.replaceChildren();TKTRY.forEach(x=>{const b=$("button",null,x);b.type="button";b.addEventListener("click",()=>{inp.value=x;tkGo(x)});ch.append(b)});
   box.replaceChildren();if(!tkSel||!D)return;
   if(!TK){box.append($("p",null,t.tkld));const q=tkSel;loadTk().then(()=>{if(q===tkSel)rTk()},()=>{if(q===tkSel)box.replaceChildren($("p",null,t.ldf))});return}
-  const q=tkSel,lq=q.toLowerCase(),live=D.events.filter(e=>e.status!=="resolved"),ttl=e=>{const k=lang==="ko"&&D.ko&&D.ko[e.id];return k?k.title:e.title};
+  const q=tkSel,lq=q.toLowerCase(),A=D.aids,live=D.events.filter(e=>e.status!=="resolved"),nm=k=>TK.c[k][0].replace(/\s*\/[A-Z]{2,4}\/?\s*$/,"");
   const all=()=>{const a=$("a","morebtn",t.tkall(live.length));a.href="#risks";return a};
   let key=TK.k[nrm(q)];
-  if(!key){const hits=lq.length>1?Object.keys(TK.c).filter(k=>TK.c[k][0].toLowerCase().includes(lq)):[];hits.sort((a,b)=>TK.c[b][0].toLowerCase().startsWith(lq)-TK.c[a][0].toLowerCase().startsWith(lq));
-    if(hits.length===1)key=hits[0];
-    else if(hits.length){const g=$("div","tkp");hits.slice(0,6).forEach(k=>{const b=$("button",null,k+" · "+TK.c[k][0]);b.type="button";b.addEventListener("click",()=>{inp.value=k;tkGo(k)});g.append(b)});box.append($("h2",null,t.tkpick(q)),g);return}
-    else{const cs=lq.length>2?live.filter(e=>(e.title+" "+ttl(e)).toLowerCase().includes(lq)):[];
-      if(cs.length){box.append($("h2",null,t.tkcards(q,cs.length)));cs.slice(0,TKMAX).forEach(e=>box.append(hrow(e)));if(cs.length>TKMAX)box.append(all());return}
-      box.append($("h2",null,t.tkno(q)),$("p",null,t.tknop(Object.keys(TK.c).length)),all());return}}
-  const co=TK.c[key],sec=co&&co[1],A=D.aids,LK=A.links||{},PT=A.score_points||{},SN=A.sector_names||{},sn=(SN[sec]||{})[lang]||(SN[sec]||{}).en||sec,pw=e=>((e.forecasts||[]).slice(-1)[0]||{}).p_worsened||0;
+  if(!key){
+    // not a ticker: companies whose name has the words, and open risks whose title or short name has them (either language), side by side
+    const hits=lq.length>1?Object.keys(TK.c).filter(k=>TK.c[k][0].toLowerCase().includes(lq)):[];hits.sort((a,b)=>TK.c[b][0].toLowerCase().startsWith(lq)-TK.c[a][0].toLowerCase().startsWith(lq));
+    const txt=e=>[e.title,((D.ko||{})[e.id]||{}).title,...Object.values((A.short||{})[e.id]||{})].join(" ").toLowerCase(),has=/^[a-z0-9 .&-]+$/.test(lq)?(r=>x=>r.test(x))(new RegExp("(^|[^a-z0-9])"+lq.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"))):x=>x.includes(lq),cs=lq.length>1?live.filter(e=>has(txt(e))):[];
+    if(hits.length===1&&!cs.length)key=hits[0];
+    else{if(!hits.length&&!cs.length){box.append($("h2",null,t.tkno(q)),$("p",null,t.tknop(TK.top||500)),all());return}
+      if(cs.length){box.append($("h2",null,t.tkcards(q,cs.length)));cs.slice(0,TKMAX).forEach(e=>box.append(hrow(e)));if(cs.length>TKMAX)box.append(all())}
+      if(hits.length){const g=$("div","tkp");hits.slice(0,6).forEach(k=>{const b=$("button",null,k+" · "+nm(k));b.type="button";b.addEventListener("click",()=>{inp.value=k;tkGo(k)});g.append(b)});box.append($(cs.length?"h3":"h2",cs.length?"lbl":null,t.tkpick(q)),g)}
+      return}}
+  const co=TK.c[key],sec=co&&co[1],LK=A.links||{},PT=A.score_points||{},SN=A.sector_names||{},sn=(SN[sec]||{})[lang]||(SN[sec]||{}).en||sec,pw=e=>((e.forecasts||[]).slice(-1)[0]||{}).p_worsened||0;
   const dir=live.filter(e=>(TK.x[key]||[]).includes(e.id)).sort((a,b)=>pw(b)-pw(a)),lk=e=>(LK[e.id]||{})[sec],hit=l=>l&&!l.lm&&(l.direction==="lagged"||l.level==="direct");
-  const via=sec?live.filter(e=>!dir.includes(e)&&hit(lk(e))).sort((a,b)=>((PT[lk(b).level]||0)-(PT[lk(a).level]||0))||(pw(b)-pw(a))):[],n=dir.length+via.length;
-  box.append($("h2",null,key+(co?" · "+co[0]:"")),$("p","say",t.tkn(dir.length,via.length,!!sec)),$("p",null,n?t.tksub:t.tkz));
-  if(dir.length||co){box.append($("h3","lbl",t.tkd(dir.length)));dir.forEach(e=>box.append(hrow(e)));if(!dir.length)box.append($("p","say",t.tkdn))}
-  if(co){box.append($("h3","lbl",sec?t.tks(sn,via.length):t.tks0));box.append($("p",null,sec?t.tksrc(co[2]):t.tksn(co[2])));
-    via.slice(0,TKMAX).forEach(e=>box.append(hrow(e,t.tklv[lk(e).level]||"")));
-    if(via.length>TKMAX){const a=$("a","morebtn",t.tkmore(via.length-TKMAX,sn));a.href="#sectors";a.addEventListener("click",()=>setMine([sec]));box.append(a)}}
+  const via=sec?live.filter(e=>!dir.includes(e)&&hit(lk(e))).sort((a,b)=>((PT[lk(b).level]||0)-(PT[lk(a).level]||0))||(pw(b)-pw(a))):[],n=dir.length+via.length,FS=A.forecast_score||{};
+  box.append($("h2",null,key+(co?" · "+nm(key):"")),$("p","say",t.tkn(dir.length,via.length,!!sec)));
+  if(dir.length){box.append($("h3","lbl",t.tkd(dir.length)));dir.forEach(e=>box.append(hrow(e)))}
+  // cards that reach only the company's sector stay folded: they are about the sector, and the path to the sector is shown first
+  if(sec){const d=$("details","fold tkv"),w=$("div");d.open=openS.has("tk:"+key);d.addEventListener("toggle",()=>{d.open?openS.add("tk:"+key):openS.delete("tk:"+key)});
+    w.append($("p",null,t.tkpath(co[2],co[3],sn)),$("p",null,t.tksrc));via.slice(0,TKMAX).forEach(e=>w.append(hrow(e,t.tklv[lk(e).level]||"")));
+    if(via.length>TKMAX){const a=$("a","morebtn",t.tkmore(via.length-TKMAX,sn));a.href="#sectors";a.addEventListener("click",()=>setMine([sec]));w.append(a)}
+    d.append($("summary",null,t.tks(sn,via.length)),w);box.append(d)}
+  else if(co)box.append($("p",null,co[2]?t.tksn(co[2]):t.tkfund));
+  if(n)box.append($("p",null,FS.settled?t.tksub:t.tksub0(FS.next_deadline?fmt(FS.next_deadline):"")));else box.append($("p",null,t.tkz));
   if(n){const c=$("a","tkcta",t.tkcta);c.href="alerts.html";box.append(c)}else box.append(all())}
 document.getElementById("tkf").addEventListener("submit",e=>{e.preventDefault();const i=document.getElementById("tkq");tkGo(i.value);i.blur()});
 function head(){const t=T[lang];document.getElementById("vh").textContent=t.nav[tab];document.title=tab==="home"?"AFMX: "+t.h1.replace(/\.$/,""):t.nav[tab]+" · AFMX"}
@@ -646,8 +654,8 @@ r.append(b);if(link)return [r];
   const top=(feat.length?feat:live).slice(0,3);
   // home: which open risks show in prices now (market/README.md decides, not AFMX's opinion); the rest is background
   const MK=(A.market||{}).cards||{},shown=live.filter(e=>(MK[e.id]||{}).verdict==="shows"),thb=document.getElementById("theme"),TH=A.theme||{},SH=A.short||{},shn=e=>(SH[e.id]||{})[lang]||(SH[e.id]||{}).en||title(e);thb.replaceChildren();
-  {document.getElementById("thh").hidden=!shown.length;shown.forEach(e=>{const a=$("a",null,shn(e));a.href="#ev-"+e.id;thb.append(a)});
-    document.getElementById("thn").textContent=shown.length?t.thn(fmt(A.market.as_of)):""}
+  {document.getElementById("thh").hidden=!shown.length;shown.forEach(e=>{const a=$("a","thr"),x=MK[e.id].top;a.href="#ev-"+e.id;a.append($("b",null,shn(e)));if(x)a.append($("span",null,(x[lang]||x.en)+": "+(x.steps!=null?t.stepn(x.steps):(t.mku[x.unit]?t.mku[x.unit](x.value):String(x.value)))+(x.rule==="high_in_5y"?", "+t.mkr2(x.percentile_5y):x.rule==="above_zero"?", "+t.mkz:"")));thb.append(a)});
+    document.getElementById("thn").textContent=shown.length?t.thn(fmtS(A.market.as_of)):""}
   sorted.forEach(e=>ev.append(...mk(e,1,false)));mineHits.forEach(e=>mc.append(...mk(e,0,true)));
   if(window._io)window._io.disconnect();if("IntersectionObserver" in window){window._io=new IntersectionObserver(es=>es.forEach(x=>{const dd=x.target.nextElementSibling;if(dd)dd.classList.toggle("past",!x.isIntersecting&&x.boundingClientRect.bottom<60)}),{rootMargin:"-45px 0px 0px 0px"});ev.querySelectorAll("button.row").forEach(x=>window._io.observe(x))}
   document.getElementById("alllink").textContent=t.all(live.length);

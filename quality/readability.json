@@ -1,19 +1,21 @@
 {
- "measured_at_utc": "2026-12-02T07:35Z",
+ "measured_at_utc": "2026-12-02T08:29Z",
  "label": "",
  "viewport": "390x844",
  "tabs": {
   "ko": {
    "home": {
     "screens": 1.8,
-    "chars": 490,
+    "chars": 547,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
     "targets": 36,
     "small_targets": 0,
     "small_target_list": [],
-    "jargon": [],
+    "jargon": [
+     "%p"
+    ],
     "h1": 1,
     "heading_skips": 0,
     "first_heading": 1,
@@ -62,7 +64,7 @@
     "title": "섹터 · AFMX"
    },
    "past": {
-    "screens": 2.5,
+    "screens": 2.4,
     "chars": 3126,
     "small_pct": 0,
     "tiny_pct": 0,
@@ -85,7 +87,7 @@
     "title": "과거 · AFMX"
    },
    "record": {
-    "screens": 2.3,
+    "screens": 2.2,
     "chars": 2088,
     "small_pct": 0,
     "tiny_pct": 0,
@@ -145,7 +147,7 @@
   "en": {
    "home": {
     "screens": 1.9,
-    "chars": 803,
+    "chars": 914,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
@@ -242,7 +244,7 @@
     "title": "Record · AFMX"
    },
    "method": {
-    "screens": 3.5,
+    "screens": 3.4,
     "chars": 9619,
     "small_pct": 0,
     "tiny_pct": 0,
