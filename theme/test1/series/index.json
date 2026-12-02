@@ -3071,6 +3071,606 @@
    "kept": "as served",
    "file": "fed/openmarket.html"
   },
+  "fhfa/archive-index.json": {
+   "url": "https://web.archive.org/cdx/search/cdx?url=www.fhfa.gov/Media/PublicAffairs/Pages/&matchType=prefix&from=2023&to=2025&output=json&fl=original,timestamp&filter=statuscode:200&collapse=urlkey&limit=50000",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 9830,
+   "sha256": "b9865810b8ae457e9e380bbae54f7d3f2fe83f01090d69fdcc8b10465e658dc4",
+   "note": "addresses only, monthly House Price Index releases",
+   "kept": "as served",
+   "file": "fhfa/archive-index.json"
+  },
+  "fhfa/archived/fhfa-finalizes-hpi-measure-for-conforming-loan-limits-for-fannie-and-freddie-asp.txt": {
+   "url": "https://web.archive.org/web/20230401210951id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-Finalizes-HPI-Measure-for-Conforming-Loan-Limits-for-Fannie-and-Freddie.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 126222,
+   "sha256": "db50199ee4e4871a923f69c50ec8ba92760f82de173824f701aafdc44d93c150",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-finalizes-hpi-measure-for-conforming-loan-limits-for-fannie-and-freddie-asp.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-0pt0-percent-in-october-up-9pt8-percent-from-last-year-as.txt": {
+   "url": "https://web.archive.org/web/20230107002834id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-0pt0-Percent-in-October-Up-9pt8-Percent-from-Last-Year.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 136752,
+   "sha256": "d1ab7a1978b2f6b91cca4bf688fdd1d3472ff57e510b7e92dcab82665e5a1ca5",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-0pt0-percent-in-october-up-9pt8-percent-from-last-year-as.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-down-0pt1-percent-in-november-up-8pt2-percent-from-last-y.txt": {
+   "url": "https://web.archive.org/web/20230202074913id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Down-0pt1-Percent-in-November-Up-8pt2-Percent-from-Last-Year.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 137697,
+   "sha256": "270296fcc4be4522e5b2846c755648cdc59d71e05be2be03106f5dbb06dca111",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-down-0pt1-percent-in-november-up-8pt2-percent-from-last-y.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-rises-in-july-aspx.txt": {
+   "url": "https://web.archive.org/web/20230208174414id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Rises-in-July.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 122575,
+   "sha256": "abd7895df7df4693df5d2fa09ca204321042921f4a4f9a69118faf183aec1520",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-rises-in-july-aspx.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-up-0-2-percent-in-july-aspx.txt": {
+   "url": "https://web.archive.org/web/20231003144429id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Up-0-2-Percent-in-July.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 128805,
+   "sha256": "35f63ae749b28d57e022caf460cafd22e15474838a370c758166d5ed97e9479d",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-up-0-2-percent-in-july-aspx.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-up-0-2-percent-in-november-2019-aspx.txt": {
+   "url": "https://web.archive.org/web/20230328043347id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Up-0-2-Percent-in-November-2019.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 127869,
+   "sha256": "cd27e8589a41d687d560f8abcea5939b21b90c3be19e00b0c7dfd5cbc6448e72",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-up-0-2-percent-in-november-2019-aspx.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-up-0-3-percent-in-october-aspx.txt": {
+   "url": "https://web.archive.org/web/20230529021320id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Up-0-3-Percent-in-October.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 126870,
+   "sha256": "2e8dfb1f31c2fa44eceda7147fe011a345f849f54d32b0db2fd66b6142e05886",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-up-0-3-percent-in-october-aspx.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-up-0-4-percent-in-february-aspx.txt": {
+   "url": "https://web.archive.org/web/20230328061503id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Up-0-4-Percent-in-February.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 127976,
+   "sha256": "a939c1414d737ba65ea908c8f6d981f90875df5e9abf7d864fd87a56953ea598",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-up-0-4-percent-in-february-aspx.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-up-0-5-percent-in-january-2016-aspx.txt": {
+   "url": "https://web.archive.org/web/20230605060722id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Up-0-5-Percent-in-January-2016.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 127306,
+   "sha256": "2b738bedb14d5d269fc638d3ffea01bb1f2251e8b8d7c1f29746e67b88086897",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-up-0-5-percent-in-january-2016-aspx.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-up-0-pt-7-percent-in-february-up-5-7-percent-from-last-ye.txt": {
+   "url": "https://web.archive.org/web/20230608182725id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Up-0-pt-7-Percent-in-February-Up-5-7-Percent-from-Last-Year.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 128888,
+   "sha256": "b52b22caa9b9ca10532054bb84878860ef69b7d27e2d2d319c6469fb4a1cf697",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-up-0-pt-7-percent-in-february-up-5-7-percent-from-last-ye.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-up-0pt2-percent-in-april-2016-aspx.txt": {
+   "url": "https://web.archive.org/web/20230320195722id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Up-0pt2-Percent-in-April-2016.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 127215,
+   "sha256": "1408e074a687bd35d9e19ee327c161a33c6898fe30ab95fd29dc09adbf26b61a",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-up-0pt2-percent-in-april-2016-aspx.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-up-0pt2-percent-in-april-2020-aspx.txt": {
+   "url": "https://web.archive.org/web/20230610184805id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Up-0pt2-Percent-in-April-2020.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 128710,
+   "sha256": "c8a133062ca486c7604aef2fe0e1016e6c973a012a80cf38066850e94e426c4f",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-up-0pt2-percent-in-april-2020-aspx.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-up-0pt2-percent-in-august-2019-aspx.txt": {
+   "url": "https://web.archive.org/web/20240421025019id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Up-0pt2-Percent-in-August-2019.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 129527,
+   "sha256": "9146d1c08829968e8548c1a1f0e7b7aa47a3d1c394811c7ed9f626ee6030b87f",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-up-0pt2-percent-in-august-2019-aspx.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-up-0pt2-percent-in-january-up-5pt3-percent-from-last-year.txt": {
+   "url": "https://web.archive.org/web/20230328131851id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Up-0pt2-Percent-in-January-Up-5pt3-Percent-from-Last-Year.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 141704,
+   "sha256": "178f1b31d830713bde788dfd41f19edcc48cc7e85fdde175e06a06566d3d39b6",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-up-0pt2-percent-in-january-up-5pt3-percent-from-last-year.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-up-0pt3-percent-in-february-up-4pt9-percent-from-last-yea.txt": {
+   "url": "https://web.archive.org/web/20230201100652id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Up-0pt3-Percent-in-February-Up-4pt9-Percent-from-Last-Year.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 123131,
+   "sha256": "62ee4f79e75e903940d1eec8b5884a40130dc36235c2dba76bfbeb88a1d2b913",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-up-0pt3-percent-in-february-up-4pt9-percent-from-last-yea.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-up-0pt3-percent-in-january-up-5pt2-percent-from-last-year.txt": {
+   "url": "https://web.archive.org/web/20230208180238id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Up-0pt3-Percent-in-January-Up-5pt2-Percent-from-Last-Year.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 124067,
+   "sha256": "549224bc39cc91bd5e5efeb04881d76ef56e64a861ef09a541dc83f98bb4a250",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-up-0pt3-percent-in-january-up-5pt2-percent-from-last-year.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-up-0pt4-percent-in-may-2017-aspx.txt": {
+   "url": "https://web.archive.org/web/20230924044010id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Up-0pt4-Percent-in-May-2017.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 128507,
+   "sha256": "c0bf663442307c323a7e10e0278049c745174df4eeb2d23fd5386c541ff633bd",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-up-0pt4-percent-in-may-2017-aspx.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-up-0pt4-percent-in-november-2018-aspx.txt": {
+   "url": "https://web.archive.org/web/20230306040549id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Up-0pt4-Percent-in-November-2018.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 122702,
+   "sha256": "5627a3e0fd5705d0a089535cecafb5331e7c4c8be3ce5895b442845fa392809f",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-up-0pt4-percent-in-november-2018-aspx.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-up-0pt4-percent-in-october-2016-aspx.txt": {
+   "url": "https://web.archive.org/web/20240304234236id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Up-0pt4-Percent-in-October-2016.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 128806,
+   "sha256": "0092676fb028f9e7c206b45061e8164ab1fdd975235eb40886383bec36b7b44c",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-up-0pt4-percent-in-october-2016-aspx.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-up-0pt5-percent-in-february-up-4-percent-from-last-year-a.txt": {
+   "url": "https://web.archive.org/web/20230425134235id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Up-0pt5-Percent-in-February-Up-4-Percent-from-Last-Year.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 141788,
+   "sha256": "941c3afb4650bd22afa5878a585875273bc56681ba1d6465ece6f5fbfe708fae",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-up-0pt5-percent-in-february-up-4-percent-from-last-year-a.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-up-0pt5-percent-in-november-2015-aspx.txt": {
+   "url": "https://web.archive.org/web/20240526110351id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Up-0pt5-Percent-in-November-2015.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 144972,
+   "sha256": "b50d9227b7c3b0e83eddbc48a0d86b7b4a4b4c4c593a21f91040a1a1177012d0",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-up-0pt5-percent-in-november-2015-aspx.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-up-0pt5-percent-in-october-2015-aspx.txt": {
+   "url": "https://web.archive.org/web/20240305012618id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Up-0pt5-Percent-in-October-2015.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 128840,
+   "sha256": "2aac522299cd015dfc5bd1fde32701192b7518f8dfcf585699970036091c3492",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-up-0pt5-percent-in-october-2015-aspx.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-up-0pt6-percent-in-february-2018-aspx.txt": {
+   "url": "https://web.archive.org/web/20230324071738id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Up-0pt6-Percent-in-February-2018.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 126940,
+   "sha256": "82c6baff1b649fc6e166663d35ae3a83dd26e18f007444136c4c2b444abe3f43",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-up-0pt6-percent-in-february-2018-aspx.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-up-0pt7-percent-in-august-2016-aspx.txt": {
+   "url": "https://web.archive.org/web/20230201091810id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Up-0pt7-Percent-in-August-2016.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 122835,
+   "sha256": "de42c073a101107423d6fafc4984023d87fb0186124d9918b91f88a2f0e0e7c5",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-up-0pt7-percent-in-august-2016-aspx.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-up-0pt7-percent-in-august-2017-aspx.txt": {
+   "url": "https://web.archive.org/web/20230608180326id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Up-0pt7-Percent-in-August-2017.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 127237,
+   "sha256": "9f248b40339aa1579053f5728d61bbfe7f5d4f9bba7b4f66884a5714404c80ae",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-up-0pt7-percent-in-august-2017-aspx.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-up-0pt8-percent-in-january-2018-aspx.txt": {
+   "url": "https://web.archive.org/web/20230328062611id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Up-0pt8-Percent-in-January-2018.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 127280,
+   "sha256": "18947e74c48500dbcd667a37af1e378d1bf6ce70759f55f0bc3aff3bfc405d56",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-up-0pt8-percent-in-january-2018-aspx.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-up-1-7-percent-in-may-up-18-0-percent-from-last-year-aspx.txt": {
+   "url": "https://web.archive.org/web/20230208164313id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Up-1-7-Percent-in-May-Up-18-0-Percent-from-Last-Year.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 124012,
+   "sha256": "4526f50a41a2269649a61346f7379754985c7726e7521743b3afcbb6b7a63881",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-up-1-7-percent-in-may-up-18-0-percent-from-last-year-aspx.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-up-1pt0-pct-in-july-up-6pt5-pct-from-last-year-aspx.txt": {
+   "url": "https://web.archive.org/web/20230129064634id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Up-1pt0-Pct-in-July-Up-6pt5-Pct-from-Last-Year.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 124035,
+   "sha256": "12174dca37128ebf9611a0f5f42b72ae2b5c74eeb352c6482986b0f746402002",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-up-1pt0-pct-in-july-up-6pt5-pct-from-last-year-aspx.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-up-1pt0-percent-in-august-up-18pt5-percent-from-last-year.txt": {
+   "url": "https://web.archive.org/web/20230324064416id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Up-1pt0-Percent-in-August-Up-18pt5-Percent-from-Last-Year.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 128057,
+   "sha256": "f253247da09fdf11318e8c599ecef608f01e9ca254af0ee7b0305439347abfcd",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-up-1pt0-percent-in-august-up-18pt5-percent-from-last-year.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-up-1pt0-percent-in-january-up-12pt0-percent-from-last-yea.txt": {
+   "url": "https://web.archive.org/web/20230324063036id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Up-1pt0-Percent-in-January-Up-12pt0-Percent-from-Last-Year.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 128216,
+   "sha256": "0390af16fd1b4c20d05d13e2442cfc5216fee5d84c6db07dfbcc564d7465269b",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-up-1pt0-percent-in-january-up-12pt0-percent-from-last-yea.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-up-1pt1-percent-in-october-up-17pt4-percent-from-last-yea.txt": {
+   "url": "https://web.archive.org/web/20230328131545id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Up-1pt1-Percent-in-October-Up-17pt4-Percent-from-Last-Year.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 141983,
+   "sha256": "2989c55ac4be8445a69ede9dd80b017cff8a7e3f5a8a4ce2fb3d41fe7527f90f",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-up-1pt1-percent-in-october-up-17pt4-percent-from-last-yea.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-up-1pt4-percent-in-july-2021-aspx.txt": {
+   "url": "https://web.archive.org/web/20231128204548id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Up-1pt4-Percent-in-July-2021.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 129501,
+   "sha256": "f14496feb6e9c746b61ef1e582886fe024ac3550cb8c2a4ea04ee30913188736",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-up-1pt4-percent-in-july-2021-aspx.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-up-1pt5-percent-in-august-up-8-percent-from-last-year-asp.txt": {
+   "url": "https://web.archive.org/web/20230324070736id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Up-1pt5-Percent-in-August-Up-8-Percent-from-Last-Year.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 128419,
+   "sha256": "7d36fd4620ff86e5edde7c932aea3cc3e03a70b50c0bced6d4c5c3f73a1a855c",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-up-1pt5-percent-in-august-up-8-percent-from-last-year-asp.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-up-1pt6-percent-in-january-up-18pt2-percent-from-last-yea.txt": {
+   "url": "https://web.archive.org/web/20230220202706id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Up-1pt6-Percent-in-January-Up-18pt2-Percent-From-Last-Year.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 123878,
+   "sha256": "afb626a84119cad519bb6eebb6a5d4a8a66a46302708d8be93c9d4a0641bca95",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-up-1pt6-percent-in-january-up-18pt2-percent-from-last-yea.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-up-1pt8-percent-in-april-up-15pt7-percent-from-last-year-.txt": {
+   "url": "https://web.archive.org/web/20230529150312id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Up-1pt8-Percent-in-April-Up-15pt7-Percent-from-Last-Year.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 142663,
+   "sha256": "fbc19b561d263538815c4a0a3057da0683ac6130e4af81b94541fce1f00ce4e1",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-up-1pt8-percent-in-april-up-15pt7-percent-from-last-year-.txt"
+  },
+  "fhfa/archived/fhfa-house-price-index-up-2pt1-percent-in-february-up-19pt4-percent-from-last-ye.txt": {
+   "url": "https://web.archive.org/web/20230129055021id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-House-Price-Index-Up-2pt1-Percent-in-February-Up-19pt4-Percent-From-Last-Year.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 123777,
+   "sha256": "c952793703ac489578a871916a26bc3ae3507a4515c83088182a6598cb7d1b9b",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-house-price-index-up-2pt1-percent-in-february-up-19pt4-percent-from-last-ye.txt"
+  },
+  "fhfa/archived/fhfa-hpi-down-0pt1-percent-in-january-up-6pt3-percent-from-last-year-aspx.txt": {
+   "url": "https://web.archive.org/web/20240326222551id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-HPI-Down-0pt1-Percent-in-January-Up-6pt3-Percent-from-Last-Year.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 143345,
+   "sha256": "13cd6aee0abc886fe080f15f49545b7fa6a7aea05b97df0862e57aaad2df3f2f",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-hpi-down-0pt1-percent-in-january-up-6pt3-percent-from-last-year-aspx.txt"
+  },
+  "fhfa/archived/fhfa-hpi-down-0pt3-pct-in-may-up-4pt9-pct-from-last-year-aspx.txt": {
+   "url": "https://web.archive.org/web/20230328053459id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-HPI-Down-0pt3-Pct-in-May-Up-4pt9-Pct-from-Last-Year.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 128522,
+   "sha256": "792dcec3c8d440677aacae480e8e9a7568227611cea9eb3a8736922e54694845",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-hpi-down-0pt3-pct-in-may-up-4pt9-pct-from-last-year-aspx.txt"
+  },
+  "fhfa/archived/fhfa-hpi-down-0pt6-percent-in-july-up-13pt9-percent-from-last-year-aspx.txt": {
+   "url": "https://web.archive.org/web/20230128095557id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-HPI-Down-0pt6-Percent-in-July-Up-13pt9-Percent-from-Last-Year.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 123841,
+   "sha256": "e7079555501f695f30dc39fff6f0d0e98cc3f648a128001cd133cb0a0477d39f",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-hpi-down-0pt6-percent-in-july-up-13pt9-percent-from-last-year-aspx.txt"
+  },
+  "fhfa/archived/fhfa-hpi-down-0pt7-percent-in-august-up-11pt9-percent-from-last-year-aspx.txt": {
+   "url": "https://web.archive.org/web/20230324062341id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-HPI-Down-0pt7-Percent-in-August-Up-11pt9-Percent-from-Last-Year.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 128078,
+   "sha256": "863e607b3a0bc52e0ffd3d3dbd1fa20418eb6e1089c472527ef5a4b506c509ec",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-hpi-down-0pt7-percent-in-august-up-11pt9-percent-from-last-year-aspx.txt"
+  },
+  "fhfa/archived/fhfa-hpi-up-0pt3-percent-in-november-up-6pt6-percent-from-last-year-aspx-trk-art.txt": {
+   "url": "https://web.archive.org/web/20240527043407id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-HPI-Up-0pt3-Percent-in-November-Up-6pt6-Percent-from-Last-Year.aspx?trk=article-ssr-frontend-pulse_little-text-block",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 143604,
+   "sha256": "990e098ef769eb9401e6bfc5c99a512382a3d3894d35a6dacc347cfd0de56981",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-hpi-up-0pt3-percent-in-november-up-6pt6-percent-from-last-year-aspx-trk-art.txt"
+  },
+  "fhfa/archived/fhfa-hpi-up-0pt3-percent-in-november-up-6pt6-percent-from-last-year-aspx.txt": {
+   "url": "https://web.archive.org/web/20240207191653id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-HPI-Up-0pt3-Percent-in-November-Up-6pt6-Percent-from-Last-Year.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 143391,
+   "sha256": "79e8be2b6433090d356cc03e823b0282a8d19f3b58870299109bb7f1b4d12a1e",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-hpi-up-0pt3-percent-in-november-up-6pt6-percent-from-last-year-aspx.txt"
+  },
+  "fhfa/archived/fhfa-hpi-up-0pt3-percent-in-october-up-6pt3-percent-from-last-year-aspx.txt": {
+   "url": "https://web.archive.org/web/20240116224320id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-HPI-Up-0pt3-Percent-in-October-Up-6pt3-Percent-from-Last-Year.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 143292,
+   "sha256": "8ce9d81c0c7e1cd20d53afad3319f000c9a4c1661489416d14b3088322834b0a",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-hpi-up-0pt3-percent-in-october-up-6pt3-percent-from-last-year-aspx.txt"
+  },
+  "fhfa/archived/fhfa-hpi-up-0pt6-percent-in-august-up-5pt6-percent-from-last-year-aspx.txt": {
+   "url": "https://web.archive.org/web/20231111232950id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-HPI-Up-0pt6-Percent-in-August-Up-5pt6-Percent-from-Last-Year.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 143429,
+   "sha256": "f6b8c79b44470c0999ce1093d222cfd0efa0981130b40d30c0eefc21e3686cea",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-hpi-up-0pt6-percent-in-august-up-5pt6-percent-from-last-year-aspx.txt"
+  },
+  "fhfa/archived/fhfa-hpi-up-0pt7-percent-in-april-up-3pt1-percent-from-last-year-aspx.txt": {
+   "url": "https://web.archive.org/web/20230627171002id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-HPI-Up-0pt7-Percent-in-April-Up-3pt1-Percent-from-Last-Year.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 140833,
+   "sha256": "ef0a5953f864c150cdffc8b66fda87b59b69ffa7543c7c95cc8a9e4116195d43",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-hpi-up-0pt7-percent-in-april-up-3pt1-percent-from-last-year-aspx.txt"
+  },
+  "fhfa/archived/fhfa-hpi-up-0pt7-percent-in-may-up-2pt8-percent-from-last-year-aspx.txt": {
+   "url": "https://web.archive.org/web/20230811212252id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-HPI-Up-0pt7-Percent-in-May-Up-2pt8-Percent-from-Last-Year.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 143194,
+   "sha256": "15cbe19f04b7280deb25f1e4f044400d995d49222cd7bbc461bac042343e498d",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-hpi-up-0pt7-percent-in-may-up-2pt8-percent-from-last-year-aspx.txt"
+  },
+  "fhfa/archived/fhfa-hpi-up-1pt1-percent-in-november-up-17pt5-percent-from-last-year-aspx.txt": {
+   "url": "https://web.archive.org/web/20230529132841id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-HPI-Up-1pt1-Percent-in-November-Up-17pt5-Percent-from-Last-Year.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 141877,
+   "sha256": "575c6548819521c8608b029539128257cf43e0e17af7e34426efaf4403080d39",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-hpi-up-1pt1-percent-in-november-up-17pt5-percent-from-last-year-aspx.txt"
+  },
+  "fhfa/archived/fhfa-hpi-up-1pt2-percent-in-february-up-7pt0-percent-from-last-year-aspx.txt": {
+   "url": "https://web.archive.org/web/20240512205454id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-HPI-Up-1pt2-Percent-in-February-Up-7pt0-Percent-from-Last-Year.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 144673,
+   "sha256": "bb3f0022c822ef6b003857e5cbea3570ed3f8554e4b29d442c5d69820542f255",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-hpi-up-1pt2-percent-in-february-up-7pt0-percent-from-last-year-aspx.txt"
+  },
+  "fhfa/archived/fhfa-hpi-up-1pt4-percent-in-may-up-18pt3-percent-from-last-year-aspx.txt": {
+   "url": "https://web.archive.org/web/20230129050722id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-HPI-Up-1pt4-Percent-in-May-Up-18pt3-Percent-from-Last-Year.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 123794,
+   "sha256": "f75a2faa2ab1f4c6b76ebe07af7739e2c0e9925dc75511ac160d182adb19f0c6",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-hpi-up-1pt4-percent-in-may-up-18pt3-percent-from-last-year-aspx.txt"
+  },
+  "fhfa/archived/fhfa-hpi-up-1pt6-percent-in-april-up-18pt8-percent-from-last-year-aspx.txt": {
+   "url": "https://web.archive.org/web/20230608182440id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/FHFA-HPI-Up-1pt6-Percent-in-April-Up-18pt8-Percent-from-Last-Year.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 127979,
+   "sha256": "fe2663f7934a7ed10b3e5a697f4f4146b7d8f5489b0b6a71bc4563b5d480c564",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/fhfa-hpi-up-1pt6-percent-in-april-up-18pt8-percent-from-last-year-aspx.txt"
+  },
+  "fhfa/archived/house-price-index-frequently-asked-questions-aspx.txt": {
+   "url": "https://www.fhfa.gov/Media/PublicAffairs/Pages/House-Price-Index-Frequently-Asked-Questions.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 133840,
+   "sha256": "62f6cc8b28855f10f75b82980aa0b9b38122aa884f710d5d3631eaf0ecaff076",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/house-price-index-frequently-asked-questions-aspx.txt"
+  },
+  "fhfa/archived/input-on-hpi-measure-for-conforming-loan-limits-for-fannie-and-freddie-aspx-utm-.txt": {
+   "url": "https://web.archive.org/web/20231128193518id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/Input-on-HPI-Measure-for-Conforming-Loan-Limits-for-Fannie-and-Freddie.aspx?utm_campaign=Weekly+Washington+Updates&utm_source=hs_email&utm_medium=email&utm_content=17860441&_hsenc=p2ANqtz--YkReJaOzW0or7XMqTAgq2yowEZqMJTH44tW3kD-KeYSPVspr93eLCRhYy6OsWbp3-l0YBQTEaYvYt7Divgjd026835g&_hsmi=17860441",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 129535,
+   "sha256": "2708d3b052f99fb6cd2ec96356e7d84188fe44bc606ea20be655c42aedf6f536",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/input-on-hpi-measure-for-conforming-loan-limits-for-fannie-and-freddie-aspx-utm-.txt"
+  },
+  "fhfa/archived/us-house-prices-increase-slightly-aspx.txt": {
+   "url": "https://web.archive.org/web/20230312170013id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/US-House-Prices-Increase-Slightly.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 142966,
+   "sha256": "2055db0a4117032ecc1eaea6761b02c395b3cf6ed0635f30d12b7ab3b18c5276",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/us-house-prices-increase-slightly-aspx.txt"
+  },
+  "fhfa/archived/us-house-prices-rise-10pt8-percent-over-the-last-year-up-3pt8-percent-in-4q-aspx.txt": {
+   "url": "https://web.archive.org/web/20230320190235id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/US-House-Prices-Rise-10pt8-Percent-over-the-Last-Year-Up-3pt8-Percent-in-4Q.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 131505,
+   "sha256": "e4c61e9927dad7cd20973d87e288d5e4ec79bbfd5b86de9893fc87da25141eff",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/us-house-prices-rise-10pt8-percent-over-the-last-year-up-3pt8-percent-in-4q-aspx.txt"
+  },
+  "fhfa/archived/us-house-prices-rise-12pt4-percent-over-the-last-year-aspx.txt": {
+   "url": "https://web.archive.org/web/20230130154438id_/https://www.fhfa.gov//Media/PublicAffairs/Pages/US-House-Prices-Rise-12pt4-Percent-over-the-Last-Year.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 141313,
+   "sha256": "5f026ee459d496512c129c638210ac858a4bbe61e20d7dbd9a07e3bb9f291092",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/us-house-prices-rise-12pt4-percent-over-the-last-year-aspx.txt"
+  },
+  "fhfa/archived/us-house-prices-rise-17pt4-pct-over-the-last-year-up-4pt9-pct-from-the-1st-qtr-a.txt": {
+   "url": "https://web.archive.org/web/20230608192613id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/US-House-Prices-Rise-17pt4-pct-over-the-last-year-Up-4pt9-pct-from-the-1st-qtr.aspx?distinct_id=S1btSyvlH&user_email=paul%40charlottelivingrealty.com",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 131570,
+   "sha256": "c2e8b6551666ac5f61d27ff70507bacfed4bdcb962f1468d85e1c7e312bceebf",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/us-house-prices-rise-17pt4-pct-over-the-last-year-up-4pt9-pct-from-the-1st-qtr-a.txt"
+  },
+  "fhfa/archived/us-house-prices-rise-17pt7-percent-over-the-last-year-aspx.txt": {
+   "url": "https://web.archive.org/web/20230208160444id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/US-House-Prices-Rise-17pt7-Percent-over-the-Last-Year.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 127035,
+   "sha256": "7a6efa5c925d3e2a5be06dd315a9524c44dfaa31f75d222652a1db2872b8a9f1",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/us-house-prices-rise-17pt7-percent-over-the-last-year-aspx.txt"
+  },
+  "fhfa/archived/us-house-prices-rise-18pt5-percent-over-the-last-year-up-4pt2-percent-from-2q-as.txt": {
+   "url": "https://web.archive.org/web/20230401210039id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/US-House-Prices-Rise-18pt5-Percent-over-the-Last-Year-Up-4pt2-Percent-from-2Q.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 131232,
+   "sha256": "ac33b75afe3d3d1b07973012786cc87c2dee04f7fad46c92bc3fe4cda16d1551",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/us-house-prices-rise-18pt5-percent-over-the-last-year-up-4pt2-percent-from-2q-as.txt"
+  },
+  "fhfa/archived/us-house-prices-rise-3pt1-pct-in-3q-up-7pt8-pct-over-the-last-year-aspx.txt": {
+   "url": "https://web.archive.org/web/20230324061548id_/https://www.fhfa.gov/Media/PublicAffairs/Pages/US-House-Prices-Rise-3pt1-Pct-in-3Q-Up-7pt8-Pct-over-the-Last-Year.aspx",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:36Z",
+   "bytes": 131657,
+   "sha256": "0d7fc2464ddf37be4843fcdb2acb58a4d067e3dee52a4c8fdac7dd7ed62528b7",
+   "note": "the release text around its date line",
+   "kept": "extract",
+   "file": "fhfa/archived/us-house-prices-rise-3pt1-pct-in-3q-up-7pt8-pct-over-the-last-year-aspx.txt"
+  },
   "fhfa/data-hpi-release-schedule.html": {
    "url": "https://www.fhfa.gov/data/hpi/release-schedule",
    "status": 404,
