@@ -28,7 +28,7 @@ jobs:
       # on a push, only the groups named here are fetched again (the others are already in theme/test1/series/)
       - run: python scripts/theme_test1b_fetch.py ${{ github.event.inputs.groups || env.PUSH_GROUPS }}
         env:
-          PUSH_GROUPS: fhfa_archive
+          PUSH_GROUPS: links
       - name: Commit
         run: |
           git config user.name "risk-ledger-bot"

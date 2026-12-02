@@ -16,6 +16,7 @@ import json
 import pathlib
 import statistics
 import sys
+import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -114,14 +115,15 @@ def run_states(obs, setup, direction, opens, closes):
     for o in obs:
         if not (opens <= o["decided"] and (closes is None or o["decided"] < closes)):
             continue
-        dates.append({"date": o["decided"], "month": o["month"], "doc": o["doc"]})
+        dates.append({"date": o["decided"], "month": o["month"], "doc": o["doc"]} | ({"inferred_date": True} if o.get("inferred_date") else {}))
         x = direction * (o["value"] - v0)                 # > 0 means toward the risk
         new0 = "reached" if direction * (o["value"] - worse_at) >= 0 else ("not_reached" if x <= 0 else state[0])
         new1 = "met" if direction * (better_at - o["value"]) >= 0 else ("not_met" if x >= 0 else state[1])
         for i, new in ((0, new0), (1, new1)):
             if new != state[i]:
                 changes.append({"date": o["decided"], "item": i, "from": state[i], "to": new, "doc": o["doc"],
-                                "doc_date": o["decided"], "month": o["month"], "value": o["value"]})
+                                "doc_date": o["decided"], "month": o["month"], "value": o["value"]}
+                               | ({"inferred_date": True} if o.get("inferred_date") else {}))
                 state[i] = new
     return changes, dates, {"worse_at": worse_at, "better_at": better_at}
 
@@ -168,6 +170,12 @@ def conditions():
     for tname, table in (("A", TABLE_A), ("B", TABLE_B)):
         for vname, (k, h) in VARIANTS.items():
             doc["tables"][f"{tname}/{vname}"] = build(table, k, h, data, events, cards)
+    for name, cards_ in doc["tables"].items():
+        for c in cards_:
+            hosts = {urllib.parse.urlparse(u).hostname for u in c.get("sources") or []}
+            bad = [x["doc"] for x in c["changes"] + c["dates"] if urllib.parse.urlparse(x["doc"]).hostname not in hosts]
+            if bad:
+                raise SystemExit(f"{name} {c['id']}: a document's host is not among the card's sources: {bad[:2]}")
     COND.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
     print("wrote", COND.relative_to(ROOT))
 
@@ -340,6 +348,31 @@ def selftest():
     ch, _, _ = run_states(o, setup, -1, "2021-01-01", None)       # risk direction down: 1.5 above v0 is resolved
     assert (ch[0]["item"], ch[0]["to"]) == (1, "met") and (ch[1]["item"], ch[1]["to"]) == (1, "not_met"), ch
     assert months_back("2020-03", 3) == "2019-12" and months_back("2020-01", 60) == "2015-01"
+    # the daily run on two made-up cards: card 1 changes on 2019-05-10 (Main 10-16 May), card 2 has dates only
+    global START, END
+    keep = (START, END)
+    START, END = dt.date(2019, 5, 1), dt.date(2019, 6, 30)
+    cards = [{"id": "t1b-01", "risk": "X", "opens": "2019-05-01", "closes": None, "outside_us": False, "measure": "m",
+              "items": [{"side": "worsened", "state0": "not_reached"}, {"side": "resolved", "state0": "not_met"}],
+              "changes": [{"date": "2019-05-10", "item": 0, "from": "not_reached", "to": "reached",
+                           "doc": "https://a.gov/x", "doc_date": "2019-05-10"}],
+              "dates": [{"date": "2019-05-10", "doc": "https://a.gov/x"}], "sources": ["https://a.gov/"]},
+             {"id": "t1b-02", "risk": "Y", "opens": "2019-05-01", "closes": "2019-06-15", "outside_us": True, "measure": "m",
+              "items": [{"side": "worsened", "state0": "not_reached"}], "changes": [],
+              "dates": [{"date": "2019-05-20", "doc": "https://b.gov/y"}, {"date": "2019-06-03", "doc": "https://b.gov/y"}],
+              "sources": ["https://b.gov/"]}]
+    days = daily(cards)
+    START, END = keep
+    by = {r["date"]: r for r in days}
+    assert [r["date"] for r in days if r["label"] == "main"] == [f"2019-05-{d}" for d in range(10, 17)]
+    assert by["2019-05-17"]["label"] == "decision_ahead" and by["2019-05-17"]["card"] == "t1b-02"
+    assert by["2019-06-20"]["label"] == "none" and by["2019-06-20"]["open"] == ["t1b-01"]
+    assert by["2019-05-12"]["b"] == "t1b-01" and by["2019-05-12"]["a"] == "t1b-02"
+    truth = {"2019-05": {"CatX"}, "2019-06": {"CatY"}}
+    r = judge(cards, days, truth, {"X": "CatX", "Y": "CatY"})
+    assert r["months_with_main"] == 1 and r["matched"] == 1 and r["rate"] == 1.0, r
+    assert r["baseline_a"] == 0.0 and r["baseline_b"] == 1.0 and abs(r["baseline_c"] - 0.5) < 1e-12, r
+    assert r["none_days"] == sum(x["label"] == "none" for x in days) / 61
     print("theme_test1b_run selftest passed")
 
 

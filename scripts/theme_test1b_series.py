@@ -26,16 +26,54 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July", "Augus
 MON3 = {m[:3]: i for i, m in enumerate(MONTHS, 1)}
 
 
-def first_business_day_after(month):
-    """US federal business day: not a weekend, not New Year's Day (or its Monday observance), not Labor Day."""
+def _nth_weekday(y, m, wd, n):
+    d = dt.date(y, m, 1)
+    d += dt.timedelta(days=(wd - d.weekday()) % 7)
+    return d + dt.timedelta(weeks=n - 1)
+
+
+def _last_weekday(y, m, wd):
+    d = dt.date(y, m, calendar.monthrange(y, m)[1])
+    return d - dt.timedelta(days=(d.weekday() - wd) % 7)
+
+
+def _observed(d):
+    return d - dt.timedelta(days=1) if d.weekday() == 5 else d + dt.timedelta(days=1) if d.weekday() == 6 else d
+
+
+# Federal offices closed by executive order or for a national day of mourning (OPM), 2013-2026
+CLOSED = {"2014-12-26", "2015-12-24", "2018-12-05", "2018-12-24", "2019-12-24", "2020-12-24", "2024-12-24",
+          "2025-01-09", "2025-12-24", "2025-12-26"}
+
+
+def federal_holidays(y):
+    h = {_observed(dt.date(y, 1, 1)), _nth_weekday(y, 1, 0, 3), _nth_weekday(y, 2, 0, 3), _last_weekday(y, 5, 0),
+         _observed(dt.date(y, 7, 4)), _nth_weekday(y, 9, 0, 1), _nth_weekday(y, 10, 0, 2), _observed(dt.date(y, 11, 11)),
+         _nth_weekday(y, 11, 3, 4), _observed(dt.date(y, 12, 25))}
+    if y >= 2021:
+        h.add(_observed(dt.date(y, 6, 19)))
+    h.add(_observed(dt.date(y + 1, 1, 1)))      # New Year's Day of the next year can fall on 31 December
+    return {d.isoformat() for d in h} | {d for d in CLOSED if d.startswith(str(y))}
+
+
+def workday(d):
+    return d.weekday() < 5 and d.isoformat() not in federal_holidays(d.year)
+
+
+def nth_workday_after(month, n):
+    """The n-th federal workday of the month after `month`."""
     y, m = map(int, month.split("-"))
-    d = dt.date(y, m, calendar.monthrange(y, m)[1]) + dt.timedelta(days=1)
-    while True:
-        new_year = d.month == 1 and (d.day == 1 or (d.day == 2 and d.weekday() == 0))
-        labor_day = d.month == 9 and d.weekday() == 0 and d.day <= 7
-        if d.weekday() < 5 and not new_year and not labor_day:
-            return d.isoformat()
+    d = dt.date(y, m, calendar.monthrange(y, m)[1])
+    k = 0
+    while k < n:
         d += dt.timedelta(days=1)
+        k += workday(d)
+    return d.isoformat()
+
+
+def first_business_day_after(month):
+    """The first federal workday after the month ends."""
+    return nth_workday_after(month, 1)
 
 
 def months_back(month, n):
@@ -111,24 +149,15 @@ def cpi(series_id):
 
 
 # ---------------- Treasury yields ----------------
-def treasury(tag, column):
-    pts = []
-    for p in sorted((SER / "treasury").glob(f"{tag}-*.csv")):
-        rows = list(csv.reader(io.StringIO(p.read_text())))
-        if not rows:
-            continue
-        head = [h.strip().lower() for h in rows[0]]
-        if column not in head:
-            continue
-        j = head.index(column)
-        for r in rows[1:]:
-            if len(r) > j and r[j].strip():
-                mm, dd, yy = r[0].split("/")
-                pts.append((f"{yy}-{int(mm):02d}-{int(dd):02d}", float(r[j])))
-    kind = "daily_treasury_yield_curve" if tag == "par" else "daily_treasury_real_yield_curve"
-    doc = lambda mo: ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type="
-                      f"{kind}&field_tdr_date_value_month={mo.replace('-', '')}")
-    return daily_to_monthly(sorted(set(pts)), "mean", None, doc)
+def treasury(tag, column=None):
+    """Treasury's 10-year par yield (constant maturity) and 10-year real yield, daily. Treasury did not serve its
+    yearly files to the workflow on 2026-12-02 (CSV and XML both 404; the market check failed the same way), so the
+    same daily values are read from the Federal Reserve's H.15, which republishes them from Treasury."""
+    sid = {"par": "RIFLGFCY10_N.B", "real": "RIFLGFCY10_XII_N.B"}[tag]
+    rows = [r for r in csv.DictReader(io.StringIO(read("fed/h15-series.csv"))) if r["series"] == sid]
+    pts = sorted((r["date"], float(r["value"])) for r in rows
+                 if re.fullmatch(r"-?\d+(\.\d+)?", r["value"]) and float(r["value"]) != -9999)   # -9999: no value that day
+    return daily_to_monthly(pts, "mean", "https://www.federalreserve.gov/releases/h15/")
 
 
 # ---------------- FOMC target range ----------------
@@ -208,7 +237,7 @@ def ddp(name, pattern):
 
 
 def fed_assets():
-    rows = ddp("fed/h41-series.csv", r"(?i)^Total assets.*Wednesday level")
+    rows = ddp("fed/h41-series.csv", r"^Assets: Total Assets: Total assets \(Less eliminations from consolidation\): Wednesday level$")
     pts = sorted((r["date"], float(r["value"])) for r in rows if r["value"] not in ("ND", "NA", ""))
     return daily_to_monthly(pts, "mean", "https://www.federalreserve.gov/releases/h41/")
 
@@ -227,14 +256,16 @@ def h8_first_releases():
         rel = f"{p.stem[:4]}-{p.stem[4:6]}-{p.stem[6:]}"
         for (y, mon), v in zip(heads, vals):
             mo = f"{y}-{MON3[mon]:02d}"
+            if mo < months_back(rel[:7], 2):
+                continue        # the year-ago and older columns were first published long before this release
             if mo not in out:
                 out[mo] = (rel, f"https://www.federalreserve.gov/releases/h8/{p.stem}/", v)
     return out
 
 
 def h8_deposits():
-    rows = ddp("fed/h8-series.csv", r"(?i)^Deposits, all commercial banks, seasonally adjusted")
-    rows = [r for r in rows if re.fullmatch(r"\d{4}-\d{2}", r["date"])]
+    rows = [r for r in csv.DictReader(io.StringIO(read("fed/h8-series.csv"))) if r["series"] == "B1058NCBAM"]
+    rows = [dict(r, date=r["date"][:7], value=float(r["value"]) / 1000) for r in rows]   # millions to billions, as Table 2
     first = h8_first_releases()
     earliest = min(first.values())[0] if first else None
     out = []
@@ -251,19 +282,18 @@ def h8_deposits():
 
 
 # ---------------- Monthly Treasury Statement ----------------
-def mts_releases():
-    """{YYYY-MM: (release date, statement URL)} read from page 1-3 text of each published statement."""
+MTS_PDF = "https://fiscaldata.treasury.gov/static-data/published-reports/mts/MonthlyTreasuryStatement_{}.pdf"
+
+
+def mts_releases(months):
+    """{YYYY-MM: (release date, statement URL)}. The statements as served today carry no release date; each says it
+    'is normally released on the 8th workday of the month following the reporting month' (checked in every
+    statement read), so that day is used."""
     idx = json.loads(read("index.json"))["files"]
-    out = {}
-    for name, rec in idx.items():
-        m = re.fullmatch(r"mts/pdf/(\d{4}-\d{2})\.txt", name)
-        if not m or rec.get("status") != 200:
-            continue
-        t = read(name)
-        d = re.search(r"(?i)release\s+date[:\s]*(" + "|".join(MONTHS) + r")\s+(\d{1,2}),\s*(\d{4})", t)
-        if d:
-            out[m.group(1)] = (dt.date(int(d.group(3)), MONTHS.index(d.group(1)) + 1, int(d.group(2))).isoformat(), rec["url"])
-    return out
+    read_ok = [n for n, r in idx.items() if re.fullmatch(r"mts/pdf/\d{4}-\d{2}\.txt", n) and r.get("status") == 200]
+    if not read_ok or not all("8th workday" in read(n) for n in read_ok):
+        raise ValueError("an MTS read does not state the 8th workday rule")
+    return {mo: (nth_workday_after(mo, 8), MTS_PDF.format(mo.replace("-", ""))) for mo in months}
 
 
 def mts_monthly(table):
@@ -295,49 +325,65 @@ def sum_12m(monthly, releases):
 
 
 def mts_series(table):
-    rel = mts_releases()
     monthly = mts_monthly(table)
-    # months before the first statement read were published before it; they are used only for v0 and s
-    if rel:
-        first = min(rel)
-        rel = dict(rel) | {mo: (rel[first][0], "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/")
-                           for mo in monthly if mo < first}
-    return sum_12m(monthly, rel)
+    return sum_12m(monthly, mts_releases(monthly))
 
 
 # ---------------- FHFA ----------------
 def fhfa_releases():
+    """{YYYY-MM: (release date, address read)} from the monthly House Price Index releases saved in fhfa/release/
+    (today's news pages) and fhfa/archived/ (the 2015-2024 pages, by their old addresses). The date is the release's
+    own date line (MM/DD/YYYY); the month is two months before it, checked against the month the title names."""
+    idx = json.loads(read("index.json"))["files"]
     out = {}
-    for p in sorted((SER / "fhfa" / "release").glob("*.txt")):
-        t = p.read_text()
-        m = re.search(r"(?i)(?:in|for|of)\s+(" + "|".join(MONTHS) + r")\b", t[:600])
+    for p in sorted(list((SER / "fhfa" / "release").glob("*.txt")) + list((SER / "fhfa" / "archived").glob("*.txt"))):
+        t = p.read_text(encoding="utf-8", errors="replace")
+        if not re.search(r"House Price Index|House Prices Rise", t[:3000]) or "Manufactured" in t[:400]:
+            continue
+        m = re.search(r"FOR IMMEDIATE RELEASE\s*\n\s*(\d{1,2})/(\d{1,2})/(\d{4})", t) or re.search(r"\n(\d{2})/(\d{2})/(\d{4})\n", t)
         if not m:
             continue
-        rel = p.stem
-        y, mm = int(rel[:4]), MONTHS.index(m.group(1)) + 1
-        mo = f"{y if mm < int(rel[5:7]) else y - 1}-{mm:02d}"
-        url = json.loads(read("index.json"))["files"][f"fhfa/release/{p.name}"]["url"]
+        rel = f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}"
+        mo = months_back(rel[:7], 2)
+        named = re.search(r"(?:Percent|Pct|pct) in (" + "|".join(MONTHS) + r")", t[:4000])
+        if named and MONTHS.index(named.group(1)) + 1 != int(mo[5:]):
+            raise ValueError(f"{p.name}: release {rel} names {named.group(1)}, not {mo}")
+        url = idx[str(p.relative_to(SER))]["url"]
         if mo not in out or rel < out[mo][0]:
             out[mo] = (rel, url)
     return out
 
 
+def last_tuesday(month):
+    y, m = map(int, month.split("-"))
+    return _last_weekday(y, m, 1).isoformat()
+
+
 def fhfa_12m():
+    """FHFA purchase-only index, seasonally adjusted, United States: 12-month change. Release dates from the saved
+    releases; every one found from 2021 on falls on the last Tuesday of the second month after the data month, so a
+    month whose release was not found is given that day, marked inferred (before 2021 the day varied, but those
+    months only enter v0 and s, years before the card opened)."""
     lv = {}
     for r in csv.DictReader(io.StringIO(read("fhfa/hpi-0.csv"))):
         if r["hpi_flavor"] == "purchase-only" and r["frequency"] == "monthly" and r["place_id"] == "USA" and r["index_sa"]:
             lv[f"{int(r['yr']):04d}-{int(r['period']):02d}"] = float(r["index_sa"])
     rel = fhfa_releases()
-    if rel:
-        first = min(rel)
-        rel = dict(rel) | {mo: (rel[first][0], "https://www.fhfa.gov/data/hpi") for mo in lv if mo < first}
-    return change_12m(lv, rel)
+    off = [mo for mo, (d, _) in rel.items() if d >= "2021-01-01" and d != last_tuesday(months_back(mo, -2))]
+    if off:
+        raise ValueError(f"FHFA releases off the last-Tuesday rule: {off}")
+    full = {mo: rel.get(mo, (last_tuesday(months_back(mo, -2)), "https://www.fhfa.gov/data/hpi/datasets?tab=master-hpi-data"))
+            for mo in lv}
+    out = change_12m(lv, full)
+    for o in out:
+        o["inferred_date"] = o["month"] not in rel
+    return out
 
 
 # ---------------- all series ----------------
 SOURCES = {
     "cpi_12m": ["https://www.bls.gov/cpi/"], "cpi_energy_12m": ["https://www.bls.gov/cpi/"],
-    "par10": ["https://home.treasury.gov/"], "real10": ["https://home.treasury.gov/"],
+    "par10": ["https://www.federalreserve.gov/releases/h15/"], "real10": ["https://www.federalreserve.gov/releases/h15/"],
     "fomc_upper": ["https://www.federalreserve.gov/monetarypolicy/openmarket.htm"],
     "ofr_fsi": ["https://www.financialresearch.gov/financial-stress-index/"],
     "ofr_volatility": ["https://www.financialresearch.gov/financial-stress-index/"],
@@ -349,7 +395,7 @@ SOURCES = {
     "h8_deposits": ["https://www.federalreserve.gov/releases/h8/"],
     "customs_12m": ["https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/", "https://www.fiscal.treasury.gov/"],
     "deficit_12m": ["https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/", "https://www.fiscal.treasury.gov/"],
-    "fhfa_12m": ["https://www.fhfa.gov/data/hpi"],
+    "fhfa_12m": ["https://www.fhfa.gov/data/hpi", "https://web.archive.org/"],
     "nbs_iva": ["https://www.stats.gov.cn/english/PressRelease/"],
     "nbs_70city_falling": ["https://www.stats.gov.cn/english/PressRelease/"],
 }
