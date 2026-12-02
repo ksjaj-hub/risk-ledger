@@ -86,11 +86,16 @@ def bls():
 
 
 # ---------- Treasury: daily par yield curve and real yield curve ----------
+TREASURY_UA = {"User-Agent": "AFMX risk ledger (https://github.com/ksjaj-hub/risk-ledger)"}  # as scripts/gov_sources.py
+
+
 def treasury():
     for kind, tag in (("daily_treasury_yield_curve", "par"), ("daily_treasury_real_yield_curve", "real")):
         for y in range(2013, 2026):
-            fetch(f"treasury/{tag}-{y}.csv", "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
-                  f"daily-treasury-rates.csv/{y}/all?type={kind}&field_tdr_date_value={y}&page&_format=csv")
+            url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
+                   f"daily-treasury-rates.csv/{y}/all?type={kind}&field_tdr_date_value={y}&page&_format=csv")
+            code, raw, lm = get(url, headers=TREASURY_UA)
+            save(f"treasury/{tag}-{y}.csv", url, raw, status=code)
 
 
 # ---------- Federal Reserve: FOMC target range changes; H.8 and H.4.1 packages ----------
@@ -99,7 +104,7 @@ def fed():
     for y in range(2014, 2026):
         fetch(f"fed/fomc-historical-{y}.html", f"https://www.federalreserve.gov/monetarypolicy/fomchistorical{y}.htm")
     fetch("fed/fomccalendars.html", "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm")
-    for rel, want in (("H8", re.compile(r"Deposits", re.I)), ("H41", re.compile(r"Total assets", re.I))):
+    for rel, want in (("H8", re.compile(r"^Deposits, all commercial banks", re.I)), ("H41", re.compile(r"^Total assets", re.I))):
         url = f"https://www.federalreserve.gov/datadownload/Output.aspx?rel={rel}&filetype=zip"
         code, raw, lm = get(url)
         ext = None
@@ -110,39 +115,60 @@ def fed():
 
 
 def ddp_extract(raw, rel, want):
-    """The DDP zip holds an SDMX XML file; keep series whose descriptions match `want`, as CSV rows
-    series,description,unit,frequency,date,value."""
+    """The DDP zip holds an SDMX XML file; keep the series whose short description matches `want`, as CSV rows
+    series,description,frequency,date,value. The first 6,000 characters of each XML file are kept beside it."""
     rows = ["series,description,frequency,date,value"]
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
         for n in z.namelist():
+            x = z.read(n).decode("utf-8", "replace")
+            (OUT / "fed").mkdir(parents=True, exist_ok=True)
+            (OUT / "fed" / f"{rel.lower()}-head-{re.sub(r'[^A-Za-z0-9.]+', '_', n)}.txt").write_text(x[:6000], encoding="utf-8")
             if not n.lower().endswith(".xml") or "struct" in n.lower():
                 continue
-            x = z.read(n).decode("utf-8", "replace")
-            for m in re.finditer(r"<kf:Series\b([^>]*)>(.*?)</kf:Series>", x, re.S):
-                attrs, body = m.group(1), m.group(2)
+            for m in re.finditer(r"<(\w+:)?Series\b([^>]*)>(.*?)</(\w+:)?Series>", x, re.S):
+                attrs, body = m.group(2), m.group(3)
                 sid = re.search(r'SERIES_NAME="([^"]+)"', attrs)
-                desc = re.search(r'<common:Description[^>]*>(.*?)</common:Description>', body, re.S)
                 freq = re.search(r'FREQ="([^"]+)"', attrs)
-                d = (desc.group(1) if desc else "").replace("\n", " ").strip()
+                texts = [re.sub(r"\s+", " ", t).strip() for t in re.findall(r"<(?:\w+:)?AnnotationText[^>]*>(.*?)</(?:\w+:)?AnnotationText>", body, re.S)]
+                d = texts[0] if texts else ""
                 if not sid or not want.search(d):
                     continue
-                for o in re.finditer(r'<frb:Obs\b[^>]*?TIME_PERIOD="([^"]+)"[^>]*?OBS_VALUE="([^"]+)"', body):
-                    rows.append(",".join([sid.group(1), '"' + d.replace('"', "'") + '"', freq.group(1) if freq else "", o.group(1), o.group(2)]))
-                for o in re.finditer(r'<frb:Obs\b[^>]*?OBS_VALUE="([^"]+)"[^>]*?TIME_PERIOD="([^"]+)"', body):
-                    rows.append(",".join([sid.group(1), '"' + d.replace('"', "'") + '"', freq.group(1) if freq else "", o.group(2), o.group(1)]))
+                for o in re.finditer(r"<(?:\w+:)?Obs\b([^>]*)/?>", body):
+                    tp, ov = re.search(r'TIME_PERIOD="([^"]+)"', o.group(1)), re.search(r'OBS_VALUE="([^"]+)"', o.group(1))
+                    if tp and ov:
+                        rows.append(",".join([sid.group(1), '"' + d.replace('"', "'") + '"', freq.group(1) if freq else "", tp.group(1), ov.group(1)]))
     return "\n".join(rows) + "\n"
+
+
+def h8_table2(raw):
+    """Table 2 (all commercial banks, seasonally adjusted, billions of dollars): its column heads and the Deposits row."""
+    t = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", text(raw))
+    t = re.sub(r"[ \t\r]+", " ", re.sub(r"<[^>]+>", " ", t))
+    t = "\n".join(l.strip() for l in t.splitlines() if l.strip())
+    i = t.find("Table 2. Assets and Liabilities of Commercial Banks in the United States")
+    j = t.find("\nDeposits\n", i)
+    if i < 0 or j < 0:
+        return None
+    k = t.find("\nLarge time deposits", j)
+    return t[i:k if k > 0 else j + 400] + "\n"
 
 
 def h8_releases():
     """Each weekly H.8 release from April 2023 to May 2024 (card 'Banking-sector stress'): the first release that
-    carries a month's value is that month's decision date. Releases are on Fridays; a holiday moves one."""
+    carries a month's value is that month's decision date. Releases are on Fridays; a holiday moves one.
+    Only Table 2's heads and Deposits row are kept (the page is about 670 KB); the page's sha256 is recorded."""
+    for p in (OUT / "fed" / "h8").glob("*.html"):
+        p.unlink()
+        INDEX.pop(f"fed/h8/{p.name}", None)
     d = dt.date(2023, 3, 31)
     while d <= dt.date(2024, 5, 31):
         for off in (0, -1, 1, 3):
             day = d + dt.timedelta(days=off)
-            code, raw, lm = get(f"https://www.federalreserve.gov/releases/h8/{day:%Y%m%d}/")
+            url = f"https://www.federalreserve.gov/releases/h8/{day:%Y%m%d}/"
+            code, raw, lm = get(url)
             if code == 200:
-                save(f"fed/h8/{day:%Y%m%d}.html", f"https://www.federalreserve.gov/releases/h8/{day:%Y%m%d}/", raw, last_modified=lm)
+                save(f"fed/h8/{day:%Y%m%d}.txt", url, raw, last_modified=lm, extract=h8_table2(raw) or "Table 2 not found\n",
+                     note="Table 2 heads and the Deposits row only")
                 break
         d += dt.timedelta(days=7)
 
@@ -224,7 +250,7 @@ def nbs():
         for href, day, title in found:
             t = re.sub(r"<[^>]+>|\s+", " ", title).strip()
             links[urllib.parse.urljoin(url, href)] = (day, t)
-        days = [d for d, _ in links.values()]
+        days = [d for u, (d, _) in links.items() if "/PressRelease/" in u]
         if days and min(days) < "20140101":
             break
     keep = {u: v for u, v in links.items()
@@ -260,8 +286,84 @@ def events():
         fetch(f"events/plaw-118-{n}-mods.xml", f"https://www.govinfo.gov/metadata/pkg/PLAW-118publ{n}/mods.xml")
 
 
+# ---------- Release dates the APIs do not carry ----------
+MTS_MONTHS = [("2019-02", "2020-05"), ("2020-08", "2021-05"), ("2024-09", "2025-11")]
+
+
+def pdf_text(raw):
+    import subprocess, tempfile
+    with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
+        f.write(raw); f.flush()
+        r = subprocess.run(["pdftotext", "-layout", "-l", "3", f.name, "-"], capture_output=True, text=True)
+    return r.stdout
+
+
+def mts_pdfs():
+    """Each Monthly Treasury Statement as published (PDF) for the months the deficit and customs cards need: the
+    first three pages are kept as text; they carry the statement's release date."""
+    for a, b in MTS_MONTHS:
+        y, m = map(int, a.split("-"))
+        while f"{y:04d}-{m:02d}" <= b:
+            for url in (f"https://fiscaldata.treasury.gov/static-data/published-reports/mts/MonthlyTreasuryStatement_{y:04d}{m:02d}.pdf",
+                        f"https://www.fiscal.treasury.gov/files/reports-statements/mts/mts{m:02d}{y % 100:02d}.pdf"):
+                code, raw, lm = get(url)
+                if code == 200 and raw[:4] == b"%PDF":
+                    save(f"mts/pdf/{y:04d}-{m:02d}.txt", url, raw, last_modified=lm, extract=pdf_text(raw),
+                         note="pages 1-3 as text (pdftotext -layout)")
+                    break
+            else:
+                save(f"mts/pdf/{y:04d}-{m:02d}.txt", url, b"", status=code)
+            m += 1
+            if m == 13:
+                y, m = y + 1, 1
+
+
+def fhfa_news():
+    """FHFA news releases list, pages until mid-2023: the monthly House Price Index releases and their dates."""
+    out = []
+    for p in range(0, 120):
+        url = f"https://www.fhfa.gov/news/news-release?page={p}"
+        code, raw, lm = get(url)
+        if code != 200:
+            break
+        body = text(raw)
+        if p == 0:
+            save("fhfa/news-release-0.html", url, raw)
+        items = re.findall(r'href="(/news/news-release/[^"#?]+)"[^>]*>(.*?)</a>(.{0,1500})', body, re.S)
+        dates = []
+        for href, title, after in items:
+            t = re.sub(r"<[^>]+>|\s+", " ", title).strip()
+            dm = re.search(r"(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d\d", re.sub(r"<[^>]+>", " ", after))
+            dd = dt.datetime.strptime(dm.group(0), "%B %d, %Y").date().isoformat() if dm else None
+            out.append({"page": p, "url": "https://www.fhfa.gov" + href, "title": t, "date": dd})
+            if dd:
+                dates.append(dd)
+        if dates and min(dates) < "2023-06-01":
+            break
+    body = json.dumps(out, indent=0).encode()
+    save("fhfa/news-releases.json", "https://www.fhfa.gov/news/news-release?page=N", body,
+         note="links, titles and dates read from the list pages; pages are not kept")
+    for x in out:
+        if re.search(r"house price", x["title"], re.I) and x["date"] and "2023-06-01" <= x["date"] <= "2024-12-31":
+            code, raw, lm = get(x["url"])
+            t = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", text(raw))
+            t = re.sub(r"[ \t\r]+", " ", re.sub(r"<[^>]+>", " ", t))
+            t = "\n".join(l.strip() for l in t.splitlines() if l.strip())
+            i = t.find(x["title"][:40])
+            save(f"fhfa/release/{x['date']}.txt", x["url"], raw, status=code, extract=t[max(i, 0):max(i, 0) + 4000] + "\n",
+                 note="the release's text, first 4,000 characters")
+
+
+def events2():
+    fetch("events/usc-3-15.html", "https://www.govinfo.gov/content/pkg/USCODE-2020-title3/html/USCODE-2020-title3-chap1-sec15.htm")
+    for p in range(0, 6):
+        fetch(f"events/treasury-press-debt-limit-{p}.html",
+              f"https://home.treasury.gov/news/press-releases?title=debt+limit&publication-start-date=2024-11-22&publication-end-date=2025-12-31&page={p}")
+
+
 GROUPS = {"bls": bls, "treasury": treasury, "fed": fed, "h8": h8_releases, "ofr": ofr, "eia": eia, "mts": mts,
-          "fhfa": fhfa, "cdc": cdc, "nbs": nbs, "events": events}
+          "fhfa": fhfa, "cdc": cdc, "nbs": nbs, "events": events,
+          "mts_pdfs": mts_pdfs, "fhfa_news": fhfa_news, "events2": events2}
 
 
 def main(names):
