@@ -2998,6 +2998,57 @@
 "Other"
 ]
 ],
+"french_names": {
+"Agric": "Agriculture",
+"Food": "Food Products",
+"Soda": "Candy & Soda",
+"Beer": "Beer & Liquor",
+"Smoke": "Tobacco Products",
+"Toys": "Recreation",
+"Fun": "Entertainment",
+"Books": "Printing and Publishing",
+"Hshld": "Consumer Goods",
+"Clths": "Apparel",
+"Hlth": "Healthcare",
+"MedEq": "Medical Equipment",
+"Drugs": "Pharmaceutical Products",
+"Chems": "Chemicals",
+"Rubbr": "Rubber and Plastic Products",
+"Txtls": "Textiles",
+"BldMt": "Construction Materials",
+"Cnstr": "Construction",
+"Steel": "Steel Works Etc",
+"FabPr": "Fabricated Products",
+"Mach": "Machinery",
+"ElcEq": "Electrical Equipment",
+"Autos": "Automobiles and Trucks",
+"Aero": "Aircraft",
+"Ships": "Shipbuilding, Railroad Equipment",
+"Guns": "Defense",
+"Gold": "Precious Metals",
+"Mines": "Non-Metallic and Industrial Metal Mining",
+"Coal": "Coal",
+"Oil": "Petroleum and Natural Gas",
+"Util": "Utilities",
+"Telcm": "Communication",
+"PerSv": "Personal Services",
+"BusSv": "Business Services",
+"Hardw": "Computers",
+"Softw": "Computer Software",
+"Chips": "Electronic Equipment",
+"LabEq": "Measuring and Control Equipment",
+"Paper": "Business Supplies",
+"Boxes": "Shipping Containers",
+"Trans": "Transportation",
+"Whlsl": "Wholesale",
+"Rtail": "Retail",
+"Meals": "Restaurants, Hotels, Motels",
+"Banks": "Banking",
+"Insur": "Insurance",
+"RlEst": "Real Estate",
+"Fin": "Trading",
+"Other": "Almost Nothing"
+},
 "companies": {
 "AAPL": {
 "name": "Apple Inc.",
@@ -7015,6 +7066,14 @@
 "ind": "Fin",
 "sector": "financials"
 },
+"TSM": {
+"name": "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD",
+"cik": 1046179,
+"sic": "3674",
+"sic_name": "Semiconductors & Related Devices",
+"ind": "Chips",
+"sector": "technology"
+},
 "SPY": {
 "name": "SPDR S&P 500 ETF TRUST",
 "cik": 884394,
@@ -7046,6 +7105,2862 @@
 "sic_name": "Commodity Contracts Brokers & Dealers",
 "ind": "Fin",
 "sector": "financials"
+},
+"GOOG": {
+"name": "Alphabet Inc.",
+"cik": 1652044,
+"sic": "7370",
+"sic_name": "Services-Computer Programming, Data Processing, Etc.",
+"ind": "Softw",
+"sector": "technology"
+},
+"USB-PA": {
+"name": "US BANCORP DE",
+"cik": 36104,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"BRK-A": {
+"name": "BERKSHIRE HATHAWAY INC",
+"cik": 1067983,
+"sic": "6331",
+"sic_name": "Fire, Marine & Casualty Insurance",
+"ind": "Insur",
+"sector": "financials"
+},
+"ASMLF": {
+"name": "ASML HOLDING NV",
+"cik": 937966,
+"sic": "3559",
+"sic_name": "Special Industry Machinery, NEC",
+"ind": "Mach",
+"sector": "industrials"
+},
+"BABAF": {
+"name": "Alibaba Group Holding Ltd",
+"cik": 1577552,
+"sic": "7389",
+"sic_name": "Services-Business Services, NEC",
+"ind": "BusSv",
+"sector": null
+},
+"JPM-PC": {
+"name": "JPMORGAN CHASE & CO",
+"cik": 19617,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"BML-PG": {
+"name": "BANK OF AMERICA CORP /DE/",
+"cik": 70858,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"NVSEF": {
+"name": "NOVARTIS AG",
+"cik": 1114448,
+"sic": "2834",
+"sic_name": "Pharmaceutical Preparations",
+"ind": "Drugs",
+"sector": "health_care"
+},
+"RYDAF": {
+"name": "Shell plc",
+"cik": 1306965,
+"sic": "1311",
+"sic_name": "Crude Petroleum & Natural Gas",
+"ind": "Oil",
+"sector": "energy"
+},
+"BML-PL": {
+"name": "BANK OF AMERICA CORP /DE/",
+"cik": 70858,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"BAC-PB": {
+"name": "BANK OF AMERICA CORP /DE/",
+"cik": 70858,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"TOYOF": {
+"name": "TOYOTA MOTOR CORP/",
+"cik": 1094517,
+"sic": "3711",
+"sic_name": "Motor Vehicles & Passenger Car Bodies",
+"ind": "Autos",
+"sector": "consumer_discretionary"
+},
+"SAPGF": {
+"name": "SAP SE",
+"cik": 1000184,
+"sic": "7372",
+"sic_name": "Services-Prepackaged Software",
+"ind": "Softw",
+"sector": "technology"
+},
+"BAC-PK": {
+"name": "BANK OF AMERICA CORP /DE/",
+"cik": 70858,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"BHPLF": {
+"name": "BHP Group Ltd",
+"cik": 811809,
+"sic": "1000",
+"sic_name": "Metal Mining",
+"ind": "Mines",
+"sector": "materials"
+},
+"MBFJF": {
+"name": "MITSUBISHI UFJ FINANCIAL GROUP INC",
+"cik": 67088,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"HBCYF": {
+"name": "HSBC HOLDINGS PLC",
+"cik": 1089113,
+"sic": "6035",
+"sic_name": "Savings Institution, Federally Chartered",
+"ind": "Banks",
+"sector": "financials"
+},
+"WFC-PY": {
+"name": "WELLS FARGO & COMPANY/MN",
+"cik": 72971,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"CTATF": {
+"name": "Contemporary Amperex Technology Co., Limited/ADR",
+"cik": 2070829,
+"sic": "",
+"sic_name": "",
+"ind": null,
+"sector": null
+},
+"WFC-PL": {
+"name": "WELLS FARGO & COMPANY/MN",
+"cik": 72971,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"NONOF": {
+"name": "NOVO NORDISK A S",
+"cik": 353278,
+"sic": "2834",
+"sic_name": "Pharmaceutical Preparations",
+"ind": "Drugs",
+"sector": "health_care"
+},
+"SNEJF": {
+"name": "Sony Group Corp",
+"cik": 313838,
+"sic": "3651",
+"sic_name": "Household Audio & Video Equipment",
+"ind": "Toys",
+"sector": "consumer_discretionary"
+},
+"BCDRF": {
+"name": "Banco Santander, S.A.",
+"cik": 891478,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"TBB": {
+"name": "AT&T INC.",
+"cik": 732717,
+"sic": "4813",
+"sic_name": "Telephone Communications (No Radiotelephone)",
+"ind": "Telcm",
+"sector": "communication"
+},
+"SNYNF": {
+"name": "Sanofi",
+"cik": 1121404,
+"sic": "2834",
+"sic_name": "Pharmaceutical Preparations",
+"ind": "Drugs",
+"sector": "health_care"
+},
+"UNLYF": {
+"name": "UNILEVER PLC",
+"cik": 217410,
+"sic": "2840",
+"sic_name": "Soap, Detergents, Cleang Preparations, Perfumes, Cosmetics",
+"ind": "Hshld",
+"sector": "consumer_staples"
+},
+"BUDFF": {
+"name": "Anheuser-Busch InBev SA/NV",
+"cik": 1668717,
+"sic": "2082",
+"sic_name": "Malt Beverages",
+"ind": "Beer",
+"sector": "consumer_staples"
+},
+"BTAFF": {
+"name": "British American Tobacco p.l.c.",
+"cik": 1303523,
+"sic": "2111",
+"sic_name": "Cigarettes",
+"ind": "Smoke",
+"sector": "consumer_staples"
+},
+"WFC-PC": {
+"name": "WELLS FARGO & COMPANY/MN",
+"cik": 72971,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"DTEGF": {
+"name": "DEUTSCHE TELEKOM AG",
+"cik": 946770,
+"sic": "4812",
+"sic_name": "Radiotelephone Communications",
+"ind": "Telcm",
+"sector": "communication"
+},
+"GLAXF": {
+"name": "GSK plc",
+"cik": 1131399,
+"sic": "2834",
+"sic_name": "Pharmaceutical Preparations",
+"ind": "Drugs",
+"sector": "health_care"
+},
+"BPAQF": {
+"name": "BP PLC",
+"cik": 313807,
+"sic": "2911",
+"sic_name": "Petroleum Refining",
+"ind": "Oil",
+"sector": "energy"
+},
+"RTPPF": {
+"name": "RIO TINTO PLC",
+"cik": 863064,
+"sic": "1000",
+"sic_name": "Metal Mining",
+"ind": "Mines",
+"sector": "materials"
+},
+"SMFNF": {
+"name": "SUMITOMO MITSUI FINANCIAL GROUP, INC.",
+"cik": 1022837,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"CMXHF": {
+"name": "CSL LTD",
+"cik": 1274152,
+"sic": "",
+"sic_name": "",
+"ind": null,
+"sector": null
+},
+"NETTF": {
+"name": "NetEase, Inc.",
+"cik": 1110646,
+"sic": "7372",
+"sic_name": "Services-Prepackaged Software",
+"ind": "Softw",
+"sector": "technology"
+},
+"USB-PH": {
+"name": "US BANCORP DE",
+"cik": 36104,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"EBBNF": {
+"name": "ENBRIDGE INC",
+"cik": 895728,
+"sic": "4610",
+"sic_name": "Pipe Lines (No Natural Gas)",
+"ind": "Trans",
+"sector": "industrials"
+},
+"USB-PP": {
+"name": "US BANCORP DE",
+"cik": 36104,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"BAESF": {
+"name": "BAE SYSTEMS PLC /FI/",
+"cik": 895564,
+"sic": "",
+"sic_name": "",
+"ind": null,
+"sector": null
+},
+"AMXOF": {
+"name": "AMERICA MOVIL SAB DE CV/",
+"cik": 1129137,
+"sic": "4813",
+"sic_name": "Telephone Communications (No Radiotelephone)",
+"ind": "Telcm",
+"sector": "communication"
+},
+"MS-PK": {
+"name": "MORGAN STANLEY",
+"cik": 895421,
+"sic": "6211",
+"sic_name": "Security Brokers, Dealers & Flotation Companies",
+"ind": "Fin",
+"sector": "financials"
+},
+"PBR-A": {
+"name": "PETROBRAS - PETROLEO BRASILEIRO SA",
+"cik": 1119639,
+"sic": "1311",
+"sic_name": "Crude Petroleum & Natural Gas",
+"ind": "Oil",
+"sector": "energy"
+},
+"STOHF": {
+"name": "EQUINOR ASA",
+"cik": 1140625,
+"sic": "2911",
+"sic_name": "Petroleum Refining",
+"ind": "Oil",
+"sector": "energy"
+},
+"MS-PE": {
+"name": "MORGAN STANLEY",
+"cik": 895421,
+"sic": "6211",
+"sic_name": "Security Brokers, Dealers & Flotation Companies",
+"ind": "Fin",
+"sector": "financials"
+},
+"RLXXF": {
+"name": "RELX PLC",
+"cik": 929869,
+"sic": "7389",
+"sic_name": "Services-Business Services, NEC",
+"ind": "BusSv",
+"sector": null
+},
+"RBGPF": {
+"name": "RECKITT BENCKISER GROUP PLC",
+"cik": 1420798,
+"sic": "",
+"sic_name": "",
+"ind": null,
+"sector": null
+},
+"DGEAF": {
+"name": "DIAGEO PLC",
+"cik": 835403,
+"sic": "2080",
+"sic_name": "Beverages",
+"ind": "Beer",
+"sector": "consumer_staples"
+},
+"EIPAF": {
+"name": "ENI SPA",
+"cik": 1002242,
+"sic": "1311",
+"sic_name": "Crude Petroleum & Natural Gas",
+"ind": "Oil",
+"sector": "energy"
+},
+"CCZ": {
+"name": "COMCAST CORP",
+"cik": 1166691,
+"sic": "4841",
+"sic_name": "Cable & Other Pay Television Services",
+"ind": "Telcm",
+"sector": "communication"
+},
+"IFNNF": {
+"name": "INFINEON TECHNOLOGIES AG",
+"cik": 1107457,
+"sic": "3674",
+"sic_name": "Semiconductors & Related Devices",
+"ind": "Chips",
+"sector": "technology"
+},
+"MZHOF": {
+"name": "MIZUHO FINANCIAL GROUP INC",
+"cik": 1335730,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"HTHIF": {
+"name": "HITACHI LTD",
+"cik": 47710,
+"sic": "1600",
+"sic_name": "Heavy Construction Other Than Bldg Const - Contractors",
+"ind": "Cnstr",
+"sector": "industrials"
+},
+"NGGTF": {
+"name": "NATIONAL GRID PLC",
+"cik": 1004315,
+"sic": "4922",
+"sic_name": "Natural Gas Transmission",
+"ind": "Util",
+"sector": "utilities"
+},
+"TKPHF": {
+"name": "TAKEDA PHARMACEUTICAL CO LTD",
+"cik": 1395064,
+"sic": "2834",
+"sic_name": "Pharmaceutical Preparations",
+"ind": "Drugs",
+"sector": "health_care"
+},
+"SPG-PJ": {
+"name": "SIMON PROPERTY GROUP INC.",
+"cik": 1063761,
+"sic": "6798",
+"sic_name": "Real Estate Investment Trusts",
+"ind": "Fin",
+"sector": "financials"
+},
+"BSQKZ": {
+"name": "Block, Inc.",
+"cik": 1512673,
+"sic": "7372",
+"sic_name": "Services-Prepackaged Software",
+"ind": "Softw",
+"sector": "technology"
+},
+"INGVF": {
+"name": "ING GROEP NV",
+"cik": 1039765,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"MET-PA": {
+"name": "METLIFE INC",
+"cik": 1099219,
+"sic": "6311",
+"sic_name": "Life Insurance",
+"ind": "Insur",
+"sector": "financials"
+},
+"MET-PE": {
+"name": "METLIFE INC",
+"cik": 1099219,
+"sic": "6311",
+"sic_name": "Life Insurance",
+"ind": "Insur",
+"sector": "financials"
+},
+"LLDTF": {
+"name": "Lloyds Banking Group plc",
+"cik": 1160106,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"BBVXF": {
+"name": "BANCO BILBAO VIZCAYA ARGENTARIA, S.A.",
+"cik": 842180,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"HLNCF": {
+"name": "Haleon plc",
+"cik": 1900304,
+"sic": "2844",
+"sic_name": "Perfumes, Cosmetics & Other Toilet Preparations",
+"ind": "Hshld",
+"sector": "consumer_staples"
+},
+"PSA-PH": {
+"name": "Public Storage",
+"cik": 1393311,
+"sic": "6798",
+"sic_name": "Real Estate Investment Trusts",
+"ind": "Fin",
+"sector": "financials"
+},
+"NOKBF": {
+"name": "NOKIA CORP",
+"cik": 924613,
+"sic": "3663",
+"sic_name": "Radio & Tv Broadcasting & Communications Equipment",
+"ind": "Chips",
+"sector": "technology"
+},
+"JDCMF": {
+"name": "JD.com, Inc.",
+"cik": 1549802,
+"sic": "5990",
+"sic_name": "Retail-Retail Stores, NEC",
+"ind": "Rtail",
+"sector": "consumer_discretionary"
+},
+"HNDAF": {
+"name": "HONDA MOTOR CO LTD",
+"cik": 715153,
+"sic": "3711",
+"sic_name": "Motor Vehicles & Passenger Car Bodies",
+"ind": "Autos",
+"sector": "consumer_discretionary"
+},
+"TKOMF": {
+"name": "TOKIO MARINE HOLDINGS, INC.",
+"cik": 1169486,
+"sic": "6331",
+"sic_name": "Fire, Marine & Casualty Insurance",
+"ind": "Insur",
+"sector": "financials"
+},
+"BAMGF": {
+"name": "BROOKFIELD Corp /ON/",
+"cik": 1001085,
+"sic": "6512",
+"sic_name": "Opeators of  Nonresidential Buildings",
+"ind": "RlEst",
+"sector": "real_estate"
+},
+"PSA-PU": {
+"name": "Public Storage",
+"cik": 1393311,
+"sic": "6798",
+"sic_name": "Real Estate Investment Trusts",
+"ind": "Fin",
+"sector": "financials"
+},
+"HEI-A": {
+"name": "HEICO CORP",
+"cik": 46619,
+"sic": "3724",
+"sic_name": "Aircraft Engines & Engine Parts",
+"ind": "Aero",
+"sector": "industrials"
+},
+"ENAKF": {
+"name": "E.ON SE",
+"cik": 1136808,
+"sic": "4900",
+"sic_name": "Electric, Gas & Sanitary Services",
+"ind": "Util",
+"sector": "utilities"
+},
+"RBSPF": {
+"name": "NatWest Group plc",
+"cik": 844150,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"ERIXF": {
+"name": "ERICSSON LM TELEPHONE CO",
+"cik": 717826,
+"sic": "3663",
+"sic_name": "Radio & Tv Broadcasting & Communications Equipment",
+"ind": "Chips",
+"sector": "technology"
+},
+"PUKPF": {
+"name": "PRUDENTIAL PLC",
+"cik": 1116578,
+"sic": "6311",
+"sic_name": "Life Insurance",
+"ind": "Insur",
+"sector": "financials"
+},
+"BCLYF": {
+"name": "BARCLAYS PLC",
+"cik": 312069,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"RSMDF": {
+"name": "RESMED INC",
+"cik": 943819,
+"sic": "3841",
+"sic_name": "Surgical & Medical Instruments & Apparatus",
+"ind": "MedEq",
+"sector": "health_care"
+},
+"ALL-PH": {
+"name": "ALLSTATE CORP",
+"cik": 899051,
+"sic": "6331",
+"sic_name": "Fire, Marine & Casualty Insurance",
+"ind": "Insur",
+"sector": "financials"
+},
+"ORXCF": {
+"name": "ORIX CORP",
+"cik": 1070304,
+"sic": "6159",
+"sic_name": "Miscellaneous Business Credit Institution",
+"ind": "Banks",
+"sector": "financials"
+},
+"VODPF": {
+"name": "VODAFONE GROUP PUBLIC LTD CO",
+"cik": 839923,
+"sic": "4812",
+"sic_name": "Radiotelephone Communications",
+"ind": "Telcm",
+"sector": "communication"
+},
+"BBDO": {
+"name": "BANK BRADESCO",
+"cik": 1160330,
+"sic": "6022",
+"sic_name": "State Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"GNMSF": {
+"name": "GENMAB A/S",
+"cik": 1434265,
+"sic": "2834",
+"sic_name": "Pharmaceutical Preparations",
+"ind": "Drugs",
+"sector": "health_care"
+},
+"DLR-PK": {
+"name": "DIGITAL REALTY TRUST, INC.",
+"cik": 1297996,
+"sic": "6798",
+"sic_name": "Real Estate Investment Trusts",
+"ind": "Fin",
+"sector": "financials"
+},
+"FOX": {
+"name": "Fox Corp",
+"cik": 1754301,
+"sic": "4833",
+"sic_name": "Television Broadcasting Stations",
+"ind": "Telcm",
+"sector": "communication"
+},
+"STMEF": {
+"name": "STMicroelectronics N.V.",
+"cik": 932787,
+"sic": "3674",
+"sic_name": "Semiconductors & Related Devices",
+"ind": "Chips",
+"sector": "technology"
+},
+"AMSYF": {
+"name": "ArcelorMittal",
+"cik": 1243429,
+"sic": "3312",
+"sic_name": "Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens)",
+"ind": "Steel",
+"sector": "materials"
+},
+"RYAOF": {
+"name": "RYANAIR HOLDINGS PLC",
+"cik": 1038683,
+"sic": "4512",
+"sic_name": "Air Transportation, Scheduled",
+"ind": "Trans",
+"sector": "industrials"
+},
+"SOJC": {
+"name": "SOUTHERN CO",
+"cik": 92122,
+"sic": "4911",
+"sic_name": "Electric Services",
+"ind": "Util",
+"sector": "utilities"
+},
+"STT-PG": {
+"name": "STATE STREET CORP",
+"cik": 93751,
+"sic": "6022",
+"sic_name": "State Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"RYLPF": {
+"name": "KONINKLIJKE PHILIPS NV",
+"cik": 313216,
+"sic": "3844",
+"sic_name": "X-Ray Apparatus & Tubes & Related Irradiation Apparatus",
+"ind": "MedEq",
+"sector": "health_care"
+},
+"ADTTF": {
+"name": "ADVANTEST CORP",
+"cik": 1158838,
+"sic": "3674",
+"sic_name": "Semiconductors & Related Devices",
+"ind": "Chips",
+"sector": "technology"
+},
+"AIVAF": {
+"name": "AVIVA PLC",
+"cik": 1140022,
+"sic": "6311",
+"sic_name": "Life Insurance",
+"ind": "Insur",
+"sector": "financials"
+},
+"FSNUF": {
+"name": "Fresenius SE & Co. KGaA",
+"cik": 904868,
+"sic": "3841",
+"sic_name": "Surgical & Medical Instruments & Apparatus",
+"ind": "MedEq",
+"sector": "health_care"
+},
+"FRFFF": {
+"name": "FAIRFAX FINANCIAL HOLDINGS LTD/ CAN",
+"cik": 915191,
+"sic": "6331",
+"sic_name": "Fire, Marine & Casualty Insurance",
+"ind": "Insur",
+"sector": "financials"
+},
+"FNGD": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"GFIOF": {
+"name": "GOLD FIELDS LTD",
+"cik": 1172724,
+"sic": "1040",
+"sic_name": "Gold and Silver Ores",
+"ind": "Gold",
+"sector": null
+},
+"BRZL": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"WRB-PE": {
+"name": "BERKLEY W R CORP",
+"cik": 11544,
+"sic": "6331",
+"sic_name": "Fire, Marine & Casualty Insurance",
+"ind": "Insur",
+"sector": "financials"
+},
+"ARCXF": {
+"name": "ArcelorMittal",
+"cik": 1243429,
+"sic": "3312",
+"sic_name": "Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens)",
+"ind": "Steel",
+"sector": "materials"
+},
+"STRC": {
+"name": "Strategy Inc",
+"cik": 1050446,
+"sic": "6199",
+"sic_name": "Finance Services",
+"ind": "Banks",
+"sector": "financials"
+},
+"SONN": {
+"name": "SOUTHERN CO",
+"cik": 92122,
+"sic": "4911",
+"sic_name": "Electric Services",
+"ind": "Util",
+"sector": "utilities"
+},
+"EP-PC": {
+"name": "KINDER MORGAN, INC.",
+"cik": 1506307,
+"sic": "4922",
+"sic_name": "Natural Gas Transmission",
+"ind": "Util",
+"sector": "utilities"
+},
+"TFC-PR": {
+"name": "TRUIST FINANCIAL CORP",
+"cik": 92230,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"TFC-PI": {
+"name": "TRUIST FINANCIAL CORP",
+"cik": 92230,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"TFC-PO": {
+"name": "TRUIST FINANCIAL CORP",
+"cik": 92230,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"JNGHF": {
+"name": "Jiangsu Hengrui Pharmaceuticals Co., Ltd./ADR",
+"cik": 2071868,
+"sic": "",
+"sic_name": "",
+"ind": null,
+"sector": null
+},
+"SLFQF": {
+"name": "SUN LIFE FINANCIAL INC",
+"cik": 1097362,
+"sic": "6311",
+"sic_name": "Life Insurance",
+"ind": "Insur",
+"sector": "financials"
+},
+"SLFIF": {
+"name": "SUN LIFE FINANCIAL INC",
+"cik": 1097362,
+"sic": "6311",
+"sic_name": "Life Insurance",
+"ind": "Insur",
+"sector": "financials"
+},
+"SUNFF": {
+"name": "SUN LIFE FINANCIAL INC",
+"cik": 1097362,
+"sic": "6311",
+"sic_name": "Life Insurance",
+"ind": "Insur",
+"sector": "financials"
+},
+"DLR-PL": {
+"name": "DIGITAL REALTY TRUST, INC.",
+"cik": 1297996,
+"sic": "6798",
+"sic_name": "Real Estate Investment Trusts",
+"ind": "Fin",
+"sector": "financials"
+},
+"DLR-PJ": {
+"name": "DIGITAL REALTY TRUST, INC.",
+"cik": 1297996,
+"sic": "6798",
+"sic_name": "Real Estate Investment Trusts",
+"ind": "Fin",
+"sector": "financials"
+},
+"NTRSO": {
+"name": "NORTHERN TRUST CORP",
+"cik": 73124,
+"sic": "6022",
+"sic_name": "State Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"FNGO": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"FNGS": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"FNGU": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"DULL": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"FLYD": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"BERZ": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"BNKD": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"BNKU": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"BULZ": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"HYGU": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"JPND": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"CARD": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"HYGD": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"TPEI": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"CARU": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"BRZD": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"XLCU": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"JETD": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"MNGU": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"JPNU": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"SPYU": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"AIQD": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"XLPD": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"JETU": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"XLCD": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"XLPU": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"LQDU": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"SMHU": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"AIQU": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"GLLD": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"TAWN": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"WTID": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"WTIU": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"LQDD": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"OILD": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"OILU": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"SMHD": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"GDXD": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"GDXU": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"NRGD": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"NRGU": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"FLYU": {
+"name": "BANK OF MONTREAL /CAN/",
+"cik": 927971,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"SKYD-WT": {
+"name": "Skydance Corp",
+"cik": 2041610,
+"sic": "4833",
+"sic_name": "Television Broadcasting Stations",
+"ind": "Telcm",
+"sector": "communication"
+},
+"SREA": {
+"name": "SEMPRA",
+"cik": 1032208,
+"sic": "4932",
+"sic_name": "Gas & Other Services Combined",
+"ind": "Util",
+"sector": "utilities"
+},
+"BAMKF": {
+"name": "BROOKFIELD Corp /ON/",
+"cik": 1001085,
+"sic": "6512",
+"sic_name": "Opeators of  Nonresidential Buildings",
+"ind": "RlEst",
+"sector": "real_estate"
+},
+"BKAMF": {
+"name": "BROOKFIELD Corp /ON/",
+"cik": 1001085,
+"sic": "6512",
+"sic_name": "Opeators of  Nonresidential Buildings",
+"ind": "RlEst",
+"sector": "real_estate"
+},
+"BKFAF": {
+"name": "BROOKFIELD Corp /ON/",
+"cik": 1001085,
+"sic": "6512",
+"sic_name": "Opeators of  Nonresidential Buildings",
+"ind": "RlEst",
+"sector": "real_estate"
+},
+"CNDIF": {
+"name": "CANADIAN IMPERIAL BANK OF COMMERCE /CAN/",
+"cik": 1045520,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"BKFOF": {
+"name": "BROOKFIELD Corp /ON/",
+"cik": 1001085,
+"sic": "6512",
+"sic_name": "Opeators of  Nonresidential Buildings",
+"ind": "RlEst",
+"sector": "real_estate"
+},
+"BRPSF": {
+"name": "BROOKFIELD Corp /ON/",
+"cik": 1001085,
+"sic": "6512",
+"sic_name": "Opeators of  Nonresidential Buildings",
+"ind": "RlEst",
+"sector": "real_estate"
+},
+"BRFCF": {
+"name": "BROOKFIELD Corp /ON/",
+"cik": 1001085,
+"sic": "6512",
+"sic_name": "Opeators of  Nonresidential Buildings",
+"ind": "RlEst",
+"sector": "real_estate"
+},
+"BRFAF": {
+"name": "BROOKFIELD Corp /ON/",
+"cik": 1001085,
+"sic": "6512",
+"sic_name": "Opeators of  Nonresidential Buildings",
+"ind": "RlEst",
+"sector": "real_estate"
+},
+"BRCFF": {
+"name": "BROOKFIELD Corp /ON/",
+"cik": 1001085,
+"sic": "6512",
+"sic_name": "Opeators of  Nonresidential Buildings",
+"ind": "RlEst",
+"sector": "real_estate"
+},
+"BKFDF": {
+"name": "BROOKFIELD Corp /ON/",
+"cik": 1001085,
+"sic": "6512",
+"sic_name": "Opeators of  Nonresidential Buildings",
+"ind": "RlEst",
+"sector": "real_estate"
+},
+"BNH": {
+"name": "BROOKFIELD Corp /ON/",
+"cik": 1001085,
+"sic": "6512",
+"sic_name": "Opeators of  Nonresidential Buildings",
+"ind": "RlEst",
+"sector": "real_estate"
+},
+"BNJ": {
+"name": "BROOKFIELD Corp /ON/",
+"cik": 1001085,
+"sic": "6512",
+"sic_name": "Opeators of  Nonresidential Buildings",
+"ind": "RlEst",
+"sector": "real_estate"
+},
+"BROXF": {
+"name": "BROOKFIELD Corp /ON/",
+"cik": 1001085,
+"sic": "6512",
+"sic_name": "Opeators of  Nonresidential Buildings",
+"ind": "RlEst",
+"sector": "real_estate"
+},
+"BXDIF": {
+"name": "BROOKFIELD Corp /ON/",
+"cik": 1001085,
+"sic": "6512",
+"sic_name": "Opeators of  Nonresidential Buildings",
+"ind": "RlEst",
+"sector": "real_estate"
+},
+"MTB-PH": {
+"name": "M&T BANK CORP",
+"cik": 36270,
+"sic": "6022",
+"sic_name": "State Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"MTB-PK": {
+"name": "M&T BANK CORP",
+"cik": 36270,
+"sic": "6022",
+"sic_name": "State Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"MTB-PJ": {
+"name": "M&T BANK CORP",
+"cik": 36270,
+"sic": "6022",
+"sic_name": "State Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"MTB-PL": {
+"name": "M&T BANK CORP",
+"cik": 36270,
+"sic": "6022",
+"sic_name": "State Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"DUKB": {
+"name": "Duke Energy CORP",
+"cik": 1326160,
+"sic": "4931",
+"sic_name": "Electric & Other Services Combined",
+"ind": "Util",
+"sector": "utilities"
+},
+"DUK-PA": {
+"name": "Duke Energy CORP",
+"cik": 1326160,
+"sic": "4931",
+"sic_name": "Electric & Other Services Combined",
+"ind": "Util",
+"sector": "utilities"
+},
+"DUKU": {
+"name": "Duke Energy CORP",
+"cik": 1326160,
+"sic": "4931",
+"sic_name": "Electric & Other Services Combined",
+"ind": "Util",
+"sector": "utilities"
+},
+"HBANZ": {
+"name": "HUNTINGTON BANCSHARES INC /MD/",
+"cik": 49196,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"HBANL": {
+"name": "HUNTINGTON BANCSHARES INC /MD/",
+"cik": 49196,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"HBANM": {
+"name": "HUNTINGTON BANCSHARES INC /MD/",
+"cik": 49196,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"HBANP": {
+"name": "HUNTINGTON BANCSHARES INC /MD/",
+"cik": 49196,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"MGCOF": {
+"name": "Midea Group Co., Ltd./ADR",
+"cik": 2039784,
+"sic": "",
+"sic_name": "",
+"ind": null,
+"sector": null
+},
+"FORFF": {
+"name": "Fortis Inc.",
+"cik": 1666175,
+"sic": "4911",
+"sic_name": "Electric Services",
+"ind": "Util",
+"sector": "utilities"
+},
+"FINCF": {
+"name": "Fortis Inc.",
+"cik": 1666175,
+"sic": "4911",
+"sic_name": "Electric Services",
+"ind": "Util",
+"sector": "utilities"
+},
+"FRTSF": {
+"name": "Fortis Inc.",
+"cik": 1666175,
+"sic": "4911",
+"sic_name": "Electric Services",
+"ind": "Util",
+"sector": "utilities"
+},
+"FTPSF": {
+"name": "Fortis Inc.",
+"cik": 1666175,
+"sic": "4911",
+"sic_name": "Electric Services",
+"ind": "Util",
+"sector": "utilities"
+},
+"FRTJF": {
+"name": "Fortis Inc.",
+"cik": 1666175,
+"sic": "4911",
+"sic_name": "Electric Services",
+"ind": "Util",
+"sector": "utilities"
+},
+"FTRSF": {
+"name": "Fortis Inc.",
+"cik": 1666175,
+"sic": "4911",
+"sic_name": "Electric Services",
+"ind": "Util",
+"sector": "utilities"
+},
+"RYLBF": {
+"name": "ROYAL BANK OF CANADA",
+"cik": 1000275,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"FITB-PI": {
+"name": "FIFTH THIRD BANCORP",
+"cik": 35527,
+"sic": "6022",
+"sic_name": "State Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"FITB-PM": {
+"name": "FIFTH THIRD BANCORP",
+"cik": 35527,
+"sic": "6022",
+"sic_name": "State Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"FITB-PK": {
+"name": "FIFTH THIRD BANCORP",
+"cik": 35527,
+"sic": "6022",
+"sic_name": "State Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"FITB-PA": {
+"name": "FIFTH THIRD BANCORP",
+"cik": 35527,
+"sic": "6022",
+"sic_name": "State Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"BEIGF": {
+"name": "BeOne Medicines Ltd.",
+"cik": 1651308,
+"sic": "2834",
+"sic_name": "Pharmaceutical Preparations",
+"ind": "Drugs",
+"sector": "health_care"
+},
+"COF-PI": {
+"name": "CAPITAL ONE FINANCIAL CORP",
+"cik": 927628,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"COF-PJ": {
+"name": "CAPITAL ONE FINANCIAL CORP",
+"cik": 927628,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"COF-PK": {
+"name": "CAPITAL ONE FINANCIAL CORP",
+"cik": 927628,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"COF-PL": {
+"name": "CAPITAL ONE FINANCIAL CORP",
+"cik": 927628,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"COF-PN": {
+"name": "CAPITAL ONE FINANCIAL CORP",
+"cik": 927628,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"STRF": {
+"name": "Strategy Inc",
+"cik": 1050446,
+"sic": "6199",
+"sic_name": "Finance Services",
+"ind": "Banks",
+"sector": "financials"
+},
+"STRK": {
+"name": "Strategy Inc",
+"cik": 1050446,
+"sic": "6199",
+"sic_name": "Finance Services",
+"ind": "Banks",
+"sector": "financials"
+},
+"STRD": {
+"name": "Strategy Inc",
+"cik": 1050446,
+"sic": "6199",
+"sic_name": "Finance Services",
+"ind": "Banks",
+"sector": "financials"
+},
+"WRB-PF": {
+"name": "BERKLEY W R CORP",
+"cik": 11544,
+"sic": "6331",
+"sic_name": "Fire, Marine & Casualty Insurance",
+"ind": "Insur",
+"sector": "financials"
+},
+"WRB-PG": {
+"name": "BERKLEY W R CORP",
+"cik": 11544,
+"sic": "6331",
+"sic_name": "Fire, Marine & Casualty Insurance",
+"ind": "Insur",
+"sector": "financials"
+},
+"WRB-PH": {
+"name": "BERKLEY W R CORP",
+"cik": 11544,
+"sic": "6331",
+"sic_name": "Fire, Marine & Casualty Insurance",
+"ind": "Insur",
+"sector": "financials"
+},
+"HPE-PC": {
+"name": "Hewlett Packard Enterprise Co",
+"cik": 1645590,
+"sic": "3570",
+"sic_name": "Computer & office Equipment",
+"ind": "Hardw",
+"sector": "technology"
+},
+"UMGNF": {
+"name": "Universal Music Group N.V./ADR",
+"cik": 1890126,
+"sic": "",
+"sic_name": "",
+"ind": null,
+"sector": null
+},
+"SMEGF": {
+"name": "Siemens Energy AG/ADR",
+"cik": 1830056,
+"sic": "",
+"sic_name": "",
+"ind": null,
+"sector": null
+},
+"F-PB": {
+"name": "FORD MOTOR CO",
+"cik": 37996,
+"sic": "3711",
+"sic_name": "Motor Vehicles & Passenger Car Bodies",
+"ind": "Autos",
+"sector": "consumer_discretionary"
+},
+"F-PC": {
+"name": "FORD MOTOR CO",
+"cik": 37996,
+"sic": "3711",
+"sic_name": "Motor Vehicles & Passenger Car Bodies",
+"ind": "Autos",
+"sector": "consumer_discretionary"
+},
+"F-PD": {
+"name": "FORD MOTOR CO",
+"cik": 37996,
+"sic": "3711",
+"sic_name": "Motor Vehicles & Passenger Car Bodies",
+"ind": "Autos",
+"sector": "consumer_discretionary"
+},
+"PCG-PX": {
+"name": "PG&E Corp",
+"cik": 1004980,
+"sic": "4931",
+"sic_name": "Electric & Other Services Combined",
+"ind": "Util",
+"sector": "utilities"
+},
+"BBAAY": {
+"name": "Alibaba Group Holding Ltd",
+"cik": 1577552,
+"sic": "7389",
+"sic_name": "Services-Business Services, NEC",
+"ind": "BusSv",
+"sector": null
+},
+"HXSCL": {
+"name": "SK hynix Inc.",
+"cik": 2120882,
+"sic": "3674",
+"sic_name": "Semiconductors & Related Devices",
+"ind": "Chips",
+"sector": "technology"
+},
+"SEMHF": {
+"name": "Siemens Healthineers AG/ADR",
+"cik": 1738519,
+"sic": "",
+"sic_name": "",
+"ind": null,
+"sector": null
+},
+"BA-PA": {
+"name": "BOEING CO",
+"cik": 12927,
+"sic": "3721",
+"sic_name": "Aircraft",
+"ind": "Aero",
+"sector": "industrials"
+},
+"PFH": {
+"name": "PRUDENTIAL FINANCIAL INC",
+"cik": 1137774,
+"sic": "6311",
+"sic_name": "Life Insurance",
+"ind": "Insur",
+"sector": "financials"
+},
+"PRH": {
+"name": "PRUDENTIAL FINANCIAL INC",
+"cik": 1137774,
+"sic": "6311",
+"sic_name": "Life Insurance",
+"ind": "Insur",
+"sector": "financials"
+},
+"PRS": {
+"name": "PRUDENTIAL FINANCIAL INC",
+"cik": 1137774,
+"sic": "6311",
+"sic_name": "Life Insurance",
+"ind": "Insur",
+"sector": "financials"
+},
+"NMPWP": {
+"name": "NATIONAL GRID PLC",
+"cik": 1004315,
+"sic": "4922",
+"sic_name": "Natural Gas Transmission",
+"ind": "Util",
+"sector": "utilities"
+},
+"NMKCP": {
+"name": "NATIONAL GRID PLC",
+"cik": 1004315,
+"sic": "4922",
+"sic_name": "Natural Gas Transmission",
+"ind": "Util",
+"sector": "utilities"
+},
+"NMKBP": {
+"name": "NATIONAL GRID PLC",
+"cik": 1004315,
+"sic": "4922",
+"sic_name": "Natural Gas Transmission",
+"ind": "Util",
+"sector": "utilities"
+},
+"NEWEN": {
+"name": "NATIONAL GRID PLC",
+"cik": 1004315,
+"sic": "4922",
+"sic_name": "Natural Gas Transmission",
+"ind": "Util",
+"sector": "utilities"
+},
+"GOOGN": {
+"name": "Alphabet Inc.",
+"cik": 1652044,
+"sic": "7370",
+"sic_name": "Services-Computer Programming, Data Processing, Etc.",
+"ind": "Softw",
+"sector": "technology"
+},
+"GOOGM": {
+"name": "Alphabet Inc.",
+"cik": 1652044,
+"sic": "7370",
+"sic_name": "Services-Computer Programming, Data Processing, Etc.",
+"ind": "Softw",
+"sector": "technology"
+},
+"ACGLN": {
+"name": "ARCH CAPITAL GROUP LTD.",
+"cik": 947484,
+"sic": "6331",
+"sic_name": "Fire, Marine & Casualty Insurance",
+"ind": "Insur",
+"sector": "financials"
+},
+"ACGLO": {
+"name": "ARCH CAPITAL GROUP LTD.",
+"cik": 947484,
+"sic": "6331",
+"sic_name": "Fire, Marine & Casualty Insurance",
+"ind": "Insur",
+"sector": "financials"
+},
+"PSA-PT": {
+"name": "Public Storage",
+"cik": 1393311,
+"sic": "6798",
+"sic_name": "Real Estate Investment Trusts",
+"ind": "Fin",
+"sector": "financials"
+},
+"PSA-PM": {
+"name": "Public Storage",
+"cik": 1393311,
+"sic": "6798",
+"sic_name": "Real Estate Investment Trusts",
+"ind": "Fin",
+"sector": "financials"
+},
+"PSA-PN": {
+"name": "Public Storage",
+"cik": 1393311,
+"sic": "6798",
+"sic_name": "Real Estate Investment Trusts",
+"ind": "Fin",
+"sector": "financials"
+},
+"PSA-PO": {
+"name": "Public Storage",
+"cik": 1393311,
+"sic": "6798",
+"sic_name": "Real Estate Investment Trusts",
+"ind": "Fin",
+"sector": "financials"
+},
+"PSA-PP": {
+"name": "Public Storage",
+"cik": 1393311,
+"sic": "6798",
+"sic_name": "Real Estate Investment Trusts",
+"ind": "Fin",
+"sector": "financials"
+},
+"PSA-PQ": {
+"name": "Public Storage",
+"cik": 1393311,
+"sic": "6798",
+"sic_name": "Real Estate Investment Trusts",
+"ind": "Fin",
+"sector": "financials"
+},
+"PSA-PR": {
+"name": "Public Storage",
+"cik": 1393311,
+"sic": "6798",
+"sic_name": "Real Estate Investment Trusts",
+"ind": "Fin",
+"sector": "financials"
+},
+"PSA-PG": {
+"name": "Public Storage",
+"cik": 1393311,
+"sic": "6798",
+"sic_name": "Real Estate Investment Trusts",
+"ind": "Fin",
+"sector": "financials"
+},
+"PSA-PI": {
+"name": "Public Storage",
+"cik": 1393311,
+"sic": "6798",
+"sic_name": "Real Estate Investment Trusts",
+"ind": "Fin",
+"sector": "financials"
+},
+"PSA-PJ": {
+"name": "Public Storage",
+"cik": 1393311,
+"sic": "6798",
+"sic_name": "Real Estate Investment Trusts",
+"ind": "Fin",
+"sector": "financials"
+},
+"PSA-PK": {
+"name": "Public Storage",
+"cik": 1393311,
+"sic": "6798",
+"sic_name": "Real Estate Investment Trusts",
+"ind": "Fin",
+"sector": "financials"
+},
+"PSA-PL": {
+"name": "Public Storage",
+"cik": 1393311,
+"sic": "6798",
+"sic_name": "Real Estate Investment Trusts",
+"ind": "Fin",
+"sector": "financials"
+},
+"PSA-PS": {
+"name": "Public Storage",
+"cik": 1393311,
+"sic": "6798",
+"sic_name": "Real Estate Investment Trusts",
+"ind": "Fin",
+"sector": "financials"
+},
+"PSA-PF": {
+"name": "Public Storage",
+"cik": 1393311,
+"sic": "6798",
+"sic_name": "Real Estate Investment Trusts",
+"ind": "Fin",
+"sector": "financials"
+},
+"NEE-PN": {
+"name": "NEXTERA ENERGY INC",
+"cik": 753308,
+"sic": "4911",
+"sic_name": "Electric Services",
+"ind": "Util",
+"sector": "utilities"
+},
+"NEE-PW": {
+"name": "NEXTERA ENERGY INC",
+"cik": 753308,
+"sic": "4911",
+"sic_name": "Electric Services",
+"ind": "Util",
+"sector": "utilities"
+},
+"NEE-PT": {
+"name": "NEXTERA ENERGY INC",
+"cik": 753308,
+"sic": "4911",
+"sic_name": "Electric Services",
+"ind": "Util",
+"sector": "utilities"
+},
+"NEE-PU": {
+"name": "NEXTERA ENERGY INC",
+"cik": 753308,
+"sic": "4911",
+"sic_name": "Electric Services",
+"ind": "Util",
+"sector": "utilities"
+},
+"NEE-PV": {
+"name": "NEXTERA ENERGY INC",
+"cik": 753308,
+"sic": "4911",
+"sic_name": "Electric Services",
+"ind": "Util",
+"sector": "utilities"
+},
+"NEE-PS": {
+"name": "NEXTERA ENERGY INC",
+"cik": 753308,
+"sic": "4911",
+"sic_name": "Electric Services",
+"ind": "Util",
+"sector": "utilities"
+},
+"XELLL": {
+"name": "XCEL ENERGY INC",
+"cik": 72903,
+"sic": "4931",
+"sic_name": "Electric & Other Services Combined",
+"ind": "Util",
+"sector": "utilities"
+},
+"TDBCP": {
+"name": "TORONTO DOMINION BANK",
+"cik": 947263,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"SCHW-PD": {
+"name": "SCHWAB CHARLES CORP",
+"cik": 316709,
+"sic": "6211",
+"sic_name": "Security Brokers, Dealers & Flotation Companies",
+"ind": "Fin",
+"sector": "financials"
+},
+"SCHW-PJ": {
+"name": "SCHWAB CHARLES CORP",
+"cik": 316709,
+"sic": "6211",
+"sic_name": "Security Brokers, Dealers & Flotation Companies",
+"ind": "Fin",
+"sector": "financials"
+},
+"TMSOF": {
+"name": "THOMSON REUTERS CORP /CAN/",
+"cik": 1075124,
+"sic": "2741",
+"sic_name": "Miscellaneous Publishing",
+"ind": "Books",
+"sector": null
+},
+"NEMCL": {
+"name": "NEWMONT Corp /DE/",
+"cik": 1164727,
+"sic": "1040",
+"sic_name": "Gold and Silver Ores",
+"ind": "Gold",
+"sector": null
+},
+"WFC-PZ": {
+"name": "WELLS FARGO & COMPANY/MN",
+"cik": 72971,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"WFCNP": {
+"name": "WELLS FARGO & COMPANY/MN",
+"cik": 72971,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"WFC-PA": {
+"name": "WELLS FARGO & COMPANY/MN",
+"cik": 72971,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"WFC-PD": {
+"name": "WELLS FARGO & COMPANY/MN",
+"cik": 72971,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"C-PN": {
+"name": "CITIGROUP INC",
+"cik": 831001,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"C-PR": {
+"name": "CITIGROUP INC",
+"cik": 831001,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"ARES-PB": {
+"name": "Ares Management Corp",
+"cik": 1176948,
+"sic": "6282",
+"sic_name": "Investment Advice",
+"ind": "Fin",
+"sector": "financials"
+},
+"USB-PQ": {
+"name": "US BANCORP DE",
+"cik": 36104,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"USB-PR": {
+"name": "US BANCORP DE",
+"cik": 36104,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"USB-PS": {
+"name": "US BANCORP DE",
+"cik": 36104,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"AEMRF": {
+"name": "AGNICO EAGLE MINES LTD",
+"cik": 2809,
+"sic": "1040",
+"sic_name": "Gold and Silver Ores",
+"ind": "Gold",
+"sector": null
+},
+"MNUPF": {
+"name": "MANULIFE FINANCIAL CORP",
+"cik": 1086888,
+"sic": "6311",
+"sic_name": "Life Insurance",
+"ind": "Insur",
+"sector": "financials"
+},
+"MNUFF": {
+"name": "MANULIFE FINANCIAL CORP",
+"cik": 1086888,
+"sic": "6311",
+"sic_name": "Life Insurance",
+"ind": "Insur",
+"sector": "financials"
+},
+"MNLCF": {
+"name": "MANULIFE FINANCIAL CORP",
+"cik": 1086888,
+"sic": "6311",
+"sic_name": "Life Insurance",
+"ind": "Insur",
+"sector": "financials"
+},
+"MNQFF": {
+"name": "MANULIFE FINANCIAL CORP",
+"cik": 1086888,
+"sic": "6311",
+"sic_name": "Life Insurance",
+"ind": "Insur",
+"sector": "financials"
+},
+"MET-PF": {
+"name": "METLIFE INC",
+"cik": 1099219,
+"sic": "6311",
+"sic_name": "Life Insurance",
+"ind": "Insur",
+"sector": "financials"
+},
+"SWZCF": {
+"name": "SWISSCOM AG",
+"cik": 1069336,
+"sic": "4813",
+"sic_name": "Telephone Communications (No Radiotelephone)",
+"ind": "Telcm",
+"sector": "communication"
+},
+"RVMDW": {
+"name": "Revolution Medicines, Inc.",
+"cik": 1628171,
+"sic": "2836",
+"sic_name": "Biological Products, (No Diagnostic Substances)",
+"ind": "Drugs",
+"sector": "health_care"
+},
+"EPDU": {
+"name": "ENTERPRISE PRODUCTS PARTNERS L.P.",
+"cik": 1061219,
+"sic": "4922",
+"sic_name": "Natural Gas Transmission",
+"ind": "Util",
+"sector": "utilities"
+},
+"TYHOF": {
+"name": "Toyota Tsusho Corporation/ADR",
+"cik": 2018139,
+"sic": "",
+"sic_name": "",
+"ind": null,
+"sector": null
+},
+"ORCL-PD": {
+"name": "ORACLE CORP",
+"cik": 1341439,
+"sic": "7372",
+"sic_name": "Services-Prepackaged Software",
+"ind": "Softw",
+"sector": "technology"
+},
+"MCHPP": {
+"name": "MICROCHIP TECHNOLOGY INC",
+"cik": 827054,
+"sic": "3674",
+"sic_name": "Semiconductors & Related Devices",
+"ind": "Chips",
+"sector": "technology"
+},
+"GSCE": {
+"name": "GOLDMAN SACHS GROUP INC",
+"cik": 886982,
+"sic": "6211",
+"sic_name": "Security Brokers, Dealers & Flotation Companies",
+"ind": "Fin",
+"sector": "financials"
+},
+"GS-PA": {
+"name": "GOLDMAN SACHS GROUP INC",
+"cik": 886982,
+"sic": "6211",
+"sic_name": "Security Brokers, Dealers & Flotation Companies",
+"ind": "Fin",
+"sector": "financials"
+},
+"GS-PC": {
+"name": "GOLDMAN SACHS GROUP INC",
+"cik": 886982,
+"sic": "6211",
+"sic_name": "Security Brokers, Dealers & Flotation Companies",
+"ind": "Fin",
+"sector": "financials"
+},
+"GS-PD": {
+"name": "GOLDMAN SACHS GROUP INC",
+"cik": 886982,
+"sic": "6211",
+"sic_name": "Security Brokers, Dealers & Flotation Companies",
+"ind": "Fin",
+"sector": "financials"
+},
+"T-PA": {
+"name": "AT&T INC.",
+"cik": 732717,
+"sic": "4813",
+"sic_name": "Telephone Communications (No Radiotelephone)",
+"ind": "Telcm",
+"sector": "communication"
+},
+"T-PC": {
+"name": "AT&T INC.",
+"cik": 732717,
+"sic": "4813",
+"sic_name": "Telephone Communications (No Radiotelephone)",
+"ind": "Telcm",
+"sector": "communication"
+},
+"ALL-PI": {
+"name": "ALLSTATE CORP",
+"cik": 899051,
+"sic": "6331",
+"sic_name": "Fire, Marine & Casualty Insurance",
+"ind": "Insur",
+"sector": "financials"
+},
+"ALL-PJ": {
+"name": "ALLSTATE CORP",
+"cik": 899051,
+"sic": "6331",
+"sic_name": "Fire, Marine & Casualty Insurance",
+"ind": "Insur",
+"sector": "financials"
+},
+"ALL-PB": {
+"name": "ALLSTATE CORP",
+"cik": 899051,
+"sic": "6331",
+"sic_name": "Fire, Marine & Casualty Insurance",
+"ind": "Insur",
+"sector": "financials"
+},
+"APOS": {
+"name": "Apollo Global Management, Inc.",
+"cik": 1858681,
+"sic": "6282",
+"sic_name": "Investment Advice",
+"ind": "Fin",
+"sector": "financials"
+},
+"NSKFF": {
+"name": "Kongsberg Gruppen ASA/ADR",
+"cik": 1535759,
+"sic": "8880",
+"sic_name": "American Depositary Receipts",
+"ind": "PerSv",
+"sector": null
+},
+"LLOBF": {
+"name": "Lloyds Banking Group plc",
+"cik": 1160106,
+"sic": "6029",
+"sic_name": "Commercial Banks, NEC",
+"ind": "Banks",
+"sector": "financials"
+},
+"KKRS": {
+"name": "KKR & Co. Inc.",
+"cik": 1404912,
+"sic": "6282",
+"sic_name": "Investment Advice",
+"ind": "Fin",
+"sector": "financials"
+},
+"KKR-PD": {
+"name": "KKR & Co. Inc.",
+"cik": 1404912,
+"sic": "6282",
+"sic_name": "Investment Advice",
+"ind": "Fin",
+"sector": "financials"
+},
+"KKRT": {
+"name": "KKR & Co. Inc.",
+"cik": 1404912,
+"sic": "6282",
+"sic_name": "Investment Advice",
+"ind": "Fin",
+"sector": "financials"
+},
+"METAM": {
+"name": "Meta Platforms, Inc.",
+"cik": 1326801,
+"sic": "7370",
+"sic_name": "Services-Computer Programming, Data Processing, Etc.",
+"ind": "Softw",
+"sector": "technology"
+},
+"BNY-PK": {
+"name": "Bank of New York Mellon Corp",
+"cik": 1390777,
+"sic": "6022",
+"sic_name": "State Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"VYLD": {
+"name": "JPMORGAN CHASE & CO",
+"cik": 19617,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"AMJB": {
+"name": "JPMORGAN CHASE & CO",
+"cik": 19617,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"JPM-PD": {
+"name": "JPMORGAN CHASE & CO",
+"cik": 19617,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"JPM-PJ": {
+"name": "JPMORGAN CHASE & CO",
+"cik": 19617,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"JPM-PK": {
+"name": "JPMORGAN CHASE & CO",
+"cik": 19617,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"JPM-PL": {
+"name": "JPMORGAN CHASE & CO",
+"cik": 19617,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"JPM-PM": {
+"name": "JPMORGAN CHASE & CO",
+"cik": 19617,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"SOJD": {
+"name": "SOUTHERN CO",
+"cik": 92122,
+"sic": "4911",
+"sic_name": "Electric Services",
+"ind": "Util",
+"sector": "utilities"
+},
+"SOMN": {
+"name": "SOUTHERN CO",
+"cik": 92122,
+"sic": "4911",
+"sic_name": "Electric Services",
+"ind": "Util",
+"sector": "utilities"
+},
+"SOJF": {
+"name": "SOUTHERN CO",
+"cik": 92122,
+"sic": "4911",
+"sic_name": "Electric Services",
+"ind": "Util",
+"sector": "utilities"
+},
+"SOJE": {
+"name": "SOUTHERN CO",
+"cik": 92122,
+"sic": "4911",
+"sic_name": "Electric Services",
+"ind": "Util",
+"sector": "utilities"
+},
+"CKHGY": {
+"name": "Capitec Limited/ADR",
+"cik": 1469059,
+"sic": "",
+"sic_name": "",
+"ind": null,
+"sector": null
+},
+"OXY-WT": {
+"name": "OCCIDENTAL PETROLEUM CORP /DE/",
+"cik": 797468,
+"sic": "1311",
+"sic_name": "Crude Petroleum & Natural Gas",
+"ind": "Oil",
+"sector": "energy"
+},
+"MS-PF": {
+"name": "MORGAN STANLEY",
+"cik": 895421,
+"sic": "6211",
+"sic_name": "Security Brokers, Dealers & Flotation Companies",
+"ind": "Fin",
+"sector": "financials"
+},
+"MS-PI": {
+"name": "MORGAN STANLEY",
+"cik": 895421,
+"sic": "6211",
+"sic_name": "Security Brokers, Dealers & Flotation Companies",
+"ind": "Fin",
+"sector": "financials"
+},
+"MS-PQ": {
+"name": "MORGAN STANLEY",
+"cik": 895421,
+"sic": "6211",
+"sic_name": "Security Brokers, Dealers & Flotation Companies",
+"ind": "Fin",
+"sector": "financials"
+},
+"MS-PA": {
+"name": "MORGAN STANLEY",
+"cik": 895421,
+"sic": "6211",
+"sic_name": "Security Brokers, Dealers & Flotation Companies",
+"ind": "Fin",
+"sector": "financials"
+},
+"MS-PL": {
+"name": "MORGAN STANLEY",
+"cik": 895421,
+"sic": "6211",
+"sic_name": "Security Brokers, Dealers & Flotation Companies",
+"ind": "Fin",
+"sector": "financials"
+},
+"MS-PO": {
+"name": "MORGAN STANLEY",
+"cik": 895421,
+"sic": "6211",
+"sic_name": "Security Brokers, Dealers & Flotation Companies",
+"ind": "Fin",
+"sector": "financials"
+},
+"MS-PP": {
+"name": "MORGAN STANLEY",
+"cik": 895421,
+"sic": "6211",
+"sic_name": "Security Brokers, Dealers & Flotation Companies",
+"ind": "Fin",
+"sector": "financials"
+},
+"BPPFF": {
+"name": "BP PLC",
+"cik": 313807,
+"sic": "2911",
+"sic_name": "Petroleum Refining",
+"ind": "Oil",
+"sector": "energy"
+},
+"DGP": {
+"name": "DEUTSCHE BANK AKTIENGESELLSCHAFT",
+"cik": 1159508,
+"sic": "6022",
+"sic_name": "State Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"DGZ": {
+"name": "DEUTSCHE BANK AKTIENGESELLSCHAFT",
+"cik": 1159508,
+"sic": "6022",
+"sic_name": "State Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"ADZCF": {
+"name": "DEUTSCHE BANK AKTIENGESELLSCHAFT",
+"cik": 1159508,
+"sic": "6022",
+"sic_name": "State Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"DEENF": {
+"name": "DEUTSCHE BANK AKTIENGESELLSCHAFT",
+"cik": 1159508,
+"sic": "6022",
+"sic_name": "State Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"DZZ": {
+"name": "DEUTSCHE BANK AKTIENGESELLSCHAFT",
+"cik": 1159508,
+"sic": "6022",
+"sic_name": "State Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"OLOXF": {
+"name": "DEUTSCHE BANK AKTIENGESELLSCHAFT",
+"cik": 1159508,
+"sic": "6022",
+"sic_name": "State Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"CELG-RI": {
+"name": "BRISTOL MYERS SQUIBB CO",
+"cik": 14272,
+"sic": "2834",
+"sic_name": "Pharmaceutical Preparations",
+"ind": "Drugs",
+"sector": "health_care"
+},
+"BAC-PM": {
+"name": "BANK OF AMERICA CORP /DE/",
+"cik": 70858,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"BAC-PN": {
+"name": "BANK OF AMERICA CORP /DE/",
+"cik": 70858,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"BAC-PO": {
+"name": "BANK OF AMERICA CORP /DE/",
+"cik": 70858,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"BAC-PP": {
+"name": "BANK OF AMERICA CORP /DE/",
+"cik": 70858,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"BAC-PQ": {
+"name": "BANK OF AMERICA CORP /DE/",
+"cik": 70858,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"BAC-PS": {
+"name": "BANK OF AMERICA CORP /DE/",
+"cik": 70858,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"TMUSZ": {
+"name": "T-Mobile US, Inc.",
+"cik": 1283699,
+"sic": "4812",
+"sic_name": "Radiotelephone Communications",
+"ind": "Telcm",
+"sector": "communication"
+},
+"TMUSI": {
+"name": "T-Mobile US, Inc.",
+"cik": 1283699,
+"sic": "4812",
+"sic_name": "Radiotelephone Communications",
+"ind": "Telcm",
+"sector": "communication"
+},
+"TMUSL": {
+"name": "T-Mobile US, Inc.",
+"cik": 1283699,
+"sic": "4812",
+"sic_name": "Radiotelephone Communications",
+"ind": "Telcm",
+"sector": "communication"
+},
+"BAC-PL": {
+"name": "BANK OF AMERICA CORP /DE/",
+"cik": 70858,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"MER-PK": {
+"name": "BANK OF AMERICA CORP /DE/",
+"cik": 70858,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"BACRP": {
+"name": "BANK OF AMERICA CORP /DE/",
+"cik": 70858,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"BAC-PE": {
+"name": "BANK OF AMERICA CORP /DE/",
+"cik": 70858,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"BML-PH": {
+"name": "BANK OF AMERICA CORP /DE/",
+"cik": 70858,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"BML-PJ": {
+"name": "BANK OF AMERICA CORP /DE/",
+"cik": 70858,
+"sic": "6021",
+"sic_name": "National Commercial Banks",
+"ind": "Banks",
+"sector": "financials"
+},
+"GRWLF": {
+"name": "GREAT-WEST LIFECO INC.",
+"cik": 850918,
+"sic": "6311",
+"sic_name": "Life Insurance",
+"ind": "Insur",
+"sector": "financials"
+},
+"GRWTF": {
+"name": "GREAT-WEST LIFECO INC.",
+"cik": 850918,
+"sic": "6311",
+"sic_name": "Life Insurance",
+"ind": "Insur",
+"sector": "financials"
+},
+"GWLPF": {
+"name": "GREAT-WEST LIFECO INC.",
+"cik": 850918,
+"sic": "6311",
+"sic_name": "Life Insurance",
+"ind": "Insur",
+"sector": "financials"
+},
+"LXPIF": {
+"name": "Luxshare Precision Industry Co., Ltd./ADR",
+"cik": 2144732,
+"sic": "",
+"sic_name": "",
+"ind": null,
+"sector": null
+},
+"ET-PI": {
+"name": "Energy Transfer LP",
+"cik": 1276187,
+"sic": "4922",
+"sic_name": "Natural Gas Transmission",
+"ind": "Util",
+"sector": "utilities"
+},
+"DLMAF": {
+"name": "Dollarama Inc./ADR",
+"cik": 2073893,
+"sic": "",
+"sic_name": "",
+"ind": null,
+"sector": null
+},
+"HIG-PG": {
+"name": "HARTFORD INSURANCE GROUP, INC.",
+"cik": 874766,
+"sic": "6331",
+"sic_name": "Fire, Marine & Casualty Insurance",
+"ind": "Insur",
+"sector": "financials"
+},
+"GDERF": {
+"name": "Galderma Group AG/ADR",
+"cik": 2021390,
+"sic": "",
+"sic_name": "",
+"ind": null,
+"sector": null
+},
+"EBGEF": {
+"name": "ENBRIDGE INC",
+"cik": 895728,
+"sic": "4610",
+"sic_name": "Pipe Lines (No Natural Gas)",
+"ind": "Trans",
+"sector": "industrials"
+},
+"EBRGF": {
+"name": "ENBRIDGE INC",
+"cik": 895728,
+"sic": "4610",
+"sic_name": "Pipe Lines (No Natural Gas)",
+"ind": "Trans",
+"sector": "industrials"
+},
+"EBRZF": {
+"name": "ENBRIDGE INC",
+"cik": 895728,
+"sic": "4610",
+"sic_name": "Pipe Lines (No Natural Gas)",
+"ind": "Trans",
+"sector": "industrials"
+},
+"ENFFF": {
+"name": "ENBRIDGE INC",
+"cik": 895728,
+"sic": "4610",
+"sic_name": "Pipe Lines (No Natural Gas)",
+"ind": "Trans",
+"sector": "industrials"
+},
+"ENBHF": {
+"name": "ENBRIDGE INC",
+"cik": 895728,
+"sic": "4610",
+"sic_name": "Pipe Lines (No Natural Gas)",
+"ind": "Trans",
+"sector": "industrials"
+},
+"ENBMF": {
+"name": "ENBRIDGE INC",
+"cik": 895728,
+"sic": "4610",
+"sic_name": "Pipe Lines (No Natural Gas)",
+"ind": "Trans",
+"sector": "industrials"
+},
+"ENBOF": {
+"name": "ENBRIDGE INC",
+"cik": 895728,
+"sic": "4610",
+"sic_name": "Pipe Lines (No Natural Gas)",
+"ind": "Trans",
+"sector": "industrials"
+},
+"ENBSF": {
+"name": "ENBRIDGE INC",
+"cik": 895728,
+"sic": "4610",
+"sic_name": "Pipe Lines (No Natural Gas)",
+"ind": "Trans",
+"sector": "industrials"
+},
+"ENBNF": {
+"name": "ENBRIDGE INC",
+"cik": 895728,
+"sic": "4610",
+"sic_name": "Pipe Lines (No Natural Gas)",
+"ind": "Trans",
+"sector": "industrials"
+},
+"ENBFF": {
+"name": "ENBRIDGE INC",
+"cik": 895728,
+"sic": "4610",
+"sic_name": "Pipe Lines (No Natural Gas)",
+"ind": "Trans",
+"sector": "industrials"
+},
+"ENBGF": {
+"name": "ENBRIDGE INC",
+"cik": 895728,
+"sic": "4610",
+"sic_name": "Pipe Lines (No Natural Gas)",
+"ind": "Trans",
+"sector": "industrials"
+},
+"ENBRF": {
+"name": "ENBRIDGE INC",
+"cik": 895728,
+"sic": "4610",
+"sic_name": "Pipe Lines (No Natural Gas)",
+"ind": "Trans",
+"sector": "industrials"
+},
+"ENNPF": {
+"name": "ENBRIDGE INC",
+"cik": 895728,
+"sic": "4610",
+"sic_name": "Pipe Lines (No Natural Gas)",
+"ind": "Trans",
+"sector": "industrials"
+},
+"EBBGF": {
+"name": "ENBRIDGE INC",
+"cik": 895728,
+"sic": "4610",
+"sic_name": "Pipe Lines (No Natural Gas)",
+"ind": "Trans",
+"sector": "industrials"
 }
 }
 }
