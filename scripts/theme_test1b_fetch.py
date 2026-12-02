@@ -414,9 +414,44 @@ def html_unescape(s):
     return html.unescape(s)
 
 
+def treasury_letters():
+    """Treasury press releases, newest first, back to 22 November 2024: those whose title names the debt limit
+    are read and kept as text (the Secretary's letters to Congress are published there)."""
+    found, misses = [], 0
+    for p in range(0, 400):
+        url = f"https://home.treasury.gov/news/press-releases?page={p}"
+        code, raw, lm = get(url, headers=TREASURY_UA)
+        if code != 200:
+            misses += 1
+            if misses >= 4:
+                break
+            continue
+        misses = 0
+        body = text(raw)
+        times = re.findall(r"<time datetime=\"?(\d{4}-\d{2}-\d{2})", body)
+        for href, title in re.findall(r'<a [^>]*href="(/news/press-releases/[a-z]{2}\d+)"[^>]*>(.*?)</a>', body, re.S):
+            t = re.sub(r"<[^>]+>|\s+", " ", title).strip()
+            if re.search(r"debt limit|debt ceiling|extraordinary measures", t, re.I):
+                found.append(("https://home.treasury.gov" + href, t))
+        if times and min(times) < "2024-11-15":
+            break
+    save("events/treasury-press-list.json", "https://home.treasury.gov/news/press-releases?page=N",
+         json.dumps(found, indent=0).encode(), note="debt limit press releases found on the list pages")
+    for url, t in dict.fromkeys(found):
+        code, raw, lm = get(url, headers=TREASURY_UA)
+        body = re.sub(r"(?is)<(script|style|nav|header|footer)\b.*?</\1>", " ", text(raw))
+        body = html_unescape(re.sub(r"<[^>]+>", " ", re.sub(r"(?i)<br\s*/?>|</(p|div|h\d)>", "\n", body)))
+        body = "\n".join(re.sub(r"[ \t\xa0]+", " ", l).strip() for l in body.splitlines() if l.strip())
+        i = body.find(t[:30])
+        links = sorted(set(re.findall(r'href="([^"]+\.pdf)"', text(raw))))
+        save(f"events/treasury-press-{url.rsplit('/', 1)[1]}.txt", url, raw, status=code,
+             extract=body[max(i, 0):max(i, 0) + 5000] + "\nPDF links: " + " ".join(links) + "\n", note="text of the press release")
+
+
 GROUPS = {"bls": bls, "treasury": treasury, "fed": fed, "h8": h8_releases, "ofr": ofr, "eia": eia, "mts": mts,
           "fhfa": fhfa, "cdc": cdc, "nbs": nbs, "events": events,
-          "mts_pdfs": mts_pdfs, "fhfa_news": fhfa_news, "events2": events2, "nbs_archive": nbs_archive}
+          "mts_pdfs": mts_pdfs, "fhfa_news": fhfa_news, "events2": events2, "nbs_archive": nbs_archive,
+          "treasury_letters": treasury_letters}
 
 
 def main(names):
