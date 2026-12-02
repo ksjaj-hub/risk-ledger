@@ -2237,10 +2237,24 @@
 },
 "market": {
 "as_of": "2026-12-02",
-"at": "07:03",
+"at": "18:28",
 "cards": {
 "2026-us-iran-war-oil": {
-"verdict": "does_not_show"
+"verdict": "shows",
+"top": {
+"en": "Brent crude, spot",
+"ko": "브렌트유 현물",
+"unit": "usd",
+"value": 98.28,
+"as_of": "2026-12-01",
+"percentile_5y": 82,
+"shows": true,
+"rule": "high_in_5y"
+},
+"k": [
+1,
+2
+]
 },
 "2026-fed-rate-hikes": {
 "verdict": "shows",
@@ -2753,7 +2767,7 @@
 "cards/2026-us-appropriations-lapse.ko.json": "2f4401",
 "cards/2026-us-excess-capacity-tariffs.json": "c9f12a",
 "cards/2026-us-excess-capacity-tariffs.ko.json": "ff1b60",
-"cards/2026-us-iran-war-oil.json": "621bc6",
+"cards/2026-us-iran-war-oil.json": "a559ce",
 "cards/2026-us-iran-war-oil.ko.json": "7cc8e7",
 "cards/2026-us-private-credit-defaults.json": "a15516",
 "cards/2026-us-private-credit-defaults.ko.json": "676711",

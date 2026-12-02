@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at_utc": "2026-12-02T07:03:24Z",
+  "generated_at_utc": "2026-12-02T18:28:35Z",
   "config_version": 1,
   "rules": {
    "high_in_5y": "The latest value is in the top fifth of its own last 1,260 observations (about five years).",
@@ -29,14 +29,14 @@
      "ko": "브렌트유 현물",
      "unit": "usd",
      "owner": "U.S. Energy Information Administration",
-     "value": 91.8,
-     "as_of": "2026-11-24",
-     "percentile_5y": 73,
+     "value": 98.28,
+     "as_of": "2026-12-01",
+     "percentile_5y": 82,
      "observations": 1260,
      "series": [
       "DCOILBRENTEU"
      ],
-     "shows": false
+     "shows": true
     },
     {
      "id": "breakeven_5y",
@@ -55,7 +55,7 @@
      "shows": false
     }
    ],
-   "verdict": "does_not_show"
+   "verdict": "shows"
   },
   "2026-fed-rate-hikes": {
    "readings": [
