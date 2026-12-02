@@ -16,6 +16,25 @@ from collect import ROOT, WITHHOLD  # noqa: E402
 import gov_sources  # noqa: E402
 
 
+def verdict(rs):
+    """'shows' if any reading that answered shows; 'does_not_show' only if every reading answered and none shows;
+    a reading the rule leaves unread ('unavailable') is not a missing one;
+    otherwise 'not_checked' (2026-12-01: with the breakeven missing, the oil card said 'does not show' on Brent alone)."""
+    ok = [x for x in rs if "shows" in x]
+    if any(x["shows"] for x in ok):
+        return "shows"
+    return "does_not_show" if ok and not any("error" in x for x in rs) else "not_checked"
+
+
+def selftest():
+    y, n, e, u = {"shows": True}, {"shows": False}, {"error": "could not fetch"}, {"unavailable": "not read"}
+    assert verdict([n, u]) == "does_not_show" and verdict([u]) == "not_checked" and verdict([n, u, e]) == "not_checked"
+    assert verdict([n, e]) == "not_checked" and verdict([y, e]) == "shows" and verdict([n, n]) == "does_not_show"
+    assert verdict([e]) == "not_checked" and verdict([]) == "not_checked" and verdict([y, n]) == "shows"
+    print("market_check selftest ok")
+    return 0
+
+
 def main():
     cfg = json.loads((ROOT / "market" / "config.json").read_text())
     N, TOP = cfg["window_observations"], cfg["top_share"]
@@ -60,8 +79,7 @@ def main():
             except Exception as ex:  # one missing series must not stop the others
                 e |= {"error": str(ex)[:120]}
             rs.append(e)
-        ok = [x for x in rs if "shows" in x]
-        out[cid] = {"readings": rs, "verdict": "not_checked" if not ok else "shows" if any(x["shows"] for x in ok) else "does_not_show"}
+        out[cid] = {"readings": rs, "verdict": verdict(rs)}
         print(cid, out[cid]["verdict"], [(x["id"], x.get("value"), x.get("percentile_5y"), x.get("steps"), x.get("shows"), x.get("error")) for x in rs])
     path = ROOT / "market" / "check.json"
     if path.exists() and json.loads(path.read_text()).get("cards") == json.loads(json.dumps(out)):
@@ -70,11 +88,11 @@ def main():
     res = {"meta": {"generated_at_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                     "config_version": cfg["version"], "rules": cfg["rules"],
                     "warning": "A reading aid. Whether a price is high says nothing about what it will do next. Not a forecast and not a recommendation.",
-                    "sources": {sid: gov_sources.SOURCES[sid][0] for sid in sorted(cache)}},
+                    "sources": {sid: gov_sources.label(sid) for sid in sorted(cache)}},
            "cards": out}
     path.write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(selftest() if "--selftest" in sys.argv else main())
