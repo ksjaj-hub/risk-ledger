@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Find out why home.treasury.gov answers 404 to the market check's yield file requests (since 2026-12-01).
 Tries each address and user agent, prints status, final URL, content type and the first bytes. Reads nothing else."""
-import re, sys, urllib.error, urllib.request
+import json, re, sys, urllib.error, urllib.request
 
 AGENTS = {"repo": "AFMX risk ledger (https://github.com/ksjaj-hub/risk-ledger)",
           "email": "AFMX research AFMX.risk@gmail.com",
@@ -65,7 +65,15 @@ def main():
         b = b if b.startswith("http") else "https://home.treasury.gov" + ("" if b.startswith("/") else "/") + b
         for path in ("manifest.json", "daily_treasury_yield_curve/current.json", "daily_treasury_real_yield_curve/current.json"):
             code, final, ctype, mb = probe(b.rstrip("/") + "/" + path, AGENTS["repo"])
-            print("API", code, final, ctype, len(mb), mb[:2500])
+            print("API", code, final, ctype, len(mb), mb[:400])
+            if path == "manifest.json" and code == 200:
+                man = json.loads(mb)
+                paths = [a["path"] for a in man["artifacts"]]
+                print("MANIFEST", len(paths), "artifacts:", *[x for x in paths if "yield" in x or "all" in x][:200], sep="\n  ")
+                for x in [x for x in paths if x.endswith(".csv") and ("par-yield" in x or "par-real" in x or "yield" in x)][:4] + \
+                         [x for x in paths if x.endswith((".csv",)) and "2021" in x][:2]:
+                    code2, _, ct2, cb = probe("https://home.treasury.gov" + x, AGENTS["repo"])
+                    print("CSV", code2, x, ct2, len(cb), cb[:300])
     for js in re.findall(r"<script[^>]*src=[\"']?(/resource-center/[^\"' >]+\.js)", t):
         code, final, ctype, jb = probe("https://home.treasury.gov" + js, AGENTS["repo"])
         j = jb.decode("utf-8", "replace")
