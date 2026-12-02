@@ -25,6 +25,9 @@ add("content","map_notes_primary",covWeak.length===0,`${covWeak.length} map note
 const MR=JSON.parse(fs.readFileSync(path.join(ROOT,"aids/map_regions.json"),"utf8")),OTHER="RU SA AE QA KW IQ IR IL TR EG ZA NG KZ AU_UNION".split(" "),known=new Set([...Object.entries(MR).filter(([k])=>k!=="note").flatMap(([k,v])=>[k,...v]),...OTHER]);
 const unplaced=[...new Set(ev.flatMap(e=>e.markets))].filter(m=>!known.has(m));
 add("content","map_regions",unplaced.length===0,`${unplaced.length} card markets with no map region${unplaced.length?": "+unplaced.join(", "):""}`,"every card market is placed on the world map (aids/map_regions.json)");
+// the share preview and the first paint describe the event record, not the retired market-state score; data-dependent home parts start hidden
+{const H=fs.readFileSync(path.join(ROOT,"docs/index.html"),"utf8"),meta=[...H.matchAll(/<meta (?:name|property)="(?:description|og:description|twitter:description)" content="([^"]*)"/g)].map(x=>x[1]),bad=meta.filter(x=>/risk states|Calm|Stress/.test(x)),pre=["mapsec","bgf"].filter(id=>!new RegExp(`id="${id}"[^>]*\\shidden`).test(H));
+ add("content","share_text",meta.length===3&&!bad.length&&!pre.length,`${meta.length} descriptions, ${bad.length} still about market states; ${pre.length?"not hidden before data: "+pre.join(", "):"map and folded chips start hidden"}`,"page descriptions match the event-risk home; the map and the chip fold stay hidden until data arrive");}
 add("content","primary_source_per_card",noPrim===0,`${allSrc.length-noPrim}/${allSrc.length} cards and cases have a primary source`,"every card and case has at least one primary source");
 add("content","no_weak_sources",weak.length===0,`${weak.length} links from sources below the bar (${[...new Set(weak.map(host))].join(", ")})`,"0 (no Wikipedia, blogs, newsletters or fund commentary)");
 const facts=ev.flatMap(e=>e.sourced_facts),linked=facts.filter(f=>typeof f==="object"&&f.url).length;
@@ -67,9 +70,8 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
       const c=await b.newContext({viewport:{width:w,height:900},locale:loc});const p=await c.newPage();p.on("pageerror",()=>errs++);
       for(const u of ["/","/#risks","/#sectors","/#past","/#record","/#method","/#weekly","/weekly/1.html","/weekly/1.ko.html","/odds.html","/selection.html","/alerts.html","/privacy.html"]){await p.goto("http://localhost:8791"+u);await p.waitForTimeout(500);
         if(u==="/#sectors")await p.evaluate(()=>document.querySelector("#secs button")?.click());
-        if(u==="/#risks"&&w===390){await p.evaluate(()=>document.querySelectorAll("#events button.row").forEach(r=>r.click()));await p.waitForLoadState("networkidle").catch(()=>{});await p.waitForTimeout(300);  // card details arrive when opened
-          const empty=await p.evaluate(()=>[...document.querySelectorAll("#events .det")].filter(d=>!d.querySelector(".closebtn")).length);if(empty)kbd.push(empty+" cards did not open");
-          const m=await p.evaluate(async()=>{const R=["US","EU","CN","JP","AP","AM","XX"],g=document.querySelectorAll("#mreg button");if(g.length!==8)return ["map has "+g.length+" region buttons, not 8"];const bad=[];
+        // the world risk map sits on the home page (2026-12-02): region buttons, badges and lists against the cards
+        if(u==="/"&&w===390){const m=await p.evaluate(async()=>{const R=["US","EU","CN","JP","AP","AM","XX"],g=document.querySelectorAll("#mreg button");if(g.length!==8)return ["map has "+g.length+" region buttons, not 8"];const bad=[];
             for(let i=0;i<30&&!document.querySelector("#wmap svg path");i++)await new Promise(r=>setTimeout(r,100));if(document.querySelectorAll("#wmap svg path").length!==7)bad.push("world map outline did not draw 7 regions");
             const col=x=>R.includes(x)?x:(D.aids.map.g[x]||"XX"),live=D.events.filter(e=>e.status!=="resolved"&&e.category),rs=e=>new Set(e.markets.map(col)),n={ALL:live.filter(e=>rs(e).size>1).length};
             live.forEach(e=>rs(e).forEach(c=>{n[c]=(n[c]||0)+1}));
@@ -80,6 +82,9 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
               for(let i=0;i<20&&!d.querySelector(".md a");i++)await new Promise(r=>setTimeout(r,100));if(!d.querySelector(".md a"))bad.push("map note did not open with its source")}}
             document.querySelector('#mreg button[data-k="ALL"]').click();
             return bad});kbd.push(...m)}
+        if(u==="/#risks"&&w===390){await p.evaluate(()=>document.querySelectorAll("#events button.row").forEach(r=>r.click()));await p.waitForLoadState("networkidle").catch(()=>{});await p.waitForTimeout(300);  // card details arrive when opened
+          const empty=await p.evaluate(()=>[...document.querySelectorAll("#events .det")].filter(d=>!d.querySelector(".closebtn")).length);if(empty)kbd.push(empty+" cards did not open");
+          }
         if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))scroll++;
         if(w===390){const r=await p.evaluate(()=>{document.querySelectorAll(".det").forEach(d=>d.hidden=false);document.querySelectorAll("details").forEach(d=>d.open=true);
           const P=s=>s.match(/[\d.]+/g).map(Number),L=c=>{const a=c.map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*a[0]+.7152*a[1]+.0722*a[2]};
