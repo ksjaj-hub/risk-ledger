@@ -16,6 +16,23 @@ from collect import ROOT, WITHHOLD  # noqa: E402
 import gov_sources  # noqa: E402
 
 
+def verdict(rs):
+    """'shows' if any reading that answered shows; 'does_not_show' only if every reading answered and none shows;
+    otherwise 'not_checked' (2026-12-01: with the breakeven missing, the oil card said 'does not show' on Brent alone)."""
+    ok = [x for x in rs if "shows" in x]
+    if any(x["shows"] for x in ok):
+        return "shows"
+    return "does_not_show" if ok and len(ok) == len(rs) else "not_checked"
+
+
+def selftest():
+    y, n, e = {"shows": True}, {"shows": False}, {"error": "could not fetch"}
+    assert verdict([n, e]) == "not_checked" and verdict([y, e]) == "shows" and verdict([n, n]) == "does_not_show"
+    assert verdict([e]) == "not_checked" and verdict([]) == "not_checked" and verdict([y, n]) == "shows"
+    print("market_check selftest ok")
+    return 0
+
+
 def main():
     cfg = json.loads((ROOT / "market" / "config.json").read_text())
     N, TOP = cfg["window_observations"], cfg["top_share"]
@@ -60,8 +77,7 @@ def main():
             except Exception as ex:  # one missing series must not stop the others
                 e |= {"error": str(ex)[:120]}
             rs.append(e)
-        ok = [x for x in rs if "shows" in x]
-        out[cid] = {"readings": rs, "verdict": "not_checked" if not ok else "shows" if any(x["shows"] for x in ok) else "does_not_show"}
+        out[cid] = {"readings": rs, "verdict": verdict(rs)}
         print(cid, out[cid]["verdict"], [(x["id"], x.get("value"), x.get("percentile_5y"), x.get("steps"), x.get("shows"), x.get("error")) for x in rs])
     path = ROOT / "market" / "check.json"
     if path.exists() and json.loads(path.read_text()).get("cards") == json.loads(json.dumps(out)):
@@ -77,4 +93,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(selftest() if "--selftest" in sys.argv else main())

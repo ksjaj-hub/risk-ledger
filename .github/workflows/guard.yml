@@ -43,7 +43,7 @@ jobs:
       - name: Every card is checked against the selection criteria
         run: python scripts/selection_check.py --check
       - name: Government source readers
-        run: python scripts/gov_sources.py --selftest
+        run: python scripts/gov_sources.py --selftest && python scripts/market_check.py --selftest
       - name: Published records, alerts, rule versions and forecasts may be added but never changed or removed
         run: |
           base="${{ github.event.before }}"

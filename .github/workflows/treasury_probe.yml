@@ -1,0 +1,35 @@
+name: treasury probe
+# Temporary: Treasury's new files and the H.15 fallback against FRED's copy over the 1,260 days the market check ranks
+# on. Prints to the log only; commits nothing. Removed before the fix is merged.
+on:
+  push:
+    branches: ["claude/treasury-yields-404"]
+    paths: ["scripts/gov_sources.py", ".github/workflows/treasury_probe.yml"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Treasury's files against FRED's copy, 1,260 days
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python scripts/gov_sources.py --compare --days=1260 --only=DGS1MO,DGS3MO,DGS2,DGS5,DFII5,T5YIE
+      - name: H.15 against FRED's copy, 1,260 days (Treasury switched off for this step only)
+        if: always()
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: |
+          python - <<'PY'
+          import sys
+          sys.argv = ["gov_sources.py", "--compare", "--days=1260", "--only=DGS1MO,DGS3MO,DGS2,DGS5,DFII5,T5YIE"]
+          sys.path.insert(0, "scripts")
+          import gov_sources as g
+          g._treasury_down.append("switched off to test H.15")
+          sys.exit(g.compare())
+          PY

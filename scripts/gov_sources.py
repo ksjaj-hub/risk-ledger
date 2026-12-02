@@ -56,7 +56,7 @@ def _num(s):
 
 
 _tcache = {}
-_treasury_down = []  # the first failure, so the second curve does not wait out the same refusal
+_treasury_down = []  # the first failure: once Treasury fails, every Treasury yield of the run comes from H.15
 SERVED = {}  # series id -> who actually served it on this run, for the label written into market/check.json
 
 
@@ -107,24 +107,53 @@ def treasury_rows(text):
     return rows
 
 
+MAX_GAP_DAYS = 7      # no stretch of a week without a business day (Christmas to New Year is at most 4 days)
+MAX_STALE_BDAYS = 5   # the last day is at most five business days old
+
+
+def treasury_gaps(dates, today):
+    """Why a run of daily dates (YYYY-MM-DD, ascending) is not a whole series, or None. Catches a joined set of files
+    with a hole in it, such as a current-month file that has started while the year's archive stops a month short."""
+    if not dates:
+        return "no days"
+    ds = [dt.date.fromisoformat(d) for d in dates]
+    for a, b in zip(ds, ds[1:]):
+        if (b - a).days > MAX_GAP_DAYS:
+            return f"no day between {a} and {b}"
+    bdays = sum(1 for i in range(1, (today - ds[-1]).days + 1) if (ds[-1] + dt.timedelta(days=i)).weekday() < 5)
+    if bdays > MAX_STALE_BDAYS:
+        return f"last day {ds[-1]} is {bdays} business days old"
+    return None
+
+
+def _load_treasury():
+    """Both curves or neither, so the 5-year breakeven (nominal minus real) never mixes Treasury and H.15 days."""
+    if _treasury_down:
+        raise RuntimeError(_treasury_down[0])
+    if all(k in _tcache for k in SLUG):
+        return
+    try:
+        manifest = json.loads(_get(TREASURY_SITE + "/api/rates/manifest.json"))
+        this = dt.date.today().year
+        got = {}
+        for kind, slug in SLUG.items():
+            rows = {}
+            for path in treasury_files(manifest, slug, this - YEARS + 1, this):
+                rows.update(treasury_rows(_get(TREASURY_SITE + path)))
+            why = treasury_gaps(sorted(rows), dt.date.today())
+            if why:
+                raise RuntimeError(f"Treasury {slug} files joined have a hole: {why}")
+            got[kind] = rows
+    except (RuntimeError, ValueError, KeyError) as e:
+        _treasury_down.append(f"{type(e).__name__}: {e}")
+        raise RuntimeError(_treasury_down[0]) from e
+    _tcache.update(got)
+
+
 def treasury(kind, column):
     """kind: 'daily_treasury_yield_curve' (nominal par yields) or 'daily_treasury_real_yield_curve'. Read from the
     files Treasury's own rates pages load; later files win on a day both hold."""
-    if _treasury_down:
-        raise RuntimeError(_treasury_down[0])
-    if kind not in _tcache:
-        rows = {}
-        try:
-            if "manifest" not in _tcache:
-                _tcache["manifest"] = json.loads(_get(TREASURY_SITE + "/api/rates/manifest.json"))
-            manifest = _tcache["manifest"]
-            this = dt.date.today().year
-            for path in treasury_files(manifest, SLUG[kind], this - YEARS + 1, this):
-                rows.update(treasury_rows(_get(TREASURY_SITE + path)))
-        except (RuntimeError, ValueError, KeyError) as e:
-            _treasury_down.append(f"{type(e).__name__}: {e}")
-            raise RuntimeError(_treasury_down[0]) from e
-        _tcache[kind] = rows
+    _load_treasury()
     col = column.lower()
     out = [(d, _num(r.get(col, ""))) for d, r in sorted(_tcache[kind].items())]
     out = [(d, v) for d, v in out if v is not None]
@@ -291,10 +320,12 @@ def get(sid):
 
 
 def compare():
-    """Each series against FRED's copy on the dates both have, over the last 250 of them."""
+    """Each series against FRED's copy on the dates both have, over the last 250 of them (--days=N for N; the market
+    check ranks on 1,260)."""
     sys.path.insert(0, __import__("os").path.dirname(__file__))
     from collect import fetch_series
-    start = (dt.date.today() - dt.timedelta(days=500)).isoformat()
+    days = int(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--days=")), 250))
+    start = (dt.date.today() - dt.timedelta(days=int(days * 1.6) + 100)).isoformat()
     bad = 0
     only = next((a.split("=", 1)[1].split(",") for a in sys.argv if a.startswith("--only=")), None)
     for sid, (label, _) in SOURCES.items():
@@ -306,15 +337,15 @@ def compare():
             print(f"{sid:13} ERROR {e}", flush=True)
             bad += 1
             continue
-        both = sorted(set(mine) & set(fred))[-250:]
+        both = sorted(set(mine) & set(fred))[-days:]
         gap = max(abs(mine[d] - fred[d]) for d in both) if both else None
         # weekdays FRED has and the agency file does not; FRED keeps the target range on holidays, the EFFR file does not
         only_fred = [d for d in sorted(fred) if d >= (both[0] if both else start) and d not in mine
                      and dt.date.fromisoformat(d).weekday() < 5]
         last_m, last_f = max(mine), max(fred)
         # FRED carries the target range to every calendar day; the EFFR file is one business day behind
-        allowed, lag = (12, 6) if sid == "DFEDTARU" else (3, 0)
-        ok = (bool(both) and len(both) >= 200 and gap <= 0.011 and len(only_fred) <= allowed
+        allowed, lag = (12 * days // 250, 6) if sid == "DFEDTARU" else (3 * days // 250, 0)
+        ok = (bool(both) and len(both) >= 0.8 * days and gap <= 0.011 and len(only_fred) <= allowed
               and dt.date.fromisoformat(last_m) >= dt.date.fromisoformat(last_f) - dt.timedelta(days=lag))
         bad += not ok
         print(f"{sid:13} {'ok' if ok else 'MISMATCH'}  {len(both)} common days, largest gap {gap}, "
@@ -365,6 +396,16 @@ def selftest():
         raise AssertionError("should refuse")
     except RuntimeError:
         pass
+    today = dt.date(2026, 12, 2)
+    whole = ["2026-10-30", "2026-11-02", "2026-11-27", "2026-11-30", "2026-12-01"]
+    whole = sorted(set(whole) | {(dt.date(2026, 11, 2) + dt.timedelta(days=i)).isoformat() for i in range(26)
+                                 if (dt.date(2026, 11, 2) + dt.timedelta(days=i)).weekday() < 5})
+    assert treasury_gaps(whole, today) is None, treasury_gaps(whole, today)
+    assert treasury_gaps(["2026-12-24", "2026-12-28", "2026-12-31", "2027-01-04"], dt.date(2027, 1, 4)) is None
+    holed = [d for d in whole if not d.startswith("2026-11")]          # archive stops in October, December has begun
+    assert "between 2026-10-30 and 2026-12-01" in treasury_gaps(holed, today)
+    assert "business days old" in treasury_gaps(whole[:-8], today)
+    assert treasury_gaps([], today) == "no days"
     r = treasury_rows('date,5 yr,7 yr\n01/02/2024,1.75,N/A\n')
     assert r == {"2024-01-02": {"date": "01/02/2024", "5 yr": "1.75", "7 yr": "N/A"}} and _num("N/A") is None
     r = treasury_rows('Date,"1 Mo","1.5 Month"\n12/01/2026,4.30,4.32')
