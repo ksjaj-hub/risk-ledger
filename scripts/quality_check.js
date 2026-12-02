@@ -21,6 +21,10 @@ const noPrim=allSrc.filter(([,s])=>!s.some(u=>tier(u)===1)).length,weak=allSrc.f
 // risk map notes (coverage/g20.json) are shown on the page with their link, so they meet the same bar; a "rule" cell links to our own criteria
 const cov=JSON.parse(fs.readFileSync(path.join(ROOT,"coverage/g20.json"),"utf8")),covWeak=[...cov.cells,...(cov.rules||[]).map(x=>({...x,kind:"rule"}))].filter(x=>x.kind!=="rule"&&tier(x.url)!==1);
 add("content","map_notes_primary",covWeak.length===0,`${covWeak.length} map notes without a primary source${covWeak.length?": "+covWeak.slice(0,3).map(x=>x.market+" "+host(x.url)).join(", "):""}`,"every note on the risk map links to a primary source");
+// every market on a card has a place on the world map: listed in aids/map_regions.json, or a known member of "Other" (Russia, Middle East, Africa, Central Asia)
+const MR=JSON.parse(fs.readFileSync(path.join(ROOT,"aids/map_regions.json"),"utf8")),OTHER="RU SA AE QA KW IQ IR IL TR EG ZA NG KZ AU_UNION".split(" "),known=new Set([...Object.entries(MR).filter(([k])=>k!=="note").flatMap(([k,v])=>[k,...v]),...OTHER]);
+const unplaced=[...new Set(ev.flatMap(e=>e.markets))].filter(m=>!known.has(m));
+add("content","map_regions",unplaced.length===0,`${unplaced.length} card markets with no map region${unplaced.length?": "+unplaced.join(", "):""}`,"every card market is placed on the world map (aids/map_regions.json)");
 add("content","primary_source_per_card",noPrim===0,`${allSrc.length-noPrim}/${allSrc.length} cards and cases have a primary source`,"every card and case has at least one primary source");
 add("content","no_weak_sources",weak.length===0,`${weak.length} links from sources below the bar (${[...new Set(weak.map(host))].join(", ")})`,"0 (no Wikipedia, blogs, newsletters or fund commentary)");
 const facts=ev.flatMap(e=>e.sourced_facts),linked=facts.filter(f=>typeof f==="object"&&f.url).length;
@@ -65,10 +69,16 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
         if(u==="/#sectors")await p.evaluate(()=>document.querySelector("#secs button")?.click());
         if(u==="/#risks"&&w===390){await p.evaluate(()=>document.querySelectorAll("#events button.row").forEach(r=>r.click()));await p.waitForLoadState("networkidle").catch(()=>{});await p.waitForTimeout(300);  // card details arrive when opened
           const empty=await p.evaluate(()=>[...document.querySelectorAll("#events .det")].filter(d=>!d.querySelector(".closebtn")).length);if(empty)kbd.push(empty+" cards did not open");
-          const m=await p.evaluate(async()=>{const g=document.querySelectorAll("#mgrid .mc");if(g.length!==49)return ["map has "+g.length+" cells, not 49"];const bad=[];
-            const n={},col=x=>["US","EU","CN","JP","AP","AM","XX"].includes(x)?x:(D.aids.map.g[x]||"XX");D.events.filter(e=>e.status!=="resolved").forEach(e=>{const r=e.category==="sector"?"company":e.category;new Set(e.markets.map(col)).forEach(c=>{n[r+"|"+c]=(n[r+"|"+c]||0)+1})});
-            g.forEach(c=>{const k=c.dataset.k;if(k&&n[k]&&+c.textContent!==n[k])bad.push("map cell "+k+" shows "+c.textContent+", cards "+n[k]);if(k&&!n[k]&&!D.aids.map.k[k])bad.push("map cell "+k+" has no card and no reading")});
-            const s=document.querySelector("#mgrid .mc.seen");if(s){s.click();for(let i=0;i<20&&!document.querySelector("#mlist .md a");i++)await new Promise(r=>setTimeout(r,100));if(!document.querySelector("#mlist .md a"))bad.push("map note did not open with its source")}
+          const m=await p.evaluate(async()=>{const R=["US","EU","CN","JP","AP","AM","XX"],g=document.querySelectorAll("#mreg button");if(g.length!==8)return ["map has "+g.length+" region buttons, not 8"];const bad=[];
+            for(let i=0;i<30&&!document.querySelector("#wmap svg path");i++)await new Promise(r=>setTimeout(r,100));if(document.querySelectorAll("#wmap svg path").length!==7)bad.push("world map outline did not draw 7 regions");
+            const col=x=>R.includes(x)?x:(D.aids.map.g[x]||"XX"),live=D.events.filter(e=>e.status!=="resolved"&&e.category),rs=e=>new Set(e.markets.map(col)),n={ALL:live.filter(e=>rs(e).size>1).length};
+            live.forEach(e=>rs(e).forEach(c=>{n[c]=(n[c]||0)+1}));
+            g.forEach(b=>{const k=b.dataset.k,v=+b.querySelector("b").textContent;if(v!==(n[k]||0))bad.push("map region "+k+" shows "+v+", cards "+(n[k]||0));
+              const w=document.querySelector('#wmap .wb[data-k="'+k+'"]');if(k!=="ALL"&&w&&+w.textContent!==v)bad.push("map badge "+k+" shows "+w.textContent+", button "+v)});
+            for(const b of g){b.click();const k=b.dataset.k,rows=document.querySelectorAll("#mlist .mit").length;if(rows!==(n[k]||0))bad.push("map region "+k+" lists "+rows+" cards, not "+(n[k]||0))}
+            const c=[...g].find(b=>b.dataset.k!=="ALL"&&Object.keys(D.aids.map.k).some(x=>x.endsWith("|"+b.dataset.k)));if(c){c.click();const d=document.querySelector("#mlist details.mcov");if(!d)bad.push("map region without its reading fold");else{d.open=true;d.dispatchEvent(new Event("toggle"));
+              for(let i=0;i<20&&!d.querySelector(".md a");i++)await new Promise(r=>setTimeout(r,100));if(!d.querySelector(".md a"))bad.push("map note did not open with its source")}}
+            document.querySelector('#mreg button[data-k="ALL"]').click();
             return bad});kbd.push(...m)}
         if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))scroll++;
         if(w===390){const r=await p.evaluate(()=>{document.querySelectorAll(".det").forEach(d=>d.hidden=false);document.querySelectorAll("details").forEach(d=>d.open=true);
