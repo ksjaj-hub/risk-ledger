@@ -1,0 +1,16 @@
+{
+ "note": "One row per day, appended by scripts/theme_rule.py (.github/workflows/theme.yml). Shadow run under theme/preregistration1.json: not shown on the home page. Never edited or removed.",
+ "days": [
+  {
+   "date": "2026-12-04",
+   "commit": "abc935f62ef799dec288005353b982ff00e9bf05",
+   "card": "2026-india-rbi-rate-rise",
+   "tier": 2,
+   "label": "decision_ahead",
+   "en": "India: Reserve Bank rate decision",
+   "ko": "인도 중앙은행 금리 결정",
+   "source": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63839",
+   "from": "aids/reading.json"
+  }
+ ]
+}
