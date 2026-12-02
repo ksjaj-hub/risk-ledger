@@ -23,6 +23,9 @@ Append-only once merged (`scripts/guard.sh`).
 - Monthly only. Every series is turned into one value per month: the monthly mean for daily and weekly series, the
   monthly sum for weekly counts (CDC cases), the month's value for monthly series, the end-of-month value for the
   FOMC range, the 12-month change or 12-month sum where the table says so.
+- A weekly value that spans two months belongs to the month of the week's last day.
+- NBS publishes industrial value added for January and February together: that value is February's, and January has
+  no value.
 - A month's value is judged once, on its decision date: the release date of the agency's first publication of that
   month's value (monthly series), or the first business day after the month ends (daily and weekly series, whose
   last value for the month is out by then). The `criteria_change` line has that release's page (or the agency's data
@@ -47,7 +50,14 @@ Constants (1.5, 3-month changes, 60 months, 8 changes) are fixed here for every 
 
 A card whose category default is an event (Table A: card 9; Table B: cards 9, 11, 22, 26) has one condition: the
 named official document. Its date is the change date; a date for it published before the opening is its deciding
-date. Card 22 (Table B) counts the first final rule after opening only; later rules do not change it again.
+date. Which side each event condition is on, and what counts:
+
+- Card 9 (both tables): resolved, "met" when Congress completes the count of electoral votes.
+- Card 11 (Table B): resolved, "met" when the first federal relief law after opening is enacted (govinfo public law).
+- Card 22 (Table B): worsened, "reached" on the first final rule after opening; later rules do not change it again.
+- Card 26 (Table B): two conditions. Worsened, "reached" on the first Treasury letter to Congress after opening that
+  announces extraordinary measures. Resolved, "met" on the first public law after opening that raises or suspends
+  the debt limit. Only the first document on each side counts.
 
 ## Table A: category defaults
 
@@ -112,10 +122,17 @@ date. Card 22 (Table B) counts the first final rule after opening only; later ru
 
 ## Reported, not judged
 
-The full run repeated with 1.0 and 2.0 in place of 1.5, and with 6-month changes in place of 3-month changes, for
+The match rate with the truth shifted one month earlier (the month main of month m set against the truth of month
+m−1), for both tables. The full run repeated with 1.0 and 2.0 in place of 1.5, and with 6-month changes in place of 3-month changes, for
 both tables. If test 1b passes at 1.5 but not at 1.0 or 2.0, the results will say the pass is unstable.
 
 ## Weaknesses
+
+- Main always rests on the previous month's data, while the truth is the current month's newspapers, so the rule is
+  about a month behind the truth by construction. A comparison with the truth shifted one month earlier is reported,
+  not judged.
+- Decision dates fall early in each month and the bands make changes rare, so the bar "no main theme on 10% to 50%
+  of days" may fail because of this method rather than the rule.
 
 - The test uses conditions made by formula; the live cards use conditions written by people. Passing says the rule
   works on formula conditions, not that it works on the live cards as written.
