@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<message:MessageGroup xmlns:message="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message" xmlns:common="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/common" xmlns:frb="http://www.federalreserve.gov/structure/compact/common" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message SDMXMessage.xsd http://www.federalreserve.gov/structure/compact/common frb_common.xsd">
+  <message:Header xmlns:message="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message">
+    <message:ID>H8</message:ID>
+    <message:Test>false</message:Test>
+    <message:Name>H.8 Assets and Liabilities of Commercial Banks in the United States</message:Name>
+    <message:Prepared>2026-11-27T10:00:00</message:Prepared>
+    <message:Sender id="FRB">
+      <message:Name>Federal Reserve Board</message:Name>
+      <message:Contact>
+        <message:Name>Federal Reserve Board of Governors</message:Name>
+      </message:Contact>
+    </message:Sender>
+    <message:Source>The Data Download Program (DDP) application is being retired. The “Build Your Package” function in the Data Download Program has been retired. On March 31, 2027, the preformatted data package feature in the Data Download Program (DDP) will be retired in preparation for the July 1, 2027, DDP page removal. For complete release data, please refer to data release pages. For customized data retrieval, please use the tools available through Federal Reserve Economic Data (FRED).</message:Source>
+  </message:Header>
+  <frb:DataSet id="H8" xmlns:kf="http://www.federalreserve.gov/structure/compact/H8_H8" xsi:schemaLocation="http://www.federalreserve.gov/structure/compact/H8_H8 H8_H8.xsd">
+    <kf:Series BG="CB" CATEGORY="A" CURRENCY="USD" FREQ="19" H8_UNITS="LEVEL" ITEM="1001" SA="SA" SERIES_NAME="B1001NCBA" UNIT="Currency" UNIT_MULT="1000000">
+      <frb:Annotations>
+        <common:Annotation>
+          <common:AnnotationType>Short Description</common:AnnotationType>
+          <common:AnnotationText>Bank credit, all commercial banks, seasonally adjusted</common:AnnotationText>
+        </common:Annotation>
+        <common:Annotation>
+          <common:AnnotationType>Long Description</common:AnnotationType>
+          <common:AnnotationText>Bank credit, all commercial banks, seasonally adjusted</common:AnnotationText>
+        </common:Annotation>
+      </frb:Annotations>
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="567255.3" TIME_PERIOD="1973-01-03" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="565505.4" TIME_PERIOD="1973-01-10" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="565347.7" TIME_PERIOD="1973-01-17" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="565173.7" TIME_PERIOD="1973-01-24" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="569708.9" TIME_PERIOD="1973-01-31" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="571225.4" TIME_PERIOD="1973-02-07" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="573571.7" TIME_PERIOD="1973-02-14" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="574704.2" TIME_PERIOD="1973-02-21" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="577518.0" TIME_PERIOD="1973-02-28" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="581575.7" TIME_PERIOD="1973-03-07" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="582718.1" TIME_PERIOD="1973-03-14" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="584213.7" TIME_PERIOD="1973-03-21" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="586170.1" TIME_PERIOD="1973-03-28" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="587539.2" TIME_PERIOD="1973-04-04" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="589144.2" TIME_PERIOD="1973-04-11" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="589137.7" TIME_PERIOD="1973-04-18" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="591134.1" TIME_PERIOD="1973-04-25" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="593439.9" TIME_PERIOD="1973-05-02" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="594532.1" TIME_PERIOD="1973-05-09" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="594481.8" TIME_PERIOD="1973-05-16" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="595486.5" TIME_PERIOD="1973-05-23" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="598963.0" TIME_PERIOD="1973-05-30" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="601500.0" TIME_PERIOD="1973-06-06" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="602877.1" TIME_PERIOD="1973-06-13" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="603550.1" TIME_PERIOD="1973-06-20" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="605462.6" TIME_PERIOD="1973-06-27" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="606847.3" TIME_PERIOD="1973-07-04" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="609941.1" TIME_PERIOD="1973-07-11" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="608905.1" TIME_PERIOD="1973-07-18" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="610713.3" TIME_PERIOD="1973-07-25" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="613347.7" TIME_PERIOD="1973-08-01" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="614977.5" TIME_PERIOD="1973-08-08" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="618622.1" TIME_PERIOD="1973-08-15" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="615551.9" TIME_PERIOD="1973-08-22" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="616235.1" TIME_PERIOD="1973-08-29" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="620489.4" TIME_PERIOD="1973-09-05" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="621142.7" TIME_PERIOD="1973-09-12" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="620472.3" TIME_PERIOD="1973-09-19" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="622071.1" TIME_PERIOD="1973-09-26" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="623340.4" TIME_PERIOD="1973-10-03" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="626201.1" TIME_PERIOD="1973-10-10" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="623786.3" TIME_PERIOD="1973-10-17" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="625825.4" TIME_PERIOD="1973-10-24" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="627414.2" TIME_PERIOD="

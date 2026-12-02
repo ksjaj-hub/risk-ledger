@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema targetNamespace="http://www.federalreserve.gov/structure/compact/H8_H8" elementFormDefault="qualified" attributeFormDefault="unqualified" xmlns="http://www.federalreserve.gov/structure/compact/H8_H8" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:frb="http://www.federalreserve.gov/structure/compact/common">
+ <xs:import namespace="http://www.federalreserve.gov/structure/compact/common" schemaLocation="frb_common.xsd" />
+ <xs:element name="Series" type="SeriesType" substitutionGroup="frb:Series" />
+ <xs:complexType name="SeriesType">
+  <xs:complexContent>
+   <xs:extension base="frb:SeriesType">
+    <xs:attribute name="BG" type="CL_BG" use="required" />
+    <xs:attribute name="H8_UNITS" type="CL_H8_UNITS" use="required" />
+    <xs:attribute name="SA" type="CL_SA" use="required" />
+    <xs:attribute name="CATEGORY" type="CL_CATEGORY" use="required" />
+    <xs:attribute name="ITEM" type="CL_ITEM" use="required" />
+   </xs:extension>
+  </xs:complexContent>
+ </xs:complexType>
+ <xs:simpleType name="CL_BG">
+  <xs:restriction base="xs:string">
+   <xs:enumeration value="CB">
+    <xs:annotation>
+     <xs:documentation>All Commercial Banks in the United States</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration value="DM">
+    <xs:annotation>
+     <xs:documentation>Domestically Chartered Commercial Banks in the United States</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration value="LG">
+    <xs:annotation>
+     <xs:documentation>Large Domestically Chartered Commercial Banks in the United States</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration value="SM">
+    <xs:annotation>
+     <xs:documentation>Small Domestically Chartered Commercial Banks in the United States</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration value="FR">
+    <xs:annotation>
+     <xs:documentation>Foreign-Related Institutions in the United States</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+  </xs:restriction>
+ </xs:simpleType>
+ <xs:simpleType name="CL_H8_UNITS">
+  <xs:restriction base="xs:string">
+   <xs:enumeration value="LEVEL">
+    <xs:annotation>
+     <xs:documentation>Levels (USD)</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration value="RATE">
+    <xs:annotation>
+     <xs:documentation>Percent change (annual rate)</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+  </xs:restriction>
+ </xs:simpleType>
+ <xs:simpleType name="CL_SA">
+  <xs:restriction base="xs:string">
+   <xs:enumeration value="SA">
+    <xs:annotation>
+     <xs:documentation>Seasonally adjusted</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration value="NSA">
+    <xs:annotation>
+     <xs:documentation>Not seasonally adjusted</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+  </xs:restriction>
+ </xs:simpleType>
+ <xs:simpleType name="CL_CATEGORY">
+  <xs:restriction base="xs:string">
+   <xs:enumeration value="A">
+    <xs:annotation>
+     <xs:documentation>Assets</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration value="L">
+    <xs:annotation>
+     <xs:documentation>Liabilities</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration value="M">
+    <xs:annotation>
+     <xs:documentation>Memo</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+  </xs:restriction>
+ </xs:simpleType>
+ <xs:simpleType name="CL_ITEM">
+  <xs:restriction base="xs:string">
+   <xs:enumeration value="1001">
+    <xs:annotation>
+     <xs:documentation>(1) Bank credit</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration value="1002">
+    <xs:annotation>
+     <xs:documentation>(2) Securities in bank credit</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration value="1003">
+    <xs:annotation>
+     <xs:documentation>(3) Treasury and agency securities</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration value="1301">
+    <xs:annotation>
+     <xs:documentation>(4) Treasury and agency securities; Mortgage-backed securities (MBS)</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration value="1302">
+    <xs:annotation>
+     <xs:documentation>(5) Treasury and agency securities; Non-MBS</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration value="1011">
+    <xs:annotation>
+     <xs:documentation>(6) Other securities</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration value="1303">
+    <xs:annotation>
+     <xs:documentation>(7) Other securities; Mortgage-backed securities (MBS)</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration value="1304">
+    <xs:annotation>
+     <xs:documentation>(8) Other securities; Non-MBS</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration value="1020">
+    <xs:annotation>
+     <xs:documentation>(9) Loans and leases in bank credit</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration value="1023">
+    <xs:annotation>
+     <xs:documentation>(10) Commercial and industrial loans</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration value="1026">
+    <xs:annotation>
+     <xs:documentation>(11) Real estate loans</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration value="1221">
+    <xs:annotation>
+     <xs:documentation>(12) Real estate loans; Residential real estate loans</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration value="1027">
+    <xs:annotation>
+     <xs:documentation>(13) Real estate loans; Residential real estate loans; Revolving home equity loans</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration value="1220">
+    <xs:annotation>
+     <xs:documentation>(14) Real estate loans; Residential real estate loans; C

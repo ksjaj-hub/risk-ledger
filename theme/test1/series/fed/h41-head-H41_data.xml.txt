@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<message:MessageGroup xmlns:message="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message" xmlns:common="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/common" xmlns:frb="http://www.federalreserve.gov/structure/compact/common" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message SDMXMessage.xsd http://www.federalreserve.gov/structure/compact/common frb_common.xsd">
+  <message:Header xmlns:message="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message">
+    <message:ID>H41</message:ID>
+    <message:Test>false</message:Test>
+    <message:Name>Factors Affecting Reserve Balances (H.4.1)</message:Name>
+    <message:Prepared>2026-11-27T12:17:02Z</message:Prepared>
+    <message:Sender id="FRB">
+      <message:Name>Federal Reserve Board</message:Name>
+      <message:Contact>
+        <message:Name>Elizabeth Klee</message:Name>
+        <message:Telephone>202-721-4501</message:Telephone>
+        <message:Email>MA-MRA-H41@frb.gov</message:Email>
+      </message:Contact>
+    </message:Sender>
+    <message:Source>The Data Download Program (DDP) application is being retired. The “Build Your Package” function in the Data Download Program has been retired. On March 31, 2027, the preformatted data package feature in the Data Download Program (DDP) will be retired in preparation for the July 1, 2027, DDP page removal. For complete release data, please refer to data release pages. For customized data retrieval, please use the tools available through Federal Reserve Economic Data (FRED).</message:Source>
+  </message:Header>
+  <frb:DataSet id="H41" xmlns:kf="http://www.federalreserve.gov/structure/compact/H41_H41" xsi:schemaLocation="http://www.federalreserve.gov/structure/compact/H41_H41 H41_H41.xsd">
+    <kf:Series SERIES_NAME="H0.RESFSCB_N.WW" FREQ="19" CATEGORY="LIABCAP" SUBCATEGORY="OFDRB" COMPONENT="DORBSC" DISTRIBUTION="TOT" SERIESTYPE="L" UNIT="Currency" UNIT_MULT="1000000" CURRENCY="USD">
+      <frb:Annotations>
+        <common:Annotation>
+          <common:AnnotationType>Short Description</common:AnnotationType>
+          <common:AnnotationText>Discontinued: Liabilities and Capital: Other Factors Draining Reserve Balances: Deposits with F.R. Banks, other than reserve balances: Service-related: Required clearing balances: Wednesday level</common:AnnotationText>
+        </common:Annotation>
+        <common:Annotation>
+          <common:AnnotationType>Long Description</common:AnnotationType>
+          <common:AnnotationText>Discontinued: Liabilities and Capital: Other Factors Draining Reserve Balances: Deposits with F.R. Banks, other than reserve balances: Service-related: Required clearing balances: Wednesday level</common:AnnotationText>
+        </common:Annotation>
+      </frb:Annotations>
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10450" TIME_PERIOD="2002-12-18" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10452" TIME_PERIOD="2002-12-25" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10534" TIME_PERIOD="2003-01-01" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10535" TIME_PERIOD="2003-01-08" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10538" TIME_PERIOD="2003-01-15" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10539" TIME_PERIOD="2003-01-22" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10355" TIME_PERIOD="2003-01-29" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10355" TIME_PERIOD="2003-02-05" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10317" TIME_PERIOD="2003-02-12" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10315" TIME_PERIOD="2003-02-19" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10337" TIME_PERIOD="2003-02-26" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10336" TIME_PERIOD="2003-03-05" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10372" TIME_PERIOD="2003-03-12" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10373" TIME_PERIOD="2003-03-19" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10977" TIME_PERIOD="2003-03-26" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10978" TIME_PERIOD="2003-04-02" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10820" TIME_PERIOD="2003-04-09" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10820" TIME_PERIOD="2003-04-16" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10829" TIME_PERIOD="2003-04-23" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10829" TIME_PERIOD="2003-04-30" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10882" TIME_PERIOD="2003-05-07" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10882" TIME_PERIOD="2003-05-14" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10819" TIME_PERIOD="2003-05-21" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10819" TIME_PERIOD="2003-05-28" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10832" TIME_PERIOD="2003-06-04" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10832" TIME_PERIOD="2003-06-11" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10480" TIME_PERIOD="2003-06-18" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10480" TIME_PERIOD="2003-06-25" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10838" TIME_PERIOD="2003-07-02" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10838" TIME_PERIOD="2003-07-09" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10863" TIME_PERIOD="2003-07-16" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10862" TIME_PERIOD="2003-07-23" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10896" TIME_PERIOD="2003-07-30" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10897" TIME_PERIOD="2003-08-06" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10912" TIME_PERIOD="2003-08-13" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10912" TIME_PERIOD="2003-08-20" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10912" TIME_PERIOD="2003-08-27" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="10912" TIME_PERIOD="2003-09-03" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="11219" TIME_PERIOD="2003-09-10" />
+      <frb:Obs OBS_STATUS="A" OBS_VALUE="11219" TIME_PERIOD="2003-09-17" />
+      <frb:Obs OBS
