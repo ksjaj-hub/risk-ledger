@@ -16,7 +16,8 @@ The series ids are FRED's names for the same numbers, kept so that market/config
 Standard library only.
 
   python scripts/gov_sources.py               # fetch each series and print its first and last day
-  python scripts/gov_sources.py --selftest    # the H.15 reader and the source label on a made-up file, no network
+  python scripts/gov_sources.py --selftest    # Treasury's manifest and file readers, the H.15 reader and the source
+                                              # label, on made-up files; no network
   python scripts/gov_sources.py --compare     # set each series against FRED's copy (needs FRED_API_KEY); exits 1 on a
                                               # mismatch. Run once on 2026-11-30 before the switch: all ten matched on
                                               # 250 common days with no gap. Run it again only if a source changes.
@@ -28,9 +29,9 @@ MON = {m: i for i, m in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Ju
 YEARS = 6  # the market check ranks against the last 1,260 observations, about five years
 
 
-def _get(url, timeout=30, tries=3, raw=False):
+def _get(url, timeout=30, raw=False):
     last = None
-    for attempt in range(tries):
+    for attempt in range(3):
         t0 = time.time()
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
@@ -41,7 +42,7 @@ def _get(url, timeout=30, tries=3, raw=False):
         except Exception as e:  # network errors: retry with backoff
             last = type(e).__name__ + (f" {e.code}" if hasattr(e, "code") else f" {e}"[:80])
             print(f"  failed {url.split('?')[0]} after {time.time() - t0:.1f}s: {last}", flush=True)
-            if attempt + 1 < tries:
+            if attempt < 2:
                 time.sleep(5 * 2 ** attempt)
     raise RuntimeError(f"could not fetch {url.split('?')[0]}: {last}")
 
