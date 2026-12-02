@@ -54,6 +54,18 @@ def main():
         print("  ctx:", re.sub(r"\s+", " ", t[max(0, m.start() - 150):m.start() + 150]))
         if m.start() > 0 and len(t) and m.start() > 70000:
             break
+    for m in re.finditer(r"data-dfu[\w-]*=(\"[^\"]*\"|'[^']*'|[^\s>]+)", t):
+        print("  attr:", m.group(0)[:600])
+    for m in re.finditer(r"<script(?![^>]*src)[^>]*>(.*?)</script>", t, re.S):
+        if "dfu" in m.group(1) or "archive" in m.group(1).lower():
+            print("  inline:", m.group(1)[:3000])
+    base = re.search(r"data-dfu-textview-api-base=[\"']?([^\"' >]+)", t)
+    if base:
+        b = base.group(1)
+        b = b if b.startswith("http") else "https://home.treasury.gov" + ("" if b.startswith("/") else "/") + b
+        for path in ("manifest.json", "daily_treasury_yield_curve/current.json", "daily_treasury_real_yield_curve/current.json"):
+            code, final, ctype, mb = probe(b.rstrip("/") + "/" + path, AGENTS["repo"])
+            print("API", code, final, ctype, len(mb), mb[:2500])
     for js in re.findall(r"<script[^>]*src=[\"']?(/resource-center/[^\"' >]+\.js)", t):
         code, final, ctype, jb = probe("https://home.treasury.gov" + js, AGENTS["repo"])
         j = jb.decode("utf-8", "replace")
