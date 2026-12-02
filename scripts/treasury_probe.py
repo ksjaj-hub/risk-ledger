@@ -46,6 +46,14 @@ def main():
                 links |= set(re.findall(rb'href=["\']?([^"\' >]*(?:csv|xml|CSV|XML|download|_format|data-chart-center)[^"\' >]*)', body))
                 print(f"    {len(body)} bytes, {body.lower().count(b'<tr')} table rows, first row:",
                       re.sub(rb"<[^>]+>|\s+", b" ", (re.findall(rb"<tr.*?</tr>", body, re.S) or [b""])[1 if body.count(b"<tr") > 1 else 0])[:300])
+    code, final, ctype, body = probe(URLS[6], AGENTS["repo"])
+    t = body.decode("utf-8", "replace")
+    print("TextView scripts:", *sorted(set(re.findall(r"<script[^>]*src=[\"']?([^\"' >]+)", t))), sep="\n  ")
+    print("TextView urls:", *sorted(set(re.findall(r"(?:https?:)?//[A-Za-z0-9.-]+/[^\"' <>)]*|/[A-Za-z0-9_-]+/[^\"' <>)]*(?:api|json|csv|xml|data)[^\"' <>)]*", t)))[:120], sep="\n  ")
+    for m in re.finditer(r"(?i)yield|par curve|download|fetch\(|api", t):
+        print("  ctx:", re.sub(r"\s+", " ", t[max(0, m.start() - 150):m.start() + 150]))
+        if m.start() > 0 and len(t) and m.start() > 70000:
+            break
     print("links seen:", *sorted(links)[:80], sep="\n  ")
     import io, zipfile
     code, final, ctype, body = probe("https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip", AGENTS["repo"])
