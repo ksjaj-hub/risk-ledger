@@ -352,7 +352,7 @@ def fhfa_news():
             out.append({"page": p, "url": "https://www.fhfa.gov" + href, "title": t, "date": dd})
             if dd:
                 dates.append(dd)
-        if dates and min(dates) < "2023-06-01":
+        if dates and max(dates) < "2023-06-01":
             break
     body = json.dumps(out, indent=0).encode()
     save("fhfa/news-releases.json", "https://www.fhfa.gov/news/news-release?page=N", body,
@@ -415,43 +415,120 @@ def html_unescape(s):
 
 
 def treasury_letters():
-    """Treasury press releases, newest first, back to 22 November 2024: those whose title names the debt limit
-    are read and kept as text (the Secretary's letters to Congress are published there)."""
-    found, misses = [], 0
-    for p in range(0, 400):
-        url = f"https://home.treasury.gov/news/press-releases?page={p}"
-        code, raw, lm = get(url, headers=TREASURY_UA)
-        if code != 200:
-            misses += 1
-            if misses >= 4:
+    """Treasury press releases since 22 November 2024 whose title names the debt limit (the Secretary's letters to
+    Congress are published there). The press release list is built in the page from a JSON manifest; that manifest
+    and the files it names are read, and the list pages are the fallback."""
+    found = []
+    murl = "https://home.treasury.gov/news-data/press-releases/manifest.json"
+    code, raw, lm = get(murl, headers=TREASURY_UA)
+    save("events/treasury-press-manifest.json", murl, raw[:BIG] if code == 200 else raw, status=code)
+    items = []
+
+    def walk(o):
+        if isinstance(o, dict):
+            t = next((o[k] for k in o if "title" in k.lower() and isinstance(o[k], str)), None)
+            u = next((o[k] for k in o if k.lower() in ("url", "path", "link", "href") and isinstance(o[k], str)), None)
+            d = next((o[k] for k in o if "date" in k.lower() and isinstance(o[k], str)), None)
+            if t and u:
+                items.append((d or "", u, t))
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    if code == 200:
+        m = json.loads(raw)
+        walk(m)
+        parts = sorted(set(re.findall(r'"([^"]+\.json)"', raw.decode("utf-8", "replace"))))
+        for part in parts[:80]:
+            purl = urllib.parse.urljoin(murl, part)
+            c2, r2, _ = get(purl, headers=TREASURY_UA)
+            if c2 == 200:
+                try:
+                    walk(json.loads(r2))
+                except ValueError:
+                    pass
+    if not items:
+        for p in range(0, 200):
+            c3, r3, _ = get(f"https://home.treasury.gov/news/press-releases?page={p}", headers=TREASURY_UA)
+            if c3 != 200:
                 break
-            continue
-        misses = 0
-        body = text(raw)
-        times = re.findall(r"<time datetime=\"?(\d{4}-\d{2}-\d{2})", body)
-        for href, title in re.findall(r'<a [^>]*href="(/news/press-releases/[a-z]{2}\d+)"[^>]*>(.*?)</a>', body, re.S):
-            t = re.sub(r"<[^>]+>|\s+", " ", title).strip()
-            if re.search(r"debt limit|debt ceiling|extraordinary measures", t, re.I):
-                found.append(("https://home.treasury.gov" + href, t))
-        if times and min(times) < "2024-11-15":
-            break
-    save("events/treasury-press-list.json", "https://home.treasury.gov/news/press-releases?page=N",
-         json.dumps(found, indent=0).encode(), note="debt limit press releases found on the list pages")
-    for url, t in dict.fromkeys(found):
+            body = text(r3)
+            for d, href, t in re.findall(r'<time datetime="?(\d{4}-\d{2}-\d{2})[^>]*>.*?<a href="?(/news/press-releases/[a-z]{2}\d+)/?"?[^>]*>(.*?)</a>', body, re.S):
+                items.append((d, href, re.sub(r"<[^>]+>", "", t)))
+            ds = re.findall(r'<time datetime="?(\d{4}-\d{2}-\d{2})', body)
+            if ds and max(ds) < "2024-11-15":
+                break
+    for d, u, t in items:
+        if re.search(r"debt limit|debt ceiling|extraordinary measures", t, re.I) and (not d or d[:10] >= "2024-11-15"):
+            found.append((urllib.parse.urljoin("https://home.treasury.gov/", u), t, d[:10]))
+    save("events/treasury-press-list.json", murl, json.dumps(sorted(set(found)), indent=0).encode(),
+         note=f"debt limit press releases among {len(items)} listed")
+    for url, t, d in sorted(set(found)):
         code, raw, lm = get(url, headers=TREASURY_UA)
         body = re.sub(r"(?is)<(script|style|nav|header|footer)\b.*?</\1>", " ", text(raw))
         body = html_unescape(re.sub(r"<[^>]+>", " ", re.sub(r"(?i)<br\s*/?>|</(p|div|h\d)>", "\n", body)))
         body = "\n".join(re.sub(r"[ \t\xa0]+", " ", l).strip() for l in body.splitlines() if l.strip())
         i = body.find(t[:30])
-        links = sorted(set(re.findall(r'href="([^"]+\.pdf)"', text(raw))))
-        save(f"events/treasury-press-{url.rsplit('/', 1)[1]}.txt", url, raw, status=code,
+        links = sorted(set(re.findall(r'href="?([^" >]+\.pdf)', text(raw))))
+        save(f"events/treasury-press-{url.rstrip('/').rsplit('/', 1)[1]}.txt", url, raw, status=code,
              extract=body[max(i, 0):max(i, 0) + 5000] + "\nPDF links: " + " ".join(links) + "\n", note="text of the press release")
+
+
+def h15():
+    """Treasury's 10-year par (constant maturity) and 10-year real (inflation-indexed) yields as the Federal Reserve
+    republishes them in H.15, for when Treasury's own files are not served."""
+    url = "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip"
+    code, raw, lm = get(url)
+    ext = ddp_extract(raw, "H15", re.compile(r"10-year", re.I)) if code == 200 and raw[:2] == b"PK" else None
+    save("fed/h15-series.csv", url, raw, status=code, extract=ext,
+         note="Data Download Program, the whole release as one zip; only the 10-year series are kept")
+
+
+def links():
+    """Open every link that theme/test1/conditions.json uses as a condition change's document or a deciding date's
+    source, and check that it is served and, for a dated document, that the document shows that date."""
+    cond = json.loads((ROOT / "theme" / "test1" / "conditions.json").read_text())
+    want = {}
+    for cards in cond["tables"].values():
+        for c in cards:
+            for x in c.get("changes", []):
+                want.setdefault(x["doc"], set()).add(x["doc_date"])
+            for x in c.get("dates", []):
+                want.setdefault(x["doc"], set()).add(x["date"])
+    data_pages = {u for k in cond["series"].values() for u in k.get("sources", [])}
+    out = {}
+    for url in sorted(want):
+        fetch_url = url
+        m = re.match(r"https://www.govinfo.gov/app/details/(PLAW-[^/]+)$", url)
+        if m:
+            fetch_url = f"https://www.govinfo.gov/metadata/pkg/{m.group(1)}/mods.xml"
+        code, raw, lm = get(fetch_url, headers=TREASURY_UA if "treasury.gov" in url else None)
+        body = pdf_text(raw) if raw[:4] == b"%PDF" else text(raw)
+        flat = re.sub(r"\s+", " ", html_unescape(re.sub(r"<[^>]+>", " ", body)))
+        found = {}
+        for d in sorted(want[url]):
+            y, mo, dd = map(int, d.split("-"))
+            forms = [d, f"{MONTHS_EN[mo - 1]} {dd}, {y}", f"{MONTHS_EN[mo - 1]} {dd:02d}, {y}", f"{dd} {MONTHS_EN[mo - 1]} {y}",
+                     f"{MONTHS_EN[mo - 1][:3]}. {dd}, {y}", f"{MONTHS_EN[mo - 1][:3]} {dd}, {y}", f"{y}/{mo:02d}/{dd:02d}"]
+            found[d] = next((f for f in forms if f in flat), None)
+        is_data_page = any(url.startswith(u) for u in data_pages) and not re.search(r"archives/cpi_|/h8/\d{8}/|\.pdf$", url)
+        out[url] = {"opened": fetch_url, "status": code, "dates": sorted(want[url]),
+                    "date_shown": found, "data_page": is_data_page}
+        print("  link", code, url[:100], found, flush=True)
+    body = json.dumps({"checked_at_utc": NOW, "links": out}, indent=1).encode()
+    save("link-check.json", "theme/test1/conditions.json links", body,
+         note="status and whether the document shows its date; a data page for a daily or weekly series carries no date")
+
+
+MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+             "November", "December"]
 
 
 GROUPS = {"bls": bls, "treasury": treasury, "fed": fed, "h8": h8_releases, "ofr": ofr, "eia": eia, "mts": mts,
           "fhfa": fhfa, "cdc": cdc, "nbs": nbs, "events": events,
           "mts_pdfs": mts_pdfs, "fhfa_news": fhfa_news, "events2": events2, "nbs_archive": nbs_archive,
-          "treasury_letters": treasury_letters}
+          "treasury_letters": treasury_letters, "links": links, "h15": h15}
 
 
 def main(names):
