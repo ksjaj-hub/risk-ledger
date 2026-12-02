@@ -24,3 +24,5 @@ is meant to replace it, and the record of what that rule would have picked. Noth
   month main in 16 of 80 months and 2 matched the truth (12%); Table B 1 of 22 (5%). Both are below the calendar,
   document-count and random baselines, and no-main days were above 50%. Every sensitivity run failed too. The
   conditions (`test1/conditions.json`) were committed before any pick; the data are in `test1/series/`.
+  This tests formula conditions, not the conditions people write on today's cards; those are tested by the shadow
+  run from 2026-12-07. The rule and the plan are not changed and tested again on this data.

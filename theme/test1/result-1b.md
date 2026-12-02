@@ -8,6 +8,7 @@ Full output, day by day: `theme/test1/result-1b.json` (`scripts/theme_test1b_run
 2개월(12%)로 기준 60%에 크게 못 미치고, 달력·문서 수·무작위 기준선보다도 낮습니다. 표 B도
 1/22(5%)입니다. 메인 없는 날은 52%로 상한 50%를 넘었습니다. 문턱(1.0, 2.0)과
 6개월 변화로 바꿔도, 정답을 한 달 앞당겨도 모두 탈락입니다.
+이 결과는 공식으로 만든 조건에서 떨어진 것이고, 사람이 쓴 지금 카드 조건을 시험한 것은 아닙니다. 그건 12/7 그림자 운영이 시험합니다. 규칙과 계획은 고쳐서 다시 시험하지 않습니다.
 
 | Run | Months with a month main | Matched | Rate | (a) calendar | (b) documents | (c) random | 2019-21 / 2022-25 | No-main days | Top card's share of matches | All bars |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -37,6 +38,12 @@ Reported, not judged:
 - When a month main exists it is usually a different subject from the month's newspapers: in 2020-2021 the truth is
   Infectious Disease almost every month, while the rule's Main came from monetary, credit, election and fiscal cards.
 - The calendar and document-count baselines, which use no conditions, do as well or better.
+
+## What it does not test
+
+This failure is of conditions made by formula (v0 ± k·s on official monthly data), not of the conditions people write
+on today's cards. Those are tested by the shadow run from 2026-12-07. The rule and the plan are not changed and tested
+again on this data.
 
 ## Where this run departs from the method (all known before the run, none changed after it)
 
