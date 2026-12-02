@@ -54,6 +54,20 @@ def main():
         print("  ctx:", re.sub(r"\s+", " ", t[max(0, m.start() - 150):m.start() + 150]))
         if m.start() > 0 and len(t) and m.start() > 70000:
             break
+    for js in re.findall(r"<script[^>]*src=[\"']?(/resource-center/[^\"' >]+\.js)", t):
+        code, final, ctype, jb = probe("https://home.treasury.gov" + js, AGENTS["repo"])
+        j = jb.decode("utf-8", "replace")
+        print("JS", code, len(j))
+        print("JS strings:", *sorted(set(re.findall(r"[\"'`]([^\"'`]*(?:/|\.csv|\.xml|\.json|api|_format)[^\"'`]*)[\"'`]", j)))[:150], sep="\n  ")
+        for m in re.finditer(r"fetch\(|XMLHttpRequest|\.csv|\.json|_format", j):
+            print("  jsctx:", j[max(0, m.start() - 200):m.start() + 200].replace("\n", " "))
+    code, final, ctype, xb = probe("https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics/interest-rate-xml-files", AGENTS["repo"])
+    x = xb.decode("utf-8", "replace")
+    print("XML page", code, len(x))
+    for m in re.finditer(r"(?i)href=[\"']?([^\"' >]*(?:xml|csv|feed|odata|data)[^\"' >]*)", x):
+        print("  xmlpage link:", m.group(1))
+    i = x.find("<main")
+    print("  xmlpage text:", re.sub(r"<[^>]+>|\s+", " ", x[i:i + 6000])[:2500])
     print("links seen:", *sorted(links)[:80], sep="\n  ")
     import io, zipfile
     code, final, ctype, body = probe("https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip", AGENTS["repo"])
