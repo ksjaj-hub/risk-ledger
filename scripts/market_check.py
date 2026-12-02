@@ -18,15 +18,17 @@ import gov_sources  # noqa: E402
 
 def verdict(rs):
     """'shows' if any reading that answered shows; 'does_not_show' only if every reading answered and none shows;
+    a reading the rule leaves unread ('unavailable') is not a missing one;
     otherwise 'not_checked' (2026-12-01: with the breakeven missing, the oil card said 'does not show' on Brent alone)."""
     ok = [x for x in rs if "shows" in x]
     if any(x["shows"] for x in ok):
         return "shows"
-    return "does_not_show" if ok and len(ok) == len(rs) else "not_checked"
+    return "does_not_show" if ok and not any("error" in x for x in rs) else "not_checked"
 
 
 def selftest():
-    y, n, e = {"shows": True}, {"shows": False}, {"error": "could not fetch"}
+    y, n, e, u = {"shows": True}, {"shows": False}, {"error": "could not fetch"}, {"unavailable": "not read"}
+    assert verdict([n, u]) == "does_not_show" and verdict([u]) == "not_checked" and verdict([n, u, e]) == "not_checked"
     assert verdict([n, e]) == "not_checked" and verdict([y, e]) == "shows" and verdict([n, n]) == "does_not_show"
     assert verdict([e]) == "not_checked" and verdict([]) == "not_checked" and verdict([y, n]) == "shows"
     print("market_check selftest ok")
