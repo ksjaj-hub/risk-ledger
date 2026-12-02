@@ -65,5 +65,5 @@ mph:"Open risks by region",mpsum:(n,d)=>`${n} open. Record began ${d}.`,all:n=>"
 mpt:"Tap a region for its risks.",mpall:"Global",mpallh:"Risks that reach more than one region",mpbs:n=>`Global: ${n} open ${n===1?"risk reaches":"risks reach"} more than one region`,
 mpmore:n=>`See all ${n} in Risks`,
 mpn:"Counts are open cards, not a score. Few does not mean safe. Date: next event. Map: Natural Earth.",
-thh:"Risks that prices already show",thn:d=>`fixed rule, ${d}`,
+thh:"Risks that prices already show",thn:()=>"by a fixed rule",
 subw:s=>`This week: “${s}”`,subp:"One short note a week. Free."};

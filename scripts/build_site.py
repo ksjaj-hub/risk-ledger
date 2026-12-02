@@ -427,7 +427,9 @@ def split(data):
     for c, ts in A["exposure"].items():
         for tk in ts:
             _x.setdefault(tk, []).append(c)
-    files["tabs/tickers.json"] = {"asof": _tk.get("read_on"), "x": _x, "c": {k: [v["name"], v["sector"] or "", v["sic_name"], (_tk.get("french_names") or {}).get(v["ind"], v["ind"] or "")] for k, v in _tk["companies"].items()},
+    # ordinary shares only: a ticker with a longer suffix (JPM-PC, a preferred; -WT, a warrant) stays out unless a card names it
+    _plain = lambda k: bool(re.fullmatch(r"[A-Z]+(-[A-Z])?", k)) or k in _x
+    files["tabs/tickers.json"] = {"asof": _tk.get("read_on"), "x": _x, "c": {k: [v["name"], v["sector"] or "", v["sic_name"], (_tk.get("french_names") or {}).get(v["ind"], v["ind"] or "")] for k, v in _tk["companies"].items() if _plain(k)},
                                    "top": 500}
     aids.pop("glossary", None); aids.pop("history", None)
     files["ko.json"] = {c: {k: v[k] for k in KO_SUMMARY if k in v} for c, v in ko.items()}

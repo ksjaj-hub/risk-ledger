@@ -3192,12 +3192,6 @@
 "Services-Computer Programming, Data Processing, Etc.",
 "Computer Software"
 ],
-"USB-PA": [
-"US BANCORP DE",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
 "BRK-A": [
 "BERKSHIRE HATHAWAY INC",
 "financials",
@@ -3216,18 +3210,6 @@
 "Services-Business Services, NEC",
 "Business Services"
 ],
-"JPM-PC": [
-"JPMORGAN CHASE & CO",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"BML-PG": [
-"BANK OF AMERICA CORP /DE/",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
 "NVSEF": [
 "NOVARTIS AG",
 "health_care",
@@ -3240,18 +3222,6 @@
 "Crude Petroleum & Natural Gas",
 "Petroleum and Natural Gas"
 ],
-"BML-PL": [
-"BANK OF AMERICA CORP /DE/",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"BAC-PB": [
-"BANK OF AMERICA CORP /DE/",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
 "TOYOF": [
 "TOYOTA MOTOR CORP/",
 "consumer_discretionary",
@@ -3263,12 +3233,6 @@
 "technology",
 "Services-Prepackaged Software",
 "Computer Software"
-],
-"BAC-PK": [
-"BANK OF AMERICA CORP /DE/",
-"financials",
-"National Commercial Banks",
-"Banking"
 ],
 "BHPLF": [
 "BHP Group Ltd",
@@ -3288,23 +3252,11 @@
 "Savings Institution, Federally Chartered",
 "Banking"
 ],
-"WFC-PY": [
-"WELLS FARGO & COMPANY/MN",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
 "CTATF": [
 "Contemporary Amperex Technology Co., Limited/ADR",
 "",
 "",
 ""
-],
-"WFC-PL": [
-"WELLS FARGO & COMPANY/MN",
-"financials",
-"National Commercial Banks",
-"Banking"
 ],
 "NONOF": [
 "NOVO NORDISK A S",
@@ -3354,12 +3306,6 @@
 "Cigarettes",
 "Tobacco Products"
 ],
-"WFC-PC": [
-"WELLS FARGO & COMPANY/MN",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
 "DTEGF": [
 "DEUTSCHE TELEKOM AG",
 "communication",
@@ -3402,23 +3348,11 @@
 "Services-Prepackaged Software",
 "Computer Software"
 ],
-"USB-PH": [
-"US BANCORP DE",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
 "EBBNF": [
 "ENBRIDGE INC",
 "industrials",
 "Pipe Lines (No Natural Gas)",
 "Transportation"
-],
-"USB-PP": [
-"US BANCORP DE",
-"financials",
-"National Commercial Banks",
-"Banking"
 ],
 "BAESF": [
 "BAE SYSTEMS PLC /FI/",
@@ -3432,12 +3366,6 @@
 "Telephone Communications (No Radiotelephone)",
 "Communication"
 ],
-"MS-PK": [
-"MORGAN STANLEY",
-"financials",
-"Security Brokers, Dealers & Flotation Companies",
-"Trading"
-],
 "PBR-A": [
 "PETROBRAS - PETROLEO BRASILEIRO SA",
 "energy",
@@ -3449,12 +3377,6 @@
 "energy",
 "Petroleum Refining",
 "Petroleum and Natural Gas"
-],
-"MS-PE": [
-"MORGAN STANLEY",
-"financials",
-"Security Brokers, Dealers & Flotation Companies",
-"Trading"
 ],
 "RLXXF": [
 "RELX PLC",
@@ -3516,12 +3438,6 @@
 "Pharmaceutical Preparations",
 "Pharmaceutical Products"
 ],
-"SPG-PJ": [
-"SIMON PROPERTY GROUP INC.",
-"financials",
-"Real Estate Investment Trusts",
-"Trading"
-],
 "BSQKZ": [
 "Block, Inc.",
 "technology",
@@ -3533,18 +3449,6 @@
 "financials",
 "Commercial Banks, NEC",
 "Banking"
-],
-"MET-PA": [
-"METLIFE INC",
-"financials",
-"Life Insurance",
-"Insurance"
-],
-"MET-PE": [
-"METLIFE INC",
-"financials",
-"Life Insurance",
-"Insurance"
 ],
 "LLDTF": [
 "Lloyds Banking Group plc",
@@ -3563,12 +3467,6 @@
 "consumer_staples",
 "Perfumes, Cosmetics & Other Toilet Preparations",
 "Consumer Goods"
-],
-"PSA-PH": [
-"Public Storage",
-"financials",
-"Real Estate Investment Trusts",
-"Trading"
 ],
 "NOKBF": [
 "NOKIA CORP",
@@ -3599,12 +3497,6 @@
 "real_estate",
 "Opeators of  Nonresidential Buildings",
 "Real Estate"
-],
-"PSA-PU": [
-"Public Storage",
-"financials",
-"Real Estate Investment Trusts",
-"Trading"
 ],
 "HEI-A": [
 "HEICO CORP",
@@ -3648,12 +3540,6 @@
 "Surgical & Medical Instruments & Apparatus",
 "Medical Equipment"
 ],
-"ALL-PH": [
-"ALLSTATE CORP",
-"financials",
-"Fire, Marine & Casualty Insurance",
-"Insurance"
-],
 "ORXCF": [
 "ORIX CORP",
 "financials",
@@ -3677,12 +3563,6 @@
 "health_care",
 "Pharmaceutical Preparations",
 "Pharmaceutical Products"
-],
-"DLR-PK": [
-"DIGITAL REALTY TRUST, INC.",
-"financials",
-"Real Estate Investment Trusts",
-"Trading"
 ],
 "FOX": [
 "Fox Corp",
@@ -3713,12 +3593,6 @@
 "utilities",
 "Electric Services",
 "Utilities"
-],
-"STT-PG": [
-"STATE STREET CORP",
-"financials",
-"State Commercial Banks",
-"Banking"
 ],
 "RYLPF": [
 "KONINKLIJKE PHILIPS NV",
@@ -3768,12 +3642,6 @@
 "Commercial Banks, NEC",
 "Banking"
 ],
-"WRB-PE": [
-"BERKLEY W R CORP",
-"financials",
-"Fire, Marine & Casualty Insurance",
-"Insurance"
-],
 "ARCXF": [
 "ArcelorMittal",
 "materials",
@@ -3791,30 +3659,6 @@
 "utilities",
 "Electric Services",
 "Utilities"
-],
-"EP-PC": [
-"KINDER MORGAN, INC.",
-"utilities",
-"Natural Gas Transmission",
-"Utilities"
-],
-"TFC-PR": [
-"TRUIST FINANCIAL CORP",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"TFC-PI": [
-"TRUIST FINANCIAL CORP",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"TFC-PO": [
-"TRUIST FINANCIAL CORP",
-"financials",
-"National Commercial Banks",
-"Banking"
 ],
 "JNGHF": [
 "Jiangsu Hengrui Pharmaceuticals Co., Ltd./ADR",
@@ -3839,18 +3683,6 @@
 "financials",
 "Life Insurance",
 "Insurance"
-],
-"DLR-PL": [
-"DIGITAL REALTY TRUST, INC.",
-"financials",
-"Real Estate Investment Trusts",
-"Trading"
-],
-"DLR-PJ": [
-"DIGITAL REALTY TRUST, INC.",
-"financials",
-"Real Estate Investment Trusts",
-"Trading"
 ],
 "NTRSO": [
 "NORTHERN TRUST CORP",
@@ -4110,12 +3942,6 @@
 "Commercial Banks, NEC",
 "Banking"
 ],
-"SKYD-WT": [
-"Skydance Corp",
-"communication",
-"Television Broadcasting Stations",
-"Communication"
-],
 "SREA": [
 "SEMPRA",
 "utilities",
@@ -4206,37 +4032,7 @@
 "Opeators of  Nonresidential Buildings",
 "Real Estate"
 ],
-"MTB-PH": [
-"M&T BANK CORP",
-"financials",
-"State Commercial Banks",
-"Banking"
-],
-"MTB-PK": [
-"M&T BANK CORP",
-"financials",
-"State Commercial Banks",
-"Banking"
-],
-"MTB-PJ": [
-"M&T BANK CORP",
-"financials",
-"State Commercial Banks",
-"Banking"
-],
-"MTB-PL": [
-"M&T BANK CORP",
-"financials",
-"State Commercial Banks",
-"Banking"
-],
 "DUKB": [
-"Duke Energy CORP",
-"utilities",
-"Electric & Other Services Combined",
-"Utilities"
-],
-"DUK-PA": [
 "Duke Energy CORP",
 "utilities",
 "Electric & Other Services Combined",
@@ -4320,65 +4116,11 @@
 "Commercial Banks, NEC",
 "Banking"
 ],
-"FITB-PI": [
-"FIFTH THIRD BANCORP",
-"financials",
-"State Commercial Banks",
-"Banking"
-],
-"FITB-PM": [
-"FIFTH THIRD BANCORP",
-"financials",
-"State Commercial Banks",
-"Banking"
-],
-"FITB-PK": [
-"FIFTH THIRD BANCORP",
-"financials",
-"State Commercial Banks",
-"Banking"
-],
-"FITB-PA": [
-"FIFTH THIRD BANCORP",
-"financials",
-"State Commercial Banks",
-"Banking"
-],
 "BEIGF": [
 "BeOne Medicines Ltd.",
 "health_care",
 "Pharmaceutical Preparations",
 "Pharmaceutical Products"
-],
-"COF-PI": [
-"CAPITAL ONE FINANCIAL CORP",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"COF-PJ": [
-"CAPITAL ONE FINANCIAL CORP",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"COF-PK": [
-"CAPITAL ONE FINANCIAL CORP",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"COF-PL": [
-"CAPITAL ONE FINANCIAL CORP",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"COF-PN": [
-"CAPITAL ONE FINANCIAL CORP",
-"financials",
-"National Commercial Banks",
-"Banking"
 ],
 "STRF": [
 "Strategy Inc",
@@ -4398,30 +4140,6 @@
 "Finance Services",
 "Banking"
 ],
-"WRB-PF": [
-"BERKLEY W R CORP",
-"financials",
-"Fire, Marine & Casualty Insurance",
-"Insurance"
-],
-"WRB-PG": [
-"BERKLEY W R CORP",
-"financials",
-"Fire, Marine & Casualty Insurance",
-"Insurance"
-],
-"WRB-PH": [
-"BERKLEY W R CORP",
-"financials",
-"Fire, Marine & Casualty Insurance",
-"Insurance"
-],
-"HPE-PC": [
-"Hewlett Packard Enterprise Co",
-"technology",
-"Computer & office Equipment",
-"Computers"
-],
 "UMGNF": [
 "Universal Music Group N.V./ADR",
 "",
@@ -4433,30 +4151,6 @@
 "",
 "",
 ""
-],
-"F-PB": [
-"FORD MOTOR CO",
-"consumer_discretionary",
-"Motor Vehicles & Passenger Car Bodies",
-"Automobiles and Trucks"
-],
-"F-PC": [
-"FORD MOTOR CO",
-"consumer_discretionary",
-"Motor Vehicles & Passenger Car Bodies",
-"Automobiles and Trucks"
-],
-"F-PD": [
-"FORD MOTOR CO",
-"consumer_discretionary",
-"Motor Vehicles & Passenger Car Bodies",
-"Automobiles and Trucks"
-],
-"PCG-PX": [
-"PG&E Corp",
-"utilities",
-"Electric & Other Services Combined",
-"Utilities"
 ],
 "BBAAY": [
 "Alibaba Group Holding Ltd",
@@ -4475,12 +4169,6 @@
 "",
 "",
 ""
-],
-"BA-PA": [
-"BOEING CO",
-"industrials",
-"Aircraft",
-"Aircraft"
 ],
 "PFH": [
 "PRUDENTIAL FINANCIAL INC",
@@ -4548,126 +4236,6 @@
 "Fire, Marine & Casualty Insurance",
 "Insurance"
 ],
-"PSA-PT": [
-"Public Storage",
-"financials",
-"Real Estate Investment Trusts",
-"Trading"
-],
-"PSA-PM": [
-"Public Storage",
-"financials",
-"Real Estate Investment Trusts",
-"Trading"
-],
-"PSA-PN": [
-"Public Storage",
-"financials",
-"Real Estate Investment Trusts",
-"Trading"
-],
-"PSA-PO": [
-"Public Storage",
-"financials",
-"Real Estate Investment Trusts",
-"Trading"
-],
-"PSA-PP": [
-"Public Storage",
-"financials",
-"Real Estate Investment Trusts",
-"Trading"
-],
-"PSA-PQ": [
-"Public Storage",
-"financials",
-"Real Estate Investment Trusts",
-"Trading"
-],
-"PSA-PR": [
-"Public Storage",
-"financials",
-"Real Estate Investment Trusts",
-"Trading"
-],
-"PSA-PG": [
-"Public Storage",
-"financials",
-"Real Estate Investment Trusts",
-"Trading"
-],
-"PSA-PI": [
-"Public Storage",
-"financials",
-"Real Estate Investment Trusts",
-"Trading"
-],
-"PSA-PJ": [
-"Public Storage",
-"financials",
-"Real Estate Investment Trusts",
-"Trading"
-],
-"PSA-PK": [
-"Public Storage",
-"financials",
-"Real Estate Investment Trusts",
-"Trading"
-],
-"PSA-PL": [
-"Public Storage",
-"financials",
-"Real Estate Investment Trusts",
-"Trading"
-],
-"PSA-PS": [
-"Public Storage",
-"financials",
-"Real Estate Investment Trusts",
-"Trading"
-],
-"PSA-PF": [
-"Public Storage",
-"financials",
-"Real Estate Investment Trusts",
-"Trading"
-],
-"NEE-PN": [
-"NEXTERA ENERGY INC",
-"utilities",
-"Electric Services",
-"Utilities"
-],
-"NEE-PW": [
-"NEXTERA ENERGY INC",
-"utilities",
-"Electric Services",
-"Utilities"
-],
-"NEE-PT": [
-"NEXTERA ENERGY INC",
-"utilities",
-"Electric Services",
-"Utilities"
-],
-"NEE-PU": [
-"NEXTERA ENERGY INC",
-"utilities",
-"Electric Services",
-"Utilities"
-],
-"NEE-PV": [
-"NEXTERA ENERGY INC",
-"utilities",
-"Electric Services",
-"Utilities"
-],
-"NEE-PS": [
-"NEXTERA ENERGY INC",
-"utilities",
-"Electric Services",
-"Utilities"
-],
 "XELLL": [
 "XCEL ENERGY INC",
 "utilities",
@@ -4679,18 +4247,6 @@
 "financials",
 "Commercial Banks, NEC",
 "Banking"
-],
-"SCHW-PD": [
-"SCHWAB CHARLES CORP",
-"financials",
-"Security Brokers, Dealers & Flotation Companies",
-"Trading"
-],
-"SCHW-PJ": [
-"SCHWAB CHARLES CORP",
-"financials",
-"Security Brokers, Dealers & Flotation Companies",
-"Trading"
 ],
 "TMSOF": [
 "THOMSON REUTERS CORP /CAN/",
@@ -4704,62 +4260,8 @@
 "Gold and Silver Ores",
 "Precious Metals"
 ],
-"WFC-PZ": [
-"WELLS FARGO & COMPANY/MN",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
 "WFCNP": [
 "WELLS FARGO & COMPANY/MN",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"WFC-PA": [
-"WELLS FARGO & COMPANY/MN",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"WFC-PD": [
-"WELLS FARGO & COMPANY/MN",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"C-PN": [
-"CITIGROUP INC",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"C-PR": [
-"CITIGROUP INC",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"ARES-PB": [
-"Ares Management Corp",
-"financials",
-"Investment Advice",
-"Trading"
-],
-"USB-PQ": [
-"US BANCORP DE",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"USB-PR": [
-"US BANCORP DE",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"USB-PS": [
-"US BANCORP DE",
 "financials",
 "National Commercial Banks",
 "Banking"
@@ -4794,12 +4296,6 @@
 "Life Insurance",
 "Insurance"
 ],
-"MET-PF": [
-"METLIFE INC",
-"financials",
-"Life Insurance",
-"Insurance"
-],
 "SWZCF": [
 "SWISSCOM AG",
 "communication",
@@ -4824,12 +4320,6 @@
 "",
 ""
 ],
-"ORCL-PD": [
-"ORACLE CORP",
-"technology",
-"Services-Prepackaged Software",
-"Computer Software"
-],
 "MCHPP": [
 "MICROCHIP TECHNOLOGY INC",
 "technology",
@@ -4841,54 +4331,6 @@
 "financials",
 "Security Brokers, Dealers & Flotation Companies",
 "Trading"
-],
-"GS-PA": [
-"GOLDMAN SACHS GROUP INC",
-"financials",
-"Security Brokers, Dealers & Flotation Companies",
-"Trading"
-],
-"GS-PC": [
-"GOLDMAN SACHS GROUP INC",
-"financials",
-"Security Brokers, Dealers & Flotation Companies",
-"Trading"
-],
-"GS-PD": [
-"GOLDMAN SACHS GROUP INC",
-"financials",
-"Security Brokers, Dealers & Flotation Companies",
-"Trading"
-],
-"T-PA": [
-"AT&T INC.",
-"communication",
-"Telephone Communications (No Radiotelephone)",
-"Communication"
-],
-"T-PC": [
-"AT&T INC.",
-"communication",
-"Telephone Communications (No Radiotelephone)",
-"Communication"
-],
-"ALL-PI": [
-"ALLSTATE CORP",
-"financials",
-"Fire, Marine & Casualty Insurance",
-"Insurance"
-],
-"ALL-PJ": [
-"ALLSTATE CORP",
-"financials",
-"Fire, Marine & Casualty Insurance",
-"Insurance"
-],
-"ALL-PB": [
-"ALLSTATE CORP",
-"financials",
-"Fire, Marine & Casualty Insurance",
-"Insurance"
 ],
 "APOS": [
 "Apollo Global Management, Inc.",
@@ -4914,12 +4356,6 @@
 "Investment Advice",
 "Trading"
 ],
-"KKR-PD": [
-"KKR & Co. Inc.",
-"financials",
-"Investment Advice",
-"Trading"
-],
 "KKRT": [
 "KKR & Co. Inc.",
 "financials",
@@ -4932,12 +4368,6 @@
 "Services-Computer Programming, Data Processing, Etc.",
 "Computer Software"
 ],
-"BNY-PK": [
-"Bank of New York Mellon Corp",
-"financials",
-"State Commercial Banks",
-"Banking"
-],
 "VYLD": [
 "JPMORGAN CHASE & CO",
 "financials",
@@ -4945,36 +4375,6 @@
 "Banking"
 ],
 "AMJB": [
-"JPMORGAN CHASE & CO",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"JPM-PD": [
-"JPMORGAN CHASE & CO",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"JPM-PJ": [
-"JPMORGAN CHASE & CO",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"JPM-PK": [
-"JPMORGAN CHASE & CO",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"JPM-PL": [
-"JPMORGAN CHASE & CO",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"JPM-PM": [
 "JPMORGAN CHASE & CO",
 "financials",
 "National Commercial Banks",
@@ -5009,54 +4409,6 @@
 "",
 "",
 ""
-],
-"OXY-WT": [
-"OCCIDENTAL PETROLEUM CORP /DE/",
-"energy",
-"Crude Petroleum & Natural Gas",
-"Petroleum and Natural Gas"
-],
-"MS-PF": [
-"MORGAN STANLEY",
-"financials",
-"Security Brokers, Dealers & Flotation Companies",
-"Trading"
-],
-"MS-PI": [
-"MORGAN STANLEY",
-"financials",
-"Security Brokers, Dealers & Flotation Companies",
-"Trading"
-],
-"MS-PQ": [
-"MORGAN STANLEY",
-"financials",
-"Security Brokers, Dealers & Flotation Companies",
-"Trading"
-],
-"MS-PA": [
-"MORGAN STANLEY",
-"financials",
-"Security Brokers, Dealers & Flotation Companies",
-"Trading"
-],
-"MS-PL": [
-"MORGAN STANLEY",
-"financials",
-"Security Brokers, Dealers & Flotation Companies",
-"Trading"
-],
-"MS-PO": [
-"MORGAN STANLEY",
-"financials",
-"Security Brokers, Dealers & Flotation Companies",
-"Trading"
-],
-"MS-PP": [
-"MORGAN STANLEY",
-"financials",
-"Security Brokers, Dealers & Flotation Companies",
-"Trading"
 ],
 "BPPFF": [
 "BP PLC",
@@ -5100,48 +4452,6 @@
 "State Commercial Banks",
 "Banking"
 ],
-"CELG-RI": [
-"BRISTOL MYERS SQUIBB CO",
-"health_care",
-"Pharmaceutical Preparations",
-"Pharmaceutical Products"
-],
-"BAC-PM": [
-"BANK OF AMERICA CORP /DE/",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"BAC-PN": [
-"BANK OF AMERICA CORP /DE/",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"BAC-PO": [
-"BANK OF AMERICA CORP /DE/",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"BAC-PP": [
-"BANK OF AMERICA CORP /DE/",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"BAC-PQ": [
-"BANK OF AMERICA CORP /DE/",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"BAC-PS": [
-"BANK OF AMERICA CORP /DE/",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
 "TMUSZ": [
 "T-Mobile US, Inc.",
 "communication",
@@ -5160,37 +4470,7 @@
 "Radiotelephone Communications",
 "Communication"
 ],
-"BAC-PL": [
-"BANK OF AMERICA CORP /DE/",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"MER-PK": [
-"BANK OF AMERICA CORP /DE/",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
 "BACRP": [
-"BANK OF AMERICA CORP /DE/",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"BAC-PE": [
-"BANK OF AMERICA CORP /DE/",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"BML-PH": [
-"BANK OF AMERICA CORP /DE/",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"BML-PJ": [
 "BANK OF AMERICA CORP /DE/",
 "financials",
 "National Commercial Banks",
@@ -5220,23 +4500,11 @@
 "",
 ""
 ],
-"ET-PI": [
-"Energy Transfer LP",
-"utilities",
-"Natural Gas Transmission",
-"Utilities"
-],
 "DLMAF": [
 "Dollarama Inc./ADR",
 "",
 "",
 ""
-],
-"HIG-PG": [
-"HARTFORD INSURANCE GROUP, INC.",
-"financials",
-"Fire, Marine & Casualty Insurance",
-"Insurance"
 ],
 "GDERF": [
 "Galderma Group AG/ADR",

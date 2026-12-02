@@ -413,12 +413,14 @@ function rTk(){const t=T[lang],box=document.getElementById("tkr"),inp=document.g
   if(!TK){box.append($("p",null,t.tkld));const q=tkSel;loadTk().then(()=>{if(q===tkSel)rTk()},()=>{if(q===tkSel)box.replaceChildren($("p",null,t.ldf))});return}
   const q=tkSel,lq=q.toLowerCase(),A=D.aids,live=D.events.filter(e=>e.status!=="resolved"),nm=k=>TK.c[k][0].replace(/\s*\/[A-Z]{2,4}\/?\s*$/,"");
   const all=()=>{const a=$("a","morebtn",t.tkall(live.length));a.href="#risks";return a};
-  let key=TK.k[nrm(q)];
+  let key=TK.k[nrm(q)],extra=[];
   if(!key){
     // not a ticker: companies whose name has the words, and open risks whose title or short name has them (either language), side by side
-    const hits=lq.length>1?Object.keys(TK.c).filter(k=>TK.c[k][0].toLowerCase().includes(lq)):[];hits.sort((a,b)=>TK.c[b][0].toLowerCase().startsWith(lq)-TK.c[a][0].toLowerCase().startsWith(lq));
-    const txt=e=>[e.title,((D.ko||{})[e.id]||{}).title,...Object.values((A.short||{})[e.id]||{})].join(" ").toLowerCase(),has=/^[a-z0-9 .&-]+$/.test(lq)?(r=>x=>r.test(x))(new RegExp("(^|[^a-z0-9])"+lq.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"))):x=>x.includes(lq),cs=lq.length>1?live.filter(e=>has(txt(e))):[];
-    if(hits.length===1&&!cs.length)key=hits[0];
+    const esc=lq.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),has=/^[a-z0-9 .&-]+$/.test(lq)?(r=>x=>r.test(x))(new RegExp("(^|[^a-z0-9])"+esc+(lq.length<4?"($|[^a-z0-9])":""))):x=>x.includes(lq);
+    // one line per company: the first ticker the SEC lists for a name stands for its other share classes and notes
+    const seen=new Set(),hits=lq.length>1?Object.keys(TK.c).filter(k=>has(TK.c[k][0].toLowerCase())&&!seen.has(TK.c[k][0])&&seen.add(TK.c[k][0])):[];hits.sort((a,b)=>TK.c[b][0].toLowerCase().startsWith(lq)-TK.c[a][0].toLowerCase().startsWith(lq));
+    const txt=e=>[e.title,((D.ko||{})[e.id]||{}).title,...Object.values((A.short||{})[e.id]||{})].join(" ").toLowerCase(),cs=lq.length>1?live.filter(e=>has(txt(e))):[];
+    if(hits.length===1){key=hits[0];extra=cs}
     else{if(!hits.length&&!cs.length){box.append($("h2",null,t.tkno(q)),$("p",null,t.tknop(TK.top||500)),all());return}
       if(cs.length){box.append($("h2",null,t.tkcards(q,cs.length)));cs.slice(0,TKMAX).forEach(e=>box.append(hrow(e)));if(cs.length>TKMAX)box.append(all())}
       if(hits.length){const g=$("div","tkp");hits.slice(0,6).forEach(k=>{const b=$("button",null,k+" · "+nm(k));b.type="button";b.addEventListener("click",()=>{inp.value=k;tkGo(k)});g.append(b)});box.append($(cs.length?"h3":"h2",cs.length?"lbl":null,t.tkpick(q)),g)}
@@ -435,7 +437,8 @@ function rTk(){const t=T[lang],box=document.getElementById("tkr"),inp=document.g
     d.append($("summary",null,t.tks(sn,via.length)),w);box.append(d)}
   else if(co)box.append($("p",null,co[2]?t.tksn(co[2]):t.tkfund));
   if(n)box.append($("p",null,FS.settled?t.tksub:t.tksub0(FS.next_deadline?fmt(FS.next_deadline):"")));else box.append($("p",null,t.tkz));
-  if(n){const c=$("a","tkcta",t.tkcta);c.href="alerts.html";box.append(c)}else box.append(all())}
+  if(n){const c=$("a","tkcta",t.tkcta);c.href="alerts.html";box.append(c)}else box.append(all());
+  extra=extra.filter(e=>!dir.includes(e));if(extra.length){box.append($("h3","lbl",t.tkcards(q,extra.length)));extra.slice(0,TKMAX).forEach(e=>box.append(hrow(e)))}}
 document.getElementById("tkf").addEventListener("submit",e=>{e.preventDefault();const i=document.getElementById("tkq");tkGo(i.value);i.blur()});
 function head(){const t=T[lang];document.getElementById("vh").textContent=t.nav[tab];document.title=tab==="home"?"AFMX: "+t.h1.replace(/\.$/,""):t.nav[tab]+" · AFMX"}
 function mine(){let v="";try{v=localStorage.getItem("sectors")||""}catch(e){v=window._sc||""}return v?v.split(","):[]}
@@ -654,8 +657,8 @@ r.append(b);if(link)return [r];
   const top=(feat.length?feat:live).slice(0,3);
   // home: which open risks show in prices now (market/README.md decides, not AFMX's opinion); the rest is background
   const MK=(A.market||{}).cards||{},shown=live.filter(e=>(MK[e.id]||{}).verdict==="shows"),thb=document.getElementById("theme"),TH=A.theme||{},SH=A.short||{},shn=e=>(SH[e.id]||{})[lang]||(SH[e.id]||{}).en||title(e);thb.replaceChildren();
-  {document.getElementById("thh").hidden=!shown.length;shown.forEach(e=>{const a=$("a","thr"),x=MK[e.id].top;a.href="#ev-"+e.id;a.append($("b",null,shn(e)));if(x)a.append($("span",null,(x[lang]||x.en)+": "+(x.steps!=null?t.stepn(x.steps):(t.mku[x.unit]?t.mku[x.unit](x.value):String(x.value)))+(x.rule==="high_in_5y"?", "+t.mkr2(x.percentile_5y):x.rule==="above_zero"?", "+t.mkz:"")));thb.append(a)});
-    document.getElementById("thn").textContent=shown.length?t.thn(fmtS(A.market.as_of)):""}
+  {document.getElementById("thh").hidden=!shown.length;shown.forEach(e=>{const a=$("a","thr"),x=MK[e.id].top;a.href="#ev-"+e.id;a.append($("b",null,shn(e)));if(x)a.append($("span",null,(x[lang]||x.en)+": "+(x.steps!=null?t.stepn(x.steps):(t.mku[x.unit]?t.mku[x.unit](x.value):String(x.value)))+(x.rule==="high_in_5y"?", "+t.mkr2(x.percentile_5y):x.rule==="above_zero"?", "+t.mkz:"")+(x.as_of?" ("+fmtS(x.as_of)+")":"")));thb.append(a)});
+    document.getElementById("thn").textContent=shown.length?t.thn():""}
   sorted.forEach(e=>ev.append(...mk(e,1,false)));mineHits.forEach(e=>mc.append(...mk(e,0,true)));
   if(window._io)window._io.disconnect();if("IntersectionObserver" in window){window._io=new IntersectionObserver(es=>es.forEach(x=>{const dd=x.target.nextElementSibling;if(dd)dd.classList.toggle("past",!x.isIntersecting&&x.boundingClientRect.bottom<60)}),{rootMargin:"-45px 0px 0px 0px"});ev.querySelectorAll("button.row").forEach(x=>window._io.observe(x))}
   document.getElementById("alllink").textContent=t.all(live.length);
