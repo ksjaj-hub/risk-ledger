@@ -1,0 +1,11 @@
+{
+ "test": "theme/preregistration1.json test_1_past_reconstruction",
+ "recorded": "2026-12-01",
+ "outcome": "not measurable; not run",
+ "why": "The preregistered truth is the largest EMV category tracker each month. In 2019-05 to 2025-12 that is 'Macroeconomic News and Outlook' in 65 of 80 months and 'Infectious Disease' in the other 15, read from theme/test1/sources/emv/EMV_Data.xlsx (policyuncertainty.com, CC BY 4.0). 'Macroeconomic News and Outlook' is a parent category that counts almost every article, so the result would be decided by whether a card is mapped to it, not by the rule. Found before any card condition was written and before any pick was computed.",
+ "next": "Test 1b, theme/preregistration2.json, chosen by the owner on 2026-12-01. The rule is not changed. Test 1 is not re-run.",
+ "counts": {
+  "Macroeconomic News and Outlook": 65,
+  "Infectious Disease": 15
+ }
+}

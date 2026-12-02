@@ -1,0 +1,102 @@
+{
+ "written": "2026-12-01, after test 1 was found not measurable, before any card condition was written and before scripts/theme_rule.py computed any past pick.",
+ "status": "Fixed. Not edited after the first run; scripts/guard.sh fails any change or removal. A failed test is recorded as failed; neither the rule nor this file is adjusted and re-tested.",
+ "asked_for": "The owner chose on 2026-12-01 to record test 1 as not measurable and to fix a narrower truth in a new file (decision card in the main theme thread).",
+ "summary_ko": "시험 1b. 규칙(A 단계 규칙, scripts/theme_rule.py)과 통과 기준은 시험 1과 같고 정답만 바꿈: EMV 분야 가운데 다른 분야를 품는 묶음 분야 9개를 뺀 가장 좁은 분야의 그달 1위(동점은 모두 정답). 과거 카드 31장(연준 보고서 설문 상위 3개, 셋째 동점은 모두)과 카드별 분야 연결은 이 파일에 고정. 한 카드가 맞힌 달의 40%를 넘으면 통과 아님. 정답 분포를 본 뒤 정했다는 약점을 아래에 적음.",
+ "rule": "Exactly as theme/preregistration1.json rule, with one difference for past cards only: criteria_change lines are written by the reconstruction, so by is 'test1b-reconstruction' and the code accepts that value only in the test run.",
+ "period": "2019-05-01 to 2025-12-31, as test 1.",
+ "cards": {
+  "file": "theme/test1/fsr_cards.json",
+  "built_by": "scripts/theme_test1b.py --cards (the reports' top risks are written in that script; its selftest checks the file matches)",
+  "how": "As preregistration1 test_1 cards_chosen_mechanically: the top three risks of each report's market outreach box, 14 reports. The box is named 'Survey of Salient Risks to Financial Stability' from May 2022; it is treated as the same box. Where third place is tied, every tied risk is a card (November 2022, October 2023, November 2025), giving 31 cards. The 2019-2021 charts print no values, so a tie there cannot be seen; the bars' order is used. Same risk: same label, or the later report's figure gives the earlier survey's share for it under a new wording (two cases, in the file)."
+ },
+ "truth": {
+  "source": "theme/test1/sources/emv/EMV_Data.xlsx, policyuncertainty.com, Baker, Bloom, Davis and Kost (2019), CC BY 4.0, read 2026-12-01 by .github/workflows/theme_test1.yml.",
+  "definition": "For each month, the category tracker with the largest value, leaving out every tracker that is at least as large as another tracker on the same subject in every month of the file (1985 onward), because that other tracker is part of it. Left out, with the tracker inside each: Overall (Macroeconomic News and Outlook), Policy-Related (Government Spending, Deficits, and Debt), Macroeconomic News and Outlook (the Macro – trackers), Fiscal Policy (Government Spending, Deficits, and Debt), Regulation (Financial Regulation), Commodity Markets (Petroleum Markets), Healthcare Matters (Healthcare Policy), Intellectual Property Matters (Intellectual Property Policy), Litigation Matters (Lawsuit and Tort Reform, Supreme Court Decisions), Macro – Labor Markets (Labor Disputes and Labor Regulations), Macro – Real Estate Markets (Housing and Land Management), Petroleum Markets (Energy and Environmental Regulation); twelve in all. scripts/theme_test1b.py --selftest checks each pair over every month. When two or more trackers tie for the largest value, each of them is the truth for that month (2023-05: Infectious Disease and Macro – Interest Rates, both 9.18).",
+  "seen_before_writing": "Yes. Under the first draft of this file (five trackers left out, 28 cards) the winners were Infectious Disease 25 months, Commodity Markets 23, Macro – Inflation 17 and others, and 40 of 80 months had an open card mapped to the winner. The verifier found on 2026-12-01 that Commodity Markets contains Petroleum Markets in every month, that 2023-05 was a tie, and then that three more trackers met the same condition; the definition above follows. Under it (scripts/theme_test1b.py --truth): Infectious Disease 28 months, Macro – Inflation 23, Taxes 10, Macro – Broad Quantity Indicators 6, Macro – Interest Rates 6, Monetary Policy 3, Trade Policy 3, National Security Policy 2 (a tie counts for both); 47 of 80 months have an open card mapped to a winner. 'Persistent inflation; monetary tightening' alone accounts for 21 of those 47. All of this was seen before the mapping was fixed in this file.",
+  "left_out": [
+   "Overall",
+   "Policy-Related",
+   "Macroeconomic News and Outlook",
+   "Fiscal Policy",
+   "Regulation",
+   "Commodity Markets",
+   "Healthcare Matters",
+   "Intellectual Property Matters",
+   "Litigation Matters",
+   "Macro – Labor Markets",
+   "Macro – Real Estate Markets",
+   "Petroleum Markets"
+  ],
+  "pairs_judged": {
+   "left_out": "The twelve above: the first tracker is at least as large as the one inside it in every month of the file.",
+   "kept_same_subject_not_every_month": [
+    "Macro – Trade / Trade Policy (Trade Policy is larger in 381 of 503 months, not all)",
+    "Macro – Interest Rates / Monetary Policy (274 and 231 of 503)",
+    "Competition Matters / Competition Policy (440 of 503)",
+    "Labor Disputes / Labor Regulations (408 of 503)",
+    "Taxes / Government Spending, Deficits, and Debt (499 of 503)"
+   ],
+   "kept_other_subject": [
+    "Macro – Broad Quantity Indicators is at least as large as Macro – Business Investment and Sentiment in every month, but sentiment surveys are not a quantity measure, so both stay. Judged by the writer; a reader may disagree."
+   ],
+   "checked_by": "scripts/theme_test1b.py --selftest"
+  }
+ },
+ "card_to_category": {
+  "rule": "The narrowest category whose subject is the first subject named in the card's label (for 'Persistent inflation; monetary tightening', inflation). Tensions or war between states: National Security Policy. A label that names no single subject of one category maps to none and counts as a miss whenever it is the month main. When the tracker for that subject is left out of the truth because it contains a narrower one, the narrower one is used (real estate: Housing and Land Management; energy prices: Energy and Environmental Regulation).",
+  "map": {
+   "Trade frictions": "Trade Policy",
+   "Fed policy risks": "Monetary Policy",
+   "China sharp slowdown": "Macro – Broad Quantity Indicators",
+   "Global monetary policy efficacy": "Monetary Policy",
+   "Market liquidity": "Macro – Other Financial Indicators",
+   "COVID-19": "Infectious Disease",
+   "Efficacy of global policy response": null,
+   "Corporate debt/credit cycle turn": "Macro – Other Financial Indicators",
+   "U.S. political uncertainty": "Elections and Political Governance",
+   "Corporate & SME stress/defaults": "Macro – Other Financial Indicators",
+   "Insufficient fiscal stimulus": "Government Spending, Deficits, and Debt",
+   "Vaccine-resistant variants": "Infectious Disease",
+   "Sharp rise in real interest rates": "Macro – Interest Rates",
+   "Inflation surge": "Macro – Inflation",
+   "Persistent inflation; monetary tightening": "Macro – Inflation",
+   "China regulatory/property risks": "Other Regulation",
+   "Russian invasion of Ukraine": "National Security Policy",
+   "Risk asset valuations/correction": "Macro – Other Financial Indicators",
+   "Market liquidity strains and volatility": "Macro – Other Financial Indicators",
+   "Banking-sector stress": "Financial Crises",
+   "U.S.-China tensions": "National Security Policy",
+   "Commercial and residential real estate": "Housing and Land Management",
+   "Policy uncertainty": null,
+   "Fiscal debt sustainability": "Government Spending, Deficits, and Debt",
+   "Middle East tensions": "National Security Policy",
+   "Risks to global trade": "Trade Policy",
+   "Geopolitical risks": "National Security Policy",
+   "Higher long-term rates": "Macro – Interest Rates",
+   "Higher energy prices": "Energy and Environmental Regulation",
+   "Persistent inflation": "Macro – Inflation"
+  }
+ },
+ "card_contents": "As preregistration1 test_1 card_contents: resolution and worsening conditions and their deciding dates only from official documents dated on or before the card's opening date; condition changes only from official documents dated inside the week, with links, written before any pick is computed. Every link is opened by a workflow and its date checked before the run.",
+ "month_main": "As test 1.",
+ "baselines": "As test 1: (a) calendar only, (b) official document count only, (c) random, computed exactly.",
+ "pass_all_of": [
+  "The month main matches the month's truth in at least 60% of months that have a month main.",
+  "That rate is at least 10 percentage points above each of baselines (a), (b) and (c), on the same months.",
+  "At least 55% in 2019-05 to 2021-12 and at least 55% in 2022-01 to 2025-12.",
+  "Days with no main theme are between 10% and 50% of all days.",
+  "No single card is the month main in more than 40% of the months that match."
+ ],
+ "reported_apart": "As test 1: months whose month main is a card outside the US are counted in their own row.",
+ "home_page": "Only after test 1b and test 2 (preregistration1) both pass, and by the owner's decision.",
+ "known_weaknesses": [
+  "The truth definition was chosen after the category winners were seen, and the card mapping after the reachable months were seen. That knowledge can lean the mapping; the mapping rule is the guard, and the table is fixed here before any condition or pick.",
+  "Only 47 of 80 months can be matched by any card; the rest are mostly Taxes, 2020-11 to 2021-04 Infectious Disease and months whose winner no Fed survey card names. The pass bar is applied to months with a month main, so a rule that leaves those months without a Main is not penalised for them, only by the 50% bar on days with no main.",
+  "One card, 'Persistent inflation; monetary tightening', can match 21 of the 47 reachable months; the 40% bar and the line without it are there so that one long card cannot carry the result.",
+  "Past conditions and changes are written today, with hindsight on outcomes, even when each comes from a document of its own date.",
+  "Labels such as 'Policy uncertainty' and 'Efficacy of global policy response' map to no category and can only miss.",
+  "EMV is monthly and from US newspapers; weekly accuracy and cards outside the US are not judged by it."
+ ],
+ "reported_not_judged": "The match rate with the months of the card that matched most removed, set beside the full rate."
+}
