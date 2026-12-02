@@ -1,0 +1,57 @@
+name: odds pages
+# Redraws docs/odds.html and docs/questions.html once a day, so "Computed for", the days a cycle
+# has run and the card-days of record are today's numbers, and a forecast settled by hand in
+# events/*.json reaches the page without anyone running the scripts (forecasts/README.md).
+# Nothing here changes a forecast: forecast_score.py only reads them, and guard.sh runs before the push.
+# forecast_score.py exits non-zero when a deadline has passed with no outcome filled in. The pages are
+# still redrawn and committed, then the run fails, and a failed scheduled run emails the owner.
+on:
+  schedule:
+    - cron: "37 0 * * *"    # 09:37 in Korea, every day
+    - cron: "37 2 * * *"    # backup: GitHub skips or delays scheduled runs when busy
+  workflow_dispatch:
+  pull_request:             # on a pull request: compute and print, write nothing
+    paths: [scripts/forecast_score.py, scripts/forecast_math.py, scripts/questions.py, .github/workflows/odds.yml]
+permissions:
+  contents: write
+concurrency: odds
+jobs:
+  odds:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/forecast_math.py --selftest && python scripts/questions.py --selftest
+      - name: Score and redraw
+        id: score
+        run: |
+          status=0
+          python scripts/forecast_score.py || status=$?
+          python scripts/forecast_math.py
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          git status --short
+      - name: Rebuild the public page data
+        if: github.event_name != 'pull_request'
+        run: python scripts/build_site.py
+      - name: Commit
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "risk-ledger-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add forecasts/math.json forecasts/scorecard.json questions/scorecard.json docs
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -m "odds: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase origin "${{ github.ref_name }}"
+          bash scripts/guard.sh FETCH_HEAD   # the workflow token's push does not start guard.yml, so check here
+          git push origin "HEAD:${{ github.ref_name }}"
+      - name: A deadline has passed with no outcome
+        if: steps.score.outputs.status != '0'
+        run: |
+          echo "forecast_score.py reported a problem (see the 'Score and redraw' step)."
+          echo "A card forecast past its deadline: fill in its outcome in events/<card>.json, then rerun."
+          echo "A short question past its release: the 'settle questions' run fills it; check that run's log."
+          exit 1
