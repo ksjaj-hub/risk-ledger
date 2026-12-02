@@ -1,0 +1,37 @@
+name: ticker sectors
+on:
+  schedule:
+    # the 7th of every month, 05:41 UTC
+    - cron: "41 5 7 * *"
+  workflow_dispatch:
+  push:
+    # first run, before this workflow is on main: the branch that adds it
+    branches: ["claude/project-thread-akpjp7"]
+    paths: ["scripts/ticker_sectors.py", ".github/workflows/tickers.yml"]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read SEC industry codes and French's industry ranges
+        run: python scripts/ticker_sectors.py && python scripts/ticker_sectors.py --check
+      - name: Rebuild the public page data
+        run: python scripts/build_site.py
+      - name: Commit
+        run: |
+          git config user.name "risk-ledger-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add aids/tickers.json docs
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -m "ticker sectors: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git fetch origin main
+          bash scripts/guard.sh origin/main   # the workflow token's push does not start guard.yml, so check here
+          git push
