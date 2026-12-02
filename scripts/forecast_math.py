@@ -353,13 +353,18 @@ def build(asof):
             scoring["calibration"] = murphy(done)
     live = [c for c in cards.values() if c["status"] == "open" and c.get("forecasts") and not c["forecasts"][-1].get("outcome")]
     scoring["if_exactly_right"] = expectation([(c["forecasts"][-1]["p_resolved"], c["forecasts"][-1]["p_worsened"]) for c in live])
-    nxt = min(live, key=lambda c: c["forecasts"][-1]["deadline"], default=None)
-    scoring["next_deadline"] = nxt and {"card": nxt["id"], "title": nxt["title"], "title_ko": titles_ko.get(nxt["id"], nxt["title"]), "deadline": nxt["forecasts"][-1]["deadline"],
-                                        "p_resolved": nxt["forecasts"][-1]["p_resolved"], "p_worsened": nxt["forecasts"][-1]["p_worsened"],
-                                        "what_if": what_if(nxt["forecasts"][-1]["p_resolved"], nxt["forecasts"][-1]["p_worsened"])}
-    if nxt:
-        scoring["next_deadline"]["overdue_days"] = overdue_days(nxt["forecasts"][-1]["deadline"], asof)
-        scoring["next_deadline"]["overdue_cards"] = sum(overdue_days(c["forecasts"][-1]["deadline"], asof) > 0 for c in live)
+    # A forecast past its deadline with no outcome comes first, whether or not its card is still open:
+    # the same rows that make forecast_score.py fail (outcome missing, deadline before today).
+    late = sorted({(r["deadline"], r["card"]) for r in sc["rows"] if r["outcome"] is None and overdue_days(r["deadline"], asof) > 0 and r["card"] in cards})
+    if late:
+        dl, cid = late[0]
+        nxt, f = cards[cid], [f for f in cards[cid]["forecasts"] if f["deadline"] == dl][-1]
+    else:
+        nxt = min(live, key=lambda c: c["forecasts"][-1]["deadline"], default=None)
+        f = nxt and nxt["forecasts"][-1]
+    scoring["next_deadline"] = nxt and {"card": nxt["id"], "title": nxt["title"], "title_ko": titles_ko.get(nxt["id"], nxt["title"]), "deadline": f["deadline"],
+                                        "p_resolved": f["p_resolved"], "p_worsened": f["p_worsened"], "what_if": what_if(f["p_resolved"], f["p_worsened"]),
+                                        "overdue_days": overdue_days(f["deadline"], asof), "overdue_cards": len({c for _, c in late})}
     m = {"note": "Arithmetic on the card forecasts. Part A scores them; part B reads past events as a second opinion. Thin evidence: see the limits on docs/odds.html.",
          "as_of": asof.isoformat(), "cards_open": sum(c["status"] == "open" for c in cards.values()),
          "scoring": scoring, "history": history(cards, asof), "own_cards": own_cards(cards, asof), "titles_ko": titles_ko}
