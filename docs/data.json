@@ -35,17 +35,13 @@
 "latest": {
 "schema": 1,
 "market": "US",
-"recorded_at_utc": "2026-12-02T11:53:52Z",
+"recorded_at_utc": "2026-12-02T17:52:20Z",
 "rule_version": "v4",
 "rule_sha256": "02cd8acb9402434157b0307f477b6da9b15f50fdf094f9ed200cb2233f0e4581",
 "state": "Watch",
-"score": 48,
+"score": 44,
 "indicated_state": "Calm",
 "recent_indicated_states": [
-{
-"date": "2026-11-23",
-"indicated": "Watch"
-},
 {
 "date": "2026-11-24",
 "indicated": "Watch"
@@ -61,27 +57,31 @@
 {
 "date": "2026-11-27",
 "indicated": "Calm"
+},
+{
+"date": "2026-11-30",
+"indicated": "Calm"
 }
 ],
 "components": {
 "financial_stress": {
-"observation_date": "2026-11-27",
+"observation_date": "2026-11-30",
 "level": 0,
 "label": "Low",
-"value": 48,
-"index_value": -1.426,
+"value": 44,
+"index_value": -1.659,
 "ranked_against": {
 "from": "2000-01-03",
-"observations": 6812
+"observations": 6813
 }
 }
 },
 "previous_record": {
-"path": "records/us/2026/2026-12-01T1113Z.json",
-"sha256": "076b7a5230381cd9b468b9a97d4030021b7dbffe419b3e46b3d525bc5dfb6a65"
+"path": "records/us/2026/2026-12-02.json",
+"sha256": "3e17919da7e830dbbbef1e76e3ef9431f77c5ab396dda9f6a4232f17e4b180a0"
 },
 "note": "Risk state only. Not a forecast and not investment advice.",
-"_path": "records/us/2026/2026-12-02.json"
+"_path": "records/us/2026/2026-12-02T1752Z.json"
 },
 "history": [
 {
@@ -124,6 +124,12 @@
 "date": "2026-12-02",
 "state": "Watch",
 "score": 48,
+"rule": "v4"
+},
+{
+"date": "2026-12-02",
+"state": "Watch",
+"score": 44,
 "rule": "v4"
 }
 ],
