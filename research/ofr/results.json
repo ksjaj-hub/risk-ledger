@@ -1,11 +1,11 @@
 {
- "generated_at_utc": "2026-12-01T10:51Z",
+ "generated_at_utc": "2026-12-01T23:48Z",
  "warning": "Hindsight on today's OFR vintage. Not part of the ledger. Not a forecast. Plan: preregistration.json.",
  "fixture": false,
  "ofr_file": {
-  "rows": 6811,
+  "rows": 6812,
   "first": "2000-01-03",
-  "last": "2026-11-26"
+  "last": "2026-11-27"
  },
  "judged_sample": {
   "from": "2007-01-03",

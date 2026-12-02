@@ -98,18 +98,27 @@ def page(crit, rows, stats):
     b.append(two("4. The cards against the criteria", "4. 지금 카드를 기준에 맞춰 본 결과", "h2"))
     b.append(two(f'Checked on {crit["audit"]["checked_on"]}, using only what is on each card. "Partly" means the card stands on confirmed facts, but one of its conditions or its timing falls short.',
                  f'{crit["audit"]["checked_on"]}에 카드에 적힌 내용만으로 점검했습니다. "일부"는 카드가 확인된 사실 위에 서 있지만 조건 하나나 작성 시점이 기준에 못 미친다는 뜻입니다.'))
+    b.append(two("Each line opens to say what falls short and what would fix it.", "줄을 누르면 못 미치는 점과 고칠 방법이 열립니다.", cls="su"))
     for r in sorted(rows, key=lambda r: (-ORDER[r["verdict"]], r["id"])):
         w = WORD[r["verdict"]]
         short = [k[1:] for k in sorted(r["results"]) if r["results"][k] != "met"]
-        b.append(f'<div class="card" id="{e(r["id"])}"><h3><a href="./#ev-{e(r["id"])}"><span lang="en">{e(r["title"])}</span><span lang="ko">{e(title_ko(r))}</span></a></h3>')
+        name = f'<span lang="en">{e(r["title"])}</span><span lang="ko">{e(title_ko(r))}</span>'
         if short:
-            b.append(two(f'{w[0]}. Short on criterion {", ".join(short)}.', f'{w[1]}. {", ".join(short)}번 기준에 못 미칩니다.', cls="big2 v-" + r["verdict"]))
+            line = two(f'{w[0]}. Short on criterion {", ".join(short)}.', f'{w[1]}. {", ".join(short)}번 기준에 못 미칩니다.', "span", "big2 v-" + r["verdict"])
         else:
-            b.append(two(f"{w[0]} all six.", "여섯 가지 모두 충족.", cls="big2"))
-        for key, en, kr in (("gap", "What falls short: ", "못 미치는 점: "), ("fix", "What would fix it: ", "고치려면: "), ("kept", "Why it is still shown: ", "그래도 보여 드리는 이유: "), ("not_measurable", "Note: ", "참고: ")):
-            if r.get(key):
-                b.append(two(en + r[key]["en"], kr + r[key]["ko"], cls="q" if key != "gap" else ""))
-        b.append("</div>")
+            line = two(f"{w[0]} all six.", "여섯 가지 모두 충족.", "span", "big2")
+        more = [two(en + r[key]["en"], kr + r[key]["ko"], cls="q" if key != "gap" else "")
+                for key, en, kr in (("gap", "What falls short: ", "못 미치는 점: "), ("fix", "What would fix it: ", "고치려면: "), ("kept", "Why it is still shown: ", "그래도 보여 드리는 이유: "), ("not_measurable", "Note: ", "참고: "))
+                if r.get(key)]
+        link = f'<a href="./#ev-{e(r["id"])}">{two("Open the card", "카드 보기", "span")}</a>'
+        if not more:  # nothing to unfold: one line, the title links to the card
+            b.append(f'<div class="card row" id="{e(r["id"])}"><a class="t" href="./#ev-{e(r["id"])}">{name}</a> {line}</div>')
+            continue
+        # a card below the criteria stays open: the page owes that reason up front
+        op = " open" if r["verdict"] == "not_met" else ""
+        b.append(f'<details class="card" id="{e(r["id"])}"{op}><summary><span class="t">{name}</span> {line}</summary>')
+        b.extend(more)
+        b.append(f'<p class="su">{link}</p></details>')
     b.append(two("5. What this does not settle", "5. 이 기준으로도 풀리지 않는 것", "h2"))
     lim = list(crit["limits"])
     tk = stats["most_shared_ticker"]
@@ -119,7 +128,10 @@ def page(crit, rows, stats):
     b.append(two("6. Looked at and left out", "6. 살펴보고 넣지 않은 사건", "h2"))
     items = crit["left_out"]["items"]
     if items:
-        b.append("<ul>" + "".join(two(f'{i["date"]}: {i["event"]["en"]} (failed {i["failed"]})', f'{i["date"]}: {i["event"]["ko"]} ({i["failed"][1:]}번 기준 미달)', "li") for i in items) + "</ul>")
+        last = max(i["date"] for i in items)
+        b.append('<details class="left"><summary>' + two(f'{len(items)} events looked at and left out, latest {last}: show the list',
+                                                       f'살펴보고 넣지 않은 사건 {len(items)}건, 마지막 {last}: 목록 보기', "span") + "</summary>")
+        b.append("<ul>" + "".join(two(f'{i["date"]}: {i["event"]["en"]} (failed {i["failed"]})', f'{i["date"]}: {i["event"]["ko"]} ({i["failed"][1:]}번 기준 미달)', "li") for i in items) + "</ul></details>")
     else:
         b.append(two("Nothing listed yet. The list starts on 2026-11-27; each weekday check adds the events it looked at and left out, with the criterion they failed.",
                      "아직 없습니다. 목록은 2026년 11월 27일부터 남깁니다. 평일 점검 때마다 살펴보고 넣지 않은 사건을, 못 미친 기준과 함께 한 줄씩 더합니다."))
@@ -128,7 +140,19 @@ def page(crit, rows, stats):
     out = out.replace("<title>AFMX: the arithmetic behind the odds</title>", "<title>AFMX: why these cards</title>")
     out = out.replace('content="How the odds on AFMX event cards are scored, and what past events of the same kind say."', 'content="What gets a risk onto an AFMX card, what closes one, and which current cards fall short."')
     assert "why these cards" in out and "fall short" in out, "page shell changed; update the replacements"
-    return out.replace("</style>", ".v-partly{color:#e3b341}.v-not_met{color:#ff8a7a}.card h3 a{color:var(--fg)}\n</style>")
+    css = (".v-partly{color:#e3b341}.v-not_met{color:#ff8a7a}"
+           ".card .t{display:block;font-weight:600;color:var(--fg)}.card.row{padding:10px 0}.card.row a.t{text-decoration:none}"
+           "details.card summary{cursor:pointer;padding:10px 0 10px 22px;position:relative;list-style:none;min-height:44px}"
+           "details.card summary::-webkit-details-marker{display:none}"
+           "details.card summary::before{content:'\\203A';position:absolute;left:4px;top:9px;color:var(--muted);transition:transform .15s}"
+           "details.card[open] summary::before{transform:rotate(90deg)}"
+           "details.card summary:focus-visible{outline:2px solid var(--link);outline-offset:2px}"
+           "details.card>p{padding-left:22px}"
+           "details.left summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--link);text-decoration:underline;text-underline-offset:3px}")
+    # a link to selection.html#<card id> (the cards on the main page use one) opens that line
+    js = ('<script>{const op=()=>{let h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}const d=h&&document.getElementById(h);'
+          'if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView()}};op();addEventListener("hashchange",op)}</script>\n</body>')
+    return out.replace("</style>", css + "\n</style>").replace("</body>", js, 1)
 
 
 if __name__ == "__main__":
