@@ -1,0 +1,376 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1aa6c261e">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to establish minimum security standards for Internet of Things devices owned or controlled by the Federal Government, and for other purposes.;Internet of Things Cybersecurity Improvement Act of 2020&quot; or the &quot;IoT Cybersecurity Improvement Act of 2020;Public Law 116-207;</searchTitle>
+         <waisDatabaseName>116_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2020-12-22</dateIngested>
+         <associatedBills>H.R. 1668, 116th Congress
+					</associatedBills>
+         <associatedBills>H.R. 1668, 116th Congress
+					</associatedBills>
+         <associatedBills>S. 734, 116th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to establish minimum security standards for Internet of Things devices owned or controlled by the Federal Government, and for other purposes.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Internet of Things Cybersecurity Improvement Act of 2020&quot; or the &quot;IoT Cybersecurity Improvement Act of 2020</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 116-207</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-04</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>7 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-207</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ207</identifier>
+    <identifier type="local">P0b002ee1aa6c261e</identifier>
+    <identifier type="ILS system id">001134918</identifier>
+    <identifier type="former package identifier">f:publ207_116</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2020-12-22</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ207</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ207</accessId>
+         <congress>116</congress>
+         <number>207</number>
+         <bill congress="116" context="side note" number="1668" priority="primary" type="HR"></bill>
+         <bill congress="116" context="legislative history" number="1668" priority="primary" type="HR"></bill>
+         <bill congress="116" context="legislative history" number="734" priority="secondary" type="S"></bill>
+         <shortTitle>Internet of Things Cybersecurity Improvement Act of 2020&quot; or the &quot;IoT Cybersecurity Improvement Act of 2020</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 1668 (S. 734):&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;HOUSE REPORTS: No. 116-501, Pt. 1 (Comm. on Oversight and Reform).&amp;lt;br/&amp;gt;SENATE REPORTS: No. 116-112 (Comm. on Homeland Security and Governmental &amp;lt;br/&amp;gt;Affairs) accompanying S. 734.&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 166 (2020):&amp;lt;br/&amp;gt;            Sept. 14, considered and passed House.&amp;lt;br/&amp;gt;            Nov. 17, considered and passed Senate.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="hsgo00" chamber="H" congress="116" type="S">
+                                
+              <name type="authority-standard">Committee on Oversight and Reform</name>
+                                
+              <name type="authority-short">Oversight and Reform</name>
+                            
+        </congCommittee>
+         <congCommittee authorityId="ssga00" chamber="S" congress="116" type="S">
+                                
+              <name type="authority-standard">Committee on Homeland Security and Governmental Affairs</name>
+                                
+              <name type="authority-short">Homeland Security and Governmental Affairs</name>
+                            
+        </congCommittee>
+         <congReport congress="116" detail="Pt. 1" number="501" type="H"></congReport>
+         <congReport congress="116" number="112" type="S"></congReport>
+         <USCode title="6">
+                                
+              <section detail="(17)" number="1501"></section>
+                                
+              <section detail="(m)" number="659"></section>
+                            
+        </USCode>
+         <USCode title="15">
+                                
+              <section number="278g-3"></section>
+                            
+        </USCode>
+         <USCode title="40">
+                                
+              <section detail="(b)(1)(C)" number="11319"></section>
+                            
+        </USCode>
+         <USCode title="41">
+                                
+              <section number="1905"></section>
+                            
+        </USCode>
+         <USCode title="44">
+                                
+              <section number="3502"></section>
+                                
+              <section detail="(b)(6)" number="3552"></section>
+                                
+              <section detail="(b)" number="3553"></section>
+                                
+              <chapter number="35"></chapter>
+                            
+        </USCode>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="1001"></pages>
+                                
+              <pages pages="1002"></pages>
+                                
+              <pages pages="1003"></pages>
+                                
+              <pages pages="1004"></pages>
+                                
+              <pages pages="1005"></pages>
+                                
+              <pages pages="1006"></pages>
+                                
+              <pages pages="1007"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-04</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>7 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-207</classification>
+    <identifier type="local">P0b002ee1aa6c261e</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ207</identifier>
+    <identifier type="former package identifier">f:publ207_116</identifier>
+    <identifier type="preferred citation">Public Law 116-207</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-116publ207</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ207/html/PLAW-116publ207.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ207/pdf/PLAW-116publ207.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ207/uslm/PLAW-116publ207.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2020-12-22</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ207</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ207</accessId>
+         <congress>116</congress>
+         <number>207</number>
+         <bill congress="116" context="side note" number="1668" priority="primary" type="HR"></bill>
+         <bill congress="116" context="legislative history" number="1668" priority="primary" type="HR"></bill>
+         <bill congress="116" context="legislative history" number="734" priority="secondary" type="S"></bill>
+         <shortTitle>Internet of Things Cybersecurity Improvement Act of 2020&quot; or the &quot;IoT Cybersecurity Improvement Act of 2020</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 1668 (S. 734):&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;HOUSE REPORTS: No. 116-501, Pt. 1 (Comm. on Oversight and Reform).&amp;lt;br/&amp;gt;SENATE REPORTS: No. 116-112 (Comm. on Homeland Security and Governmental &amp;lt;br/&amp;gt;Affairs) accompanying S. 734.&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 166 (2020):&amp;lt;br/&amp;gt;            Sept. 14, considered and passed House.&amp;lt;br/&amp;gt;            Nov. 17, considered and passed Senate.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="hsgo00" chamber="H" congress="116" type="S">
+                                
+              <name type="authority-standard">Committee on Oversight and Reform</name>
+                                
+              <name type="authority-short">Oversight and Reform</name>
+                            
+        </congCommittee>
+         <congCommittee authorityId="ssga00" chamber="S" congress="116" type="S">
+                                
+              <name type="authority-standard">Committee on Homeland Security and Governmental Affairs</name>
+                                
+              <name type="authority-short">Homeland Security and Governmental Affairs</name>
+                            
+        </congCommittee>
+         <congReport congress="116" detail="Pt. 1" number="501" type="H"></congReport>
+         <congReport congress="116" number="112" type="S"></congReport>
+         <USCode title="6">
+                                
+              <section detail="(17)" number="1501"></section>
+                                
+              <section detail="(m)" number="659"></section>
+                            
+        </USCode>
+         <USCode title="15">
+                                
+              <section number="278g-3"></section>
+                            
+        </USCode>
+         <USCode title="40">
+                                
+              <section detail="(b)(1)(C)" number="11319"></section>
+                            
+        </USCode>
+         <USCode title="41">
+                                
+              <section number="1905"></section>
+                            
+        </USCode>
+         <USCode title="44">
+                                
+              <section number="3502"></section>
+                                
+              <section detail="(b)(6)" number="3552"></section>
+                                
+              <section detail="(b)" number="3553"></section>
+                                
+              <chapter number="35"></chapter>
+                            
+        </USCode>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="1001"></pages>
+                                
+              <pages pages="1002"></pages>
+                                
+              <pages pages="1003"></pages>
+                                
+              <pages pages="1004"></pages>
+                                
+              <pages pages="1005"></pages>
+                                
+              <pages pages="1006"></pages>
+                                
+              <pages pages="1007"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 1668 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 1668</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 1668 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 1668</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 734 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 734</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 6 Section 1501(17)</partNumber>
+              <partNumber>Title 6 Section 659(m)</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">6 U.S.C. 1501(17)</identifier>
+         <identifier type="USC citation">6 U.S.C. 659(m)</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 15 Section 278g-3</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">15 U.S.C. 278g-3</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 40 Section 11319(b)(1)(C)</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">40 U.S.C. 11319(b)(1)(C)</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 41 Section 1905</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">41 U.S.C. 1905</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 44 Section 3502</partNumber>
+              <partNumber>Title 44 Section 3552(b)(6)</partNumber>
+              <partNumber>Title 44 Section 3553(b)</partNumber>
+              <partNumber>Title 44 Chapter 35</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">44 U.S.C. 3502</identifier>
+         <identifier type="USC citation">44 U.S.C. 3552(b)(6)</identifier>
+         <identifier type="USC citation">44 U.S.C. 3553(b)</identifier>
+         <identifier type="USC citation">44 U.S.C. Chapter 35</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 134 Page 1001</partNumber>
+              <partNumber>Volume 134 Page 1002</partNumber>
+              <partNumber>Volume 134 Page 1003</partNumber>
+              <partNumber>Volume 134 Page 1004</partNumber>
+              <partNumber>Volume 134 Page 1005</partNumber>
+              <partNumber>Volume 134 Page 1006</partNumber>
+              <partNumber>Volume 134 Page 1007</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">134 Stat. 1001</identifier>
+         <identifier type="Statute citation">134 Stat. 1002</identifier>
+         <identifier type="Statute citation">134 Stat. 1003</identifier>
+         <identifier type="Statute citation">134 Stat. 1004</identifier>
+         <identifier type="Statute citation">134 Stat. 1005</identifier>
+         <identifier type="Statute citation">134 Stat. 1006</identifier>
+         <identifier type="Statute citation">134 Stat. 1007</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Report 501 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="congressional report citation">H. Rept. 116-501</identifier>
+         <part>
+              <text>Pt. 1</text>
+        </part>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Report 112 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="congressional report citation">S. Rept. 116-112</identifier>
+    </relatedItem>
+</mods>

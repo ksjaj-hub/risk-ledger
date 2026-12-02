@@ -1,0 +1,211 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1d5adc0c3">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to amend the Apex Project, Nevada Land Transfer and Authorization Act of 1989 to include the City of North Las Vegas and the Apex Industrial Park Owners Association, and for other purposes.;Apex Area Technical Corrections Act;Public Law 119-24;</searchTitle>
+         <waisDatabaseName>119_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2025-07-30</dateIngested>
+         <associatedBills>H.R. 618, 119th Congress
+					</associatedBills>
+         <associatedBills>H.R. 618, 119th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to amend the Apex Project, Nevada Land Transfer and Authorization Act of 1989 to include the City of North Las Vegas and the Apex Industrial Park Owners Association, and for other purposes.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Apex Area Technical Corrections Act</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 119-24</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-07-15</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>2 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:119-24</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ24</identifier>
+    <identifier type="local">P0b002ee1d5adc0c3</identifier>
+    <identifier type="ILS system id">001456225</identifier>
+    <identifier type="former package identifier">f:publ024_119</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2025-07-30</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2025-07-30</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ24</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ24</accessId>
+         <congress>119</congress>
+         <number>24</number>
+         <bill congress="119" context="side note" number="618" priority="primary" type="HR"></bill>
+         <bill congress="119" context="legislative history" number="618" priority="primary" type="HR"></bill>
+         <shortTitle>Apex Area Technical Corrections Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 618:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;HOUSE REPORTS: No. 119-86 (Comm. on Natural Resources).&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            May 13, considered and passed House.&amp;lt;br/&amp;gt;            June 18, considered and passed Senate.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="hsii00" chamber="H" congress="119" type="S">
+                                
+              <name type="authority-standard">Committee on Natural Resources</name>
+                                
+              <name type="authority-short">Natural Resources</name>
+                            
+        </congCommittee>
+         <congReport congress="119" number="86" type="H"></congReport>
+         <statuteAtLarge volume="103">
+                                
+              <pages pages="168"></pages>
+                            
+        </statuteAtLarge>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="406"></pages>
+                                
+              <pages pages="407"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-07-15</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>2 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:119-24</classification>
+    <identifier type="local">P0b002ee1d5adc0c3</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ24</identifier>
+    <identifier type="former package identifier">f:publ024_119</identifier>
+    <identifier type="preferred citation">Public Law 119-24</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-119publ24</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ24/html/PLAW-119publ24.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ24/pdf/PLAW-119publ24.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ24/uslm/PLAW-119publ24.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2025-07-30</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2025-07-30</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ24</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ24</accessId>
+         <congress>119</congress>
+         <number>24</number>
+         <bill congress="119" context="side note" number="618" priority="primary" type="HR"></bill>
+         <bill congress="119" context="legislative history" number="618" priority="primary" type="HR"></bill>
+         <shortTitle>Apex Area Technical Corrections Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 618:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;HOUSE REPORTS: No. 119-86 (Comm. on Natural Resources).&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            May 13, considered and passed House.&amp;lt;br/&amp;gt;            June 18, considered and passed Senate.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="hsii00" chamber="H" congress="119" type="S">
+                                
+              <name type="authority-standard">Committee on Natural Resources</name>
+                                
+              <name type="authority-short">Natural Resources</name>
+                            
+        </congCommittee>
+         <congReport congress="119" number="86" type="H"></congReport>
+         <statuteAtLarge volume="103">
+                                
+              <pages pages="168"></pages>
+                            
+        </statuteAtLarge>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="406"></pages>
+                                
+              <pages pages="407"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 618 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 618</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 618 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 618</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 103 Page 168</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">103 Stat. 168</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 139 Page 406</partNumber>
+              <partNumber>Volume 139 Page 407</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">139 Stat. 406</identifier>
+         <identifier type="Statute citation">139 Stat. 407</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Report 86 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="congressional report citation">H. Rept. 119-86</identifier>
+    </relatedItem>
+</mods>

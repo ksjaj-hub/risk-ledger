@@ -1,0 +1,240 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1cd27b5e0">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to amend the William M. (Mac) Thornberry National Defense Authorization Act for Fiscal Year 2021 to clarify the scope of a major Federal action under the National Environmental Policy Act of 1969 with respect to certain projects relating to the production of semiconductors, and for other purposes.;Building Chips in America Act of 2023;Public Law 118-105;</searchTitle>
+         <waisDatabaseName>118_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2024-10-21</dateIngested>
+         <associatedBills>S. 2228, 118th Congress
+					</associatedBills>
+         <associatedBills>S. 2228, 118th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to amend the William M. (Mac) Thornberry National Defense Authorization Act for Fiscal Year 2021 to clarify the scope of a major Federal action under the National Environmental Policy Act of 1969 with respect to certain projects relating to the production of semiconductors, and for other purposes.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Building Chips in America Act of 2023</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 118-105</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2024-10-02</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>4 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:118-105</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-118publ105</identifier>
+    <identifier type="local">P0b002ee1cd27b5e0</identifier>
+    <identifier type="ILS system id">001442999</identifier>
+    <identifier type="former package identifier">f:publ105_118</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2024-10-21</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-118publ105</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-118publ105</accessId>
+         <congress>118</congress>
+         <number>105</number>
+         <bill congress="118" context="side note" number="2228" priority="primary" type="S"></bill>
+         <bill congress="118" context="legislative history" number="2228" priority="primary" type="S"></bill>
+         <shortTitle>Building Chips in America Act of 2023</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 2228:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD:&amp;lt;br/&amp;gt;                                                        Vol. 169 (2023):&amp;lt;br/&amp;gt;                                    Dec. 14, considered and passed &amp;lt;br/&amp;gt;                                        Senate.&amp;lt;br/&amp;gt;                                                        Vol. 170 (2024):&amp;lt;br/&amp;gt;                                    Sept. 23, considered and passed &amp;lt;br/&amp;gt;                                        House.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="15">
+                                
+              <section detail="et seq." number="4651"></section>
+                                
+              <section number="4652"></section>
+                                
+              <section number="4659"></section>
+                            
+        </USCode>
+         <USCode title="42">
+                                
+              <section detail="et seq." number="4321"></section>
+                                
+              <section number="4336e"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="138">
+                                
+              <pages pages="1587"></pages>
+                                
+              <pages pages="1588"></pages>
+                                
+              <pages pages="1589"></pages>
+                                
+              <pages pages="1590"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2024-10-02</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>4 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:118-105</classification>
+    <identifier type="local">P0b002ee1cd27b5e0</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-118publ105</identifier>
+    <identifier type="former package identifier">f:publ105_118</identifier>
+    <identifier type="preferred citation">Public Law 118-105</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-118publ105</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-118publ105/html/PLAW-118publ105.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-118publ105/pdf/PLAW-118publ105.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-118publ105/uslm/PLAW-118publ105.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2024-10-21</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-118publ105</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-118publ105</accessId>
+         <congress>118</congress>
+         <number>105</number>
+         <bill congress="118" context="side note" number="2228" priority="primary" type="S"></bill>
+         <bill congress="118" context="legislative history" number="2228" priority="primary" type="S"></bill>
+         <shortTitle>Building Chips in America Act of 2023</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 2228:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD:&amp;lt;br/&amp;gt;                                                        Vol. 169 (2023):&amp;lt;br/&amp;gt;                                    Dec. 14, considered and passed &amp;lt;br/&amp;gt;                                        Senate.&amp;lt;br/&amp;gt;                                                        Vol. 170 (2024):&amp;lt;br/&amp;gt;                                    Sept. 23, considered and passed &amp;lt;br/&amp;gt;                                        House.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="15">
+                                
+              <section detail="et seq." number="4651"></section>
+                                
+              <section number="4652"></section>
+                                
+              <section number="4659"></section>
+                            
+        </USCode>
+         <USCode title="42">
+                                
+              <section detail="et seq." number="4321"></section>
+                                
+              <section number="4336e"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="138">
+                                
+              <pages pages="1587"></pages>
+                                
+              <pages pages="1588"></pages>
+                                
+              <pages pages="1589"></pages>
+                                
+              <pages pages="1590"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 2228 (118th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 2228</identifier>
+         <extension>
+              <congress>118</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 2228 (118th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 2228</identifier>
+         <extension>
+              <congress>118</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 15 Section 4651et seq.</partNumber>
+              <partNumber>Title 15 Section 4652</partNumber>
+              <partNumber>Title 15 Section 4659</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">15 U.S.C. 4651et seq.</identifier>
+         <identifier type="USC citation">15 U.S.C. 4652</identifier>
+         <identifier type="USC citation">15 U.S.C. 4659</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 42 Section 4321et seq.</partNumber>
+              <partNumber>Title 42 Section 4336e</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">42 U.S.C. 4321et seq.</identifier>
+         <identifier type="USC citation">42 U.S.C. 4336e</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 138 Page 1587</partNumber>
+              <partNumber>Volume 138 Page 1588</partNumber>
+              <partNumber>Volume 138 Page 1589</partNumber>
+              <partNumber>Volume 138 Page 1590</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">138 Stat. 1587</identifier>
+         <identifier type="Statute citation">138 Stat. 1588</identifier>
+         <identifier type="Statute citation">138 Stat. 1589</identifier>
+         <identifier type="Statute citation">138 Stat. 1590</identifier>
+    </relatedItem>
+</mods>

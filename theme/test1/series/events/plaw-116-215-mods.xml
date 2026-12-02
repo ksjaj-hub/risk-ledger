@@ -1,0 +1,401 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1aaa13861">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act making further continuing appropriations for fiscal year 2021, and for other purposes.;Further Continuing Appropriations Act, 2021, and Other Extensions Act;Public Law 116-215;</searchTitle>
+         <waisDatabaseName>116_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2020-12-31</dateIngested>
+         <associatedBills>H.R. 8900, 116th Congress
+					</associatedBills>
+         <associatedBills>H.R. 8900, 116th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act making further continuing appropriations for fiscal year 2021, and for other purposes.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Further Continuing Appropriations Act, 2021, and Other Extensions Act</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 116-215</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-11</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>7 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-215</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ215</identifier>
+    <identifier type="local">P0b002ee1aaa13861</identifier>
+    <identifier type="ILS system id">001134906</identifier>
+    <identifier type="former package identifier">f:publ215_116</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2020-12-31</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ215</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ215</accessId>
+         <congress>116</congress>
+         <number>215</number>
+         <bill congress="116" context="side note" number="8900" priority="primary" type="HR"></bill>
+         <bill congress="116" context="legislative history" number="8900" priority="primary" type="HR"></bill>
+         <bill congress="115" context="content" number="71" priority="reference" type="HCONRES"></bill>
+         <shortTitle>Further Continuing Appropriations Act, 2021, and Other Extensions Act</shortTitle>
+         <isAppropriation>true</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 8900:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 166 (2020):&amp;lt;br/&amp;gt;            Dec. 9, considered and passed House.&amp;lt;br/&amp;gt;            Dec. 11, considered and passed Senate.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="18">
+                                
+              <section detail="(h)" number="3014"></section>
+                            
+        </USCode>
+         <USCode title="21">
+                                
+              <section detail="(b)(5)" number="360ff"></section>
+                            
+        </USCode>
+         <USCode title="42">
+                                
+              <section number="1315"></section>
+                                
+              <section detail="(d)(2)" number="1395aaa"></section>
+                                
+              <section detail="note" number="1395b-3"></section>
+                                
+              <section number="1395w"></section>
+                                
+              <section detail="(a)(10)(A)(ii)(VI)" number="1396a"></section>
+                                
+              <section detail="(a)(10)(C)" number="1396a"></section>
+                                
+              <section detail="(a)(17)" number="1396a"></section>
+                                
+              <section detail="(f)" number="1396a"></section>
+                                
+              <section detail="(r)(2)" number="1396a"></section>
+                                
+              <section detail="note" number="1396a"></section>
+                                
+              <section number="1396n"></section>
+                                
+              <section number="1396r-5"></section>
+                                
+              <section detail="note" number="1396r-5"></section>
+                                
+              <section number="1396r"></section>
+                                
+              <section number="1396w"></section>
+                                
+              <section detail="(b)(1)(F)" number="254b-2"></section>
+                                
+              <section detail="(b)(2)(H)" number="254b-2"></section>
+                                
+              <section detail="(c)(2)(D)" number="254c-3"></section>
+                                
+              <section number="254c"></section>
+                                
+              <section detail="(g)(1)" number="256h"></section>
+                                
+              <section detail="(b)(8)(G)" number="395y"></section>
+                                
+              <section number="710"></section>
+                                
+              <section number="713"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="1041"></pages>
+                                
+              <pages pages="1042"></pages>
+                                
+              <pages pages="1043"></pages>
+                                
+              <pages pages="1044"></pages>
+                                
+              <pages pages="1045"></pages>
+                                
+              <pages pages="1046"></pages>
+                                
+              <pages pages="1047"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-11</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>7 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-215</classification>
+    <identifier type="local">P0b002ee1aaa13861</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ215</identifier>
+    <identifier type="former package identifier">f:publ215_116</identifier>
+    <identifier type="preferred citation">Public Law 116-215</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-116publ215</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ215/html/PLAW-116publ215.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ215/pdf/PLAW-116publ215.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ215/uslm/PLAW-116publ215.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2020-12-31</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ215</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ215</accessId>
+         <congress>116</congress>
+         <number>215</number>
+         <bill congress="116" context="side note" number="8900" priority="primary" type="HR"></bill>
+         <bill congress="116" context="legislative history" number="8900" priority="primary" type="HR"></bill>
+         <bill congress="115" context="content" number="71" priority="reference" type="HCONRES"></bill>
+         <shortTitle>Further Continuing Appropriations Act, 2021, and Other Extensions Act</shortTitle>
+         <isAppropriation>true</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 8900:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 166 (2020):&amp;lt;br/&amp;gt;            Dec. 9, considered and passed House.&amp;lt;br/&amp;gt;            Dec. 11, considered and passed Senate.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="18">
+                                
+              <section detail="(h)" number="3014"></section>
+                            
+        </USCode>
+         <USCode title="21">
+                                
+              <section detail="(b)(5)" number="360ff"></section>
+                            
+        </USCode>
+         <USCode title="42">
+                                
+              <section number="1315"></section>
+                                
+              <section detail="(d)(2)" number="1395aaa"></section>
+                                
+              <section detail="note" number="1395b-3"></section>
+                                
+              <section number="1395w"></section>
+                                
+              <section detail="(a)(10)(A)(ii)(VI)" number="1396a"></section>
+                                
+              <section detail="(a)(10)(C)" number="1396a"></section>
+                                
+              <section detail="(a)(17)" number="1396a"></section>
+                                
+              <section detail="(f)" number="1396a"></section>
+                                
+              <section detail="(r)(2)" number="1396a"></section>
+                                
+              <section detail="note" number="1396a"></section>
+                                
+              <section number="1396n"></section>
+                                
+              <section number="1396r-5"></section>
+                                
+              <section detail="note" number="1396r-5"></section>
+                                
+              <section number="1396r"></section>
+                                
+              <section number="1396w"></section>
+                                
+              <section detail="(b)(1)(F)" number="254b-2"></section>
+                                
+              <section detail="(b)(2)(H)" number="254b-2"></section>
+                                
+              <section detail="(c)(2)(D)" number="254c-3"></section>
+                                
+              <section number="254c"></section>
+                                
+              <section detail="(g)(1)" number="256h"></section>
+                                
+              <section detail="(b)(8)(G)" number="395y"></section>
+                                
+              <section number="710"></section>
+                                
+              <section number="713"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="1041"></pages>
+                                
+              <pages pages="1042"></pages>
+                                
+              <pages pages="1043"></pages>
+                                
+              <pages pages="1044"></pages>
+                                
+              <pages pages="1045"></pages>
+                                
+              <pages pages="1046"></pages>
+                                
+              <pages pages="1047"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 8900 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 8900</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 8900 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 8900</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Concurrent Resolution 71 (115th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H. Con. Res. 71</identifier>
+         <extension>
+              <congress>115</congress>
+              <context>content</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 18 Section 3014(h)</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">18 U.S.C. 3014(h)</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 21 Section 360ff(b)(5)</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">21 U.S.C. 360ff(b)(5)</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 42 Section 1315</partNumber>
+              <partNumber>Title 42 Section 1395aaa(d)(2)</partNumber>
+              <partNumber>Title 42 Section 1395b-3note</partNumber>
+              <partNumber>Title 42 Section 1395w</partNumber>
+              <partNumber>Title 42 Section 1396a(a)(10)(A)(ii)(VI)</partNumber>
+              <partNumber>Title 42 Section 1396a(a)(10)(C)</partNumber>
+              <partNumber>Title 42 Section 1396a(a)(17)</partNumber>
+              <partNumber>Title 42 Section 1396a(f)</partNumber>
+              <partNumber>Title 42 Section 1396a(r)(2)</partNumber>
+              <partNumber>Title 42 Section 1396anote</partNumber>
+              <partNumber>Title 42 Section 1396n</partNumber>
+              <partNumber>Title 42 Section 1396r-5</partNumber>
+              <partNumber>Title 42 Section 1396r-5note</partNumber>
+              <partNumber>Title 42 Section 1396r</partNumber>
+              <partNumber>Title 42 Section 1396w</partNumber>
+              <partNumber>Title 42 Section 254b-2(b)(1)(F)</partNumber>
+              <partNumber>Title 42 Section 254b-2(b)(2)(H)</partNumber>
+              <partNumber>Title 42 Section 254c-3(c)(2)(D)</partNumber>
+              <partNumber>Title 42 Section 254c</partNumber>
+              <partNumber>Title 42 Section 256h(g)(1)</partNumber>
+              <partNumber>Title 42 Section 395y(b)(8)(G)</partNumber>
+              <partNumber>Title 42 Section 710</partNumber>
+              <partNumber>Title 42 Section 713</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">42 U.S.C. 1315</identifier>
+         <identifier type="USC citation">42 U.S.C. 1395aaa(d)(2)</identifier>
+         <identifier type="USC citation">42 U.S.C. 1395b-3note</identifier>
+         <identifier type="USC citation">42 U.S.C. 1395w</identifier>
+         <identifier type="USC citation">42 U.S.C. 1396a(a)(10)(A)(ii)(VI)</identifier>
+         <identifier type="USC citation">42 U.S.C. 1396a(a)(10)(C)</identifier>
+         <identifier type="USC citation">42 U.S.C. 1396a(a)(17)</identifier>
+         <identifier type="USC citation">42 U.S.C. 1396a(f)</identifier>
+         <identifier type="USC citation">42 U.S.C. 1396a(r)(2)</identifier>
+         <identifier type="USC citation">42 U.S.C. 1396anote</identifier>
+         <identifier type="USC citation">42 U.S.C. 1396n</identifier>
+         <identifier type="USC citation">42 U.S.C. 1396r-5</identifier>
+         <identifier type="USC citation">42 U.S.C. 1396r-5note</identifier>
+         <identifier type="USC citation">42 U.S.C. 1396r</identifier>
+         <identifier type="USC citation">42 U.S.C. 1396w</identifier>
+         <identifier type="USC citation">42 U.S.C. 254b-2(b)(1)(F)</identifier>
+         <identifier type="USC citation">42 U.S.C. 254b-2(b)(2)(H)</identifier>
+         <identifier type="USC citation">42 U.S.C. 254c-3(c)(2)(D)</identifier>
+         <identifier type="USC citation">42 U.S.C. 254c</identifier>
+         <identifier type="USC citation">42 U.S.C. 256h(g)(1)</identifier>
+         <identifier type="USC citation">42 U.S.C. 395y(b)(8)(G)</identifier>
+         <identifier type="USC citation">42 U.S.C. 710</identifier>
+         <identifier type="USC citation">42 U.S.C. 713</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 134 Page 1041</partNumber>
+              <partNumber>Volume 134 Page 1042</partNumber>
+              <partNumber>Volume 134 Page 1043</partNumber>
+              <partNumber>Volume 134 Page 1044</partNumber>
+              <partNumber>Volume 134 Page 1045</partNumber>
+              <partNumber>Volume 134 Page 1046</partNumber>
+              <partNumber>Volume 134 Page 1047</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">134 Stat. 1041</identifier>
+         <identifier type="Statute citation">134 Stat. 1042</identifier>
+         <identifier type="Statute citation">134 Stat. 1043</identifier>
+         <identifier type="Statute citation">134 Stat. 1044</identifier>
+         <identifier type="Statute citation">134 Stat. 1045</identifier>
+         <identifier type="Statute citation">134 Stat. 1046</identifier>
+         <identifier type="Statute citation">134 Stat. 1047</identifier>
+    </relatedItem>
+</mods>

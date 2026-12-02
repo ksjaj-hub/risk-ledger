@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Append-only guard: published records, alerts, rule versions, residual and theme preregistrations, theme days, shadow/ciss.csv,
-# theme test 1 sources, past cards, result and conditions method,
+# theme test 1 sources, past cards, result and conditions method, test 1b data, conditions, link check and result,
 # forecasts and questions may be added but never changed or removed since BASE.
 #   bash scripts/guard.sh BASE
 # Run by guard.yml on pushes and pull requests, and by every workflow that commits, just before
@@ -9,7 +9,7 @@ set -euo pipefail
 base="${1:-}"
 cd "$(dirname "$0")/.."
 if [ -z "$base" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then echo "no base commit; skipping"; exit 0; fi
-changed=$(git diff --name-only --diff-filter=MDRT "$base" HEAD -- records alerts 'rules/v*' 'residual/preregistration*.json' 'theme/preregistration*.json' theme/test1/sources theme/test1/fsr_cards.json theme/test1/result.json theme/test1/conditions-method.md | grep -v '\.ots$' || true)
+changed=$(git diff --name-only --diff-filter=MDRT "$base" HEAD -- records alerts 'rules/v*' 'residual/preregistration*.json' 'theme/preregistration*.json' theme/test1/sources theme/test1/fsr_cards.json theme/test1/result.json theme/test1/conditions-method.md theme/test1/series theme/test1/conditions.json theme/test1/link-check.json theme/test1/result-1b.json theme/test1/result-1b.md | grep -v '\.ots$' || true)
 if [ -n "$changed" ]; then echo "Changed or removed:"; echo "$changed"; exit 1; fi
 python scripts/forecast_math.py --guard "$base"
 python scripts/questions.py --guard "$base"

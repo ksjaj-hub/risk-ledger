@@ -1,0 +1,565 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1ceedbf3e">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to promote remediation of abandoned hardrock mines, and for other purposes.;Good Samaritan Remediation of Abandoned Hardrock Mines Act of 2024;Public Law 118-155;</searchTitle>
+         <waisDatabaseName>118_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2024-12-30</dateIngested>
+         <associatedBills>S. 2781, 118th Congress
+					</associatedBills>
+         <associatedBills>S. 2781, 118th Congress
+					</associatedBills>
+         <associatedBills>H.R. 7779, 118th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to promote remediation of abandoned hardrock mines, and for other purposes.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Good Samaritan Remediation of Abandoned Hardrock Mines Act of 2024</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 118-155</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2024-12-17</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>25 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:118-155</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-118publ155</identifier>
+    <identifier type="local">P0b002ee1ceedbf3e</identifier>
+    <identifier type="ILS system id">000524864</identifier>
+    <identifier type="former package identifier">f:publ155_118</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2024-12-30</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-118publ155</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-118publ155</accessId>
+         <congress>118</congress>
+         <number>155</number>
+         <bill congress="118" context="side note" number="2781" priority="primary" type="S"></bill>
+         <bill congress="118" context="legislative history" number="2781" priority="primary" type="S"></bill>
+         <bill congress="118" context="legislative history" number="7779" priority="secondary" type="HR"></bill>
+         <shortTitle>Good Samaritan Remediation of Abandoned Hardrock Mines Act of 2024</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 2781 (H.R. 7779):&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;HOUSE REPORTS: No. 118-823, Pt. 1 (Comm. on Transportation and &amp;lt;br/&amp;gt;Infrastructure) accompanying H.R. 7779.&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 170 (2024):&amp;lt;br/&amp;gt;            July 31, considered and passed Senate.&amp;lt;br/&amp;gt;            Dec. 10, considered and passed House.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="hspw00" chamber="H" congress="118" type="S">
+                                
+              <name type="authority-standard">Committee on Transportation and Infrastructure</name>
+                                
+              <name type="authority-short">Transportation and Infrastructure</name>
+                            
+        </congCommittee>
+         <congReport congress="118" detail="Pt. 1" number="823" type="H"></congReport>
+         <USCode title="18">
+                                
+              <section number="1151"></section>
+                            
+        </USCode>
+         <USCode title="30">
+                                
+              <section detail="et seq." number="22"></section>
+                            
+        </USCode>
+         <USCode title="33">
+                                
+              <section number="1251"></section>
+                                
+              <section detail="et seq." number="1251"></section>
+                                
+              <section number="1311"></section>
+                                
+              <section number="1312"></section>
+                                
+              <section number="1316"></section>
+                                
+              <section number="1317"></section>
+                                
+              <section number="1329"></section>
+                                
+              <section number="1342"></section>
+                                
+              <section number="1344"></section>
+                                
+              <section number="1362"></section>
+                                
+              <section detail="(5)" number="1362"></section>
+                                
+              <section detail="(h)" number="1377"></section>
+                            
+        </USCode>
+         <USCode title="42">
+                                
+              <section number="11004"></section>
+                                
+              <section detail="et seq." number="4321"></section>
+                                
+              <section number="4332"></section>
+                                
+              <section number="4336e"></section>
+                                
+              <section number="9601"></section>
+                                
+              <section detail="(21)" number="9601"></section>
+                                
+              <section detail="et seq." number="9601"></section>
+                                
+              <section number="9603"></section>
+                                
+              <section number="9604"></section>
+                                
+              <section detail="(k)" number="9604"></section>
+                                
+              <section detail="(a)(8)(B)" number="9605"></section>
+                                
+              <section number="9606"></section>
+                                
+              <section number="9607"></section>
+                                
+              <section number="9613"></section>
+                                
+              <section number="9621"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="138">
+                                
+              <pages pages="1692"></pages>
+                                
+              <pages pages="1693"></pages>
+                                
+              <pages pages="1694"></pages>
+                                
+              <pages pages="1695"></pages>
+                                
+              <pages pages="1696"></pages>
+                                
+              <pages pages="1697"></pages>
+                                
+              <pages pages="1698"></pages>
+                                
+              <pages pages="1699"></pages>
+                                
+              <pages pages="1700"></pages>
+                                
+              <pages pages="1701"></pages>
+                                
+              <pages pages="1702"></pages>
+                                
+              <pages pages="1703"></pages>
+                                
+              <pages pages="1704"></pages>
+                                
+              <pages pages="1705"></pages>
+                                
+              <pages pages="1706"></pages>
+                                
+              <pages pages="1707"></pages>
+                                
+              <pages pages="1708"></pages>
+                                
+              <pages pages="1709"></pages>
+                                
+              <pages pages="1710"></pages>
+                                
+              <pages pages="1711"></pages>
+                                
+              <pages pages="1712"></pages>
+                                
+              <pages pages="1713"></pages>
+                                
+              <pages pages="1714"></pages>
+                                
+              <pages pages="1715"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2024-12-17</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>25 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:118-155</classification>
+    <identifier type="local">P0b002ee1ceedbf3e</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-118publ155</identifier>
+    <identifier type="former package identifier">f:publ155_118</identifier>
+    <identifier type="preferred citation">Public Law 118-155</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-118publ155</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-118publ155/html/PLAW-118publ155.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-118publ155/pdf/PLAW-118publ155.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-118publ155/uslm/PLAW-118publ155.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2024-12-30</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-118publ155</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-118publ155</accessId>
+         <congress>118</congress>
+         <number>155</number>
+         <bill congress="118" context="side note" number="2781" priority="primary" type="S"></bill>
+         <bill congress="118" context="legislative history" number="2781" priority="primary" type="S"></bill>
+         <bill congress="118" context="legislative history" number="7779" priority="secondary" type="HR"></bill>
+         <shortTitle>Good Samaritan Remediation of Abandoned Hardrock Mines Act of 2024</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 2781 (H.R. 7779):&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;HOUSE REPORTS: No. 118-823, Pt. 1 (Comm. on Transportation and &amp;lt;br/&amp;gt;Infrastructure) accompanying H.R. 7779.&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 170 (2024):&amp;lt;br/&amp;gt;            July 31, considered and passed Senate.&amp;lt;br/&amp;gt;            Dec. 10, considered and passed House.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="hspw00" chamber="H" congress="118" type="S">
+                                
+              <name type="authority-standard">Committee on Transportation and Infrastructure</name>
+                                
+              <name type="authority-short">Transportation and Infrastructure</name>
+                            
+        </congCommittee>
+         <congReport congress="118" detail="Pt. 1" number="823" type="H"></congReport>
+         <USCode title="18">
+                                
+              <section number="1151"></section>
+                            
+        </USCode>
+         <USCode title="30">
+                                
+              <section detail="et seq." number="22"></section>
+                            
+        </USCode>
+         <USCode title="33">
+                                
+              <section number="1251"></section>
+                                
+              <section detail="et seq." number="1251"></section>
+                                
+              <section number="1311"></section>
+                                
+              <section number="1312"></section>
+                                
+              <section number="1316"></section>
+                                
+              <section number="1317"></section>
+                                
+              <section number="1329"></section>
+                                
+              <section number="1342"></section>
+                                
+              <section number="1344"></section>
+                                
+              <section number="1362"></section>
+                                
+              <section detail="(5)" number="1362"></section>
+                                
+              <section detail="(h)" number="1377"></section>
+                            
+        </USCode>
+         <USCode title="42">
+                                
+              <section number="11004"></section>
+                                
+              <section detail="et seq." number="4321"></section>
+                                
+              <section number="4332"></section>
+                                
+              <section number="4336e"></section>
+                                
+              <section number="9601"></section>
+                                
+              <section detail="(21)" number="9601"></section>
+                                
+              <section detail="et seq." number="9601"></section>
+                                
+              <section number="9603"></section>
+                                
+              <section number="9604"></section>
+                                
+              <section detail="(k)" number="9604"></section>
+                                
+              <section detail="(a)(8)(B)" number="9605"></section>
+                                
+              <section number="9606"></section>
+                                
+              <section number="9607"></section>
+                                
+              <section number="9613"></section>
+                                
+              <section number="9621"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="138">
+                                
+              <pages pages="1692"></pages>
+                                
+              <pages pages="1693"></pages>
+                                
+              <pages pages="1694"></pages>
+                                
+              <pages pages="1695"></pages>
+                                
+              <pages pages="1696"></pages>
+                                
+              <pages pages="1697"></pages>
+                                
+              <pages pages="1698"></pages>
+                                
+              <pages pages="1699"></pages>
+                                
+              <pages pages="1700"></pages>
+                                
+              <pages pages="1701"></pages>
+                                
+              <pages pages="1702"></pages>
+                                
+              <pages pages="1703"></pages>
+                                
+              <pages pages="1704"></pages>
+                                
+              <pages pages="1705"></pages>
+                                
+              <pages pages="1706"></pages>
+                                
+              <pages pages="1707"></pages>
+                                
+              <pages pages="1708"></pages>
+                                
+              <pages pages="1709"></pages>
+                                
+              <pages pages="1710"></pages>
+                                
+              <pages pages="1711"></pages>
+                                
+              <pages pages="1712"></pages>
+                                
+              <pages pages="1713"></pages>
+                                
+              <pages pages="1714"></pages>
+                                
+              <pages pages="1715"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 2781 (118th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 2781</identifier>
+         <extension>
+              <congress>118</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 2781 (118th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 2781</identifier>
+         <extension>
+              <congress>118</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 7779 (118th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 7779</identifier>
+         <extension>
+              <congress>118</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 18 Section 1151</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">18 U.S.C. 1151</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 30 Section 22et seq.</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">30 U.S.C. 22et seq.</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 33 Section 1251</partNumber>
+              <partNumber>Title 33 Section 1251et seq.</partNumber>
+              <partNumber>Title 33 Section 1311</partNumber>
+              <partNumber>Title 33 Section 1312</partNumber>
+              <partNumber>Title 33 Section 1316</partNumber>
+              <partNumber>Title 33 Section 1317</partNumber>
+              <partNumber>Title 33 Section 1329</partNumber>
+              <partNumber>Title 33 Section 1342</partNumber>
+              <partNumber>Title 33 Section 1344</partNumber>
+              <partNumber>Title 33 Section 1362</partNumber>
+              <partNumber>Title 33 Section 1362(5)</partNumber>
+              <partNumber>Title 33 Section 1377(h)</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">33 U.S.C. 1251</identifier>
+         <identifier type="USC citation">33 U.S.C. 1251et seq.</identifier>
+         <identifier type="USC citation">33 U.S.C. 1311</identifier>
+         <identifier type="USC citation">33 U.S.C. 1312</identifier>
+         <identifier type="USC citation">33 U.S.C. 1316</identifier>
+         <identifier type="USC citation">33 U.S.C. 1317</identifier>
+         <identifier type="USC citation">33 U.S.C. 1329</identifier>
+         <identifier type="USC citation">33 U.S.C. 1342</identifier>
+         <identifier type="USC citation">33 U.S.C. 1344</identifier>
+         <identifier type="USC citation">33 U.S.C. 1362</identifier>
+         <identifier type="USC citation">33 U.S.C. 1362(5)</identifier>
+         <identifier type="USC citation">33 U.S.C. 1377(h)</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 42 Section 11004</partNumber>
+              <partNumber>Title 42 Section 4321et seq.</partNumber>
+              <partNumber>Title 42 Section 4332</partNumber>
+              <partNumber>Title 42 Section 4336e</partNumber>
+              <partNumber>Title 42 Section 9601</partNumber>
+              <partNumber>Title 42 Section 9601(21)</partNumber>
+              <partNumber>Title 42 Section 9601et seq.</partNumber>
+              <partNumber>Title 42 Section 9603</partNumber>
+              <partNumber>Title 42 Section 9604</partNumber>
+              <partNumber>Title 42 Section 9604(k)</partNumber>
+              <partNumber>Title 42 Section 9605(a)(8)(B)</partNumber>
+              <partNumber>Title 42 Section 9606</partNumber>
+              <partNumber>Title 42 Section 9607</partNumber>
+              <partNumber>Title 42 Section 9613</partNumber>
+              <partNumber>Title 42 Section 9621</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">42 U.S.C. 11004</identifier>
+         <identifier type="USC citation">42 U.S.C. 4321et seq.</identifier>
+         <identifier type="USC citation">42 U.S.C. 4332</identifier>
+         <identifier type="USC citation">42 U.S.C. 4336e</identifier>
+         <identifier type="USC citation">42 U.S.C. 9601</identifier>
+         <identifier type="USC citation">42 U.S.C. 9601(21)</identifier>
+         <identifier type="USC citation">42 U.S.C. 9601et seq.</identifier>
+         <identifier type="USC citation">42 U.S.C. 9603</identifier>
+         <identifier type="USC citation">42 U.S.C. 9604</identifier>
+         <identifier type="USC citation">42 U.S.C. 9604(k)</identifier>
+         <identifier type="USC citation">42 U.S.C. 9605(a)(8)(B)</identifier>
+         <identifier type="USC citation">42 U.S.C. 9606</identifier>
+         <identifier type="USC citation">42 U.S.C. 9607</identifier>
+         <identifier type="USC citation">42 U.S.C. 9613</identifier>
+         <identifier type="USC citation">42 U.S.C. 9621</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 138 Page 1692</partNumber>
+              <partNumber>Volume 138 Page 1693</partNumber>
+              <partNumber>Volume 138 Page 1694</partNumber>
+              <partNumber>Volume 138 Page 1695</partNumber>
+              <partNumber>Volume 138 Page 1696</partNumber>
+              <partNumber>Volume 138 Page 1697</partNumber>
+              <partNumber>Volume 138 Page 1698</partNumber>
+              <partNumber>Volume 138 Page 1699</partNumber>
+              <partNumber>Volume 138 Page 1700</partNumber>
+              <partNumber>Volume 138 Page 1701</partNumber>
+              <partNumber>Volume 138 Page 1702</partNumber>
+              <partNumber>Volume 138 Page 1703</partNumber>
+              <partNumber>Volume 138 Page 1704</partNumber>
+              <partNumber>Volume 138 Page 1705</partNumber>
+              <partNumber>Volume 138 Page 1706</partNumber>
+              <partNumber>Volume 138 Page 1707</partNumber>
+              <partNumber>Volume 138 Page 1708</partNumber>
+              <partNumber>Volume 138 Page 1709</partNumber>
+              <partNumber>Volume 138 Page 1710</partNumber>
+              <partNumber>Volume 138 Page 1711</partNumber>
+              <partNumber>Volume 138 Page 1712</partNumber>
+              <partNumber>Volume 138 Page 1713</partNumber>
+              <partNumber>Volume 138 Page 1714</partNumber>
+              <partNumber>Volume 138 Page 1715</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">138 Stat. 1692</identifier>
+         <identifier type="Statute citation">138 Stat. 1693</identifier>
+         <identifier type="Statute citation">138 Stat. 1694</identifier>
+         <identifier type="Statute citation">138 Stat. 1695</identifier>
+         <identifier type="Statute citation">138 Stat. 1696</identifier>
+         <identifier type="Statute citation">138 Stat. 1697</identifier>
+         <identifier type="Statute citation">138 Stat. 1698</identifier>
+         <identifier type="Statute citation">138 Stat. 1699</identifier>
+         <identifier type="Statute citation">138 Stat. 1700</identifier>
+         <identifier type="Statute citation">138 Stat. 1701</identifier>
+         <identifier type="Statute citation">138 Stat. 1702</identifier>
+         <identifier type="Statute citation">138 Stat. 1703</identifier>
+         <identifier type="Statute citation">138 Stat. 1704</identifier>
+         <identifier type="Statute citation">138 Stat. 1705</identifier>
+         <identifier type="Statute citation">138 Stat. 1706</identifier>
+         <identifier type="Statute citation">138 Stat. 1707</identifier>
+         <identifier type="Statute citation">138 Stat. 1708</identifier>
+         <identifier type="Statute citation">138 Stat. 1709</identifier>
+         <identifier type="Statute citation">138 Stat. 1710</identifier>
+         <identifier type="Statute citation">138 Stat. 1711</identifier>
+         <identifier type="Statute citation">138 Stat. 1712</identifier>
+         <identifier type="Statute citation">138 Stat. 1713</identifier>
+         <identifier type="Statute citation">138 Stat. 1714</identifier>
+         <identifier type="Statute citation">138 Stat. 1715</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Report 823 (118th Congress)</title>
+        </titleInfo>
+         <identifier type="congressional report citation">H. Rept. 118-823</identifier>
+         <part>
+              <text>Pt. 1</text>
+        </part>
+    </relatedItem>
+</mods>

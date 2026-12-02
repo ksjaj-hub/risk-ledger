@@ -1,0 +1,209 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1d690cfaa">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to provide for a study by the National Academies of Sciences, Engineering, and Medicine on the prevalence and mortality of cancer among individuals who served as active duty aircrew in the Armed Forces, and for other purposes.;ACES Act of 2025;Public Law 119-32;</searchTitle>
+         <waisDatabaseName>119_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2025-08-22</dateIngested>
+         <associatedBills>S. 201, 119th Congress
+					</associatedBills>
+         <associatedBills>S. 201, 119th Congress
+					</associatedBills>
+         <associatedBills>H.R. 530, 119th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to provide for a study by the National Academies of Sciences, Engineering, and Medicine on the prevalence and mortality of cancer among individuals who served as active duty aircrew in the Armed Forces, and for other purposes.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>ACES Act of 2025</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 119-32</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-08-14</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>4 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:119-32</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ32</identifier>
+    <identifier type="local">P0b002ee1d690cfaa</identifier>
+    <identifier type="ILS system id">001456959</identifier>
+    <identifier type="former package identifier">f:publ032_119</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2025-08-22</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2025-08-22</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ32</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ32</accessId>
+         <congress>119</congress>
+         <number>32</number>
+         <bill congress="119" context="side note" number="201" priority="primary" type="S"></bill>
+         <bill congress="119" context="legislative history" number="201" priority="primary" type="S"></bill>
+         <bill congress="119" context="legislative history" number="530" priority="secondary" type="HR"></bill>
+         <shortTitle>ACES Act of 2025</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 201 (H.R. 530):&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            June 3, considered and passed Senate.&amp;lt;br/&amp;gt;            July 21, considered and passed House.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="3716"></pages>
+                            
+        </statuteAtLarge>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="480"></pages>
+                                
+              <pages pages="481"></pages>
+                                
+              <pages pages="482"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-08-14</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>4 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:119-32</classification>
+    <identifier type="local">P0b002ee1d690cfaa</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ32</identifier>
+    <identifier type="former package identifier">f:publ032_119</identifier>
+    <identifier type="preferred citation">Public Law 119-32</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-119publ32</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ32/html/PLAW-119publ32.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ32/pdf/PLAW-119publ32.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ32/uslm/PLAW-119publ32.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2025-08-22</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2025-08-22</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ32</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ32</accessId>
+         <congress>119</congress>
+         <number>32</number>
+         <bill congress="119" context="side note" number="201" priority="primary" type="S"></bill>
+         <bill congress="119" context="legislative history" number="201" priority="primary" type="S"></bill>
+         <bill congress="119" context="legislative history" number="530" priority="secondary" type="HR"></bill>
+         <shortTitle>ACES Act of 2025</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 201 (H.R. 530):&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            June 3, considered and passed Senate.&amp;lt;br/&amp;gt;            July 21, considered and passed House.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="3716"></pages>
+                            
+        </statuteAtLarge>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="480"></pages>
+                                
+              <pages pages="481"></pages>
+                                
+              <pages pages="482"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 201 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 201</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 201 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 201</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 530 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 530</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 134 Page 3716</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">134 Stat. 3716</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 139 Page 480</partNumber>
+              <partNumber>Volume 139 Page 481</partNumber>
+              <partNumber>Volume 139 Page 482</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">139 Stat. 480</identifier>
+         <identifier type="Statute citation">139 Stat. 481</identifier>
+         <identifier type="Statute citation">139 Stat. 482</identifier>
+    </relatedItem>
+</mods>

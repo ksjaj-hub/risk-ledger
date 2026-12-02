@@ -1,0 +1,223 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1aa6c266d">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to provide that, due to the disruptions caused by COVID-19, applications for impact aid funding for fiscal year 2022 may use certain data submitted in the fiscal year 2021 application.;Impact Aid Coronavirus Relief Act;Public Law 116-211;</searchTitle>
+         <waisDatabaseName>116_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2020-12-22</dateIngested>
+         <associatedBills>H.R. 8472, 116th Congress
+					</associatedBills>
+         <associatedBills>H.R. 8472, 116th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to provide that, due to the disruptions caused by COVID-19, applications for impact aid funding for fiscal year 2022 may use certain data submitted in the fiscal year 2021 application.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Impact Aid Coronavirus Relief Act</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 116-211</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-04</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>2 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-211</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ211</identifier>
+    <identifier type="local">P0b002ee1aa6c266d</identifier>
+    <identifier type="ILS system id">001134797</identifier>
+    <identifier type="former package identifier">f:publ211_116</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2020-12-22</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ211</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ211</accessId>
+         <congress>116</congress>
+         <number>211</number>
+         <bill congress="116" context="side note" number="8472" priority="primary" type="HR"></bill>
+         <bill congress="116" context="legislative history" number="8472" priority="primary" type="HR"></bill>
+         <shortTitle>Impact Aid Coronavirus Relief Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 8472:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 166 (2020):&amp;lt;br/&amp;gt;            Oct. 2, considered and passed House.&amp;lt;br/&amp;gt;            Nov. 12, considered and passed Senate.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="20">
+                                
+              <section number="6393"></section>
+                                
+              <section number="7702"></section>
+                                
+              <section detail="(j)" number="7702"></section>
+                                
+              <section number="7703"></section>
+                                
+              <section detail="(c)" number="7703"></section>
+                                
+              <section number="7705"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="1017"></pages>
+                                
+              <pages pages="1018"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-04</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>2 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-211</classification>
+    <identifier type="local">P0b002ee1aa6c266d</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ211</identifier>
+    <identifier type="former package identifier">f:publ211_116</identifier>
+    <identifier type="preferred citation">Public Law 116-211</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-116publ211</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ211/html/PLAW-116publ211.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ211/pdf/PLAW-116publ211.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ211/uslm/PLAW-116publ211.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2020-12-22</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ211</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ211</accessId>
+         <congress>116</congress>
+         <number>211</number>
+         <bill congress="116" context="side note" number="8472" priority="primary" type="HR"></bill>
+         <bill congress="116" context="legislative history" number="8472" priority="primary" type="HR"></bill>
+         <shortTitle>Impact Aid Coronavirus Relief Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 8472:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 166 (2020):&amp;lt;br/&amp;gt;            Oct. 2, considered and passed House.&amp;lt;br/&amp;gt;            Nov. 12, considered and passed Senate.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="20">
+                                
+              <section number="6393"></section>
+                                
+              <section number="7702"></section>
+                                
+              <section detail="(j)" number="7702"></section>
+                                
+              <section number="7703"></section>
+                                
+              <section detail="(c)" number="7703"></section>
+                                
+              <section number="7705"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="1017"></pages>
+                                
+              <pages pages="1018"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 8472 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 8472</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 8472 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 8472</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 20 Section 6393</partNumber>
+              <partNumber>Title 20 Section 7702</partNumber>
+              <partNumber>Title 20 Section 7702(j)</partNumber>
+              <partNumber>Title 20 Section 7703</partNumber>
+              <partNumber>Title 20 Section 7703(c)</partNumber>
+              <partNumber>Title 20 Section 7705</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">20 U.S.C. 6393</identifier>
+         <identifier type="USC citation">20 U.S.C. 7702</identifier>
+         <identifier type="USC citation">20 U.S.C. 7702(j)</identifier>
+         <identifier type="USC citation">20 U.S.C. 7703</identifier>
+         <identifier type="USC citation">20 U.S.C. 7703(c)</identifier>
+         <identifier type="USC citation">20 U.S.C. 7705</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 134 Page 1017</partNumber>
+              <partNumber>Volume 134 Page 1018</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">134 Stat. 1017</identifier>
+         <identifier type="Statute citation">134 Stat. 1018</identifier>
+    </relatedItem>
+</mods>

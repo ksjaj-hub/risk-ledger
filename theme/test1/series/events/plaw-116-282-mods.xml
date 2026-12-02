@@ -1,0 +1,211 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1abb5b554">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to amend the United States Semiquincentennial Commission Act of 2016 to modify certain membership and other requirements of the United States Semiquincentennial Commission, and for other purposes.;United States Semiquincentennial Commission Amendments Act of 2020;Public Law 116-282;</searchTitle>
+         <waisDatabaseName>116_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2021-03-02</dateIngested>
+         <associatedBills>S. 3989, 116th Congress
+					</associatedBills>
+         <associatedBills>S. 3989, 116th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to amend the United States Semiquincentennial Commission Act of 2016 to modify certain membership and other requirements of the United States Semiquincentennial Commission, and for other purposes.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>United States Semiquincentennial Commission Amendments Act of 2020</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 116-282</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-31</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>2 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-282</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ282</identifier>
+    <identifier type="local">P0b002ee1abb5b554</identifier>
+    <identifier type="ILS system id">001137871</identifier>
+    <identifier type="former package identifier">f:publ282_116</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2021-03-02</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ282</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ282</accessId>
+         <congress>116</congress>
+         <number>282</number>
+         <bill congress="116" context="side note" number="3989" priority="primary" type="S"></bill>
+         <bill congress="116" context="legislative history" number="3989" priority="primary" type="S"></bill>
+         <shortTitle>United States Semiquincentennial Commission Amendments Act of 2020</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 3989:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 166 (2020):&amp;lt;br/&amp;gt;            July 21, considered and passed Senate.&amp;lt;br/&amp;gt;            Dec. 17, considered and passed House, amended.&amp;lt;br/&amp;gt;            Dec. 19, Senate concurred in House amendment.&amp;lt;br/&amp;gt;DAILY COMPILATION OF PRESIDENTIAL DOCUMENTS (2020):&amp;lt;br/&amp;gt;            Dec. 31, Presidential statement.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <statuteAtLarge volume="130">
+                                
+              <pages pages="685"></pages>
+                                
+              <pages pages="687"></pages>
+                                
+              <pages pages="689"></pages>
+                                
+              <pages pages="691"></pages>
+                            
+        </statuteAtLarge>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="3386"></pages>
+                                
+              <pages pages="3387"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-31</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>2 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-282</classification>
+    <identifier type="local">P0b002ee1abb5b554</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ282</identifier>
+    <identifier type="former package identifier">f:publ282_116</identifier>
+    <identifier type="preferred citation">Public Law 116-282</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-116publ282</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ282/html/PLAW-116publ282.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ282/pdf/PLAW-116publ282.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ282/uslm/PLAW-116publ282.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2021-03-02</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ282</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ282</accessId>
+         <congress>116</congress>
+         <number>282</number>
+         <bill congress="116" context="side note" number="3989" priority="primary" type="S"></bill>
+         <bill congress="116" context="legislative history" number="3989" priority="primary" type="S"></bill>
+         <shortTitle>United States Semiquincentennial Commission Amendments Act of 2020</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 3989:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 166 (2020):&amp;lt;br/&amp;gt;            July 21, considered and passed Senate.&amp;lt;br/&amp;gt;            Dec. 17, considered and passed House, amended.&amp;lt;br/&amp;gt;            Dec. 19, Senate concurred in House amendment.&amp;lt;br/&amp;gt;DAILY COMPILATION OF PRESIDENTIAL DOCUMENTS (2020):&amp;lt;br/&amp;gt;            Dec. 31, Presidential statement.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <statuteAtLarge volume="130">
+                                
+              <pages pages="685"></pages>
+                                
+              <pages pages="687"></pages>
+                                
+              <pages pages="689"></pages>
+                                
+              <pages pages="691"></pages>
+                            
+        </statuteAtLarge>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="3386"></pages>
+                                
+              <pages pages="3387"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 3989 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 3989</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 3989 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 3989</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 130 Page 685</partNumber>
+              <partNumber>Volume 130 Page 687</partNumber>
+              <partNumber>Volume 130 Page 689</partNumber>
+              <partNumber>Volume 130 Page 691</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">130 Stat. 685</identifier>
+         <identifier type="Statute citation">130 Stat. 687</identifier>
+         <identifier type="Statute citation">130 Stat. 689</identifier>
+         <identifier type="Statute citation">130 Stat. 691</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 134 Page 3386</partNumber>
+              <partNumber>Volume 134 Page 3387</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">134 Stat. 3386</identifier>
+         <identifier type="Statute citation">134 Stat. 3387</identifier>
+    </relatedItem>
+</mods>

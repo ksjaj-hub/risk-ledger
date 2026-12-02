@@ -1,0 +1,243 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1dca758df">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to extend the Secure Rural Schools and Community Self-Determination Act of 2000.;Secure Rural Schools Reauthorization Act of 2025;Public Law 119-58;</searchTitle>
+         <waisDatabaseName>119_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2026-01-07</dateIngested>
+         <associatedBills>S. 356, 119th Congress
+					</associatedBills>
+         <associatedBills>S. 356, 119th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to extend the Secure Rural Schools and Community Self-Determination Act of 2000.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Secure Rural Schools Reauthorization Act of 2025</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 119-58</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-12-18</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>4 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:119-58</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ58</identifier>
+    <identifier type="local">P0b002ee1dca758df</identifier>
+    <identifier type="ILS system id">001465674</identifier>
+    <identifier type="former package identifier">f:publ058_119</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2026-01-07</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-07</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ58</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ58</accessId>
+         <congress>119</congress>
+         <number>58</number>
+         <bill congress="119" context="side note" number="356" priority="primary" type="S"></bill>
+         <bill congress="119" context="legislative history" number="356" priority="primary" type="S"></bill>
+         <shortTitle>Secure Rural Schools Reauthorization Act of 2025</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 356:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            June 18, considered and passed Senate.&amp;lt;br/&amp;gt;            Dec. 9, considered and passed House.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="16">
+                                
+              <section number="7111"></section>
+                                
+              <section number="7112"></section>
+                                
+              <section detail="(d)(2)" number="7113"></section>
+                                
+              <section number="7125"></section>
+                                
+              <section detail="(d)(6)(C)" number="7125"></section>
+                                
+              <section detail="(g)" number="7125"></section>
+                                
+              <section detail="(b)(2)" number="7126"></section>
+                                
+              <section number="7128"></section>
+                                
+              <section number="7144"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="714"></pages>
+                                
+              <pages pages="715"></pages>
+                                
+              <pages pages="716"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-12-18</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>4 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:119-58</classification>
+    <identifier type="local">P0b002ee1dca758df</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ58</identifier>
+    <identifier type="former package identifier">f:publ058_119</identifier>
+    <identifier type="preferred citation">Public Law 119-58</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-119publ58</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ58/html/PLAW-119publ58.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ58/pdf/PLAW-119publ58.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ58/uslm/PLAW-119publ58.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2026-01-07</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-07</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ58</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ58</accessId>
+         <congress>119</congress>
+         <number>58</number>
+         <bill congress="119" context="side note" number="356" priority="primary" type="S"></bill>
+         <bill congress="119" context="legislative history" number="356" priority="primary" type="S"></bill>
+         <shortTitle>Secure Rural Schools Reauthorization Act of 2025</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 356:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            June 18, considered and passed Senate.&amp;lt;br/&amp;gt;            Dec. 9, considered and passed House.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="16">
+                                
+              <section number="7111"></section>
+                                
+              <section number="7112"></section>
+                                
+              <section detail="(d)(2)" number="7113"></section>
+                                
+              <section number="7125"></section>
+                                
+              <section detail="(d)(6)(C)" number="7125"></section>
+                                
+              <section detail="(g)" number="7125"></section>
+                                
+              <section detail="(b)(2)" number="7126"></section>
+                                
+              <section number="7128"></section>
+                                
+              <section number="7144"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="714"></pages>
+                                
+              <pages pages="715"></pages>
+                                
+              <pages pages="716"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 356 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 356</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 356 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 356</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 16 Section 7111</partNumber>
+              <partNumber>Title 16 Section 7112</partNumber>
+              <partNumber>Title 16 Section 7113(d)(2)</partNumber>
+              <partNumber>Title 16 Section 7125</partNumber>
+              <partNumber>Title 16 Section 7125(d)(6)(C)</partNumber>
+              <partNumber>Title 16 Section 7125(g)</partNumber>
+              <partNumber>Title 16 Section 7126(b)(2)</partNumber>
+              <partNumber>Title 16 Section 7128</partNumber>
+              <partNumber>Title 16 Section 7144</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">16 U.S.C. 7111</identifier>
+         <identifier type="USC citation">16 U.S.C. 7112</identifier>
+         <identifier type="USC citation">16 U.S.C. 7113(d)(2)</identifier>
+         <identifier type="USC citation">16 U.S.C. 7125</identifier>
+         <identifier type="USC citation">16 U.S.C. 7125(d)(6)(C)</identifier>
+         <identifier type="USC citation">16 U.S.C. 7125(g)</identifier>
+         <identifier type="USC citation">16 U.S.C. 7126(b)(2)</identifier>
+         <identifier type="USC citation">16 U.S.C. 7128</identifier>
+         <identifier type="USC citation">16 U.S.C. 7144</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 139 Page 714</partNumber>
+              <partNumber>Volume 139 Page 715</partNumber>
+              <partNumber>Volume 139 Page 716</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">139 Stat. 714</identifier>
+         <identifier type="Statute citation">139 Stat. 715</identifier>
+         <identifier type="Statute citation">139 Stat. 716</identifier>
+    </relatedItem>
+</mods>

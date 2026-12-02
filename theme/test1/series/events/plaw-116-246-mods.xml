@@ -1,0 +1,192 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1aad2c382">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act making further continuing appropriations for fiscal year 2021, and for other purposes.;Further Extension of Continuing Appropriations Act, 2021;Public Law 116-246;</searchTitle>
+         <waisDatabaseName>116_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2021-01-15</dateIngested>
+         <associatedBills>H.R. 1520, 116th Congress
+					</associatedBills>
+         <associatedBills>H.R. 1520, 116th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act making further continuing appropriations for fiscal year 2021, and for other purposes.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Further Extension of Continuing Appropriations Act, 2021</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 116-246</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-22</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>1 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-246</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ246</identifier>
+    <identifier type="local">P0b002ee1aad2c382</identifier>
+    <identifier type="ILS system id">001135684</identifier>
+    <identifier type="former package identifier">f:publ246_116</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2021-01-15</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ246</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ246</accessId>
+         <congress>116</congress>
+         <number>246</number>
+         <bill congress="116" context="side note" number="1520" priority="primary" type="HR"></bill>
+         <bill congress="116" context="legislative history" number="1520" priority="primary" type="HR"></bill>
+         <shortTitle>Further Extension of Continuing Appropriations Act, 2021</shortTitle>
+         <isAppropriation>true</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 1520:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;HOUSE REPORTS: No. 116-48 (Comm. on Energy and Commerce).&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 165 (2019):&amp;lt;br/&amp;gt;            May 8, considered and passed House.&amp;lt;br/&amp;gt;            Dec. 10, considered and passed Senate, amended.&amp;lt;br/&amp;gt;            Dec. 21, House concurred in Senate amendment with an &amp;lt;br/&amp;gt;                amendment pursuant to H. Res. 1271. Senate concurred in &amp;lt;br/&amp;gt;                House amendment.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="hsif00" chamber="H" congress="116" type="S">
+                                
+              <name type="authority-standard">Committee on Energy and Commerce</name>
+                                
+              <name type="authority-short">Energy and Commerce</name>
+                            
+        </congCommittee>
+         <congReport congress="116" number="48" type="H"></congReport>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="1119"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-22</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>1 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-246</classification>
+    <identifier type="local">P0b002ee1aad2c382</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ246</identifier>
+    <identifier type="former package identifier">f:publ246_116</identifier>
+    <identifier type="preferred citation">Public Law 116-246</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-116publ246</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ246/html/PLAW-116publ246.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ246/pdf/PLAW-116publ246.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ246/uslm/PLAW-116publ246.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2021-01-15</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ246</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ246</accessId>
+         <congress>116</congress>
+         <number>246</number>
+         <bill congress="116" context="side note" number="1520" priority="primary" type="HR"></bill>
+         <bill congress="116" context="legislative history" number="1520" priority="primary" type="HR"></bill>
+         <shortTitle>Further Extension of Continuing Appropriations Act, 2021</shortTitle>
+         <isAppropriation>true</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 1520:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;HOUSE REPORTS: No. 116-48 (Comm. on Energy and Commerce).&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 165 (2019):&amp;lt;br/&amp;gt;            May 8, considered and passed House.&amp;lt;br/&amp;gt;            Dec. 10, considered and passed Senate, amended.&amp;lt;br/&amp;gt;            Dec. 21, House concurred in Senate amendment with an &amp;lt;br/&amp;gt;                amendment pursuant to H. Res. 1271. Senate concurred in &amp;lt;br/&amp;gt;                House amendment.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="hsif00" chamber="H" congress="116" type="S">
+                                
+              <name type="authority-standard">Committee on Energy and Commerce</name>
+                                
+              <name type="authority-short">Energy and Commerce</name>
+                            
+        </congCommittee>
+         <congReport congress="116" number="48" type="H"></congReport>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="1119"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 1520 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 1520</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 1520 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 1520</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 134 Page 1119</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">134 Stat. 1119</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Report 48 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="congressional report citation">H. Rept. 116-48</identifier>
+    </relatedItem>
+</mods>

@@ -1,0 +1,231 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1ceedbf39">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to award a Congressional Gold Medal collectively to 60 diplomats, in recognition of their bravery and heroism during the Holocaust.;Forgotten Heroes of the Holocaust Congressional Gold Medal Act;Public Law 118-149;</searchTitle>
+         <waisDatabaseName>118_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2024-12-30</dateIngested>
+         <associatedBills>S. 91, 118th Congress
+					</associatedBills>
+         <associatedBills>S. 91, 118th Congress
+					</associatedBills>
+         <associatedBills>H.R. 537, 118th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to award a Congressional Gold Medal collectively to 60 diplomats, in recognition of their bravery and heroism during the Holocaust.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Forgotten Heroes of the Holocaust Congressional Gold Medal Act</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 118-149</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2024-12-12</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>5 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:118-149</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-118publ149</identifier>
+    <identifier type="local">P0b002ee1ceedbf39</identifier>
+    <identifier type="ILS system id">001445358</identifier>
+    <identifier type="former package identifier">f:publ149_118</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2024-12-30</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-118publ149</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-118publ149</accessId>
+         <congress>118</congress>
+         <number>149</number>
+         <bill congress="118" context="side note" number="91" priority="primary" type="S"></bill>
+         <bill congress="118" context="legislative history" number="91" priority="primary" type="S"></bill>
+         <bill congress="118" context="legislative history" number="537" priority="secondary" type="HR"></bill>
+         <shortTitle>Forgotten Heroes of the Holocaust Congressional Gold Medal Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 91 (H.R. 537):&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 170 (2024):&amp;lt;br/&amp;gt;            Sept. 24, considered and passed Senate.&amp;lt;br/&amp;gt;            Sept. 25, Senate, notwithstanding passage, agreed to &amp;lt;br/&amp;gt;                amendment&amp;lt;br/&amp;gt;                No. 3299.&amp;lt;br/&amp;gt;            Dec. 4, considered and passed House.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="31">
+                                
+              <section number="5134"></section>
+                                
+              <section number="5136"></section>
+                                
+              <chapter number="51"></chapter>
+                            
+        </USCode>
+         <statuteAtLarge volume="138">
+                                
+              <pages pages="1678"></pages>
+                                
+              <pages pages="1679"></pages>
+                                
+              <pages pages="1680"></pages>
+                                
+              <pages pages="1681"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2024-12-12</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>5 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:118-149</classification>
+    <identifier type="local">P0b002ee1ceedbf39</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-118publ149</identifier>
+    <identifier type="former package identifier">f:publ149_118</identifier>
+    <identifier type="preferred citation">Public Law 118-149</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-118publ149</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-118publ149/html/PLAW-118publ149.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-118publ149/pdf/PLAW-118publ149.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-118publ149/uslm/PLAW-118publ149.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2024-12-30</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-118publ149</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-118publ149</accessId>
+         <congress>118</congress>
+         <number>149</number>
+         <bill congress="118" context="side note" number="91" priority="primary" type="S"></bill>
+         <bill congress="118" context="legislative history" number="91" priority="primary" type="S"></bill>
+         <bill congress="118" context="legislative history" number="537" priority="secondary" type="HR"></bill>
+         <shortTitle>Forgotten Heroes of the Holocaust Congressional Gold Medal Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 91 (H.R. 537):&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 170 (2024):&amp;lt;br/&amp;gt;            Sept. 24, considered and passed Senate.&amp;lt;br/&amp;gt;            Sept. 25, Senate, notwithstanding passage, agreed to &amp;lt;br/&amp;gt;                amendment&amp;lt;br/&amp;gt;                No. 3299.&amp;lt;br/&amp;gt;            Dec. 4, considered and passed House.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="31">
+                                
+              <section number="5134"></section>
+                                
+              <section number="5136"></section>
+                                
+              <chapter number="51"></chapter>
+                            
+        </USCode>
+         <statuteAtLarge volume="138">
+                                
+              <pages pages="1678"></pages>
+                                
+              <pages pages="1679"></pages>
+                                
+              <pages pages="1680"></pages>
+                                
+              <pages pages="1681"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 91 (118th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 91</identifier>
+         <extension>
+              <congress>118</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 91 (118th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 91</identifier>
+         <extension>
+              <congress>118</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 537 (118th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 537</identifier>
+         <extension>
+              <congress>118</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 31 Section 5134</partNumber>
+              <partNumber>Title 31 Section 5136</partNumber>
+              <partNumber>Title 31 Chapter 51</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">31 U.S.C. 5134</identifier>
+         <identifier type="USC citation">31 U.S.C. 5136</identifier>
+         <identifier type="USC citation">31 U.S.C. Chapter 51</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 138 Page 1678</partNumber>
+              <partNumber>Volume 138 Page 1679</partNumber>
+              <partNumber>Volume 138 Page 1680</partNumber>
+              <partNumber>Volume 138 Page 1681</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">138 Stat. 1678</identifier>
+         <identifier type="Statute citation">138 Stat. 1679</identifier>
+         <identifier type="Statute citation">138 Stat. 1680</identifier>
+         <identifier type="Statute citation">138 Stat. 1681</identifier>
+    </relatedItem>
+</mods>

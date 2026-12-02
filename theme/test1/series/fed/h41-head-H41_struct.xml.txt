@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<message:Structure xmlns:structure="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:common="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/common" xmlns:message="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"
+  xsi:schemaLocation="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message SDMXMessage.xsd">
+  <message:Header>
+    <message:ID>H41</message:ID>
+    <message:Test />
+    <message:Name>Factors Affecting Reserve Balances (H.4.1)</message:Name>
+    <message:Prepared>2019-04-01T12:00:00Z</message:Prepared>
+    <message:Sender
+      id="FRB">
+      <message:Contact>
+        <message:Name>Jeffrey.H.Huther</message:Name>
+        <message:Telephone>202-973-7470</message:Telephone>
+        <message:Email>MA-MRA-H41@frb.gov</message:Email>
+      </message:Contact>
+    </message:Sender>
+  </message:Header>
+	<message:CodeLists><structure:CodeList
+      id="CL_CATEGORY"
+      agency="FRB"><structure:Name>CATEGORY</structure:Name><structure:Code
+        value="LIABCAP"><structure:Description>Liabilities and Capital</structure:Description></structure:Code><structure:Code
+        value="SUPPHIST"><structure:Description>Supplementary Information - Historical Data</structure:Description></structure:Code><structure:Code
+        value="SUPP"><structure:Description>Supplementary Information</structure:Description></structure:Code><structure:Code
+        value="MEMO"><structure:Description>Memorandum Items</structure:Description></structure:Code><structure:Code
+        value="ASSET"><structure:Description>Assets</structure:Description></structure:Code><structure:Code
+        value="COLL"><structure:Description>Collateralization of Currency</structure:Description></structure:Code></structure:CodeList><structure:CodeList
+      id="CL_COMPONENT"
+      agency="FRB"><structure:Name>Component</structure:Name><structure:Code
+        value="BP"><structure:Description>Bank premises</structure:Description></structure:Code><structure:Code
+        value="INVMUNI"><structure:Description>Discontinued: Municipal Liquidity Facility LLC Treasury contributions and other assets</structure:Description></structure:Code><structure:Code
+        value="CPHF"><structure:Description>Commercial paper holdings, face value</structure:Description></structure:Code><structure:Code
+        value="FRNC"><structure:Description>Federal Reserve notes to be collateralized</structure:Description></structure:Code><structure:Code
+        value="CMSSHOR"><structure:Description>Commercial mortgage-backed securities</structure:Description></structure:Code><structure:Code
+        value="OBCPFF"><structure:Description>Discontinued: Outstanding amount of Commerical Paper Funding Facility II LLC asset purchases</structure:Description></structure:Code><structure:Code
+        value="IDSA"><structure:Description>Interdistrict settlement account</structure:Description></structure:Code><structure:Code
+        value="LNSC"><structure:Description>Loans: Secondary credit</structure:Description></structure:Code><structure:Code
+        value="LNPDCF"><structure:Description>Discontinued: Loans: Primary dealer and other broker-dealer credit (Through 2010-02-10)</structure:Description></structure:Code><structure:Code
+        value="LNPDCF2"><structure:Description>Discontinued: Loans: Primary dealer credit facility (Post 2020-03-17, Through 2022-04-20)</structure:Description></structure:Code><structure:Code
+        value="CN"><structure:Description>Coin</structure:Description></structure:Code><structure:Code
+        value="RIF"><structure:Description>Earnings remittances due to the U.S. Treasury</structure:Description></structure:Code><structure:Code
+        value="TF"><structure:Description>Discontinued: Term facility</structure:Description></structure:Code><structure:Code
+        value="USTSNBN"><structure:Description>U.S. Treasury securities: Notes and bonds, nominal</structure:Description></structure:Code><structure:Code
+        value="PREMSHOR"><structure:Description>Unamortized premiums on securities held outright</structure:Description></structure:Code><structure:Code
+        value="ZTALF"><structure:Description>Discontinued: Outstanding principal amount of loan extended to the TALF II LLC</structure:Description></structure:Code><structure:Code
+        value="INVCPFF"><structure:Description>Discontinued: Commerical Paper Funding Facility II LLC Treasury contributions and other assets</structure:Description></structure:Code><structure:Code
+        value="GS"><structure:Description>Gold stock</structure:Description></structure:Code><structure:Code
+        value="OLAD"><structure:Description>Other liabilities and accrued dividends</structure:Description></structure:Code><structure:Code
+        value="IPC"><structure:Description>Items in process of collection</structure:Description></structure:Code><structure:Code
+        value="CSELL"><structure:Description>Commitments to sell mortgage-backed securities</structure:Description></structure:Code><structure:Code
+        value="LNCPFF2"><structure:Description>Discontinued: Net portfolio holdings of Commercial Paper Funding Facility 2020 LLC (Post 2020-04-14, Through 2022-06-29)</structure:Description></structure:Code><structure:Code
+        value="RBC"><structure:Description>Reserve Bank credit</structure:Description></structure:Code><structure:Code
+        value="DPAIP"><structure:Description>Discontinued: Deferred payment and accrued interest payable to subsidiaries of American International Group, Inc.</structure:Description></structure:Code><structure:Code
+        value="TA"><structure:Description>Total assets</structure:Description></structure:Code><structure:Code
+        value="RRPF"><structure:Description>Reverse repurchase agreements: Foreign official and international accounts</structure:Description></structure:Code><structu

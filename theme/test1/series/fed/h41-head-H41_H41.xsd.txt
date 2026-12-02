@@ -1,0 +1,190 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<xs:schema
+  targetNamespace="http://www.federalreserve.gov/structure/compact/H41_H41"
+  elementFormDefault="qualified"
+  attributeFormDefault="unqualified" xmlns="http://www.federalreserve.gov/structure/compact/H41_H41" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:frb="http://www.federalreserve.gov/structure/compact/common">
+ <xs:import
+    namespace="http://www.federalreserve.gov/structure/compact/common"
+    schemaLocation="frb_common.xsd" />
+ <xs:element
+    name="Series"
+    type="SeriesType"
+    substitutionGroup="frb:Series" />
+ <xs:complexType
+    name="SeriesType">
+  <xs:complexContent>
+   <xs:extension
+        base="frb:SeriesType">
+    <xs:attribute
+          name="CATEGORY"
+          type="CL_CATEGORY"
+          use="required" />
+    <xs:attribute
+          name="SUBCATEGORY"
+          type="CL_SUBCATEGORY"
+          use="required" />
+    <xs:attribute
+          name="COMPONENT"
+          type="CL_COMPONENT"
+          use="required" />
+    <xs:attribute
+          name="DISTRIBUTION"
+          type="CL_DISTRIBUTION"
+          use="required" />
+    <xs:attribute
+          name="SERIESTYPE"
+          type="CL_SERIESTYPE"
+          use="required" />
+   </xs:extension>
+  </xs:complexContent>
+ </xs:complexType>
+ <xs:simpleType
+    name="CL_CATEGORY">
+  <xs:restriction
+      base="xs:string">
+   <xs:enumeration
+        value="ASSET">
+    <xs:annotation>
+     <xs:documentation>Assets</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration
+        value="COLL">
+    <xs:annotation>
+     <xs:documentation>Collateralization of Currency</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration
+        value="LIABCAP">
+    <xs:annotation>
+     <xs:documentation>Liabilities and Capital</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration
+        value="MEMO">
+    <xs:annotation>
+     <xs:documentation>Memorandum Items</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration
+        value="SUPP">
+    <xs:annotation>
+     <xs:documentation>Supplementary Information</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration
+        value="SUPPHIST">
+    <xs:annotation>
+     <xs:documentation>Supplementary Information - Historical Data</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+  </xs:restriction>
+ </xs:simpleType>
+ <xs:simpleType
+    name="CL_SUBCATEGORY">
+  <xs:restriction
+      base="xs:string">
+   <xs:enumeration
+        value="AAA">
+    <xs:annotation>
+     <xs:documentation>Supplementary Information on Preferred Interests in AIA Aurora LLC and ALICO Holdings LLC</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration
+        value="CAP">
+    <xs:annotation>
+     <xs:documentation>Capital</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration
+        value="CH">
+    <xs:annotation>
+     <xs:documentation>Custody Holdings</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration
+        value="CPFF">
+    <xs:annotation>
+     <xs:documentation>Supplementary Information on Principal Accounts of Commercial Paper Funding Facility LLC</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration
+        value="FRN">
+    <xs:annotation>
+     <xs:documentation>Federal Reserve notes</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration
+        value="HAFRN">
+    <xs:annotation>
+     <xs:documentation>Holdings Against Federal Reserve notes</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration
+        value="LCF">
+    <xs:annotation>
+     <xs:documentation>Liquidity and Credit Facilities</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration
+        value="LLC2020">
+    <xs:annotation>
+     <xs:documentation>Supplemental Information on 2020 Credit Facilities</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration
+        value="LIAB">
+    <xs:annotation>
+     <xs:documentation>Liabilities</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration
+        value="MBS">
+    <xs:annotation>
+     <xs:documentation>Supplementary Information on Mortgage-Backed Securities</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration
+        value="MEMO">
+    <xs:annotation>
+     <xs:documentation>Memo Items</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration
+        value="ML">
+    <xs:annotation>
+     <xs:documentation>Supplementary Information on Principal Accounts of Maiden Lane LLC</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration
+        value="MLII">
+    <xs:annotation>
+     <xs:documentation>Supplementary Information on Principal Accounts of Maiden Lane II LLC</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration
+        value="MLIII">
+    <xs:annotation>
+     <xs:documentation>Supplementary Information on Principal Accounts of Maiden Lane III LLC</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration
+        value="MMIFF">
+    <xs:annotation>
+     <xs:documentation>Supplementary Information on Principal Accounts of LLCs Funded through the Money Market Investor Funding Facility</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration
+        value="NPHML">
+    <xs:annotation>
+     <xs:documentation>Net Portfolio Holdings of Maiden Lane LLCs</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <xs:enumeration
+        value="NPHTALF">
+    <xs:annotation>
+     <xs:documentation>Net Portfolio Holdings of TALF LLC</xs:documentation>
+    </xs:annotation>
+   </xs:enumeration>
+   <

@@ -1,0 +1,225 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1d64c35a1">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to protect regular order for budgeting for the Department of Veterans Affairs, and for other purposes.;Public Law 119-33;</searchTitle>
+         <waisDatabaseName>119_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2025-08-20</dateIngested>
+         <associatedBills>S. 423, 119th Congress
+					</associatedBills>
+         <associatedBills>S. 423, 119th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to protect regular order for budgeting for the Department of Veterans Affairs, and for other purposes.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 119-33</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-08-14</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>5 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:119-33</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ33</identifier>
+    <identifier type="local">P0b002ee1d64c35a1</identifier>
+    <identifier type="ILS system id">001463364</identifier>
+    <identifier type="former package identifier">f:publ033_119</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2025-08-20</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2025-08-20</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ33</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ33</accessId>
+         <congress>119</congress>
+         <number>33</number>
+         <bill congress="119" context="side note" number="423" priority="primary" type="S"></bill>
+         <bill congress="119" context="legislative history" number="423" priority="primary" type="S"></bill>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 423:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            Apr. 8, considered and passed Senate.&amp;lt;br/&amp;gt;            July 21, considered and passed House.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="31">
+                                
+              <section detail="(a)" number="1105"></section>
+                            
+        </USCode>
+         <USCode title="38">
+                                
+              <section detail="(d)" number="706"></section>
+                                
+              <chapter number="3"></chapter>
+                            
+        </USCode>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="483"></pages>
+                                
+              <pages pages="484"></pages>
+                                
+              <pages pages="485"></pages>
+                                
+              <pages pages="486"></pages>
+                                
+              <pages pages="487"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-08-14</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>5 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:119-33</classification>
+    <identifier type="local">P0b002ee1d64c35a1</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ33</identifier>
+    <identifier type="former package identifier">f:publ033_119</identifier>
+    <identifier type="preferred citation">Public Law 119-33</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-119publ33</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ33/html/PLAW-119publ33.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ33/pdf/PLAW-119publ33.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ33/uslm/PLAW-119publ33.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2025-08-20</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2025-08-20</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ33</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ33</accessId>
+         <congress>119</congress>
+         <number>33</number>
+         <bill congress="119" context="side note" number="423" priority="primary" type="S"></bill>
+         <bill congress="119" context="legislative history" number="423" priority="primary" type="S"></bill>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 423:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            Apr. 8, considered and passed Senate.&amp;lt;br/&amp;gt;            July 21, considered and passed House.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="31">
+                                
+              <section detail="(a)" number="1105"></section>
+                            
+        </USCode>
+         <USCode title="38">
+                                
+              <section detail="(d)" number="706"></section>
+                                
+              <chapter number="3"></chapter>
+                            
+        </USCode>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="483"></pages>
+                                
+              <pages pages="484"></pages>
+                                
+              <pages pages="485"></pages>
+                                
+              <pages pages="486"></pages>
+                                
+              <pages pages="487"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 423 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 423</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 423 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 423</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 31 Section 1105(a)</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">31 U.S.C. 1105(a)</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 38 Section 706(d)</partNumber>
+              <partNumber>Title 38 Chapter 3</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">38 U.S.C. 706(d)</identifier>
+         <identifier type="USC citation">38 U.S.C. Chapter 3</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 139 Page 483</partNumber>
+              <partNumber>Volume 139 Page 484</partNumber>
+              <partNumber>Volume 139 Page 485</partNumber>
+              <partNumber>Volume 139 Page 486</partNumber>
+              <partNumber>Volume 139 Page 487</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">139 Stat. 483</identifier>
+         <identifier type="Statute citation">139 Stat. 484</identifier>
+         <identifier type="Statute citation">139 Stat. 485</identifier>
+         <identifier type="Statute citation">139 Stat. 486</identifier>
+         <identifier type="Statute citation">139 Stat. 487</identifier>
+    </relatedItem>
+</mods>

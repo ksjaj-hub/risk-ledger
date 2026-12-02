@@ -1,0 +1,465 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1cea754b0">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to amend the Coastal Barrier Resources Act to expand the John H. Chafee Coastal Barrier Resources System, and for other purposes.;Bolstering Ecosystems Against Coastal Harm Act&quot; or the &quot;BEACH Act;Public Law 118-117;</searchTitle>
+         <waisDatabaseName>118_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2024-12-11</dateIngested>
+         <associatedBills>H.R. 5490, 118th Congress
+					</associatedBills>
+         <associatedBills>H.R. 5490, 118th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to amend the Coastal Barrier Resources Act to expand the John H. Chafee Coastal Barrier Resources System, and for other purposes.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Bolstering Ecosystems Against Coastal Harm Act&quot; or the &quot;BEACH Act</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 118-117</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2024-11-25</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>17 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:118-117</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-118publ117</identifier>
+    <identifier type="local">P0b002ee1cea754b0</identifier>
+    <identifier type="ILS system id">000524864</identifier>
+    <identifier type="former package identifier">f:publ117_118</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2024-12-11</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-118publ117</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-118publ117</accessId>
+         <congress>118</congress>
+         <number>117</number>
+         <bill congress="118" context="side note" number="5490" priority="primary" type="HR"></bill>
+         <bill congress="118" context="legislative history" number="5490" priority="primary" type="HR"></bill>
+         <shortTitle>Bolstering Ecosystems Against Coastal Harm Act&quot; or the &quot;BEACH Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 5490:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;HOUSE REPORTS: No. 118-667 (Comm. on Natural Resources).&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 170 (2024):&amp;lt;br/&amp;gt;            Sept. 24, considered and passed House.&amp;lt;br/&amp;gt;            Nov. 19, considered and passed Senate.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="hsii00" chamber="H" congress="118" type="S">
+                                
+              <name type="authority-standard">Committee on Natural Resources</name>
+                                
+              <name type="authority-short">Natural Resources</name>
+                            
+        </congCommittee>
+         <congReport congress="118" number="667" type="H"></congReport>
+         <USCode title="16">
+                                
+              <section number="3501"></section>
+                                
+              <section detail="(b)" number="3501"></section>
+                                
+              <section number="3502"></section>
+                                
+              <section number="3503"></section>
+                                
+              <section detail="(a)" number="3503"></section>
+                                
+              <section detail="(a)(1)" number="3503"></section>
+                                
+              <section detail="(a)(2)" number="3503"></section>
+                                
+              <section detail="(b)" number="3503"></section>
+                                
+              <section detail="(g)" number="3503"></section>
+                                
+              <section detail="note" number="3503"></section>
+                                
+              <section number="3504"></section>
+                                
+              <section detail="(a)(3)" number="3504"></section>
+                                
+              <section number="3505"></section>
+                                
+              <section detail="(a)" number="3506"></section>
+                                
+              <section number="3510"></section>
+                            
+        </USCode>
+         <USCode title="26"></USCode>
+         <USCode title="33">
+                                
+              <section number="701n"></section>
+                            
+        </USCode>
+         <USCode title="42">
+                                
+              <section number="4028"></section>
+                                
+              <section number="5170a"></section>
+                                
+              <section number="5170b"></section>
+                                
+              <section number="5173"></section>
+                                
+              <section number="5192"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="55">
+                                
+              <pages pages="650"></pages>
+                            
+        </statuteAtLarge>
+         <statuteAtLarge volume="138">
+                                
+              <pages pages="1608"></pages>
+                                
+              <pages pages="1609"></pages>
+                                
+              <pages pages="1610"></pages>
+                                
+              <pages pages="1611"></pages>
+                                
+              <pages pages="1612"></pages>
+                                
+              <pages pages="1613"></pages>
+                                
+              <pages pages="1614"></pages>
+                                
+              <pages pages="1615"></pages>
+                                
+              <pages pages="1616"></pages>
+                                
+              <pages pages="1617"></pages>
+                                
+              <pages pages="1618"></pages>
+                                
+              <pages pages="1619"></pages>
+                                
+              <pages pages="1620"></pages>
+                                
+              <pages pages="1621"></pages>
+                                
+              <pages pages="1622"></pages>
+                                
+              <pages pages="1623"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2024-11-25</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>17 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:118-117</classification>
+    <identifier type="local">P0b002ee1cea754b0</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-118publ117</identifier>
+    <identifier type="former package identifier">f:publ117_118</identifier>
+    <identifier type="preferred citation">Public Law 118-117</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-118publ117</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-118publ117/html/PLAW-118publ117.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-118publ117/pdf/PLAW-118publ117.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-118publ117/uslm/PLAW-118publ117.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2024-12-11</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-118publ117</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-118publ117</accessId>
+         <congress>118</congress>
+         <number>117</number>
+         <bill congress="118" context="side note" number="5490" priority="primary" type="HR"></bill>
+         <bill congress="118" context="legislative history" number="5490" priority="primary" type="HR"></bill>
+         <shortTitle>Bolstering Ecosystems Against Coastal Harm Act&quot; or the &quot;BEACH Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 5490:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;HOUSE REPORTS: No. 118-667 (Comm. on Natural Resources).&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 170 (2024):&amp;lt;br/&amp;gt;            Sept. 24, considered and passed House.&amp;lt;br/&amp;gt;            Nov. 19, considered and passed Senate.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="hsii00" chamber="H" congress="118" type="S">
+                                
+              <name type="authority-standard">Committee on Natural Resources</name>
+                                
+              <name type="authority-short">Natural Resources</name>
+                            
+        </congCommittee>
+         <congReport congress="118" number="667" type="H"></congReport>
+         <USCode title="16">
+                                
+              <section number="3501"></section>
+                                
+              <section detail="(b)" number="3501"></section>
+                                
+              <section number="3502"></section>
+                                
+              <section number="3503"></section>
+                                
+              <section detail="(a)" number="3503"></section>
+                                
+              <section detail="(a)(1)" number="3503"></section>
+                                
+              <section detail="(a)(2)" number="3503"></section>
+                                
+              <section detail="(b)" number="3503"></section>
+                                
+              <section detail="(g)" number="3503"></section>
+                                
+              <section detail="note" number="3503"></section>
+                                
+              <section number="3504"></section>
+                                
+              <section detail="(a)(3)" number="3504"></section>
+                                
+              <section number="3505"></section>
+                                
+              <section detail="(a)" number="3506"></section>
+                                
+              <section number="3510"></section>
+                            
+        </USCode>
+         <USCode title="26"></USCode>
+         <USCode title="33">
+                                
+              <section number="701n"></section>
+                            
+        </USCode>
+         <USCode title="42">
+                                
+              <section number="4028"></section>
+                                
+              <section number="5170a"></section>
+                                
+              <section number="5170b"></section>
+                                
+              <section number="5173"></section>
+                                
+              <section number="5192"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="55">
+                                
+              <pages pages="650"></pages>
+                            
+        </statuteAtLarge>
+         <statuteAtLarge volume="138">
+                                
+              <pages pages="1608"></pages>
+                                
+              <pages pages="1609"></pages>
+                                
+              <pages pages="1610"></pages>
+                                
+              <pages pages="1611"></pages>
+                                
+              <pages pages="1612"></pages>
+                                
+              <pages pages="1613"></pages>
+                                
+              <pages pages="1614"></pages>
+                                
+              <pages pages="1615"></pages>
+                                
+              <pages pages="1616"></pages>
+                                
+              <pages pages="1617"></pages>
+                                
+              <pages pages="1618"></pages>
+                                
+              <pages pages="1619"></pages>
+                                
+              <pages pages="1620"></pages>
+                                
+              <pages pages="1621"></pages>
+                                
+              <pages pages="1622"></pages>
+                                
+              <pages pages="1623"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 5490 (118th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 5490</identifier>
+         <extension>
+              <congress>118</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 5490 (118th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 5490</identifier>
+         <extension>
+              <congress>118</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 16 Section 3501</partNumber>
+              <partNumber>Title 16 Section 3501(b)</partNumber>
+              <partNumber>Title 16 Section 3502</partNumber>
+              <partNumber>Title 16 Section 3503</partNumber>
+              <partNumber>Title 16 Section 3503(a)</partNumber>
+              <partNumber>Title 16 Section 3503(a)(1)</partNumber>
+              <partNumber>Title 16 Section 3503(a)(2)</partNumber>
+              <partNumber>Title 16 Section 3503(b)</partNumber>
+              <partNumber>Title 16 Section 3503(g)</partNumber>
+              <partNumber>Title 16 Section 3503note</partNumber>
+              <partNumber>Title 16 Section 3504</partNumber>
+              <partNumber>Title 16 Section 3504(a)(3)</partNumber>
+              <partNumber>Title 16 Section 3505</partNumber>
+              <partNumber>Title 16 Section 3506(a)</partNumber>
+              <partNumber>Title 16 Section 3510</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">16 U.S.C. 3501</identifier>
+         <identifier type="USC citation">16 U.S.C. 3501(b)</identifier>
+         <identifier type="USC citation">16 U.S.C. 3502</identifier>
+         <identifier type="USC citation">16 U.S.C. 3503</identifier>
+         <identifier type="USC citation">16 U.S.C. 3503(a)</identifier>
+         <identifier type="USC citation">16 U.S.C. 3503(a)(1)</identifier>
+         <identifier type="USC citation">16 U.S.C. 3503(a)(2)</identifier>
+         <identifier type="USC citation">16 U.S.C. 3503(b)</identifier>
+         <identifier type="USC citation">16 U.S.C. 3503(g)</identifier>
+         <identifier type="USC citation">16 U.S.C. 3503note</identifier>
+         <identifier type="USC citation">16 U.S.C. 3504</identifier>
+         <identifier type="USC citation">16 U.S.C. 3504(a)(3)</identifier>
+         <identifier type="USC citation">16 U.S.C. 3505</identifier>
+         <identifier type="USC citation">16 U.S.C. 3506(a)</identifier>
+         <identifier type="USC citation">16 U.S.C. 3510</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+        </titleInfo>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 33 Section 701n</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">33 U.S.C. 701n</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 42 Section 4028</partNumber>
+              <partNumber>Title 42 Section 5170a</partNumber>
+              <partNumber>Title 42 Section 5170b</partNumber>
+              <partNumber>Title 42 Section 5173</partNumber>
+              <partNumber>Title 42 Section 5192</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">42 U.S.C. 4028</identifier>
+         <identifier type="USC citation">42 U.S.C. 5170a</identifier>
+         <identifier type="USC citation">42 U.S.C. 5170b</identifier>
+         <identifier type="USC citation">42 U.S.C. 5173</identifier>
+         <identifier type="USC citation">42 U.S.C. 5192</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 55 Page 650</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">55 Stat. 650</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 138 Page 1608</partNumber>
+              <partNumber>Volume 138 Page 1609</partNumber>
+              <partNumber>Volume 138 Page 1610</partNumber>
+              <partNumber>Volume 138 Page 1611</partNumber>
+              <partNumber>Volume 138 Page 1612</partNumber>
+              <partNumber>Volume 138 Page 1613</partNumber>
+              <partNumber>Volume 138 Page 1614</partNumber>
+              <partNumber>Volume 138 Page 1615</partNumber>
+              <partNumber>Volume 138 Page 1616</partNumber>
+              <partNumber>Volume 138 Page 1617</partNumber>
+              <partNumber>Volume 138 Page 1618</partNumber>
+              <partNumber>Volume 138 Page 1619</partNumber>
+              <partNumber>Volume 138 Page 1620</partNumber>
+              <partNumber>Volume 138 Page 1621</partNumber>
+              <partNumber>Volume 138 Page 1622</partNumber>
+              <partNumber>Volume 138 Page 1623</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">138 Stat. 1608</identifier>
+         <identifier type="Statute citation">138 Stat. 1609</identifier>
+         <identifier type="Statute citation">138 Stat. 1610</identifier>
+         <identifier type="Statute citation">138 Stat. 1611</identifier>
+         <identifier type="Statute citation">138 Stat. 1612</identifier>
+         <identifier type="Statute citation">138 Stat. 1613</identifier>
+         <identifier type="Statute citation">138 Stat. 1614</identifier>
+         <identifier type="Statute citation">138 Stat. 1615</identifier>
+         <identifier type="Statute citation">138 Stat. 1616</identifier>
+         <identifier type="Statute citation">138 Stat. 1617</identifier>
+         <identifier type="Statute citation">138 Stat. 1618</identifier>
+         <identifier type="Statute citation">138 Stat. 1619</identifier>
+         <identifier type="Statute citation">138 Stat. 1620</identifier>
+         <identifier type="Statute citation">138 Stat. 1621</identifier>
+         <identifier type="Statute citation">138 Stat. 1622</identifier>
+         <identifier type="Statute citation">138 Stat. 1623</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Report 667 (118th Congress)</title>
+        </titleInfo>
+         <identifier type="congressional report citation">H. Rept. 118-667</identifier>
+    </relatedItem>
+</mods>

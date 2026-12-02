@@ -1,0 +1,302 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1aace5e4d">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to require the Secretary of Commerce, acting through the Administrator of the National Oceanic and Atmospheric Administration, to establish a constituent-driven program to provide a digital information platform capable of efficiently integrating coastal data with decision-support tools, training, and best practices and to support collection of priority coastal geospatial data to inform and improve local, State, regional, and Federal capacities to manage the coastal region, and for other purposes.;Digital Coast Act;Public Law 116-223;</searchTitle>
+         <waisDatabaseName>116_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2021-01-13</dateIngested>
+         <associatedBills>S. 1069, 116th Congress
+					</associatedBills>
+         <associatedBills>S. 1069, 116th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to require the Secretary of Commerce, acting through the Administrator of the National Oceanic and Atmospheric Administration, to establish a constituent-driven program to provide a digital information platform capable of efficiently integrating coastal data with decision-support tools, training, and best practices and to support collection of priority coastal geospatial data to inform and improve local, State, regional, and Federal capacities to manage the coastal region, and for other purposes.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Digital Coast Act</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 116-223</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-18</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>5 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-223</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ223</identifier>
+    <identifier type="local">P0b002ee1aace5e4d</identifier>
+    <identifier type="ILS system id">001135431</identifier>
+    <identifier type="former package identifier">f:publ223_116</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2021-01-13</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ223</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ223</accessId>
+         <congress>116</congress>
+         <number>223</number>
+         <bill congress="116" context="side note" number="1069" priority="primary" type="S"></bill>
+         <bill congress="116" context="legislative history" number="1069" priority="primary" type="S"></bill>
+         <shortTitle>Digital Coast Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 1069:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;SENATE REPORTS: No. 116-234 (Comm. on Commerce, Science, and &amp;lt;br/&amp;gt;Transportation).&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 166 (2020):&amp;lt;br/&amp;gt;            Sept. 30, considered and passed Senate.&amp;lt;br/&amp;gt;            Nov. 16, considered and passed House, amended.&amp;lt;br/&amp;gt;            Dec. 2, Senate concurred in House amendment.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="sscm00" chamber="S" congress="116" type="S">
+                                
+              <name type="authority-standard">Committee on Commerce, Science, and Transportation</name>
+                                
+              <name type="authority-short">Commerce, Science, and Transportation</name>
+                            
+        </congCommittee>
+         <congReport congress="116" number="234" type="S"></congReport>
+         <USCode title="16">
+                                
+              <section detail="et seq." number="1451"></section>
+                                
+              <section number="1453"></section>
+                            
+        </USCode>
+         <USCode title="33">
+                                
+              <section detail="et seq." number="3501"></section>
+                                
+              <section detail="et seq." number="3601"></section>
+                                
+              <section detail="et seq." number="892"></section>
+                            
+        </USCode>
+         <USCode title="40">
+                                
+              <chapter number="11"></chapter>
+                            
+        </USCode>
+         <USCode title="44">
+                                
+              <section detail="note" number="3501"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="1067"></pages>
+                                
+              <pages pages="1068"></pages>
+                                
+              <pages pages="1069"></pages>
+                                
+              <pages pages="1070"></pages>
+                                
+              <pages pages="1071"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-18</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>5 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-223</classification>
+    <identifier type="local">P0b002ee1aace5e4d</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ223</identifier>
+    <identifier type="former package identifier">f:publ223_116</identifier>
+    <identifier type="preferred citation">Public Law 116-223</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-116publ223</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ223/html/PLAW-116publ223.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ223/pdf/PLAW-116publ223.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ223/uslm/PLAW-116publ223.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2021-01-13</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ223</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ223</accessId>
+         <congress>116</congress>
+         <number>223</number>
+         <bill congress="116" context="side note" number="1069" priority="primary" type="S"></bill>
+         <bill congress="116" context="legislative history" number="1069" priority="primary" type="S"></bill>
+         <shortTitle>Digital Coast Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 1069:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;SENATE REPORTS: No. 116-234 (Comm. on Commerce, Science, and &amp;lt;br/&amp;gt;Transportation).&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 166 (2020):&amp;lt;br/&amp;gt;            Sept. 30, considered and passed Senate.&amp;lt;br/&amp;gt;            Nov. 16, considered and passed House, amended.&amp;lt;br/&amp;gt;            Dec. 2, Senate concurred in House amendment.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="sscm00" chamber="S" congress="116" type="S">
+                                
+              <name type="authority-standard">Committee on Commerce, Science, and Transportation</name>
+                                
+              <name type="authority-short">Commerce, Science, and Transportation</name>
+                            
+        </congCommittee>
+         <congReport congress="116" number="234" type="S"></congReport>
+         <USCode title="16">
+                                
+              <section detail="et seq." number="1451"></section>
+                                
+              <section number="1453"></section>
+                            
+        </USCode>
+         <USCode title="33">
+                                
+              <section detail="et seq." number="3501"></section>
+                                
+              <section detail="et seq." number="3601"></section>
+                                
+              <section detail="et seq." number="892"></section>
+                            
+        </USCode>
+         <USCode title="40">
+                                
+              <chapter number="11"></chapter>
+                            
+        </USCode>
+         <USCode title="44">
+                                
+              <section detail="note" number="3501"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="1067"></pages>
+                                
+              <pages pages="1068"></pages>
+                                
+              <pages pages="1069"></pages>
+                                
+              <pages pages="1070"></pages>
+                                
+              <pages pages="1071"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 1069 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 1069</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 1069 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 1069</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 16 Section 1451et seq.</partNumber>
+              <partNumber>Title 16 Section 1453</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">16 U.S.C. 1451et seq.</identifier>
+         <identifier type="USC citation">16 U.S.C. 1453</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 33 Section 3501et seq.</partNumber>
+              <partNumber>Title 33 Section 3601et seq.</partNumber>
+              <partNumber>Title 33 Section 892et seq.</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">33 U.S.C. 3501et seq.</identifier>
+         <identifier type="USC citation">33 U.S.C. 3601et seq.</identifier>
+         <identifier type="USC citation">33 U.S.C. 892et seq.</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 40 Chapter 11</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">40 U.S.C. Chapter 11</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 44 Section 3501note</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">44 U.S.C. 3501note</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 134 Page 1067</partNumber>
+              <partNumber>Volume 134 Page 1068</partNumber>
+              <partNumber>Volume 134 Page 1069</partNumber>
+              <partNumber>Volume 134 Page 1070</partNumber>
+              <partNumber>Volume 134 Page 1071</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">134 Stat. 1067</identifier>
+         <identifier type="Statute citation">134 Stat. 1068</identifier>
+         <identifier type="Statute citation">134 Stat. 1069</identifier>
+         <identifier type="Statute citation">134 Stat. 1070</identifier>
+         <identifier type="Statute citation">134 Stat. 1071</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Report 234 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="congressional report citation">S. Rept. 116-234</identifier>
+    </relatedItem>
+</mods>

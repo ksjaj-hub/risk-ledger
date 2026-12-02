@@ -1,0 +1,234 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1abcb6ff3">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to establish a crisis stabilization and community reentry grant program, and for other purposes.;Crisis Stabilization and Community Reentry Act of 2020;Public Law 116-281;</searchTitle>
+         <waisDatabaseName>116_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2021-03-09</dateIngested>
+         <associatedBills>S. 3312, 116th Congress
+					</associatedBills>
+         <associatedBills>S. 3312, 116th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to establish a crisis stabilization and community reentry grant program, and for other purposes.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Crisis Stabilization and Community Reentry Act of 2020</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 116-281</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-31</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>5 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-281</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ281</identifier>
+    <identifier type="local">P0b002ee1abcb6ff3</identifier>
+    <identifier type="ILS system id">001138657</identifier>
+    <identifier type="former package identifier">f:publ281_116</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2021-03-09</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ281</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ281</accessId>
+         <congress>116</congress>
+         <number>281</number>
+         <bill congress="116" context="side note" number="3312" priority="primary" type="S"></bill>
+         <bill congress="116" context="legislative history" number="3312" priority="primary" type="S"></bill>
+         <shortTitle>Crisis Stabilization and Community Reentry Act of 2020</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 3312:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 166 (2020):&amp;lt;br/&amp;gt;            Nov. 16, considered and passed Senate.&amp;lt;br/&amp;gt;            Dec. 16, considered and passed House.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="34">
+                                
+              <section detail="et seq." number="10101"></section>
+                            
+        </USCode>
+         <USCode title="42">
+                                
+              <section detail="note" number="1396a"></section>
+                                
+              <section detail="(c)" number="300x-2"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="3381"></pages>
+                                
+              <pages pages="3382"></pages>
+                                
+              <pages pages="3383"></pages>
+                                
+              <pages pages="3384"></pages>
+                                
+              <pages pages="3385"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-31</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>5 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-281</classification>
+    <identifier type="local">P0b002ee1abcb6ff3</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ281</identifier>
+    <identifier type="former package identifier">f:publ281_116</identifier>
+    <identifier type="preferred citation">Public Law 116-281</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-116publ281</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ281/html/PLAW-116publ281.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ281/pdf/PLAW-116publ281.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ281/uslm/PLAW-116publ281.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2021-03-09</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ281</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ281</accessId>
+         <congress>116</congress>
+         <number>281</number>
+         <bill congress="116" context="side note" number="3312" priority="primary" type="S"></bill>
+         <bill congress="116" context="legislative history" number="3312" priority="primary" type="S"></bill>
+         <shortTitle>Crisis Stabilization and Community Reentry Act of 2020</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 3312:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 166 (2020):&amp;lt;br/&amp;gt;            Nov. 16, considered and passed Senate.&amp;lt;br/&amp;gt;            Dec. 16, considered and passed House.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="34">
+                                
+              <section detail="et seq." number="10101"></section>
+                            
+        </USCode>
+         <USCode title="42">
+                                
+              <section detail="note" number="1396a"></section>
+                                
+              <section detail="(c)" number="300x-2"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="3381"></pages>
+                                
+              <pages pages="3382"></pages>
+                                
+              <pages pages="3383"></pages>
+                                
+              <pages pages="3384"></pages>
+                                
+              <pages pages="3385"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 3312 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 3312</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 3312 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 3312</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 34 Section 10101et seq.</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">34 U.S.C. 10101et seq.</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 42 Section 1396anote</partNumber>
+              <partNumber>Title 42 Section 300x-2(c)</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">42 U.S.C. 1396anote</identifier>
+         <identifier type="USC citation">42 U.S.C. 300x-2(c)</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 134 Page 3381</partNumber>
+              <partNumber>Volume 134 Page 3382</partNumber>
+              <partNumber>Volume 134 Page 3383</partNumber>
+              <partNumber>Volume 134 Page 3384</partNumber>
+              <partNumber>Volume 134 Page 3385</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">134 Stat. 3381</identifier>
+         <identifier type="Statute citation">134 Stat. 3382</identifier>
+         <identifier type="Statute citation">134 Stat. 3383</identifier>
+         <identifier type="Statute citation">134 Stat. 3384</identifier>
+         <identifier type="Statute citation">134 Stat. 3385</identifier>
+    </relatedItem>
+</mods>

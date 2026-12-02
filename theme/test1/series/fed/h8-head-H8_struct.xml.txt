@@ -1,0 +1,116 @@
+<message:Structure xmlns:message="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message" xmlns:structure="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure" xmlns:common="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/common" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message SDMXMessage.xsd">
+    <message:Header>
+        <message:ID>H8</message:ID>
+        <message:Test>false</message:Test>
+        <message:Name>H.8 Assets and Liabilities of Commercial Banks in the United States</message:Name>
+        <message:Prepared>2009-06-16T17:52:20Z</message:Prepared>
+        <message:Sender id="FRB">
+            <message:Name>Federal Reserve Board</message:Name>
+            <message:Contact>
+                <message:Name>Federal Reserve Board of Governors</message:Name>
+                <message:Telephone/>
+                <message:Email/>
+            </message:Contact>
+        </message:Sender>
+    </message:Header>
+    <message:CodeLists>
+        <structure:CodeList id="CL_OBS_STATUS" agency="FRB">
+            <structure:Name>Observation Status</structure:Name>
+            <structure:Code value="A">
+                <structure:Description>Normal</structure:Description>
+            </structure:Code>
+            <structure:Code value="NA">
+                <structure:Description>Not available</structure:Description>
+            </structure:Code>
+            <structure:Code value="ND">
+                <structure:Description>No data</structure:Description>
+            </structure:Code>
+            <structure:Code value="NC">
+                <structure:Description>Not calculable</structure:Description>
+            </structure:Code>
+        </structure:CodeList>
+        <structure:CodeList id="CL_FREQ" agency="FRB">
+            <structure:Name>Frequency code list</structure:Name>
+            <structure:Code value="0">
+                <structure:Description>Undefined</structure:Description>
+            </structure:Code>
+            <structure:Code value="8">
+                <structure:Description>Daily</structure:Description>
+            </structure:Code>
+            <structure:Code value="9">
+                <structure:Description>Business day</structure:Description>
+            </structure:Code>
+            <structure:Code value="16">
+                <structure:Description>Weekly (Sunday)</structure:Description>
+            </structure:Code>
+            <structure:Code value="17">
+                <structure:Description>Weekly (Monday)</structure:Description>
+            </structure:Code>
+            <structure:Code value="18">
+                <structure:Description>Weekly (Tuesday)</structure:Description>
+            </structure:Code>
+            <structure:Code value="19">
+                <structure:Description>Weekly (Wednesday)</structure:Description>
+            </structure:Code>
+            <structure:Code value="20">
+                <structure:Description>Weekly (Thursday)</structure:Description>
+            </structure:Code>
+            <structure:Code value="21">
+                <structure:Description>Weekly (Friday)</structure:Description>
+            </structure:Code>
+            <structure:Code value="22">
+                <structure:Description>Weekly (Saturday)</structure:Description>
+            </structure:Code>
+            <structure:Code value="32">
+                <structure:Description>Tenday</structure:Description>
+            </structure:Code>
+            <structure:Code value="64">
+                <structure:Description>Bi-Weekly (ASunday)</structure:Description>
+            </structure:Code>
+            <structure:Code value="65">
+                <structure:Description>Bi-Weekly (AMonday)</structure:Description>
+            </structure:Code>
+            <structure:Code value="66">
+                <structure:Description>Bi-Weekly (ATuesday)</structure:Description>
+            </structure:Code>
+            <structure:Code value="67">
+                <structure:Description>Bi-Weekly (AWednesday)</structure:Description>
+            </structure:Code>
+            <structure:Code value="68">
+                <structure:Description>Bi-Weekly (AThursday)</structure:Description>
+            </structure:Code>
+            <structure:Code value="69">
+                <structure:Description>Bi-Weekly (AFriday)</structure:Description>
+            </structure:Code>
+            <structure:Code value="70">
+                <structure:Description>Bi-Weekly (ASaturday)</structure:Description>
+            </structure:Code>
+            <structure:Code value="71">
+                <structure:Description>Bi-Weekly (BSunday)</structure:Description>
+            </structure:Code>
+            <structure:Code value="72">
+                <structure:Description>Bi-Weekly (BMonday)</structure:Description>
+            </structure:Code>
+            <structure:Code value="73">
+                <structure:Description>Bi-Weekly (BTuesday)</structure:Description>
+            </structure:Code>
+            <structure:Code value="74">
+                <structure:Description>Bi-Weekly (BWednesday)</structure:Description>
+            </structure:Code>
+            <structure:Code value="75">
+                <structure:Description>Bi-Weekly (BThursday)</structure:Description>
+            </structure:Code>
+            <structure:Code value="76">
+                <structure:Description>Bi-Weekly (BFriday)</structure:Description>
+            </structure:Code>
+            <structure:Code value="77">
+                <structure:Description>Bi-Weekly (BSaturday)</structure:Description>
+            </structure:Code>
+            <structure:Code value="128">
+                <structure:Description>Twice Monthly</structure:Description>
+            </structure:Code>
+            <structure:Code value="129">
+                <structure:Description>Monthly</structure:Description>
+            </structure:Code>
+            <structure:Code value="144">
+ 

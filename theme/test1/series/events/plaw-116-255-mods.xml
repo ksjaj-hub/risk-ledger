@@ -1,0 +1,257 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1ab8dbb2e">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to provide for the transfer of certain Federal land in the State of Minnesota for the benefit of the Leech Lake Band of Ojibwe.;Leech Lake Band of Ojibwe Reservation Restoration Act;Public Law 116-255;</searchTitle>
+         <waisDatabaseName>116_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2021-02-17</dateIngested>
+         <associatedBills>S. 199, 116th Congress
+					</associatedBills>
+         <associatedBills>S. 199, 116th Congress
+					</associatedBills>
+         <associatedBills>H.R. 733, 116th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to provide for the transfer of certain Federal land in the State of Minnesota for the benefit of the Leech Lake Band of Ojibwe.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Leech Lake Band of Ojibwe Reservation Restoration Act</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 116-255</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-23</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>3 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-255</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ255</identifier>
+    <identifier type="local">P0b002ee1ab8dbb2e</identifier>
+    <identifier type="ILS system id">001137031</identifier>
+    <identifier type="former package identifier">f:publ255_116</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2021-02-17</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ255</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ255</accessId>
+         <congress>116</congress>
+         <number>255</number>
+         <bill congress="116" context="side note" number="199" priority="primary" type="S"></bill>
+         <bill congress="116" context="legislative history" number="199" priority="primary" type="S"></bill>
+         <bill congress="116" context="legislative history" number="733" priority="secondary" type="HR"></bill>
+         <shortTitle>Leech Lake Band of Ojibwe Reservation Restoration Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 199 (H.R. 733):&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;HOUSE REPORTS: No. 116-665 (Comm. on Natural Resources) accompanying &amp;lt;br/&amp;gt;H.R. 733.&amp;lt;br/&amp;gt;SENATE REPORTS: No. 116-3 (Comm. on Indian Affairs).&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD:&amp;lt;br/&amp;gt;                                                        Vol. 165 (2019):&amp;lt;br/&amp;gt;                                    June 27, considered and passed &amp;lt;br/&amp;gt;                                        Senate.&amp;lt;br/&amp;gt;                                                        Vol. 166 (2020):&amp;lt;br/&amp;gt;                                    Dec. 3, considered and passed House.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="hsii00" chamber="H" congress="116" type="S">
+                                
+              <name type="authority-standard">Committee on Natural Resources</name>
+                                
+              <name type="authority-short">Natural Resources</name>
+                            
+        </congCommittee>
+         <congCommittee authorityId="slia00" chamber="S" congress="116" type="O">
+                                
+              <name type="authority-standard">Committee on Indian Affairs</name>
+                                
+              <name type="authority-short">Indian Affairs</name>
+                            
+        </congCommittee>
+         <congReport congress="116" number="665" type="H"></congReport>
+         <congReport congress="116" number="3" type="S"></congReport>
+         <USCode title="25">
+                                
+              <section detail="et seq." number="2701"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="1139"></pages>
+                                
+              <pages pages="1140"></pages>
+                                
+              <pages pages="1141"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-23</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>3 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-255</classification>
+    <identifier type="local">P0b002ee1ab8dbb2e</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ255</identifier>
+    <identifier type="former package identifier">f:publ255_116</identifier>
+    <identifier type="preferred citation">Public Law 116-255</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-116publ255</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ255/html/PLAW-116publ255.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ255/pdf/PLAW-116publ255.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ255/uslm/PLAW-116publ255.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2021-02-17</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ255</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ255</accessId>
+         <congress>116</congress>
+         <number>255</number>
+         <bill congress="116" context="side note" number="199" priority="primary" type="S"></bill>
+         <bill congress="116" context="legislative history" number="199" priority="primary" type="S"></bill>
+         <bill congress="116" context="legislative history" number="733" priority="secondary" type="HR"></bill>
+         <shortTitle>Leech Lake Band of Ojibwe Reservation Restoration Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 199 (H.R. 733):&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;HOUSE REPORTS: No. 116-665 (Comm. on Natural Resources) accompanying &amp;lt;br/&amp;gt;H.R. 733.&amp;lt;br/&amp;gt;SENATE REPORTS: No. 116-3 (Comm. on Indian Affairs).&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD:&amp;lt;br/&amp;gt;                                                        Vol. 165 (2019):&amp;lt;br/&amp;gt;                                    June 27, considered and passed &amp;lt;br/&amp;gt;                                        Senate.&amp;lt;br/&amp;gt;                                                        Vol. 166 (2020):&amp;lt;br/&amp;gt;                                    Dec. 3, considered and passed House.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="hsii00" chamber="H" congress="116" type="S">
+                                
+              <name type="authority-standard">Committee on Natural Resources</name>
+                                
+              <name type="authority-short">Natural Resources</name>
+                            
+        </congCommittee>
+         <congCommittee authorityId="slia00" chamber="S" congress="116" type="O">
+                                
+              <name type="authority-standard">Committee on Indian Affairs</name>
+                                
+              <name type="authority-short">Indian Affairs</name>
+                            
+        </congCommittee>
+         <congReport congress="116" number="665" type="H"></congReport>
+         <congReport congress="116" number="3" type="S"></congReport>
+         <USCode title="25">
+                                
+              <section detail="et seq." number="2701"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="1139"></pages>
+                                
+              <pages pages="1140"></pages>
+                                
+              <pages pages="1141"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 199 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 199</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 199 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 199</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 733 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 733</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 25 Section 2701et seq.</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">25 U.S.C. 2701et seq.</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 134 Page 1139</partNumber>
+              <partNumber>Volume 134 Page 1140</partNumber>
+              <partNumber>Volume 134 Page 1141</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">134 Stat. 1139</identifier>
+         <identifier type="Statute citation">134 Stat. 1140</identifier>
+         <identifier type="Statute citation">134 Stat. 1141</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Report 665 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="congressional report citation">H. Rept. 116-665</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Report 3 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="congressional report citation">S. Rept. 116-3</identifier>
+    </relatedItem>
+</mods>

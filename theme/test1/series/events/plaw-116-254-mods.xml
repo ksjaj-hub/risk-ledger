@@ -1,0 +1,223 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1aadcec9e">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to ensure U.S. Customs and Border Protection officers, agents, and other personnel have adequate synthetic opioid detection equipment, that the Department of Homeland Security has a process to update synthetic opioid detection capability, and for other purposes.;DHS Opioid Detection Resilience Act of 2019;Public Law 116-254;</searchTitle>
+         <waisDatabaseName>116_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2021-01-19</dateIngested>
+         <associatedBills>H.R. 4761, 116th Congress
+					</associatedBills>
+         <associatedBills>H.R. 4761, 116th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to ensure U.S. Customs and Border Protection officers, agents, and other personnel have adequate synthetic opioid detection equipment, that the Department of Homeland Security has a process to update synthetic opioid detection capability, and for other purposes.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>DHS Opioid Detection Resilience Act of 2019</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 116-254</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-23</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>2 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-254</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ254</identifier>
+    <identifier type="local">P0b002ee1aadcec9e</identifier>
+    <identifier type="ILS system id">001135886</identifier>
+    <identifier type="former package identifier">f:publ254_116</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2021-01-19</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ254</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ254</accessId>
+         <congress>116</congress>
+         <number>254</number>
+         <bill congress="116" context="side note" number="4761" priority="primary" type="HR"></bill>
+         <bill congress="116" context="legislative history" number="4761" priority="primary" type="HR"></bill>
+         <shortTitle>DHS Opioid Detection Resilience Act of 2019</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 4761:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;HOUSE REPORTS: No. 116-319, Pt. 1 (Comm. on Homeland Security).&amp;lt;br/&amp;gt;SENATE REPORTS: No. 116-244 (Comm. on Homeland Security and Governmental &amp;lt;br/&amp;gt;Affairs).&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD:&amp;lt;br/&amp;gt;                                                        Vol. 165 (2019):&amp;lt;br/&amp;gt;                                    Dec. 9, considered and passed House.&amp;lt;br/&amp;gt;                                                        Vol. 166 (2020):&amp;lt;br/&amp;gt;                                    Dec. 7, considered and passed &amp;lt;br/&amp;gt;                                        Senate.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="hshm00" chamber="H" congress="116" type="S">
+                                
+              <name type="authority-standard">Committee on Homeland Security</name>
+                                
+              <name type="authority-short">Homeland Security</name>
+                            
+        </congCommittee>
+         <congCommittee authorityId="ssga00" chamber="S" congress="116" type="S">
+                                
+              <name type="authority-standard">Committee on Homeland Security and Governmental Affairs</name>
+                                
+              <name type="authority-short">Homeland Security and Governmental Affairs</name>
+                            
+        </congCommittee>
+         <congReport congress="116" detail="Pt. 1" number="319" type="H"></congReport>
+         <congReport congress="116" number="244" type="S"></congReport>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="1137"></pages>
+                                
+              <pages pages="1138"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-23</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>2 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-254</classification>
+    <identifier type="local">P0b002ee1aadcec9e</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ254</identifier>
+    <identifier type="former package identifier">f:publ254_116</identifier>
+    <identifier type="preferred citation">Public Law 116-254</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-116publ254</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ254/html/PLAW-116publ254.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ254/pdf/PLAW-116publ254.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ254/uslm/PLAW-116publ254.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2021-01-19</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ254</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ254</accessId>
+         <congress>116</congress>
+         <number>254</number>
+         <bill congress="116" context="side note" number="4761" priority="primary" type="HR"></bill>
+         <bill congress="116" context="legislative history" number="4761" priority="primary" type="HR"></bill>
+         <shortTitle>DHS Opioid Detection Resilience Act of 2019</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 4761:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;HOUSE REPORTS: No. 116-319, Pt. 1 (Comm. on Homeland Security).&amp;lt;br/&amp;gt;SENATE REPORTS: No. 116-244 (Comm. on Homeland Security and Governmental &amp;lt;br/&amp;gt;Affairs).&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD:&amp;lt;br/&amp;gt;                                                        Vol. 165 (2019):&amp;lt;br/&amp;gt;                                    Dec. 9, considered and passed House.&amp;lt;br/&amp;gt;                                                        Vol. 166 (2020):&amp;lt;br/&amp;gt;                                    Dec. 7, considered and passed &amp;lt;br/&amp;gt;                                        Senate.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="hshm00" chamber="H" congress="116" type="S">
+                                
+              <name type="authority-standard">Committee on Homeland Security</name>
+                                
+              <name type="authority-short">Homeland Security</name>
+                            
+        </congCommittee>
+         <congCommittee authorityId="ssga00" chamber="S" congress="116" type="S">
+                                
+              <name type="authority-standard">Committee on Homeland Security and Governmental Affairs</name>
+                                
+              <name type="authority-short">Homeland Security and Governmental Affairs</name>
+                            
+        </congCommittee>
+         <congReport congress="116" detail="Pt. 1" number="319" type="H"></congReport>
+         <congReport congress="116" number="244" type="S"></congReport>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="1137"></pages>
+                                
+              <pages pages="1138"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 4761 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 4761</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 4761 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 4761</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 134 Page 1137</partNumber>
+              <partNumber>Volume 134 Page 1138</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">134 Stat. 1137</identifier>
+         <identifier type="Statute citation">134 Stat. 1138</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Report 319 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="congressional report citation">H. Rept. 116-319</identifier>
+         <part>
+              <text>Pt. 1</text>
+        </part>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Report 244 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="congressional report citation">S. Rept. 116-244</identifier>
+    </relatedItem>
+</mods>

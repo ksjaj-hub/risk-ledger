@@ -1,0 +1,167 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1db1d7821">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>Joint resolution requesting the Secretary of the Interior to authorize unique and one- time arrangements for displays on the National Mall and the Washington Monument during the period beginning on December 31, 2025, and ending on January 5, 2026.;Public Law 119-46;</searchTitle>
+         <waisDatabaseName>119_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2025-12-05</dateIngested>
+         <associatedBills>H.J. Res. 133, 119th Congress
+					</associatedBills>
+         <associatedBills>H.J. Res. 133, 119th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>Joint resolution requesting the Secretary of the Interior to authorize unique and one- time arrangements for displays on the National Mall and the Washington Monument during the period beginning on December 31, 2025, and ending on January 5, 2026.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 119-46</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-12-02</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>2 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:119-46</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ46</identifier>
+    <identifier type="local">P0b002ee1db1d7821</identifier>
+    <identifier type="ILS system id">001465633</identifier>
+    <identifier type="former package identifier">f:publ046_119</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2025-12-05</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2025-12-05</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ46</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ46</accessId>
+         <congress>119</congress>
+         <number>46</number>
+         <bill congress="119" context="side note" number="133" priority="primary" type="HJRES"></bill>
+         <bill congress="119" context="legislative history" number="133" priority="primary" type="HJRES"></bill>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.J. Res. 133:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            Nov. 18, considered and passed House.&amp;lt;br/&amp;gt;            Nov. 20, considered and passed Senate.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="694"></pages>
+                                
+              <pages pages="695"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-12-02</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>2 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:119-46</classification>
+    <identifier type="local">P0b002ee1db1d7821</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ46</identifier>
+    <identifier type="former package identifier">f:publ046_119</identifier>
+    <identifier type="preferred citation">Public Law 119-46</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-119publ46</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ46/html/PLAW-119publ46.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ46/pdf/PLAW-119publ46.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ46/uslm/PLAW-119publ46.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2025-12-05</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2025-12-05</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ46</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ46</accessId>
+         <congress>119</congress>
+         <number>46</number>
+         <bill congress="119" context="side note" number="133" priority="primary" type="HJRES"></bill>
+         <bill congress="119" context="legislative history" number="133" priority="primary" type="HJRES"></bill>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.J. Res. 133:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            Nov. 18, considered and passed House.&amp;lt;br/&amp;gt;            Nov. 20, considered and passed Senate.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="694"></pages>
+                                
+              <pages pages="695"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Joint Resolution 133 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.J. Res. 133</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Joint Resolution 133 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.J. Res. 133</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 139 Page 694</partNumber>
+              <partNumber>Volume 139 Page 695</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">139 Stat. 694</identifier>
+         <identifier type="Statute citation">139 Stat. 695</identifier>
+    </relatedItem>
+</mods>

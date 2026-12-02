@@ -1,0 +1,231 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1dc36192c">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to amend title 36, United States Code, to revise the Federal charter for the Foundation of the Federal Bar Association.;Foundation of the Federal Bar Association Charter Amendments Act of 2025;Public Law 119-57;</searchTitle>
+         <waisDatabaseName>119_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2025-12-29</dateIngested>
+         <associatedBills>S. 616, 119th Congress
+					</associatedBills>
+         <associatedBills>S. 616, 119th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to amend title 36, United States Code, to revise the Federal charter for the Foundation of the Federal Bar Association.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Foundation of the Federal Bar Association Charter Amendments Act of 2025</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 119-57</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-12-12</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>3 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:119-57</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ57</identifier>
+    <identifier type="local">P0b002ee1dc36192c</identifier>
+    <identifier type="ILS system id">001465217</identifier>
+    <identifier type="former package identifier">f:publ057_119</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2025-12-29</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2025-12-29</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ57</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ57</accessId>
+         <congress>119</congress>
+         <number>57</number>
+         <bill congress="119" context="side note" number="616" priority="primary" type="S"></bill>
+         <bill congress="119" context="legislative history" number="616" priority="primary" type="S"></bill>
+         <shortTitle>Foundation of the Federal Bar Association Charter Amendments Act of 2025</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 616:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            Apr. 30, considered and passed Senate.&amp;lt;br/&amp;gt;            Dec. 1, considered and passed House.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="36">
+                                
+              <section number="70501"></section>
+                                
+              <section number="70503"></section>
+                                
+              <section number="70504"></section>
+                                
+              <section number="70507"></section>
+                                
+              <section number="70508"></section>
+                                
+              <section number="70510"></section>
+                                
+              <section number="70512"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="711"></pages>
+                                
+              <pages pages="712"></pages>
+                                
+              <pages pages="713"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-12-12</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>3 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:119-57</classification>
+    <identifier type="local">P0b002ee1dc36192c</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ57</identifier>
+    <identifier type="former package identifier">f:publ057_119</identifier>
+    <identifier type="preferred citation">Public Law 119-57</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-119publ57</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ57/html/PLAW-119publ57.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ57/pdf/PLAW-119publ57.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ57/uslm/PLAW-119publ57.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2025-12-29</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2025-12-29</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ57</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ57</accessId>
+         <congress>119</congress>
+         <number>57</number>
+         <bill congress="119" context="side note" number="616" priority="primary" type="S"></bill>
+         <bill congress="119" context="legislative history" number="616" priority="primary" type="S"></bill>
+         <shortTitle>Foundation of the Federal Bar Association Charter Amendments Act of 2025</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 616:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            Apr. 30, considered and passed Senate.&amp;lt;br/&amp;gt;            Dec. 1, considered and passed House.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="36">
+                                
+              <section number="70501"></section>
+                                
+              <section number="70503"></section>
+                                
+              <section number="70504"></section>
+                                
+              <section number="70507"></section>
+                                
+              <section number="70508"></section>
+                                
+              <section number="70510"></section>
+                                
+              <section number="70512"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="711"></pages>
+                                
+              <pages pages="712"></pages>
+                                
+              <pages pages="713"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 616 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 616</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 616 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 616</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 36 Section 70501</partNumber>
+              <partNumber>Title 36 Section 70503</partNumber>
+              <partNumber>Title 36 Section 70504</partNumber>
+              <partNumber>Title 36 Section 70507</partNumber>
+              <partNumber>Title 36 Section 70508</partNumber>
+              <partNumber>Title 36 Section 70510</partNumber>
+              <partNumber>Title 36 Section 70512</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">36 U.S.C. 70501</identifier>
+         <identifier type="USC citation">36 U.S.C. 70503</identifier>
+         <identifier type="USC citation">36 U.S.C. 70504</identifier>
+         <identifier type="USC citation">36 U.S.C. 70507</identifier>
+         <identifier type="USC citation">36 U.S.C. 70508</identifier>
+         <identifier type="USC citation">36 U.S.C. 70510</identifier>
+         <identifier type="USC citation">36 U.S.C. 70512</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 139 Page 711</partNumber>
+              <partNumber>Volume 139 Page 712</partNumber>
+              <partNumber>Volume 139 Page 713</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">139 Stat. 711</identifier>
+         <identifier type="Statute citation">139 Stat. 712</identifier>
+         <identifier type="Statute citation">139 Stat. 713</identifier>
+    </relatedItem>
+</mods>

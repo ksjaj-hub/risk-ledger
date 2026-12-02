@@ -1,0 +1,201 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1d5da7a82">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to rescind certain budget authority proposed to be rescinded in special messages transmitted to the Congress by the President on June 3, 2025, in accordance with section 1012(a) of the Congressional Budget and Impoundment Control Act of 1974.;Rescissions Act of 2025;Public Law 119-28;</searchTitle>
+         <waisDatabaseName>119_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2025-08-04</dateIngested>
+         <associatedBills>H.R. 4, 119th Congress
+					</associatedBills>
+         <associatedBills>H.R. 4, 119th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to rescind certain budget authority proposed to be rescinded in special messages transmitted to the Congress by the President on June 3, 2025, in accordance with section 1012(a) of the Congressional Budget and Impoundment Control Act of 1974.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Rescissions Act of 2025</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 119-28</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-07-24</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>4 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:119-28</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ28</identifier>
+    <identifier type="local">P0b002ee1d5da7a82</identifier>
+    <identifier type="ILS system id">001456341</identifier>
+    <identifier type="former package identifier">f:publ028_119</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2025-08-04</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2025-08-04</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ28</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ28</accessId>
+         <congress>119</congress>
+         <number>28</number>
+         <bill congress="119" context="side note" number="4" priority="primary" type="HR"></bill>
+         <bill congress="119" context="legislative history" number="4" priority="primary" type="HR"></bill>
+         <shortTitle>Rescissions Act of 2025</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 4:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            June 12, considered and passed House.&amp;lt;br/&amp;gt;            July 15, 16, considered and passed Senate, amended.&amp;lt;br/&amp;gt;            July 17, House concurred in Senate amendment pursuant to H. &amp;lt;br/&amp;gt;                Res. 590.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="2">
+                                
+              <section detail="et seq." number="682"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="467"></pages>
+                                
+              <pages pages="468"></pages>
+                                
+              <pages pages="469"></pages>
+                                
+              <pages pages="470"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-07-24</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>4 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:119-28</classification>
+    <identifier type="local">P0b002ee1d5da7a82</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ28</identifier>
+    <identifier type="former package identifier">f:publ028_119</identifier>
+    <identifier type="preferred citation">Public Law 119-28</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-119publ28</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ28/html/PLAW-119publ28.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ28/pdf/PLAW-119publ28.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ28/uslm/PLAW-119publ28.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2025-08-04</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2025-08-04</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ28</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ28</accessId>
+         <congress>119</congress>
+         <number>28</number>
+         <bill congress="119" context="side note" number="4" priority="primary" type="HR"></bill>
+         <bill congress="119" context="legislative history" number="4" priority="primary" type="HR"></bill>
+         <shortTitle>Rescissions Act of 2025</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 4:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            June 12, considered and passed House.&amp;lt;br/&amp;gt;            July 15, 16, considered and passed Senate, amended.&amp;lt;br/&amp;gt;            July 17, House concurred in Senate amendment pursuant to H. &amp;lt;br/&amp;gt;                Res. 590.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="2">
+                                
+              <section detail="et seq." number="682"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="467"></pages>
+                                
+              <pages pages="468"></pages>
+                                
+              <pages pages="469"></pages>
+                                
+              <pages pages="470"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 4 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 4</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 4 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 4</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 2 Section 682et seq.</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">2 U.S.C. 682et seq.</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 139 Page 467</partNumber>
+              <partNumber>Volume 139 Page 468</partNumber>
+              <partNumber>Volume 139 Page 469</partNumber>
+              <partNumber>Volume 139 Page 470</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">139 Stat. 467</identifier>
+         <identifier type="Statute citation">139 Stat. 468</identifier>
+         <identifier type="Statute citation">139 Stat. 469</identifier>
+         <identifier type="Statute citation">139 Stat. 470</identifier>
+    </relatedItem>
+</mods>

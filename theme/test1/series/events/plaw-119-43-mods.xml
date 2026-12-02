@@ -1,0 +1,195 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1db41e843">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to amend title 38, United States Code, to increase the rate of the special pension payable to Medal of Honor recipients, and for other purposes.;Medal of Honor Act;Public Law 119-43;</searchTitle>
+         <waisDatabaseName>119_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2025-12-08</dateIngested>
+         <associatedBills>H.R. 695, 119th Congress
+					</associatedBills>
+         <associatedBills>H.R. 695, 119th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to amend title 38, United States Code, to increase the rate of the special pension payable to Medal of Honor recipients, and for other purposes.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Medal of Honor Act</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 119-43</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-12-01</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>2 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:119-43</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ43</identifier>
+    <identifier type="local">P0b002ee1db41e843</identifier>
+    <identifier type="ILS system id">001465760</identifier>
+    <identifier type="former package identifier">f:publ043_119</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2025-12-08</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2025-12-08</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ43</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ43</accessId>
+         <congress>119</congress>
+         <number>43</number>
+         <bill congress="119" context="side note" number="695" priority="primary" type="HR"></bill>
+         <bill congress="119" context="legislative history" number="695" priority="primary" type="HR"></bill>
+         <shortTitle>Medal of Honor Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 695:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            Feb. 26, considered and passed House.&amp;lt;br/&amp;gt;            Nov. 7, considered and passed Senate.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="38">
+                                
+              <section number="1562"></section>
+                                
+              <section detail="(d)(7)" number="5503"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="667"></pages>
+                                
+              <pages pages="668"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-12-01</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>2 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:119-43</classification>
+    <identifier type="local">P0b002ee1db41e843</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ43</identifier>
+    <identifier type="former package identifier">f:publ043_119</identifier>
+    <identifier type="preferred citation">Public Law 119-43</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-119publ43</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ43/html/PLAW-119publ43.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ43/pdf/PLAW-119publ43.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ43/uslm/PLAW-119publ43.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2025-12-08</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2025-12-08</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ43</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ43</accessId>
+         <congress>119</congress>
+         <number>43</number>
+         <bill congress="119" context="side note" number="695" priority="primary" type="HR"></bill>
+         <bill congress="119" context="legislative history" number="695" priority="primary" type="HR"></bill>
+         <shortTitle>Medal of Honor Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 695:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            Feb. 26, considered and passed House.&amp;lt;br/&amp;gt;            Nov. 7, considered and passed Senate.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="38">
+                                
+              <section number="1562"></section>
+                                
+              <section detail="(d)(7)" number="5503"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="667"></pages>
+                                
+              <pages pages="668"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 695 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 695</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 695 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 695</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 38 Section 1562</partNumber>
+              <partNumber>Title 38 Section 5503(d)(7)</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">38 U.S.C. 1562</identifier>
+         <identifier type="USC citation">38 U.S.C. 5503(d)(7)</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 139 Page 667</partNumber>
+              <partNumber>Volume 139 Page 668</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">139 Stat. 667</identifier>
+         <identifier type="Statute citation">139 Stat. 668</identifier>
+    </relatedItem>
+</mods>

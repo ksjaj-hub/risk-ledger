@@ -1,0 +1,371 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1aace619b">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to make certain improvements relating to the transition of individuals to services from the Department of Veterans Affairs, suicide prevention for veterans, and care and services for women veterans, and for other purposes.;Veterans Comprehensive Prevention, Access to Care, and Treatment Act of 2020&quot; or the &quot;Veterans COMPACT Act of 2020;Public Law 116-214;</searchTitle>
+         <waisDatabaseName>116_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2021-01-13</dateIngested>
+         <associatedBills>H.R. 8247, 116th Congress
+					</associatedBills>
+         <associatedBills>H.R. 8247, 116th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to make certain improvements relating to the transition of individuals to services from the Department of Veterans Affairs, suicide prevention for veterans, and care and services for women veterans, and for other purposes.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Veterans Comprehensive Prevention, Access to Care, and Treatment Act of 2020&quot; or the &quot;Veterans COMPACT Act of 2020</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 116-214</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-05</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>16 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-214</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ214</identifier>
+    <identifier type="local">P0b002ee1aace619b</identifier>
+    <identifier type="ILS system id">001135438</identifier>
+    <identifier type="former package identifier">f:publ214_116</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2021-01-13</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ214</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ214</accessId>
+         <congress>116</congress>
+         <number>214</number>
+         <bill congress="116" context="side note" number="8247" priority="primary" type="HR"></bill>
+         <bill congress="116" context="legislative history" number="8247" priority="primary" type="HR"></bill>
+         <shortTitle>Veterans Comprehensive Prevention, Access to Care, and Treatment Act of 2020&quot; or the &quot;Veterans COMPACT Act of 2020</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 8247:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 166 (2020):&amp;lt;br/&amp;gt;            Sept. 23, considered and passed House.&amp;lt;br/&amp;gt;            Nov. 10, considered and passed Senate.&amp;lt;br/&amp;gt;DAILY COMPILATION OF PRESIDENTIAL DOCUMENTS (2020):&amp;lt;br/&amp;gt;            Dec. 5, Presidential statement.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="5">
+                                
+              <section number="552a"></section>
+                            
+        </USCode>
+         <USCode title="38">
+                                
+              <section number="101"></section>
+                                
+              <section number="111"></section>
+                                
+              <section number="1703"></section>
+                                
+              <section number="1705"></section>
+                                
+              <section detail="(a)" number="1705"></section>
+                                
+              <section detail="(h)" number="1712A"></section>
+                                
+              <section detail="(h)" number="1720F"></section>
+                                
+              <section detail="(a)" number="1720G"></section>
+                                
+              <section detail="(d)" number="1720G"></section>
+                                
+              <section number="1720J"></section>
+                                
+              <section detail="(a)" number="902"></section>
+                                
+              <chapter number="17"></chapter>
+                            
+        </USCode>
+         <USCode title="50">
+                                
+              <section detail="et seq." number="1601"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="1026"></pages>
+                                
+              <pages pages="1027"></pages>
+                                
+              <pages pages="1028"></pages>
+                                
+              <pages pages="1029"></pages>
+                                
+              <pages pages="1030"></pages>
+                                
+              <pages pages="1031"></pages>
+                                
+              <pages pages="1032"></pages>
+                                
+              <pages pages="1033"></pages>
+                                
+              <pages pages="1034"></pages>
+                                
+              <pages pages="1035"></pages>
+                                
+              <pages pages="1036"></pages>
+                                
+              <pages pages="1037"></pages>
+                                
+              <pages pages="1038"></pages>
+                                
+              <pages pages="1039"></pages>
+                                
+              <pages pages="1040"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-05</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>16 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-214</classification>
+    <identifier type="local">P0b002ee1aace619b</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ214</identifier>
+    <identifier type="former package identifier">f:publ214_116</identifier>
+    <identifier type="preferred citation">Public Law 116-214</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-116publ214</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ214/html/PLAW-116publ214.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ214/pdf/PLAW-116publ214.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ214/uslm/PLAW-116publ214.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2021-01-13</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ214</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ214</accessId>
+         <congress>116</congress>
+         <number>214</number>
+         <bill congress="116" context="side note" number="8247" priority="primary" type="HR"></bill>
+         <bill congress="116" context="legislative history" number="8247" priority="primary" type="HR"></bill>
+         <shortTitle>Veterans Comprehensive Prevention, Access to Care, and Treatment Act of 2020&quot; or the &quot;Veterans COMPACT Act of 2020</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 8247:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 166 (2020):&amp;lt;br/&amp;gt;            Sept. 23, considered and passed House.&amp;lt;br/&amp;gt;            Nov. 10, considered and passed Senate.&amp;lt;br/&amp;gt;DAILY COMPILATION OF PRESIDENTIAL DOCUMENTS (2020):&amp;lt;br/&amp;gt;            Dec. 5, Presidential statement.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="5">
+                                
+              <section number="552a"></section>
+                            
+        </USCode>
+         <USCode title="38">
+                                
+              <section number="101"></section>
+                                
+              <section number="111"></section>
+                                
+              <section number="1703"></section>
+                                
+              <section number="1705"></section>
+                                
+              <section detail="(a)" number="1705"></section>
+                                
+              <section detail="(h)" number="1712A"></section>
+                                
+              <section detail="(h)" number="1720F"></section>
+                                
+              <section detail="(a)" number="1720G"></section>
+                                
+              <section detail="(d)" number="1720G"></section>
+                                
+              <section number="1720J"></section>
+                                
+              <section detail="(a)" number="902"></section>
+                                
+              <chapter number="17"></chapter>
+                            
+        </USCode>
+         <USCode title="50">
+                                
+              <section detail="et seq." number="1601"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="1026"></pages>
+                                
+              <pages pages="1027"></pages>
+                                
+              <pages pages="1028"></pages>
+                                
+              <pages pages="1029"></pages>
+                                
+              <pages pages="1030"></pages>
+                                
+              <pages pages="1031"></pages>
+                                
+              <pages pages="1032"></pages>
+                                
+              <pages pages="1033"></pages>
+                                
+              <pages pages="1034"></pages>
+                                
+              <pages pages="1035"></pages>
+                                
+              <pages pages="1036"></pages>
+                                
+              <pages pages="1037"></pages>
+                                
+              <pages pages="1038"></pages>
+                                
+              <pages pages="1039"></pages>
+                                
+              <pages pages="1040"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 8247 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 8247</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 8247 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 8247</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 5 Section 552a</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">5 U.S.C. 552a</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 38 Section 101</partNumber>
+              <partNumber>Title 38 Section 111</partNumber>
+              <partNumber>Title 38 Section 1703</partNumber>
+              <partNumber>Title 38 Section 1705</partNumber>
+              <partNumber>Title 38 Section 1705(a)</partNumber>
+              <partNumber>Title 38 Section 1712A(h)</partNumber>
+              <partNumber>Title 38 Section 1720F(h)</partNumber>
+              <partNumber>Title 38 Section 1720G(a)</partNumber>
+              <partNumber>Title 38 Section 1720G(d)</partNumber>
+              <partNumber>Title 38 Section 1720J</partNumber>
+              <partNumber>Title 38 Section 902(a)</partNumber>
+              <partNumber>Title 38 Chapter 17</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">38 U.S.C. 101</identifier>
+         <identifier type="USC citation">38 U.S.C. 111</identifier>
+         <identifier type="USC citation">38 U.S.C. 1703</identifier>
+         <identifier type="USC citation">38 U.S.C. 1705</identifier>
+         <identifier type="USC citation">38 U.S.C. 1705(a)</identifier>
+         <identifier type="USC citation">38 U.S.C. 1712A(h)</identifier>
+         <identifier type="USC citation">38 U.S.C. 1720F(h)</identifier>
+         <identifier type="USC citation">38 U.S.C. 1720G(a)</identifier>
+         <identifier type="USC citation">38 U.S.C. 1720G(d)</identifier>
+         <identifier type="USC citation">38 U.S.C. 1720J</identifier>
+         <identifier type="USC citation">38 U.S.C. 902(a)</identifier>
+         <identifier type="USC citation">38 U.S.C. Chapter 17</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 50 Section 1601et seq.</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">50 U.S.C. 1601et seq.</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 134 Page 1026</partNumber>
+              <partNumber>Volume 134 Page 1027</partNumber>
+              <partNumber>Volume 134 Page 1028</partNumber>
+              <partNumber>Volume 134 Page 1029</partNumber>
+              <partNumber>Volume 134 Page 1030</partNumber>
+              <partNumber>Volume 134 Page 1031</partNumber>
+              <partNumber>Volume 134 Page 1032</partNumber>
+              <partNumber>Volume 134 Page 1033</partNumber>
+              <partNumber>Volume 134 Page 1034</partNumber>
+              <partNumber>Volume 134 Page 1035</partNumber>
+              <partNumber>Volume 134 Page 1036</partNumber>
+              <partNumber>Volume 134 Page 1037</partNumber>
+              <partNumber>Volume 134 Page 1038</partNumber>
+              <partNumber>Volume 134 Page 1039</partNumber>
+              <partNumber>Volume 134 Page 1040</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">134 Stat. 1026</identifier>
+         <identifier type="Statute citation">134 Stat. 1027</identifier>
+         <identifier type="Statute citation">134 Stat. 1028</identifier>
+         <identifier type="Statute citation">134 Stat. 1029</identifier>
+         <identifier type="Statute citation">134 Stat. 1030</identifier>
+         <identifier type="Statute citation">134 Stat. 1031</identifier>
+         <identifier type="Statute citation">134 Stat. 1032</identifier>
+         <identifier type="Statute citation">134 Stat. 1033</identifier>
+         <identifier type="Statute citation">134 Stat. 1034</identifier>
+         <identifier type="Statute citation">134 Stat. 1035</identifier>
+         <identifier type="Statute citation">134 Stat. 1036</identifier>
+         <identifier type="Statute citation">134 Stat. 1037</identifier>
+         <identifier type="Statute citation">134 Stat. 1038</identifier>
+         <identifier type="Statute citation">134 Stat. 1039</identifier>
+         <identifier type="Statute citation">134 Stat. 1040</identifier>
+    </relatedItem>
+</mods>

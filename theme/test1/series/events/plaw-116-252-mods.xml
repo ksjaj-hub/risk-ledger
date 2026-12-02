@@ -1,0 +1,227 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1aad2c3d6">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to amend the Elder Abuse Prevention and Prosecution Act to improve the prevention of elder abuse and exploitation of individuals with Alzheimer&apos;s disease and related dementias.;Promoting Alzheimer&apos;s Awareness to Prevent Elder Abuse Act;Public Law 116-252;</searchTitle>
+         <waisDatabaseName>116_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2021-01-15</dateIngested>
+         <associatedBills>S. 3703, 116th Congress
+					</associatedBills>
+         <associatedBills>S. 3703, 116th Congress
+					</associatedBills>
+         <associatedBills>H.R. 6813, 116th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to amend the Elder Abuse Prevention and Prosecution Act to improve the prevention of elder abuse and exploitation of individuals with Alzheimer&apos;s disease and related dementias.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Promoting Alzheimer&apos;s Awareness to Prevent Elder Abuse Act</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 116-252</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-22</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>2 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-252</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ252</identifier>
+    <identifier type="local">P0b002ee1aad2c3d6</identifier>
+    <identifier type="ILS system id">001135636</identifier>
+    <identifier type="former package identifier">f:publ252_116</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2021-01-15</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ252</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ252</accessId>
+         <congress>116</congress>
+         <number>252</number>
+         <bill congress="116" context="side note" number="3703" priority="primary" type="S"></bill>
+         <bill congress="116" context="legislative history" number="3703" priority="primary" type="S"></bill>
+         <bill congress="116" context="legislative history" number="6813" priority="secondary" type="HR"></bill>
+         <shortTitle>Promoting Alzheimer&apos;s Awareness to Prevent Elder Abuse Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 3703 (H.R. 6813):&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;HOUSE REPORTS: No. 116-&amp;lt;br/&amp;gt;535 (Comm. on the Judiciary) accompanying H.R. 6813.&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 166 (2020):&amp;lt;br/&amp;gt;            Aug. 6, considered and passed Senate.&amp;lt;br/&amp;gt;            Dec. 8, considered and passed House.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="ssju00" chamber="S" congress="116" type="S">
+                                
+              <name type="authority-standard">Committee on the Judiciary</name>
+                                
+              <name type="authority-short">Judiciary</name>
+                            
+        </congCommittee>
+         <USCode title="34">
+                                
+              <section detail="(b)" number="21711"></section>
+                                
+              <section detail="(c)(2)" number="21711"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="1133"></pages>
+                                
+              <pages pages="1134"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-22</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>2 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-252</classification>
+    <identifier type="local">P0b002ee1aad2c3d6</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ252</identifier>
+    <identifier type="former package identifier">f:publ252_116</identifier>
+    <identifier type="preferred citation">Public Law 116-252</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-116publ252</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ252/html/PLAW-116publ252.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ252/pdf/PLAW-116publ252.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ252/uslm/PLAW-116publ252.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2021-01-15</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ252</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ252</accessId>
+         <congress>116</congress>
+         <number>252</number>
+         <bill congress="116" context="side note" number="3703" priority="primary" type="S"></bill>
+         <bill congress="116" context="legislative history" number="3703" priority="primary" type="S"></bill>
+         <bill congress="116" context="legislative history" number="6813" priority="secondary" type="HR"></bill>
+         <shortTitle>Promoting Alzheimer&apos;s Awareness to Prevent Elder Abuse Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 3703 (H.R. 6813):&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;HOUSE REPORTS: No. 116-&amp;lt;br/&amp;gt;535 (Comm. on the Judiciary) accompanying H.R. 6813.&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 166 (2020):&amp;lt;br/&amp;gt;            Aug. 6, considered and passed Senate.&amp;lt;br/&amp;gt;            Dec. 8, considered and passed House.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="ssju00" chamber="S" congress="116" type="S">
+                                
+              <name type="authority-standard">Committee on the Judiciary</name>
+                                
+              <name type="authority-short">Judiciary</name>
+                            
+        </congCommittee>
+         <USCode title="34">
+                                
+              <section detail="(b)" number="21711"></section>
+                                
+              <section detail="(c)(2)" number="21711"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="1133"></pages>
+                                
+              <pages pages="1134"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 3703 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 3703</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 3703 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 3703</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 6813 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 6813</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 34 Section 21711(b)</partNumber>
+              <partNumber>Title 34 Section 21711(c)(2)</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">34 U.S.C. 21711(b)</identifier>
+         <identifier type="USC citation">34 U.S.C. 21711(c)(2)</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 134 Page 1133</partNumber>
+              <partNumber>Volume 134 Page 1134</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">134 Stat. 1133</identifier>
+         <identifier type="Statute citation">134 Stat. 1134</identifier>
+    </relatedItem>
+</mods>
