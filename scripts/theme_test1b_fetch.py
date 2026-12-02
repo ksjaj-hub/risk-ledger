@@ -525,10 +525,39 @@ MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "Au
              "November", "December"]
 
 
+def fhfa_archive():
+    """FHFA's news list today shows only some of the 2023-2024 monthly House Price Index releases. The releases of
+    that time were published under www.fhfa.gov/Media/PublicAffairs/Pages/; their addresses are found in the Internet
+    Archive's index, each is opened at fhfa.gov, and where fhfa.gov no longer serves it the Archive's copy is read.
+    The release's own date line is kept."""
+    cdx = ("https://web.archive.org/cdx/search/cdx?url=www.fhfa.gov/Media/PublicAffairs/Pages/&matchType=prefix"
+           "&from=2023&to=2025&output=json&fl=original,timestamp&filter=statuscode:200&collapse=urlkey&limit=50000")
+    code, raw, lm = get(cdx)
+    rows = json.loads(raw)[1:] if code == 200 else []
+    rows = [r for r in rows if re.search(r"HPI|House-Price", r[0], re.I) and not re.search(r"Quarter|Q[1-4]", r[0])]
+    save("fhfa/archive-index.json", cdx, json.dumps(rows, indent=0).encode(), status=code if code != 200 else 200,
+         note="addresses only, monthly House Price Index releases")
+    for original, ts in rows:
+        live = "https://" + re.sub(r"^https?://", "", original)
+        c1, r1, _ = get(live)
+        src, body = (live, r1) if c1 == 200 and b"House Price" in r1 else (f"https://web.archive.org/web/{ts}id_/{original}", None)
+        if body is None:
+            c1, body, _ = get(src)
+            if c1 != 200:
+                continue
+        t = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", text(body))
+        t = html_unescape(re.sub(r"<[^>]+>", " ", re.sub(r"(?i)<br\s*/?>|</(p|div|h\d|span)>", "\n", t)))
+        t = "\n".join(re.sub(r"[ \t\xa0]+", " ", l).strip() for l in t.splitlines() if l.strip())
+        i = t.find("Washington, D.C.")
+        name = re.sub(r"[^a-z0-9]+", "-", original.rsplit("/", 1)[1].lower())[:80]
+        save(f"fhfa/archived/{name}.txt", src, body, extract=f"original: {live}\nlive_status: {c1}\n" + t[max(0, i - 600):max(0, i - 600) + 3000] + "\n",
+             note="the release text around its date line")
+
+
 GROUPS = {"bls": bls, "treasury": treasury, "fed": fed, "h8": h8_releases, "ofr": ofr, "eia": eia, "mts": mts,
           "fhfa": fhfa, "cdc": cdc, "nbs": nbs, "events": events,
           "mts_pdfs": mts_pdfs, "fhfa_news": fhfa_news, "events2": events2, "nbs_archive": nbs_archive,
-          "treasury_letters": treasury_letters, "links": links, "h15": h15}
+          "treasury_letters": treasury_letters, "links": links, "h15": h15, "fhfa_archive": fhfa_archive}
 
 
 def main(names):
