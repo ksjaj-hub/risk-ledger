@@ -2185,15 +2185,44 @@
    "kept": "as served",
    "file": "events/treasury-press-debt-limit-5.html"
   },
-  "events/treasury-press-list.json": {
-   "url": "https://home.treasury.gov/news/press-releases?page=N",
+  "events/treasury-press-jy2763.txt": {
+   "url": "https://home.treasury.gov/news/press-releases/jy2763/",
    "status": 200,
-   "read_at_utc": "2026-12-02T04:32Z",
-   "bytes": 2,
-   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-   "note": "debt limit press releases found on the list pages",
+   "read_at_utc": "2026-12-02T04:34Z",
+   "bytes": 65270,
+   "sha256": "e02e149f962d7c09b743c636b90002f8f9f6df0f0b150b818c93af7674defc2f",
+   "note": "text of the press release",
+   "kept": "extract",
+   "file": "events/treasury-press-jy2763.txt"
+  },
+  "events/treasury-press-jy2798.txt": {
+   "url": "https://home.treasury.gov/news/press-releases/jy2798/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:34Z",
+   "bytes": 66062,
+   "sha256": "12821d6a11a6ef1578723e40402e50427515bdbef3ac0d07c5dbb65b4eeb2449",
+   "note": "text of the press release",
+   "kept": "extract",
+   "file": "events/treasury-press-jy2798.txt"
+  },
+  "events/treasury-press-list.json": {
+   "url": "https://home.treasury.gov/news-data/press-releases/manifest.json",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:34Z",
+   "bytes": 360,
+   "sha256": "f66c2b604c8907c4d7e1904a05b81a0f21a33cb95dd7e30bdbf4cac875f9281c",
+   "note": "debt limit press releases among 32698 listed",
    "kept": "as served",
    "file": "events/treasury-press-list.json"
+  },
+  "events/treasury-press-manifest.json": {
+   "url": "https://home.treasury.gov/news-data/press-releases/manifest.json",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:34Z",
+   "bytes": 6610,
+   "sha256": "a27dbe72fa5d3c47505dc41efb9219af2fa8ccc58675321b3e98058950806b7c",
+   "kept": "as served",
+   "file": "events/treasury-press-manifest.json"
   },
   "events/usc-3-15.html": {
    "url": "https://www.govinfo.gov/content/pkg/USCODE-2020-title3/html/USCODE-2020-title3-chap1-sec15.htm",
@@ -2319,6 +2348,16 @@
    "last_modified": "Wed, 18 Nov 2026 19:00:32 GMT",
    "kept": "as served",
    "file": "fed/fomccalendars.html"
+  },
+  "fed/h15-series.csv": {
+   "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:34Z",
+   "bytes": 4291200,
+   "sha256": "2e0c3cd26317896a4f0b5b873affd9ac3c56d50b5255adb82a515f8e20cf03d1",
+   "note": "Data Download Program, the whole release as one zip; only the 10-year series are kept",
+   "kept": "extract",
+   "file": "fed/h15-series.csv"
   },
   "fed/h41-series.csv": {
    "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H41&filetype=zip",
@@ -3058,18 +3097,18 @@
   "fhfa/news-release-0.html": {
    "url": "https://www.fhfa.gov/news/news-release?page=0",
    "status": 200,
-   "read_at_utc": "2026-12-02T03:32Z",
+   "read_at_utc": "2026-12-02T04:34Z",
    "bytes": 98579,
-   "sha256": "fb4806fe144dc069f19be69fb3810d2762e7d8935c6d3718726d4882d3cc2df6",
+   "sha256": "056cae72e8754022f73a25d7f75fcdeaf09a48d0ab544acdcd22f42aca693ee5",
    "kept": "as served",
    "file": "fhfa/news-release-0.html"
   },
   "fhfa/news-releases.json": {
    "url": "https://www.fhfa.gov/news/news-release?page=N",
    "status": 200,
-   "read_at_utc": "2026-12-02T03:32Z",
-   "bytes": 6789,
-   "sha256": "d0d3e9c50f88da05b9a30dec31c326f4204c44e52b81764d26d331587c702ec5",
+   "read_at_utc": "2026-12-02T04:34Z",
+   "bytes": 18728,
+   "sha256": "bfab6704a6809bfa11b5d546ef58a9d57ee46ce215473e6788bd1be850b0524d",
    "note": "links, titles and dates read from the list pages; pages are not kept",
    "kept": "as served",
    "file": "fhfa/news-releases.json"
@@ -3083,6 +3122,86 @@
    "last_modified": "Wed, 02 Dec 2026 03:23:49 GMT",
    "kept": "as served",
    "file": "fhfa/news.html"
+  },
+  "fhfa/release/2023-09-21.txt": {
+   "url": "https://www.fhfa.gov/news/news-release/fhfa-house-price-index-up-0.8-percent-in-july-up-4.6-percent-from-last-year-2023",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:34Z",
+   "bytes": 81010,
+   "sha256": "7d6f158b0fbba5b180a401451b23daac8137d4ec884a5e3aa4b2afd5ef61b128",
+   "note": "the release's text, first 4,000 characters",
+   "kept": "extract",
+   "file": "fhfa/release/2023-09-21.txt"
+  },
+  "fhfa/release/2023-12-21.txt": {
+   "url": "https://www.fhfa.gov/news/news-release/fhfa-house-price-index-up-0.3-percent-in-october-up-6.3-percent-from-last-year",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:34Z",
+   "bytes": 81960,
+   "sha256": "d98fb55103a9177459d3e37107a934a9ccd21abfc373af2014d5b28b503f944c",
+   "note": "the release's text, first 4,000 characters",
+   "kept": "extract",
+   "file": "fhfa/release/2023-12-21.txt"
+  },
+  "fhfa/release/2024-03-25.txt": {
+   "url": "https://www.fhfa.gov/news/news-release/fhfa-house-price-index-down-0.1-percent-in-january-up-6.3-percent-from-last-year",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:34Z",
+   "bytes": 82156,
+   "sha256": "4dd2b7cadd79160a89fab9208e989316faa59b1cb6589b686596ac89ba413a33",
+   "note": "the release's text, first 4,000 characters",
+   "kept": "extract",
+   "file": "fhfa/release/2024-03-25.txt"
+  },
+  "fhfa/release/2024-06-21.txt": {
+   "url": "https://www.fhfa.gov/news/news-release/fhfa-house-price-index-up-0.2-percent-in-april-up-6.3-percent-from-last-year",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:34Z",
+   "bytes": 82240,
+   "sha256": "7600d4934c5874134079c7a393ce0ff77f01b7eb803b68ecf2575df1ccd02455",
+   "note": "the release's text, first 4,000 characters",
+   "kept": "extract",
+   "file": "fhfa/release/2024-06-21.txt"
+  },
+  "fhfa/release/2024-09-17.txt": {
+   "url": "https://www.fhfa.gov/news/news-release/fhfa-house-price-index-up-0.1-percent-in-july-up-4.5-percent-from-last-year",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:34Z",
+   "bytes": 83160,
+   "sha256": "29d57d4a2ee2215ffba46ab02328051bf3b0f9109efc929ea51d783c2a6e73c5",
+   "note": "the release's text, first 4,000 characters",
+   "kept": "extract",
+   "file": "fhfa/release/2024-09-17.txt"
+  },
+  "fhfa/release/2024-09-30.txt": {
+   "url": "https://www.fhfa.gov/news/news-release/fhfa-expands-housing-market-data-resources-with-new-manufactured-house-price-index",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:34Z",
+   "bytes": 84971,
+   "sha256": "c8720df3b3a5d4f2742a4587a5be71ad72c1f5f474f32b0c94e76081e02aa0b9",
+   "note": "the release's text, first 4,000 characters",
+   "kept": "extract",
+   "file": "fhfa/release/2024-09-30.txt"
+  },
+  "fhfa/release/2024-10-28.txt": {
+   "url": "https://www.fhfa.gov/news/news-release/fhfa-house-price-index-up-0.3-percent-in-august-up-4.2-percent-from-last-year",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:34Z",
+   "bytes": 83453,
+   "sha256": "820179d158a35daaba96e88e6a25ffa8be8f5af5cab6283aae92d7eb3b47e22b",
+   "note": "the release's text, first 4,000 characters",
+   "kept": "extract",
+   "file": "fhfa/release/2024-10-28.txt"
+  },
+  "fhfa/release/2024-11-18.txt": {
+   "url": "https://www.fhfa.gov/news/news-release/u.s.-house-prices-rise-4.3-percent-over-the-prior-year-up-0.7-percent-from-the-second-quarter-of-2024",
+   "status": 200,
+   "read_at_utc": "2026-12-02T04:34Z",
+   "bytes": 84993,
+   "sha256": "9940c393530a02f02d438b5105278a360f78e6186ad67db8cbd6e68311bc6328",
+   "note": "the release's text, first 4,000 characters",
+   "kept": "extract",
+   "file": "fhfa/release/2024-11-18.txt"
   },
   "mts/mts_table_1.json": {
    "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_1?filter=record_date:gte:2012-01-01&sort=record_date&format=json&page[size]=10000&page[number]=1",
