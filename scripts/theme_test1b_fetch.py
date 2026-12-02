@@ -516,9 +516,11 @@ def links():
         out[url] = {"opened": fetch_url, "status": code, "dates": sorted(want[url]),
                     "date_shown": found, "data_page": is_data_page}
         print("  link", code, url[:100], found, flush=True)
-    body = json.dumps({"checked_at_utc": NOW, "links": out}, indent=1).encode()
-    save("link-check.json", "theme/test1/conditions.json links", body,
-         note="status and whether the document shows its date; a data page for a daily or weekly series carries no date")
+    # kept beside conditions.json, not in series/ (series/ is append-only once merged)
+    (ROOT / "theme" / "test1" / "link-check.json").write_text(json.dumps(
+        {"note": "Written by scripts/theme_test1b_fetch.py links in GitHub Actions: every document link in "
+                 "theme/test1/conditions.json opened, with its status and whether it shows its date. A data page for a "
+                 "daily or weekly series carries no date.", "checked_at_utc": NOW, "links": out}, indent=1) + "\n")
 
 
 MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
@@ -573,6 +575,8 @@ def main(names):
             INDEX[f"_failed/{n}"] = {"error": f"{type(e).__name__} {e}"[:300], "read_at_utc": NOW}
         else:
             INDEX.pop(f"_failed/{n}", None)
+    if list(names) == ["links"]:
+        return
     (OUT / "index.json").write_text(json.dumps({"note": "Written by scripts/theme_test1b_fetch.py in GitHub Actions.",
                                                 "files": dict(sorted(INDEX.items()))}, indent=1) + "\n")
 

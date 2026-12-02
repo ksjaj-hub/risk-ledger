@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name "risk-ledger-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add theme/test1/series
+          git add theme/test1/series theme/test1/link-check.json
           git diff --cached --quiet && { echo "nothing new"; exit 0; }
           git commit -m "theme test 1b data: $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase origin "${{ github.ref_name }}"
