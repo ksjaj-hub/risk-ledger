@@ -1,7 +1,7 @@
 {
- "checked_at_utc": "2026-12-02T03:03Z",
- "passed": 22,
- "total": 22,
+ "checked_at_utc": "2026-12-02T03:11Z",
+ "passed": 23,
+ "total": 23,
  "checks": [
   {
    "area": "content",
@@ -23,6 +23,13 @@
    "pass": true,
    "now": "0 card markets with no map region",
    "bar": "every card market is placed on the world map (aids/map_regions.json)"
+  },
+  {
+   "area": "content",
+   "id": "share_text",
+   "pass": true,
+   "now": "3 descriptions, 0 still about market states; map and folded chips start hidden",
+   "bar": "page descriptions match the event-risk home; the map and the chip fold stay hidden until data arrive"
   },
   {
    "area": "content",
@@ -154,7 +161,7 @@
    "area": "screen",
    "id": "page_weight",
    "pass": true,
-   "now": "first screen 174 KB in English, 189 KB in Korean; with every card and tab opened 398 KB and 510 KB",
+   "now": "first screen 174 KB in English, 189 KB in Korean; with every card and tab opened 399 KB and 510 KB",
    "bar": "300 KB or less on the first screen, in both languages"
   }
  ],

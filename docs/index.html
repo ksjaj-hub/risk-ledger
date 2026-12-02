@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AFMX: what is left after the news</title>
-<meta name="description" content="A public, dated record of market risk states and of the events behind them. Written down before the outcome is known.">
+<meta name="description" content="A public, dated record of event risks around the world: which are still open and which have resolved. Conditions written down before the outcome is known.">
 <link rel="canonical" href="https://ksjaj-hub.github.io/risk-ledger/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AFMX">
 <meta property="og:url" content="https://ksjaj-hub.github.io/risk-ledger/">
 <meta property="og:title" content="AFMX: what is left after the news">
-<meta property="og:description" content="A public, dated record of market risk states and of the events behind them. Written down before the outcome is known.">
+<meta property="og:description" content="A public, dated record of event risks around the world: which are still open and which have resolved. Conditions written down before the outcome is known.">
 <meta property="og:image" content="https://ksjaj-hub.github.io/risk-ledger/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AFMX: what is left after the news">
-<meta name="twitter:description" content="A public, dated record of market risk states and of the events behind them. Written down before the outcome is known.">
+<meta name="twitter:description" content="A public, dated record of event risks around the world: which are still open and which have resolved. Conditions written down before the outcome is known.">
 <meta name="twitter:image" content="https://ksjaj-hub.github.io/risk-ledger/og.png">
 <link rel="preload" href="data.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
@@ -265,14 +265,14 @@ a.row.th{display:block;padding:10px 0}.row.th .ti{font-weight:600}.row.th .one{w
     <p class="stale" id="stale" role="status" hidden></p>
     <p class="stale" id="late" role="status" hidden></p>
 </section>
-  <section class="sec" data-v="home" id="mapsec"><h2 data-t="mph"></h2><p id="mpsum"></p>
+  <section class="sec" data-v="home" id="mapsec" hidden><h2 data-t="mph"></h2><p id="mpsum"></p>
     <div class="wmap" id="wmap"></div>
     <div class="mreg" id="mreg" role="group"></div>
     <div id="mlist" aria-live="polite"></div>
     <details class="fold" id="mmem"><summary data-t="mpm"></summary><ul id="mmeml" class="mml"></ul></details>
     <p class="hsnote" data-t="mpn"></p>
   </section>
-  <section class="sec" data-v="home"><h2 id="thh"></h2><div id="theme"></div><p class="thn" id="thn"></p><details class="fold bgf" id="bgf"><summary id="bgl"></summary><div id="bg" class="chips"></div></details><a id="alllink" class="morebtn" href="#risks"></a></section>
+  <section class="sec" data-v="home"><h2 id="thh"></h2><div id="theme"></div><p class="thn" id="thn"></p><details class="fold bgf" id="bgf" hidden><summary id="bgl"></summary><div id="bg" class="chips"></div></details><a id="alllink" class="morebtn" href="#risks"></a></section>
   <section class="sec" data-v="home"><div class="top1"><h2 class="lbl" data-t="up"></h2><div id="upcoming"></div></div></section>
   <section class="sec hsec" data-v="home"><div class="hsh"><h2 id="hsech"></h2><a class="more" id="hsall" href="#sectors"></a></div><div id="hsecs" class="secs"></div></section>
   <section class="sec" data-v="risks"><h2 data-t="ev"></h2><p data-t="evp"></p>
@@ -666,7 +666,7 @@ addEventListener("hashchange",()=>route(true));
 document.getElementById("skip").addEventListener("click",ev=>{ev.preventDefault();const f=document.getElementById(tab==="home"?"hh":"vh");f.focus();f.scrollIntoView()});
 {const data=fetch("data.json").then(r=>r.json());  // asked for at once, alongside the screen text
  loadT(lang).then(()=>{route();return data}).then(d=>{D=d;(D.events||[]).forEach(e=>{const c=e.resolution_conditions||{};if(c.resolved_when_all)c.resolved_when_all=c.resolved_when_all.map(cw)});return lang==="ko"?loadKo():0}).then(()=>route())
-  .catch(()=>{const f=document.getElementById("stale");f.hidden=false;f.textContent=T[lang]?T[lang].fail:lang==="ko"?"자료를 불러오지 못했습니다":"Data could not be loaded"})}
+  .catch(()=>{document.querySelectorAll("section.sec[data-v~=home]").forEach(x=>x.hidden=true);const f=document.getElementById("stale");f.hidden=false;f.textContent=T[lang]?T[lang].fail:lang==="ko"?"자료를 불러오지 못했습니다":"Data could not be loaded"})}
 
 (function(){
   const f=document.getElementById("subf"),m=document.getElementById("subm"),st=document.getElementById("subs"),b=f.querySelector("button");

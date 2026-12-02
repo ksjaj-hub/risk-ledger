@@ -25,6 +25,9 @@ add("content","map_notes_primary",covWeak.length===0,`${covWeak.length} map note
 const MR=JSON.parse(fs.readFileSync(path.join(ROOT,"aids/map_regions.json"),"utf8")),OTHER="RU SA AE QA KW IQ IR IL TR EG ZA NG KZ AU_UNION".split(" "),known=new Set([...Object.entries(MR).filter(([k])=>k!=="note").flatMap(([k,v])=>[k,...v]),...OTHER]);
 const unplaced=[...new Set(ev.flatMap(e=>e.markets))].filter(m=>!known.has(m));
 add("content","map_regions",unplaced.length===0,`${unplaced.length} card markets with no map region${unplaced.length?": "+unplaced.join(", "):""}`,"every card market is placed on the world map (aids/map_regions.json)");
+// the share preview and the first paint describe the event record, not the retired market-state score; data-dependent home parts start hidden
+{const H=fs.readFileSync(path.join(ROOT,"docs/index.html"),"utf8"),meta=[...H.matchAll(/<meta (?:name|property)="(?:description|og:description|twitter:description)" content="([^"]*)"/g)].map(x=>x[1]),bad=meta.filter(x=>/risk states|Calm|Stress/.test(x)),pre=["mapsec","bgf"].filter(id=>!new RegExp(`id="${id}"[^>]*\\shidden`).test(H));
+ add("content","share_text",meta.length===3&&!bad.length&&!pre.length,`${meta.length} descriptions, ${bad.length} still about market states; ${pre.length?"not hidden before data: "+pre.join(", "):"map and folded chips start hidden"}`,"page descriptions match the event-risk home; the map and the chip fold stay hidden until data arrive");}
 add("content","primary_source_per_card",noPrim===0,`${allSrc.length-noPrim}/${allSrc.length} cards and cases have a primary source`,"every card and case has at least one primary source");
 add("content","no_weak_sources",weak.length===0,`${weak.length} links from sources below the bar (${[...new Set(weak.map(host))].join(", ")})`,"0 (no Wikipedia, blogs, newsletters or fund commentary)");
 const facts=ev.flatMap(e=>e.sourced_facts),linked=facts.filter(f=>typeof f==="object"&&f.url).length;
