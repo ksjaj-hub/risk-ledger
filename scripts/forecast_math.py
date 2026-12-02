@@ -81,6 +81,11 @@ def expectation(open_cards, draws=100000, seed=7):
             "rounds_for_95pct": math.ceil((1.645 * sd / mean) ** 2) if mean else None}
 
 
+def overdue_days(deadline, asof):
+    """Days since a deadline that has passed with no outcome written in; 0 on or before the deadline."""
+    return max(0, (asof - D(deadline)).days)
+
+
 def what_if(pr, pw):
     """Brier of the two questions on one card under each outcome, next to 'nothing happens'."""
     rows = []
@@ -214,6 +219,12 @@ def page(m):
     if nd:
         lab = {"resolved": ("Resolved", "해소"), "neither": ("Neither", "둘 다 아님"), "worsened": ("Worsened", "악화")}
         b.append(two(f'First settlement: {e(nd["title"])}, {nd["deadline"]}', f'첫 채점: {e(nd["title_ko"])}, {nd["deadline"]}', "h3"))
+        if nd.get("overdue_days"):
+            d, n = nd["overdue_days"], nd.get("overdue_cards", 1)
+            b.append(two(f'The deadline passed {d} day{"s" if d > 1 else ""} ago and the result is not written in yet. It is scored as soon as it is.',
+                         f'기한이 {d}일 지났고, 결과는 아직 적지 않았습니다. 적는 대로 채점합니다.', cls="big"))
+            if n > 1:
+                b.append(two(f'{n} cards are past their deadline with no result written in.', f'기한이 지났는데 결과를 적지 않은 카드 {n}장.', cls="su"))
         b.append(two(f'We said {pc(nd["p_resolved"])} resolved and {pc(nd["p_worsened"])} worsened. What each outcome would score:', f'저희는 해소 {pc(nd["p_resolved"])}, 악화 {pc(nd["p_worsened"])}라고 적었습니다. 결과별 점수는 이렇습니다.'))
         b.append('<table><tr>' + two("Outcome", "결과", "th") + "<th>AFMX</th>" + two('"Nothing happens"', '"아무 일도 없다"', "th") + "</tr>" +
                  "".join(f'<tr>{two(*lab[r["outcome"]], "td")}<td>{r["afmx"]:.3f}</td><td>{r["nothing_happens"]:.3f}</td></tr>' for r in nd["what_if"]) + "</table>")
@@ -346,6 +357,9 @@ def build(asof):
     scoring["next_deadline"] = nxt and {"card": nxt["id"], "title": nxt["title"], "title_ko": titles_ko.get(nxt["id"], nxt["title"]), "deadline": nxt["forecasts"][-1]["deadline"],
                                         "p_resolved": nxt["forecasts"][-1]["p_resolved"], "p_worsened": nxt["forecasts"][-1]["p_worsened"],
                                         "what_if": what_if(nxt["forecasts"][-1]["p_resolved"], nxt["forecasts"][-1]["p_worsened"])}
+    if nxt:
+        scoring["next_deadline"]["overdue_days"] = overdue_days(nxt["forecasts"][-1]["deadline"], asof)
+        scoring["next_deadline"]["overdue_cards"] = sum(overdue_days(c["forecasts"][-1]["deadline"], asof) > 0 for c in live)
     m = {"note": "Arithmetic on the card forecasts. Part A scores them; part B reads past events as a second opinion. Thin evidence: see the limits on docs/odds.html.",
          "as_of": asof.isoformat(), "cards_open": sum(c["status"] == "open" for c in cards.values()),
          "scoring": scoring, "history": history(cards, asof), "own_cards": own_cards(cards, asof), "titles_ko": titles_ko}
@@ -387,6 +401,7 @@ def selftest():
     assert wilson(0, 10)[0] == 0 and wilson(10, 10)[1] == 1
     x = expectation([(0.5, 0.0)], draws=20000)
     assert abs(x["expected_brier"] - 0.125) < 1e-9 and abs(x["expected_edge"] - 0.125) < 1e-9 and abs(x["chance_no_better_than_nothing_happens"] - 0.5) < 0.02
+    assert overdue_days("2026-12-12", D("2026-12-12")) == 0 and overdue_days("2026-12-12", D("2026-12-14")) == 2 and overdue_days("2026-12-12", D("2026-12-01")) == 0
     w = what_if(0.7, 0.12)
     assert w[0]["afmx"] == round((0.09 + 0.0144) / 2, 4) and w[0]["nothing_happens"] == 0.5
     print("selftest ok")

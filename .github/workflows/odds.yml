@@ -51,5 +51,7 @@ jobs:
       - name: A deadline has passed with no outcome
         if: steps.score.outputs.status != '0'
         run: |
-          echo "forecast_score.py reported a problem (see the 'Score and redraw' step). Fill in the outcome on the card, then rerun."
+          echo "forecast_score.py reported a problem (see the 'Score and redraw' step)."
+          echo "A card forecast past its deadline: fill in its outcome in events/<card>.json, then rerun."
+          echo "A short question past its release: the 'settle questions' run fills it; check that run's log."
           exit 1
