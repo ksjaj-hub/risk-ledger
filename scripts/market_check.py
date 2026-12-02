@@ -70,7 +70,7 @@ def main():
     res = {"meta": {"generated_at_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                     "config_version": cfg["version"], "rules": cfg["rules"],
                     "warning": "A reading aid. Whether a price is high says nothing about what it will do next. Not a forecast and not a recommendation.",
-                    "sources": {sid: gov_sources.SOURCES[sid][0] for sid in sorted(cache)}},
+                    "sources": {sid: gov_sources.label(sid) for sid in sorted(cache)}},
            "cards": out}
     path.write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
     return 0

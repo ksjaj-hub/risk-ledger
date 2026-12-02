@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Find out why home.treasury.gov answers 404 to the market check's yield file requests (since 2026-12-01).
+Tries each address and user agent, prints status, final URL, content type and the first bytes. Reads nothing else."""
+import re, sys, urllib.error, urllib.request
+
+AGENTS = {"repo": "AFMX risk ledger (https://github.com/ksjaj-hub/risk-ledger)",
+          "email": "AFMX research AFMX.risk@gmail.com",
+          "none": None,
+          "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"}
+B = "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
+URLS = [
+    B + "daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+    B + "daily-treasury-rates.csv/2021/all?type=daily_treasury_yield_curve&field_tdr_date_value=2021&page&_format=csv",
+    B + "daily-treasury-rates.csv/all/2026?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+    B + "daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&_format=csv",
+    B + "pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
+    B + "pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=202611",
+    B + "TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026",
+    B,
+    "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_real_yield_curve&field_tdr_date_value=2026",
+    "https://home.treasury.gov/",
+]
+
+
+def probe(url, ua):
+    h = {"User-Agent": ua} if ua else {}
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=60) as r:
+            body = r.read(4000)
+            return r.status, r.geturl(), r.headers.get("Content-Type"), body
+    except urllib.error.HTTPError as e:
+        return e.code, url, e.headers.get("Content-Type"), e.read(1500)
+    except Exception as e:  # network errors are reported, not retried
+        return None, url, None, str(e).encode()
+
+
+def main():
+    links = set()
+    for url in URLS:
+        for name, ua in AGENTS.items():
+            if url != URLS[0] and name not in ("repo", "browser"):
+                continue
+            code, final, ctype, body = probe(url, ua)
+            print(f"{code} [{name}] {url}\n    -> {final} {ctype}\n    {body[:300]!r}\n", flush=True)
+            if code == 200 and b"<html" in body.lower():
+                links |= set(re.findall(rb'href="([^"]*(?:csv|xml|TextView)[^"]*)"', body))
+    print("links seen:", sorted(links)[:40])
+    import io, zipfile
+    code, final, ctype, body = probe("https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip", AGENTS["repo"])
+    print("H.15 zip", code, ctype, len(body))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

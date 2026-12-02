@@ -5,7 +5,9 @@ FRED's terms are for personal, non-commercial use and forbid putting FRED conten
 selling it (rights/README.md). The market check uses only government series, so it reads them where they are
 published. Each function returns [(YYYY-MM-DD, float)] ascending, skipping missing days, like collect.fetch_series.
 
-  Treasury yields (par curve and real curve)  U.S. Department of the Treasury, home.treasury.gov
+  Treasury yields (par curve and real curve)  U.S. Department of the Treasury, home.treasury.gov; when Treasury
+                                              does not serve its files, the same yields as the Federal Reserve
+                                              Board republishes them in H.15 (federalreserve.gov)
   Federal funds target range                  Federal Reserve Bank of New York, markets.newyorkfed.org (EFFR file)
   Exchange rates (H.10)                       Board of Governors of the Federal Reserve System, federalreserve.gov
   Brent spot price                            U.S. Energy Information Administration, eia.gov
@@ -14,30 +16,33 @@ The series ids are FRED's names for the same numbers, kept so that market/config
 Standard library only.
 
   python scripts/gov_sources.py               # fetch each series and print its first and last day
+  python scripts/gov_sources.py --selftest    # the H.15 reader and the source label on a made-up file, no network
   python scripts/gov_sources.py --compare     # set each series against FRED's copy (needs FRED_API_KEY); exits 1 on a
                                               # mismatch. Run once on 2026-11-30 before the switch: all ten matched on
                                               # 250 common days with no gap. Run it again only if a source changes.
 """
-import datetime as dt, html, json, re, sys, time, urllib.request
+import datetime as dt, html, io, json, re, sys, time, urllib.request, zipfile
 
 UA = {"User-Agent": "AFMX risk ledger (https://github.com/ksjaj-hub/risk-ledger)"}
 MON = {m: i for i, m in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], 1)}
 YEARS = 6  # the market check ranks against the last 1,260 observations, about five years
 
 
-def _get(url, timeout=30):
+def _get(url, timeout=30, tries=3, raw=False):
     last = None
-    for attempt in range(3):
+    for attempt in range(tries):
         t0 = time.time()
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
-                body = r.read().decode("utf-8", "replace")
-            print(f"  fetched {url.split('?')[0]} in {time.time() - t0:.1f}s, {len(body)} chars", flush=True)
+                body = r.read()
+            body = body if raw else body.decode("utf-8", "replace")
+            print(f"  fetched {url.split('?')[0]} in {time.time() - t0:.1f}s, {len(body)} {'bytes' if raw else 'chars'}", flush=True)
             return body
         except Exception as e:  # network errors: retry with backoff
             last = type(e).__name__ + (f" {e.code}" if hasattr(e, "code") else f" {e}"[:80])
             print(f"  failed {url.split('?')[0]} after {time.time() - t0:.1f}s: {last}", flush=True)
-            time.sleep(5 * 2 ** attempt)
+            if attempt + 1 < tries:
+                time.sleep(5 * 2 ** attempt)
     raise RuntimeError(f"could not fetch {url.split('?')[0]}: {last}")
 
 
@@ -50,27 +55,90 @@ def _num(s):
 
 
 _tcache = {}
+_treasury_down = []  # the first failure, so the second curve does not wait out the same refusal
+SERVED = {}  # series id -> who actually served it on this run, for the label written into market/check.json
 
 
 def treasury(kind, column):
     """kind: 'daily_treasury_yield_curve' (nominal par yields) or 'daily_treasury_real_yield_curve'."""
+    if _treasury_down:
+        raise RuntimeError(_treasury_down[0])
     if kind not in _tcache:
         rows = {}
-        for y in range(dt.date.today().year - YEARS + 1, dt.date.today().year + 1):
-            text = _get("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/"
-                        f"{y}/all?type={kind}&field_tdr_date_value={y}&page&_format=csv")
-            lines = [l for l in text.splitlines() if l.strip()]
-            head = [h.strip().strip('"').lower() for h in lines[0].split(",")]
-            for l in lines[1:]:
-                cells = [c.strip().strip('"') for c in l.split(",")]
-                m, d, yy = cells[0].split("/")
-                rows[f"{yy}-{int(m):02d}-{int(d):02d}"] = dict(zip(head, cells))
+        try:
+            for y in range(dt.date.today().year - YEARS + 1, dt.date.today().year + 1):
+                text = _get("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/"
+                            f"{y}/all?type={kind}&field_tdr_date_value={y}&page&_format=csv")
+                lines = [l for l in text.splitlines() if l.strip()]
+                head = [h.strip().strip('"').lower() for h in lines[0].split(",")]
+                for l in lines[1:]:
+                    cells = [c.strip().strip('"') for c in l.split(",")]
+                    m, d, yy = cells[0].split("/")
+                    rows[f"{yy}-{int(m):02d}-{int(d):02d}"] = dict(zip(head, cells))
+        except RuntimeError as e:
+            _treasury_down.append(str(e))
+            raise
         _tcache[kind] = rows
     col = column.lower()
     out = [(d, _num(r.get(col, ""))) for d, r in sorted(_tcache[kind].items())]
     out = [(d, v) for d, v in out if v is not None]
     if not out:
         raise RuntimeError(f"Treasury file has no column {column!r}")
+    return out
+
+
+H15_ZIP = "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip"
+_h15 = {}
+
+
+def h15_series(xml, names, since):
+    """From the H.15 data file (SDMX), the business-day observations of each named series on or after `since`.
+    OBS_VALUE -9999 or a non-number marks a day with no value."""
+    out = {n: [] for n in names}
+    for m in re.finditer(r"<(?:\w+:)?Series\b([^>]*)>(.*?)</(?:\w+:)?Series>", xml, re.S):
+        name = re.search(r'SERIES_NAME="([^"]+)"', m.group(1))
+        if not name or name.group(1) not in out:
+            continue
+        for o in re.finditer(r"<(?:\w+:)?Obs\b([^>]*)/?>", m.group(2)):
+            tp, ov = re.search(r'TIME_PERIOD="([^"]+)"', o.group(1)), re.search(r'OBS_VALUE="([^"]+)"', o.group(1))
+            v = _num(ov.group(1)) if ov else None
+            if tp and v is not None and v != -9999 and tp.group(1) >= since:
+                out[name.group(1)].append((tp.group(1), v))
+    return {n: sorted(set(v)) for n, v in out.items()}
+
+
+def h15(name):
+    """Treasury's constant-maturity yields as the Federal Reserve Board publishes them in H.15 (the Board takes them
+    from Treasury). One zip holds the whole release; it is read once per run."""
+    if not _h15:
+        raw = _get(H15_ZIP, timeout=120, raw=True)
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            xml = next(z.read(n).decode("utf-8", "replace") for n in z.namelist()
+                       if n.lower().endswith("_data.xml"))
+        since = dt.date.today().replace(year=dt.date.today().year - YEARS, day=1).isoformat()
+        _h15.update(h15_series(xml, set(H15.values()), since))
+    if not _h15.get(name):
+        raise RuntimeError(f"H.15 has no series {name}")
+    return _h15[name]
+
+
+# Treasury's own columns and the H.15 series that carry the same yields
+TREASURY = {"DGS1MO": ("daily_treasury_yield_curve", "1 Mo"), "DGS3MO": ("daily_treasury_yield_curve", "3 Mo"),
+            "DGS2": ("daily_treasury_yield_curve", "2 Yr"), "DGS5": ("daily_treasury_yield_curve", "5 Yr"),
+            "DFII5": ("daily_treasury_real_yield_curve", "5 YR")}
+H15 = {"DGS1MO": "RIFLGFCM01_N.B", "DGS3MO": "RIFLGFCM03_N.B", "DGS2": "RIFLGFCY02_N.B", "DGS5": "RIFLGFCY05_N.B",
+       "DFII5": "RIFLGFCY05_XII_N.B"}
+
+
+def treasury_yield(sid):
+    """Treasury's file first; if Treasury refuses it (404 from 2026-12-01), H.15. SERVED says which one answered."""
+    try:
+        out = treasury(*TREASURY[sid])
+        SERVED[sid] = "treasury"
+    except RuntimeError as e:
+        print(f"  {sid}: Treasury did not serve its file ({e}); reading H.15 {H15[sid]}", flush=True)
+        out = h15(H15[sid])
+        SERVED[sid] = "h15"
     return out
 
 
@@ -142,11 +210,11 @@ def _diff(a, b):
 
 
 SOURCES = {
-    "DGS1MO": ("U.S. Treasury, daily par yield curve (1 Mo)", lambda: treasury("daily_treasury_yield_curve", "1 Mo")),
-    "DGS3MO": ("U.S. Treasury, daily par yield curve (3 Mo)", lambda: treasury("daily_treasury_yield_curve", "3 Mo")),
-    "DGS2": ("U.S. Treasury, daily par yield curve (2 Yr)", lambda: treasury("daily_treasury_yield_curve", "2 Yr")),
-    "DGS5": ("U.S. Treasury, daily par yield curve (5 Yr)", lambda: treasury("daily_treasury_yield_curve", "5 Yr")),
-    "DFII5": ("U.S. Treasury, daily real yield curve (5 Yr)", lambda: treasury("daily_treasury_real_yield_curve", "5 YR")),
+    "DGS1MO": ("U.S. Treasury, daily par yield curve (1 Mo)", lambda: treasury_yield("DGS1MO")),
+    "DGS3MO": ("U.S. Treasury, daily par yield curve (3 Mo)", lambda: treasury_yield("DGS3MO")),
+    "DGS2": ("U.S. Treasury, daily par yield curve (2 Yr)", lambda: treasury_yield("DGS2")),
+    "DGS5": ("U.S. Treasury, daily par yield curve (5 Yr)", lambda: treasury_yield("DGS5")),
+    "DFII5": ("U.S. Treasury, daily real yield curve (5 Yr)", lambda: treasury_yield("DFII5")),
     "T5YIE": ("Computed here: 5-year par yield minus 5-year real yield, both U.S. Treasury",
               lambda: _diff(get("DGS5"), get("DFII5"))),
     "DFEDTARU": ("Federal Reserve Bank of New York, EFFR file (top of the target range)", fed_target_upper),
@@ -155,6 +223,16 @@ SOURCES = {
     "DCOILBRENTEU": ("U.S. Energy Information Administration, Brent spot (RBRTE)", eia_brent),
 }
 _cache = {}
+
+
+def label(sid):
+    """Who served the series on this run. A Treasury yield read from H.15 says so."""
+    text = SOURCES[sid][0]
+    if SERVED.get(sid) == "h15":
+        return f"{text}, read from the Federal Reserve Board's H.15 ({H15[sid]}) because Treasury did not serve its file"
+    if sid == "T5YIE" and "h15" in (SERVED.get("DGS5"), SERVED.get("DFII5")):
+        return f"{text}; read from the Federal Reserve Board's H.15 because Treasury did not serve its file"
+    return text
 
 
 def get(sid):
@@ -198,7 +276,30 @@ def compare():
     return 1 if bad else 0
 
 
+def selftest():
+    xml = ('<m:DataSet><kf:Series FREQ="9" SERIES_NAME="RIFLGFCY02_N.B" UNIT="Percent">'
+           '<frb:Annotations><common:AnnotationText>2-year Treasury constant maturity</common:AnnotationText></frb:Annotations>'
+           '<frb:Obs OBS_STATUS="A" OBS_VALUE="4.01" TIME_PERIOD="2020-12-31" />'
+           '<frb:Obs OBS_STATUS="A" OBS_VALUE="4.10" TIME_PERIOD="2026-11-27" />'
+           '<frb:Obs OBS_STATUS="ND" OBS_VALUE="-9999" TIME_PERIOD="2026-11-26" />'
+           '<frb:Obs OBS_STATUS="A" OBS_VALUE="4.12" TIME_PERIOD="2026-11-30" /></kf:Series>'
+           '<kf:Series FREQ="9" SERIES_NAME="RIFLGFCY02_N.WF"><frb:Obs OBS_VALUE="9" TIME_PERIOD="2026-11-27" /></kf:Series>'
+           '</m:DataSet>')
+    got = h15_series(xml, {"RIFLGFCY02_N.B", "RIFLGFCM01_N.B"}, "2021-01-01")
+    assert got == {"RIFLGFCY02_N.B": [("2026-11-27", 4.10), ("2026-11-30", 4.12)], "RIFLGFCM01_N.B": []}, got
+    assert set(H15) == set(TREASURY) and all(SOURCES[k][1] for k in H15)
+    SERVED.clear()
+    assert label("DGS2") == SOURCES["DGS2"][0]
+    SERVED.update(DGS2="h15", DGS5="h15")
+    assert "H.15 (RIFLGFCY02_N.B)" in label("DGS2") and "H.15" in label("T5YIE") and "H.15" not in label("DEXJPUS")
+    SERVED.clear()
+    print("gov_sources selftest ok")
+    return 0
+
+
 if __name__ == "__main__":
+    if "--selftest" in sys.argv:
+        sys.exit(selftest())
     if "--compare" in sys.argv:
         sys.exit(compare())
     for sid in SOURCES:
