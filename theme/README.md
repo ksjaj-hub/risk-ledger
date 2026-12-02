@@ -20,3 +20,7 @@ is meant to replace it, and the record of what that rule would have picked. Noth
 - `test1/`: the sources as read by `.github/workflows/theme_test1.yml` (Fed Financial Stability Reports as text with
   each PDF's sha256, the EMV data file) and the 31 past cards taken from the reports' market outreach surveys
   (`test1/fsr_cards.json`).
+- Test 1b failed (2026-12-02, `test1/result-1b.md`). With formula conditions on official monthly data, Table A had a
+  month main in 16 of 80 months and 2 matched the truth (12%); Table B 1 of 22 (5%). Both are below the calendar,
+  document-count and random baselines, and no-main days were above 50%. Every sensitivity run failed too. The
+  conditions (`test1/conditions.json`) were committed before any pick; the data are in `test1/series/`.

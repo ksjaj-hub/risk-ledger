@@ -308,7 +308,7 @@ def run():
     sys.path.insert(0, str(ROOT / "scripts"))
     import theme_test1b
     cond = json.loads(COND.read_text())
-    truth = {mo: set(v) for mo, v in theme_test1b.truth(theme_test1b.emv()).items()}
+    truth = {mo: set(v) for mo, v in theme_test1b.truth(theme_test1b.emv()[1]).items()}
     mapping = json.loads((ROOT / "theme" / "preregistration2.json").read_text())["card_to_category"]["map"]
     res = {"note": "Written by scripts/theme_test1b_run.py --run from theme/test1/conditions.json.", "tables": {}}
     for name, cards in cond["tables"].items():
