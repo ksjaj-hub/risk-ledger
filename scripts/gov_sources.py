@@ -59,25 +59,68 @@ _treasury_down = []  # the first failure, so the second curve does not wait out 
 SERVED = {}  # series id -> who actually served it on this run, for the label written into market/check.json
 
 
+TREASURY_SITE = "https://home.treasury.gov"
+SLUG = {"daily_treasury_yield_curve": "par-yield-curve", "daily_treasury_real_yield_curve": "par-real-yield-curve"}
+
+
+def treasury_files(manifest, slug, first, last):
+    """From Treasury's rates manifest (/api/rates/manifest.json, since its new rates pages of 2026-12-01), the files
+    that hold `slug` for the years first..last: for each year the archive CSV with the narrowest span that covers it
+    (par-yield-curve-rates-2024.csv, par-yield-curve-rates-2020-2023.csv ...), oldest first, then the current month's
+    CSV. A year before `last` that no archive covers is an error; the current year may be only in the current month."""
+    if manifest.get("complete") is not True:
+        raise RuntimeError("Treasury rates manifest is not marked complete")
+    paths = [a.get("path", "") for a in manifest.get("artifacts", [])]
+    spans = []
+    for p in paths:
+        m = re.fullmatch(rf".*/daily-treasury-rate-archives/{re.escape(slug)}-rates-(\d{{4}})(?:-(\d{{4}}))?\.csv", p)
+        if m:
+            spans.append((int(m.group(1)), int(m.group(2) or m.group(1)), p))
+    chosen = []
+    for y in range(first, last + 1):
+        cover = sorted((b - a, a, p) for a, b, p in spans if a <= y <= b)
+        if not cover:
+            if y < last:
+                raise RuntimeError(f"Treasury rates manifest has no {slug} archive for {y}")
+            continue
+        if cover[0][2] not in chosen:
+            chosen.append(cover[0][2])
+    current = [p for p in paths if p.endswith(f"/current-month/{slug}/csv/current-month.csv")]
+    if not current:
+        raise RuntimeError(f"Treasury rates manifest has no current-month file for {slug}")
+    return chosen + current[:1]
+
+
+def treasury_rows(text):
+    """A Treasury rates CSV: a header row (Date, then one column per maturity; case varies between files), then one
+    row per business day with the date as MM/DD/YYYY."""
+    lines = [l for l in text.splitlines() if l.strip()]
+    head = [h.strip().strip('"').lower() for h in lines[0].split(",")]
+    if not head or head[0] != "date":
+        raise RuntimeError(f"Treasury file does not start with a Date column: {lines[0][:80]!r}")
+    rows = {}
+    for l in lines[1:]:
+        cells = [c.strip().strip('"') for c in l.split(",")]
+        m, d, yy = cells[0].split("/")
+        rows[f"{yy}-{int(m):02d}-{int(d):02d}"] = dict(zip(head, cells))
+    return rows
+
+
 def treasury(kind, column):
-    """kind: 'daily_treasury_yield_curve' (nominal par yields) or 'daily_treasury_real_yield_curve'."""
+    """kind: 'daily_treasury_yield_curve' (nominal par yields) or 'daily_treasury_real_yield_curve'. Read from the
+    files Treasury's own rates pages load; later files win on a day both hold."""
     if _treasury_down:
         raise RuntimeError(_treasury_down[0])
     if kind not in _tcache:
         rows = {}
         try:
-            for y in range(dt.date.today().year - YEARS + 1, dt.date.today().year + 1):
-                text = _get("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/"
-                            f"{y}/all?type={kind}&field_tdr_date_value={y}&page&_format=csv")
-                lines = [l for l in text.splitlines() if l.strip()]
-                head = [h.strip().strip('"').lower() for h in lines[0].split(",")]
-                for l in lines[1:]:
-                    cells = [c.strip().strip('"') for c in l.split(",")]
-                    m, d, yy = cells[0].split("/")
-                    rows[f"{yy}-{int(m):02d}-{int(d):02d}"] = dict(zip(head, cells))
-        except RuntimeError as e:
-            _treasury_down.append(str(e))
-            raise
+            manifest = json.loads(_get(TREASURY_SITE + "/api/rates/manifest.json"))
+            this = dt.date.today().year
+            for path in treasury_files(manifest, SLUG[kind], this - YEARS + 1, this):
+                rows.update(treasury_rows(_get(TREASURY_SITE + path)))
+        except (RuntimeError, ValueError, KeyError) as e:
+            _treasury_down.append(f"{type(e).__name__}: {e}")
+            raise RuntimeError(_treasury_down[0]) from e
         _tcache[kind] = rows
     col = column.lower()
     out = [(d, _num(r.get(col, ""))) for d, r in sorted(_tcache[kind].items())]
@@ -131,7 +174,8 @@ H15 = {"DGS1MO": "RIFLGFCM01_N.B", "DGS3MO": "RIFLGFCM03_N.B", "DGS2": "RIFLGFCY
 
 
 def treasury_yield(sid):
-    """Treasury's file first; if Treasury refuses it (404 from 2026-12-01), H.15. SERVED says which one answered."""
+    """Treasury's files first; if Treasury does not serve them, H.15. SERVED says which one answered. (Treasury's old
+    yearly CSV address, daily-treasury-rates.csv/{year}/all, answers 404 since its new rates pages of 2026-12-01.)"""
     try:
         out = treasury(*TREASURY[sid])
         SERVED[sid] = "treasury"
@@ -293,6 +337,35 @@ def selftest():
     SERVED.update(DGS2="h15", DGS5="h15")
     assert "H.15 (RIFLGFCY02_N.B)" in label("DGS2") and "H.15" in label("T5YIE") and "H.15" not in label("DEXJPUS")
     SERVED.clear()
+    a = "/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/"
+    man = {"complete": True, "artifacts": [{"path": a + n} for n in (
+        "par-yield-curve-rates-1990-2023.csv", "par-yield-curve-rates-2020-2023.csv", "par-yield-curve-rates-2020-2023.xml",
+        "par-yield-curve-rates-2024.csv", "par-yield-curve-rates-2025.csv", "par-yield-curve-rates-2026.csv",
+        "par-real-yield-curve-rates-2024.csv")] + [
+        {"path": "/resource-center/data-chart-center/interest-rates/current-month/par-yield-curve/csv/current-month.csv"},
+        {"path": "/resource-center/data-chart-center/interest-rates/current-month/par-real-yield-curve/csv/current-month.csv"}]}
+    got = treasury_files(man, "par-yield-curve", 2021, 2026)
+    assert [x.rsplit("/", 1)[1] for x in got] == ["par-yield-curve-rates-2020-2023.csv", "par-yield-curve-rates-2024.csv",
+                                                  "par-yield-curve-rates-2025.csv", "par-yield-curve-rates-2026.csv",
+                                                  "current-month.csv"], got
+    assert "par-yield-curve/csv" in got[-1]
+    assert [x.rsplit("/", 1)[1] for x in treasury_files(man, "par-yield-curve", 2022, 2027)][-2:] == [
+        "par-yield-curve-rates-2026.csv", "current-month.csv"]  # January: the new year is only in the current month
+    for bad in ({**man, "complete": False}, {"complete": True, "artifacts": man["artifacts"][:6]}):
+        try:
+            treasury_files(bad, "par-yield-curve", 2021, 2026)
+            raise AssertionError("should refuse")
+        except RuntimeError:
+            pass
+    try:
+        treasury_files(man, "par-real-yield-curve", 2021, 2026)  # no archive before 2024
+        raise AssertionError("should refuse")
+    except RuntimeError:
+        pass
+    r = treasury_rows('date,5 yr,7 yr\n01/02/2024,1.75,N/A\n')
+    assert r == {"2024-01-02": {"date": "01/02/2024", "5 yr": "1.75", "7 yr": "N/A"}} and _num("N/A") is None
+    r = treasury_rows('Date,"1 Mo","1.5 Month"\n12/01/2026,4.30,4.32')
+    assert r["2026-12-01"]["1 mo"] == "4.30"
     print("gov_sources selftest ok")
     return 0
 

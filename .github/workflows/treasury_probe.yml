@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: ["claude/treasury-yields-404"]
-    paths: ["scripts/treasury_probe.py", "scripts/gov_sources.py", ".github/workflows/treasury_probe.yml"]
+    paths: ["scripts/gov_sources.py", ".github/workflows/treasury_probe.yml"]
 permissions:
   contents: read
 jobs:
@@ -17,8 +17,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Treasury addresses
-        run: python scripts/treasury_probe.py
       - name: Fallback against FRED's copy
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
