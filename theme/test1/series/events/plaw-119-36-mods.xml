@@ -1,0 +1,276 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1d79cf5d4">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to amend the Fair Credit Reporting Act to prevent consumer reporting agencies from furnishing consumer reports under certain circumstances, and for other purposes.;Homebuyers Privacy Protection Act;Public Law 119-36;</searchTitle>
+         <waisDatabaseName>119_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2025-09-18</dateIngested>
+         <associatedBills>H.R. 2808, 119th Congress
+					</associatedBills>
+         <associatedBills>H.R. 2808, 119th Congress
+					</associatedBills>
+         <associatedBills>S. 1467, 119th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to amend the Fair Credit Reporting Act to prevent consumer reporting agencies from furnishing consumer reports under certain circumstances, and for other purposes.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Homebuyers Privacy Protection Act</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 119-36</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-09-05</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>2 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:119-36</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ36</identifier>
+    <identifier type="local">P0b002ee1d79cf5d4</identifier>
+    <identifier type="ILS system id">001462374</identifier>
+    <identifier type="former package identifier">f:publ036_119</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2025-09-18</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-10-20</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ36</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ36</accessId>
+         <congress>119</congress>
+         <number>36</number>
+         <bill congress="119" context="side note" number="2808" priority="primary" type="HR"></bill>
+         <bill congress="119" context="legislative history" number="2808" priority="primary" type="HR"></bill>
+         <bill congress="119" context="legislative history" number="1467" priority="secondary" type="S"></bill>
+         <shortTitle>Homebuyers Privacy Protection Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 2808 (S. 1467):&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;HOUSE REPORTS: No. 119-166 (Comm. on Financial Services).&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            June 23, considered and passed House.&amp;lt;br/&amp;gt;            Aug. 2, considered and passed Senate.&amp;lt;br/&amp;gt;DAILY COMPILATION OF PRESIDENTIAL DOCUMENTS (2025):&amp;lt;br/&amp;gt;            Sept. 5, Presidential remarks.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="hsba00" chamber="H" congress="119" type="S">
+                                
+              <name type="authority-standard">Committee on Financial Services</name>
+                                
+              <name type="authority-short">Financial Services</name>
+                            
+        </congCommittee>
+         <congReport congress="119" number="166" type="H"></congReport>
+         <USCode title="12">
+                                
+              <section number="1752"></section>
+                                
+              <section number="1813"></section>
+                                
+              <section detail="(c)" number="1813"></section>
+                                
+              <section detail="(i)" number="2605"></section>
+                                
+              <section number="5102"></section>
+                            
+        </USCode>
+         <USCode title="15">
+                                
+              <section number="1681a"></section>
+                                
+              <section detail="(c)" number="1681b"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="493"></pages>
+                                
+              <pages pages="494"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-09-05</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>2 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:119-36</classification>
+    <identifier type="local">P0b002ee1d79cf5d4</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ36</identifier>
+    <identifier type="former package identifier">f:publ036_119</identifier>
+    <identifier type="preferred citation">Public Law 119-36</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-119publ36</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ36/html/PLAW-119publ36.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ36/pdf/PLAW-119publ36.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ36/uslm/PLAW-119publ36.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2025-09-18</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-10-20</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ36</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ36</accessId>
+         <congress>119</congress>
+         <number>36</number>
+         <bill congress="119" context="side note" number="2808" priority="primary" type="HR"></bill>
+         <bill congress="119" context="legislative history" number="2808" priority="primary" type="HR"></bill>
+         <bill congress="119" context="legislative history" number="1467" priority="secondary" type="S"></bill>
+         <shortTitle>Homebuyers Privacy Protection Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 2808 (S. 1467):&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;HOUSE REPORTS: No. 119-166 (Comm. on Financial Services).&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            June 23, considered and passed House.&amp;lt;br/&amp;gt;            Aug. 2, considered and passed Senate.&amp;lt;br/&amp;gt;DAILY COMPILATION OF PRESIDENTIAL DOCUMENTS (2025):&amp;lt;br/&amp;gt;            Sept. 5, Presidential remarks.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="hsba00" chamber="H" congress="119" type="S">
+                                
+              <name type="authority-standard">Committee on Financial Services</name>
+                                
+              <name type="authority-short">Financial Services</name>
+                            
+        </congCommittee>
+         <congReport congress="119" number="166" type="H"></congReport>
+         <USCode title="12">
+                                
+              <section number="1752"></section>
+                                
+              <section number="1813"></section>
+                                
+              <section detail="(c)" number="1813"></section>
+                                
+              <section detail="(i)" number="2605"></section>
+                                
+              <section number="5102"></section>
+                            
+        </USCode>
+         <USCode title="15">
+                                
+              <section number="1681a"></section>
+                                
+              <section detail="(c)" number="1681b"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="493"></pages>
+                                
+              <pages pages="494"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 2808 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 2808</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 2808 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 2808</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 1467 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 1467</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 12 Section 1752</partNumber>
+              <partNumber>Title 12 Section 1813</partNumber>
+              <partNumber>Title 12 Section 1813(c)</partNumber>
+              <partNumber>Title 12 Section 2605(i)</partNumber>
+              <partNumber>Title 12 Section 5102</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">12 U.S.C. 1752</identifier>
+         <identifier type="USC citation">12 U.S.C. 1813</identifier>
+         <identifier type="USC citation">12 U.S.C. 1813(c)</identifier>
+         <identifier type="USC citation">12 U.S.C. 2605(i)</identifier>
+         <identifier type="USC citation">12 U.S.C. 5102</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 15 Section 1681a</partNumber>
+              <partNumber>Title 15 Section 1681b(c)</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">15 U.S.C. 1681a</identifier>
+         <identifier type="USC citation">15 U.S.C. 1681b(c)</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 139 Page 493</partNumber>
+              <partNumber>Volume 139 Page 494</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">139 Stat. 493</identifier>
+         <identifier type="Statute citation">139 Stat. 494</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Report 166 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="congressional report citation">H. Rept. 119-166</identifier>
+    </relatedItem>
+</mods>

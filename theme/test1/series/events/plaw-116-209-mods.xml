@@ -1,0 +1,267 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1aa6c2672">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to require the Secretary of the Treasury to mint a coin in commemoration of the 100th anniversary of the establishment of the Negro Leagues baseball.;Negro Leagues Baseball Centennial Commemorative Coin Act;Public Law 116-209;</searchTitle>
+         <waisDatabaseName>116_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2020-12-22</dateIngested>
+         <associatedBills>H.R. 4104, 116th Congress
+					</associatedBills>
+         <associatedBills>H.R. 4104, 116th Congress
+					</associatedBills>
+         <associatedBills>S. 2321, 116th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to require the Secretary of the Treasury to mint a coin in commemoration of the 100th anniversary of the establishment of the Negro Leagues baseball.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Negro Leagues Baseball Centennial Commemorative Coin Act</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 116-209</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-04</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>5 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-209</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ209</identifier>
+    <identifier type="local">P0b002ee1aa6c2672</identifier>
+    <identifier type="ILS system id">001134525</identifier>
+    <identifier type="former package identifier">f:publ209_116</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2020-12-22</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ209</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ209</accessId>
+         <congress>116</congress>
+         <number>209</number>
+         <bill congress="116" context="side note" number="4104" priority="primary" type="HR"></bill>
+         <bill congress="116" context="legislative history" number="4104" priority="primary" type="HR"></bill>
+         <bill congress="116" context="legislative history" number="2321" priority="secondary" type="S"></bill>
+         <shortTitle>Negro Leagues Baseball Centennial Commemorative Coin Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 4104 (S. 2321):&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 166 (2020):&amp;lt;br/&amp;gt;            Sept. 22, considered and passed House.&amp;lt;br/&amp;gt;            Nov. 16, considered and passed Senate.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="31">
+                                
+              <section number="5103"></section>
+                                
+              <section detail="(b)" number="5112"></section>
+                                
+              <section detail="(m)" number="5112"></section>
+                                
+              <section detail="(m)(1)" number="5112"></section>
+                                
+              <section number="5134"></section>
+                                
+              <section detail="(f)" number="5134"></section>
+                                
+              <section detail="(f)(1)" number="5134"></section>
+                                
+              <section detail="(f)(2)" number="5134"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="1011"></pages>
+                                
+              <pages pages="1012"></pages>
+                                
+              <pages pages="1013"></pages>
+                                
+              <pages pages="1014"></pages>
+                                
+              <pages pages="1015"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-04</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>5 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-209</classification>
+    <identifier type="local">P0b002ee1aa6c2672</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ209</identifier>
+    <identifier type="former package identifier">f:publ209_116</identifier>
+    <identifier type="preferred citation">Public Law 116-209</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-116publ209</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ209/html/PLAW-116publ209.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ209/pdf/PLAW-116publ209.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ209/uslm/PLAW-116publ209.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2020-12-22</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ209</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ209</accessId>
+         <congress>116</congress>
+         <number>209</number>
+         <bill congress="116" context="side note" number="4104" priority="primary" type="HR"></bill>
+         <bill congress="116" context="legislative history" number="4104" priority="primary" type="HR"></bill>
+         <bill congress="116" context="legislative history" number="2321" priority="secondary" type="S"></bill>
+         <shortTitle>Negro Leagues Baseball Centennial Commemorative Coin Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 4104 (S. 2321):&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 166 (2020):&amp;lt;br/&amp;gt;            Sept. 22, considered and passed House.&amp;lt;br/&amp;gt;            Nov. 16, considered and passed Senate.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="31">
+                                
+              <section number="5103"></section>
+                                
+              <section detail="(b)" number="5112"></section>
+                                
+              <section detail="(m)" number="5112"></section>
+                                
+              <section detail="(m)(1)" number="5112"></section>
+                                
+              <section number="5134"></section>
+                                
+              <section detail="(f)" number="5134"></section>
+                                
+              <section detail="(f)(1)" number="5134"></section>
+                                
+              <section detail="(f)(2)" number="5134"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="1011"></pages>
+                                
+              <pages pages="1012"></pages>
+                                
+              <pages pages="1013"></pages>
+                                
+              <pages pages="1014"></pages>
+                                
+              <pages pages="1015"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 4104 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 4104</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 4104 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 4104</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 2321 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 2321</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 31 Section 5103</partNumber>
+              <partNumber>Title 31 Section 5112(b)</partNumber>
+              <partNumber>Title 31 Section 5112(m)</partNumber>
+              <partNumber>Title 31 Section 5112(m)(1)</partNumber>
+              <partNumber>Title 31 Section 5134</partNumber>
+              <partNumber>Title 31 Section 5134(f)</partNumber>
+              <partNumber>Title 31 Section 5134(f)(1)</partNumber>
+              <partNumber>Title 31 Section 5134(f)(2)</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">31 U.S.C. 5103</identifier>
+         <identifier type="USC citation">31 U.S.C. 5112(b)</identifier>
+         <identifier type="USC citation">31 U.S.C. 5112(m)</identifier>
+         <identifier type="USC citation">31 U.S.C. 5112(m)(1)</identifier>
+         <identifier type="USC citation">31 U.S.C. 5134</identifier>
+         <identifier type="USC citation">31 U.S.C. 5134(f)</identifier>
+         <identifier type="USC citation">31 U.S.C. 5134(f)(1)</identifier>
+         <identifier type="USC citation">31 U.S.C. 5134(f)(2)</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 134 Page 1011</partNumber>
+              <partNumber>Volume 134 Page 1012</partNumber>
+              <partNumber>Volume 134 Page 1013</partNumber>
+              <partNumber>Volume 134 Page 1014</partNumber>
+              <partNumber>Volume 134 Page 1015</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">134 Stat. 1011</identifier>
+         <identifier type="Statute citation">134 Stat. 1012</identifier>
+         <identifier type="Statute citation">134 Stat. 1013</identifier>
+         <identifier type="Statute citation">134 Stat. 1014</identifier>
+         <identifier type="Statute citation">134 Stat. 1015</identifier>
+    </relatedItem>
+</mods>

@@ -1,0 +1,201 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1db48f2da">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to require the Attorney General to release all documents and records in possession of the Department of Justice relating to Jeffrey Epstein, and for other purposes.;Epstein Files Transparency Act;Public Law 119-38;</searchTitle>
+         <waisDatabaseName>119_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2025-12-12</dateIngested>
+         <associatedBills>H.R. 4405, 119th Congress
+					</associatedBills>
+         <associatedBills>H.R. 4405, 119th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to require the Attorney General to release all documents and records in possession of the Department of Justice relating to Jeffrey Epstein, and for other purposes.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Epstein Files Transparency Act</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 119-38</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-11-19</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>4 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:119-38</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ38</identifier>
+    <identifier type="local">P0b002ee1db48f2da</identifier>
+    <identifier type="ILS system id">001465092</identifier>
+    <identifier type="former package identifier">f:publ038_119</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2025-12-12</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2025-12-12</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ38</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ38</accessId>
+         <congress>119</congress>
+         <number>38</number>
+         <bill congress="119" context="side note" number="4405" priority="primary" type="HR"></bill>
+         <bill congress="119" context="legislative history" number="4405" priority="primary" type="HR"></bill>
+         <shortTitle>Epstein Files Transparency Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 4405:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            Nov. 18, considered and passed House.&amp;lt;br/&amp;gt;            Nov. 19, considered and passed Senate.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="18">
+                                
+              <section number="2252-2252A"></section>
+                                
+              <section number="2256"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="656"></pages>
+                                
+              <pages pages="657"></pages>
+                                
+              <pages pages="658"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-11-19</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>4 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:119-38</classification>
+    <identifier type="local">P0b002ee1db48f2da</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ38</identifier>
+    <identifier type="former package identifier">f:publ038_119</identifier>
+    <identifier type="preferred citation">Public Law 119-38</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-119publ38</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ38/html/PLAW-119publ38.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ38/pdf/PLAW-119publ38.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ38/uslm/PLAW-119publ38.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2025-12-12</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2025-12-12</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ38</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ38</accessId>
+         <congress>119</congress>
+         <number>38</number>
+         <bill congress="119" context="side note" number="4405" priority="primary" type="HR"></bill>
+         <bill congress="119" context="legislative history" number="4405" priority="primary" type="HR"></bill>
+         <shortTitle>Epstein Files Transparency Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 4405:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            Nov. 18, considered and passed House.&amp;lt;br/&amp;gt;            Nov. 19, considered and passed Senate.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="18">
+                                
+              <section number="2252-2252A"></section>
+                                
+              <section number="2256"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="656"></pages>
+                                
+              <pages pages="657"></pages>
+                                
+              <pages pages="658"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 4405 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 4405</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 4405 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 4405</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 18 Section 2252-2252A</partNumber>
+              <partNumber>Title 18 Section 2256</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">18 U.S.C. 2252-2252A</identifier>
+         <identifier type="USC citation">18 U.S.C. 2256</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 139 Page 656</partNumber>
+              <partNumber>Volume 139 Page 657</partNumber>
+              <partNumber>Volume 139 Page 658</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">139 Stat. 656</identifier>
+         <identifier type="Statute citation">139 Stat. 657</identifier>
+         <identifier type="Statute citation">139 Stat. 658</identifier>
+    </relatedItem>
+</mods>

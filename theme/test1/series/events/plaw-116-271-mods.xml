@@ -1,0 +1,488 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1abcbcc10">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to reauthorize the Integrated Coastal and Ocean Observation System Act of 2009, to clarify the authority of the Administrator of the National Oceanic and Atmospheric Administration with respect to post-storm assessments, and to require the establishment of a National Water Center, and for other purposes.;Coordinated Ocean Observations and Research Act of 2020;Public Law 116-271;</searchTitle>
+         <waisDatabaseName>116_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2021-03-09</dateIngested>
+         <associatedBills>S. 914, 116th Congress
+					</associatedBills>
+         <associatedBills>S. 914, 116th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to reauthorize the Integrated Coastal and Ocean Observation System Act of 2009, to clarify the authority of the Administrator of the National Oceanic and Atmospheric Administration with respect to post-storm assessments, and to require the establishment of a National Water Center, and for other purposes.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Coordinated Ocean Observations and Research Act of 2020</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 116-271</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-31</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>18 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-271</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ271</identifier>
+    <identifier type="local">P0b002ee1abcbcc10</identifier>
+    <identifier type="ILS system id">001138673</identifier>
+    <identifier type="former package identifier">f:publ271_116</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2021-03-09</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ271</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ271</accessId>
+         <congress>116</congress>
+         <number>271</number>
+         <bill congress="116" context="side note" number="914" priority="primary" type="S"></bill>
+         <bill congress="116" context="legislative history" number="914" priority="primary" type="S"></bill>
+         <shortTitle>Coordinated Ocean Observations and Research Act of 2020</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 914:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;SENATE REPORTS: No. 116-168 (Comm. on Commerce, Science, and &amp;lt;br/&amp;gt;Transportation).&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 166 (2020):&amp;lt;br/&amp;gt;            July 30, considered and passed Senate.&amp;lt;br/&amp;gt;            Dec. 3, considered and passed House, amended.&amp;lt;br/&amp;gt;            Dec. 16, Senate concurred in House amendment.&amp;lt;br/&amp;gt;DAILY COMPILATION OF PRESIDENTIAL DOCUMENTS (2020):&amp;lt;br/&amp;gt;            Dec. 31, Presidential statement.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="sscm00" chamber="S" congress="116" type="S">
+                                
+              <name type="authority-standard">Committee on Commerce, Science, and Transportation</name>
+                                
+              <name type="authority-short">Commerce, Science, and Transportation</name>
+                            
+        </congCommittee>
+         <congReport congress="116" number="168" type="S"></congReport>
+         <USCode title="31">
+                                
+              <section detail="(a)" number="1105"></section>
+                            
+        </USCode>
+         <USCode title="33">
+                                
+              <section number="1122"></section>
+                                
+              <section number="3601"></section>
+                                
+              <section detail="et seq." number="3601"></section>
+                                
+              <section number="3602"></section>
+                                
+              <section detail="(b)" number="3603"></section>
+                                
+              <section detail="(b)(3)" number="3603"></section>
+                                
+              <section detail="(c)" number="3603"></section>
+                                
+              <section detail="(d)" number="3603"></section>
+                                
+              <section detail="(e)" number="3603"></section>
+                                
+              <section detail="(a)" number="3604"></section>
+                                
+              <section number="3606"></section>
+                                
+              <section number="3607"></section>
+                                
+              <section number="3608"></section>
+                                
+              <section number="3610"></section>
+                                
+              <section number="3611"></section>
+                                
+              <section detail="(c)" number="3703"></section>
+                                
+              <section number="3704"></section>
+                                
+              <section detail="(b)" number="3704"></section>
+                                
+              <section detail="(c)" number="3704"></section>
+                                
+              <section detail="(e)" number="3704"></section>
+                                
+              <section detail="(a)" number="3705"></section>
+                                
+              <section detail="(a)" number="3706"></section>
+                            
+        </USCode>
+         <USCode title="42">
+                                
+              <section number="4057"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="123">
+                                
+              <pages pages="991"></pages>
+                            
+        </statuteAtLarge>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="3331"></pages>
+                                
+              <pages pages="3332"></pages>
+                                
+              <pages pages="3333"></pages>
+                                
+              <pages pages="3334"></pages>
+                                
+              <pages pages="3335"></pages>
+                                
+              <pages pages="3336"></pages>
+                                
+              <pages pages="3337"></pages>
+                                
+              <pages pages="3338"></pages>
+                                
+              <pages pages="3339"></pages>
+                                
+              <pages pages="3340"></pages>
+                                
+              <pages pages="3341"></pages>
+                                
+              <pages pages="3342"></pages>
+                                
+              <pages pages="3343"></pages>
+                                
+              <pages pages="3344"></pages>
+                                
+              <pages pages="3345"></pages>
+                                
+              <pages pages="3346"></pages>
+                                
+              <pages pages="3347"></pages>
+                                
+              <pages pages="3348"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-31</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>18 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-271</classification>
+    <identifier type="local">P0b002ee1abcbcc10</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ271</identifier>
+    <identifier type="former package identifier">f:publ271_116</identifier>
+    <identifier type="preferred citation">Public Law 116-271</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-116publ271</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ271/html/PLAW-116publ271.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ271/pdf/PLAW-116publ271.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ271/uslm/PLAW-116publ271.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2021-03-09</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ271</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ271</accessId>
+         <congress>116</congress>
+         <number>271</number>
+         <bill congress="116" context="side note" number="914" priority="primary" type="S"></bill>
+         <bill congress="116" context="legislative history" number="914" priority="primary" type="S"></bill>
+         <shortTitle>Coordinated Ocean Observations and Research Act of 2020</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 914:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;SENATE REPORTS: No. 116-168 (Comm. on Commerce, Science, and &amp;lt;br/&amp;gt;Transportation).&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 166 (2020):&amp;lt;br/&amp;gt;            July 30, considered and passed Senate.&amp;lt;br/&amp;gt;            Dec. 3, considered and passed House, amended.&amp;lt;br/&amp;gt;            Dec. 16, Senate concurred in House amendment.&amp;lt;br/&amp;gt;DAILY COMPILATION OF PRESIDENTIAL DOCUMENTS (2020):&amp;lt;br/&amp;gt;            Dec. 31, Presidential statement.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="sscm00" chamber="S" congress="116" type="S">
+                                
+              <name type="authority-standard">Committee on Commerce, Science, and Transportation</name>
+                                
+              <name type="authority-short">Commerce, Science, and Transportation</name>
+                            
+        </congCommittee>
+         <congReport congress="116" number="168" type="S"></congReport>
+         <USCode title="31">
+                                
+              <section detail="(a)" number="1105"></section>
+                            
+        </USCode>
+         <USCode title="33">
+                                
+              <section number="1122"></section>
+                                
+              <section number="3601"></section>
+                                
+              <section detail="et seq." number="3601"></section>
+                                
+              <section number="3602"></section>
+                                
+              <section detail="(b)" number="3603"></section>
+                                
+              <section detail="(b)(3)" number="3603"></section>
+                                
+              <section detail="(c)" number="3603"></section>
+                                
+              <section detail="(d)" number="3603"></section>
+                                
+              <section detail="(e)" number="3603"></section>
+                                
+              <section detail="(a)" number="3604"></section>
+                                
+              <section number="3606"></section>
+                                
+              <section number="3607"></section>
+                                
+              <section number="3608"></section>
+                                
+              <section number="3610"></section>
+                                
+              <section number="3611"></section>
+                                
+              <section detail="(c)" number="3703"></section>
+                                
+              <section number="3704"></section>
+                                
+              <section detail="(b)" number="3704"></section>
+                                
+              <section detail="(c)" number="3704"></section>
+                                
+              <section detail="(e)" number="3704"></section>
+                                
+              <section detail="(a)" number="3705"></section>
+                                
+              <section detail="(a)" number="3706"></section>
+                            
+        </USCode>
+         <USCode title="42">
+                                
+              <section number="4057"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="123">
+                                
+              <pages pages="991"></pages>
+                            
+        </statuteAtLarge>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="3331"></pages>
+                                
+              <pages pages="3332"></pages>
+                                
+              <pages pages="3333"></pages>
+                                
+              <pages pages="3334"></pages>
+                                
+              <pages pages="3335"></pages>
+                                
+              <pages pages="3336"></pages>
+                                
+              <pages pages="3337"></pages>
+                                
+              <pages pages="3338"></pages>
+                                
+              <pages pages="3339"></pages>
+                                
+              <pages pages="3340"></pages>
+                                
+              <pages pages="3341"></pages>
+                                
+              <pages pages="3342"></pages>
+                                
+              <pages pages="3343"></pages>
+                                
+              <pages pages="3344"></pages>
+                                
+              <pages pages="3345"></pages>
+                                
+              <pages pages="3346"></pages>
+                                
+              <pages pages="3347"></pages>
+                                
+              <pages pages="3348"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 914 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 914</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 914 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 914</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 31 Section 1105(a)</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">31 U.S.C. 1105(a)</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 33 Section 1122</partNumber>
+              <partNumber>Title 33 Section 3601</partNumber>
+              <partNumber>Title 33 Section 3601et seq.</partNumber>
+              <partNumber>Title 33 Section 3602</partNumber>
+              <partNumber>Title 33 Section 3603(b)</partNumber>
+              <partNumber>Title 33 Section 3603(b)(3)</partNumber>
+              <partNumber>Title 33 Section 3603(c)</partNumber>
+              <partNumber>Title 33 Section 3603(d)</partNumber>
+              <partNumber>Title 33 Section 3603(e)</partNumber>
+              <partNumber>Title 33 Section 3604(a)</partNumber>
+              <partNumber>Title 33 Section 3606</partNumber>
+              <partNumber>Title 33 Section 3607</partNumber>
+              <partNumber>Title 33 Section 3608</partNumber>
+              <partNumber>Title 33 Section 3610</partNumber>
+              <partNumber>Title 33 Section 3611</partNumber>
+              <partNumber>Title 33 Section 3703(c)</partNumber>
+              <partNumber>Title 33 Section 3704</partNumber>
+              <partNumber>Title 33 Section 3704(b)</partNumber>
+              <partNumber>Title 33 Section 3704(c)</partNumber>
+              <partNumber>Title 33 Section 3704(e)</partNumber>
+              <partNumber>Title 33 Section 3705(a)</partNumber>
+              <partNumber>Title 33 Section 3706(a)</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">33 U.S.C. 1122</identifier>
+         <identifier type="USC citation">33 U.S.C. 3601</identifier>
+         <identifier type="USC citation">33 U.S.C. 3601et seq.</identifier>
+         <identifier type="USC citation">33 U.S.C. 3602</identifier>
+         <identifier type="USC citation">33 U.S.C. 3603(b)</identifier>
+         <identifier type="USC citation">33 U.S.C. 3603(b)(3)</identifier>
+         <identifier type="USC citation">33 U.S.C. 3603(c)</identifier>
+         <identifier type="USC citation">33 U.S.C. 3603(d)</identifier>
+         <identifier type="USC citation">33 U.S.C. 3603(e)</identifier>
+         <identifier type="USC citation">33 U.S.C. 3604(a)</identifier>
+         <identifier type="USC citation">33 U.S.C. 3606</identifier>
+         <identifier type="USC citation">33 U.S.C. 3607</identifier>
+         <identifier type="USC citation">33 U.S.C. 3608</identifier>
+         <identifier type="USC citation">33 U.S.C. 3610</identifier>
+         <identifier type="USC citation">33 U.S.C. 3611</identifier>
+         <identifier type="USC citation">33 U.S.C. 3703(c)</identifier>
+         <identifier type="USC citation">33 U.S.C. 3704</identifier>
+         <identifier type="USC citation">33 U.S.C. 3704(b)</identifier>
+         <identifier type="USC citation">33 U.S.C. 3704(c)</identifier>
+         <identifier type="USC citation">33 U.S.C. 3704(e)</identifier>
+         <identifier type="USC citation">33 U.S.C. 3705(a)</identifier>
+         <identifier type="USC citation">33 U.S.C. 3706(a)</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 42 Section 4057</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">42 U.S.C. 4057</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 123 Page 991</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">123 Stat. 991</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 134 Page 3331</partNumber>
+              <partNumber>Volume 134 Page 3332</partNumber>
+              <partNumber>Volume 134 Page 3333</partNumber>
+              <partNumber>Volume 134 Page 3334</partNumber>
+              <partNumber>Volume 134 Page 3335</partNumber>
+              <partNumber>Volume 134 Page 3336</partNumber>
+              <partNumber>Volume 134 Page 3337</partNumber>
+              <partNumber>Volume 134 Page 3338</partNumber>
+              <partNumber>Volume 134 Page 3339</partNumber>
+              <partNumber>Volume 134 Page 3340</partNumber>
+              <partNumber>Volume 134 Page 3341</partNumber>
+              <partNumber>Volume 134 Page 3342</partNumber>
+              <partNumber>Volume 134 Page 3343</partNumber>
+              <partNumber>Volume 134 Page 3344</partNumber>
+              <partNumber>Volume 134 Page 3345</partNumber>
+              <partNumber>Volume 134 Page 3346</partNumber>
+              <partNumber>Volume 134 Page 3347</partNumber>
+              <partNumber>Volume 134 Page 3348</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">134 Stat. 3331</identifier>
+         <identifier type="Statute citation">134 Stat. 3332</identifier>
+         <identifier type="Statute citation">134 Stat. 3333</identifier>
+         <identifier type="Statute citation">134 Stat. 3334</identifier>
+         <identifier type="Statute citation">134 Stat. 3335</identifier>
+         <identifier type="Statute citation">134 Stat. 3336</identifier>
+         <identifier type="Statute citation">134 Stat. 3337</identifier>
+         <identifier type="Statute citation">134 Stat. 3338</identifier>
+         <identifier type="Statute citation">134 Stat. 3339</identifier>
+         <identifier type="Statute citation">134 Stat. 3340</identifier>
+         <identifier type="Statute citation">134 Stat. 3341</identifier>
+         <identifier type="Statute citation">134 Stat. 3342</identifier>
+         <identifier type="Statute citation">134 Stat. 3343</identifier>
+         <identifier type="Statute citation">134 Stat. 3344</identifier>
+         <identifier type="Statute citation">134 Stat. 3345</identifier>
+         <identifier type="Statute citation">134 Stat. 3346</identifier>
+         <identifier type="Statute citation">134 Stat. 3347</identifier>
+         <identifier type="Statute citation">134 Stat. 3348</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Report 168 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="congressional report citation">S. Rept. 116-168</identifier>
+    </relatedItem>
+</mods>

@@ -1,0 +1,211 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1cec5885e">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to provide tax relief with respect to certain Federal disasters.;Federal Disaster Tax Relief Act of 2023;Public Law 118-148;</searchTitle>
+         <waisDatabaseName>118_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2024-12-19</dateIngested>
+         <associatedBills>H.R. 5863, 118th Congress
+					</associatedBills>
+         <associatedBills>H.R. 5863, 118th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to provide tax relief with respect to certain Federal disasters.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Federal Disaster Tax Relief Act of 2023</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 118-148</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2024-12-12</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>3 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:118-148</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-118publ148</identifier>
+    <identifier type="local">P0b002ee1cec5885e</identifier>
+    <identifier type="ILS system id">001445242</identifier>
+    <identifier type="former package identifier">f:publ148_118</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2024-12-19</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-118publ148</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-118publ148</accessId>
+         <congress>118</congress>
+         <number>148</number>
+         <bill congress="118" context="side note" number="5863" priority="primary" type="HR"></bill>
+         <bill congress="118" context="legislative history" number="5863" priority="primary" type="HR"></bill>
+         <shortTitle>Federal Disaster Tax Relief Act of 2023</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 5863:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;HOUSE REPORTS: No. 118-348 (Comm. on Ways and Means).&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 170 (2024):&amp;lt;br/&amp;gt;            May 21, considered and passed House.&amp;lt;br/&amp;gt;            Dec. 4, considered and passed Senate.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="hswm00" chamber="H" congress="118" type="S">
+                                
+              <name type="authority-standard">Committee on Ways and Means</name>
+                                
+              <name type="authority-short">Ways and Means</name>
+                            
+        </congCommittee>
+         <congReport congress="118" number="348" type="H"></congReport>
+         <USCode title="26"></USCode>
+         <statuteAtLarge volume="138">
+                                
+              <pages pages="1675"></pages>
+                                
+              <pages pages="1676"></pages>
+                                
+              <pages pages="1677"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2024-12-12</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>3 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:118-148</classification>
+    <identifier type="local">P0b002ee1cec5885e</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-118publ148</identifier>
+    <identifier type="former package identifier">f:publ148_118</identifier>
+    <identifier type="preferred citation">Public Law 118-148</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-118publ148</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-118publ148/html/PLAW-118publ148.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-118publ148/pdf/PLAW-118publ148.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-118publ148/uslm/PLAW-118publ148.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2024-12-19</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-118publ148</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-118publ148</accessId>
+         <congress>118</congress>
+         <number>148</number>
+         <bill congress="118" context="side note" number="5863" priority="primary" type="HR"></bill>
+         <bill congress="118" context="legislative history" number="5863" priority="primary" type="HR"></bill>
+         <shortTitle>Federal Disaster Tax Relief Act of 2023</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 5863:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;HOUSE REPORTS: No. 118-348 (Comm. on Ways and Means).&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 170 (2024):&amp;lt;br/&amp;gt;            May 21, considered and passed House.&amp;lt;br/&amp;gt;            Dec. 4, considered and passed Senate.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="hswm00" chamber="H" congress="118" type="S">
+                                
+              <name type="authority-standard">Committee on Ways and Means</name>
+                                
+              <name type="authority-short">Ways and Means</name>
+                            
+        </congCommittee>
+         <congReport congress="118" number="348" type="H"></congReport>
+         <USCode title="26"></USCode>
+         <statuteAtLarge volume="138">
+                                
+              <pages pages="1675"></pages>
+                                
+              <pages pages="1676"></pages>
+                                
+              <pages pages="1677"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 5863 (118th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 5863</identifier>
+         <extension>
+              <congress>118</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 5863 (118th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 5863</identifier>
+         <extension>
+              <congress>118</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+        </titleInfo>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 138 Page 1675</partNumber>
+              <partNumber>Volume 138 Page 1676</partNumber>
+              <partNumber>Volume 138 Page 1677</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">138 Stat. 1675</identifier>
+         <identifier type="Statute citation">138 Stat. 1676</identifier>
+         <identifier type="Statute citation">138 Stat. 1677</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Report 348 (118th Congress)</title>
+        </titleInfo>
+         <identifier type="congressional report citation">H. Rept. 118-348</identifier>
+    </relatedItem>
+</mods>

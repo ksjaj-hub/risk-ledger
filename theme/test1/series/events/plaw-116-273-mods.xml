@@ -1,0 +1,241 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1abcb6ff8">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to amend the Public Health Service Act to improve the health of children and help better understand and enhance awareness about unexpected sudden death in early life.;Scarlett&apos;s Sunshine on Sudden Unexpected Death Act;Public Law 116-273;</searchTitle>
+         <waisDatabaseName>116_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2021-03-09</dateIngested>
+         <associatedBills>S. 1130, 116th Congress
+					</associatedBills>
+         <associatedBills>S. 1130, 116th Congress
+					</associatedBills>
+         <associatedBills>H.R. 2271, 116th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to amend the Public Health Service Act to improve the health of children and help better understand and enhance awareness about unexpected sudden death in early life.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Scarlett&apos;s Sunshine on Sudden Unexpected Death Act</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 116-273</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-31</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>5 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-273</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ273</identifier>
+    <identifier type="local">P0b002ee1abcb6ff8</identifier>
+    <identifier type="ILS system id">001138702</identifier>
+    <identifier type="former package identifier">f:publ273_116</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2021-03-09</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ273</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ273</accessId>
+         <congress>116</congress>
+         <number>273</number>
+         <bill congress="116" context="side note" number="1130" priority="primary" type="S"></bill>
+         <bill congress="116" context="legislative history" number="1130" priority="primary" type="S"></bill>
+         <bill congress="116" context="legislative history" number="2271" priority="secondary" type="HR"></bill>
+         <shortTitle>Scarlett&apos;s Sunshine on Sudden Unexpected Death Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 1130 (H.R. 2271):&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;HOUSE REPORTS: No. 116-524 (Comm. on Energy and Commerce) accompanying &amp;lt;br/&amp;gt;H.R. 2271.&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 166 (2020):&amp;lt;br/&amp;gt;            May 20, considered and passed Senate.&amp;lt;br/&amp;gt;            Dec. 10, considered and passed House, amended.&amp;lt;br/&amp;gt;            Dec. 16, Senate concurred in House amendment.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="hsif00" chamber="H" congress="116" type="S">
+                                
+              <name type="authority-standard">Committee on Energy and Commerce</name>
+                                
+              <name type="authority-short">Energy and Commerce</name>
+                            
+        </congCommittee>
+         <congReport congress="116" number="524" type="H"></congReport>
+         <USCode title="42">
+                                
+              <section detail="et seq." number="241"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="3352"></pages>
+                                
+              <pages pages="3353"></pages>
+                                
+              <pages pages="3354"></pages>
+                                
+              <pages pages="3355"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-31</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>5 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-273</classification>
+    <identifier type="local">P0b002ee1abcb6ff8</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ273</identifier>
+    <identifier type="former package identifier">f:publ273_116</identifier>
+    <identifier type="preferred citation">Public Law 116-273</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-116publ273</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ273/html/PLAW-116publ273.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ273/pdf/PLAW-116publ273.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ273/uslm/PLAW-116publ273.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2021-03-09</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ273</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ273</accessId>
+         <congress>116</congress>
+         <number>273</number>
+         <bill congress="116" context="side note" number="1130" priority="primary" type="S"></bill>
+         <bill congress="116" context="legislative history" number="1130" priority="primary" type="S"></bill>
+         <bill congress="116" context="legislative history" number="2271" priority="secondary" type="HR"></bill>
+         <shortTitle>Scarlett&apos;s Sunshine on Sudden Unexpected Death Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 1130 (H.R. 2271):&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;HOUSE REPORTS: No. 116-524 (Comm. on Energy and Commerce) accompanying &amp;lt;br/&amp;gt;H.R. 2271.&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 166 (2020):&amp;lt;br/&amp;gt;            May 20, considered and passed Senate.&amp;lt;br/&amp;gt;            Dec. 10, considered and passed House, amended.&amp;lt;br/&amp;gt;            Dec. 16, Senate concurred in House amendment.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="hsif00" chamber="H" congress="116" type="S">
+                                
+              <name type="authority-standard">Committee on Energy and Commerce</name>
+                                
+              <name type="authority-short">Energy and Commerce</name>
+                            
+        </congCommittee>
+         <congReport congress="116" number="524" type="H"></congReport>
+         <USCode title="42">
+                                
+              <section detail="et seq." number="241"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="3352"></pages>
+                                
+              <pages pages="3353"></pages>
+                                
+              <pages pages="3354"></pages>
+                                
+              <pages pages="3355"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 1130 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 1130</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 1130 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 1130</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 2271 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 2271</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 42 Section 241et seq.</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">42 U.S.C. 241et seq.</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 134 Page 3352</partNumber>
+              <partNumber>Volume 134 Page 3353</partNumber>
+              <partNumber>Volume 134 Page 3354</partNumber>
+              <partNumber>Volume 134 Page 3355</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">134 Stat. 3352</identifier>
+         <identifier type="Statute citation">134 Stat. 3353</identifier>
+         <identifier type="Statute citation">134 Stat. 3354</identifier>
+         <identifier type="Statute citation">134 Stat. 3355</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Report 524 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="congressional report citation">H. Rept. 116-524</identifier>
+    </relatedItem>
+</mods>

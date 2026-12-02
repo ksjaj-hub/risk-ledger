@@ -1,0 +1,258 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1d5f71a98">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to amend title 38, United States Code, to authorize the Secretary of Veterans Affairs to take certain actions in the case of a default on a home loan guaranteed by the Secretary, and for other purposes.;VA Home Loan Program Reform Act;Public Law 119-31;</searchTitle>
+         <waisDatabaseName>119_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2025-08-07</dateIngested>
+         <associatedBills>H.R. 1815, 119th Congress
+					</associatedBills>
+         <associatedBills>H.R. 1815, 119th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to amend title 38, United States Code, to authorize the Secretary of Veterans Affairs to take certain actions in the case of a default on a home loan guaranteed by the Secretary, and for other purposes.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>VA Home Loan Program Reform Act</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 119-31</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-07-30</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>5 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:119-31</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ31</identifier>
+    <identifier type="local">P0b002ee1d5f71a98</identifier>
+    <identifier type="ILS system id">001457193</identifier>
+    <identifier type="former package identifier">f:publ031_119</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2025-08-07</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2025-08-07</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ31</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ31</accessId>
+         <congress>119</congress>
+         <number>31</number>
+         <bill congress="119" context="side note" number="1815" priority="primary" type="HR"></bill>
+         <bill congress="119" context="legislative history" number="1815" priority="primary" type="HR"></bill>
+         <shortTitle>VA Home Loan Program Reform Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 1815:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;HOUSE REPORTS: No. 119-104 (Comm. on Veterans&apos; Affairs).&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            May 19, considered and passed House.&amp;lt;br/&amp;gt;            July 15, considered and passed Senate.&amp;lt;br/&amp;gt;DAILY COMPILATION OF PRESIDENTIAL DOCUMENTS (2025):&amp;lt;br/&amp;gt;            July 30, Presidential remarks.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="ssva00" chamber="S" congress="119" type="S">
+                                
+              <name type="authority-standard">Committee on Veterans&apos; Affairs</name>
+                                
+              <name type="authority-short">Veterans&apos; Affairs</name>
+                            
+        </congCommittee>
+         <congReport congress="119" number="104" type="H"></congReport>
+         <USCode title="38">
+                                
+              <section number="2016"></section>
+                                
+              <section number="3732"></section>
+                                
+              <chapter number="37"></chapter>
+                            
+        </USCode>
+         <USCode title="42">
+                                
+              <section number="5170"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="475"></pages>
+                                
+              <pages pages="476"></pages>
+                                
+              <pages pages="477"></pages>
+                                
+              <pages pages="478"></pages>
+                                
+              <pages pages="479"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-07-30</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>5 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:119-31</classification>
+    <identifier type="local">P0b002ee1d5f71a98</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ31</identifier>
+    <identifier type="former package identifier">f:publ031_119</identifier>
+    <identifier type="preferred citation">Public Law 119-31</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-119publ31</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ31/html/PLAW-119publ31.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ31/pdf/PLAW-119publ31.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ31/uslm/PLAW-119publ31.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2025-08-07</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2025-08-07</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ31</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ31</accessId>
+         <congress>119</congress>
+         <number>31</number>
+         <bill congress="119" context="side note" number="1815" priority="primary" type="HR"></bill>
+         <bill congress="119" context="legislative history" number="1815" priority="primary" type="HR"></bill>
+         <shortTitle>VA Home Loan Program Reform Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 1815:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;HOUSE REPORTS: No. 119-104 (Comm. on Veterans&apos; Affairs).&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            May 19, considered and passed House.&amp;lt;br/&amp;gt;            July 15, considered and passed Senate.&amp;lt;br/&amp;gt;DAILY COMPILATION OF PRESIDENTIAL DOCUMENTS (2025):&amp;lt;br/&amp;gt;            July 30, Presidential remarks.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="ssva00" chamber="S" congress="119" type="S">
+                                
+              <name type="authority-standard">Committee on Veterans&apos; Affairs</name>
+                                
+              <name type="authority-short">Veterans&apos; Affairs</name>
+                            
+        </congCommittee>
+         <congReport congress="119" number="104" type="H"></congReport>
+         <USCode title="38">
+                                
+              <section number="2016"></section>
+                                
+              <section number="3732"></section>
+                                
+              <chapter number="37"></chapter>
+                            
+        </USCode>
+         <USCode title="42">
+                                
+              <section number="5170"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="475"></pages>
+                                
+              <pages pages="476"></pages>
+                                
+              <pages pages="477"></pages>
+                                
+              <pages pages="478"></pages>
+                                
+              <pages pages="479"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 1815 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 1815</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 1815 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 1815</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 38 Section 2016</partNumber>
+              <partNumber>Title 38 Section 3732</partNumber>
+              <partNumber>Title 38 Chapter 37</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">38 U.S.C. 2016</identifier>
+         <identifier type="USC citation">38 U.S.C. 3732</identifier>
+         <identifier type="USC citation">38 U.S.C. Chapter 37</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 42 Section 5170</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">42 U.S.C. 5170</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 139 Page 475</partNumber>
+              <partNumber>Volume 139 Page 476</partNumber>
+              <partNumber>Volume 139 Page 477</partNumber>
+              <partNumber>Volume 139 Page 478</partNumber>
+              <partNumber>Volume 139 Page 479</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">139 Stat. 475</identifier>
+         <identifier type="Statute citation">139 Stat. 476</identifier>
+         <identifier type="Statute citation">139 Stat. 477</identifier>
+         <identifier type="Statute citation">139 Stat. 478</identifier>
+         <identifier type="Statute citation">139 Stat. 479</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Report 104 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="congressional report citation">H. Rept. 119-104</identifier>
+    </relatedItem>
+</mods>

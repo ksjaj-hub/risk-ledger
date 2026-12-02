@@ -1,0 +1,445 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1abecf0e7">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to amend the Native American Business Development, Trade Promotion, and Tourism Act of 2000, the Buy Indian Act, and the Native American Programs Act of 1974 to provide industry and economic development opportunities to Indian communities.;Indian Community Economic Enhancement Act of 2020;Public Law 116-261;</searchTitle>
+         <waisDatabaseName>116_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2021-03-30</dateIngested>
+         <associatedBills>S. 212, 116th Congress
+					</associatedBills>
+         <associatedBills>S. 212, 116th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to amend the Native American Business Development, Trade Promotion, and Tourism Act of 2000, the Buy Indian Act, and the Native American Programs Act of 1974 to provide industry and economic development opportunities to Indian communities.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Indian Community Economic Enhancement Act of 2020</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 116-261</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-30</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>10 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-261</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ261</identifier>
+    <identifier type="local">P0b002ee1abecf0e7</identifier>
+    <identifier type="ILS system id">001148223</identifier>
+    <identifier type="former package identifier">f:publ261_116</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2021-03-30</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ261</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ261</accessId>
+         <congress>116</congress>
+         <number>261</number>
+         <bill congress="116" context="side note" number="212" priority="primary" type="S"></bill>
+         <bill congress="116" context="legislative history" number="212" priority="primary" type="S"></bill>
+         <shortTitle>Indian Community Economic Enhancement Act of 2020</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 212:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;HOUSE REPORTS: No. 116-605, Pt. 1 (Comm. on Natural Resources).&amp;lt;br/&amp;gt;SENATE REPORTS: No. 116-28 (Comm. on Indian Affairs).&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD:&amp;lt;br/&amp;gt;                                                        Vol. 165 (2019):&amp;lt;br/&amp;gt;                                    June 27, considered and passed &amp;lt;br/&amp;gt;                                        Senate.&amp;lt;br/&amp;gt;                                                        Vol. 166 (2020):&amp;lt;br/&amp;gt;                                    Dec. 3, considered and passed House, &amp;lt;br/&amp;gt;                                        amended.&amp;lt;br/&amp;gt;                                    Dec. 17, Senate concurred in House &amp;lt;br/&amp;gt;                                        amendment.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="hsii00" chamber="H" congress="116" type="S">
+                                
+              <name type="authority-standard">Committee on Natural Resources</name>
+                                
+              <name type="authority-short">Natural Resources</name>
+                            
+        </congCommittee>
+         <congCommittee authorityId="slia00" chamber="S" congress="116" type="O">
+                                
+              <name type="authority-standard">Committee on Indian Affairs</name>
+                                
+              <name type="authority-short">Indian Affairs</name>
+                            
+        </congCommittee>
+         <congReport congress="116" detail="Pt. 1" number="605" type="H"></congReport>
+         <congReport congress="116" number="28" type="S"></congReport>
+         <USCode title="10">
+                                
+              <section detail="note" number="2302"></section>
+                            
+        </USCode>
+         <USCode title="12">
+                                
+              <section detail="(a)" number="4703"></section>
+                                
+              <section number="4707"></section>
+                            
+        </USCode>
+         <USCode title="25">
+                                
+              <section number="1481"></section>
+                                
+              <section number="261"></section>
+                                
+              <section number="4301"></section>
+                                
+              <section detail="et seq." number="4301"></section>
+                                
+              <section detail="note" number="4301"></section>
+                                
+              <section number="4302"></section>
+                                
+              <section number="4303"></section>
+                                
+              <section number="4306"></section>
+                                
+              <section number="4307"></section>
+                                
+              <section number="47"></section>
+                            
+        </USCode>
+         <USCode title="42">
+                                
+              <section number="2991b"></section>
+                                
+              <section number="2991c"></section>
+                                
+              <section detail="et seq." number="2991"></section>
+                                
+              <section number="2992d"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="19">
+                                
+              <pages pages="200"></pages>
+                            
+        </statuteAtLarge>
+         <statuteAtLarge volume="36">
+                                
+              <pages pages="861"></pages>
+                            
+        </statuteAtLarge>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="3306"></pages>
+                                
+              <pages pages="3307"></pages>
+                                
+              <pages pages="3308"></pages>
+                                
+              <pages pages="3309"></pages>
+                                
+              <pages pages="3310"></pages>
+                                
+              <pages pages="3311"></pages>
+                                
+              <pages pages="3312"></pages>
+                                
+              <pages pages="3313"></pages>
+                                
+              <pages pages="3314"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-30</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>10 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-261</classification>
+    <identifier type="local">P0b002ee1abecf0e7</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ261</identifier>
+    <identifier type="former package identifier">f:publ261_116</identifier>
+    <identifier type="preferred citation">Public Law 116-261</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-116publ261</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ261/html/PLAW-116publ261.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ261/pdf/PLAW-116publ261.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ261/uslm/PLAW-116publ261.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2021-03-30</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ261</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ261</accessId>
+         <congress>116</congress>
+         <number>261</number>
+         <bill congress="116" context="side note" number="212" priority="primary" type="S"></bill>
+         <bill congress="116" context="legislative history" number="212" priority="primary" type="S"></bill>
+         <shortTitle>Indian Community Economic Enhancement Act of 2020</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 212:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;HOUSE REPORTS: No. 116-605, Pt. 1 (Comm. on Natural Resources).&amp;lt;br/&amp;gt;SENATE REPORTS: No. 116-28 (Comm. on Indian Affairs).&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD:&amp;lt;br/&amp;gt;                                                        Vol. 165 (2019):&amp;lt;br/&amp;gt;                                    June 27, considered and passed &amp;lt;br/&amp;gt;                                        Senate.&amp;lt;br/&amp;gt;                                                        Vol. 166 (2020):&amp;lt;br/&amp;gt;                                    Dec. 3, considered and passed House, &amp;lt;br/&amp;gt;                                        amended.&amp;lt;br/&amp;gt;                                    Dec. 17, Senate concurred in House &amp;lt;br/&amp;gt;                                        amendment.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="hsii00" chamber="H" congress="116" type="S">
+                                
+              <name type="authority-standard">Committee on Natural Resources</name>
+                                
+              <name type="authority-short">Natural Resources</name>
+                            
+        </congCommittee>
+         <congCommittee authorityId="slia00" chamber="S" congress="116" type="O">
+                                
+              <name type="authority-standard">Committee on Indian Affairs</name>
+                                
+              <name type="authority-short">Indian Affairs</name>
+                            
+        </congCommittee>
+         <congReport congress="116" detail="Pt. 1" number="605" type="H"></congReport>
+         <congReport congress="116" number="28" type="S"></congReport>
+         <USCode title="10">
+                                
+              <section detail="note" number="2302"></section>
+                            
+        </USCode>
+         <USCode title="12">
+                                
+              <section detail="(a)" number="4703"></section>
+                                
+              <section number="4707"></section>
+                            
+        </USCode>
+         <USCode title="25">
+                                
+              <section number="1481"></section>
+                                
+              <section number="261"></section>
+                                
+              <section number="4301"></section>
+                                
+              <section detail="et seq." number="4301"></section>
+                                
+              <section detail="note" number="4301"></section>
+                                
+              <section number="4302"></section>
+                                
+              <section number="4303"></section>
+                                
+              <section number="4306"></section>
+                                
+              <section number="4307"></section>
+                                
+              <section number="47"></section>
+                            
+        </USCode>
+         <USCode title="42">
+                                
+              <section number="2991b"></section>
+                                
+              <section number="2991c"></section>
+                                
+              <section detail="et seq." number="2991"></section>
+                                
+              <section number="2992d"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="19">
+                                
+              <pages pages="200"></pages>
+                            
+        </statuteAtLarge>
+         <statuteAtLarge volume="36">
+                                
+              <pages pages="861"></pages>
+                            
+        </statuteAtLarge>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="3306"></pages>
+                                
+              <pages pages="3307"></pages>
+                                
+              <pages pages="3308"></pages>
+                                
+              <pages pages="3309"></pages>
+                                
+              <pages pages="3310"></pages>
+                                
+              <pages pages="3311"></pages>
+                                
+              <pages pages="3312"></pages>
+                                
+              <pages pages="3313"></pages>
+                                
+              <pages pages="3314"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 212 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 212</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 212 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 212</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 10 Section 2302note</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">10 U.S.C. 2302note</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 12 Section 4703(a)</partNumber>
+              <partNumber>Title 12 Section 4707</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">12 U.S.C. 4703(a)</identifier>
+         <identifier type="USC citation">12 U.S.C. 4707</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 25 Section 1481</partNumber>
+              <partNumber>Title 25 Section 261</partNumber>
+              <partNumber>Title 25 Section 4301</partNumber>
+              <partNumber>Title 25 Section 4301et seq.</partNumber>
+              <partNumber>Title 25 Section 4301note</partNumber>
+              <partNumber>Title 25 Section 4302</partNumber>
+              <partNumber>Title 25 Section 4303</partNumber>
+              <partNumber>Title 25 Section 4306</partNumber>
+              <partNumber>Title 25 Section 4307</partNumber>
+              <partNumber>Title 25 Section 47</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">25 U.S.C. 1481</identifier>
+         <identifier type="USC citation">25 U.S.C. 261</identifier>
+         <identifier type="USC citation">25 U.S.C. 4301</identifier>
+         <identifier type="USC citation">25 U.S.C. 4301et seq.</identifier>
+         <identifier type="USC citation">25 U.S.C. 4301note</identifier>
+         <identifier type="USC citation">25 U.S.C. 4302</identifier>
+         <identifier type="USC citation">25 U.S.C. 4303</identifier>
+         <identifier type="USC citation">25 U.S.C. 4306</identifier>
+         <identifier type="USC citation">25 U.S.C. 4307</identifier>
+         <identifier type="USC citation">25 U.S.C. 47</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 42 Section 2991b</partNumber>
+              <partNumber>Title 42 Section 2991c</partNumber>
+              <partNumber>Title 42 Section 2991et seq.</partNumber>
+              <partNumber>Title 42 Section 2992d</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">42 U.S.C. 2991b</identifier>
+         <identifier type="USC citation">42 U.S.C. 2991c</identifier>
+         <identifier type="USC citation">42 U.S.C. 2991et seq.</identifier>
+         <identifier type="USC citation">42 U.S.C. 2992d</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 19 Page 200</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">19 Stat. 200</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 36 Page 861</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">36 Stat. 861</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 134 Page 3306</partNumber>
+              <partNumber>Volume 134 Page 3307</partNumber>
+              <partNumber>Volume 134 Page 3308</partNumber>
+              <partNumber>Volume 134 Page 3309</partNumber>
+              <partNumber>Volume 134 Page 3310</partNumber>
+              <partNumber>Volume 134 Page 3311</partNumber>
+              <partNumber>Volume 134 Page 3312</partNumber>
+              <partNumber>Volume 134 Page 3313</partNumber>
+              <partNumber>Volume 134 Page 3314</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">134 Stat. 3306</identifier>
+         <identifier type="Statute citation">134 Stat. 3307</identifier>
+         <identifier type="Statute citation">134 Stat. 3308</identifier>
+         <identifier type="Statute citation">134 Stat. 3309</identifier>
+         <identifier type="Statute citation">134 Stat. 3310</identifier>
+         <identifier type="Statute citation">134 Stat. 3311</identifier>
+         <identifier type="Statute citation">134 Stat. 3312</identifier>
+         <identifier type="Statute citation">134 Stat. 3313</identifier>
+         <identifier type="Statute citation">134 Stat. 3314</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Report 605 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="congressional report citation">H. Rept. 116-605</identifier>
+         <part>
+              <text>Pt. 1</text>
+        </part>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Report 28 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="congressional report citation">S. Rept. 116-28</identifier>
+    </relatedItem>
+</mods>

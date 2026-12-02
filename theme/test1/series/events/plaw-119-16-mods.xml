@@ -1,0 +1,178 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1d414a6b5">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>Joint resolution providing congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to &quot;California State Motor Vehicle and Engine Pollution Control Standards; Advanced Clean Cars II; Waiver of Preemption; Notice of Decision&quot;.;Public Law 119-16;</searchTitle>
+         <waisDatabaseName>119_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2025-06-20</dateIngested>
+         <associatedBills>H.J. Res. 88, 119th Congress
+					</associatedBills>
+         <associatedBills>H.J. Res. 88, 119th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>Joint resolution providing congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to &quot;California State Motor Vehicle and Engine Pollution Control Standards; Advanced Clean Cars II; Waiver of Preemption; Notice of Decision&quot;.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 119-16</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-06-12</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>1 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:119-16</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ16</identifier>
+    <identifier type="local">P0b002ee1d414a6b5</identifier>
+    <identifier type="ILS system id">001454543</identifier>
+    <identifier type="former package identifier">f:publ016_119</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2025-06-20</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2025-06-20</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ16</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ16</accessId>
+         <congress>119</congress>
+         <number>16</number>
+         <bill congress="119" context="side note" number="88" priority="primary" type="HJRES"></bill>
+         <bill congress="119" context="legislative history" number="88" priority="primary" type="HJRES"></bill>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.J. Res. 88:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            Apr. 30, May 1, considered and passed House.&amp;lt;br/&amp;gt;            May 21, 22, considered and passed Senate.&amp;lt;br/&amp;gt;DAILY COMPILATION OF PRESIDENTIAL DOCUMENTS (2025):&amp;lt;br/&amp;gt;            June 12, Presidential remarks and statement.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="5">
+                                
+              <chapter number="8"></chapter>
+                            
+        </USCode>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="66"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-06-12</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>1 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:119-16</classification>
+    <identifier type="local">P0b002ee1d414a6b5</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ16</identifier>
+    <identifier type="former package identifier">f:publ016_119</identifier>
+    <identifier type="preferred citation">Public Law 119-16</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-119publ16</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ16/html/PLAW-119publ16.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ16/pdf/PLAW-119publ16.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ16/uslm/PLAW-119publ16.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2025-06-20</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2025-06-20</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ16</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ16</accessId>
+         <congress>119</congress>
+         <number>16</number>
+         <bill congress="119" context="side note" number="88" priority="primary" type="HJRES"></bill>
+         <bill congress="119" context="legislative history" number="88" priority="primary" type="HJRES"></bill>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.J. Res. 88:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            Apr. 30, May 1, considered and passed House.&amp;lt;br/&amp;gt;            May 21, 22, considered and passed Senate.&amp;lt;br/&amp;gt;DAILY COMPILATION OF PRESIDENTIAL DOCUMENTS (2025):&amp;lt;br/&amp;gt;            June 12, Presidential remarks and statement.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="5">
+                                
+              <chapter number="8"></chapter>
+                            
+        </USCode>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="66"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Joint Resolution 88 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.J. Res. 88</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Joint Resolution 88 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.J. Res. 88</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 5 Chapter 8</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">5 U.S.C. Chapter 8</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 139 Page 66</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">139 Stat. 66</identifier>
+    </relatedItem>
+</mods>

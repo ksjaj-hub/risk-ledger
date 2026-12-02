@@ -1,0 +1,262 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1abcb6f46">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to require the disclosure of ownership of high-security space leased to accommodate a Federal agency, and for other purposes.;Secure Federal Leases from Espionage And Suspicious Entanglements Act&quot; or the &quot;Secure Federal LEASEs Act;Public Law 116-276;</searchTitle>
+         <waisDatabaseName>116_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2021-03-09</dateIngested>
+         <associatedBills>S. 1869, 116th Congress
+					</associatedBills>
+         <associatedBills>S. 1869, 116th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to require the disclosure of ownership of high-security space leased to accommodate a Federal agency, and for other purposes.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Secure Federal Leases from Espionage And Suspicious Entanglements Act&quot; or the &quot;Secure Federal LEASEs Act</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 116-276</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-31</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>7 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-276</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ276</identifier>
+    <identifier type="local">P0b002ee1abcb6f46</identifier>
+    <identifier type="ILS system id">001149195</identifier>
+    <identifier type="former package identifier">f:publ276_116</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2021-03-09</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ276</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ276</accessId>
+         <congress>116</congress>
+         <number>276</number>
+         <bill congress="116" context="side note" number="1869" priority="primary" type="S"></bill>
+         <bill congress="116" context="legislative history" number="1869" priority="primary" type="S"></bill>
+         <shortTitle>Secure Federal Leases from Espionage And Suspicious Entanglements Act&quot; or the &quot;Secure Federal LEASEs Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 1869:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;SENATE REPORTS: No. 116-92 (Comm. on Homeland Security and Governmental &amp;lt;br/&amp;gt;Affairs).&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 166 (2020):&amp;lt;br/&amp;gt;            Mar. 3, considered and passed Senate.&amp;lt;br/&amp;gt;            Nov. 17, considered and passed House, amended.&amp;lt;br/&amp;gt;            Dec. 8, Senate concurred in House amendment.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="ssga00" chamber="S" congress="116" type="S">
+                                
+              <name type="authority-standard">Committee on Homeland Security and Governmental Affairs</name>
+                                
+              <name type="authority-short">Homeland Security and Governmental Affairs</name>
+                            
+        </congCommittee>
+         <congReport congress="116" number="92" type="S"></congReport>
+         <USCode title="5">
+                                
+              <section number="105"></section>
+                                
+              <section number="551"></section>
+                            
+        </USCode>
+         <USCode title="50">
+                                
+              <section number="3003"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="3362"></pages>
+                                
+              <pages pages="3363"></pages>
+                                
+              <pages pages="3364"></pages>
+                                
+              <pages pages="3365"></pages>
+                                
+              <pages pages="3366"></pages>
+                                
+              <pages pages="3367"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-31</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>7 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-276</classification>
+    <identifier type="local">P0b002ee1abcb6f46</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ276</identifier>
+    <identifier type="former package identifier">f:publ276_116</identifier>
+    <identifier type="preferred citation">Public Law 116-276</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-116publ276</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ276/html/PLAW-116publ276.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ276/pdf/PLAW-116publ276.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ276/uslm/PLAW-116publ276.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2021-03-09</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ276</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ276</accessId>
+         <congress>116</congress>
+         <number>276</number>
+         <bill congress="116" context="side note" number="1869" priority="primary" type="S"></bill>
+         <bill congress="116" context="legislative history" number="1869" priority="primary" type="S"></bill>
+         <shortTitle>Secure Federal Leases from Espionage And Suspicious Entanglements Act&quot; or the &quot;Secure Federal LEASEs Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 1869:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;SENATE REPORTS: No. 116-92 (Comm. on Homeland Security and Governmental &amp;lt;br/&amp;gt;Affairs).&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 166 (2020):&amp;lt;br/&amp;gt;            Mar. 3, considered and passed Senate.&amp;lt;br/&amp;gt;            Nov. 17, considered and passed House, amended.&amp;lt;br/&amp;gt;            Dec. 8, Senate concurred in House amendment.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="ssga00" chamber="S" congress="116" type="S">
+                                
+              <name type="authority-standard">Committee on Homeland Security and Governmental Affairs</name>
+                                
+              <name type="authority-short">Homeland Security and Governmental Affairs</name>
+                            
+        </congCommittee>
+         <congReport congress="116" number="92" type="S"></congReport>
+         <USCode title="5">
+                                
+              <section number="105"></section>
+                                
+              <section number="551"></section>
+                            
+        </USCode>
+         <USCode title="50">
+                                
+              <section number="3003"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="3362"></pages>
+                                
+              <pages pages="3363"></pages>
+                                
+              <pages pages="3364"></pages>
+                                
+              <pages pages="3365"></pages>
+                                
+              <pages pages="3366"></pages>
+                                
+              <pages pages="3367"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 1869 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 1869</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 1869 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 1869</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 5 Section 105</partNumber>
+              <partNumber>Title 5 Section 551</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">5 U.S.C. 105</identifier>
+         <identifier type="USC citation">5 U.S.C. 551</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 50 Section 3003</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">50 U.S.C. 3003</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 134 Page 3362</partNumber>
+              <partNumber>Volume 134 Page 3363</partNumber>
+              <partNumber>Volume 134 Page 3364</partNumber>
+              <partNumber>Volume 134 Page 3365</partNumber>
+              <partNumber>Volume 134 Page 3366</partNumber>
+              <partNumber>Volume 134 Page 3367</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">134 Stat. 3362</identifier>
+         <identifier type="Statute citation">134 Stat. 3363</identifier>
+         <identifier type="Statute citation">134 Stat. 3364</identifier>
+         <identifier type="Statute citation">134 Stat. 3365</identifier>
+         <identifier type="Statute citation">134 Stat. 3366</identifier>
+         <identifier type="Statute citation">134 Stat. 3367</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Report 92 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="congressional report citation">S. Rept. 116-92</identifier>
+    </relatedItem>
+</mods>

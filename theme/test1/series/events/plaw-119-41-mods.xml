@@ -1,0 +1,247 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1db41e83e">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to amend the Bottles and Breastfeeding Equipment Screening Act to require hygienic handling of breast milk and baby formula by security screening personnel of the Transportation Security Administration and personnel of private security companies providing security screening, and for other purposes.;Bottles and Breastfeeding Equipment Screening Enhancement Act;Public Law 119-41;</searchTitle>
+         <waisDatabaseName>119_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2025-12-08</dateIngested>
+         <associatedBills>S. 260, 119th Congress
+					</associatedBills>
+         <associatedBills>S. 260, 119th Congress
+					</associatedBills>
+         <associatedBills>H.R. 820, 119th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to amend the Bottles and Breastfeeding Equipment Screening Act to require hygienic handling of breast milk and baby formula by security screening personnel of the Transportation Security Administration and personnel of private security companies providing security screening, and for other purposes.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Bottles and Breastfeeding Equipment Screening Enhancement Act</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 119-41</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-11-25</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>2 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:119-41</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ41</identifier>
+    <identifier type="local">P0b002ee1db41e83e</identifier>
+    <identifier type="ILS system id">001465167</identifier>
+    <identifier type="former package identifier">f:publ041_119</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2025-12-08</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2025-12-08</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ41</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ41</accessId>
+         <congress>119</congress>
+         <number>41</number>
+         <bill congress="119" context="side note" number="260" priority="primary" type="S"></bill>
+         <bill congress="119" context="legislative history" number="260" priority="primary" type="S"></bill>
+         <bill congress="119" context="legislative history" number="820" priority="secondary" type="HR"></bill>
+         <shortTitle>Bottles and Breastfeeding Equipment Screening Enhancement Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 260 (H.R. 820):&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;HOUSE REPORTS: No. 119-197 (Comm. on Homeland Security) accompanying &amp;lt;br/&amp;gt;H.R. 820.&amp;lt;br/&amp;gt;SENATE REPORTS: No. 119-19 (Comm. on Commerce, Science, and &amp;lt;br/&amp;gt;Transportation).&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            May 14, considered and passed Senate.&amp;lt;br/&amp;gt;            Nov. 17, considered and passed House.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="hshm00" chamber="H" congress="119" type="S">
+                                
+              <name type="authority-standard">Committee on Homeland Security</name>
+                                
+              <name type="authority-short">Homeland Security</name>
+                            
+        </congCommittee>
+         <congCommittee authorityId="sscm00" chamber="S" congress="119" type="S">
+                                
+              <name type="authority-standard">Committee on Commerce, Science, and Transportation</name>
+                                
+              <name type="authority-short">Commerce, Science, and Transportation</name>
+                            
+        </congCommittee>
+         <congReport congress="119" number="197" type="H"></congReport>
+         <congReport congress="119" number="19" type="S"></congReport>
+         <USCode title="49">
+                                
+              <section number="44920"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="663"></pages>
+                                
+              <pages pages="664"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-11-25</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>2 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:119-41</classification>
+    <identifier type="local">P0b002ee1db41e83e</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ41</identifier>
+    <identifier type="former package identifier">f:publ041_119</identifier>
+    <identifier type="preferred citation">Public Law 119-41</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-119publ41</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ41/html/PLAW-119publ41.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ41/pdf/PLAW-119publ41.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ41/uslm/PLAW-119publ41.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2025-12-08</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2025-12-08</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ41</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ41</accessId>
+         <congress>119</congress>
+         <number>41</number>
+         <bill congress="119" context="side note" number="260" priority="primary" type="S"></bill>
+         <bill congress="119" context="legislative history" number="260" priority="primary" type="S"></bill>
+         <bill congress="119" context="legislative history" number="820" priority="secondary" type="HR"></bill>
+         <shortTitle>Bottles and Breastfeeding Equipment Screening Enhancement Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 260 (H.R. 820):&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;HOUSE REPORTS: No. 119-197 (Comm. on Homeland Security) accompanying &amp;lt;br/&amp;gt;H.R. 820.&amp;lt;br/&amp;gt;SENATE REPORTS: No. 119-19 (Comm. on Commerce, Science, and &amp;lt;br/&amp;gt;Transportation).&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            May 14, considered and passed Senate.&amp;lt;br/&amp;gt;            Nov. 17, considered and passed House.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="hshm00" chamber="H" congress="119" type="S">
+                                
+              <name type="authority-standard">Committee on Homeland Security</name>
+                                
+              <name type="authority-short">Homeland Security</name>
+                            
+        </congCommittee>
+         <congCommittee authorityId="sscm00" chamber="S" congress="119" type="S">
+                                
+              <name type="authority-standard">Committee on Commerce, Science, and Transportation</name>
+                                
+              <name type="authority-short">Commerce, Science, and Transportation</name>
+                            
+        </congCommittee>
+         <congReport congress="119" number="197" type="H"></congReport>
+         <congReport congress="119" number="19" type="S"></congReport>
+         <USCode title="49">
+                                
+              <section number="44920"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="663"></pages>
+                                
+              <pages pages="664"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 260 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 260</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 260 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 260</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 820 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 820</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 49 Section 44920</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">49 U.S.C. 44920</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 139 Page 663</partNumber>
+              <partNumber>Volume 139 Page 664</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">139 Stat. 663</identifier>
+         <identifier type="Statute citation">139 Stat. 664</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Report 197 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="congressional report citation">H. Rept. 119-197</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Report 19 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="congressional report citation">S. Rept. 119-19</identifier>
+    </relatedItem>
+</mods>

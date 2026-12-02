@@ -1,0 +1,641 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1db433a7d">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to reauthorize certain programs that provide for opioid use disorder prevention, treatment, and recovery, and for other purposes.;SUPPORT for Patients and Communities Reauthorization Act of 2025;Public Law 119-44;</searchTitle>
+         <waisDatabaseName>119_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2025-12-09</dateIngested>
+         <associatedBills>H.R. 2483, 119th Congress
+					</associatedBills>
+         <associatedBills>H.R. 2483, 119th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to reauthorize certain programs that provide for opioid use disorder prevention, treatment, and recovery, and for other purposes.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>SUPPORT for Patients and Communities Reauthorization Act of 2025</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 119-44</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-12-01</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>23 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:119-44</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ44</identifier>
+    <identifier type="local">P0b002ee1db433a7d</identifier>
+    <identifier type="ILS system id">001465095</identifier>
+    <identifier type="former package identifier">f:publ044_119</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2025-12-09</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2025-12-09</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ44</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ44</accessId>
+         <congress>119</congress>
+         <number>44</number>
+         <bill congress="119" context="side note" number="2483" priority="primary" type="HR"></bill>
+         <bill congress="119" context="legislative history" number="2483" priority="primary" type="HR"></bill>
+         <shortTitle>SUPPORT for Patients and Communities Reauthorization Act of 2025</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 2483:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;HOUSE REPORTS: No. 119-114, Pt. 1 (Comm. on Energy and Commerce).&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            June 4, considered and passed House.&amp;lt;br/&amp;gt;            Sept. 18, considered and passed Senate.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="hsif00" chamber="H" congress="119" type="S">
+                                
+              <name type="authority-standard">Committee on Energy and Commerce</name>
+                                
+              <name type="authority-short">Energy and Commerce</name>
+                            
+        </congCommittee>
+         <congReport congress="119" detail="Pt. 1" number="114" type="H"></congReport>
+         <USCode title="20">
+                                
+              <section number="7801"></section>
+                            
+        </USCode>
+         <USCode title="21">
+                                
+              <section number="355-1"></section>
+                                
+              <section number="355"></section>
+                                
+              <section number="811"></section>
+                                
+              <section number="812"></section>
+                                
+              <section number="823"></section>
+                                
+              <section detail="note" number="823"></section>
+                                
+              <section detail="(a)" number="829a"></section>
+                            
+        </USCode>
+         <USCode title="25">
+                                
+              <section number="5304"></section>
+                            
+        </USCode>
+         <USCode title="29">
+                                
+              <section detail="(b)(2)(A)(i)" number="3141"></section>
+                                
+              <section detail="(g)(1)" number="3225a"></section>
+                            
+        </USCode>
+         <USCode title="42">
+                                
+              <section detail="(e)" number="242t"></section>
+                                
+              <section number="247b"></section>
+                                
+              <section number="280b-1"></section>
+                                
+              <section detail="(a)(3)" number="280b-1"></section>
+                                
+              <section detail="(e)" number="280b-1"></section>
+                                
+              <section detail="et seq." number="280f"></section>
+                                
+              <section number="280g"></section>
+                                
+              <section detail="note" number="290aa"></section>
+                                
+              <section number="290bb-1"></section>
+                                
+              <section number="290bb-22"></section>
+                                
+              <section number="290bb-36c"></section>
+                                
+              <section detail="(b)" number="290bb-36c"></section>
+                                
+              <section detail="(c)" number="290bb-7a"></section>
+                                
+              <section detail="note" number="290dd-2"></section>
+                                
+              <section number="290ee-1"></section>
+                                
+              <section number="290ee-2a"></section>
+                                
+              <section detail="(b)(4)(A)" number="290ee-3a"></section>
+                                
+              <section detail="note" number="290ee-3"></section>
+                                
+              <section number="290ee-7"></section>
+                                
+              <section number="290ee-8"></section>
+                                
+              <section number="290ee"></section>
+                                
+              <section number="290hh-1"></section>
+                                
+              <section detail="et seq." number="290kk"></section>
+                                
+              <section number="290ll"></section>
+                                
+              <section number="294e"></section>
+                                
+              <section detail="(j)" number="295h"></section>
+                                
+              <section detail="et seq." number="300x"></section>
+                                
+              <section detail="note" number="5301"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="132">
+                                
+              <pages pages="3894"></pages>
+                                
+              <pages pages="4046"></pages>
+                                
+              <pages pages="4095"></pages>
+                            
+        </statuteAtLarge>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="669"></pages>
+                                
+              <pages pages="670"></pages>
+                                
+              <pages pages="671"></pages>
+                                
+              <pages pages="672"></pages>
+                                
+              <pages pages="673"></pages>
+                                
+              <pages pages="674"></pages>
+                                
+              <pages pages="675"></pages>
+                                
+              <pages pages="676"></pages>
+                                
+              <pages pages="677"></pages>
+                                
+              <pages pages="678"></pages>
+                                
+              <pages pages="679"></pages>
+                                
+              <pages pages="680"></pages>
+                                
+              <pages pages="681"></pages>
+                                
+              <pages pages="682"></pages>
+                                
+              <pages pages="683"></pages>
+                                
+              <pages pages="684"></pages>
+                                
+              <pages pages="685"></pages>
+                                
+              <pages pages="686"></pages>
+                                
+              <pages pages="687"></pages>
+                                
+              <pages pages="688"></pages>
+                                
+              <pages pages="689"></pages>
+                                
+              <pages pages="690"></pages>
+                                
+              <pages pages="691"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-12-01</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>23 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:119-44</classification>
+    <identifier type="local">P0b002ee1db433a7d</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ44</identifier>
+    <identifier type="former package identifier">f:publ044_119</identifier>
+    <identifier type="preferred citation">Public Law 119-44</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-119publ44</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ44/html/PLAW-119publ44.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ44/pdf/PLAW-119publ44.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ44/uslm/PLAW-119publ44.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2025-12-09</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2025-12-09</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ44</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ44</accessId>
+         <congress>119</congress>
+         <number>44</number>
+         <bill congress="119" context="side note" number="2483" priority="primary" type="HR"></bill>
+         <bill congress="119" context="legislative history" number="2483" priority="primary" type="HR"></bill>
+         <shortTitle>SUPPORT for Patients and Communities Reauthorization Act of 2025</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 2483:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;HOUSE REPORTS: No. 119-114, Pt. 1 (Comm. on Energy and Commerce).&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            June 4, considered and passed House.&amp;lt;br/&amp;gt;            Sept. 18, considered and passed Senate.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="hsif00" chamber="H" congress="119" type="S">
+                                
+              <name type="authority-standard">Committee on Energy and Commerce</name>
+                                
+              <name type="authority-short">Energy and Commerce</name>
+                            
+        </congCommittee>
+         <congReport congress="119" detail="Pt. 1" number="114" type="H"></congReport>
+         <USCode title="20">
+                                
+              <section number="7801"></section>
+                            
+        </USCode>
+         <USCode title="21">
+                                
+              <section number="355-1"></section>
+                                
+              <section number="355"></section>
+                                
+              <section number="811"></section>
+                                
+              <section number="812"></section>
+                                
+              <section number="823"></section>
+                                
+              <section detail="note" number="823"></section>
+                                
+              <section detail="(a)" number="829a"></section>
+                            
+        </USCode>
+         <USCode title="25">
+                                
+              <section number="5304"></section>
+                            
+        </USCode>
+         <USCode title="29">
+                                
+              <section detail="(b)(2)(A)(i)" number="3141"></section>
+                                
+              <section detail="(g)(1)" number="3225a"></section>
+                            
+        </USCode>
+         <USCode title="42">
+                                
+              <section detail="(e)" number="242t"></section>
+                                
+              <section number="247b"></section>
+                                
+              <section number="280b-1"></section>
+                                
+              <section detail="(a)(3)" number="280b-1"></section>
+                                
+              <section detail="(e)" number="280b-1"></section>
+                                
+              <section detail="et seq." number="280f"></section>
+                                
+              <section number="280g"></section>
+                                
+              <section detail="note" number="290aa"></section>
+                                
+              <section number="290bb-1"></section>
+                                
+              <section number="290bb-22"></section>
+                                
+              <section number="290bb-36c"></section>
+                                
+              <section detail="(b)" number="290bb-36c"></section>
+                                
+              <section detail="(c)" number="290bb-7a"></section>
+                                
+              <section detail="note" number="290dd-2"></section>
+                                
+              <section number="290ee-1"></section>
+                                
+              <section number="290ee-2a"></section>
+                                
+              <section detail="(b)(4)(A)" number="290ee-3a"></section>
+                                
+              <section detail="note" number="290ee-3"></section>
+                                
+              <section number="290ee-7"></section>
+                                
+              <section number="290ee-8"></section>
+                                
+              <section number="290ee"></section>
+                                
+              <section number="290hh-1"></section>
+                                
+              <section detail="et seq." number="290kk"></section>
+                                
+              <section number="290ll"></section>
+                                
+              <section number="294e"></section>
+                                
+              <section detail="(j)" number="295h"></section>
+                                
+              <section detail="et seq." number="300x"></section>
+                                
+              <section detail="note" number="5301"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="132">
+                                
+              <pages pages="3894"></pages>
+                                
+              <pages pages="4046"></pages>
+                                
+              <pages pages="4095"></pages>
+                            
+        </statuteAtLarge>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="669"></pages>
+                                
+              <pages pages="670"></pages>
+                                
+              <pages pages="671"></pages>
+                                
+              <pages pages="672"></pages>
+                                
+              <pages pages="673"></pages>
+                                
+              <pages pages="674"></pages>
+                                
+              <pages pages="675"></pages>
+                                
+              <pages pages="676"></pages>
+                                
+              <pages pages="677"></pages>
+                                
+              <pages pages="678"></pages>
+                                
+              <pages pages="679"></pages>
+                                
+              <pages pages="680"></pages>
+                                
+              <pages pages="681"></pages>
+                                
+              <pages pages="682"></pages>
+                                
+              <pages pages="683"></pages>
+                                
+              <pages pages="684"></pages>
+                                
+              <pages pages="685"></pages>
+                                
+              <pages pages="686"></pages>
+                                
+              <pages pages="687"></pages>
+                                
+              <pages pages="688"></pages>
+                                
+              <pages pages="689"></pages>
+                                
+              <pages pages="690"></pages>
+                                
+              <pages pages="691"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 2483 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 2483</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 2483 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 2483</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 20 Section 7801</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">20 U.S.C. 7801</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 21 Section 355-1</partNumber>
+              <partNumber>Title 21 Section 355</partNumber>
+              <partNumber>Title 21 Section 811</partNumber>
+              <partNumber>Title 21 Section 812</partNumber>
+              <partNumber>Title 21 Section 823</partNumber>
+              <partNumber>Title 21 Section 823note</partNumber>
+              <partNumber>Title 21 Section 829a(a)</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">21 U.S.C. 355-1</identifier>
+         <identifier type="USC citation">21 U.S.C. 355</identifier>
+         <identifier type="USC citation">21 U.S.C. 811</identifier>
+         <identifier type="USC citation">21 U.S.C. 812</identifier>
+         <identifier type="USC citation">21 U.S.C. 823</identifier>
+         <identifier type="USC citation">21 U.S.C. 823note</identifier>
+         <identifier type="USC citation">21 U.S.C. 829a(a)</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 25 Section 5304</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">25 U.S.C. 5304</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 29 Section 3141(b)(2)(A)(i)</partNumber>
+              <partNumber>Title 29 Section 3225a(g)(1)</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">29 U.S.C. 3141(b)(2)(A)(i)</identifier>
+         <identifier type="USC citation">29 U.S.C. 3225a(g)(1)</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 42 Section 242t(e)</partNumber>
+              <partNumber>Title 42 Section 247b</partNumber>
+              <partNumber>Title 42 Section 280b-1</partNumber>
+              <partNumber>Title 42 Section 280b-1(a)(3)</partNumber>
+              <partNumber>Title 42 Section 280b-1(e)</partNumber>
+              <partNumber>Title 42 Section 280fet seq.</partNumber>
+              <partNumber>Title 42 Section 280g</partNumber>
+              <partNumber>Title 42 Section 290aanote</partNumber>
+              <partNumber>Title 42 Section 290bb-1</partNumber>
+              <partNumber>Title 42 Section 290bb-22</partNumber>
+              <partNumber>Title 42 Section 290bb-36c</partNumber>
+              <partNumber>Title 42 Section 290bb-36c(b)</partNumber>
+              <partNumber>Title 42 Section 290bb-7a(c)</partNumber>
+              <partNumber>Title 42 Section 290dd-2note</partNumber>
+              <partNumber>Title 42 Section 290ee-1</partNumber>
+              <partNumber>Title 42 Section 290ee-2a</partNumber>
+              <partNumber>Title 42 Section 290ee-3a(b)(4)(A)</partNumber>
+              <partNumber>Title 42 Section 290ee-3note</partNumber>
+              <partNumber>Title 42 Section 290ee-7</partNumber>
+              <partNumber>Title 42 Section 290ee-8</partNumber>
+              <partNumber>Title 42 Section 290ee</partNumber>
+              <partNumber>Title 42 Section 290hh-1</partNumber>
+              <partNumber>Title 42 Section 290kket seq.</partNumber>
+              <partNumber>Title 42 Section 290ll</partNumber>
+              <partNumber>Title 42 Section 294e</partNumber>
+              <partNumber>Title 42 Section 295h(j)</partNumber>
+              <partNumber>Title 42 Section 300xet seq.</partNumber>
+              <partNumber>Title 42 Section 5301note</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">42 U.S.C. 242t(e)</identifier>
+         <identifier type="USC citation">42 U.S.C. 247b</identifier>
+         <identifier type="USC citation">42 U.S.C. 280b-1</identifier>
+         <identifier type="USC citation">42 U.S.C. 280b-1(a)(3)</identifier>
+         <identifier type="USC citation">42 U.S.C. 280b-1(e)</identifier>
+         <identifier type="USC citation">42 U.S.C. 280fet seq.</identifier>
+         <identifier type="USC citation">42 U.S.C. 280g</identifier>
+         <identifier type="USC citation">42 U.S.C. 290aanote</identifier>
+         <identifier type="USC citation">42 U.S.C. 290bb-1</identifier>
+         <identifier type="USC citation">42 U.S.C. 290bb-22</identifier>
+         <identifier type="USC citation">42 U.S.C. 290bb-36c</identifier>
+         <identifier type="USC citation">42 U.S.C. 290bb-36c(b)</identifier>
+         <identifier type="USC citation">42 U.S.C. 290bb-7a(c)</identifier>
+         <identifier type="USC citation">42 U.S.C. 290dd-2note</identifier>
+         <identifier type="USC citation">42 U.S.C. 290ee-1</identifier>
+         <identifier type="USC citation">42 U.S.C. 290ee-2a</identifier>
+         <identifier type="USC citation">42 U.S.C. 290ee-3a(b)(4)(A)</identifier>
+         <identifier type="USC citation">42 U.S.C. 290ee-3note</identifier>
+         <identifier type="USC citation">42 U.S.C. 290ee-7</identifier>
+         <identifier type="USC citation">42 U.S.C. 290ee-8</identifier>
+         <identifier type="USC citation">42 U.S.C. 290ee</identifier>
+         <identifier type="USC citation">42 U.S.C. 290hh-1</identifier>
+         <identifier type="USC citation">42 U.S.C. 290kket seq.</identifier>
+         <identifier type="USC citation">42 U.S.C. 290ll</identifier>
+         <identifier type="USC citation">42 U.S.C. 294e</identifier>
+         <identifier type="USC citation">42 U.S.C. 295h(j)</identifier>
+         <identifier type="USC citation">42 U.S.C. 300xet seq.</identifier>
+         <identifier type="USC citation">42 U.S.C. 5301note</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 132 Page 3894</partNumber>
+              <partNumber>Volume 132 Page 4046</partNumber>
+              <partNumber>Volume 132 Page 4095</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">132 Stat. 3894</identifier>
+         <identifier type="Statute citation">132 Stat. 4046</identifier>
+         <identifier type="Statute citation">132 Stat. 4095</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 139 Page 669</partNumber>
+              <partNumber>Volume 139 Page 670</partNumber>
+              <partNumber>Volume 139 Page 671</partNumber>
+              <partNumber>Volume 139 Page 672</partNumber>
+              <partNumber>Volume 139 Page 673</partNumber>
+              <partNumber>Volume 139 Page 674</partNumber>
+              <partNumber>Volume 139 Page 675</partNumber>
+              <partNumber>Volume 139 Page 676</partNumber>
+              <partNumber>Volume 139 Page 677</partNumber>
+              <partNumber>Volume 139 Page 678</partNumber>
+              <partNumber>Volume 139 Page 679</partNumber>
+              <partNumber>Volume 139 Page 680</partNumber>
+              <partNumber>Volume 139 Page 681</partNumber>
+              <partNumber>Volume 139 Page 682</partNumber>
+              <partNumber>Volume 139 Page 683</partNumber>
+              <partNumber>Volume 139 Page 684</partNumber>
+              <partNumber>Volume 139 Page 685</partNumber>
+              <partNumber>Volume 139 Page 686</partNumber>
+              <partNumber>Volume 139 Page 687</partNumber>
+              <partNumber>Volume 139 Page 688</partNumber>
+              <partNumber>Volume 139 Page 689</partNumber>
+              <partNumber>Volume 139 Page 690</partNumber>
+              <partNumber>Volume 139 Page 691</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">139 Stat. 669</identifier>
+         <identifier type="Statute citation">139 Stat. 670</identifier>
+         <identifier type="Statute citation">139 Stat. 671</identifier>
+         <identifier type="Statute citation">139 Stat. 672</identifier>
+         <identifier type="Statute citation">139 Stat. 673</identifier>
+         <identifier type="Statute citation">139 Stat. 674</identifier>
+         <identifier type="Statute citation">139 Stat. 675</identifier>
+         <identifier type="Statute citation">139 Stat. 676</identifier>
+         <identifier type="Statute citation">139 Stat. 677</identifier>
+         <identifier type="Statute citation">139 Stat. 678</identifier>
+         <identifier type="Statute citation">139 Stat. 679</identifier>
+         <identifier type="Statute citation">139 Stat. 680</identifier>
+         <identifier type="Statute citation">139 Stat. 681</identifier>
+         <identifier type="Statute citation">139 Stat. 682</identifier>
+         <identifier type="Statute citation">139 Stat. 683</identifier>
+         <identifier type="Statute citation">139 Stat. 684</identifier>
+         <identifier type="Statute citation">139 Stat. 685</identifier>
+         <identifier type="Statute citation">139 Stat. 686</identifier>
+         <identifier type="Statute citation">139 Stat. 687</identifier>
+         <identifier type="Statute citation">139 Stat. 688</identifier>
+         <identifier type="Statute citation">139 Stat. 689</identifier>
+         <identifier type="Statute citation">139 Stat. 690</identifier>
+         <identifier type="Statute citation">139 Stat. 691</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Report 114 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="congressional report citation">H. Rept. 119-114</identifier>
+         <part>
+              <text>Pt. 1</text>
+        </part>
+    </relatedItem>
+</mods>

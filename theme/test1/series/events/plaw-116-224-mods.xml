@@ -1,0 +1,465 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1aadcec6f">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to improve efforts to combat marine debris, and for other purposes.;Save Our Seas 2.0 Act;Public Law 116-224;</searchTitle>
+         <waisDatabaseName>116_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2021-01-19</dateIngested>
+         <associatedBills>S. 1982, 116th Congress
+					</associatedBills>
+         <associatedBills>S. 1982, 116th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to improve efforts to combat marine debris, and for other purposes.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Save Our Seas 2.0 Act</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 116-224</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-18</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>27 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-224</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ224</identifier>
+    <identifier type="local">P0b002ee1aadcec6f</identifier>
+    <identifier type="ILS system id">001135618</identifier>
+    <identifier type="former package identifier">f:publ224_116</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2021-01-19</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ224</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ224</accessId>
+         <congress>116</congress>
+         <number>224</number>
+         <bill congress="116" context="side note" number="1982" priority="primary" type="S"></bill>
+         <bill congress="116" context="legislative history" number="1982" priority="primary" type="S"></bill>
+         <shortTitle>Save Our Seas 2.0 Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 1982:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 166 (2020):&amp;lt;br/&amp;gt;            Jan. 9, considered and passed Senate.&amp;lt;br/&amp;gt;            Oct. 1, considered and passed House, amended.&amp;lt;br/&amp;gt;            Dec. 1, Senate concurred in House amendment.&amp;lt;br/&amp;gt;DAILY COMPILATION OF PRESIDENTIAL DOCUMENTS (2020):&amp;lt;br/&amp;gt;            Dec. 18, Presidential statement.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="15">
+                                
+              <section number="3719"></section>
+                            
+        </USCode>
+         <USCode title="25">
+                                
+              <section number="5304"></section>
+                            
+        </USCode>
+         <USCode title="26"></USCode>
+         <USCode title="33">
+                                
+              <section number="1292"></section>
+                                
+              <section number="1362"></section>
+                                
+              <section number="1388"></section>
+                                
+              <section detail="et seq." number="1951"></section>
+                                
+              <section number="1952"></section>
+                                
+              <section number="1954"></section>
+                                
+              <section number="1956"></section>
+                            
+        </USCode>
+         <USCode title="40">
+                                
+              <section number="3145"></section>
+                            
+        </USCode>
+         <USCode title="42">
+                                
+              <section number="300f"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="64">
+                                
+              <pages pages="1267"></pages>
+                            
+        </statuteAtLarge>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="1072"></pages>
+                                
+              <pages pages="1073"></pages>
+                                
+              <pages pages="1074"></pages>
+                                
+              <pages pages="1075"></pages>
+                                
+              <pages pages="1076"></pages>
+                                
+              <pages pages="1077"></pages>
+                                
+              <pages pages="1078"></pages>
+                                
+              <pages pages="1079"></pages>
+                                
+              <pages pages="1080"></pages>
+                                
+              <pages pages="1081"></pages>
+                                
+              <pages pages="1082"></pages>
+                                
+              <pages pages="1083"></pages>
+                                
+              <pages pages="1084"></pages>
+                                
+              <pages pages="1085"></pages>
+                                
+              <pages pages="1086"></pages>
+                                
+              <pages pages="1087"></pages>
+                                
+              <pages pages="1088"></pages>
+                                
+              <pages pages="1089"></pages>
+                                
+              <pages pages="1090"></pages>
+                                
+              <pages pages="1091"></pages>
+                                
+              <pages pages="1092"></pages>
+                                
+              <pages pages="1093"></pages>
+                                
+              <pages pages="1094"></pages>
+                                
+              <pages pages="1095"></pages>
+                                
+              <pages pages="1096"></pages>
+                                
+              <pages pages="1097"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-18</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>27 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-224</classification>
+    <identifier type="local">P0b002ee1aadcec6f</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ224</identifier>
+    <identifier type="former package identifier">f:publ224_116</identifier>
+    <identifier type="preferred citation">Public Law 116-224</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-116publ224</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ224/html/PLAW-116publ224.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ224/pdf/PLAW-116publ224.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ224/uslm/PLAW-116publ224.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2021-01-19</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ224</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ224</accessId>
+         <congress>116</congress>
+         <number>224</number>
+         <bill congress="116" context="side note" number="1982" priority="primary" type="S"></bill>
+         <bill congress="116" context="legislative history" number="1982" priority="primary" type="S"></bill>
+         <shortTitle>Save Our Seas 2.0 Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 1982:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 166 (2020):&amp;lt;br/&amp;gt;            Jan. 9, considered and passed Senate.&amp;lt;br/&amp;gt;            Oct. 1, considered and passed House, amended.&amp;lt;br/&amp;gt;            Dec. 1, Senate concurred in House amendment.&amp;lt;br/&amp;gt;DAILY COMPILATION OF PRESIDENTIAL DOCUMENTS (2020):&amp;lt;br/&amp;gt;            Dec. 18, Presidential statement.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="15">
+                                
+              <section number="3719"></section>
+                            
+        </USCode>
+         <USCode title="25">
+                                
+              <section number="5304"></section>
+                            
+        </USCode>
+         <USCode title="26"></USCode>
+         <USCode title="33">
+                                
+              <section number="1292"></section>
+                                
+              <section number="1362"></section>
+                                
+              <section number="1388"></section>
+                                
+              <section detail="et seq." number="1951"></section>
+                                
+              <section number="1952"></section>
+                                
+              <section number="1954"></section>
+                                
+              <section number="1956"></section>
+                            
+        </USCode>
+         <USCode title="40">
+                                
+              <section number="3145"></section>
+                            
+        </USCode>
+         <USCode title="42">
+                                
+              <section number="300f"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="64">
+                                
+              <pages pages="1267"></pages>
+                            
+        </statuteAtLarge>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="1072"></pages>
+                                
+              <pages pages="1073"></pages>
+                                
+              <pages pages="1074"></pages>
+                                
+              <pages pages="1075"></pages>
+                                
+              <pages pages="1076"></pages>
+                                
+              <pages pages="1077"></pages>
+                                
+              <pages pages="1078"></pages>
+                                
+              <pages pages="1079"></pages>
+                                
+              <pages pages="1080"></pages>
+                                
+              <pages pages="1081"></pages>
+                                
+              <pages pages="1082"></pages>
+                                
+              <pages pages="1083"></pages>
+                                
+              <pages pages="1084"></pages>
+                                
+              <pages pages="1085"></pages>
+                                
+              <pages pages="1086"></pages>
+                                
+              <pages pages="1087"></pages>
+                                
+              <pages pages="1088"></pages>
+                                
+              <pages pages="1089"></pages>
+                                
+              <pages pages="1090"></pages>
+                                
+              <pages pages="1091"></pages>
+                                
+              <pages pages="1092"></pages>
+                                
+              <pages pages="1093"></pages>
+                                
+              <pages pages="1094"></pages>
+                                
+              <pages pages="1095"></pages>
+                                
+              <pages pages="1096"></pages>
+                                
+              <pages pages="1097"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 1982 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 1982</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 1982 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 1982</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 15 Section 3719</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">15 U.S.C. 3719</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 25 Section 5304</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">25 U.S.C. 5304</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+        </titleInfo>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 33 Section 1292</partNumber>
+              <partNumber>Title 33 Section 1362</partNumber>
+              <partNumber>Title 33 Section 1388</partNumber>
+              <partNumber>Title 33 Section 1951et seq.</partNumber>
+              <partNumber>Title 33 Section 1952</partNumber>
+              <partNumber>Title 33 Section 1954</partNumber>
+              <partNumber>Title 33 Section 1956</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">33 U.S.C. 1292</identifier>
+         <identifier type="USC citation">33 U.S.C. 1362</identifier>
+         <identifier type="USC citation">33 U.S.C. 1388</identifier>
+         <identifier type="USC citation">33 U.S.C. 1951et seq.</identifier>
+         <identifier type="USC citation">33 U.S.C. 1952</identifier>
+         <identifier type="USC citation">33 U.S.C. 1954</identifier>
+         <identifier type="USC citation">33 U.S.C. 1956</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 40 Section 3145</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">40 U.S.C. 3145</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 42 Section 300f</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">42 U.S.C. 300f</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 64 Page 1267</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">64 Stat. 1267</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 134 Page 1072</partNumber>
+              <partNumber>Volume 134 Page 1073</partNumber>
+              <partNumber>Volume 134 Page 1074</partNumber>
+              <partNumber>Volume 134 Page 1075</partNumber>
+              <partNumber>Volume 134 Page 1076</partNumber>
+              <partNumber>Volume 134 Page 1077</partNumber>
+              <partNumber>Volume 134 Page 1078</partNumber>
+              <partNumber>Volume 134 Page 1079</partNumber>
+              <partNumber>Volume 134 Page 1080</partNumber>
+              <partNumber>Volume 134 Page 1081</partNumber>
+              <partNumber>Volume 134 Page 1082</partNumber>
+              <partNumber>Volume 134 Page 1083</partNumber>
+              <partNumber>Volume 134 Page 1084</partNumber>
+              <partNumber>Volume 134 Page 1085</partNumber>
+              <partNumber>Volume 134 Page 1086</partNumber>
+              <partNumber>Volume 134 Page 1087</partNumber>
+              <partNumber>Volume 134 Page 1088</partNumber>
+              <partNumber>Volume 134 Page 1089</partNumber>
+              <partNumber>Volume 134 Page 1090</partNumber>
+              <partNumber>Volume 134 Page 1091</partNumber>
+              <partNumber>Volume 134 Page 1092</partNumber>
+              <partNumber>Volume 134 Page 1093</partNumber>
+              <partNumber>Volume 134 Page 1094</partNumber>
+              <partNumber>Volume 134 Page 1095</partNumber>
+              <partNumber>Volume 134 Page 1096</partNumber>
+              <partNumber>Volume 134 Page 1097</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">134 Stat. 1072</identifier>
+         <identifier type="Statute citation">134 Stat. 1073</identifier>
+         <identifier type="Statute citation">134 Stat. 1074</identifier>
+         <identifier type="Statute citation">134 Stat. 1075</identifier>
+         <identifier type="Statute citation">134 Stat. 1076</identifier>
+         <identifier type="Statute citation">134 Stat. 1077</identifier>
+         <identifier type="Statute citation">134 Stat. 1078</identifier>
+         <identifier type="Statute citation">134 Stat. 1079</identifier>
+         <identifier type="Statute citation">134 Stat. 1080</identifier>
+         <identifier type="Statute citation">134 Stat. 1081</identifier>
+         <identifier type="Statute citation">134 Stat. 1082</identifier>
+         <identifier type="Statute citation">134 Stat. 1083</identifier>
+         <identifier type="Statute citation">134 Stat. 1084</identifier>
+         <identifier type="Statute citation">134 Stat. 1085</identifier>
+         <identifier type="Statute citation">134 Stat. 1086</identifier>
+         <identifier type="Statute citation">134 Stat. 1087</identifier>
+         <identifier type="Statute citation">134 Stat. 1088</identifier>
+         <identifier type="Statute citation">134 Stat. 1089</identifier>
+         <identifier type="Statute citation">134 Stat. 1090</identifier>
+         <identifier type="Statute citation">134 Stat. 1091</identifier>
+         <identifier type="Statute citation">134 Stat. 1092</identifier>
+         <identifier type="Statute citation">134 Stat. 1093</identifier>
+         <identifier type="Statute citation">134 Stat. 1094</identifier>
+         <identifier type="Statute citation">134 Stat. 1095</identifier>
+         <identifier type="Statute citation">134 Stat. 1096</identifier>
+         <identifier type="Statute citation">134 Stat. 1097</identifier>
+    </relatedItem>
+</mods>

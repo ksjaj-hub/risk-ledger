@@ -1,0 +1,195 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1d6b37a5e">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to amend the Export Control Reform Act of 2018 relating to licensing transparency.;Maintaining American Superiority by Improving Export Control Transparency Act;Public Law 119-34;</searchTitle>
+         <waisDatabaseName>119_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2025-08-25</dateIngested>
+         <associatedBills>H.R. 1316, 119th Congress
+					</associatedBills>
+         <associatedBills>H.R. 1316, 119th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to amend the Export Control Reform Act of 2018 relating to licensing transparency.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Maintaining American Superiority by Improving Export Control Transparency Act</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 119-34</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-08-19</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>2 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:119-34</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ34</identifier>
+    <identifier type="local">P0b002ee1d6b37a5e</identifier>
+    <identifier type="ILS system id">001457180</identifier>
+    <identifier type="former package identifier">f:publ034_119</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2025-08-25</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2025-08-29</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ34</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ34</accessId>
+         <congress>119</congress>
+         <number>34</number>
+         <bill congress="119" context="side note" number="1316" priority="primary" type="HR"></bill>
+         <bill congress="119" context="legislative history" number="1316" priority="primary" type="HR"></bill>
+         <shortTitle>Maintaining American Superiority by Improving Export Control Transparency Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 1316:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            May 5, considered and passed House.&amp;lt;br/&amp;gt;            July 22, considered and passed Senate.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="50">
+                                
+              <section detail="note" number="4801"></section>
+                                
+              <section number="4815"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="488"></pages>
+                                
+              <pages pages="489"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-08-19</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>2 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:119-34</classification>
+    <identifier type="local">P0b002ee1d6b37a5e</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ34</identifier>
+    <identifier type="former package identifier">f:publ034_119</identifier>
+    <identifier type="preferred citation">Public Law 119-34</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-119publ34</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ34/html/PLAW-119publ34.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ34/pdf/PLAW-119publ34.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ34/uslm/PLAW-119publ34.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2025-08-25</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2025-08-29</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ34</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ34</accessId>
+         <congress>119</congress>
+         <number>34</number>
+         <bill congress="119" context="side note" number="1316" priority="primary" type="HR"></bill>
+         <bill congress="119" context="legislative history" number="1316" priority="primary" type="HR"></bill>
+         <shortTitle>Maintaining American Superiority by Improving Export Control Transparency Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 1316:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            May 5, considered and passed House.&amp;lt;br/&amp;gt;            July 22, considered and passed Senate.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="50">
+                                
+              <section detail="note" number="4801"></section>
+                                
+              <section number="4815"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="488"></pages>
+                                
+              <pages pages="489"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 1316 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 1316</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 1316 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 1316</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 50 Section 4801note</partNumber>
+              <partNumber>Title 50 Section 4815</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">50 U.S.C. 4801note</identifier>
+         <identifier type="USC citation">50 U.S.C. 4815</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 139 Page 488</partNumber>
+              <partNumber>Volume 139 Page 489</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">139 Stat. 488</identifier>
+         <identifier type="Statute citation">139 Stat. 489</identifier>
+    </relatedItem>
+</mods>

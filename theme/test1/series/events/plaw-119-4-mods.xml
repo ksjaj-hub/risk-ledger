@@ -1,0 +1,1014 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1d17db738">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act making further continuing appropriations and other extensions for the fiscal year ending September 30, 2025, and for other purposes.;Full-Year Continuing Appropriations and Extensions Act, 2025;Public Law 119-4;</searchTitle>
+         <waisDatabaseName>119_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2025-04-04</dateIngested>
+         <associatedBills>H.R. 1968, 119th Congress
+					</associatedBills>
+         <associatedBills>H.R. 1968, 119th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act making further continuing appropriations and other extensions for the fiscal year ending September 30, 2025, and for other purposes.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Full-Year Continuing Appropriations and Extensions Act, 2025</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 119-4</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-03-15</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>39 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:119-4</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ4</identifier>
+    <identifier type="local">P0b002ee1d17db738</identifier>
+    <identifier type="ILS system id">001451055</identifier>
+    <identifier type="former package identifier">f:publ004_119</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2025-04-04</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2025-12-03</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ4</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ4</accessId>
+         <congress>119</congress>
+         <number>4</number>
+         <bill congress="119" context="side note" number="1968" priority="primary" type="HR"></bill>
+         <bill congress="119" context="legislative history" number="1968" priority="primary" type="HR"></bill>
+         <bill congress="119" context="content" number="8774" priority="reference" type="HR"></bill>
+         <bill congress="119" context="content" number="4921" priority="reference" type="S"></bill>
+         <bill congress="119" context="content" number="8998" priority="reference" type="HR"></bill>
+         <bill congress="115" context="content" number="71" priority="reference" type="HCONRES"></bill>
+         <shortTitle>Full-Year Continuing Appropriations and Extensions Act, 2025</shortTitle>
+         <isAppropriation>true</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 1968:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            Mar. 11, considered and passed House.&amp;lt;br/&amp;gt;            Mar. 14, considered and passed Senate.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="2">
+                                
+              <section detail="(6)(D)" number="901a"></section>
+                            
+        </USCode>
+         <USCode title="6">
+                                
+              <section detail="(i)" number="124n"></section>
+                                
+              <section detail="(a)" number="1525"></section>
+                            
+        </USCode>
+         <USCode title="7">
+                                
+              <section detail="note" number="1635"></section>
+                                
+              <section number="1636i"></section>
+                                
+              <section detail="(b)(2)(A)(i)(I)" number="1994"></section>
+                                
+              <section number="7333"></section>
+                                
+              <section detail="et seq." number="901"></section>
+                                
+              <section detail="et seq." number="950aaa"></section>
+                            
+        </USCode>
+         <USCode title="8">
+                                
+              <section detail="note" number="1101"></section>
+                                
+              <section detail="note" number="1157"></section>
+                                
+              <section detail="note" number="1255"></section>
+                            
+        </USCode>
+         <USCode title="10">
+                                
+              <section detail="(e)(5)" number="149"></section>
+                                
+              <section number="517"></section>
+                            
+        </USCode>
+         <USCode title="18">
+                                
+              <section number="3014"></section>
+                                
+              <section detail="(h)(4)" number="3014"></section>
+                                
+              <section detail="note" number="3551"></section>
+                                
+              <chapter number="311"></chapter>
+                            
+        </USCode>
+         <USCode title="22">
+                                
+              <section detail="(b)(2)(A)" number="2321h"></section>
+                                
+              <section number="2412"></section>
+                                
+              <section number="2680"></section>
+                                
+              <section number="6212"></section>
+                            
+        </USCode>
+         <USCode title="24">
+                                
+              <chapter number="9"></chapter>
+                            
+        </USCode>
+         <USCode title="42">
+                                
+              <section detail="(d)(2)" number="1395aaa"></section>
+                                
+              <section detail="note" number="1395b-3"></section>
+                                
+              <section number="1395cc"></section>
+                                
+              <section detail="(a)(7)(D)(i)(II)" number="1395f"></section>
+                                
+              <section detail="(b)(1)" number="1395iii"></section>
+                                
+              <section detail="(l)" number="1395m"></section>
+                                
+              <section detail="(m)" number="1395m"></section>
+                                
+              <section detail="(m)(4)(E)" number="1395m"></section>
+                                
+              <section detail="(m)(7)(B)(i)" number="1395m"></section>
+                                
+              <section detail="(m)(8)(A)" number="1395m"></section>
+                                
+              <section detail="(m)(9)" number="1395m"></section>
+                                
+              <section detail="(o)(4)(B)" number="1395m"></section>
+                                
+              <section detail="(y)(2)" number="1395m"></section>
+                                
+              <section detail="(e)(1)(C)" number="1395w-102"></section>
+                                
+              <section number="1395w"></section>
+                                
+              <section detail="(b)(3)(D)" number="1395ww"></section>
+                                
+              <section detail="(d)(12)" number="1395ww"></section>
+                                
+              <section detail="(d)(5)(G)" number="1395ww"></section>
+                                
+              <section detail="note" number="1395ww"></section>
+                                
+              <section number="1396r"></section>
+                                
+              <section detail="(e)(1)(D)" number="247d-7e"></section>
+                                
+              <section detail="(b)" number="247d-7f"></section>
+                                
+              <section detail="(e)(8)" number="247d"></section>
+                                
+              <section detail="(b)(1)" number="254b-2"></section>
+                                
+              <section detail="(b)(2)" number="254b-2"></section>
+                                
+              <section detail="et seq." number="254b"></section>
+                                
+              <section number="254c"></section>
+                                
+              <section detail="(g)(1)" number="256h"></section>
+                                
+              <section detail="(g)" number="300hh-10b"></section>
+                                
+              <section detail="(g)(1)" number="300hh-10c"></section>
+                                
+              <section detail="(g)(1)" number="300hh-10d"></section>
+                                
+              <section detail="(c)(4)(B)" number="300hh-11"></section>
+                                
+              <section number="300u-11"></section>
+                                
+              <section detail="(a)" number="4016"></section>
+                                
+              <section number="4026"></section>
+                                
+              <section detail="et seq." number="5121"></section>
+                                
+              <section detail="(2)" number="5122"></section>
+                                
+              <section detail="(c)(1)(A)(viii)" number="701"></section>
+                                
+              <section number="710"></section>
+                                
+              <section number="713"></section>
+                            
+        </USCode>
+         <USCode title="50">
+                                
+              <section detail="(a)(1)" number="3094"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="98">
+                                
+              <pages pages="2032"></pages>
+                            
+        </statuteAtLarge>
+         <statuteAtLarge volume="117">
+                                
+              <pages pages="576"></pages>
+                            
+        </statuteAtLarge>
+         <statuteAtLarge volume="135">
+                                
+              <pages pages="297"></pages>
+                            
+        </statuteAtLarge>
+         <statuteAtLarge volume="136">
+                                
+              <pages pages="2133"></pages>
+                                
+              <pages pages="5984"></pages>
+                            
+        </statuteAtLarge>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="9"></pages>
+                                
+              <pages pages="10"></pages>
+                                
+              <pages pages="11"></pages>
+                                
+              <pages pages="12"></pages>
+                                
+              <pages pages="13"></pages>
+                                
+              <pages pages="14"></pages>
+                                
+              <pages pages="15"></pages>
+                                
+              <pages pages="16"></pages>
+                                
+              <pages pages="17"></pages>
+                                
+              <pages pages="18"></pages>
+                                
+              <pages pages="19"></pages>
+                                
+              <pages pages="20"></pages>
+                                
+              <pages pages="21"></pages>
+                                
+              <pages pages="22"></pages>
+                                
+              <pages pages="23"></pages>
+                                
+              <pages pages="24"></pages>
+                                
+              <pages pages="25"></pages>
+                                
+              <pages pages="26"></pages>
+                                
+              <pages pages="27"></pages>
+                                
+              <pages pages="28"></pages>
+                                
+              <pages pages="29"></pages>
+                                
+              <pages pages="30"></pages>
+                                
+              <pages pages="31"></pages>
+                                
+              <pages pages="32"></pages>
+                                
+              <pages pages="33"></pages>
+                                
+              <pages pages="34"></pages>
+                                
+              <pages pages="35"></pages>
+                                
+              <pages pages="36"></pages>
+                                
+              <pages pages="37"></pages>
+                                
+              <pages pages="38"></pages>
+                                
+              <pages pages="39"></pages>
+                                
+              <pages pages="40"></pages>
+                                
+              <pages pages="41"></pages>
+                                
+              <pages pages="42"></pages>
+                                
+              <pages pages="43"></pages>
+                                
+              <pages pages="44"></pages>
+                                
+              <pages pages="45"></pages>
+                                
+              <pages pages="46"></pages>
+                                
+              <pages pages="47"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-03-15</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>39 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:119-4</classification>
+    <identifier type="local">P0b002ee1d17db738</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ4</identifier>
+    <identifier type="former package identifier">f:publ004_119</identifier>
+    <identifier type="preferred citation">Public Law 119-4</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-119publ4</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ4/html/PLAW-119publ4.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ4/pdf/PLAW-119publ4.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ4/uslm/PLAW-119publ4.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2025-04-04</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2025-12-03</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ4</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ4</accessId>
+         <congress>119</congress>
+         <number>4</number>
+         <bill congress="119" context="side note" number="1968" priority="primary" type="HR"></bill>
+         <bill congress="119" context="legislative history" number="1968" priority="primary" type="HR"></bill>
+         <bill congress="119" context="content" number="8774" priority="reference" type="HR"></bill>
+         <bill congress="119" context="content" number="4921" priority="reference" type="S"></bill>
+         <bill congress="119" context="content" number="8998" priority="reference" type="HR"></bill>
+         <bill congress="115" context="content" number="71" priority="reference" type="HCONRES"></bill>
+         <shortTitle>Full-Year Continuing Appropriations and Extensions Act, 2025</shortTitle>
+         <isAppropriation>true</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--H.R. 1968:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            Mar. 11, considered and passed House.&amp;lt;br/&amp;gt;            Mar. 14, considered and passed Senate.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="2">
+                                
+              <section detail="(6)(D)" number="901a"></section>
+                            
+        </USCode>
+         <USCode title="6">
+                                
+              <section detail="(i)" number="124n"></section>
+                                
+              <section detail="(a)" number="1525"></section>
+                            
+        </USCode>
+         <USCode title="7">
+                                
+              <section detail="note" number="1635"></section>
+                                
+              <section number="1636i"></section>
+                                
+              <section detail="(b)(2)(A)(i)(I)" number="1994"></section>
+                                
+              <section number="7333"></section>
+                                
+              <section detail="et seq." number="901"></section>
+                                
+              <section detail="et seq." number="950aaa"></section>
+                            
+        </USCode>
+         <USCode title="8">
+                                
+              <section detail="note" number="1101"></section>
+                                
+              <section detail="note" number="1157"></section>
+                                
+              <section detail="note" number="1255"></section>
+                            
+        </USCode>
+         <USCode title="10">
+                                
+              <section detail="(e)(5)" number="149"></section>
+                                
+              <section number="517"></section>
+                            
+        </USCode>
+         <USCode title="18">
+                                
+              <section number="3014"></section>
+                                
+              <section detail="(h)(4)" number="3014"></section>
+                                
+              <section detail="note" number="3551"></section>
+                                
+              <chapter number="311"></chapter>
+                            
+        </USCode>
+         <USCode title="22">
+                                
+              <section detail="(b)(2)(A)" number="2321h"></section>
+                                
+              <section number="2412"></section>
+                                
+              <section number="2680"></section>
+                                
+              <section number="6212"></section>
+                            
+        </USCode>
+         <USCode title="24">
+                                
+              <chapter number="9"></chapter>
+                            
+        </USCode>
+         <USCode title="42">
+                                
+              <section detail="(d)(2)" number="1395aaa"></section>
+                                
+              <section detail="note" number="1395b-3"></section>
+                                
+              <section number="1395cc"></section>
+                                
+              <section detail="(a)(7)(D)(i)(II)" number="1395f"></section>
+                                
+              <section detail="(b)(1)" number="1395iii"></section>
+                                
+              <section detail="(l)" number="1395m"></section>
+                                
+              <section detail="(m)" number="1395m"></section>
+                                
+              <section detail="(m)(4)(E)" number="1395m"></section>
+                                
+              <section detail="(m)(7)(B)(i)" number="1395m"></section>
+                                
+              <section detail="(m)(8)(A)" number="1395m"></section>
+                                
+              <section detail="(m)(9)" number="1395m"></section>
+                                
+              <section detail="(o)(4)(B)" number="1395m"></section>
+                                
+              <section detail="(y)(2)" number="1395m"></section>
+                                
+              <section detail="(e)(1)(C)" number="1395w-102"></section>
+                                
+              <section number="1395w"></section>
+                                
+              <section detail="(b)(3)(D)" number="1395ww"></section>
+                                
+              <section detail="(d)(12)" number="1395ww"></section>
+                                
+              <section detail="(d)(5)(G)" number="1395ww"></section>
+                                
+              <section detail="note" number="1395ww"></section>
+                                
+              <section number="1396r"></section>
+                                
+              <section detail="(e)(1)(D)" number="247d-7e"></section>
+                                
+              <section detail="(b)" number="247d-7f"></section>
+                                
+              <section detail="(e)(8)" number="247d"></section>
+                                
+              <section detail="(b)(1)" number="254b-2"></section>
+                                
+              <section detail="(b)(2)" number="254b-2"></section>
+                                
+              <section detail="et seq." number="254b"></section>
+                                
+              <section number="254c"></section>
+                                
+              <section detail="(g)(1)" number="256h"></section>
+                                
+              <section detail="(g)" number="300hh-10b"></section>
+                                
+              <section detail="(g)(1)" number="300hh-10c"></section>
+                                
+              <section detail="(g)(1)" number="300hh-10d"></section>
+                                
+              <section detail="(c)(4)(B)" number="300hh-11"></section>
+                                
+              <section number="300u-11"></section>
+                                
+              <section detail="(a)" number="4016"></section>
+                                
+              <section number="4026"></section>
+                                
+              <section detail="et seq." number="5121"></section>
+                                
+              <section detail="(2)" number="5122"></section>
+                                
+              <section detail="(c)(1)(A)(viii)" number="701"></section>
+                                
+              <section number="710"></section>
+                                
+              <section number="713"></section>
+                            
+        </USCode>
+         <USCode title="50">
+                                
+              <section detail="(a)(1)" number="3094"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="98">
+                                
+              <pages pages="2032"></pages>
+                            
+        </statuteAtLarge>
+         <statuteAtLarge volume="117">
+                                
+              <pages pages="576"></pages>
+                            
+        </statuteAtLarge>
+         <statuteAtLarge volume="135">
+                                
+              <pages pages="297"></pages>
+                            
+        </statuteAtLarge>
+         <statuteAtLarge volume="136">
+                                
+              <pages pages="2133"></pages>
+                                
+              <pages pages="5984"></pages>
+                            
+        </statuteAtLarge>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="9"></pages>
+                                
+              <pages pages="10"></pages>
+                                
+              <pages pages="11"></pages>
+                                
+              <pages pages="12"></pages>
+                                
+              <pages pages="13"></pages>
+                                
+              <pages pages="14"></pages>
+                                
+              <pages pages="15"></pages>
+                                
+              <pages pages="16"></pages>
+                                
+              <pages pages="17"></pages>
+                                
+              <pages pages="18"></pages>
+                                
+              <pages pages="19"></pages>
+                                
+              <pages pages="20"></pages>
+                                
+              <pages pages="21"></pages>
+                                
+              <pages pages="22"></pages>
+                                
+              <pages pages="23"></pages>
+                                
+              <pages pages="24"></pages>
+                                
+              <pages pages="25"></pages>
+                                
+              <pages pages="26"></pages>
+                                
+              <pages pages="27"></pages>
+                                
+              <pages pages="28"></pages>
+                                
+              <pages pages="29"></pages>
+                                
+              <pages pages="30"></pages>
+                                
+              <pages pages="31"></pages>
+                                
+              <pages pages="32"></pages>
+                                
+              <pages pages="33"></pages>
+                                
+              <pages pages="34"></pages>
+                                
+              <pages pages="35"></pages>
+                                
+              <pages pages="36"></pages>
+                                
+              <pages pages="37"></pages>
+                                
+              <pages pages="38"></pages>
+                                
+              <pages pages="39"></pages>
+                                
+              <pages pages="40"></pages>
+                                
+              <pages pages="41"></pages>
+                                
+              <pages pages="42"></pages>
+                                
+              <pages pages="43"></pages>
+                                
+              <pages pages="44"></pages>
+                                
+              <pages pages="45"></pages>
+                                
+              <pages pages="46"></pages>
+                                
+              <pages pages="47"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 1968 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 1968</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 1968 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 1968</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 8774 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 8774</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>content</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 4921 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 4921</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>content</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 8998 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 8998</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>content</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Concurrent Resolution 71 (115th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H. Con. Res. 71</identifier>
+         <extension>
+              <congress>115</congress>
+              <context>content</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 2 Section 901a(6)(D)</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">2 U.S.C. 901a(6)(D)</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 6 Section 124n(i)</partNumber>
+              <partNumber>Title 6 Section 1525(a)</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">6 U.S.C. 124n(i)</identifier>
+         <identifier type="USC citation">6 U.S.C. 1525(a)</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 7 Section 1635note</partNumber>
+              <partNumber>Title 7 Section 1636i</partNumber>
+              <partNumber>Title 7 Section 1994(b)(2)(A)(i)(I)</partNumber>
+              <partNumber>Title 7 Section 7333</partNumber>
+              <partNumber>Title 7 Section 901et seq.</partNumber>
+              <partNumber>Title 7 Section 950aaaet seq.</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">7 U.S.C. 1635note</identifier>
+         <identifier type="USC citation">7 U.S.C. 1636i</identifier>
+         <identifier type="USC citation">7 U.S.C. 1994(b)(2)(A)(i)(I)</identifier>
+         <identifier type="USC citation">7 U.S.C. 7333</identifier>
+         <identifier type="USC citation">7 U.S.C. 901et seq.</identifier>
+         <identifier type="USC citation">7 U.S.C. 950aaaet seq.</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 8 Section 1101note</partNumber>
+              <partNumber>Title 8 Section 1157note</partNumber>
+              <partNumber>Title 8 Section 1255note</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">8 U.S.C. 1101note</identifier>
+         <identifier type="USC citation">8 U.S.C. 1157note</identifier>
+         <identifier type="USC citation">8 U.S.C. 1255note</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 10 Section 149(e)(5)</partNumber>
+              <partNumber>Title 10 Section 517</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">10 U.S.C. 149(e)(5)</identifier>
+         <identifier type="USC citation">10 U.S.C. 517</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 18 Section 3014</partNumber>
+              <partNumber>Title 18 Section 3014(h)(4)</partNumber>
+              <partNumber>Title 18 Section 3551note</partNumber>
+              <partNumber>Title 18 Chapter 311</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">18 U.S.C. 3014</identifier>
+         <identifier type="USC citation">18 U.S.C. 3014(h)(4)</identifier>
+         <identifier type="USC citation">18 U.S.C. 3551note</identifier>
+         <identifier type="USC citation">18 U.S.C. Chapter 311</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 22 Section 2321h(b)(2)(A)</partNumber>
+              <partNumber>Title 22 Section 2412</partNumber>
+              <partNumber>Title 22 Section 2680</partNumber>
+              <partNumber>Title 22 Section 6212</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">22 U.S.C. 2321h(b)(2)(A)</identifier>
+         <identifier type="USC citation">22 U.S.C. 2412</identifier>
+         <identifier type="USC citation">22 U.S.C. 2680</identifier>
+         <identifier type="USC citation">22 U.S.C. 6212</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 24 Chapter 9</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">24 U.S.C. Chapter 9</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 42 Section 1395aaa(d)(2)</partNumber>
+              <partNumber>Title 42 Section 1395b-3note</partNumber>
+              <partNumber>Title 42 Section 1395cc</partNumber>
+              <partNumber>Title 42 Section 1395f(a)(7)(D)(i)(II)</partNumber>
+              <partNumber>Title 42 Section 1395iii(b)(1)</partNumber>
+              <partNumber>Title 42 Section 1395m(l)</partNumber>
+              <partNumber>Title 42 Section 1395m(m)</partNumber>
+              <partNumber>Title 42 Section 1395m(m)(4)(E)</partNumber>
+              <partNumber>Title 42 Section 1395m(m)(7)(B)(i)</partNumber>
+              <partNumber>Title 42 Section 1395m(m)(8)(A)</partNumber>
+              <partNumber>Title 42 Section 1395m(m)(9)</partNumber>
+              <partNumber>Title 42 Section 1395m(o)(4)(B)</partNumber>
+              <partNumber>Title 42 Section 1395m(y)(2)</partNumber>
+              <partNumber>Title 42 Section 1395w-102(e)(1)(C)</partNumber>
+              <partNumber>Title 42 Section 1395w</partNumber>
+              <partNumber>Title 42 Section 1395ww(b)(3)(D)</partNumber>
+              <partNumber>Title 42 Section 1395ww(d)(12)</partNumber>
+              <partNumber>Title 42 Section 1395ww(d)(5)(G)</partNumber>
+              <partNumber>Title 42 Section 1395wwnote</partNumber>
+              <partNumber>Title 42 Section 1396r</partNumber>
+              <partNumber>Title 42 Section 247d-7e(e)(1)(D)</partNumber>
+              <partNumber>Title 42 Section 247d-7f(b)</partNumber>
+              <partNumber>Title 42 Section 247d(e)(8)</partNumber>
+              <partNumber>Title 42 Section 254b-2(b)(1)</partNumber>
+              <partNumber>Title 42 Section 254b-2(b)(2)</partNumber>
+              <partNumber>Title 42 Section 254bet seq.</partNumber>
+              <partNumber>Title 42 Section 254c</partNumber>
+              <partNumber>Title 42 Section 256h(g)(1)</partNumber>
+              <partNumber>Title 42 Section 300hh-10b(g)</partNumber>
+              <partNumber>Title 42 Section 300hh-10c(g)(1)</partNumber>
+              <partNumber>Title 42 Section 300hh-10d(g)(1)</partNumber>
+              <partNumber>Title 42 Section 300hh-11(c)(4)(B)</partNumber>
+              <partNumber>Title 42 Section 300u-11</partNumber>
+              <partNumber>Title 42 Section 4016(a)</partNumber>
+              <partNumber>Title 42 Section 4026</partNumber>
+              <partNumber>Title 42 Section 5121et seq.</partNumber>
+              <partNumber>Title 42 Section 5122(2)</partNumber>
+              <partNumber>Title 42 Section 701(c)(1)(A)(viii)</partNumber>
+              <partNumber>Title 42 Section 710</partNumber>
+              <partNumber>Title 42 Section 713</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">42 U.S.C. 1395aaa(d)(2)</identifier>
+         <identifier type="USC citation">42 U.S.C. 1395b-3note</identifier>
+         <identifier type="USC citation">42 U.S.C. 1395cc</identifier>
+         <identifier type="USC citation">42 U.S.C. 1395f(a)(7)(D)(i)(II)</identifier>
+         <identifier type="USC citation">42 U.S.C. 1395iii(b)(1)</identifier>
+         <identifier type="USC citation">42 U.S.C. 1395m(l)</identifier>
+         <identifier type="USC citation">42 U.S.C. 1395m(m)</identifier>
+         <identifier type="USC citation">42 U.S.C. 1395m(m)(4)(E)</identifier>
+         <identifier type="USC citation">42 U.S.C. 1395m(m)(7)(B)(i)</identifier>
+         <identifier type="USC citation">42 U.S.C. 1395m(m)(8)(A)</identifier>
+         <identifier type="USC citation">42 U.S.C. 1395m(m)(9)</identifier>
+         <identifier type="USC citation">42 U.S.C. 1395m(o)(4)(B)</identifier>
+         <identifier type="USC citation">42 U.S.C. 1395m(y)(2)</identifier>
+         <identifier type="USC citation">42 U.S.C. 1395w-102(e)(1)(C)</identifier>
+         <identifier type="USC citation">42 U.S.C. 1395w</identifier>
+         <identifier type="USC citation">42 U.S.C. 1395ww(b)(3)(D)</identifier>
+         <identifier type="USC citation">42 U.S.C. 1395ww(d)(12)</identifier>
+         <identifier type="USC citation">42 U.S.C. 1395ww(d)(5)(G)</identifier>
+         <identifier type="USC citation">42 U.S.C. 1395wwnote</identifier>
+         <identifier type="USC citation">42 U.S.C. 1396r</identifier>
+         <identifier type="USC citation">42 U.S.C. 247d-7e(e)(1)(D)</identifier>
+         <identifier type="USC citation">42 U.S.C. 247d-7f(b)</identifier>
+         <identifier type="USC citation">42 U.S.C. 247d(e)(8)</identifier>
+         <identifier type="USC citation">42 U.S.C. 254b-2(b)(1)</identifier>
+         <identifier type="USC citation">42 U.S.C. 254b-2(b)(2)</identifier>
+         <identifier type="USC citation">42 U.S.C. 254bet seq.</identifier>
+         <identifier type="USC citation">42 U.S.C. 254c</identifier>
+         <identifier type="USC citation">42 U.S.C. 256h(g)(1)</identifier>
+         <identifier type="USC citation">42 U.S.C. 300hh-10b(g)</identifier>
+         <identifier type="USC citation">42 U.S.C. 300hh-10c(g)(1)</identifier>
+         <identifier type="USC citation">42 U.S.C. 300hh-10d(g)(1)</identifier>
+         <identifier type="USC citation">42 U.S.C. 300hh-11(c)(4)(B)</identifier>
+         <identifier type="USC citation">42 U.S.C. 300u-11</identifier>
+         <identifier type="USC citation">42 U.S.C. 4016(a)</identifier>
+         <identifier type="USC citation">42 U.S.C. 4026</identifier>
+         <identifier type="USC citation">42 U.S.C. 5121et seq.</identifier>
+         <identifier type="USC citation">42 U.S.C. 5122(2)</identifier>
+         <identifier type="USC citation">42 U.S.C. 701(c)(1)(A)(viii)</identifier>
+         <identifier type="USC citation">42 U.S.C. 710</identifier>
+         <identifier type="USC citation">42 U.S.C. 713</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 50 Section 3094(a)(1)</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">50 U.S.C. 3094(a)(1)</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 98 Page 2032</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">98 Stat. 2032</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 117 Page 576</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">117 Stat. 576</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 135 Page 297</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">135 Stat. 297</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 136 Page 2133</partNumber>
+              <partNumber>Volume 136 Page 5984</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">136 Stat. 2133</identifier>
+         <identifier type="Statute citation">136 Stat. 5984</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 139 Page 9</partNumber>
+              <partNumber>Volume 139 Page 10</partNumber>
+              <partNumber>Volume 139 Page 11</partNumber>
+              <partNumber>Volume 139 Page 12</partNumber>
+              <partNumber>Volume 139 Page 13</partNumber>
+              <partNumber>Volume 139 Page 14</partNumber>
+              <partNumber>Volume 139 Page 15</partNumber>
+              <partNumber>Volume 139 Page 16</partNumber>
+              <partNumber>Volume 139 Page 17</partNumber>
+              <partNumber>Volume 139 Page 18</partNumber>
+              <partNumber>Volume 139 Page 19</partNumber>
+              <partNumber>Volume 139 Page 20</partNumber>
+              <partNumber>Volume 139 Page 21</partNumber>
+              <partNumber>Volume 139 Page 22</partNumber>
+              <partNumber>Volume 139 Page 23</partNumber>
+              <partNumber>Volume 139 Page 24</partNumber>
+              <partNumber>Volume 139 Page 25</partNumber>
+              <partNumber>Volume 139 Page 26</partNumber>
+              <partNumber>Volume 139 Page 27</partNumber>
+              <partNumber>Volume 139 Page 28</partNumber>
+              <partNumber>Volume 139 Page 29</partNumber>
+              <partNumber>Volume 139 Page 30</partNumber>
+              <partNumber>Volume 139 Page 31</partNumber>
+              <partNumber>Volume 139 Page 32</partNumber>
+              <partNumber>Volume 139 Page 33</partNumber>
+              <partNumber>Volume 139 Page 34</partNumber>
+              <partNumber>Volume 139 Page 35</partNumber>
+              <partNumber>Volume 139 Page 36</partNumber>
+              <partNumber>Volume 139 Page 37</partNumber>
+              <partNumber>Volume 139 Page 38</partNumber>
+              <partNumber>Volume 139 Page 39</partNumber>
+              <partNumber>Volume 139 Page 40</partNumber>
+              <partNumber>Volume 139 Page 41</partNumber>
+              <partNumber>Volume 139 Page 42</partNumber>
+              <partNumber>Volume 139 Page 43</partNumber>
+              <partNumber>Volume 139 Page 44</partNumber>
+              <partNumber>Volume 139 Page 45</partNumber>
+              <partNumber>Volume 139 Page 46</partNumber>
+              <partNumber>Volume 139 Page 47</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">139 Stat. 9</identifier>
+         <identifier type="Statute citation">139 Stat. 10</identifier>
+         <identifier type="Statute citation">139 Stat. 11</identifier>
+         <identifier type="Statute citation">139 Stat. 12</identifier>
+         <identifier type="Statute citation">139 Stat. 13</identifier>
+         <identifier type="Statute citation">139 Stat. 14</identifier>
+         <identifier type="Statute citation">139 Stat. 15</identifier>
+         <identifier type="Statute citation">139 Stat. 16</identifier>
+         <identifier type="Statute citation">139 Stat. 17</identifier>
+         <identifier type="Statute citation">139 Stat. 18</identifier>
+         <identifier type="Statute citation">139 Stat. 19</identifier>
+         <identifier type="Statute citation">139 Stat. 20</identifier>
+         <identifier type="Statute citation">139 Stat. 21</identifier>
+         <identifier type="Statute citation">139 Stat. 22</identifier>
+         <identifier type="Statute citation">139 Stat. 23</identifier>
+         <identifier type="Statute citation">139 Stat. 24</identifier>
+         <identifier type="Statute citation">139 Stat. 25</identifier>
+         <identifier type="Statute citation">139 Stat. 26</identifier>
+         <identifier type="Statute citation">139 Stat. 27</identifier>
+         <identifier type="Statute citation">139 Stat. 28</identifier>
+         <identifier type="Statute citation">139 Stat. 29</identifier>
+         <identifier type="Statute citation">139 Stat. 30</identifier>
+         <identifier type="Statute citation">139 Stat. 31</identifier>
+         <identifier type="Statute citation">139 Stat. 32</identifier>
+         <identifier type="Statute citation">139 Stat. 33</identifier>
+         <identifier type="Statute citation">139 Stat. 34</identifier>
+         <identifier type="Statute citation">139 Stat. 35</identifier>
+         <identifier type="Statute citation">139 Stat. 36</identifier>
+         <identifier type="Statute citation">139 Stat. 37</identifier>
+         <identifier type="Statute citation">139 Stat. 38</identifier>
+         <identifier type="Statute citation">139 Stat. 39</identifier>
+         <identifier type="Statute citation">139 Stat. 40</identifier>
+         <identifier type="Statute citation">139 Stat. 41</identifier>
+         <identifier type="Statute citation">139 Stat. 42</identifier>
+         <identifier type="Statute citation">139 Stat. 43</identifier>
+         <identifier type="Statute citation">139 Stat. 44</identifier>
+         <identifier type="Statute citation">139 Stat. 45</identifier>
+         <identifier type="Statute citation">139 Stat. 46</identifier>
+         <identifier type="Statute citation">139 Stat. 47</identifier>
+    </relatedItem>
+</mods>

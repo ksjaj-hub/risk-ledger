@@ -1,0 +1,255 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1d02bffae">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to require the Secretary of Homeland Security to take into custody aliens who have been charged in the United States with theft, and for other purposes.;Laken Riley Act;Public Law 119-1;</searchTitle>
+         <waisDatabaseName>119_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2025-02-25</dateIngested>
+         <associatedBills>S. 5, 119th Congress
+					</associatedBills>
+         <associatedBills>S. 5, 119th Congress
+					</associatedBills>
+         <associatedBills>H.R. 29, 119th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to require the Secretary of Homeland Security to take into custody aliens who have been charged in the United States with theft, and for other purposes.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Laken Riley Act</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 119-1</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-01-29</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>4 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:119-1</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ1</identifier>
+    <identifier type="local">P0b002ee1d02bffae</identifier>
+    <identifier type="ILS system id">001449462</identifier>
+    <identifier type="former package identifier">f:publ001_119</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2025-02-25</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-10-29</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ1</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ1</accessId>
+         <congress>119</congress>
+         <number>1</number>
+         <bill congress="119" context="side note" number="5" priority="primary" type="S"></bill>
+         <bill congress="119" context="legislative history" number="5" priority="primary" type="S"></bill>
+         <bill congress="119" context="legislative history" number="29" priority="secondary" type="HR"></bill>
+         <shortTitle>Laken Riley Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 5 (H.R. 29):&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            Jan. 13-17, 20, considered and passed Senate.&amp;lt;br/&amp;gt;            Jan. 22, considered and passed House.&amp;lt;br/&amp;gt;DAILY COMPILATION OF PRESIDENTIAL DOCUMENTS (2025):&amp;lt;br/&amp;gt;            Jan. 29, Presidential remarks.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="8">
+                                
+              <section detail="(d)(5)" number="1182"></section>
+                                
+              <section detail="(b)" number="1225"></section>
+                                
+              <section number="1226"></section>
+                                
+              <section detail="(c)" number="1226"></section>
+                                
+              <section detail="(a)(2)" number="1231"></section>
+                                
+              <section detail="(f)" number="1252"></section>
+                                
+              <section number="1253"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="3"></pages>
+                                
+              <pages pages="4"></pages>
+                                
+              <pages pages="5"></pages>
+                                
+              <pages pages="6"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2025-01-29</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>4 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:119-1</classification>
+    <identifier type="local">P0b002ee1d02bffae</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-119publ1</identifier>
+    <identifier type="former package identifier">f:publ001_119</identifier>
+    <identifier type="preferred citation">Public Law 119-1</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-119publ1</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ1/html/PLAW-119publ1.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ1/pdf/PLAW-119publ1.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-119publ1/uslm/PLAW-119publ1.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2025-02-25</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-10-29</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-119publ1</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-119publ1</accessId>
+         <congress>119</congress>
+         <number>1</number>
+         <bill congress="119" context="side note" number="5" priority="primary" type="S"></bill>
+         <bill congress="119" context="legislative history" number="5" priority="primary" type="S"></bill>
+         <bill congress="119" context="legislative history" number="29" priority="secondary" type="HR"></bill>
+         <shortTitle>Laken Riley Act</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 5 (H.R. 29):&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 171 (2025):&amp;lt;br/&amp;gt;            Jan. 13-17, 20, considered and passed Senate.&amp;lt;br/&amp;gt;            Jan. 22, considered and passed House.&amp;lt;br/&amp;gt;DAILY COMPILATION OF PRESIDENTIAL DOCUMENTS (2025):&amp;lt;br/&amp;gt;            Jan. 29, Presidential remarks.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="8">
+                                
+              <section detail="(d)(5)" number="1182"></section>
+                                
+              <section detail="(b)" number="1225"></section>
+                                
+              <section number="1226"></section>
+                                
+              <section detail="(c)" number="1226"></section>
+                                
+              <section detail="(a)(2)" number="1231"></section>
+                                
+              <section detail="(f)" number="1252"></section>
+                                
+              <section number="1253"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="139">
+                                
+              <pages pages="3"></pages>
+                                
+              <pages pages="4"></pages>
+                                
+              <pages pages="5"></pages>
+                                
+              <pages pages="6"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 5 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 5</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 5 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 5</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 29 (119th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 29</identifier>
+         <extension>
+              <congress>119</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 8 Section 1182(d)(5)</partNumber>
+              <partNumber>Title 8 Section 1225(b)</partNumber>
+              <partNumber>Title 8 Section 1226</partNumber>
+              <partNumber>Title 8 Section 1226(c)</partNumber>
+              <partNumber>Title 8 Section 1231(a)(2)</partNumber>
+              <partNumber>Title 8 Section 1252(f)</partNumber>
+              <partNumber>Title 8 Section 1253</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">8 U.S.C. 1182(d)(5)</identifier>
+         <identifier type="USC citation">8 U.S.C. 1225(b)</identifier>
+         <identifier type="USC citation">8 U.S.C. 1226</identifier>
+         <identifier type="USC citation">8 U.S.C. 1226(c)</identifier>
+         <identifier type="USC citation">8 U.S.C. 1231(a)(2)</identifier>
+         <identifier type="USC citation">8 U.S.C. 1252(f)</identifier>
+         <identifier type="USC citation">8 U.S.C. 1253</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 139 Page 3</partNumber>
+              <partNumber>Volume 139 Page 4</partNumber>
+              <partNumber>Volume 139 Page 5</partNumber>
+              <partNumber>Volume 139 Page 6</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">139 Stat. 3</identifier>
+         <identifier type="Statute citation">139 Stat. 4</identifier>
+         <identifier type="Statute citation">139 Stat. 5</identifier>
+         <identifier type="Statute citation">139 Stat. 6</identifier>
+    </relatedItem>
+</mods>

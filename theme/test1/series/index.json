@@ -1,0 +1,3168 @@
+{
+ "note": "Written by scripts/theme_test1b_fetch.py in GitHub Actions.",
+ "files": {
+  "bls/cpi-2012-2019.json": {
+   "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/ (POST CUUR0000SA0, CUUR0000SA0E, 2012-2019)",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 17089,
+   "sha256": "589d4f69ca96c6edaa0ed0b8d41a450811f6d5e4d84896354402a0823b44101a",
+   "kept": "as served",
+   "file": "bls/cpi-2012-2019.json"
+  },
+  "bls/cpi-2020-2025.json": {
+   "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/ (POST CUUR0000SA0, CUUR0000SA0E, 2020-2025)",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 12997,
+   "sha256": "035c3af24834d43da914f0ca7b0b012fa62d1de79075818a56efd76c66cf5a74",
+   "kept": "as served",
+   "file": "bls/cpi-2020-2025.json"
+  },
+  "bls/cpi-archive.html": {
+   "url": "https://www.bls.gov/bls/news-release/cpi.htm",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 128856,
+   "sha256": "80c17c5ee8a521783c96825cb57c5bf15f024f4187e6d0563507163962a5b325",
+   "kept": "as served",
+   "file": "bls/cpi-archive.html"
+  },
+  "cdc/weekly-cases.csv": {
+   "url": "https://data.cdc.gov/resource/pwn4-m3yp.csv?$select=state,start_date,end_date,new_cases&$limit=100000&$order=end_date",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 682537,
+   "sha256": "ff1c7ddf70ab55b9ad40211ee4095bea692c1d2f9f409c1f253435725579927a",
+   "last_modified": "Thu, 01 Jun 2023 20:58:30 GMT",
+   "kept": "as served",
+   "file": "cdc/weekly-cases.csv"
+  },
+  "eia/brent-daily.html": {
+   "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RBRTE&f=D",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 454899,
+   "sha256": "002211761ad8f4f4d90c4320de553ae8ddfae3e7a7bd606053519a8bb7f4ec5b",
+   "last_modified": "Wed, 25 Nov 2026 14:03:44 GMT",
+   "kept": "as served",
+   "file": "eia/brent-daily.html"
+  },
+  "events/crec-2021-01-06-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/CREC-2021-01-06/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 1226713,
+   "sha256": "f30a79931a4b141be3b7c07758e290504cecf10d86df63854581bbbca2092512",
+   "last_modified": "Thu, 06 Oct 2022 14:48:57 GMT",
+   "kept": "as served",
+   "file": "events/crec-2021-01-06-mods.xml"
+  },
+  "events/fr-rules-industry-and-security-bureau-2023.json": {
+   "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=1000&order=oldest&conditions[type][]=RULE&conditions[agencies][]=industry-and-security-bureau&conditions[term]=China&conditions[publication_date][gte]=2023-05-08&conditions[publication_date][lte]=2023-10-20&fields[]=title&fields[]=publication_date&fields[]=html_url&fields[]=document_number&fields[]=abstract&fields[]=type",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 10969,
+   "sha256": "d84c60b65cfb991788a2c25b3126076462912a25a74497e13f2278fad89f4586",
+   "kept": "as served",
+   "file": "events/fr-rules-industry-and-security-bureau-2023.json"
+  },
+  "events/fr-rules-investment-security-office-2023.json": {
+   "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=1000&order=oldest&conditions[type][]=RULE&conditions[agencies][]=investment-security-office&conditions[term]=China&conditions[publication_date][gte]=2023-05-08&conditions[publication_date][lte]=2023-10-20&fields[]=title&fields[]=publication_date&fields[]=html_url&fields[]=document_number&fields[]=abstract&fields[]=type",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 1035,
+   "sha256": "6537aa7f1e48b54033e90ce9eae6a7e4dbaf4acdf672c95cc8d81a890c757119",
+   "kept": "as served",
+   "file": "events/fr-rules-investment-security-office-2023.json"
+  },
+  "events/fr-rules-treasury-department-2023.json": {
+   "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=1000&order=oldest&conditions[type][]=RULE&conditions[agencies][]=treasury-department&conditions[term]=China&conditions[publication_date][gte]=2023-05-08&conditions[publication_date][lte]=2023-10-20&fields[]=title&fields[]=publication_date&fields[]=html_url&fields[]=document_number&fields[]=abstract&fields[]=type",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 3015,
+   "sha256": "21278476b168a5ffc8e7dbd923c5a2a8bc18dfefe4812bba851bb74b33486510",
+   "kept": "as served",
+   "file": "events/fr-rules-treasury-department-2023.json"
+  },
+  "events/plaw-116-200-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ200/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9879,
+   "sha256": "adb670bc0dd1c748b7873b1317ccc938004711d30e00912fca1548ca9b38b737",
+   "last_modified": "Fri, 02 Jan 2026 22:02:22 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-200-mods.xml"
+  },
+  "events/plaw-116-201-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ201/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9188,
+   "sha256": "9e23e6ec6b0ee40c727d962e2137486c39d4f60611c87de959c83cf2aabf912a",
+   "last_modified": "Fri, 02 Jan 2026 22:02:01 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-201-mods.xml"
+  },
+  "events/plaw-116-202-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ202/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9210,
+   "sha256": "4f5b98613cd90cd640891ca7c81e1620d30c031ec0a203620535853620946d93",
+   "last_modified": "Fri, 02 Jan 2026 22:01:48 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-202-mods.xml"
+  },
+  "events/plaw-116-203-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ203/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9178,
+   "sha256": "a2b4e6db193d1d6425893045e4d6c265856fa729535cd3a9563251f12311c795",
+   "last_modified": "Fri, 02 Jan 2026 22:01:32 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-203-mods.xml"
+  },
+  "events/plaw-116-204-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ204/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9875,
+   "sha256": "186829a21e2e792f020c0106803d6c81f0052cfbf756e1b35b87f5f98dd7e3e4",
+   "last_modified": "Fri, 02 Jan 2026 22:01:09 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-204-mods.xml"
+  },
+  "events/plaw-116-205-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ205/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 10893,
+   "sha256": "5422c53104f983f41709a4c1ff71a43d16130e6c6b93de28a65dc41ca1856256",
+   "last_modified": "Fri, 02 Jan 2026 22:00:54 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-205-mods.xml"
+  },
+  "events/plaw-116-206-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ206/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 14553,
+   "sha256": "f709155e240a3a787e87b0be1375b686080cd6129be64bd4b2d3f9577bbaa55b",
+   "last_modified": "Fri, 02 Jan 2026 22:00:41 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-206-mods.xml"
+  },
+  "events/plaw-116-207-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ207/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 19367,
+   "sha256": "2ed212d6bfcc52cfa8d62ddec4d0de34febc7d59316620a69943b1f555a172c9",
+   "last_modified": "Fri, 02 Jan 2026 22:00:00 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-207-mods.xml"
+  },
+  "events/plaw-116-208-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ208/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 11563,
+   "sha256": "6dff2bc46d66bb6f48cb73575d21c32d8fc3add4effc819c853e8f36d65f8045",
+   "last_modified": "Fri, 02 Jan 2026 21:59:53 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-208-mods.xml"
+  },
+  "events/plaw-116-209-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ209/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 14212,
+   "sha256": "91b6009d15c14e8d9a4e7527a480df6fa47e06ee1b63a70e997a9fcf62a738c5",
+   "last_modified": "Fri, 02 Jan 2026 22:00:00 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-209-mods.xml"
+  },
+  "events/plaw-116-210-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ210/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9707,
+   "sha256": "b825a4d7b687eaf7adcd3711c2c0fcf98667ae5955ac32796ade1ed75e79fc83",
+   "last_modified": "Fri, 02 Jan 2026 21:58:46 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-210-mods.xml"
+  },
+  "events/plaw-116-211-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ211/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 11876,
+   "sha256": "9d52ba79fe646ac2603196e96b060c56cadee9cd3fbc2c3920b1ceb96f926234",
+   "last_modified": "Fri, 02 Jan 2026 21:58:47 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-211-mods.xml"
+  },
+  "events/plaw-116-212-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ212/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 11368,
+   "sha256": "eeb398d0bcc6ceca9f4230127e4877f7468c8cb5a3bb0e0a99217965072c5b7e",
+   "last_modified": "Fri, 02 Jan 2026 21:58:22 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-212-mods.xml"
+  },
+  "events/plaw-116-213-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ213/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 10480,
+   "sha256": "f8ffd9ad20e27724ced905db947e8243b174db8bda9874acd7f7379ab9244a51",
+   "last_modified": "Fri, 02 Jan 2026 21:57:45 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-213-mods.xml"
+  },
+  "events/plaw-116-214-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ214/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 19409,
+   "sha256": "e1c1fa158c0ba0e482df445511aaa2c033dd773676d3b1d2e1fd4b0b0f53ac3e",
+   "last_modified": "Fri, 02 Jan 2026 21:57:32 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-214-mods.xml"
+  },
+  "events/plaw-116-215-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ215/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 20820,
+   "sha256": "1ecbdab50ccc0b0725ba801abe952a6fee96c877dad224cd31b36e14a54906d0",
+   "last_modified": "Fri, 02 Jan 2026 21:57:19 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-215-mods.xml"
+  },
+  "events/plaw-116-216-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ216/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 14499,
+   "sha256": "6b8e72d17de9f08765c5fbf987b7530e488869d290070e7afde1c474f04f282b",
+   "last_modified": "Fri, 02 Jan 2026 21:56:34 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-216-mods.xml"
+  },
+  "events/plaw-116-217-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ217/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 12254,
+   "sha256": "68cd17542edd4a6bd182fced7bf0a404ef1a5edd20479b0eb2aa43e66a5de1c5",
+   "last_modified": "Fri, 02 Jan 2026 21:56:34 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-217-mods.xml"
+  },
+  "events/plaw-116-218-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ218/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9200,
+   "sha256": "0b438ee5321fee2e5b7e8aef56e19ae7c540bda9780789093ead42451a98c33d",
+   "last_modified": "Fri, 02 Jan 2026 21:56:11 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-218-mods.xml"
+  },
+  "events/plaw-116-219-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ219/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9202,
+   "sha256": "2a3065281252ec3aab3960f65280584f81f53c0b3c154fc51ea4a7ad406925a7",
+   "last_modified": "Fri, 02 Jan 2026 21:55:41 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-219-mods.xml"
+  },
+  "events/plaw-116-220-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ220/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9170,
+   "sha256": "c942f45e09cfb44b93c96e8e5da624b736ae6e0204205a41daeb1eace9fec0d4",
+   "last_modified": "Fri, 02 Jan 2026 21:55:28 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-220-mods.xml"
+  },
+  "events/plaw-116-221-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ221/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 20203,
+   "sha256": "5e3773f77e1146ebf98e24880d1777083cc4dc80964edbddf95991ae71418088",
+   "last_modified": "Fri, 02 Jan 2026 21:54:46 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-221-mods.xml"
+  },
+  "events/plaw-116-222-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ222/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 12408,
+   "sha256": "d02478ed0da4a79b95d9106f55448b12695fbd47a70411485bd41f08d1561c7c",
+   "last_modified": "Fri, 02 Jan 2026 21:54:37 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-222-mods.xml"
+  },
+  "events/plaw-116-223-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ223/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 16243,
+   "sha256": "6910ab7a60dee47954db61a97f8fb512a926b028ce9be9d57cac7f24b29d6c29",
+   "last_modified": "Fri, 02 Jan 2026 21:54:38 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-223-mods.xml"
+  },
+  "events/plaw-116-224-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ224/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 22358,
+   "sha256": "7709c27a3fbaa3dddaacf5ee06b65c1a74c12dd7174ff2fb0d47ec23c1b715da",
+   "last_modified": "Fri, 02 Jan 2026 21:54:02 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-224-mods.xml"
+  },
+  "events/plaw-116-225-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ225/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9320,
+   "sha256": "ecfb0e0dd2d9cf7c2fc60e3e1df2e054b740b7448fe11434230458a603147eb7",
+   "last_modified": "Fri, 02 Jan 2026 21:53:45 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-225-mods.xml"
+  },
+  "events/plaw-116-226-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ226/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9296,
+   "sha256": "9de9f1e9310034766c02025379c79458574a07e994ae11e80a616c302a7bdae9",
+   "last_modified": "Fri, 02 Jan 2026 21:53:37 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-226-mods.xml"
+  },
+  "events/plaw-116-227-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ227/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9326,
+   "sha256": "fac7c8497fe3877df82caf44786e8b4a563984aaf607d993b609c98bdc175f98",
+   "last_modified": "Fri, 02 Jan 2026 21:53:07 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-227-mods.xml"
+  },
+  "events/plaw-116-228-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ228/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9180,
+   "sha256": "4fb25be64005ee2e4ffc25e2e5880ebce9872339518f8f35092c8d316be408a4",
+   "last_modified": "Fri, 02 Jan 2026 21:52:55 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-228-mods.xml"
+  },
+  "events/plaw-116-229-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ229/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9206,
+   "sha256": "28896ad59afdfe75ccefa4e76f74149195c417ce43dd8d9366010e47bdc2c24f",
+   "last_modified": "Fri, 02 Jan 2026 21:52:34 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-229-mods.xml"
+  },
+  "events/plaw-116-230-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ230/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9158,
+   "sha256": "eacde39e0660de793862228c5ca781d906fe8328b4fefa4625af410e88f193e8",
+   "last_modified": "Fri, 02 Jan 2026 21:51:47 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-230-mods.xml"
+  },
+  "events/plaw-116-231-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ231/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9196,
+   "sha256": "015d6f48ce919073586df12ffcaa82a0df3890f0eb94f14018c38c901e86802e",
+   "last_modified": "Fri, 02 Jan 2026 21:51:33 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-231-mods.xml"
+  },
+  "events/plaw-116-232-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ232/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9234,
+   "sha256": "6114bfe641695dd965a36b07c1bb7ce97cc1870c59174f97639ec6d53c7a92c3",
+   "last_modified": "Fri, 02 Jan 2026 21:51:12 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-232-mods.xml"
+  },
+  "events/plaw-116-233-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ233/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9208,
+   "sha256": "bb58c22743227b9073d850deccd2c18cb9bf5c56024f3e62aa07e8a0eee2b6b9",
+   "last_modified": "Fri, 02 Jan 2026 21:50:51 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-233-mods.xml"
+  },
+  "events/plaw-116-234-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ234/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9184,
+   "sha256": "28bec1113bfe9ec9776285105f673e4359a3e88c32f9614a1379d286d97e1587",
+   "last_modified": "Fri, 02 Jan 2026 21:50:41 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-234-mods.xml"
+  },
+  "events/plaw-116-235-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ235/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9180,
+   "sha256": "357aa7f2b8aa5b4f23c156407d170df6e0303f0d7e64f93a771e97fbf8e76716",
+   "last_modified": "Fri, 02 Jan 2026 21:50:15 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-235-mods.xml"
+  },
+  "events/plaw-116-236-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ236/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9180,
+   "sha256": "93401efafab292ce92e7bb218d5bf352e865fb6eae067eec809d277987827801",
+   "last_modified": "Fri, 02 Jan 2026 21:49:59 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-236-mods.xml"
+  },
+  "events/plaw-116-237-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ237/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9166,
+   "sha256": "f0c6eaad4310942f16768e9fee56c3ea298e896428b3d484dffb7b498e2ffe0d",
+   "last_modified": "Fri, 02 Jan 2026 21:49:37 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-237-mods.xml"
+  },
+  "events/plaw-116-238-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ238/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9266,
+   "sha256": "8e50d8a46432082d3ab262c8f7939848ce688ba438fba26e893782b153883276",
+   "last_modified": "Fri, 02 Jan 2026 21:49:13 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-238-mods.xml"
+  },
+  "events/plaw-116-239-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ239/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9232,
+   "sha256": "c97018f12968649383b264b129375f0240f5cf2a7d813b3657397f5afcf09b57",
+   "last_modified": "Fri, 02 Jan 2026 21:48:57 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-239-mods.xml"
+  },
+  "events/plaw-116-240-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ240/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9206,
+   "sha256": "bc516deaf75e0b2da11aba7d2455612333fac0cb3b7991ef515b32ac3511ea04",
+   "last_modified": "Fri, 02 Jan 2026 21:48:23 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-240-mods.xml"
+  },
+  "events/plaw-116-241-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ241/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9198,
+   "sha256": "1c8ccb5d272bab3db708901ad63f86c5b9353689cd148d198632ebc1ebbc04f9",
+   "last_modified": "Fri, 02 Jan 2026 21:48:21 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-241-mods.xml"
+  },
+  "events/plaw-116-242-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ242/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9172,
+   "sha256": "1d608bf7b148e44b3fb054a38decf705c558deee8c5b30131ebd603db08f9ceb",
+   "last_modified": "Fri, 02 Jan 2026 21:47:57 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-242-mods.xml"
+  },
+  "events/plaw-116-243-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ243/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9200,
+   "sha256": "00b11a778e8af8f3304e9797dc53ee32cfd1aa614f0f64f8f4ab3a8f1353af4f",
+   "last_modified": "Fri, 02 Jan 2026 21:47:31 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-243-mods.xml"
+  },
+  "events/plaw-116-244-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ244/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9168,
+   "sha256": "dd5327c6c7d7828d9ed1bb86bfef74180fea45ebb812c5b99ee7d267638ccdfb",
+   "last_modified": "Fri, 02 Jan 2026 21:47:35 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-244-mods.xml"
+  },
+  "events/plaw-116-245-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ245/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9130,
+   "sha256": "024abd1ff09acae197573df5506468ef715f93a5218aa3ada9f6c856697b76e5",
+   "last_modified": "Fri, 02 Jan 2026 21:47:21 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-245-mods.xml"
+  },
+  "events/plaw-116-246-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ246/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 11110,
+   "sha256": "d88090cb5692d962eafae914b4dafc89f4e9aab2036b12d7fda56451ae082a29",
+   "last_modified": "Fri, 02 Jan 2026 21:46:55 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-246-mods.xml"
+  },
+  "events/plaw-116-247-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ247/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 14156,
+   "sha256": "7c4aa7a0340924f25209970474329d0565326eaf796c562233b635d68341dca9",
+   "last_modified": "Fri, 02 Jan 2026 21:46:45 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-247-mods.xml"
+  },
+  "events/plaw-116-248-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ248/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 12972,
+   "sha256": "d5b0a5bef70c2d1b1eed6ffa36e4fc2060eb4cf44fa0d47cfee10aa1278755c2",
+   "last_modified": "Fri, 02 Jan 2026 21:46:40 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-248-mods.xml"
+  },
+  "events/plaw-116-249-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ249/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 10908,
+   "sha256": "0768ef33ce405d290b842d60bf3b11f6f5723a809f2ff46b872253776a6b4b52",
+   "last_modified": "Fri, 02 Jan 2026 21:46:15 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-249-mods.xml"
+  },
+  "events/plaw-116-250-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ250/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 10131,
+   "sha256": "8352f6c552079c9e8c21d2d84dc8b8936b7bb86788d303f84d7fe1429c570a78",
+   "last_modified": "Fri, 02 Jan 2026 21:46:00 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-250-mods.xml"
+  },
+  "events/plaw-116-251-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ251/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 12549,
+   "sha256": "c07792478b3f5ad7e6b73325d36873e8b954856a1226a1b84fd66d10b60746d3",
+   "last_modified": "Fri, 02 Jan 2026 21:45:35 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-251-mods.xml"
+  },
+  "events/plaw-116-252-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ252/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 12452,
+   "sha256": "a4bce5637f5b2d76e186d4bdd685311490d4fcccc83fdfc09c1ce309dc7a0cfc",
+   "last_modified": "Fri, 02 Jan 2026 21:45:30 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-252-mods.xml"
+  },
+  "events/plaw-116-253-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ253/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 12896,
+   "sha256": "01f1d493430c510f1ddaa31f866ea64ec083c4d463f36e943abb032f47062911",
+   "last_modified": "Fri, 02 Jan 2026 21:45:19 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-253-mods.xml"
+  },
+  "events/plaw-116-254-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ254/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 13333,
+   "sha256": "b49898cab2d2a3838b692b083c5b9ae4783b3d7ded229bff3c2bf609a35f08b4",
+   "last_modified": "Fri, 02 Jan 2026 21:44:54 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-254-mods.xml"
+  },
+  "events/plaw-116-255-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ255/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 14469,
+   "sha256": "895e45b97baf97e5267f101078ae76e142d1a0921728a0d15cbd60f2205f0ca3",
+   "last_modified": "Fri, 02 Jan 2026 21:44:54 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-255-mods.xml"
+  },
+  "events/plaw-116-256-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ256/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 13739,
+   "sha256": "3105f7d0542d8ba2be06466e701b26f32e5f3f6b138f45f0e44ed2ed69daafae",
+   "last_modified": "Fri, 02 Jan 2026 21:44:34 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-256-mods.xml"
+  },
+  "events/plaw-116-257-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ257/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 12862,
+   "sha256": "f73c8d4a93908cab103e99b85139608772cccee53ff0ebfdf6a72af3c26714a4",
+   "last_modified": "Fri, 02 Jan 2026 21:44:19 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-257-mods.xml"
+  },
+  "events/plaw-116-258-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ258/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 13999,
+   "sha256": "08e44eec5daf4e1539a5bcadda6ef8166a81144a409218426a71d033df87ec3d",
+   "last_modified": "Fri, 02 Jan 2026 21:44:14 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-258-mods.xml"
+  },
+  "events/plaw-116-259-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ259/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 35941,
+   "sha256": "de546723477bccaa3cc68919eed65540364993d8a31a3e4d6e4825ee06670d29",
+   "last_modified": "Fri, 02 Jan 2026 21:43:39 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-259-mods.xml"
+  },
+  "events/plaw-116-260-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ260/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 1508782,
+   "sha256": "8408cd557452e91f87872cc73c320d95d6d5e098d1744fcd111aebfcec545ba6",
+   "last_modified": "Fri, 02 Jan 2026 21:43:35 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-260-mods.xml"
+  },
+  "events/plaw-116-261-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ261/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 23148,
+   "sha256": "8cda31be3f5db250fe5d68bfe6e44a0c6700164c98df46e426be079550c603c2",
+   "last_modified": "Fri, 02 Jan 2026 21:41:58 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-261-mods.xml"
+  },
+  "events/plaw-116-262-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ262/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 10144,
+   "sha256": "c6ea14e602cf39bbfdcfcd4c69c0cba66a282deae254cee4cf54333ec5818d51",
+   "last_modified": "Fri, 02 Jan 2026 21:41:43 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-262-mods.xml"
+  },
+  "events/plaw-116-263-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ263/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 11144,
+   "sha256": "bc65261859bfdfe3003f6e58f6a534bb9db6e5eed259c9dd93473b1755334e4c",
+   "last_modified": "Fri, 02 Jan 2026 21:41:33 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-263-mods.xml"
+  },
+  "events/plaw-116-264-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ264/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9208,
+   "sha256": "7af872ac6e233763dc5318df49d48f1bd8a6b130a73faef676952c2e771f31f3",
+   "last_modified": "Fri, 02 Jan 2026 21:41:07 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-264-mods.xml"
+  },
+  "events/plaw-116-265-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ265/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9864,
+   "sha256": "037d4fdff4b3f26027ec98168c31167447357602532811625a6cbe3ab743f6d1",
+   "last_modified": "Fri, 02 Jan 2026 21:41:08 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-265-mods.xml"
+  },
+  "events/plaw-116-266-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ266/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9122,
+   "sha256": "0886360aa59daf227911ffcb612fb744f184ccfbdfe19933e71d7ad8f04b3348",
+   "last_modified": "Fri, 02 Jan 2026 21:40:53 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-266-mods.xml"
+  },
+  "events/plaw-116-267-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ267/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9160,
+   "sha256": "446ae127846c9bb9097c73086c684162bd19bf66b222e510a7870c17a7c19ed4",
+   "last_modified": "Fri, 02 Jan 2026 21:40:32 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-267-mods.xml"
+  },
+  "events/plaw-116-268-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ268/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9142,
+   "sha256": "e5ac17fe05b573cce5eb9924615cedc730029d6f62546d663071125fdbde8ce7",
+   "last_modified": "Fri, 02 Jan 2026 21:40:27 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-268-mods.xml"
+  },
+  "events/plaw-116-269-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ269/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 11258,
+   "sha256": "dbd98f4cfa9bb3736a014339bcaaca881cd67ce36d6b8ee3c6764dd6049a789e",
+   "last_modified": "Fri, 02 Jan 2026 21:40:17 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-269-mods.xml"
+  },
+  "events/plaw-116-270-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ270/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 13178,
+   "sha256": "fa7435c23e639c7f12e627901eb4752b1c9c580fbc6385bfae614902a71392e0",
+   "last_modified": "Fri, 02 Jan 2026 21:39:52 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-270-mods.xml"
+  },
+  "events/plaw-116-271-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ271/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 25508,
+   "sha256": "3bcf2023d45f46d529672b5cb3bf59c0a780bce47389806028cf4abefa60f9fc",
+   "last_modified": "Fri, 02 Jan 2026 21:39:37 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-271-mods.xml"
+  },
+  "events/plaw-116-272-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ272/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 14404,
+   "sha256": "c6e2c9d87a3379b8274b5532180e4c84392de873b6b9e71913704e23f86df5ab",
+   "last_modified": "Fri, 02 Jan 2026 21:39:22 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-272-mods.xml"
+  },
+  "events/plaw-116-273-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ273/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 13254,
+   "sha256": "5c9bcb100c499e828bf70cda98cf3300a91d89c4c16bf8be2b876c72013feb49",
+   "last_modified": "Fri, 02 Jan 2026 21:39:11 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-273-mods.xml"
+  },
+  "events/plaw-116-274-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ274/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 11554,
+   "sha256": "dc7ede7e1ef1a67c8bb62b763c0dd436502949a696d6891914a3e3dad13ba25c",
+   "last_modified": "Fri, 02 Jan 2026 21:38:56 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-274-mods.xml"
+  },
+  "events/plaw-116-275-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ275/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 13010,
+   "sha256": "75b6126857b40419af4ffaaebf8bf74f7beab052957ec9d89a8de05f3b968add",
+   "last_modified": "Fri, 02 Jan 2026 21:38:56 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-275-mods.xml"
+  },
+  "events/plaw-116-276-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ276/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 14176,
+   "sha256": "0926bfa1daba0a67466d038da2ab6f9c7b756a47f1743c389e5ff79d8d0fd200",
+   "last_modified": "Fri, 02 Jan 2026 21:38:36 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-276-mods.xml"
+  },
+  "events/plaw-116-277-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ277/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 13520,
+   "sha256": "9764ffb0f500d17cb97697fcc6448984dcd13de550031c12bef1be5f10617edf",
+   "last_modified": "Fri, 02 Jan 2026 21:38:22 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-277-mods.xml"
+  },
+  "events/plaw-116-278-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ278/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 11631,
+   "sha256": "a9f674de6f8568e0798f184c76163adc128905adace19b84b93fd14dd1acf090",
+   "last_modified": "Fri, 02 Jan 2026 21:38:16 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-278-mods.xml"
+  },
+  "events/plaw-116-279-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ279/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 11071,
+   "sha256": "24b4e339bed0118134af6813730f228becfa2424bbec4eacb4b606d7feda667e",
+   "last_modified": "Fri, 02 Jan 2026 21:37:41 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-279-mods.xml"
+  },
+  "events/plaw-116-280-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ280/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 11028,
+   "sha256": "930b8a568e4cea91171f9709e1190b84ba1c47002280e3df4c88279377918197",
+   "last_modified": "Fri, 02 Jan 2026 21:37:36 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-280-mods.xml"
+  },
+  "events/plaw-116-281-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ281/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 12120,
+   "sha256": "10aeadf996ce01a221eb5a04c955c8d449d3e83cf42d7c59001f91e968aa8455",
+   "last_modified": "Fri, 02 Jan 2026 21:37:06 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-281-mods.xml"
+  },
+  "events/plaw-116-282-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ282/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 11813,
+   "sha256": "4e3f038f89f2354da9a17e2a62400faf49d3b63bec23af7d6e7d7fe83a0b2f0a",
+   "last_modified": "Fri, 02 Jan 2026 21:37:05 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-282-mods.xml"
+  },
+  "events/plaw-116-283-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-116publ283/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 943945,
+   "sha256": "96785e9e73217bafb225266f23dc26ece2e02a6e1247d847d8876d9597c4886a",
+   "last_modified": "Fri, 02 Jan 2026 21:36:59 GMT",
+   "kept": "as served",
+   "file": "events/plaw-116-283-mods.xml"
+  },
+  "events/plaw-118-100-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ100/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9156,
+   "sha256": "55c043498b0d7e8d6b01dc63c31a5050bdf23924a7d6a0f636a487048e0486fe",
+   "last_modified": "Fri, 02 Jan 2026 19:32:13 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-100-mods.xml"
+  },
+  "events/plaw-118-101-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ101/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9202,
+   "sha256": "f18981e20d43e93157c1ec45b7f08aed51e9b9d1b16a08a5b29fc8f46cdd7979",
+   "last_modified": "Fri, 02 Jan 2026 19:32:13 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-101-mods.xml"
+  },
+  "events/plaw-118-102-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ102/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9158,
+   "sha256": "ae7fcef33775156063214c6b9261d81a98dc2cca203d08dba422514e51a2b317",
+   "last_modified": "Fri, 02 Jan 2026 19:31:48 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-102-mods.xml"
+  },
+  "events/plaw-118-103-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ103/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 14303,
+   "sha256": "0a2061c86d16ec724e7fa0ba3f5f83fc49f63f51d8e41f85f16760fa14a6fde3",
+   "last_modified": "Fri, 02 Jan 2026 19:31:37 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-103-mods.xml"
+  },
+  "events/plaw-118-104-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ104/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 12154,
+   "sha256": "0e2099d56d1e4024f7b99b6861938812ac676d7dadaf161def5a9d12c0235d42",
+   "last_modified": "Fri, 02 Jan 2026 19:31:32 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-104-mods.xml"
+  },
+  "events/plaw-118-105-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ105/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 13387,
+   "sha256": "2fc1200f155ca72bf1b76b9dd59da3bbb0e7a345ff6ea51d9e86861be94d8dd6",
+   "last_modified": "Fri, 02 Jan 2026 19:31:18 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-105-mods.xml"
+  },
+  "events/plaw-118-106-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ106/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 12761,
+   "sha256": "f0c0b85e3b66556e7bf3cd851256acd8f8d458e33d694d3cfc4be5bc59f098ab",
+   "last_modified": "Fri, 02 Jan 2026 19:30:52 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-106-mods.xml"
+  },
+  "events/plaw-118-107-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ107/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 11678,
+   "sha256": "8168babbef7ae2a766f1290170e09269a74c2777d56ecb55ef194b3f3711b10a",
+   "last_modified": "Fri, 02 Jan 2026 19:30:52 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-107-mods.xml"
+  },
+  "events/plaw-118-108-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ108/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9190,
+   "sha256": "f3849b455ae518351b642015adeed5636605e2235d0f759b984cbb4d7a12aa21",
+   "last_modified": "Fri, 02 Jan 2026 19:30:42 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-108-mods.xml"
+  },
+  "events/plaw-118-109-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ109/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 14268,
+   "sha256": "cd7539a35865ac2a2e1e7b79ac773a3e5516afb672a80a8f98e5e94f85f75590",
+   "last_modified": "Fri, 02 Jan 2026 19:30:17 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-109-mods.xml"
+  },
+  "events/plaw-118-110-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ110/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9208,
+   "sha256": "0d31ca8378d197484ddeb6088cfdc223353999a7a0b52da4ce2e969877ffede1",
+   "last_modified": "Fri, 02 Jan 2026 19:30:02 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-110-mods.xml"
+  },
+  "events/plaw-118-111-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ111/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9178,
+   "sha256": "41468b73da488738a1dfa67a11aef636b0cae651ccf1b6ddad248756ecb9df97",
+   "last_modified": "Fri, 02 Jan 2026 19:29:52 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-111-mods.xml"
+  },
+  "events/plaw-118-112-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ112/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9202,
+   "sha256": "f3dc653b3f15b5c35a143a96ba50d8e55fe60783c4712cd2d9788cd8012bc9dd",
+   "last_modified": "Fri, 02 Jan 2026 19:29:36 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-112-mods.xml"
+  },
+  "events/plaw-118-113-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ113/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9186,
+   "sha256": "5947b2c4efcb71ed71ebf4a0983b85d9df792789e568f50398be5305b6848e82",
+   "last_modified": "Fri, 02 Jan 2026 19:29:26 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-113-mods.xml"
+  },
+  "events/plaw-118-114-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ114/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 11491,
+   "sha256": "a55c41702362a70fe7baee011564ed42ed8579558df4425d78ecf9689a501a36",
+   "last_modified": "Fri, 02 Jan 2026 19:29:11 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-114-mods.xml"
+  },
+  "events/plaw-118-115-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ115/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9192,
+   "sha256": "7e448a7f7ecf7a6e314e5c7fd0f62afa7848e818538ab542e10fc4a83023c3b4",
+   "last_modified": "Fri, 02 Jan 2026 19:29:01 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-115-mods.xml"
+  },
+  "events/plaw-118-116-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ116/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9198,
+   "sha256": "c1be277fb2befba1e3ed6170b94a6c74d1faad6e1bd7a0e25103f0c693ae6919",
+   "last_modified": "Fri, 02 Jan 2026 19:28:46 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-116-mods.xml"
+  },
+  "events/plaw-118-117-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ117/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 23304,
+   "sha256": "ea4b1d9df59fdb736d449e08a563fa19e869d5045d652623fbd9c2bb39aecd13",
+   "last_modified": "Fri, 02 Jan 2026 19:28:36 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-117-mods.xml"
+  },
+  "events/plaw-118-118-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ118/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9198,
+   "sha256": "b734fb738dbf13676e749ee88776dc8bfc19e6a27de9384f0a3079fdf3699efd",
+   "last_modified": "Fri, 02 Jan 2026 19:28:21 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-118-mods.xml"
+  },
+  "events/plaw-118-119-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ119/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9180,
+   "sha256": "e2098c988ecb148ca3058c14e98c089e28fb63616f630a6ecfe7133586dd75a7",
+   "last_modified": "Fri, 02 Jan 2026 19:28:11 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-119-mods.xml"
+  },
+  "events/plaw-118-120-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ120/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 11591,
+   "sha256": "ffa2414b0d636e0db05e6c5f471613f15a1aebef3a047bd8c0a304ed5287412a",
+   "last_modified": "Fri, 02 Jan 2026 19:27:35 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-120-mods.xml"
+  },
+  "events/plaw-118-121-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ121/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9188,
+   "sha256": "c10ecb12ee82390ace53817a27a2450f40993dd412a65f6431eeb745b1ff8f79",
+   "last_modified": "Tue, 22 Sep 2026 23:48:04 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-121-mods.xml"
+  },
+  "events/plaw-118-122-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ122/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9234,
+   "sha256": "0c51291b26207a21e16ed780353c99472cdc1377e8998beec32fe3d89eb37d12",
+   "last_modified": "Fri, 02 Jan 2026 19:27:20 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-122-mods.xml"
+  },
+  "events/plaw-118-123-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ123/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 13664,
+   "sha256": "561a6a16b70fc653c1509ef30e6d73b7e19b5c46357ea409bd366ed7e8db137c",
+   "last_modified": "Fri, 02 Jan 2026 19:27:00 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-123-mods.xml"
+  },
+  "events/plaw-118-124-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ124/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 11115,
+   "sha256": "13efd11b4f33a21b7ae3179571cf9a4009d3156e43dfacbcfff26e4f71c15a4b",
+   "last_modified": "Fri, 02 Jan 2026 19:26:55 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-124-mods.xml"
+  },
+  "events/plaw-118-125-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ125/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9192,
+   "sha256": "ce1a08089a1c4dc6beea3a9d3fcf8e19781d59d0bd5aeff8536690a08589e4f7",
+   "last_modified": "Fri, 02 Jan 2026 19:26:45 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-125-mods.xml"
+  },
+  "events/plaw-118-126-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ126/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9200,
+   "sha256": "f667dca3b66e3113b519c03a03133c3a742068d0c412033680dd36104ed15ab3",
+   "last_modified": "Fri, 02 Jan 2026 19:26:20 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-126-mods.xml"
+  },
+  "events/plaw-118-127-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ127/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9188,
+   "sha256": "e1f7421a3cd493e2630cf401c93cf6a9d943f304beafa6fe64ccca4a470bf8bb",
+   "last_modified": "Fri, 02 Jan 2026 19:26:20 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-127-mods.xml"
+  },
+  "events/plaw-118-128-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ128/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9108,
+   "sha256": "85c0f4c4752adc725e5405d1959142a950188db6b6ec955fa0da8c2da70cc723",
+   "last_modified": "Fri, 02 Jan 2026 19:26:05 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-128-mods.xml"
+  },
+  "events/plaw-118-129-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ129/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9170,
+   "sha256": "e3f6f0e278562838816a3cfd0e41c5aa225b1a39ed8cbf08273c26898dd18a4d",
+   "last_modified": "Fri, 02 Jan 2026 19:25:34 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-129-mods.xml"
+  },
+  "events/plaw-118-130-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ130/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 14836,
+   "sha256": "5a94d3be3a093cf0ce396c4d0e5f8d0598a8ea40ba82c642320c3cb62cb16036",
+   "last_modified": "Fri, 02 Jan 2026 19:25:29 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-130-mods.xml"
+  },
+  "events/plaw-118-131-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ131/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 12628,
+   "sha256": "1fa295070c42dae6a4ff346b00bda71eb73ca9ea2fce6d47f4df3741bc2cc05d",
+   "last_modified": "Fri, 02 Jan 2026 19:25:04 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-131-mods.xml"
+  },
+  "events/plaw-118-132-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ132/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9208,
+   "sha256": "be141fc6f13a39400ff3e1dd2be369a0a6560df3ca321607ad3fa46015a32f48",
+   "last_modified": "Fri, 02 Jan 2026 19:24:59 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-132-mods.xml"
+  },
+  "events/plaw-118-133-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ133/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9138,
+   "sha256": "a0f88f88b10a74a110d85560c2ba25e856a9e452cfdfeb771e9974cedc44b752",
+   "last_modified": "Fri, 02 Jan 2026 19:24:44 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-133-mods.xml"
+  },
+  "events/plaw-118-134-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ134/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 10263,
+   "sha256": "fb4e39d4db09bd843616d01a441ae99ead15d9b5c0025df5eb34e8cb81f7d36c",
+   "last_modified": "Fri, 02 Jan 2026 19:24:24 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-134-mods.xml"
+  },
+  "events/plaw-118-135-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ135/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9214,
+   "sha256": "77498cb0fb65b960902e52e8f9a6f2ea9df036021adad7d343a2e00a2b4598b6",
+   "last_modified": "Fri, 02 Jan 2026 19:24:24 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-135-mods.xml"
+  },
+  "events/plaw-118-136-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ136/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9160,
+   "sha256": "4b1f11ac8e9e99b70574731733d2e4c8a792635f7f7bf141699c7f07ac492e86",
+   "last_modified": "Fri, 02 Jan 2026 19:24:09 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-136-mods.xml"
+  },
+  "events/plaw-118-137-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ137/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 12296,
+   "sha256": "e6fac9c7564f9a6e41da5a84ff3d4b01d62b0d7b55ba8724bad0976e01c01e7a",
+   "last_modified": "Fri, 02 Jan 2026 19:23:48 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-137-mods.xml"
+  },
+  "events/plaw-118-138-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ138/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 14746,
+   "sha256": "33750f3447aeea21d6e8e2afaf956294dd65b42355d70974c1bb0a0695b77530",
+   "last_modified": "Fri, 02 Jan 2026 19:23:43 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-138-mods.xml"
+  },
+  "events/plaw-118-139-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ139/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 11853,
+   "sha256": "c67c0b9a966a33c9dc6fbd1fe386cb1d29474a2f034d4315e794a6b1b9ae5c41",
+   "last_modified": "Fri, 02 Jan 2026 19:23:33 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-139-mods.xml"
+  },
+  "events/plaw-118-140-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ140/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 13258,
+   "sha256": "0d1a4e4f86d18d2d22d89cb0bc172dfcab0a51374ee398951ac730230c02ce00",
+   "last_modified": "Fri, 02 Jan 2026 19:23:08 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-140-mods.xml"
+  },
+  "events/plaw-118-141-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ141/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9799,
+   "sha256": "ade7e2e0a7111e2438ec088511d7d6ebd939a89f4d7a17459c10e50016424067",
+   "last_modified": "Fri, 02 Jan 2026 19:22:53 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-141-mods.xml"
+  },
+  "events/plaw-118-142-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ142/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 12236,
+   "sha256": "01f79bdb6b73cc49bd0f1fe7138d8bdb9c862bdaa9f8b99e2dc124cc4ddb75b3",
+   "last_modified": "Fri, 02 Jan 2026 19:22:53 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-142-mods.xml"
+  },
+  "events/plaw-118-143-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ143/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 13291,
+   "sha256": "79eb3bd280dd6a7b28bd6702fb083bae543e3fb0638c17af28a095ef4379c6d9",
+   "last_modified": "Fri, 02 Jan 2026 19:22:28 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-143-mods.xml"
+  },
+  "events/plaw-118-144-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ144/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 13477,
+   "sha256": "02ef5a09f8dee9906b949f4e2e08151e4287d2649e914caf5f1d5eed7c26e539",
+   "last_modified": "Fri, 02 Jan 2026 19:22:18 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-144-mods.xml"
+  },
+  "events/plaw-118-145-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ145/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 11432,
+   "sha256": "e780fc281d242bc8506edc5192257f4383c3c06d0533b24fb06d95e365e0211a",
+   "last_modified": "Fri, 02 Jan 2026 19:22:12 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-145-mods.xml"
+  },
+  "events/plaw-118-146-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ146/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 11005,
+   "sha256": "0f04d722e0f49d4f2c9368eda9192ae5ed241daa469ecf52b1c6509d0bbdd5ca",
+   "last_modified": "Fri, 02 Jan 2026 19:21:52 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-146-mods.xml"
+  },
+  "events/plaw-118-147-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ147/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 11229,
+   "sha256": "b9d10fe8d371635684c412b0d72e3ba852a7c4822f63ec51f03ede5da4d58d27",
+   "last_modified": "Fri, 02 Jan 2026 19:21:42 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-147-mods.xml"
+  },
+  "events/plaw-118-148-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ148/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 11301,
+   "sha256": "7c197f8e2d8c7951ea71c22c5d64c3821b5b518caad729b8f6b25a5d8ccddc5f",
+   "last_modified": "Fri, 02 Jan 2026 19:21:37 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-148-mods.xml"
+  },
+  "events/plaw-118-149-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ149/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 12533,
+   "sha256": "da72b8b74d2a53d9a9c8e2c58df4f277ea6eeff0bf132ea48def24c1cfea951e",
+   "last_modified": "Fri, 02 Jan 2026 19:21:17 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-149-mods.xml"
+  },
+  "events/plaw-118-150-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ150/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 11027,
+   "sha256": "376cee4146eded17ccea776880257dd4bb9658d42f7a66b53b6f8fd86e53e83c",
+   "last_modified": "Fri, 02 Jan 2026 19:20:57 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-150-mods.xml"
+  },
+  "events/plaw-118-151-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ151/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9140,
+   "sha256": "389b473936688ffe70e7f9b88b59e974809860f20a57042e118233a1dc722744",
+   "last_modified": "Fri, 02 Jan 2026 19:20:37 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-151-mods.xml"
+  },
+  "events/plaw-118-152-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ152/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 10948,
+   "sha256": "60c62b073e62fa984a4a6a0c55d611fc6cc56f1250d0404630e55ef3611f8094",
+   "last_modified": "Fri, 02 Jan 2026 19:20:26 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-152-mods.xml"
+  },
+  "events/plaw-118-153-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ153/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 14780,
+   "sha256": "d7d4a36ab68675d2015ef2caf7d8108fb5d3cb4aec864cd4920806f9cd4c1822",
+   "last_modified": "Fri, 02 Jan 2026 19:20:21 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-153-mods.xml"
+  },
+  "events/plaw-118-154-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ154/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 12008,
+   "sha256": "442d13cdde0f3faf6dee84c3dee6e412727a01457e60f8ecd56bfa1fb0387803",
+   "last_modified": "Fri, 02 Jan 2026 19:20:01 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-154-mods.xml"
+  },
+  "events/plaw-118-155-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ155/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 28258,
+   "sha256": "af71241f947c7eda891e98f6067f833e93a836cb10e609c34a5a29a4ef6353de",
+   "last_modified": "Fri, 02 Jan 2026 19:19:46 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-155-mods.xml"
+  },
+  "events/plaw-118-156-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ156/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 11163,
+   "sha256": "49528803b82e81df7af75597fc5559cc347880840005a968daa8b93eaa900bb9",
+   "last_modified": "Fri, 02 Jan 2026 19:19:46 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-156-mods.xml"
+  },
+  "events/plaw-118-157-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ157/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 14282,
+   "sha256": "a8dd2336f742f85fd14d8169f291d9db6a4604dcf22c23e608db10890bfa5cfa",
+   "last_modified": "Fri, 02 Jan 2026 19:19:11 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-157-mods.xml"
+  },
+  "events/plaw-118-158-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ158/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 67192,
+   "sha256": "dafad06c266a403eea60250d5158ac388d47c9d54cb2e35d2dac41389098a348",
+   "last_modified": "Fri, 02 Jan 2026 19:19:06 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-158-mods.xml"
+  },
+  "events/plaw-118-159-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-118publ159/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 541475,
+   "sha256": "139883eb9b4b18d576ad849d99573fa09398a8eb45813e8a5030d7d1114ea938",
+   "last_modified": "Fri, 02 Jan 2026 19:19:06 GMT",
+   "kept": "as served",
+   "file": "events/plaw-118-159-mods.xml"
+  },
+  "events/plaw-119-1-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ1/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 13548,
+   "sha256": "9696d10e223f96e467955ef7529b0a4d34dcbecb35cebe43d1b21e009978210e",
+   "last_modified": "Mon, 02 Nov 2026 14:11:40 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-1-mods.xml"
+  },
+  "events/plaw-119-10-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ10/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 8914,
+   "sha256": "b6cafce904a9be9b57ce950061aecd744df7f949439e22eecfb91e0496e461bd",
+   "last_modified": "Tue, 03 Feb 2026 18:10:58 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-10-mods.xml"
+  },
+  "events/plaw-119-11-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ11/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9262,
+   "sha256": "b8d61184f8f139eac3202bd48a44a0dfe7724d74a27d2077a9fef494eb155bfe",
+   "last_modified": "Wed, 06 May 2026 18:14:55 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-11-mods.xml"
+  },
+  "events/plaw-119-12-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ12/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 19454,
+   "sha256": "e90e485297dd25a4a8a926ea2773321bfdd5e458384b0617223e3ab46283c12f",
+   "last_modified": "Tue, 03 Feb 2026 16:48:44 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-12-mods.xml"
+  },
+  "events/plaw-119-13-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ13/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9613,
+   "sha256": "33c0b9e85d288a0e995efa39fe5ffe2d8c8a446b555da21a47a76607290430ec",
+   "last_modified": "Wed, 08 Oct 2025 19:01:01 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-13-mods.xml"
+  },
+  "events/plaw-119-14-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ14/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9693,
+   "sha256": "2b5e575d94ccbf2fef5a378a665bb0e207d9204915a343350889a77b5061cb92",
+   "last_modified": "Tue, 03 Feb 2026 16:48:38 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-14-mods.xml"
+  },
+  "events/plaw-119-15-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ15/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 10371,
+   "sha256": "5b5cf431376eb516f8012843f41f33b95570b97e2967a3b47df83913bf6fa7d9",
+   "last_modified": "Tue, 03 Feb 2026 18:35:38 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-15-mods.xml"
+  },
+  "events/plaw-119-16-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ16/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 10099,
+   "sha256": "0d7ee9a01245ab6695a0dfbad3f2082e788bcd8328cddd4c9c66210b62b08cba",
+   "last_modified": "Wed, 08 Oct 2025 19:01:57 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-16-mods.xml"
+  },
+  "events/plaw-119-17-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ17/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 10145,
+   "sha256": "7329a4bd97d0395d9b4c718c7096b731cb45124377f7b2b7c7cf59f42d3a6e39",
+   "last_modified": "Sat, 18 Oct 2025 01:04:27 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-17-mods.xml"
+  },
+  "events/plaw-119-18-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ18/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 10122,
+   "sha256": "8ea08a40dcec985013a0d93d56da28b03b57549fb95fc07c5a13f2c234498635",
+   "last_modified": "Tue, 03 Feb 2026 16:48:39 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-18-mods.xml"
+  },
+  "events/plaw-119-19-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ19/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9965,
+   "sha256": "53bd13a437f680e29176fa723983ef2db282c884247827087d1a65ade08ef67a",
+   "last_modified": "Fri, 27 Jun 2025 19:34:31 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-19-mods.xml"
+  },
+  "events/plaw-119-2-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ2/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 10512,
+   "sha256": "8733aa975e1519c5e4558f98281f9f5348d6d386b62efec7f86de795a550d137",
+   "last_modified": "Tue, 03 Feb 2026 16:49:29 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-2-mods.xml"
+  },
+  "events/plaw-119-20-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ20/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 10027,
+   "sha256": "da9d1607c33d8298b8fb9e7da28a2bfb61369b1385d4c6e2e9126bd4d3691669",
+   "last_modified": "Fri, 27 Jun 2025 19:34:30 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-20-mods.xml"
+  },
+  "events/plaw-119-21-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ21/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 234537,
+   "sha256": "945bd0b168a2ce17705d83a48977e3e40687ab9a14534fe02ddb078421b5700f",
+   "last_modified": "Tue, 03 Feb 2026 16:50:30 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-21-mods.xml"
+  },
+  "events/plaw-119-22-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ22/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 10842,
+   "sha256": "00926b62bf4223237c29e5e331b83129e8dbe9fbb940db94b8ddfd19d0762c39",
+   "last_modified": "Thu, 07 May 2026 17:38:27 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-22-mods.xml"
+  },
+  "events/plaw-119-23-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ23/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 10811,
+   "sha256": "c656b6add2f620442a7a1b13399217f1998d361e891897a4f7ed15b2241fb889",
+   "last_modified": "Wed, 16 Jul 2025 14:14:42 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-23-mods.xml"
+  },
+  "events/plaw-119-24-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ24/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 11362,
+   "sha256": "827f36a7875862d8a5d2ea6f2ab65b608aeeb8361acaa8eab4e93a5b68dc8203",
+   "last_modified": "Tue, 03 Feb 2026 16:49:14 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-24-mods.xml"
+  },
+  "events/plaw-119-25-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ25/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 10196,
+   "sha256": "1ffde143bc95b41cd8f3a5a722566d26a35d68fbde3ad1a9cc24be34bd0c930a",
+   "last_modified": "Tue, 03 Feb 2026 18:34:44 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-25-mods.xml"
+  },
+  "events/plaw-119-26-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ26/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 18612,
+   "sha256": "2deab9b5d51b59d59c95cf92b0ff13c825c2428ffdbfa7575e904e97cbdebb4a",
+   "last_modified": "Wed, 30 Jul 2025 19:00:17 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-26-mods.xml"
+  },
+  "events/plaw-119-27-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ27/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 46421,
+   "sha256": "049f74d7df6ab0569542a39c1e0c7e251b9cfe25fa44b9976582248c85914b5e",
+   "last_modified": "Tue, 03 Feb 2026 16:50:05 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-27-mods.xml"
+  },
+  "events/plaw-119-28-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ28/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 10996,
+   "sha256": "40187de1bf3c8f0227dc48c76e26f725bfcc519819615b545cfcf118ea6341de",
+   "last_modified": "Tue, 03 Feb 2026 16:49:34 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-28-mods.xml"
+  },
+  "events/plaw-119-29-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ29/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 10814,
+   "sha256": "6dc728a94f8d417e978cb70ee2fe6886872a4aeda0657066e9c7e7683b1f9443",
+   "last_modified": "Fri, 20 Nov 2026 16:30:29 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-29-mods.xml"
+  },
+  "events/plaw-119-3-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ3/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9597,
+   "sha256": "8d6cd0195566c3e23ef039b54bedc522c62542999596dc6fdbe19382a00f7860",
+   "last_modified": "Wed, 08 Oct 2025 15:42:14 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-3-mods.xml"
+  },
+  "events/plaw-119-30-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ30/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 11473,
+   "sha256": "7db501eb85b017caef9ab31bcd289e103e576992a4469bb0cfbaf9c396134aed",
+   "last_modified": "Tue, 03 Feb 2026 16:50:05 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-30-mods.xml"
+  },
+  "events/plaw-119-31-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ31/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 13664,
+   "sha256": "9ca5d5760d99341b897434288fb8839188bf81e495d5d557873dfa5f8ab4cb10",
+   "last_modified": "Tue, 03 Feb 2026 16:51:10 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-31-mods.xml"
+  },
+  "events/plaw-119-32-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ32/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 11078,
+   "sha256": "c0264e5b2b898b102d02ad7a26fb3ba36f9cfddd3925da324f69ea3251956fd7",
+   "last_modified": "Tue, 03 Feb 2026 16:50:50 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-32-mods.xml"
+  },
+  "events/plaw-119-33-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ33/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 11370,
+   "sha256": "b2957a42ccec04e1e7624a0a8e6cf3ba2c661842889fbd0d452cc07fed2ee323",
+   "last_modified": "Tue, 03 Feb 2026 18:39:43 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-33-mods.xml"
+  },
+  "events/plaw-119-34-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ34/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 10354,
+   "sha256": "98c8a3565a7eaa6d6587f91d0794758bc84e1371a1baf8abd7d8230d4813d389",
+   "last_modified": "Tue, 03 Feb 2026 16:51:10 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-34-mods.xml"
+  },
+  "events/plaw-119-35-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ35/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9450,
+   "sha256": "3469b85f793b51cd241974ef6b2d5076a238e79c9afa27746802f2a6f22a8938",
+   "last_modified": "Tue, 03 Feb 2026 18:11:03 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-35-mods.xml"
+  },
+  "events/plaw-119-36-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ36/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 14682,
+   "sha256": "294ff36b949eddd46c1910c1fcb9ee493d6491b628c490079a48d47868d587b4",
+   "last_modified": "Tue, 20 Oct 2026 12:28:35 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-36-mods.xml"
+  },
+  "events/plaw-119-37-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ37/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 211281,
+   "sha256": "7f58012440da5a0912bf07d7e3a1cc27193b6489cdfd561a4cd2934473d4e6ba",
+   "last_modified": "Wed, 10 Jun 2026 20:33:33 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-37-mods.xml"
+  },
+  "events/plaw-119-38-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ38/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 10603,
+   "sha256": "df3cea2b70518f654305fb6548ae462e2cbe84b64e4207204d42f43ade36004f",
+   "last_modified": "Wed, 10 Jun 2026 20:31:58 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-38-mods.xml"
+  },
+  "events/plaw-119-39-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ39/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 11399,
+   "sha256": "cc72226331b706c523d25bc6c9fcb94f3c70a8b5ce282363af5f16e2bbf410a8",
+   "last_modified": "Fri, 05 Dec 2025 15:56:40 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-39-mods.xml"
+  },
+  "events/plaw-119-4-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ4/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 49217,
+   "sha256": "33babb713eec2c69c55e17c0d727b19c3f66e6e65d2d3c4ec894029a7a20cd1d",
+   "last_modified": "Wed, 03 Dec 2025 17:32:03 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-4-mods.xml"
+  },
+  "events/plaw-119-40-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ40/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 11279,
+   "sha256": "f459011db8baa9a2e8752b234365834e1dd11eb86ec30766c1a86fe27a93000d",
+   "last_modified": "Wed, 10 Jun 2026 20:33:45 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-40-mods.xml"
+  },
+  "events/plaw-119-41-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ41/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 13858,
+   "sha256": "a2eb0440ce16000f42dbf80c705ad5e4fd2696c495884f11016496085e909f74",
+   "last_modified": "Wed, 10 Jun 2026 20:32:14 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-41-mods.xml"
+  },
+  "events/plaw-119-42-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ42/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 12498,
+   "sha256": "96bf3792e9a5e906c464320ce7ebdb4b54259f9273d4eb8583fa6449e12d6a0b",
+   "last_modified": "Fri, 05 Dec 2025 15:56:34 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-42-mods.xml"
+  },
+  "events/plaw-119-43-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ43/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 10240,
+   "sha256": "48c977b390b10513b66ae8a480f42619670215e459be6b666f4701abfb41b515",
+   "last_modified": "Wed, 10 Jun 2026 20:34:00 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-43-mods.xml"
+  },
+  "events/plaw-119-44-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ44/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 31813,
+   "sha256": "d96ddd48ab6dee9df1c094bf285731a0621f4c3c667d75a117afb541e7f98988",
+   "last_modified": "Thu, 11 Jun 2026 15:08:43 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-44-mods.xml"
+  },
+  "events/plaw-119-45-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ45/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 10306,
+   "sha256": "bd2edd7e69c9e8c8bb608fa4a4f951efe3da8186df73e0e300c499a4f2b3f6d2",
+   "last_modified": "Wed, 17 Dec 2025 17:46:24 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-45-mods.xml"
+  },
+  "events/plaw-119-46-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ46/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9351,
+   "sha256": "32b2554b4286a3776d0e40ad6f21845a934c6077dae47d73147125b243f91ffb",
+   "last_modified": "Wed, 10 Jun 2026 20:33:44 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-46-mods.xml"
+  },
+  "events/plaw-119-47-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ47/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9681,
+   "sha256": "6ed438997325d4228d8af8e046d5e255e8c06a66835c0ced73a2a1824af66f71",
+   "last_modified": "Wed, 10 Jun 2026 20:32:14 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-47-mods.xml"
+  },
+  "events/plaw-119-48-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ48/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 10456,
+   "sha256": "bead13d01e6f995db6bb7fcb8a56474086a1107c0f0cb9cfd5ea233d71fc3270",
+   "last_modified": "Wed, 10 Jun 2026 20:32:04 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-48-mods.xml"
+  },
+  "events/plaw-119-49-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ49/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 10434,
+   "sha256": "4d4194e0cd231b3e87617180bb0f539ff8c08e66721a6a4b7b30832e2cab899c",
+   "last_modified": "Wed, 10 Jun 2026 20:33:45 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-49-mods.xml"
+  },
+  "events/plaw-119-5-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ5/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 11665,
+   "sha256": "0c1bd4e47dd2c5683459e63451fc3e2c466d55a52414c97c25d98eaf5fa64869",
+   "last_modified": "Wed, 08 Oct 2025 15:42:20 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-5-mods.xml"
+  },
+  "events/plaw-119-50-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ50/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9669,
+   "sha256": "9aa5c0c23ade06fa61d94cef786e9c4b64711e086aa0434209fd112313f3d9aa",
+   "last_modified": "Thu, 11 Jun 2026 14:54:30 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-50-mods.xml"
+  },
+  "events/plaw-119-51-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ51/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 10446,
+   "sha256": "d91307806392628c183d050038bcc09e76c240dc9c8bb14d78cce7756bc65934",
+   "last_modified": "Wed, 10 Jun 2026 20:32:04 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-51-mods.xml"
+  },
+  "events/plaw-119-52-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ52/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 10390,
+   "sha256": "7c0290db345517e4cca283032a0a58d68e5d8de701fb1500ab443c359c6d2c36",
+   "last_modified": "Wed, 10 Jun 2026 20:33:44 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-52-mods.xml"
+  },
+  "events/plaw-119-53-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ53/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 11951,
+   "sha256": "65795ac9a8b710e443a5b972e82cba6e0e253476e92d731e0d91d2482267f666",
+   "last_modified": "Wed, 10 Jun 2026 20:33:55 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-53-mods.xml"
+  },
+  "events/plaw-119-54-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ54/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 10324,
+   "sha256": "c0f76fa6ba467c6f3297a862fc70543d3ae99a2ed42f1d6a37d1fd0a64b81400",
+   "last_modified": "Wed, 10 Jun 2026 20:32:15 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-54-mods.xml"
+  },
+  "events/plaw-119-55-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ55/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 10440,
+   "sha256": "206679a8cc0cb55585fd5f5431f7d61b74229eb04b785218f0a56a10f1f1446a",
+   "last_modified": "Thu, 11 Jun 2026 14:54:30 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-55-mods.xml"
+  },
+  "events/plaw-119-56-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ56/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 10030,
+   "sha256": "bf5d4711cdc669261c46e665c67a4b48232cfb985787e627113aae6418e8a2aa",
+   "last_modified": "Wed, 10 Jun 2026 20:33:56 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-56-mods.xml"
+  },
+  "events/plaw-119-57-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ57/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 12117,
+   "sha256": "8b091c3235b69c78f7f7819b8766bdb5dfb52a2310fdcd9259696e77acab9c38",
+   "last_modified": "Wed, 10 Jun 2026 20:32:25 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-57-mods.xml"
+  },
+  "events/plaw-119-58-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ58/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 12675,
+   "sha256": "256d41fe9d7eed9601975c5baa2cf141e4dfbb4ff47995b941ba50d3bc2f3c18",
+   "last_modified": "Wed, 10 Jun 2026 20:33:55 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-58-mods.xml"
+  },
+  "events/plaw-119-59-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ59/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 8850,
+   "sha256": "2bb18dec5412e95927d2c219a250c521e3aa406eb605caf2812154c9453dcd01",
+   "last_modified": "Wed, 10 Jun 2026 20:34:05 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-59-mods.xml"
+  },
+  "events/plaw-119-6-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ6/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 10701,
+   "sha256": "ff0bcafeb3dfb7bdec4fbcb6e87904815c4e3525e036496486ca49b5a1602769",
+   "last_modified": "Wed, 08 Oct 2025 19:00:50 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-6-mods.xml"
+  },
+  "events/plaw-119-7-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ7/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9945,
+   "sha256": "b38c9add3bc69f5b61b47e004ce8adfb549d6e940796e822b71874f472cf5048",
+   "last_modified": "Wed, 08 Oct 2025 19:00:50 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-7-mods.xml"
+  },
+  "events/plaw-119-8-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ8/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 10119,
+   "sha256": "bf7ab0da1ee67f61a5c39c6a8c5c2c827f90723dc2e54f3a3fe1eecf1ae40466",
+   "last_modified": "Wed, 08 Oct 2025 19:00:50 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-8-mods.xml"
+  },
+  "events/plaw-119-9-mods.xml": {
+   "url": "https://www.govinfo.gov/metadata/pkg/PLAW-119publ9/mods.xml",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 10383,
+   "sha256": "69da2701fcf9a7723681690daaf4c0e50d9056346a8a8be6ec15d828e47a0473",
+   "last_modified": "Wed, 05 Nov 2025 16:55:08 GMT",
+   "kept": "as served",
+   "file": "events/plaw-119-9-mods.xml"
+  },
+  "events/treasury-debt-limit.html": {
+   "url": "https://home.treasury.gov/policy-issues/financial-markets-financial-institutions-and-fiscal-service/debt-limit",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 93774,
+   "sha256": "e8480a7e91ac684bbbe593266d8abee83adcbef0c1793f230a53ce1190041bee",
+   "last_modified": "Tue, 01 Dec 2026 20:25:05 GMT",
+   "kept": "as served",
+   "file": "events/treasury-debt-limit.html"
+  },
+  "events/usc-3-15.html": {
+   "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title3-section15&num=0&edition=prelim",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "fed/fomc-historical-2014.html": {
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2014.htm",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 96265,
+   "sha256": "9be8f7948d1072af3ade9e85bdfe8671cda69053609d9890809163f56cb7c8d0",
+   "last_modified": "Thu, 17 Sep 2026 14:53:50 GMT",
+   "kept": "as served",
+   "file": "fed/fomc-historical-2014.html"
+  },
+  "fed/fomc-historical-2015.html": {
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2015.htm",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 95417,
+   "sha256": "b366063647b14e9734ea2f6d0d59ac79f151084bbe799c490d8bc05367bdaad7",
+   "last_modified": "Thu, 17 Sep 2026 14:53:50 GMT",
+   "kept": "as served",
+   "file": "fed/fomc-historical-2015.html"
+  },
+  "fed/fomc-historical-2016.html": {
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2016.htm",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 96005,
+   "sha256": "d257d4ebeefc86d907ffba907ac4a4f621d1bee83469e1443a5e0c7aff38f914",
+   "last_modified": "Thu, 17 Sep 2026 14:53:50 GMT",
+   "kept": "as served",
+   "file": "fed/fomc-historical-2016.html"
+  },
+  "fed/fomc-historical-2017.html": {
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2017.htm",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 95376,
+   "sha256": "cc4b2254ba7ff7cb566eede4ef31f0dcd9ce90df6a4d923161fd8f3df2026607",
+   "last_modified": "Thu, 17 Sep 2026 14:53:49 GMT",
+   "kept": "as served",
+   "file": "fed/fomc-historical-2017.html"
+  },
+  "fed/fomc-historical-2018.html": {
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2018.htm",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 95881,
+   "sha256": "d12589b1e06634694eaa0862deedf26a6922eea6fdf4509b16c310fec57d07ec",
+   "last_modified": "Thu, 17 Sep 2026 14:53:50 GMT",
+   "kept": "as served",
+   "file": "fed/fomc-historical-2018.html"
+  },
+  "fed/fomc-historical-2019.html": {
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2019.htm",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 97520,
+   "sha256": "adf6be1ff01d5c3c71b601cb11f588c0fa92a507039198e1a64480c18f75d9a4",
+   "last_modified": "Thu, 17 Sep 2026 14:53:49 GMT",
+   "kept": "as served",
+   "file": "fed/fomc-historical-2019.html"
+  },
+  "fed/fomc-historical-2020.html": {
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2020.htm",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 98731,
+   "sha256": "dad37e8ddbd4bcf1312d9f48542865033125e777ebe18bf12636af4a9d171163",
+   "last_modified": "Thu, 17 Sep 2026 14:53:49 GMT",
+   "kept": "as served",
+   "file": "fed/fomc-historical-2020.html"
+  },
+  "fed/fomc-historical-2021.html": {
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2021.htm",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "fed/fomc-historical-2022.html": {
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2022.htm",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "fed/fomc-historical-2023.html": {
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2023.htm",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "fed/fomc-historical-2024.html": {
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2024.htm",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "fed/fomc-historical-2025.html": {
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2025.htm",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "fed/fomccalendars.html": {
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 166359,
+   "sha256": "460a452c5125f9f4ec9c67347808745b120a1817110fe0b4d6c9915be8a11f51",
+   "last_modified": "Wed, 18 Nov 2026 19:00:32 GMT",
+   "kept": "as served",
+   "file": "fed/fomccalendars.html"
+  },
+  "fed/h41-series.csv": {
+   "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H41&filetype=zip",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 9118062,
+   "sha256": "edf10dfde7ab910de0cbc0f0b5bc2855193c1b61f5a7f9019f4fb2c58e5cb0d9",
+   "note": "Data Download Program, the whole release as one zip; only the series whose description matches are kept",
+   "kept": "extract",
+   "file": "fed/h41-series.csv"
+  },
+  "fed/h8-series.csv": {
+   "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H8&filetype=zip",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 8464082,
+   "sha256": "33f29c80f2c9055926d45f42d7a03eedcd262e4ad7b4231c3a5761095f7f1033",
+   "note": "Data Download Program, the whole release as one zip; only the series whose description matches are kept",
+   "kept": "extract",
+   "file": "fed/h8-series.csv"
+  },
+  "fed/h8/20230331.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20230331/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 658974,
+   "sha256": "cf734987e64e6b3eb921f2ccfbaf514b5f69596e5ab4e55b37153ef6ca32eb2d",
+   "last_modified": "Fri, 07 Apr 2023 20:15:04 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20230331.html"
+  },
+  "fed/h8/20230407.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20230407/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 659167,
+   "sha256": "1266137d5615f1c726cb8e0ec5b042feadeb61233e48bc16b36fc6abb04597de",
+   "last_modified": "Fri, 14 Apr 2023 20:15:05 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20230407.html"
+  },
+  "fed/h8/20230414.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20230414/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 658549,
+   "sha256": "acbf648c54610cc225c3216a3b8159ecd49ff306acaf1db047c89472876bcecc",
+   "last_modified": "Fri, 14 Apr 2023 20:15:04 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20230414.html"
+  },
+  "fed/h8/20230421.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20230421/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 670870,
+   "sha256": "47fbf73d5fde8cb6082714cf80508f3ca6758a6b28ff3c7c46efc5b46aa299bc",
+   "last_modified": "Fri, 21 Apr 2023 20:15:11 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20230421.html"
+  },
+  "fed/h8/20230428.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20230428/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 670866,
+   "sha256": "32f79cb436d678f9d82b891cc7ffcda91dfbe05be65564da62c175ab503c924c",
+   "last_modified": "Fri, 28 Apr 2023 20:15:02 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20230428.html"
+  },
+  "fed/h8/20230505.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20230505/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671059,
+   "sha256": "42f15e826f1ceeb9d26b747e9287b11d8ba32705fa63f991a348d222e16ed5e3",
+   "last_modified": "Fri, 05 May 2023 20:15:03 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20230505.html"
+  },
+  "fed/h8/20230512.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20230512/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671038,
+   "sha256": "6f37d5b64143d287f4f796ef9f4e2893537b1c13767b3044eb88cd64444fc8be",
+   "last_modified": "Fri, 12 May 2023 20:15:11 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20230512.html"
+  },
+  "fed/h8/20230519.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20230519/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671041,
+   "sha256": "d50f267d30911f2b17aa0892b6ea550ab9fc9902422a3a14597c5da11d186c23",
+   "last_modified": "Fri, 19 May 2023 20:15:02 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20230519.html"
+  },
+  "fed/h8/20230526.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20230526/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671040,
+   "sha256": "7fbb9b6cf93fbd13734025b5e89e5c2a7ce13d4d410b283e4614bde746bed328",
+   "last_modified": "Fri, 26 May 2023 20:15:02 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20230526.html"
+  },
+  "fed/h8/20230602.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20230602/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 670843,
+   "sha256": "5579585313d6b930e0bb9c3a7a8039aaecd8b2d9da625c81bbd06eba6e8d5773",
+   "last_modified": "Fri, 02 Jun 2023 20:15:13 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20230602.html"
+  },
+  "fed/h8/20230609.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20230609/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 670835,
+   "sha256": "d8b53326d67493fe81b44b055e5926ef1af8676e18f0cecfbf650c219b6b85bf",
+   "last_modified": "Fri, 09 Jun 2023 20:15:07 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20230609.html"
+  },
+  "fed/h8/20230616.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20230616/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 670840,
+   "sha256": "440621fadf3c3adbbb805b8cacbfa13e9d7277d96400bac22e9920eba35a9413",
+   "last_modified": "Fri, 16 Jun 2023 20:15:12 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20230616.html"
+  },
+  "fed/h8/20230623.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20230623/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 670843,
+   "sha256": "94c90ac82bde060d87fcc8c0d44588488837d2a68fdf4679f82d7ee54ffa6e69",
+   "last_modified": "Fri, 23 Jun 2023 20:15:03 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20230623.html"
+  },
+  "fed/h8/20230630.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20230630/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 672359,
+   "sha256": "8a8b648f1de5a09405254febc7f9b808047fcef126f73b96329dc6825b849aa6",
+   "last_modified": "Fri, 30 Jun 2023 20:15:09 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20230630.html"
+  },
+  "fed/h8/20230707.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20230707/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 670857,
+   "sha256": "7cd429c63a6fb2fed9c80f66095f8f64c7c2da47d6f42d8d4ad57a6e6c7bad44",
+   "last_modified": "Fri, 07 Jul 2023 20:15:11 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20230707.html"
+  },
+  "fed/h8/20230714.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20230714/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671436,
+   "sha256": "6a9435cbc62bd7411999021352e6eb211ed4251d106842b1d967cf57fea03498",
+   "last_modified": "Fri, 14 Jul 2023 20:15:05 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20230714.html"
+  },
+  "fed/h8/20230721.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20230721/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 670877,
+   "sha256": "495dd8647553d84fdb4e2026e0715f6afdd601debab3843deaa0effec4d7ba11",
+   "last_modified": "Fri, 21 Jul 2023 20:15:09 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20230721.html"
+  },
+  "fed/h8/20230728.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20230728/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 670877,
+   "sha256": "3a13146549c165cc3eed37b7ff806ab47f98b9929b76cad6e0265877732c1cf9",
+   "last_modified": "Fri, 28 Jul 2023 20:15:11 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20230728.html"
+  },
+  "fed/h8/20230804.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20230804/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 670888,
+   "sha256": "ffcccab9e0b4fd65d86ab99c1a85bf4f32d52cb8a8222c43a2b66068400c3366",
+   "last_modified": "Fri, 04 Aug 2023 20:15:11 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20230804.html"
+  },
+  "fed/h8/20230811.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20230811/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 672454,
+   "sha256": "888f84c7884aee8d8ece156d136d8c37417459f3d165b74d2e2d48b2b2699033",
+   "last_modified": "Fri, 11 Aug 2023 20:15:05 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20230811.html"
+  },
+  "fed/h8/20230818.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20230818/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 670911,
+   "sha256": "0b9dfda940ad16553b6044d8396f567922fab3c427840cefd2c935853d824e8c",
+   "last_modified": "Fri, 18 Aug 2023 20:15:00 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20230818.html"
+  },
+  "fed/h8/20230825.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20230825/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 670920,
+   "sha256": "05456c61853b9e6f010716b00cba923410a2213bcd98c1f9aaf0a6dfcc83d372",
+   "last_modified": "Fri, 25 Aug 2023 20:15:14 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20230825.html"
+  },
+  "fed/h8/20230901.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20230901/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 670930,
+   "sha256": "c1c66e665b7d6fb7441c9a8f35d7cf618b3e6d417cfd7cc63bf334ad4217bb6a",
+   "last_modified": "Fri, 01 Sep 2023 20:15:00 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20230901.html"
+  },
+  "fed/h8/20230908.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20230908/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 670939,
+   "sha256": "202ad620f9bf0b9bd94ca6da87c9ee44fd92e33db2e1821653dcee145f493c17",
+   "last_modified": "Fri, 08 Sep 2023 20:15:07 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20230908.html"
+  },
+  "fed/h8/20230915.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20230915/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 670943,
+   "sha256": "01046feaee8e4bcba9a126dc6df405b50275255277187d4d2d364a921e14d34e",
+   "last_modified": "Fri, 15 Sep 2023 20:15:01 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20230915.html"
+  },
+  "fed/h8/20230922.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20230922/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 670945,
+   "sha256": "5cb44785115b866c4d4486a729be7c42308d94343a99561551a69b1a223186bc",
+   "last_modified": "Fri, 22 Sep 2023 20:15:05 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20230922.html"
+  },
+  "fed/h8/20230929.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20230929/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671551,
+   "sha256": "fdc81ac1edd0854ea3731ea12e2c532f8b9bca14e480a830e7c0cb04a7a3db41",
+   "last_modified": "Fri, 29 Sep 2023 20:15:14 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20230929.html"
+  },
+  "fed/h8/20231006.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20231006/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671078,
+   "sha256": "93ff17ff9e242863465bcf98cef884edc84b304be7c5b3147f96f1fd6b76f3c4",
+   "last_modified": "Fri, 06 Oct 2023 20:15:06 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20231006.html"
+  },
+  "fed/h8/20231013.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20231013/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671085,
+   "sha256": "ec5920abcc6bd9d509434da13138a714be51739424696d6831fdc95e28f41458",
+   "last_modified": "Fri, 13 Oct 2023 20:15:07 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20231013.html"
+  },
+  "fed/h8/20231020.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20231020/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671089,
+   "sha256": "08fe2aec8984ba99db56b5783628b68f4dcb54412524cd261adc99b131afdb83",
+   "last_modified": "Fri, 20 Oct 2023 20:15:02 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20231020.html"
+  },
+  "fed/h8/20231027.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20231027/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671096,
+   "sha256": "c5f639aa841d0b63df7d97cc0ca0881201b55e155760cd0b1673fab2f18c9aeb",
+   "last_modified": "Fri, 27 Oct 2023 20:15:11 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20231027.html"
+  },
+  "fed/h8/20231103.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20231103/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671929,
+   "sha256": "176e0a36bc7d36dd6041defd0e8459b4a34e4689024a38e42d7e3434303ff5df",
+   "last_modified": "Fri, 03 Nov 2023 20:15:04 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20231103.html"
+  },
+  "fed/h8/20231109.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20231109/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671295,
+   "sha256": "09dc904f0d428a43e41ad5679f4efb0ca6c3315e17f27b6411a3a791cb416b68",
+   "last_modified": "Thu, 09 Nov 2023 21:15:06 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20231109.html"
+  },
+  "fed/h8/20231117.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20231117/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671293,
+   "sha256": "e6175a76122fc35c5d940939017eb875feb69f90235bd9a74c6a67c5ad2a3ffa",
+   "last_modified": "Fri, 17 Nov 2023 21:15:10 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20231117.html"
+  },
+  "fed/h8/20231124.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20231124/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671290,
+   "sha256": "c24d8f0c1179965c146d585641b9eedbed4ad723eaa1719b860cca489b305bc5",
+   "last_modified": "Fri, 24 Nov 2023 21:15:02 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20231124.html"
+  },
+  "fed/h8/20231201.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20231201/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671954,
+   "sha256": "f2c9f23eecfe82f6f64fe6be2f6882a91d1db1b66f1af3b670a9a868e8a064c5",
+   "last_modified": "Fri, 01 Dec 2023 21:15:12 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20231201.html"
+  },
+  "fed/h8/20231208.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20231208/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671078,
+   "sha256": "10d65605707758675fd0459787c3bff37f48221535c2e663a6576fff31266817",
+   "last_modified": "Fri, 08 Dec 2023 21:15:06 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20231208.html"
+  },
+  "fed/h8/20231215.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20231215/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 672163,
+   "sha256": "7f890543ec1997f1295d5e3e8a9f869f052e5e133f800e48790b4600e61a70f8",
+   "last_modified": "Fri, 15 Dec 2023 21:15:05 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20231215.html"
+  },
+  "fed/h8/20231222.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20231222/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671150,
+   "sha256": "607f80383b2176025b41dd2beebfd0c0c767dfb0cfca6758ca93fbee20620d37",
+   "last_modified": "Fri, 22 Dec 2023 21:15:02 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20231222.html"
+  },
+  "fed/h8/20231229.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20231229/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671159,
+   "sha256": "fb5931251131599eab74e6aed10ff6105e02fc56e6b16e48933d6637f993ccf1",
+   "last_modified": "Fri, 29 Dec 2023 21:15:12 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20231229.html"
+  },
+  "fed/h8/20240105.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20240105/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671158,
+   "sha256": "99f6172858081258bfb37d5a65257edbde78ab11f39b095c2496d913bb961f5f",
+   "last_modified": "Fri, 05 Jan 2024 21:15:03 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20240105.html"
+  },
+  "fed/h8/20240112.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20240112/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671169,
+   "sha256": "50b8a9c2bbee865f01ba6b2a71139a006a2bfcf8b8a2596e3acf40d2c69c10cb",
+   "last_modified": "Fri, 12 Jan 2024 21:15:04 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20240112.html"
+  },
+  "fed/h8/20240119.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20240119/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671173,
+   "sha256": "f4c92ec5ea089fbd9718589288c5d73d54facb987bbdadfa0640b6ebb6eaf1eb",
+   "last_modified": "Fri, 19 Jan 2024 21:15:10 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20240119.html"
+  },
+  "fed/h8/20240126.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20240126/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671724,
+   "sha256": "f16069a2132f0c77ff93ddf841836b52721b66a71e197b38333114cc76420c04",
+   "last_modified": "Fri, 26 Jan 2024 21:15:14 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20240126.html"
+  },
+  "fed/h8/20240202.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20240202/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671371,
+   "sha256": "bcccfd256734f5b1f476e7ad014726807e83dd0541e8223178ae88c8662beec3",
+   "last_modified": "Fri, 02 Feb 2024 21:15:09 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20240202.html"
+  },
+  "fed/h8/20240209.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20240209/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671376,
+   "sha256": "5671b4af784b156cc75ecafdcbe9924e6908b34aecdc0cb5186e76c3976ba33c",
+   "last_modified": "Fri, 09 Feb 2024 21:15:03 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20240209.html"
+  },
+  "fed/h8/20240216.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20240216/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671388,
+   "sha256": "9a122d5b3d69fca625a4a10ff72b0e00e432752f48e34c4f648ec85960a7cbb7",
+   "last_modified": "Fri, 16 Feb 2024 21:15:03 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20240216.html"
+  },
+  "fed/h8/20240223.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20240223/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671391,
+   "sha256": "33162113ca339bffc34454b4213134e02067ff84092889403499ff560ec5d3bd",
+   "last_modified": "Fri, 23 Feb 2024 21:15:01 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20240223.html"
+  },
+  "fed/h8/20240301.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20240301/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671377,
+   "sha256": "0038dd3014acde64374012a88086b74cd8b2c161e242ac7fd9dcee2ea889b6ab",
+   "last_modified": "Fri, 01 Mar 2024 21:15:02 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20240301.html"
+  },
+  "fed/h8/20240308.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20240308/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671174,
+   "sha256": "df9de88743a02a2e6b067c9d9b974887d4b80d0cccbb436de65fddead74ba517",
+   "last_modified": "Fri, 08 Mar 2024 21:15:01 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20240308.html"
+  },
+  "fed/h8/20240315.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20240315/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671180,
+   "sha256": "7b062e2fbad01549e0be82245f3b23151b580bbb38f05f77b5bae17b60006744",
+   "last_modified": "Fri, 15 Mar 2024 20:15:00 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20240315.html"
+  },
+  "fed/h8/20240322.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20240322/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671182,
+   "sha256": "427556f74a03b20983c73b9518c4aaf6e00d64a8cf02c01752e19a963a58fc16",
+   "last_modified": "Fri, 22 Mar 2024 20:15:01 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20240322.html"
+  },
+  "fed/h8/20240329.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20240329/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 672228,
+   "sha256": "fd9f1f01c738468199553b61a8019c7e2601430e1c0e57355e61c1033b8bb10e",
+   "last_modified": "Fri, 29 Mar 2024 20:15:03 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20240329.html"
+  },
+  "fed/h8/20240405.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20240405/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671701,
+   "sha256": "b37c85697a1f78098eb0e978b5076724261a3becd724b85d415bb7c5c1cea5ee",
+   "last_modified": "Fri, 05 Apr 2024 20:15:06 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20240405.html"
+  },
+  "fed/h8/20240412.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20240412/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671688,
+   "sha256": "7ba5a55323cb213cf7b64b30b575addd4b1f678a21205e8cc353d37f9fe2ef43",
+   "last_modified": "Fri, 12 Apr 2024 20:15:05 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20240412.html"
+  },
+  "fed/h8/20240419.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20240419/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671679,
+   "sha256": "c6cc288b3b199f84ca2f963e6a24fc9937d58ccfcc0823359dd46fdcfcf74d69",
+   "last_modified": "Fri, 19 Apr 2024 20:15:14 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20240419.html"
+  },
+  "fed/h8/20240426.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20240426/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671667,
+   "sha256": "21c6dc71d79b7d2c3c71d6fa0162727618e7b276a4b238d91af7c2a6247d5973",
+   "last_modified": "Fri, 26 Apr 2024 20:15:06 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20240426.html"
+  },
+  "fed/h8/20240503.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20240503/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671854,
+   "sha256": "b34e807db8c35fa89ed85a5f0507c4aaa4c9f879ffcc0a71df4ed56d2d39f97b",
+   "last_modified": "Fri, 03 May 2024 20:15:11 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20240503.html"
+  },
+  "fed/h8/20240510.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20240510/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671870,
+   "sha256": "ac7645925527a03c19b2960c3886779a8e62531b7c6e1cd2051e2e0ac8e09d02",
+   "last_modified": "Fri, 10 May 2024 20:15:07 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20240510.html"
+  },
+  "fed/h8/20240517.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20240517/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 672539,
+   "sha256": "c3debc01af94126a96b90787ae026574de885e50d3ebebcef8db55822ec8e2b4",
+   "last_modified": "Fri, 17 May 2024 20:15:04 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20240517.html"
+  },
+  "fed/h8/20240524.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20240524/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 671881,
+   "sha256": "57ff0b7396dbb3e270e32885e9d932e854ce01ff305b7698eef978f9ce59c299",
+   "last_modified": "Fri, 24 May 2024 20:15:06 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20240524.html"
+  },
+  "fed/h8/20240531.html": {
+   "url": "https://www.federalreserve.gov/releases/h8/20240531/",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 672877,
+   "sha256": "0be18221ba5b151e4d01c25f2144eb4869a3bd494e711f6cf7e2f6fa1a5a1fc4",
+   "last_modified": "Fri, 31 May 2024 20:15:02 GMT",
+   "kept": "as served",
+   "file": "fed/h8/20240531.html"
+  },
+  "fed/openmarket.html": {
+   "url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 106396,
+   "sha256": "910fa6955fc3a681d65d2603601906678e970abc50d35defefef02db8d8e9783",
+   "last_modified": "Wed, 16 Sep 2026 18:13:03 GMT",
+   "kept": "as served",
+   "file": "fed/openmarket.html"
+  },
+  "fhfa/data-hpi-release-schedule.html": {
+   "url": "https://www.fhfa.gov/data/hpi/release-schedule",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "fhfa/hpi-0.csv": {
+   "url": "https://www.fhfa.gov/hpi/download/monthly/hpi_master.csv",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 17265646,
+   "sha256": "a90f6cd7967de3e93b7005ca6fd2dcb7ac289ee18c329db24d4d1e1ea2d662aa",
+   "kept": "extract",
+   "file": "fhfa/hpi-0.csv"
+  },
+  "fhfa/hpi-release-schedule.html": {
+   "url": "https://www.fhfa.gov/hpi/release-schedule",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "fhfa/news.html": {
+   "url": "https://www.fhfa.gov/news?f%5B0%5D=news_type%3ANews%20Release&search_api_fulltext=house%20price%20index",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 82086,
+   "sha256": "bea799441bab63d32ef5faadbfdc12d45549eb4af86f265a3ace5262180ba7d6",
+   "last_modified": "Wed, 02 Dec 2026 03:23:49 GMT",
+   "kept": "as served",
+   "file": "fhfa/news.html"
+  },
+  "mts/mts_table_1.json": {
+   "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_1?filter=record_date:gte:2012-01-01&sort=record_date&format=json&page[size]=10000&page[number]=1",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 2046995,
+   "sha256": "20adc1add9687df7c33ea531a43c3ad8cea82217d694fdd2fc5b816e4da026fe",
+   "kept": "as served",
+   "file": "mts/mts_table_1.json"
+  },
+  "mts/mts_table_4.json": {
+   "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_4?filter=record_date:gte:2012-01-01&sort=record_date&format=json&page[size]=10000&page[number]=1",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 128351,
+   "sha256": "1911f826c21ef76e2c511d15e6648e80d7b69c9b98b6d5e5d30768b2c2169f89",
+   "note": "only rows whose classification names customs duties",
+   "kept": "as served",
+   "file": "mts/mts_table_4.json"
+  },
+  "mts/release-calendar.json": {
+   "url": "https://api.fiscaldata.treasury.gov/services/calendar/release",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 44587,
+   "sha256": "fe05f44e8b1bd7578ec67a1fd5fe680d76113bb5f8f01ce8664b5b2049fdf9da",
+   "kept": "as served",
+   "file": "mts/release-calendar.json"
+  },
+  "nbs/list-0.html": {
+   "url": "https://www.stats.gov.cn/english/PressRelease/index.html",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 11840,
+   "sha256": "53d3245448c3f35380db03f2963d07d950e62451bb86272300edc51c550453d5",
+   "kept": "as served",
+   "file": "nbs/list-0.html"
+  },
+  "nbs/list.json": {
+   "note": "every press release link read from the NBS English press release list",
+   "read_at_utc": "2026-12-02T03:23Z",
+   "links": 21
+  },
+  "ofr/fsi.csv": {
+   "url": "https://www.financialresearch.gov/financial-stress-index/data/fsi.csv",
+   "status": 200,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 518745,
+   "sha256": "2492662206cc88882ea5608fe15c2aa2f729e8c9ba56f36014a312dfecb8f6e4",
+   "last_modified": "Tue, 01 Dec 2026 15:00:19 GMT",
+   "kept": "as served",
+   "file": "ofr/fsi.csv"
+  },
+  "treasury/par-2013.csv": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2013/all?type=daily_treasury_yield_curve&field_tdr_date_value=2013&page&_format=csv",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/par-2014.csv": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2014/all?type=daily_treasury_yield_curve&field_tdr_date_value=2014&page&_format=csv",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/par-2015.csv": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2015/all?type=daily_treasury_yield_curve&field_tdr_date_value=2015&page&_format=csv",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/par-2016.csv": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2016/all?type=daily_treasury_yield_curve&field_tdr_date_value=2016&page&_format=csv",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/par-2017.csv": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2017/all?type=daily_treasury_yield_curve&field_tdr_date_value=2017&page&_format=csv",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/par-2018.csv": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2018/all?type=daily_treasury_yield_curve&field_tdr_date_value=2018&page&_format=csv",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/par-2019.csv": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2019/all?type=daily_treasury_yield_curve&field_tdr_date_value=2019&page&_format=csv",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/par-2020.csv": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2020/all?type=daily_treasury_yield_curve&field_tdr_date_value=2020&page&_format=csv",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/par-2021.csv": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all?type=daily_treasury_yield_curve&field_tdr_date_value=2021&page&_format=csv",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/par-2022.csv": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2022/all?type=daily_treasury_yield_curve&field_tdr_date_value=2022&page&_format=csv",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/par-2023.csv": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2023/all?type=daily_treasury_yield_curve&field_tdr_date_value=2023&page&_format=csv",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/par-2024.csv": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2024/all?type=daily_treasury_yield_curve&field_tdr_date_value=2024&page&_format=csv",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/par-2025.csv": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2025&page&_format=csv",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/real-2013.csv": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2013/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2013&page&_format=csv",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/real-2014.csv": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2014/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2014&page&_format=csv",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/real-2015.csv": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2015/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2015&page&_format=csv",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/real-2016.csv": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2016/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2016&page&_format=csv",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/real-2017.csv": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2017/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2017&page&_format=csv",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/real-2018.csv": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2018/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2018&page&_format=csv",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/real-2019.csv": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2019/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2019&page&_format=csv",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/real-2020.csv": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2020/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2020&page&_format=csv",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/real-2021.csv": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2021&page&_format=csv",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/real-2022.csv": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2022/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2022&page&_format=csv",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/real-2023.csv": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2023/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2023&page&_format=csv",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/real-2024.csv": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2024/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2024&page&_format=csv",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  },
+  "treasury/real-2025.csv": {
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2025&page&_format=csv",
+   "status": 404,
+   "read_at_utc": "2026-12-02T03:23Z",
+   "bytes": 0,
+   "sha256": null
+  }
+ }
+}

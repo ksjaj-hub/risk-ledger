@@ -1,0 +1,257 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1ceedbf95">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to require Facility Security Committees to respond to security recommendations issued by the Federal Protective Service relating to facility security, and for other purposes.;Improving Federal Building Security Act of 2024;Public Law 118-157;</searchTitle>
+         <waisDatabaseName>118_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2024-12-30</dateIngested>
+         <associatedBills>S. 3613, 118th Congress
+					</associatedBills>
+         <associatedBills>S. 3613, 118th Congress
+					</associatedBills>
+         <associatedBills>H.R. 8530, 118th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to require Facility Security Committees to respond to security recommendations issued by the Federal Protective Service relating to facility security, and for other purposes.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Improving Federal Building Security Act of 2024</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 118-157</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2024-12-17</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>3 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:118-157</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-118publ157</identifier>
+    <identifier type="local">P0b002ee1ceedbf95</identifier>
+    <identifier type="ILS system id">001445191</identifier>
+    <identifier type="former package identifier">f:publ157_118</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2024-12-30</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-118publ157</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-118publ157</accessId>
+         <congress>118</congress>
+         <number>157</number>
+         <bill congress="118" context="side note" number="3613" priority="primary" type="S"></bill>
+         <bill congress="118" context="legislative history" number="3613" priority="primary" type="S"></bill>
+         <bill congress="118" context="legislative history" number="8530" priority="secondary" type="HR"></bill>
+         <shortTitle>Improving Federal Building Security Act of 2024</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 3613 (H.R. 8530):&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;HOUSE REPORTS: No. 118-818 (Comm. on Transportation and Infrastructure) &amp;lt;br/&amp;gt;accompanying H.R. 8530.&amp;lt;br/&amp;gt;SENATE REPORTS: No. 118-160 (Comm. on Homeland Security and Governmental &amp;lt;br/&amp;gt;Affairs).&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 170 (2024):&amp;lt;br/&amp;gt;            Mar. 22, considered and passed Senate.&amp;lt;br/&amp;gt;            Dec. 9, 10, considered and passed House.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="hspw00" chamber="H" congress="118" type="S">
+                                
+              <name type="authority-standard">Committee on Transportation and Infrastructure</name>
+                                
+              <name type="authority-short">Transportation and Infrastructure</name>
+                            
+        </congCommittee>
+         <congCommittee authorityId="ssga00" chamber="S" congress="118" type="S">
+                                
+              <name type="authority-standard">Committee on Homeland Security and Governmental Affairs</name>
+                                
+              <name type="authority-short">Homeland Security and Governmental Affairs</name>
+                            
+        </congCommittee>
+         <congReport congress="118" number="818" type="H"></congReport>
+         <congReport congress="118" number="160" type="S"></congReport>
+         <USCode title="5">
+                                
+              <section number="551"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="138">
+                                
+              <pages pages="1719"></pages>
+                                
+              <pages pages="1720"></pages>
+                                
+              <pages pages="1721"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2024-12-17</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>3 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:118-157</classification>
+    <identifier type="local">P0b002ee1ceedbf95</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-118publ157</identifier>
+    <identifier type="former package identifier">f:publ157_118</identifier>
+    <identifier type="preferred citation">Public Law 118-157</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-118publ157</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-118publ157/html/PLAW-118publ157.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-118publ157/pdf/PLAW-118publ157.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-118publ157/uslm/PLAW-118publ157.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2024-12-30</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-118publ157</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-118publ157</accessId>
+         <congress>118</congress>
+         <number>157</number>
+         <bill congress="118" context="side note" number="3613" priority="primary" type="S"></bill>
+         <bill congress="118" context="legislative history" number="3613" priority="primary" type="S"></bill>
+         <bill congress="118" context="legislative history" number="8530" priority="secondary" type="HR"></bill>
+         <shortTitle>Improving Federal Building Security Act of 2024</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 3613 (H.R. 8530):&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;HOUSE REPORTS: No. 118-818 (Comm. on Transportation and Infrastructure) &amp;lt;br/&amp;gt;accompanying H.R. 8530.&amp;lt;br/&amp;gt;SENATE REPORTS: No. 118-160 (Comm. on Homeland Security and Governmental &amp;lt;br/&amp;gt;Affairs).&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD, Vol. 170 (2024):&amp;lt;br/&amp;gt;            Mar. 22, considered and passed Senate.&amp;lt;br/&amp;gt;            Dec. 9, 10, considered and passed House.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <congCommittee authorityId="hspw00" chamber="H" congress="118" type="S">
+                                
+              <name type="authority-standard">Committee on Transportation and Infrastructure</name>
+                                
+              <name type="authority-short">Transportation and Infrastructure</name>
+                            
+        </congCommittee>
+         <congCommittee authorityId="ssga00" chamber="S" congress="118" type="S">
+                                
+              <name type="authority-standard">Committee on Homeland Security and Governmental Affairs</name>
+                                
+              <name type="authority-short">Homeland Security and Governmental Affairs</name>
+                            
+        </congCommittee>
+         <congReport congress="118" number="818" type="H"></congReport>
+         <congReport congress="118" number="160" type="S"></congReport>
+         <USCode title="5">
+                                
+              <section number="551"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="138">
+                                
+              <pages pages="1719"></pages>
+                                
+              <pages pages="1720"></pages>
+                                
+              <pages pages="1721"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 3613 (118th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 3613</identifier>
+         <extension>
+              <congress>118</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 3613 (118th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 3613</identifier>
+         <extension>
+              <congress>118</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Bill 8530 (118th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">H.R. 8530</identifier>
+         <extension>
+              <congress>118</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 5 Section 551</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">5 U.S.C. 551</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 138 Page 1719</partNumber>
+              <partNumber>Volume 138 Page 1720</partNumber>
+              <partNumber>Volume 138 Page 1721</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">138 Stat. 1719</identifier>
+         <identifier type="Statute citation">138 Stat. 1720</identifier>
+         <identifier type="Statute citation">138 Stat. 1721</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States House Report 818 (118th Congress)</title>
+        </titleInfo>
+         <identifier type="congressional report citation">H. Rept. 118-818</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Report 160 (118th Congress)</title>
+        </titleInfo>
+         <identifier type="congressional report citation">S. Rept. 118-160</identifier>
+    </relatedItem>
+</mods>

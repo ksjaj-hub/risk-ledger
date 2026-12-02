@@ -1,0 +1,240 @@
+<mods xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/mods/v3" version="3.3" xsi:schemaLocation="http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-3.xsd" ID="P0b002ee1ab8e8ca2">
+    <name type="corporate">
+         <namePart>United States Government Publishing Office</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">publisher</roleTerm>
+              <roleTerm authority="marcrelator" type="code">pbl</roleTerm>
+        </role>
+         <role>
+              <roleTerm authority="marcrelator" type="text">distributor</roleTerm>
+              <roleTerm authority="marcrelator" type="code">dst</roleTerm>
+        </role>
+    </name>
+    <name type="corporate">
+         <namePart>United States</namePart>
+         <namePart>National Archives and Records Administration</namePart>
+         <namePart>Office of the Federal Register</namePart>
+         <role>
+              <roleTerm authority="marcrelator" type="text">author</roleTerm>
+              <roleTerm authority="marcrelator" type="code">aut</roleTerm>
+        </role>
+         <description>Government Organization</description>
+    </name>
+    <typeOfResource>text</typeOfResource>
+    <genre authority="marcgt">government publication</genre>
+    <language>
+         <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+    </language>
+    <extension>
+         <collectionCode>PLAW</collectionCode>
+         <category>Bills and Statutes</category>
+         <searchTitle>An act to provide anti-retaliation protections for antitrust whistleblowers.;Criminal Antitrust Anti-Retaliation Act of 2019;Public Law 116-257;</searchTitle>
+         <waisDatabaseName>116_cong_public_laws</waisDatabaseName>
+         <branch>legislative</branch>
+         <dateIngested>2021-02-17</dateIngested>
+         <associatedBills>S. 2258, 116th Congress
+					</associatedBills>
+         <associatedBills>S. 2258, 116th Congress
+					</associatedBills>
+    </extension>
+    <titleInfo>
+         <title>An act to provide anti-retaliation protections for antitrust whistleblowers.</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Criminal Antitrust Anti-Retaliation Act of 2019</title>
+    </titleInfo>
+    <titleInfo type="alternative">
+         <title>Public Law 116-257</title>
+    </titleInfo>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-23</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>3 digital object pages</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-257</classification>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ257</identifier>
+    <identifier type="local">P0b002ee1ab8e8ca2</identifier>
+    <identifier type="ILS system id">001137034</identifier>
+    <identifier type="former package identifier">f:publ257_116</identifier>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2021-02-17</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ257</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ257</accessId>
+         <congress>116</congress>
+         <number>257</number>
+         <bill congress="116" context="side note" number="2258" priority="primary" type="S"></bill>
+         <bill congress="116" context="legislative history" number="2258" priority="primary" type="S"></bill>
+         <shortTitle>Criminal Antitrust Anti-Retaliation Act of 2019</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 2258:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD:&amp;lt;br/&amp;gt;                                                        Vol. 165 (2019):&amp;lt;br/&amp;gt;                                    Oct. 17, considered and passed &amp;lt;br/&amp;gt;                                        Senate.&amp;lt;br/&amp;gt;                                                        Vol. 166 (2020):&amp;lt;br/&amp;gt;                                    Dec. 8, considered and passed House.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="15">
+                                
+              <section detail="(a)" number="12"></section>
+                                
+              <section number="1"></section>
+                                
+              <section detail="note" number="1"></section>
+                                
+              <section number="3"></section>
+                            
+        </USCode>
+         <USCode title="49">
+                                
+              <section detail="(b)" number="42121"></section>
+                                
+              <section detail="(b)(1)" number="42121"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="1147"></pages>
+                                
+              <pages pages="1148"></pages>
+                                
+              <pages pages="1149"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <originInfo>
+         <publisher>U.S. Government Publishing Office</publisher>
+         <dateIssued encoding="w3cdtf">2020-12-23</dateIssued>
+         <issuance>monographic</issuance>
+    </originInfo>
+    <physicalDescription>
+         <note type="source content type">deposited</note>
+         <digitalOrigin>born digital</digitalOrigin>
+         <extent>3 p.</extent>
+    </physicalDescription>
+    <classification authority="sudocs">AE 2.110:</classification>
+    <classification authority="sudocs">AE 2.110/3:</classification>
+    <classification authority="sudocs">AE 2.110:116-257</classification>
+    <identifier type="local">P0b002ee1ab8e8ca2</identifier>
+    <identifier type="uri">https://www.govinfo.gov/app/details/PLAW-116publ257</identifier>
+    <identifier type="former package identifier">f:publ257_116</identifier>
+    <identifier type="preferred citation">Public Law 116-257</identifier>
+    <location>
+         <url displayLabel="Content Detail" access="object in context">https://www.govinfo.gov/app/details/PLAW-116publ257</url>
+         <url displayLabel="HTML rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ257/html/PLAW-116publ257.htm</url>
+         <url displayLabel="PDF rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ257/pdf/PLAW-116publ257.pdf</url>
+         <url displayLabel="USLM rendition" access="raw object">https://www.govinfo.gov/content/pkg/PLAW-116publ257/uslm/PLAW-116publ257.xml</url>
+    </location>
+    <accessCondition type="GPO scope determination">fdlp</accessCondition>
+    <recordInfo>
+         <recordContentSource authority="marcorg">DGPO</recordContentSource>
+         <recordCreationDate encoding="w3cdtf">2021-02-17</recordCreationDate>
+         <recordChangeDate encoding="w3cdtf">2026-01-02</recordChangeDate>
+         <recordIdentifier source="DGPO">PLAW-116publ257</recordIdentifier>
+         <recordOrigin>machine generated</recordOrigin>
+         <languageOfCataloging>
+              <languageTerm type="code" authority="iso639-2b">eng</languageTerm>
+        </languageOfCataloging>
+    </recordInfo>
+    <extension>
+         <docClass>PUBLIC</docClass>
+         <accessId>PLAW-116publ257</accessId>
+         <congress>116</congress>
+         <number>257</number>
+         <bill congress="116" context="side note" number="2258" priority="primary" type="S"></bill>
+         <bill congress="116" context="legislative history" number="2258" priority="primary" type="S"></bill>
+         <shortTitle>Criminal Antitrust Anti-Retaliation Act of 2019</shortTitle>
+         <isAppropriation>false</isAppropriation>
+         <legislativeHistory>LEGISLATIVE HISTORY--S. 2258:&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;CONGRESSIONAL RECORD:&amp;lt;br/&amp;gt;                                                        Vol. 165 (2019):&amp;lt;br/&amp;gt;                                    Oct. 17, considered and passed &amp;lt;br/&amp;gt;                                        Senate.&amp;lt;br/&amp;gt;                                                        Vol. 166 (2020):&amp;lt;br/&amp;gt;                                    Dec. 8, considered and passed House.&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;                                  </legislativeHistory>
+         <USCode title="15">
+                                
+              <section detail="(a)" number="12"></section>
+                                
+              <section number="1"></section>
+                                
+              <section detail="note" number="1"></section>
+                                
+              <section number="3"></section>
+                            
+        </USCode>
+         <USCode title="49">
+                                
+              <section detail="(b)" number="42121"></section>
+                                
+              <section detail="(b)(1)" number="42121"></section>
+                            
+        </USCode>
+         <statuteAtLarge volume="134">
+                                
+              <pages pages="1147"></pages>
+                                
+              <pages pages="1148"></pages>
+                                
+              <pages pages="1149"></pages>
+                            
+        </statuteAtLarge>
+    </extension>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 2258 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 2258</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>side note</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Senate Bill 2258 (116th Congress)</title>
+        </titleInfo>
+         <identifier type="Congressional Bill citation">S. 2258</identifier>
+         <extension>
+              <congress>116</congress>
+              <context>legislative history</context>
+        </extension>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 15 Section 12(a)</partNumber>
+              <partNumber>Title 15 Section 1</partNumber>
+              <partNumber>Title 15 Section 1note</partNumber>
+              <partNumber>Title 15 Section 3</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">15 U.S.C. 12(a)</identifier>
+         <identifier type="USC citation">15 U.S.C. 1</identifier>
+         <identifier type="USC citation">15 U.S.C. 1note</identifier>
+         <identifier type="USC citation">15 U.S.C. 3</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Code</title>
+              <partNumber>Title 49 Section 42121(b)</partNumber>
+              <partNumber>Title 49 Section 42121(b)(1)</partNumber>
+        </titleInfo>
+         <identifier type="USC citation">49 U.S.C. 42121(b)</identifier>
+         <identifier type="USC citation">49 U.S.C. 42121(b)(1)</identifier>
+    </relatedItem>
+    <relatedItem type="isReferencedBy">
+         <titleInfo>
+              <title>United States Statutes at Large</title>
+              <partNumber>Volume 134 Page 1147</partNumber>
+              <partNumber>Volume 134 Page 1148</partNumber>
+              <partNumber>Volume 134 Page 1149</partNumber>
+        </titleInfo>
+         <identifier type="Statute citation">134 Stat. 1147</identifier>
+         <identifier type="Statute citation">134 Stat. 1148</identifier>
+         <identifier type="Statute citation">134 Stat. 1149</identifier>
+    </relatedItem>
+</mods>
