@@ -631,7 +631,7 @@ r.append(b)}if(link)return [r];
     const fc=(e.forecasts||[]).slice(-1)[0],nr=e.nres||[0,0],FS=A.forecast_score||{};
     if(fc&&e.status!=="resolved"){const P=x=>Math.round(x*100),dd=Math.round((new Date(fc.deadline+"T00:00:00Z")-new Date(new Date().toISOString().slice(0,10)+"T00:00:00Z"))/864e5),g=$("div","c3"),bx=(v,l,c)=>{const x=$("div",c||"");x.append($("b",null,v),$("span",null,l));return x};
       const oc=fc.outcome||{},st=oc.resolved!=null&&oc.worsened!=null;
-      g.append(st?bx(t.c3o[oc.resolved?0:oc.worsened?2:1],t.c3s(fmt(oc.settled_on||fc.deadline)),"c3set"):bx(String(Math.abs(dd)),dd>=0?t.c3d(fmt(fc.deadline)):t.c3p(fmt(fc.deadline)),dd>=0&&dd<=DUE?"due":""),bx(P(fc.p_resolved)+"%",t.pres),bx(P(fc.p_worsened)+"%",t.pwor));
+      g.append(st?bx(t.c3o[oc.resolved&&oc.worsened?3:oc.resolved?0:oc.worsened?2:1],t.c3s(fmt(oc.settled_on||fc.deadline)),"c3set"):bx(String(Math.abs(dd)),dd>=0?t.c3d(fmt(fc.deadline)):t.c3p(fmt(fc.deadline)),dd>=0&&dd<=DUE?"due":""),bx(P(fc.p_resolved)+"%",t.pres),bx(P(fc.p_worsened)+"%",t.pwor));
       const n=$("p","su c1n",t.c1def+" "+t.c1n(fmt(fc.written_on),FS.settled||0,FS.next_deadline?fmt(FS.next_deadline):"")+" "),a=$("a",null,t.fck);a.href="odds.html";n.append(a);d.append(g,n)}
     {const xs=A.exposure[e.id]||[];if(xs.length){d.append($("h3","lbl",t.c2h));const c=$("div","tk tkl");xs.forEach(x=>{const a=$("a",null,x);a.href="./";a.setAttribute("aria-label",t.c2a(x));a.addEventListener("click",ev=>{ev.preventDefault();tkGo(x);location.hash="";window.scrollTo(0,0)});c.append(a)});d.append(c)}}
     // the alert, offered once and high enough to show without scrolling; only on cards a membership could follow (tied to a sector, or market-wide)
