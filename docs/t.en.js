@@ -68,7 +68,7 @@ mpn:"Card counts and next dates, not scores. Few is not safe.",mpne:"Map outline
 thh:"Risks that prices already show",thn:n=>"by a fixed rule"+(n?` · ${n} more in Risks`:""),
 subw:s=>`This week: “${s}”`,subp:"One short note a week. Free.",
 // Risks list (stage 2): one row shape, caveat tags, filter chips
-tgu:"unconfirmed",tgp:"press-reported",tgs:"below our criteria",
+tgu:"SEC probe unconfirmed",tgp:"link press-reported",lscond:"Conditions",lsmulti:"2+ regions",tgs:"below our criteria",
 lsum:(n,d,r)=>`${n} open. Record began ${d}; ${r?r+" resolved":"none resolved yet"}.`,
 lsun:(s,d)=>s?`Odds are AFMX's judgment; ${s} scored so far.`:"Odds are AFMX's judgment, not scored yet"+(d?`: first scoring ${d}.`:"."),
 lsl:"Show",lsd:"Soonest",lsm:"My sectors",lspick:"No sectors picked yet.",lsnone:"No open risk here.",lsall:n=>`Show all ${n}`};
