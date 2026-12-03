@@ -308,7 +308,7 @@ a.row.th{display:block;padding:10px 0}.row.th .ti{font-weight:600}.row.th .one{w
   </section>
   <section class="sec" data-v="record"><h2 data-t="chg"></h2><p data-t="chgp"></p><div id="alerts"></div></section>
   <section class="sec" data-v="method"><h2 id="verh"></h2><p class="sum" data-t="verl"></p><ol id="verify" class="verify"></ol></section>
-  <section class="sec" data-v="method"><details class="fold" id="mmem"><summary data-t="mpm"></summary><ul id="mmeml" class="mml"></ul></details></section>
+  <section class="sec" data-v="method"><details class="fold" id="mmem"><summary data-t="mpm"></summary><ul id="mmeml" class="mml"></ul></details><p class="mhint" data-t="mpne"></p></section>
   <section class="sec" data-v="method"><h2 data-t="crh"></h2><p data-t="crp"></p><ol id="cread" class="verify"></ol><p><a href="selection.html" data-t="selk"></a></p><p><a href="questions.html" data-t="qsk"></a></p></section>
   <section id="glossary" data-v="method"><h2 data-t="glh"></h2><div id="gl" class="gls"></div></section>
   <section id="history" data-v="method"><details><summary><h2 data-t="hist"></h2></summary><ul id="hist" class="wk"></ul></details></section>
@@ -397,7 +397,8 @@ function rMap(){const t=T[lang],M=D.aids.map,sec=document.getElementById("mapsec
 // the cards that reach its sector the way the Sectors tab counts them. The sector comes from the SEC's industry code and
 // French's industry ranges (scripts/ticker_sectors.py); nothing here is a score. A card title also works as a search.
 let tkSel="",TK=null;try{tkSel=localStorage.getItem("tk")||""}catch(e){}
-const TKTRY=["NVDA","JPM","XOM","SPY"],TKMAX=5,nrm=k=>k.toUpperCase().replace(/[^A-Z0-9]/g,"");
+// the home page stays within two phone screens whatever the week brings: at most this many dates and price rows, the rest counted in the heading
+const HOMEMAX={dates:3,prices:2},TKTRY=["NVDA","JPM","XOM","SPY"],TKMAX=5,nrm=k=>k.toUpperCase().replace(/[^A-Z0-9]/g,"");
 const loadTk=()=>TK?Promise.resolve(TK):get("tabs/tickers.json").then(x=>{x.k={};Object.keys(x.c).concat(Object.keys(x.x)).forEach(k=>x.k[nrm(k)]=k);return TK=x});
 function tkGo(q){tkSel=(q||"").trim().slice(0,60);try{localStorage.setItem("tk",tkSel)}catch(e){}rTk()}
 function hrow(e,tag){const t=T[lang],G=(D.aids.map||{g:{}}).g,ko=lang==="ko"&&D.ko&&D.ko[e.id],f=(e.forecasts||[]).slice(-1)[0],n=e.nres||[0,0];
@@ -581,9 +582,9 @@ function render(){
   const today=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));
   // the next 7 days (today and 6 more), each date with the card whose condition it bears on; if the week is empty, the nearest date
   const evm=id=>D.events.find(e=>e.id===id&&e.status!=="resolved"),shs=e=>((A.short||{})[e.id]||{})[lang]||((A.short||{})[e.id]||{}).en||title(e);
-  const alld=(A.dates||[]).map(x=>({...x,n:Math.round((new Date(x.date+"T00:00:00Z")-today)/day),e:evm(x.event)})).filter(x=>x.n>=0&&x.e).sort((x,y)=>x.n-y.n),wk=alld.filter(x=>x.n<7),dates=wk.length?wk.slice(0,4):alld.slice(0,1);
+  const alld=(A.dates||[]).map(x=>({...x,n:Math.round((new Date(x.date+"T00:00:00Z")-today)/day),e:evm(x.event)})).filter(x=>x.n>=0&&x.e).sort((x,y)=>x.n-y.n),wk=alld.filter(x=>x.n<7),dates=wk.length?wk.slice(0,HOMEMAX.dates):alld.slice(0,1);
   if(!wk.length&&dates.length)up.append($("div","none",t.upn));
-  dates.forEach(x=>{const a=$("a","cd");a.href="#ev-"+x.event;const w=$("div");w.append($("div","t",x[lang]||x.en),$("div","w",t.upc(shs(x.e))+" · "+(x.n?t.ind(x.n):t.today)));a.append($("b",null,fmtS(x.date)),w);up.append(a)});if(wk.length>4)up.append($("div","none",t.upm(wk.length-4)));
+  dates.forEach(x=>{const a=$("a","cd");a.href="#ev-"+x.event;const w=$("div");w.append($("div","t",x[lang]||x.en),$("div","w",t.upc(shs(x.e))+" · "+(x.n?t.ind(x.n):t.today)));a.append($("b",null,fmtS(x.date)),w);up.append(a)});{const h=document.querySelector("#upcoming").previousElementSibling;if(wk.length>HOMEMAX.dates)h.append(" · "+t.upm(wk.length-HOMEMAX.dates))}
   if(!dates.length)up.append($("div","none",t.nodate));
   // events
   const ev=document.getElementById("events"),mc=document.getElementById("minecards");ev.replaceChildren();mc.replaceChildren();
@@ -657,8 +658,8 @@ r.append(b);if(link)return [r];
   const top=(feat.length?feat:live).slice(0,3);
   // home: which open risks show in prices now (market/README.md decides, not AFMX's opinion); the rest is background
   const MK=(A.market||{}).cards||{},shown=live.filter(e=>(MK[e.id]||{}).verdict==="shows"),thb=document.getElementById("theme"),TH=A.theme||{},SH=A.short||{},shn=e=>(SH[e.id]||{})[lang]||(SH[e.id]||{}).en||title(e);thb.replaceChildren();
-  {document.getElementById("thh").hidden=!shown.length;shown.forEach(e=>{const a=$("a","thr"),x=MK[e.id].top;a.href="#ev-"+e.id;a.append($("b",null,shn(e)));if(x)a.append($("span",null,(x[lang]||x.en)+": "+(x.steps!=null?t.stepn(x.steps):(t.mku[x.unit]?t.mku[x.unit](x.value):String(x.value)))+(x.rule==="high_in_5y"?", "+t.mkr2(x.percentile_5y):x.rule==="above_zero"?", "+t.mkz:"")+(x.as_of?" ("+fmtS(x.as_of)+")":"")));thb.append(a)});
-    document.getElementById("thn").textContent=shown.length?t.thn():""}
+  {document.getElementById("thh").hidden=!shown.length;shown.slice(0,HOMEMAX.prices).forEach(e=>{const a=$("a","thr"),x=MK[e.id].top;a.href="#ev-"+e.id;a.append($("b",null,shn(e)));if(x)a.append($("span",null,(x[lang]||x.en)+": "+(x.steps!=null?t.stepn(x.steps):(t.mku[x.unit]?t.mku[x.unit](x.value):String(x.value)))+(x.rule==="high_in_5y"?", "+t.mkr2(x.percentile_5y):x.rule==="above_zero"?", "+t.mkz:"")+(x.as_of?" ("+fmtS(x.as_of)+")":"")));thb.append(a)});
+    document.getElementById("thn").textContent=shown.length?t.thn(Math.max(0,shown.length-HOMEMAX.prices)):""}
   sorted.forEach(e=>ev.append(...mk(e,1,false)));mineHits.forEach(e=>mc.append(...mk(e,0,true)));
   if(window._io)window._io.disconnect();if("IntersectionObserver" in window){window._io=new IntersectionObserver(es=>es.forEach(x=>{const dd=x.target.nextElementSibling;if(dd)dd.classList.toggle("past",!x.isIntersecting&&x.boundingClientRect.bottom<60)}),{rootMargin:"-45px 0px 0px 0px"});ev.querySelectorAll("button.row").forEach(x=>window._io.observe(x))}
   document.getElementById("alllink").textContent=t.all(live.length);

@@ -60,10 +60,10 @@ tkmore:(n,s)=>`${n} more: see ${s} in Sectors`,tkcta:"Email me when any of these
 tkpick:q=>`Several companies match “${q}”`,tkcards:(q,n)=>`${n===1?"1 open risk matches":n+" open risks match"} “${q}”`,
 tkno:q=>`“${q}” is not in our table yet`,tknop:n=>`The table has the first ${n} companies on the SEC's list, their share classes and the tickers named on cards. Try a risk word such as oil or tariff, or see every open risk.`,
 pres:"Resolves",pwor:"Worsens",met:(m,n)=>`${m} of ${n} met`,by:d=>"by "+d,left:n=>n===0?"due today":n===1?"1 day left":n+" days left",
-up:"Coming up, next 7 days",upm:n=>`and ${n} more this week`,upn:"Nothing dated in the next 7 days. The nearest:",upc:s=>"bears on: "+s,ind:n=>n===1?"in 1 day":"in "+n+" days",
+up:"Coming up, next 7 days",upm:n=>`${n} more this week`,upn:"Nothing dated in the next 7 days. The nearest:",upc:s=>"bears on: "+s,ind:n=>n===1?"in 1 day":"in "+n+" days",
 mph:"Open risks by region",mpsum:(n,d)=>`${n} open. Record began ${d}.`,all:n=>"See all ›",tkall:n=>`See all ${n} open risks`,
 mpt:"Tap a region for its risks.",mpall:"Global",mpallh:"Risks that reach more than one region",mpbs:n=>`Global: ${n} open ${n===1?"risk reaches":"risks reach"} more than one region`,
 mpmore:n=>`See all ${n} in Risks`,
-mpn:"Counts are open cards, not a score. Few does not mean safe. Date: next event. Map: Natural Earth.",
-thh:"Risks that prices already show",thn:()=>"by a fixed rule",
+mpn:"Card counts and next dates, not scores. Few is not safe.",mpne:"Map outline on the home page: Natural Earth (public domain).",
+thh:"Risks that prices already show",thn:n=>"by a fixed rule"+(n?` · ${n} more in Risks`:""),
 subw:s=>`This week: “${s}”`,subp:"One short note a week. Free."};
