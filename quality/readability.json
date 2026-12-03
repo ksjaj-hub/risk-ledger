@@ -1,5 +1,5 @@
 {
- "measured_at_utc": "2026-12-03T10:45Z",
+ "measured_at_utc": "2026-12-03T10:55Z",
  "label": "",
  "viewport": "390x844",
  "tabs": {
@@ -41,7 +41,7 @@
     "landmarks": 4,
     "skip_link": true,
     "title": "리스크 · AFMX",
-    "first_card_open_screens": 1.1
+    "first_card_open_screens": 1.2
    },
    "sectors": {
     "screens": 2.5,
