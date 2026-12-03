@@ -1,6 +1,6 @@
 {
- "checked_at_utc": "2026-12-02T08:35Z",
- "passed": 24,
+ "checked_at_utc": "2026-12-03T05:52Z",
+ "passed": 23,
  "total": 24,
  "checks": [
   {
@@ -125,8 +125,8 @@
   {
    "area": "screen",
    "id": "home_entrance",
-   "pass": true,
-   "now": "0 problems",
+   "pass": false,
+   "now": "1 problems: home is 2.14 screens",
    "bar": "0 (ticker box on the first phone screen, home within 2 screens, one email field, every named ticker gives its cards)"
   },
   {
@@ -168,7 +168,7 @@
    "area": "screen",
    "id": "page_weight",
    "pass": true,
-   "now": "first screen 186 KB in English, 201 KB in Korean; with every card and tab opened 485 KB and 523 KB",
+   "now": "first screen 187 KB in English, 202 KB in Korean; with every card and tab opened 486 KB and 524 KB",
    "bar": "300 KB or less on the first screen, in both languages"
   }
  ],

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "market": "US",
+  "issued_at_utc": "2026-12-02T11:53:52Z",
+  "type": "change",
+  "rule_version": "v4",
+  "state": "Watch",
+  "score": 48,
+  "changes": [
+    {
+      "what": "financial_stress",
+      "from": "Moderate",
+      "to": "Low"
+    }
+  ],
+  "record": "records/us/2026/2026-12-02.json",
+  "note": "Risk state only. Not a forecast and not investment advice."
+}

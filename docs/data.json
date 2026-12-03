@@ -35,21 +35,13 @@
 "latest": {
 "schema": 1,
 "market": "US",
-"recorded_at_utc": "2026-12-01T11:13:42Z",
+"recorded_at_utc": "2026-12-02T17:52:20Z",
 "rule_version": "v4",
 "rule_sha256": "02cd8acb9402434157b0307f477b6da9b15f50fdf094f9ed200cb2233f0e4581",
 "state": "Watch",
-"score": 51,
-"indicated_state": "Watch",
+"score": 44,
+"indicated_state": "Calm",
 "recent_indicated_states": [
-{
-"date": "2026-11-20",
-"indicated": "Watch"
-},
-{
-"date": "2026-11-23",
-"indicated": "Watch"
-},
 {
 "date": "2026-11-24",
 "indicated": "Watch"
@@ -61,27 +53,35 @@
 {
 "date": "2026-11-26",
 "indicated": "Watch"
+},
+{
+"date": "2026-11-27",
+"indicated": "Calm"
+},
+{
+"date": "2026-11-30",
+"indicated": "Calm"
 }
 ],
 "components": {
 "financial_stress": {
-"observation_date": "2026-11-26",
-"level": 1,
-"label": "Moderate",
-"value": 51,
-"index_value": -1.126,
+"observation_date": "2026-11-30",
+"level": 0,
+"label": "Low",
+"value": 44,
+"index_value": -1.659,
 "ranked_against": {
 "from": "2000-01-03",
-"observations": 6811
+"observations": 6813
 }
 }
 },
 "previous_record": {
-"path": "records/us/2026/2026-12-01.json",
-"sha256": "9191ae9e65c5c88e22a5fde64dcddf57e289b21551ac7d80847fb9506f24215b"
+"path": "records/us/2026/2026-12-02.json",
+"sha256": "3e17919da7e830dbbbef1e76e3ef9431f77c5ab396dda9f6a4232f17e4b180a0"
 },
 "note": "Risk state only. Not a forecast and not investment advice.",
-"_path": "records/us/2026/2026-12-01T1113Z.json"
+"_path": "records/us/2026/2026-12-02T1752Z.json"
 },
 "history": [
 {
@@ -118,6 +118,18 @@
 "date": "2026-12-01",
 "state": "Watch",
 "score": 51,
+"rule": "v4"
+},
+{
+"date": "2026-12-02",
+"state": "Watch",
+"score": 48,
+"rule": "v4"
+},
+{
+"date": "2026-12-02",
+"state": "Watch",
+"score": 44,
 "rule": "v4"
 }
 ],
@@ -191,6 +203,25 @@
 "record": "records/us/2026/2026-12-01T1113Z.json",
 "note": "Risk state only. Not a forecast and not investment advice.",
 "_path": "alerts/us/2026/2026-12-01T1113Z.json"
+},
+{
+"schema": 1,
+"market": "US",
+"issued_at_utc": "2026-12-02T11:53:52Z",
+"type": "change",
+"rule_version": "v4",
+"state": "Watch",
+"score": 48,
+"changes": [
+{
+"what": "financial_stress",
+"from": "Moderate",
+"to": "Low"
+}
+],
+"record": "records/us/2026/2026-12-02.json",
+"note": "Risk state only. Not a forecast and not investment advice.",
+"_path": "alerts/us/2026/2026-12-02.json"
 }
 ],
 "events": [
@@ -295,7 +326,7 @@
 "One monthly rise in house prices: the Board expects falling prices and turnover to weigh on dwelling investment"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-01",
+"checked": "2026-12-03",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -399,7 +430,7 @@
 "Announcements of stimulus without subsequent improvement in the monthly data"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-01",
+"checked": "2026-12-03",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -435,7 +466,7 @@
 "A single lower inflation reading"
 ],
 "last_date": "2026-11-27",
-"checked": "2026-12-01",
+"checked": "2026-12-02",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -508,7 +539,7 @@
 "The yield gap to Germany narrowing for a few days"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-01",
+"checked": "2026-12-03",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -651,7 +682,7 @@
 "Strong export or growth figures: they do not lower borrowing costs"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-01",
+"checked": "2026-12-03",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -689,7 +720,7 @@
 "The CEO's return: the reported accounting inquiry is unchanged by it (press described the return as a temporary reprieve)"
 ],
 "last_date": "2026-11-27",
-"checked": "2026-12-01",
+"checked": "2026-12-02",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -798,7 +829,7 @@
 "A fall in oil prices that has not yet shown in the CPI"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-01",
+"checked": "2026-12-03",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -837,7 +868,7 @@
 "Reports that licenses 'will be granted' without confirmed resumed shipments"
 ],
 "last_date": "2026-11-27",
-"checked": "2026-12-01",
+"checked": "2026-12-03",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -871,7 +902,7 @@
 "A short stopgap of under 30 days (the deadline moves, the risk stays open; record the new date in history)"
 ],
 "last_date": "2026-11-27",
-"checked": "2026-12-01",
+"checked": "2026-12-02",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -957,7 +988,7 @@
 "Single-day falls in oil prices"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-01",
+"checked": "2026-12-03",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1001,7 +1032,7 @@
 "A one-quarter dip in non-accrual loans at one lender"
 ],
 "last_date": "2026-11-28",
-"checked": "2026-12-01",
+"checked": "2026-12-02",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1038,7 +1069,7 @@
 "Treasury starting extraordinary measures (this postpones the X-date, it does not remove it)"
 ],
 "last_date": "2026-11-27",
-"checked": "2026-12-01",
+"checked": "2026-12-03",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1613,7 +1644,7 @@
 },
 "shadow_breadth": {
 "sector_funds": {
-"as_of": "2026-11-30",
+"as_of": "2026-12-01",
 "below": 4,
 "members": 11,
 "level": 1
@@ -2205,11 +2236,25 @@
 "theme": 7
 },
 "market": {
-"as_of": "2026-12-02",
-"at": "07:03",
+"as_of": "2026-12-03",
+"at": "01:59",
 "cards": {
 "2026-us-iran-war-oil": {
-"verdict": "does_not_show"
+"verdict": "shows",
+"top": {
+"en": "Brent crude, spot",
+"ko": "브렌트유 현물",
+"unit": "usd",
+"value": 98.28,
+"as_of": "2026-12-01",
+"percentile_5y": 82,
+"shows": true,
+"rule": "high_in_5y"
+},
+"k": [
+1,
+2
+]
 },
 "2026-fed-rate-hikes": {
 "verdict": "shows",
@@ -2217,9 +2262,9 @@
 "en": "2-year Treasury yield minus the top of the Fed's target range",
 "ko": "2년 국채 금리에서 연준 목표 범위 상단을 뺀 값",
 "unit": "pt",
-"value": 0.84,
-"as_of": "2026-12-01",
-"percentile_5y": 85,
+"value": 0.86,
+"as_of": "2026-12-02",
+"percentile_5y": 86,
 "shows": true,
 "rule": "above_zero"
 },
@@ -2696,7 +2741,7 @@
 "cards/2026-china-domestic-demand-property.ko.json": "f3af84",
 "cards/2026-eurozone-inflation-ecb.json": "07a5cc",
 "cards/2026-eurozone-inflation-ecb.ko.json": "4b06c9",
-"cards/2026-fed-rate-hikes.json": "ccc4a1",
+"cards/2026-fed-rate-hikes.json": "89aaa6",
 "cards/2026-fed-rate-hikes.ko.json": "0f0d3d",
 "cards/2026-france-budget-deficit.json": "feba53",
 "cards/2026-france-budget-deficit.ko.json": "59f7a4",
@@ -2722,11 +2767,11 @@
 "cards/2026-us-appropriations-lapse.ko.json": "2f4401",
 "cards/2026-us-excess-capacity-tariffs.json": "c9f12a",
 "cards/2026-us-excess-capacity-tariffs.ko.json": "ff1b60",
-"cards/2026-us-iran-war-oil.json": "621bc6",
+"cards/2026-us-iran-war-oil.json": "033406",
 "cards/2026-us-iran-war-oil.ko.json": "7cc8e7",
 "cards/2026-us-private-credit-defaults.json": "a15516",
 "cards/2026-us-private-credit-defaults.ko.json": "676711",
-"cards/2027-us-debt-limit.json": "fcc732",
+"cards/2027-us-debt-limit.json": "d79089",
 "cards/2027-us-debt-limit.ko.json": "39505e",
 "ko.json": "990a56",
 "tabs/map.en.json": "0cd56b",
