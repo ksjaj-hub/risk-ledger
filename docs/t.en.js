@@ -73,7 +73,7 @@ lsum:(n,d,r)=>`${n} open. Record began ${d}; ${r?r+" resolved":"none resolved ye
 lsun:(s,d)=>s?`Odds are AFMX's judgment; ${s} scored so far.`:"Odds are AFMX's judgment, not scored yet"+(d?`: first scoring ${d}.`:"."),
 lsl:"Show",lsd:"Soonest",lsm:"My sectors",lspick:"No sectors picked yet.",lsnone:"No open risk here.",lsall:n=>`Show all ${n}`,
 // Opened card (stage 3): number boxes, what it touches, six folds
-c3d:d=>"days to "+d,c3p:d=>"days past "+d+", not yet settled",c1def:"Resolves: every resolution condition is met by the deadline. Worsens: a worsening condition is reached by then.",
+c3d:d=>"days to "+d,c3o:["Resolved","Neither","Worsened"],c3s:d=>"settled "+d,c3p:d=>"days past "+d+", not yet settled",c1def:"Resolves: every resolution condition is met by the deadline. Worsens: a worsening condition is reached by then.",
 c1n:(w,s,n)=>`AFMX's judgment, fixed on ${w}, scored in public. `+(s?`Scored so far: ${s}.`:n?`Not scored yet: first scoring ${n}.`:"Not scored yet."),
 c2h:"Touches (AFMX's link, not a recommendation)",c2a:x=>`See every open risk that touches ${x}`,
 f3:"Similar past events",f4:"Sectors it reaches",f5:"What was checked: numbers, prices, facts, sources",f6:n=>`Change log · ${n}`,
