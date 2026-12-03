@@ -1,7 +1,7 @@
 {
- "checked_at_utc": "2026-12-03T08:03Z",
- "passed": 25,
- "total": 25,
+ "checked_at_utc": "2026-12-03T10:46Z",
+ "passed": 26,
+ "total": 26,
  "checks": [
   {
    "area": "content",
@@ -131,6 +131,13 @@
   },
   {
    "area": "screen",
+   "id": "open_card",
+   "pass": true,
+   "now": "0 problems",
+   "bar": "0 (every opened card within 2.5 phone screens with folds closed; numbers and alert link on its first screen; six folds at most)"
+  },
+  {
+   "area": "screen",
    "id": "home_entrance",
    "pass": true,
    "now": "0 problems",
@@ -175,7 +182,7 @@
    "area": "screen",
    "id": "page_weight",
    "pass": true,
-   "now": "first screen 193 KB in English, 208 KB in Korean; with every card and tab opened 492 KB and 530 KB",
+   "now": "first screen 196 KB in English, 211 KB in Korean; with every card and tab opened 495 KB and 533 KB",
    "bar": "300 KB or less on the first screen, in both languages"
   }
  ],

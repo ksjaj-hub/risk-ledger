@@ -64,7 +64,7 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
 // screen
 (async()=>{
   const srv=spawn("python3",["-m","http.server","8791"],{cwd:path.join(ROOT,"docs"),stdio:"ignore"});await new Promise(r=>setTimeout(r,900));
-  const b=await chromium.launch();let errs=0,scroll=0,missing=[],broken=[],lowc=[],kbd=[],home=["home entrance not checked"],list=[];
+  const b=await chromium.launch();let errs=0,scroll=0,missing=[],broken=[],lowc=[],kbd=[],home=["home entrance not checked"],list=[],card=[];
   try{
     for(const [w,loc] of [[390,"ko-KR"],[390,"en-US"],[1200,"en-US"]]){
       const c=await b.newContext({viewport:{width:w,height:900},locale:loc});const p=await c.newPage();p.on("pageerror",()=>errs++);
@@ -106,6 +106,20 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
             const sm=[...document.querySelectorAll("main a,main button,main summary")].filter(vis).filter(e=>!(e.tagName==="A"&&getComputedStyle(e).display==="inline")&&e.getBoundingClientRect().height<44);if(sm.length)bad.push(sm.length+" tap targets under 44px: "+sm[0].textContent.slice(0,20));
             const mb=document.querySelector("#events .morebtn");if(D.events.length>8){if(!mb)bad.push("no show-all button");else{mb.click();if(rows().length!==D.events.length)bad.push("show all lists "+rows().length+" of "+D.events.length)}}
             if(document.getElementById("lsc").getBoundingClientRect().height>60)bad.push("chips wrap to a second row");document.querySelectorAll("#lsc button")[1].click();if(rows().some(x=>!ev(x).markets.includes("US")))bad.push("US chip lists a card outside the US");return bad})).map(x=>loc+" "+x));
+          // the opened card (stage 3 of the design): every card, folds closed, within 2.5 phone screens; the three numbers and, where a card
+          // has one, the alert link within one screen of the row; no more than six folds; ticker chips lead to that ticker on the home page
+          await h.goto("http://localhost:8791/#risks");await h.reload();await h.waitForTimeout(600);
+          await h.evaluate(()=>{document.querySelector("#events .morebtn")?.click();document.querySelector("#lsc button").click();document.querySelector("#events .morebtn")?.click();document.querySelectorAll("#events>button.hr").forEach(r=>r.click())});
+          await h.waitForLoadState("networkidle").catch(()=>{});await h.waitForTimeout(500);
+          card.push(...(await h.evaluate(()=>{const bad=[],vis=e=>e.getBoundingClientRect().height>0;
+            document.querySelectorAll("#events>.det").forEach(d=>{const id=d.id.slice(3),e=D.events.find(x=>x.id===id),r=d.previousElementSibling,top=r.getBoundingClientRect().top,sc=d.getBoundingClientRect().height/812;
+              if(!d.querySelector(":scope>.closebtn")){bad.push("did not open: "+id);return}if(sc>2.5)bad.push(id+" is "+sc.toFixed(2)+" screens");
+              const g=d.querySelector(":scope>.c3"),c=d.querySelector(":scope>.cta2"),f=d.querySelectorAll(":scope>details").length;
+              if(e.status!=="resolved"&&(e.forecasts||[]).length&&(!g||g.querySelectorAll("b").length!==3||g.getBoundingClientRect().bottom-top>812))bad.push(id+" lacks the three numbers on its first screen");
+              if(c&&c.getBoundingClientRect().bottom-top>812)bad.push(id+" alert link is below the first screen");if(f>6||f<4)bad.push(id+" has "+f+" folds");
+              if(d.querySelectorAll(":scope>details[open]").length)bad.push(id+" opens with a fold open");
+              const sm=[...d.querySelectorAll("a,button,summary")].filter(vis).filter(x=>!(x.tagName==="A"&&getComputedStyle(x).display==="inline")&&x.getBoundingClientRect().height<44);if(sm.length)bad.push(id+": "+sm.length+" tap targets under 44px: "+sm[0].textContent.slice(0,20))});
+            const a=document.querySelector("#events .tkl a");if(!a)bad.push("no ticker chip on any card");else{const k=a.textContent;a.click();if(document.getElementById("tkq").value!==k)bad.push("ticker chip did not carry "+k+" to the home box");tkGo("")}return bad})).map(x=>loc+" "+x));
           await h.clock.setFixedTime(new Date(Date.now()+8*864e5));await h.goto("http://localhost:8791/");await h.reload();await h.waitForTimeout(700);
           list.push(...(await h.evaluate(()=>{const bad=[],vis=e=>e.getBoundingClientRect().height>0&&!e.closest(".hp"),sc=document.documentElement.scrollHeight/812,st=document.getElementById("stale");if(st.hidden)bad.push("no update notice 8 days on");if(sc>2)bad.push("home with update notices is "+sc.toFixed(2)+" screens");
             if(document.querySelector(".stale+.mbtn"))bad.push("update notice is cut short");
@@ -136,6 +150,7 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
   }finally{await b.close();srv.kill()}
   add("screen","no_script_errors",errs===0,`${errs} errors`,"0");
   add("screen","risk_list",list.length===0,`${list.length} problems${list.length?": "+list.slice(0,3).join("; "):""}`,"0 (Risks list within 4 phone screens, 8 rows first, deadline order, both odds named on every row; home within 2 screens on a notice day)");
+  add("screen","open_card",card.length===0,`${card.length} problems${card.length?": "+card.slice(0,3).join("; "):""}`,"0 (every opened card within 2.5 phone screens with folds closed; numbers and alert link on its first screen; six folds at most)");
   add("screen","home_entrance",home.length===0,`${home.length} problems${home.length?": "+home.slice(0,3).join("; "):""}`,"0 (ticker box on the first phone screen, home within 2 screens, one email field, every named ticker gives its cards)");
   add("screen","no_sideways_scroll",scroll===0,`${scroll} pages scroll sideways`,"0");
   add("screen","internal_links",broken.length===0,`${broken.length} broken${broken.length?": "+[...new Set(broken)].slice(0,3).join(", "):""}`,"0 (links inside the site; outside links are not checked)");
