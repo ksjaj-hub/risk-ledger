@@ -1,16 +1,16 @@
 {
- "measured_at_utc": "2026-12-03T05:54Z",
+ "measured_at_utc": "2026-12-03T08:04Z",
  "label": "",
  "viewport": "390x844",
  "tabs": {
   "ko": {
    "home": {
     "screens": 1.8,
-    "chars": 554,
+    "chars": 553,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
-    "targets": 36,
+    "targets": 37,
     "small_targets": 0,
     "small_target_list": [],
     "jargon": [
@@ -24,12 +24,12 @@
     "title": "AFMX: 내 종목에 걸린 리스크 보기"
    },
    "risks": {
-    "screens": 5.6,
-    "chars": 4109,
+    "screens": 2.1,
+    "chars": 1181,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
-    "targets": 40,
+    "targets": 25,
     "small_targets": 0,
     "small_target_list": [],
     "jargon": [
@@ -41,7 +41,7 @@
     "landmarks": 4,
     "skip_link": true,
     "title": "리스크 · AFMX",
-    "first_card_open_screens": 4.5
+    "first_card_open_screens": 3
    },
    "sectors": {
     "screens": 2.5,
@@ -87,12 +87,12 @@
     "title": "과거 · AFMX"
    },
    "record": {
-    "screens": 2.4,
-    "chars": 2195,
+    "screens": 2.5,
+    "chars": 2879,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
-    "targets": 23,
+    "targets": 27,
     "small_targets": 0,
     "small_target_list": [],
     "jargon": [
@@ -147,11 +147,11 @@
   "en": {
    "home": {
     "screens": 1.9,
-    "chars": 922,
+    "chars": 921,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
-    "targets": 36,
+    "targets": 37,
     "small_targets": 0,
     "small_target_list": [],
     "jargon": [],
@@ -163,12 +163,12 @@
     "title": "AFMX: See which open risks touch your stocks"
    },
    "risks": {
-    "screens": 6.9,
-    "chars": 7872,
+    "screens": 2.2,
+    "chars": 2172,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
-    "targets": 40,
+    "targets": 25,
     "small_targets": 0,
     "small_target_list": [],
     "jargon": [
@@ -224,12 +224,12 @@
     "title": "Past · AFMX"
    },
    "record": {
-    "screens": 2.7,
-    "chars": 4029,
+    "screens": 2.8,
+    "chars": 5295,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
-    "targets": 24,
+    "targets": 28,
     "small_targets": 0,
     "small_target_list": [],
     "jargon": [

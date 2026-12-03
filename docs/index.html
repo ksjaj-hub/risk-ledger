@@ -253,7 +253,7 @@ a.row.th{display:block;padding:10px 0}.row.th .ti{font-weight:600}.row.th .one{w
 .hr{display:block;text-decoration:none;padding:11px 0;border-bottom:1px solid var(--line);color:var(--fg)}.hr:hover{text-decoration:none}.hr:hover .ht{text-decoration:underline}
 .hm{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);margin-bottom:3px}.hm span:last-child{white-space:nowrap}.hm .due{color:var(--watch);font-weight:700}
 .ht{font-weight:600;line-height:1.3}.hn{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;margin-top:5px;color:var(--muted)}.hn b{color:var(--fg);font-size:15px}
-#thh small{font-size:13px;font-weight:400;color:var(--muted);white-space:nowrap}.mreg button{min-height:48px}.mreg button i{font-style:normal;display:flex;gap:6px;align-items:baseline}section[data-v=home] .cd{padding:4px 0}section.sub[data-v~=home]{padding:12px 0}.foot{margin-top:10px}.tkv{margin-top:10px}.tkv summary{min-height:44px;display:flex;align-items:center;font-weight:600}.thr{display:block;padding:6px 0;border-top:1px solid var(--line);color:var(--fg);text-decoration:none;min-height:44px;box-sizing:border-box}.thr b{font-weight:600}.thr span{display:block;color:var(--muted);font-size:13.5px}.thr:hover b{text-decoration:underline}
+#thh small{font-size:13px;font-weight:400;color:var(--muted);white-space:nowrap}.mreg button{min-height:48px}.mreg button i{font-style:normal;display:flex;gap:6px;align-items:baseline}section[data-v=home] .cd{padding:4px 0}section.sub[data-v~=home]{padding:12px 0}.foot{margin-top:10px}.tkv{margin-top:10px}.lsc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}.lsc button{width:auto;border:1px solid var(--line2);background:transparent;color:var(--fg);font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:0 8px;cursor:pointer}.lsc button small{font-size:13px;font-weight:400;color:var(--muted);margin-left:4px}.lsc button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}.lsc button[aria-pressed=true] small{color:inherit}button.hr{width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);font:inherit;cursor:pointer;scroll-margin-top:52px}.hr[hidden]{display:none}.hc{font-size:13.5px;line-height:1.45;color:var(--muted);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.hm i{font-style:normal;border:1px solid var(--line2);padding:0 5px;margin-left:6px;font-size:13px;white-space:nowrap}.hm>span:first-child{line-height:1.6;min-width:0;flex:1}.hr .hitline{color:var(--fg)}#lsum{margin:0}.upx{width:auto;background:none;border:0;color:var(--link);font:inherit;letter-spacing:inherit;text-transform:inherit;min-height:44px;margin:-13px 0;padding:0 0 0 2px;cursor:pointer}#stale span{display:block}.tkv summary{min-height:44px;display:flex;align-items:center;font-weight:600}.thr{display:block;padding:6px 0;border-top:1px solid var(--line);color:var(--fg);text-decoration:none;min-height:44px;box-sizing:border-box}.thr b{font-weight:600}.thr span{display:block;color:var(--muted);font-size:13.5px}.thr:hover b{text-decoration:underline}
 .tkcta{display:flex;align-items:center;justify-content:center;min-height:48px;margin:12px 0 0;border:1px solid var(--fg);color:var(--fg);font-weight:700;text-align:center;padding:4px 12px}
 .cd b{font-size:15px;line-height:1.3;font-stretch:100%;min-width:52px;align-self:start;padding-top:1px}.cd{align-items:start;padding:6px 0;margin-top:0}
 .mreg button small{font-size:13px;color:var(--muted);font-weight:400}.mreg button[aria-pressed=true] small{color:inherit}.sub p .more{margin-left:6px}.subt{flex:1;min-width:220px}#subr{display:block;padding:8px 0 4px;min-height:44px;box-sizing:border-box;font-weight:600;color:var(--fg)}section[data-v=home].sec{padding:14px 0 2px}section[data-v=home] .top1{padding-top:12px}.hero{padding-bottom:0}.mps{display:flex;justify-content:space-between;align-items:center;gap:12px}.sec .mps p{margin:0}.mps a{white-space:nowrap}#mlist:empty{display:none}.lang button{min-width:44px}.sub{margin-top:8px}
@@ -286,9 +286,8 @@ a.row.th{display:block;padding:10px 0}.row.th .ti{font-weight:600}.row.th .one{w
     <p class="mhint" data-t="mpn"></p>
   </section>
   <section class="sec" data-v="home"><h2 id="thh"><span data-t="thh"></span> <small id="thn"></small></h2><div id="theme"></div></section>
-  <section class="sec" data-v="risks"><h2 data-t="ev"></h2><p data-t="evp"></p>
-    <div class="tally" id="tally"></div>
-    <details class="fold" id="residual" hidden><summary id="rsm"></summary><p id="rsp"></p><div id="rsd" class="pt"></div></details>
+  <section class="sec" data-v="risks"><h2 data-t="ev"></h2><p id="lsum"></p>
+    <div class="lsc" id="lsc" role="group"></div>
     <div id="events"></div>
     <p class="su" id="trn" data-t="trn"></p>
   </section>
@@ -305,6 +304,7 @@ a.row.th{display:block;padding:10px 0}.row.th .ti{font-weight:600}.row.th .one{w
     <details class="fold" id="ranges" hidden><summary data-t="rgs"></summary><div id="rng"></div></details>
     <details class="fold" id="bands" hidden><summary data-t="bns"></summary><p data-t="bnp"></p><div id="bnd" role="list"></div></details>
     <details class="fold" id="breadth" hidden><summary id="brsum"></summary><p data-t="brp"></p><div id="brd"></div></details>
+    <details class="fold" id="residual" hidden><summary id="rsm"></summary><p id="rsp"></p><div id="rsd" class="pt"></div></details>
   </section>
   <section class="sec" data-v="record"><h2 data-t="chg"></h2><p data-t="chgp"></p><div id="alerts"></div></section>
   <section class="sec" data-v="method"><h2 id="verh"></h2><p class="sum" data-t="verl"></p><ol id="verify" class="verify"></ol></section>
@@ -344,10 +344,11 @@ const loadTab=()=>{const tb=tab,l=lang;return tabReady()?Promise.resolve():get("
 const TABS=["home","risks","sectors","past","record","method","weekly"],LEG={backdrop:"record",bands:"record",ranges:"record",stages:"record",breadth:"record",durations:"record",patterns:"past","cases-sec":"past",glossary:"method",history:"method",subf:"weekly"};
 const ISSUES=[{n:1,date:"2026-11-26",en:["weekly/1.html","The CEO came back. The inquiry did not go away."],ko:["weekly/1.ko.html","CEO는 돌아왔다. 조사는 사라지지 않았다."]},{n:2,date:"2026-11-30",en:["weekly/2.html","Inflation is at 3.8%. Five-year bonds price in 2.16%."],ko:["weekly/2.ko.html","물가는 3.8%. 5년 국채에 반영된 물가는 2.16%."]}];
 // one page, seven sections: the hash picks the section; old anchors (#backdrop, #ev-...) still land in the right place
+let lsSel="all",lsAll=false,upAll=false,warnN=0;const LSMAX=8,DUE=30;
 function route(user){
   if(!T[lang])return;
   let h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}let to=null;
-  if(TABS.includes(h))tab=h;else if(h.startsWith("ev-")){tab="risks";open.add(h.slice(3));to=h}else if(LEG[h]){tab=LEG[h];to=h==="durations"?"ranges":h}else tab="home";
+  if(TABS.includes(h))tab=h;else if(h.startsWith("ev-")){tab="risks";open.add(h.slice(3));lsSel="all";to=h}else if(LEG[h]){tab=LEG[h];to=h==="durations"?"ranges":h}else tab="home";
   document.querySelectorAll("[data-v]").forEach(s=>s.classList.toggle("off",!s.dataset.v.split(" ").includes(tab)));
   const bar=document.querySelector("#tabs .wrap");
   bar.querySelectorAll("a").forEach(a=>{if(a.dataset.tab===tab){a.setAttribute("aria-current","page");bar.scrollLeft=a.offsetLeft-(bar.clientWidth-a.offsetWidth)/2}else a.removeAttribute("aria-current")});
@@ -377,7 +378,7 @@ function rMap(){const t=T[lang],M=D.aids.map,sec=document.getElementById("mapsec
     W.querySelectorAll(".wb").forEach(b=>b.classList.toggle("on",b.dataset.k===k));
     const lv=at(k,live),gn=at(k,gone);L.replaceChildren($("h3",null,k==="ALL"?t.mpallh:t.mph3(t.mpc[k],lv.length)));if(t.mpex[k])L.append($("p","mhint",t.mpex[k]));
     left=MAPMAX;if(k==="ALL")group(t.mpg0(lv.length),lv);else{const one=lv.filter(x=>!multi(x)),sh=lv.filter(multi);if(one.length||!sh.length)group(t.mpg1(one.length),one);if(sh.length)group(t.mpg2(sh.length),sh)}
-    if(lv.length>MAPMAX){const a=$("a","morebtn",t.mpmore(lv.length));a.href="#risks";L.append(a)}
+    if(lv.length>MAPMAX){const a=$("a","morebtn",t.mpmore(lv.length));a.href="#risks";a.addEventListener("click",()=>{lsSel=k==="US"?"us":k==="ALL"?"multi":"all";lsAll=false});L.append(a)}
     left=gn.length;if(gn.length)group(t.mpg3(gn.length),gn);
     const nk=k==="ALL"?0:cov(k);if(!nk)return;const d=$("details","fold mcov"),s=$("summary",null,t.mpcov(nk)),box=$("div");d.append(s,box);L.append(d);const l=lang;
     d.addEventListener("toggle",()=>{if(!d.open||box.childNodes.length)return;box.append($("p","mhint",t.mpl));loadMap().then(x=>{if(mapSel!==k||lang!==l)return;box.replaceChildren();
@@ -398,15 +399,26 @@ function rMap(){const t=T[lang],M=D.aids.map,sec=document.getElementById("mapsec
 // French's industry ranges (scripts/ticker_sectors.py); nothing here is a score. A card title also works as a search.
 let tkSel="",TK=null;try{tkSel=localStorage.getItem("tk")||""}catch(e){}
 // the home page stays within two phone screens whatever the week brings: at most this many dates and price rows, the rest counted in the heading
-const HOMEMAX={dates:3,prices:2},TKTRY=["NVDA","JPM","XOM","SPY"],TKMAX=5,nrm=k=>k.toUpperCase().replace(/[^A-Z0-9]/g,"");
+const HOMEMAX={dates:3,prices:2},HOMEWARN={dates:1,prices:1},TKTRY=["NVDA","JPM","XOM","SPY"],TKMAX=5,nrm=k=>k.toUpperCase().replace(/[^A-Z0-9]/g,"");
 const loadTk=()=>TK?Promise.resolve(TK):get("tabs/tickers.json").then(x=>{x.k={};Object.keys(x.c).concat(Object.keys(x.x)).forEach(k=>x.k[nrm(k)]=k);return TK=x});
 function tkGo(q){tkSel=(q||"").trim().slice(0,60);try{localStorage.setItem("tk",tkSel)}catch(e){}rTk()}
-function hrow(e,tag){const t=T[lang],G=(D.aids.map||{g:{}}).g,ko=lang==="ko"&&D.ko&&D.ko[e.id],f=(e.forecasts||[]).slice(-1)[0],n=e.nres||[0,0];
-  const rg=[...new Set(e.markets.map(m=>MREG.includes(m)?m:(G[m]||"XX")))].sort((a,b)=>MREG.indexOf(a)-MREG.indexOf(b)),a=$("a","hr"),m=$("div","hm"),nu=$("div","hn");a.href="#ev-"+e.id;
-  m.append($("span",null,[rg.length>3?t.mpall:rg.map(r=>t.mph2[r]).join(", "),t.mpr[e.category==="sector"?"company":e.category],tag].filter(Boolean).join(" · ")));
-  if(f){const d=Math.round((new Date(f.deadline+"T00:00:00Z")-new Date(new Date().toISOString().slice(0,10)+"T00:00:00Z"))/864e5);m.append(d>=0&&d<=14?$("span","due",t.left(d)):$("span",null,t.by(fmt(f.deadline))));
+// One shape for a card wherever it is listed: region, kind and caveat tags with the deadline; the title; on the Risks list the
+// first resolution condition (labelled "still needed" only while none of the card's measures is met, since the page data does not say
+// which condition a met measure belongs to); then both odds by name and the conditions met. A caveat the card carries in brackets at the
+// end of its title is shown as a tag on the first line; the card's own title is unchanged and shows in full when opened.
+function hparts(e,tag,full){const t=T[lang],G=(D.aids.map||{g:{}}).g,ko=lang==="ko"&&D.ko&&D.ko[e.id],f=(e.forecasts||[]).slice(-1)[0],n=e.nres||[0,0],gone=e.status==="resolved";
+  const rg=[...new Set(e.markets.map(m=>MREG.includes(m)?m:(G[m]||"XX")))].sort((a,b)=>MREG.indexOf(a)-MREG.indexOf(b)),m=$("div","hm"),nu=$("div","hn"),out=[m];
+  let ti=ko?ko.title:e.title;const tags=[],pm=/\s*\(([^()]*)\)$/.exec(ti),tg=pm&&(/SEC probe.*not confirmed|SEC 조사.*미확인/.test(pm[1])?t.tgu:/link is press-reported|연결은 보도 기준/.test(pm[1])?t.tgp:null);if(tg){tags.push(tg);ti=ti.slice(0,pm.index)}
+  if(e.selection_mark)tags.push(t.tgs);if(e.status!=="open")tags.unshift(t.status[e.status]||e.status);
+  const m1=$("span",null,[rg.length>3?t.mpall:rg.map(r=>t.mph2[r]).join(", "),t.mpr[e.category==="sector"?"company":e.category],tag].filter(Boolean).join(" · "));tags.forEach(x=>m1.append($("i",null,x)));m.append(m1);
+  if(gone)m.append($("span",null,fmt(e.last_date)));
+  else if(f){const d=Math.round((new Date(f.deadline+"T00:00:00Z")-new Date(new Date().toISOString().slice(0,10)+"T00:00:00Z"))/864e5);m.append(d>=0&&d<=DUE?$("span","due",t.left(d)):$("span",null,t.by(fmt(f.deadline))));
     const p=(l,v)=>{const s=$("span",null,l+" ");s.append($("b",null,Math.round(v*100)+"%"));return s};nu.append(p(t.pres,f.p_resolved),p(t.pwor,f.p_worsened))}
-  nu.append($("span",null,t.met(n[0],n[1])));a.append(m,$("div","ht",ko?ko.title:e.title),nu);return a}
+  out.push($("div","ht",ti));
+  if(full&&!gone){const need=(ko?ko.resolved:e.resolution_conditions.resolved_when_all)||[];if(need.length)out.push($("div","hc",(n[0]?t.lscond:t.need)+": "+need[0]+(need.length>1?t.more(need.length-1):"")))}
+  if(!gone){nu.append($("span",null,t.met(n[0],n[1])));if(((((D.aids.market||{}).cards||{})[e.id])||{}).verdict==="shows")nu.append($("span",null,t.rowk.shows));out.push(nu)}
+  return out}
+function hrow(e,tag){const a=$("a","hr");a.href="#ev-"+e.id;a.append(...hparts(e,tag));return a}
 function rTk(){const t=T[lang],box=document.getElementById("tkr"),inp=document.getElementById("tkq"),ch=document.getElementById("tkc");
   inp.placeholder=t.tkph;inp.setAttribute("aria-label",t.tkl);ch.setAttribute("aria-label",t.tktry);if(document.activeElement!==inp)inp.value=tkSel;
   ch.replaceChildren();TKTRY.forEach(x=>{const b=$("button",null,x);b.type="button";b.addEventListener("click",()=>{inp.value=x;tkGo(x)});ch.append(b)});
@@ -468,7 +480,7 @@ function list(title,items,key){const f=document.createDocumentFragment();if(!ite
 const steps=(k,n=3)=>{const w=$("div","st"),dots=$("span","dots");dots.setAttribute("aria-hidden","true");for(let i=0;i<n;i++){const x=$("i");if(i<k)x.style.background=COLORS[k+(n<3)];dots.append(x)}w.append(dots,$("b","",T[lang].stepn(k,n)));return w};
 const nSteps=id=>((D&&D.rule.cuts||{})[id]||[0,0,0]).length;
 function clampAll(){const t=T[lang];document.querySelectorAll("main p,main div.su").forEach(e=>{
-  if(e.dataset.cl||!e.offsetParent||e.closest(".det,a,button,summary,details.case,.gls,form"))return;const cs=getComputedStyle(e),lh=parseFloat(cs.lineHeight)||21;
+  if(e.dataset.cl||!e.offsetParent||e.closest(".det,a,button,summary,details.case,.gls,form,.stale"))return;const cs=getComputedStyle(e),lh=parseFloat(cs.lineHeight)||21;
   if((e.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom))/lh<4.6)return;
   const b=$("button","mbtn"),set=o=>{e.classList.toggle("cl",!o);b.textContent=o?t.lessl:t.morel;b.setAttribute("aria-expanded",String(o));e.querySelectorAll("a").forEach(a=>o?a.removeAttribute("tabindex"):a.tabIndex=-1)};
   b.type="button";e.dataset.cl="1";e.after(b);set(false);b.addEventListener("click",()=>set(e.classList.contains("cl")))})}
@@ -537,7 +549,9 @@ function render(){
     {const s=document.getElementById("stale"),r=L.recorded_at_utc?new Date(L.recorded_at_utc):null,late=r&&!isNaN(r)&&tdays(nyDate(r),nyDate(Date.now()))>3;
      s.hidden=!late;s.textContent=late?t.stale(fmt(nyDate(r))):""}  // New York date, the same day the count starts from
     {const lt=document.getElementById("late"),lim=((D.aids||{}).check_days||{}).cards,od=lim==null?[]:D.events.filter(e=>e.status!=="resolved"&&ageD(e.checked||e.last_date)>lim).map(e=>e.checked||e.last_date).sort();
-     lt.hidden=!od.length;lt.textContent=od.length?t.late(od.length,fmt(od[0])):""}  // cards not checked within checks/cards.json max_days (UTC dates)
+     lt.hidden=!od.length;lt.textContent=od.length?t.late(od.length,fmt(od[0])):"";
+     // both notices share one box, and while either shows the home lists fewer dates and price rows so it stays within two screens
+     {const s=document.getElementById("stale");if(!s.hidden&&od.length){s.replaceChildren($("span",null,s.textContent),$("span",null,lt.textContent));lt.hidden=true}warnN=(!s.hidden||!lt.hidden)?1:0}}  // cards not checked within checks/cards.json max_days (UTC dates)
     const si=STATES.indexOf(L.state);
     {const n2=document.getElementById("now2"),b=$("span","big",stName(L.state)),s2=$("span","scale");b.style.color=SCOL[si];s2.setAttribute("aria-hidden","true");scaleBar(s2,L.score,si);n2.replaceChildren(b,s2,$("span","bn",V4?t.v4line(L.score)+" · "+t.v4src(fmt(C4.observation_date)):"AFMX "+L.score+t.of+inBand(t,L,si)))}
     {const dt=new Date(L.recorded_at_utc),p2=n=>String(n).padStart(2,"0");document.getElementById("asof").textContent=t.rec(fmt(dt.getFullYear()+"-"+p2(dt.getMonth()+1)+"-"+p2(dt.getDate())),p2(dt.getHours())+":"+p2(dt.getMinutes()),L.rule_version,D.history.length)+(L.indicated_state&&L.indicated_state!==L.state?" "+t.held(stName(L.indicated_state)):"")}
@@ -582,16 +596,17 @@ function render(){
   const today=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));
   // the next 7 days (today and 6 more), each date with the card whose condition it bears on; if the week is empty, the nearest date
   const evm=id=>D.events.find(e=>e.id===id&&e.status!=="resolved"),shs=e=>((A.short||{})[e.id]||{})[lang]||((A.short||{})[e.id]||{}).en||title(e);
-  const alld=(A.dates||[]).map(x=>({...x,n:Math.round((new Date(x.date+"T00:00:00Z")-today)/day),e:evm(x.event)})).filter(x=>x.n>=0&&x.e).sort((x,y)=>x.n-y.n),wk=alld.filter(x=>x.n<7),dates=wk.length?wk.slice(0,HOMEMAX.dates):alld.slice(0,1);
+  const alld=(A.dates||[]).map(x=>({...x,n:Math.round((new Date(x.date+"T00:00:00Z")-today)/day),e:evm(x.event)})).filter(x=>x.n>=0&&x.e).sort((x,y)=>x.n-y.n),wk=alld.filter(x=>x.n<7),dcap=upAll?99:warnN?HOMEWARN.dates:HOMEMAX.dates,dates=wk.length?wk.slice(0,dcap):alld.slice(0,1);
   if(!wk.length&&dates.length)up.append($("div","none",t.upn));
-  dates.forEach(x=>{const a=$("a","cd");a.href="#ev-"+x.event;const w=$("div");w.append($("div","t",x[lang]||x.en),$("div","w",t.upc(shs(x.e))+" · "+(x.n?t.ind(x.n):t.today)));a.append($("b",null,fmtS(x.date)),w);up.append(a)});{const h=document.querySelector("#upcoming").previousElementSibling;if(wk.length>HOMEMAX.dates)h.append(" · "+t.upm(wk.length-HOMEMAX.dates))}
+  dates.forEach(x=>{const a=$("a","cd");a.href="#ev-"+x.event;const w=$("div");w.append($("div","t",x[lang]||x.en),$("div","w",t.upc(shs(x.e))+" · "+(x.n?t.ind(x.n):t.today)));a.append($("b",null,fmtS(x.date)),w);up.append(a)});{const h=document.querySelector("#upcoming").previousElementSibling;if(wk.length>dcap){const b=$("button","upx",t.upm(wk.length-dcap));b.type="button";b.addEventListener("click",()=>{upAll=true;render();const x=document.querySelectorAll("#upcoming a")[dcap];if(x)x.focus({preventScroll:true})});h.append(" · ",b)}}
   if(!dates.length)up.append($("div","none",t.nodate));
   // events
   const ev=document.getElementById("events"),mc=document.getElementById("minecards");ev.replaceChildren();mc.replaceChildren();
   const order={worsened:0,open:1,easing:2,resolved:3};
   const mk=(e,rich,link)=>{
     const k=kOf(e), id="ev-"+e.id, hits=hitsOf(e);
-    const r=$(link?"a":"button",rich===1?"row cmp":"row");if(link)r.href="#"+id;else{r.type="button";r.setAttribute("aria-expanded",String(open.has(e.id)));r.setAttribute("aria-controls",id)}
+    const L1=rich===1&&!link,r=$(link?"a":"button",L1?"hr":"row");if(link)r.href="#"+id;else{r.type="button";r.setAttribute("aria-expanded",String(open.has(e.id)));r.setAttribute("aria-controls",id)}
+    if(L1){r.append(...hparts(e,null,1));if(hits.length)r.append($("div","hitline",t.touch+hits.map(x=>sn(x)+" ("+t.lv[lk(e,x).level]+")").join(", ")))}else{
     if(rich===3)r.className="row th";
     if(rich!==3)r.append($("div","d",fmt(e.last_date)));if(rich!==3||e.status!=="open")r.append($("span","tag "+e.status,t.status[e.status]||e.status));
     const b=$("div","body");b.append($("div",rich&&rich!==3?"ti big":"ti",title(e)));
@@ -605,7 +620,7 @@ function render(){
     if(rich&&e.selection_mark)b.append($("div","su",e.selection_mark[lang]));
     const wv=(A.waves||{})[e.id];if(rich===2&&wv&&e.status!=="resolved")b.append($("div","su",wv.kind==="oil"?t.woOne(wv,sg):t.wtOne(wv.eps[0],wv.eps[1])));
     {const fc1=(e.forecasts||[]).slice(-1)[0],nr=e.nres||[0,0],mv=(((A.market||{}).cards||{})[e.id]||{}).verdict;if(rich===3){if(fc1&&e.status!=="resolved")b.append($("div","su",t.fcs(fmt(fc1.deadline),Math.round(fc1.p_resolved*100))))}else if(rich&&e.status!=="resolved"&&nr[1])b.append($("div","su",t.rowm(nr[0],nr[1])+(mv?" · "+t.rowk[mv]:"")+(fc1?" · "+t.fcs(fmt(fc1.deadline),Math.round(fc1.p_resolved*100)):"")))}
-r.append(b);if(link)return [r];
+r.append(b)}if(link)return [r];
     const d=$("div","det");d.id=id;d.hidden=!open.has(e.id);let wb=null;
     // the detail is built when the card is opened, once its file has arrived
     const fill=()=>{const k=kOf(e),wv=(A.waves||{})[e.id];
@@ -658,10 +673,19 @@ r.append(b);if(link)return [r];
   const top=(feat.length?feat:live).slice(0,3);
   // home: which open risks show in prices now (market/README.md decides, not AFMX's opinion); the rest is background
   const MK=(A.market||{}).cards||{},shown=live.filter(e=>(MK[e.id]||{}).verdict==="shows"),thb=document.getElementById("theme"),TH=A.theme||{},SH=A.short||{},shn=e=>(SH[e.id]||{})[lang]||(SH[e.id]||{}).en||title(e);thb.replaceChildren();
-  {document.getElementById("thh").hidden=!shown.length;shown.slice(0,HOMEMAX.prices).forEach(e=>{const a=$("a","thr"),x=MK[e.id].top;a.href="#ev-"+e.id;a.append($("b",null,shn(e)));if(x)a.append($("span",null,(x[lang]||x.en)+": "+(x.steps!=null?t.stepn(x.steps):(t.mku[x.unit]?t.mku[x.unit](x.value):String(x.value)))+(x.rule==="high_in_5y"?", "+t.mkr2(x.percentile_5y):x.rule==="above_zero"?", "+t.mkz:"")+(x.as_of?" ("+fmtS(x.as_of)+")":"")));thb.append(a)});
-    document.getElementById("thn").textContent=shown.length?t.thn(Math.max(0,shown.length-HOMEMAX.prices)):""}
-  sorted.forEach(e=>ev.append(...mk(e,1,false)));mineHits.forEach(e=>mc.append(...mk(e,0,true)));
-  if(window._io)window._io.disconnect();if("IntersectionObserver" in window){window._io=new IntersectionObserver(es=>es.forEach(x=>{const dd=x.target.nextElementSibling;if(dd)dd.classList.toggle("past",!x.isIntersecting&&x.boundingClientRect.bottom<60)}),{rootMargin:"-45px 0px 0px 0px"});ev.querySelectorAll("button.row").forEach(x=>window._io.observe(x))}
+  const pcap=warnN?HOMEWARN.prices:HOMEMAX.prices;
+  {document.getElementById("thh").hidden=!shown.length;shown.slice(0,pcap).forEach(e=>{const a=$("a","thr"),x=MK[e.id].top;a.href="#ev-"+e.id;a.append($("b",null,shn(e)));if(x)a.append($("span",null,(x[lang]||x.en)+": "+(x.steps!=null?t.stepn(x.steps):(t.mku[x.unit]?t.mku[x.unit](x.value):String(x.value)))+(x.rule==="high_in_5y"?", "+t.mkr2(x.percentile_5y):x.rule==="above_zero"?", "+t.mkz:"")+(x.as_of?" ("+fmtS(x.as_of)+")":"")));thb.append(a)});
+    document.getElementById("thn").textContent=shown.length?t.thn(Math.max(0,shown.length-pcap)):""}
+  // Risks list: nearest deadline first (then the nearest dated step, then US), resolved cards last; eight rows until the reader asks for all
+  {const G=(A.map||{g:{}}).g,nreg=e=>new Set(e.markets.map(m=>MREG.includes(m)?m:(G[m]||"XX"))).size,dl=e=>((e.forecasts||[]).slice(-1)[0]||{}).deadline||"9999",nd=e=>(alld.find(x=>x.event===e.id)||{}).date||"9999",gone=e=>e.status==="resolved"?1:0;
+   const listed=D.events.slice().sort((a,b)=>(gone(a)-gone(b))||dl(a).localeCompare(dl(b))||nd(a).localeCompare(nd(b))||(us(b)-us(a))||a.title.localeCompare(b.title));
+   const F={all:()=>true,us:e=>us(e)===1,multi:e=>nreg(e)>1,mine:e=>hitsOf(e).length>0},lst=listed.filter(F[lsSel]||F.all),nres=D.events.length-live.length;
+   document.getElementById("lsum").textContent=t.lsum(live.length,fmt(((D.history||[])[0]||{}).date||"2026-11-26"),nres)+" "+t.lsun((A.forecast_score||{}).settled||0,(A.forecast_score||{}).next_deadline?fmt(A.forecast_score.next_deadline):"");
+   const cb=document.getElementById("lsc");cb.setAttribute("aria-label",t.lsl);cb.replaceChildren();[["all",t.lsd],["us",t.mph2.US],["multi",t.lsmulti],["mine",t.lsm]].forEach(([k,l])=>{const b=$("button",null,l);b.type="button";if(k!=="all"&&(k!=="mine"||tks.length))b.append($("small",null,String(live.filter(F[k]).length)));b.setAttribute("aria-pressed",String(lsSel===k));b.addEventListener("click",()=>{lsSel=k;lsAll=false;render()});cb.append(b)});
+   lst.forEach((e,i)=>{const x=mk(e,1,false);x[0].hidden=!lsAll&&i>=LSMAX&&!open.has(e.id);ev.append(...x)});
+   if(!lst.length){const p=$("p","su",lsSel==="mine"&&!tks.length?t.lspick+" ":t.lsnone);if(lsSel==="mine"&&!tks.length){const a=$("a","more",t.tksec);a.href="#sectors";p.append(a)}ev.append(p)}
+   if(!lsAll&&lst.length>LSMAX){const b=$("button","morebtn",t.lsall(lst.length));b.type="button";b.addEventListener("click",()=>{lsAll=true;render();const x=ev.querySelectorAll("button.hr")[LSMAX];if(x)x.focus({preventScroll:true})});ev.append(b)}}mineHits.forEach(e=>mc.append(...mk(e,0,true)));
+  if(window._io)window._io.disconnect();if("IntersectionObserver" in window){window._io=new IntersectionObserver(es=>es.forEach(x=>{const dd=x.target.nextElementSibling;if(dd)dd.classList.toggle("past",!x.isIntersecting&&x.boundingClientRect.bottom<60)}),{rootMargin:"-45px 0px 0px 0px"});ev.querySelectorAll("button.hr").forEach(x=>window._io.observe(x))}
   document.getElementById("alllink").textContent=t.all(live.length);
   const mm=document.getElementById("minemsg"),sb=document.getElementById("secs");sb.setAttribute("aria-label",t.mine);sb.replaceChildren();
   Object.keys(SN).forEach(x=>{const bt=$("button",null,sn(x));if(SS[x])bt.append($("small","bd "+SS[x].band,t.band[SS[x].band]));bt.type="button";bt.setAttribute("aria-pressed",String(tks.includes(x)));bt.addEventListener("click",()=>{const c=mine();setMine(c.includes(x)?c.filter(y=>y!==x):[...c,x]);render()});sb.append(bt)});
@@ -670,8 +694,7 @@ r.append(b);if(link)return [r];
       if(l){const fn=l.factor&&((A.factor_names||{})[l.factor]||{})[lang];a.append($("span",null,[l.level==="direct"?t.ldir2:"",l.factor?t.lfp(fn,l.mean_excess_pct,l.n):l.case?t.lcase(l["case_"+lang]||l.case_en,l.start,l.end,l.excess_pct):l.level==="direct"?"":t.lunc].filter(Boolean).join(" ")));if(l.fact){const f=$("span","wf",t.wfact+(l.fact[lang]||l.fact.en)+" "),x=$("a",null,new URL(l.fact.url).hostname.replace(/^www\./,""));x.href=l.fact.url;x.rel="noopener";f.append(x);a.append(f)}}r.append(a)});if(also.length){const d=$("div","also",t.also);also.forEach((x,k)=>{if(k)d.append(", ");d.append(x)});r.append(d)}
       cnt.push(sn(x)+": "+t.scline(v.open_cards,v.groups));bx.append(r)});const K=A.scorecard,g=K?K.graded_months:0,sf=$("details","fold");sf.id="scfold";sf.open=!!window._scf;sf.addEventListener("toggle",()=>{window._scf=sf.open});sf.append($("summary",null,t.scfold),$("div","su",cnt.join(" / ")),$("div","su",t.scnote),$("div","su",g?t.graded(g,K.as_expected_months):t.nograde));mm.append(bx,sf);if(tks.length)mm.append($("div","mmt",mineHits.length?t.minehit(mineHits.length,nmw,names):t.minenone(nmw,names)))}
   rMap();rTk();
-  ["tally"].forEach(id=>{const el=document.getElementById(id);el.replaceChildren();["open","worsened","easing","resolved"].forEach(k=>{const n=D.events.filter(e=>e.status===k).length;if(!n&&k!=="open")return;if(el.childNodes.length)el.append(" · ");const w=$("span");if(id==="tally")w.append(tm("card_status",(t.status[k]||k)+" "+n));else w.textContent=(t.status[k]||k)+" "+n;el.append(w)})});
-  {const R=A.residual,f=document.getElementById("residual"),r1e={};f.hidden=!R;if(R){const x=R.index.toFixed(1),bx=document.getElementById("rsd");r1e.textContent=t.rs1(x);const V=R.v2,y=V?V.index.toFixed(1):null;document.getElementById("rsm").textContent=t.rsm(x,y);document.getElementById("rsp").textContent=t.rsp(x,R.open_cards,R.max.toFixed(1))+(V?" "+t.rs2(y,V.causes,V.dropped):"");bx.replaceChildren($("div","lbl",t.rsb));const mx=Math.max(...R.cards.map(c=>c[1]));R.cards.forEach(c=>{const e=D.events.find(e=>e.id===c[0]),r=$("div","br"),b=$("i"),w=$("div");b.style.width=Math.max(2,Math.round(100*c[1]/mx))+"%";w.append(b);r.append($("span",null,e?title(e):c[0]),w,$("b",null,Math.round(100*c[1])+"%"));bx.append(r)});bx.append($("div","lbl",t.rsh));const ul=$("ul","wk");R.history.forEach(h=>{const li=$("li"),tm=$("time",null,fmt(h[0]));tm.dateTime=h[0];li.append(tm,$("span",null,h[1].toFixed(2)));ul.append(li)});const nt=$("p","hsnote",t.rsn(R.equal_reach.toFixed(1))+" "),a=$("a","",t.rsl);a.href="https://github.com/ksjaj-hub/risk-ledger/blob/main/residual/README.md";nt.append(a);bx.append(ul,nt)}}
+    {const R=A.residual,f=document.getElementById("residual"),r1e={};f.hidden=!R;if(R){const x=R.index.toFixed(1),bx=document.getElementById("rsd");r1e.textContent=t.rs1(x);const V=R.v2,y=V?V.index.toFixed(1):null;document.getElementById("rsm").textContent=t.rsm(x,y);document.getElementById("rsp").textContent=t.rsp(x,R.open_cards,R.max.toFixed(1))+(V?" "+t.rs2(y,V.causes,V.dropped):"");bx.replaceChildren($("div","lbl",t.rsb));const mx=Math.max(...R.cards.map(c=>c[1]));R.cards.forEach(c=>{const e=D.events.find(e=>e.id===c[0]),r=$("div","br"),b=$("i"),w=$("div");b.style.width=Math.max(2,Math.round(100*c[1]/mx))+"%";w.append(b);r.append($("span",null,e?title(e):c[0]),w,$("b",null,Math.round(100*c[1])+"%"));bx.append(r)});bx.append($("div","lbl",t.rsh));const ul=$("ul","wk");R.history.forEach(h=>{const li=$("li"),tm=$("time",null,fmt(h[0]));tm.dateTime=h[0];li.append(tm,$("span",null,h[1].toFixed(2)));ul.append(li)});const nt=$("p","hsnote",t.rsn(R.equal_reach.toFixed(1))+" "),a=$("a","",t.rsl);a.href="https://github.com/ksjaj-hub/risk-ledger/blob/main/residual/README.md";nt.append(a);bx.append(ul,nt)}}
   const hi=document.getElementById("hist");hi.replaceChildren();((TD.method[lang]||{}).history||[]).forEach(h=>{const li=$("li");const tm=$("time",null,fmt(h.date));tm.dateTime=h.date;li.append(tm,$("span",null,h[lang]||h.en));hi.append(li)});
   const gl=document.getElementById("gl");gl.replaceChildren();Object.entries((TD.method[lang]||{}).glossary||{}).forEach(([k,g])=>{const x=g[lang]||g.en,d=$("details");d.open=openG.has(k);d.append($("summary",null,x.term),$("p",null,x.def));d.addEventListener("toggle",()=>{d.open?openG.add(k):openG.delete(k)});gl.append(d)});
   // market breadth, a reference reading outside the rule (shadow/README.md)
