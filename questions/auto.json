@@ -7,6 +7,9 @@
   "2026-12-04-jobs-earnings": {"source": "bls", "series": "CES0500000003", "period": "2026-M11", "calc": "pct", "decimals": 1, "band": 0.03},
   "2026-12-09-fomc-hike": {"source": "fomc", "meeting": "2026-12-09"},
   "2026-12-10-cpi-all-items": {"source": "bls", "series": "CUSR0000SA0", "period": "2026-M11", "calc": "pct", "decimals": 1, "band": 0.01},
-  "2026-12-10-cpi-core": {"source": "bls", "series": "CUSR0000SA0L1E", "period": "2026-M11", "calc": "pct", "decimals": 1, "band": 0.01}
+  "2026-12-10-cpi-core": {"source": "bls", "series": "CUSR0000SA0L1E", "period": "2026-M11", "calc": "pct", "decimals": 1, "band": 0.01},
+  "2026-12-15-ppi-final-demand": {"source": "bls", "series": "WPSFD4", "period": "2026-M11", "calc": "pct", "decimals": 1, "band": 0.01},
+  "2026-12-15-ppi-core": {"source": "bls", "series": "WPSFD49116", "period": "2026-M11", "calc": "pct", "decimals": 1, "band": 0.01},
+  "2026-12-17-import-prices": {"source": "bls", "series": "EIUIR", "period": "2026-M11", "calc": "pct", "decimals": 1, "band": 0.01}
  }
 }

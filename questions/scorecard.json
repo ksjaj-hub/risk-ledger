@@ -1,6 +1,6 @@
 {
  "note": "Brier score, lower is better. One probability per question, never revised. Fewer than about 30 settled questions say very little.",
- "questions": 6,
+ "questions": 11,
  "settled": 3,
  "void": 0,
  "releases_settled": 1,
@@ -9,11 +9,11 @@
  "always_50pct": 0.25,
  "no_change": 0.6667,
  "if_exactly_right_all": {
-  "questions": 6,
-  "expected_brier": 0.2171,
+  "questions": 11,
+  "expected_brier": 0.2305,
   "always_50pct": 0.25,
-  "expected_no_change": 0.5583,
-  "chance_no_better_than_50pct": 0.301
+  "expected_no_change": 0.5273,
+  "chance_no_better_than_50pct": 0.313
  },
  "rows": [
   {
@@ -75,6 +75,56 @@
    "release_date": "2026-12-10",
    "written_on": "2026-11-28",
    "p": 0.6,
+   "no_change": 1,
+   "void": false,
+   "outcome": null
+  },
+  {
+   "id": "2026-12-15-ppi-final-demand",
+   "release": "Producer Price Index, November 2026",
+   "release_date": "2026-12-15",
+   "written_on": "2026-12-04",
+   "p": 0.4,
+   "no_change": 0,
+   "void": false,
+   "outcome": null
+  },
+  {
+   "id": "2026-12-15-ppi-core",
+   "release": "Producer Price Index, November 2026",
+   "release_date": "2026-12-15",
+   "written_on": "2026-12-04",
+   "p": 0.5,
+   "no_change": 1,
+   "void": false,
+   "outcome": null
+  },
+  {
+   "id": "2026-12-17-import-prices",
+   "release": "U.S. Import and Export Price Indexes, November 2026",
+   "release_date": "2026-12-17",
+   "written_on": "2026-12-04",
+   "p": 0.55,
+   "no_change": 1,
+   "void": false,
+   "outcome": null
+  },
+  {
+   "id": "2026-12-23-pce-price",
+   "release": "Personal Income and Outlays, November 2026",
+   "release_date": "2026-12-23",
+   "written_on": "2026-12-04",
+   "p": 0.45,
+   "no_change": 1,
+   "void": false,
+   "outcome": null
+  },
+  {
+   "id": "2026-12-23-pce-core",
+   "release": "Personal Income and Outlays, November 2026",
+   "release_date": "2026-12-23",
+   "written_on": "2026-12-04",
+   "p": 0.45,
    "no_change": 1,
    "void": false,
    "outcome": null
