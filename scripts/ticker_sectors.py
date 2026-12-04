@@ -7,7 +7,7 @@ Nothing here is AFMX's judgment. Two public definitions are joined:
     averages of (sensitivity/sectors.json meta.sectors).
 A company whose French industry is in none of the page's 11 sectors gets no sector, and the page says so.
 
-Companies: the first TOP entries of the SEC's company list; the FLOAT_TOP US-listed companies (NYSE, Nasdaq, Cboe) with
+Companies: the first TOP entries of the SEC's company list; the FLOAT_TOP US-listed companies (NYSE, Nasdaq, Cboe, Texas Stock Exchange) with
 the largest public float, the market value of non-affiliate shares each domestic filer states on its 10-K cover
 (XBRL dei:EntityPublicFloat, read from the SEC's frames API); every other share class of those companies (same CIK);
 every ticker a card names (aids/reading.json exposure) and the tickers listed by hand in aids/tickers_extra.json
@@ -21,6 +21,7 @@ list cannot support; the dropped ones are written to the file so they can be rea
 
   python scripts/ticker_sectors.py              # fetch and rewrite aids/tickers.json
   python scripts/ticker_sectors.py --saved-french   # the same, reusing the French ranges already in the file
+  python scripts/ticker_sectors.py --assign     # only re-apply aids/industry_sectors.json to the saved file, no network
   python scripts/ticker_sectors.py --selftest   # parsing and joining, no network
   python scripts/ticker_sectors.py --check      # the saved file agrees with the saved definitions, no network
 
@@ -40,7 +41,7 @@ SEC_FLOAT = "https://data.sec.gov/api/xbrl/frames/dei/EntityPublicFloat/USD/CY{}
 TOP = 500
 FLOAT_TOP = 500
 FLOAT_MAX_AGE = 550   # days: a 10-K states the float at the end of its second fiscal quarter, so a current one can be ~15 months old
-US_EXCH = ("NYSE", "Nasdaq", "CBOE")
+US_EXCH = ("NYSE", "Nasdaq", "CBOE", "TXSE")
 GAP = 0.2
 _last = [0.0]
 
@@ -134,6 +135,30 @@ def float_pick(frames, lst, exch, today, n=FLOAT_TOP):
     return [r["cik"] for r in keep], [{"cik": r["cik"], "name": r["entityName"], "float": r["val"], "end": r["end"], "sec_rank": rank.get(r["cik"])} for r in dropped]
 
 
+def assign(companies, rules, sector_ids):
+    """AFMX's own sector for companies whose French industry is in none of the page's sectors (aids/industry_sectors.json):
+    a company listed there by ticker (any share class of it) first, then its industry's default. Sets "afmx" to
+    {"sector", "by": "company" | "industry"} or None; "sector" itself stays the SEC-and-French one."""
+    bad = sorted({v[0] if isinstance(v, list) else v for v in list(rules["companies"].values()) + list(rules["defaults"].values())} - set(sector_ids))
+    if bad:
+        sys.exit("aids/industry_sectors.json names sectors the page does not have: " + ", ".join(bad))
+    by_cik = {companies[t]["cik"]: v[0] for t, v in rules["companies"].items() if t in companies}
+    for c in companies.values():
+        c["afmx"] = None
+        if c["sector"]:
+            continue
+        if c["cik"] in by_cik:
+            c["afmx"] = {"sector": by_cik[c["cik"]], "by": "company"}
+        elif c["ind"] in rules["defaults"]:
+            c["afmx"] = {"sector": rules["defaults"][c["ind"]], "by": "industry"}
+    return companies
+
+
+def rules_and_ids():
+    return (json.loads((ROOT / "aids" / "industry_sectors.json").read_text()),
+            json.loads((ROOT / "aids" / "reading.json").read_text())["sector_names"])
+
+
 def selftest():
     sample = """ 1 Agric  Agriculture
           0100-0199 Agricultural production - crops
@@ -178,6 +203,17 @@ def selftest():
     assert [d["cik"] for d in drop] == [7, 9, 8], drop
     assert plausible(2.5e11, 15) and plausible(3e10, 1352) and not plausible(4.8e12, 974) and not plausible(9.6e11, 1929)
     assert not plausible(4.5e10, 4831) and not plausible(1e10, None)
+    # AFMX's own sector: a listed company beats its industry default, other share classes follow, a measured sector is kept
+    cs = {"V": {"cik": 1, "sector": None, "ind": "BusSv"}, "VB": {"cik": 1, "sector": None, "ind": "BusSv"},
+          "ACME": {"cik": 2, "sector": None, "ind": "BusSv"}, "WM": {"cik": 3, "sector": None, "ind": "Other"},
+          "ODD": {"cik": 4, "sector": None, "ind": "Other"}, "NVDA": {"cik": 5, "sector": "technology", "ind": "Chips"}}
+    rl = {"defaults": {"BusSv": "industrials"}, "companies": {"V": ["financials", "payments"], "WM": ["industrials", "waste"]}}
+    out = assign(cs, rl, ["financials", "industrials", "technology"])
+    assert out["V"]["afmx"] == out["VB"]["afmx"] == {"sector": "financials", "by": "company"}
+    assert out["ACME"]["afmx"] == {"sector": "industrials", "by": "industry"} and out["WM"]["afmx"]["sector"] == "industrials"
+    assert out["ODD"]["afmx"] is None and out["NVDA"]["afmx"] is None
+    r2, ids = rules_and_ids()
+    assign({}, r2, ids)   # the saved rules name only real page sectors
     print("ticker_sectors selftest passed")
 
 
@@ -185,6 +221,8 @@ def check():
     d = json.loads(OUT.read_text())
     so, rg = sectors_of(), d["french_ranges"]
     bad = [t for t, c in d["companies"].items() if tuple(join(c["sic"], rg, so)) != (c["ind"], c["sector"])]
+    want = assign(json.loads(json.dumps(d["companies"])), *rules_and_ids())
+    bad += [t for t, c in d["companies"].items() if c.get("afmx") != want[t]["afmx"]]
     if bad:
         sys.exit("aids/tickers.json does not follow from its own definitions: " + ", ".join(bad[:8]))
     print(f"aids/tickers.json: {len(d['companies'])} companies agree with the saved SIC ranges and sectors")
@@ -232,8 +270,9 @@ def main():
         ind, sector = join(sic, ranges, so)
         companies[x["ticker"]] = {"name": x["title"], "cik": cik, "sic": sic, "sic_name": desc, "ind": ind, "sector": sector,
                                   "us_large": cik in set(by_float)}
+    assign(companies, *rules_and_ids())
     out = {
-        "note": "Written by scripts/ticker_sectors.py; do not edit by hand. sector is null where French's industry for the SEC's code is in none of the page's sectors.",
+        "note": "Written by scripts/ticker_sectors.py; do not edit by hand. afmx is AFMX's own sector from aids/industry_sectors.json where sector is null. sector is null where French's industry for the SEC's code is in none of the page's sectors.",
         "read_on": time.strftime("%Y-%m-%d", time.gmtime()),
         "sources": [SEC_LIST, SEC_EXCH, "https://data.sec.gov/api/xbrl/frames/dei/EntityPublicFloat/USD/", "https://data.sec.gov/submissions/", FRENCH],
         "float_top": FLOAT_TOP,
@@ -252,5 +291,11 @@ if __name__ == "__main__":
         selftest()
     elif "--check" in sys.argv:
         check()
+    elif "--assign" in sys.argv:
+        d = json.loads(OUT.read_text())
+        assign(d["companies"], *rules_and_ids())
+        d["note"] = d["note"].replace("do not edit by hand. sector", "do not edit by hand. afmx is AFMX's own sector from aids/industry_sectors.json where sector is null. sector", 1) if "afmx is" not in d["note"] else d["note"]
+        OUT.write_text(json.dumps(d, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+        print(sum(1 for c in d["companies"].values() if c["afmx"]), "tickers given AFMX's own sector")
     else:
         main()

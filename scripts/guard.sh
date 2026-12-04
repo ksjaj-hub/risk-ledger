@@ -9,7 +9,7 @@ set -euo pipefail
 base="${1:-}"
 cd "$(dirname "$0")/.."
 if [ -z "$base" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then echo "no base commit; skipping"; exit 0; fi
-changed=$(git diff --name-only --diff-filter=MDRT "$base" HEAD -- records alerts 'rules/v*' 'residual/preregistration*.json' 'theme/preregistration*.json' research/riskdiff/preregistration.json 'research/riskdiff/addendum-*.json' research/riskdiff/reading_marks.json theme/test1/sources theme/test1/fsr_cards.json theme/test1/result.json theme/test1/conditions-method.md theme/test1/series theme/test1/conditions.json theme/test1/link-check.json theme/test1/result-1b.json theme/test1/result-1b.md | grep -v '\.ots$' || true)
+changed=$(git diff --name-only --diff-filter=MDRT "$base" HEAD -- records alerts 'rules/v*' 'residual/preregistration*.json' 'theme/preregistration*.json' research/riskdiff/preregistration.json 'research/riskdiff/addendum-*.json' research/riskdiff/reading_marks.json research/riskdiff/reading_sample.json research/riskdiff/diff.json research/riskdiff/results.json theme/test1/sources theme/test1/fsr_cards.json theme/test1/result.json theme/test1/conditions-method.md theme/test1/series theme/test1/conditions.json theme/test1/link-check.json theme/test1/result-1b.json theme/test1/result-1b.md | grep -v '\.ots$' || true)
 if [ -n "$changed" ]; then echo "Changed or removed:"; echo "$changed"; exit 1; fi
 python scripts/forecast_math.py --guard "$base"
 python scripts/questions.py --guard "$base"

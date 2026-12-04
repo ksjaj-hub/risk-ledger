@@ -230,9 +230,10 @@
 ],
 "V": [
 "VISA INC.",
-"",
+"financials",
 "Services-Business Services, NEC",
-"Business Services"
+"Business Services",
+"c"
 ],
 "AMD": [
 "ADVANCED MICRO DEVICES INC",
@@ -254,9 +255,10 @@
 ],
 "MA": [
 "Mastercard Inc",
-"",
+"financials",
 "Services-Business Services, NEC",
-"Business Services"
+"Business Services",
+"c"
 ],
 "ASML": [
 "ASML HOLDING NV",
@@ -434,9 +436,10 @@
 ],
 "TMO": [
 "THERMO FISHER SCIENTIFIC INC.",
-"",
+"health_care",
 "Measuring & Controlling Devices, NEC",
-"Measuring and Control Equipment"
+"Measuring and Control Equipment",
+"c"
 ],
 "TM": [
 "TOYOTA MOTOR CORP/",
@@ -512,9 +515,10 @@
 ],
 "BABA": [
 "Alibaba Group Holding Ltd",
-"",
+"consumer_discretionary",
 "Services-Business Services, NEC",
-"Business Services"
+"Business Services",
+"c"
 ],
 "GILD": [
 "GILEAD SCIENCES, INC.",
@@ -542,9 +546,10 @@
 ],
 "KLAC": [
 "KLA CORP",
-"",
+"technology",
 "Optical Instruments & Lenses",
-"Measuring and Control Equipment"
+"Measuring and Control Equipment",
+"c"
 ],
 "C": [
 "CITIGROUP INC",
@@ -698,9 +703,10 @@
 ],
 "DHR": [
 "DANAHER CORP /DE/",
-"",
+"health_care",
 "Industrial Instruments For Measurement, Display, and Control",
-"Measuring and Control Equipment"
+"Measuring and Control Equipment",
+"c"
 ],
 "SONY": [
 "Sony Group Corp",
@@ -800,9 +806,10 @@
 ],
 "LMT": [
 "LOCKHEED MARTIN CORP",
-"",
+"industrials",
 "Guided Missiles & Space Vehicles & Parts",
-"Defense"
+"Defense",
+"i"
 ],
 "BA": [
 "BOEING CO",
@@ -824,21 +831,24 @@
 ],
 "UBER": [
 "Uber Technologies, Inc",
-"",
+"consumer_discretionary",
 "Services-Business Services, NEC",
-"Business Services"
+"Business Services",
+"c"
 ],
 "ACN": [
 "Accenture plc",
-"",
+"technology",
 "Services-Business Services, NEC",
-"Business Services"
+"Business Services",
+"c"
 ],
 "SPGI": [
 "S&P Global Inc.",
-"",
+"financials",
 "Services-Consumer Credit Reporting, Collection Agencies",
-"Business Services"
+"Business Services",
+"c"
 ],
 "LOW": [
 "LOWES COMPANIES INC",
@@ -926,9 +936,10 @@
 ],
 "PDD": [
 "PDD Holdings Inc.",
-"",
+"consumer_discretionary",
 "Services-Business Services, NEC",
-"Business Services"
+"Business Services",
+"c"
 ],
 "WDC": [
 "WESTERN DIGITAL CORP",
@@ -950,9 +961,10 @@
 ],
 "ADP": [
 "AUTOMATIC DATA PROCESSING INC",
-"",
+"industrials",
 "Services-Computer Processing & Data Preparation",
-"Business Services"
+"Business Services",
+"i"
 ],
 "MFG": [
 "MIZUHO FINANCIAL GROUP INC",
@@ -968,9 +980,10 @@
 ],
 "MCK": [
 "MCKESSON CORP",
-"",
+"health_care",
 "Wholesale-Drugs, Proprietaries & Druggists' Sundries",
-"Wholesale"
+"Wholesale",
+"c"
 ],
 "SYK": [
 "STRYKER CORP",
@@ -1016,9 +1029,10 @@
 ],
 "NEM": [
 "NEWMONT Corp /DE/",
-"",
+"materials",
 "Gold and Silver Ores",
-"Precious Metals"
+"Precious Metals",
+"i"
 ],
 "COF": [
 "CAPITAL ONE FINANCIAL CORP",
@@ -1028,9 +1042,10 @@
 ],
 "ABNB": [
 "Airbnb, Inc.",
-"",
+"consumer_discretionary",
 "Services-To Dwellings & Other Buildings",
-"Business Services"
+"Business Services",
+"c"
 ],
 "MAR": [
 "MARRIOTT INTERNATIONAL INC /MD/",
@@ -1154,9 +1169,10 @@
 ],
 "GD": [
 "GENERAL DYNAMICS CORP",
-"",
+"industrials",
 "Ship & Boat Building & Repairing",
-"Shipbuilding, Railroad Equipment"
+"Shipbuilding, Railroad Equipment",
+"i"
 ],
 "MMM": [
 "3M CO",
@@ -1214,9 +1230,10 @@
 ],
 "WM": [
 "WASTE MANAGEMENT INC",
-"",
+"industrials",
 "Refuse Systems",
-"Almost Nothing"
+"Almost Nothing",
+"c"
 ],
 "CSX": [
 "CSX CORP",
@@ -1250,9 +1267,10 @@
 ],
 "WAT": [
 "WATERS CORP /DE/",
-"",
+"health_care",
 "Laboratory Analytical Instruments",
-"Measuring and Control Equipment"
+"Measuring and Control Equipment",
+"c"
 ],
 "EMR": [
 "EMERSON ELECTRIC CO",
@@ -1262,9 +1280,10 @@
 ],
 "TT": [
 "Trane Technologies plc",
-"",
+"industrials",
 "Auto Controls For Regulating Residential & Comml Environments",
-"Measuring and Control Equipment"
+"Measuring and Control Equipment",
+"i"
 ],
 "USB": [
 "US BANCORP \\DE\\",
@@ -1358,9 +1377,10 @@
 ],
 "AEM": [
 "AGNICO EAGLE MINES LTD",
-"",
+"materials",
 "Gold and Silver Ores",
-"Precious Metals"
+"Precious Metals",
+"i"
 ],
 "ECL": [
 "ECOLAB INC.",
@@ -1418,9 +1438,10 @@
 ],
 "MCO": [
 "MOODYS CORP /DE/",
-"",
+"financials",
 "Services-Consumer Credit Reporting, Collection Agencies",
-"Business Services"
+"Business Services",
+"c"
 ],
 "MNST": [
 "Monster Beverage Corp",
@@ -1484,9 +1505,10 @@
 ],
 "MELI": [
 "MERCADOLIBRE INC",
-"",
+"consumer_discretionary",
 "Services-Business Services, NEC",
-"Business Services"
+"Business Services",
+"c"
 ],
 "VRT": [
 "Vertiv Holdings Co",
@@ -1538,9 +1560,10 @@
 ],
 "RSG": [
 "REPUBLIC SERVICES, INC.",
-"",
+"industrials",
 "Refuse Systems",
-"Almost Nothing"
+"Almost Nothing",
+"c"
 ],
 "FCX": [
 "FREEPORT-MCMORAN INC",
@@ -1574,9 +1597,10 @@
 ],
 "DASH": [
 "DoorDash, Inc.",
-"",
+"consumer_discretionary",
 "Services-Business Services, NEC",
-"Business Services"
+"Business Services",
+"c"
 ],
 "SLB": [
 "SLB LIMITED/NV",
@@ -1664,9 +1688,10 @@
 ],
 "URI": [
 "UNITED RENTALS, INC.",
-"",
+"industrials",
 "Services-Equipment Rental & Leasing, NEC",
-"Business Services"
+"Business Services",
+"i"
 ],
 "MFC": [
 "MANULIFE FINANCIAL CORP",
@@ -1688,9 +1713,10 @@
 ],
 "RELX": [
 "RELX PLC",
-"",
+"industrials",
 "Services-Business Services, NEC",
-"Business Services"
+"Business Services",
+"i"
 ],
 "BE": [
 "Bloom Energy Corp",
@@ -1712,9 +1738,10 @@
 ],
 "GWW": [
 "W.W. GRAINGER, INC.",
-"",
+"industrials",
 "Wholesale-Durable Goods",
-"Wholesale"
+"Wholesale",
+"i"
 ],
 "NTES": [
 "NetEase, Inc.",
@@ -1760,9 +1787,10 @@
 ],
 "COR": [
 "Cencora, Inc.",
-"",
+"health_care",
 "Wholesale-Drugs, Proprietaries & Druggists' Sundries",
-"Wholesale"
+"Wholesale",
+"c"
 ],
 "LSEGY": [
 "London Stock Exchange Group plc",
@@ -1820,9 +1848,10 @@
 ],
 "TEL": [
 "TE Connectivity plc",
-"",
+"technology",
 "Wholesale-Electronic Parts & Equipment, NEC",
-"Wholesale"
+"Wholesale",
+"c"
 ],
 "DB": [
 "DEUTSCHE BANK AKTIENGESELLSCHAFT",
@@ -1862,9 +1891,10 @@
 ],
 "CAH": [
 "CARDINAL HEALTH INC",
-"",
+"health_care",
 "Wholesale-Drugs, Proprietaries & Druggists' Sundries",
-"Wholesale"
+"Wholesale",
+"c"
 ],
 "FAST": [
 "FASTENAL CO",
@@ -1916,15 +1946,17 @@
 ],
 "WPM": [
 "Wheaton Precious Metals Corp.",
-"",
+"materials",
 "Gold and Silver Ores",
-"Precious Metals"
+"Precious Metals",
+"i"
 ],
 "B": [
 "BARRICK MINING CORP",
-"",
+"materials",
 "Gold and Silver Ores",
-"Precious Metals"
+"Precious Metals",
+"i"
 ],
 "PCAR": [
 "PACCAR INC",
@@ -1988,9 +2020,10 @@
 ],
 "AME": [
 "AMETEK INC/",
-"",
+"industrials",
 "Industrial Instruments For Measurement, Display, and Control",
-"Measuring and Control Equipment"
+"Measuring and Control Equipment",
+"i"
 ],
 "DEO": [
 "DIAGEO PLC",
@@ -2024,9 +2057,10 @@
 ],
 "COHR": [
 "COHERENT CORP.",
-"",
+"technology",
 "Optical Instruments & Lenses",
-"Measuring and Control Equipment"
+"Measuring and Control Equipment",
+"c"
 ],
 "NKE": [
 "NIKE, Inc.",
@@ -2102,9 +2136,10 @@
 ],
 "A": [
 "AGILENT TECHNOLOGIES, INC.",
-"",
+"health_care",
 "Laboratory Analytical Instruments",
-"Measuring and Control Equipment"
+"Measuring and Control Equipment",
+"c"
 ],
 "DVN": [
 "DEVON ENERGY CORP/DE",
@@ -2120,9 +2155,10 @@
 ],
 "KEYS": [
 "Keysight Technologies, Inc.",
-"",
+"technology",
 "Industrial Instruments For Measurement, Display, and Control",
-"Measuring and Control Equipment"
+"Measuring and Control Equipment",
+"c"
 ],
 "CCEP": [
 "COCA-COLA EUROPACIFIC PARTNERS plc",
@@ -2132,9 +2168,10 @@
 ],
 "FERG": [
 "Ferguson Enterprises Inc. /DE/",
-"",
+"industrials",
 "Wholesale-Hardware & Plumbing & Heating Equipment & Supplies",
-"Wholesale"
+"Wholesale",
+"i"
 ],
 "LXSPY": [
 "Luxshare Precision Industry Co., Ltd./ADR",
@@ -2144,15 +2181,17 @@
 ],
 "WAB": [
 "WESTINGHOUSE AIR BRAKE TECHNOLOGIES CORP",
-"",
+"industrials",
 "Railroad Equipment",
-"Shipbuilding, Railroad Equipment"
+"Shipbuilding, Railroad Equipment",
+"i"
 ],
 "FNV": [
 "FRANCO NEVADA Corp",
-"",
+"materials",
 "Gold and Silver Ores",
-"Precious Metals"
+"Precious Metals",
+"i"
 ],
 "VMRK": [
 "VIVMARK RESIDENTIAL",
@@ -2168,9 +2207,10 @@
 ],
 "PYPL": [
 "PayPal Holdings, Inc.",
-"",
+"financials",
 "Services-Business Services, NEC",
-"Business Services"
+"Business Services",
+"c"
 ],
 "HUM": [
 "HUMANA INC",
@@ -2222,15 +2262,17 @@
 ],
 "ROP": [
 "ROPER TECHNOLOGIES INC",
-"",
+"technology",
 "Industrial Instruments For Measurement, Display, and Control",
-"Measuring and Control Equipment"
+"Measuring and Control Equipment",
+"c"
 ],
 "EBAY": [
 "EBAY INC",
-"",
+"consumer_discretionary",
 "Services-Business Services, NEC",
-"Business Services"
+"Business Services",
+"c"
 ],
 "RBGLY": [
 "RECKITT BENCKISER GROUP PLC",
@@ -2270,9 +2312,10 @@
 ],
 "MSCI": [
 "MSCI Inc.",
-"",
+"financials",
 "Services-Business Services, NEC",
-"Business Services"
+"Business Services",
+"c"
 ],
 "FITB": [
 "FIFTH THIRD BANCORP",
@@ -2282,9 +2325,10 @@
 ],
 "TRI": [
 "THOMSON REUTERS CORP /CAN/",
-"",
+"communication",
 "Miscellaneous Publishing",
-"Printing and Publishing"
+"Printing and Publishing",
+"i"
 ],
 "ARES": [
 "Ares Management Corp",
@@ -2300,9 +2344,10 @@
 ],
 "WCN": [
 "Waste Connections, Inc.",
-"",
+"industrials",
 "Refuse Systems",
-"Almost Nothing"
+"Almost Nothing",
+"c"
 ],
 "TTWO": [
 "TAKE TWO INTERACTIVE SOFTWARE INC",
@@ -2312,9 +2357,10 @@
 ],
 "VYLR": [
 "Vylor Inc.",
-"",
+"consumer_staples",
 "Agricultural Production-Crops",
-"Agriculture"
+"Agriculture",
+"i"
 ],
 "STT": [
 "STATE STREET CORP",
@@ -2324,9 +2370,10 @@
 ],
 "ROK": [
 "ROCKWELL AUTOMATION, INC",
-"",
+"industrials",
 "Measuring & Controlling Devices, NEC",
-"Measuring and Control Equipment"
+"Measuring and Control Equipment",
+"i"
 ],
 "VST": [
 "Vistra Corp.",
@@ -2402,9 +2449,10 @@
 ],
 "SE": [
 "Sea Ltd",
-"",
+"consumer_discretionary",
 "Services-Miscellaneous Business Services",
-"Business Services"
+"Business Services",
+"c"
 ],
 "VEEV": [
 "VEEVA SYSTEMS INC",
@@ -2462,9 +2510,10 @@
 ],
 "IQV": [
 "IQVIA HOLDINGS INC.",
-"",
+"health_care",
 "Services-Commercial Physical & Biological Research",
-"Business Services"
+"Business Services",
+"c"
 ],
 "RBLX": [
 "Roblox Corp",
@@ -2486,9 +2535,10 @@
 ],
 "WDAY": [
 "Workday, Inc.",
-"",
+"technology",
 "Services-Computer Processing & Data Preparation",
-"Business Services"
+"Business Services",
+"c"
 ],
 "JHPCY": [
 "Jiangsu Hengrui Pharmaceuticals Co., Ltd./ADR",
@@ -2504,9 +2554,10 @@
 ],
 "PAYX": [
 "PAYCHEX INC",
-"",
+"industrials",
 "Services-Engineering, Accounting, Research, Management",
-"Business Services"
+"Business Services",
+"i"
 ],
 "ALAB": [
 "Astera Labs, Inc.",
@@ -2528,9 +2579,10 @@
 ],
 "AU": [
 "AngloGold Ashanti PLC",
-"",
+"materials",
 "Gold and Silver Ores",
-"Precious Metals"
+"Precious Metals",
+"i"
 ],
 "CCL": [
 "Carnival Corp Ltd.",
@@ -2546,9 +2598,10 @@
 ],
 "SYY": [
 "SYSCO CORP",
-"",
+"consumer_staples",
 "Wholesale-Groceries & Related Products",
-"Wholesale"
+"Wholesale",
+"c"
 ],
 "CBRE": [
 "CBRE GROUP, INC.",
@@ -2564,9 +2617,10 @@
 ],
 "RKLB": [
 "Rocket Lab Corp",
-"",
+"industrials",
 "Guided Missiles & Space Vehicles & Parts",
-"Defense"
+"Defense",
+"i"
 ],
 "SLF": [
 "SUN LIFE FINANCIAL INC",
@@ -2588,9 +2642,10 @@
 ],
 "TER": [
 "TERADYNE, INC",
-"",
+"technology",
 "Instruments For Meas & Testing of  Electricity & Elec Signals",
-"Measuring and Control Equipment"
+"Measuring and Control Equipment",
+"c"
 ],
 "FOXA": [
 "Fox Corp",
@@ -2792,15 +2847,17 @@
 ],
 "SUNB": [
 "Sunbelt Rentals Holdings, Inc.",
-"",
+"industrials",
 "Services-Equipment Rental & Leasing, NEC",
-"Business Services"
+"Business Services",
+"i"
 ],
 "MTD": [
 "METTLER TOLEDO INTERNATIONAL INC/",
-"",
+"health_care",
 "Laboratory Analytical Instruments",
-"Measuring and Control Equipment"
+"Measuring and Control Equipment",
+"c"
 ],
 "IR": [
 "Ingersoll Rand Inc.",
@@ -2852,9 +2909,10 @@
 ],
 "KBGGY": [
 "Kongsberg Gruppen ASA/ADR",
-"",
+"industrials",
 "American Depositary Receipts",
-"Personal Services"
+"Personal Services",
+"c"
 ],
 "ROIV": [
 "Roivant Sciences Ltd.",
@@ -2906,9 +2964,10 @@
 ],
 "ILMN": [
 "ILLUMINA, INC.",
-"",
+"health_care",
 "Laboratory Analytical Instruments",
-"Measuring and Control Equipment"
+"Measuring and Control Equipment",
+"c"
 ],
 "VOD": [
 "VODAFONE GROUP PUBLIC LTD CO",
@@ -2930,9 +2989,10 @@
 ],
 "GFI": [
 "GOLD FIELDS LTD",
-"",
+"materials",
 "Gold and Silver Ores",
-"Precious Metals"
+"Precious Metals",
+"i"
 ],
 "CNC": [
 "CENTENE CORP",
@@ -2996,9 +3056,10 @@
 ],
 "FISV": [
 "FISERV INC",
-"",
+"financials",
 "Services-Business Services, NEC",
-"Business Services"
+"Business Services",
+"c"
 ],
 "SHG": [
 "SHINHAN FINANCIAL GROUP CO LTD",
@@ -3044,9 +3105,10 @@
 ],
 "SMTOY": [
 "SUMITOMO ELECTRIC INDUSTRIES LTD/ADR/",
-"",
+"industrials",
 "American Depositary Receipts",
-"Personal Services"
+"Personal Services",
+"c"
 ],
 "TWLO": [
 "TWILIO INC",
@@ -3152,9 +3214,10 @@
 ],
 "AXON": [
 "AXON ENTERPRISE, INC.",
-"",
+"industrials",
 "Ordnance & Accessories, (No Vehicles/Guided Missiles)",
-"Defense"
+"Defense",
+"i"
 ],
 "DGX": [
 "QUEST DIAGNOSTICS INC",
@@ -3174,6 +3237,12 @@
 "Fire, Marine & Casualty Insurance",
 "Insurance"
 ],
+"PHG": [
+"KONINKLIJKE PHILIPS NV",
+"health_care",
+"X-Ray Apparatus & Tubes & Related Irradiation Apparatus",
+"Medical Equipment"
+],
 "DTE": [
 "DTE ENERGY CO",
 "utilities",
@@ -3182,9 +3251,10 @@
 ],
 "CPAY": [
 "CORPAY, INC.",
-"",
+"financials",
 "Services-Business Services, NEC",
-"Business Services"
+"Business Services",
+"c"
 ],
 "WRB": [
 "BERKLEY W R CORP",
@@ -3194,9 +3264,16 @@
 ],
 "VLTO": [
 "Veralto Corp",
-"",
+"industrials",
 "Instruments For Meas & Testing of  Electricity & Elec Signals",
-"Measuring and Control Equipment"
+"Measuring and Control Equipment",
+"i"
+],
+"RYAAY": [
+"RYANAIR HOLDINGS PLC",
+"industrials",
+"Air Transportation, Scheduled",
+"Transportation"
 ],
 "ON": [
 "ON SEMICONDUCTOR CORP",
@@ -3338,9 +3415,10 @@
 ],
 "VRSK": [
 "Verisk Analytics, Inc.",
-"",
+"financials",
 "Services-Computer Processing & Data Preparation",
-"Business Services"
+"Business Services",
+"c"
 ],
 "CASY": [
 "CASEYS GENERAL STORES INC",
@@ -3374,9 +3452,10 @@
 ],
 "GPN": [
 "GLOBAL PAYMENTS INC",
-"",
+"financials",
 "Services-Business Services, NEC",
-"Business Services"
+"Business Services",
+"c"
 ],
 "STE": [
 "STERIS plc",
@@ -3422,9 +3501,10 @@
 ],
 "USFD": [
 "US Foods Holding Corp.",
-"",
+"consumer_staples",
 "Wholesale-Groceries & Related Products",
-"Wholesale"
+"Wholesale",
+"c"
 ],
 "PHM": [
 "PULTEGROUP INC/MI/",
@@ -3518,9 +3598,10 @@
 ],
 "RS": [
 "RELIANCE, INC.",
-"",
+"materials",
 "Wholesale-Metals Service Centers & of fices",
-"Wholesale"
+"Wholesale",
+"c"
 ],
 "AFRM": [
 "Affirm Holdings, Inc.",
@@ -3590,15 +3671,17 @@
 ],
 "AMCR": [
 "Amcor plc",
-"",
+"materials",
 "Miscellaneous Manufacturing Industries",
-"Almost Nothing"
+"Almost Nothing",
+"c"
 ],
 "EFX": [
 "EQUIFAX INC",
-"",
+"financials",
 "Services-Consumer Credit Reporting, Collection Agencies",
-"Business Services"
+"Business Services",
+"c"
 ],
 "EVRG": [
 "Evergy, Inc.",
@@ -3608,15 +3691,17 @@
 ],
 "BR": [
 "BROADRIDGE FINANCIAL SOLUTIONS, INC.",
-"",
+"financials",
 "Services-Business Services, NEC",
-"Business Services"
+"Business Services",
+"c"
 ],
 "TOST": [
 "Toast, Inc.",
-"",
+"technology",
 "Services-Computer Processing & Data Preparation",
-"Business Services"
+"Business Services",
+"c"
 ],
 "EXE": [
 "EXPAND ENERGY Corp",
@@ -3626,9 +3711,10 @@
 ],
 "FTV": [
 "Fortive Corp",
-"",
+"industrials",
 "Industrial Instruments For Measurement, Display, and Control",
-"Measuring and Control Equipment"
+"Measuring and Control Equipment",
+"i"
 ],
 "TSCO": [
 "TRACTOR SUPPLY CO /DE/",
@@ -3674,9 +3760,10 @@
 ],
 "RDDT": [
 "Reddit, Inc.",
-"",
+"communication",
 "Services-Computer Processing & Data Preparation",
-"Business Services"
+"Business Services",
+"c"
 ],
 "SNA": [
 "Snap-on Inc",
@@ -3728,9 +3815,10 @@
 ],
 "ROL": [
 "ROLLINS INC",
-"",
+"industrials",
 "Services-To Dwellings & Other Buildings",
-"Business Services"
+"Business Services",
+"i"
 ],
 "GIS": [
 "GENERAL MILLS INC",
@@ -3776,15 +3864,17 @@
 ],
 "RBA": [
 "RB GLOBAL INC.",
-"",
+"industrials",
 "Services-Business Services, NEC",
-"Business Services"
+"Business Services",
+"i"
 ],
 "GPC": [
 "GENUINE PARTS CO",
-"",
+"consumer_discretionary",
 "Wholesale-Motor Vehicle Supplies & New Parts",
-"Wholesale"
+"Wholesale",
+"c"
 ],
 "SMCI": [
 "Super Micro Computer, Inc.",
@@ -3812,9 +3902,10 @@
 ],
 "CSL": [
 "CARLISLE COMPANIES INC",
-"",
+"materials",
 "Fabricated Rubber Products, NEC",
-"Rubber and Plastic Products"
+"Rubber and Plastic Products",
+"i"
 ],
 "INVH": [
 "Invitation Homes Inc.",
@@ -3860,9 +3951,10 @@
 ],
 "FICO": [
 "FAIR ISAAC CORP",
-"",
+"financials",
 "Services-Business Services, NEC",
-"Business Services"
+"Business Services",
+"c"
 ],
 "SUI": [
 "SUN COMMUNITIES INC",
@@ -3878,9 +3970,10 @@
 ],
 "TRU": [
 "TransUnion",
-"",
+"financials",
 "Services-Consumer Credit Reporting, Collection Agencies",
-"Business Services"
+"Business Services",
+"c"
 ],
 "DOCU": [
 "DOCUSIGN, INC.",
@@ -3908,9 +4001,10 @@
 ],
 "FIS": [
 "Fidelity National Information Services, Inc.",
-"",
+"financials",
 "Services-Business Services, NEC",
-"Business Services"
+"Business Services",
+"c"
 ],
 "ARCC": [
 "ARES CAPITAL CORP",
@@ -3950,9 +4044,10 @@
 ],
 "CSGP": [
 "COSTAR GROUP, INC.",
-"",
+"real_estate",
 "Services-Business Services, NEC",
-"Business Services"
+"Business Services",
+"c"
 ],
 "CRCL": [
 "Circle Internet Group, Inc.",
@@ -3962,15 +4057,17 @@
 ],
 "TRMB": [
 "TRIMBLE INC.",
-"",
+"technology",
 "Measuring & Controlling Devices, NEC",
-"Measuring and Control Equipment"
+"Measuring and Control Equipment",
+"c"
 ],
 "WSO": [
 "WATSCO INC",
-"",
+"industrials",
 "Wholesale-Hardware & Plumbing & Heating Equipment & Supplies",
-"Wholesale"
+"Wholesale",
+"i"
 ],
 "BJ": [
 "BJ's Wholesale Club Holdings, Inc.",
@@ -4004,9 +4101,10 @@
 ],
 "DPZ": [
 "DOMINOS PIZZA INC",
-"",
+"consumer_discretionary",
 "Wholesale-Groceries & Related Products",
-"Wholesale"
+"Wholesale",
+"c"
 ],
 "LII": [
 "LENNOX INTERNATIONAL INC",
@@ -4022,9 +4120,10 @@
 ],
 "IT": [
 "GARTNER INC",
-"",
+"technology",
 "Services-Management Services",
-"Business Services"
+"Business Services",
+"c"
 ],
 "COO": [
 "COOPER COMPANIES, INC.",
@@ -4076,15 +4175,17 @@
 ],
 "ZG": [
 "ZILLOW GROUP, INC.",
-"",
+"real_estate",
 "Services-Business Services, NEC",
-"Business Services"
+"Business Services",
+"c"
 ],
 "CTVA": [
 "Corteva, Inc.",
-"",
+"materials",
 "Agricultural Production-Crops",
-"Agriculture"
+"Agriculture",
+"c"
 ],
 "AVAV": [
 "AeroVironment Inc",
@@ -4160,9 +4261,10 @@
 ],
 "BABAF": [
 "Alibaba Group Holding Ltd",
-"",
+"consumer_discretionary",
 "Services-Business Services, NEC",
-"Business Services"
+"Business Services",
+"c"
 ],
 "NVSEF": [
 "NOVARTIS AG",
@@ -4334,9 +4436,10 @@
 ],
 "RLXXF": [
 "RELX PLC",
-"",
+"industrials",
 "Services-Business Services, NEC",
-"Business Services"
+"Business Services",
+"i"
 ],
 "RBGPF": [
 "RECKITT BENCKISER GROUP PLC",
@@ -4568,9 +4671,10 @@
 ],
 "Z": [
 "ZILLOW GROUP, INC.",
-"",
+"real_estate",
 "Services-Business Services, NEC",
-"Business Services"
+"Business Services",
+"c"
 ],
 "FCNCB": [
 "FIRST CITIZENS BANCSHARES INC /DE/",
@@ -4586,9 +4690,10 @@
 ],
 "AMCCF": [
 "Amcor plc",
-"",
+"materials",
 "Miscellaneous Manufacturing Industries",
-"Almost Nothing"
+"Almost Nothing",
+"c"
 ],
 "ADTTF": [
 "ADVANTEST CORP",
@@ -4622,15 +4727,17 @@
 ],
 "GFIOF": [
 "GOLD FIELDS LTD",
-"",
+"materials",
 "Gold and Silver Ores",
-"Precious Metals"
+"Precious Metals",
+"i"
 ],
 "WSO-B": [
 "WATSCO INC",
-"",
+"industrials",
 "Wholesale-Hardware & Plumbing & Heating Equipment & Supplies",
-"Wholesale"
+"Wholesale",
+"i"
 ],
 "BRZL": [
 "BANK OF MONTREAL /CAN/",
@@ -4640,9 +4747,10 @@
 ],
 "SMTOF": [
 "SUMITOMO ELECTRIC INDUSTRIES LTD/ADR/",
-"",
+"industrials",
 "American Depositary Receipts",
-"Personal Services"
+"Personal Services",
+"c"
 ],
 "CMSA": [
 "CMS ENERGY CORP",
@@ -4730,9 +4838,10 @@
 ],
 "TMSOF": [
 "THOMSON REUTERS CORP /CAN/",
-"",
+"communication",
 "Miscellaneous Publishing",
-"Printing and Publishing"
+"Printing and Publishing",
+"i"
 ],
 "FORFF": [
 "Fortis Inc.",
@@ -4796,9 +4905,10 @@
 ],
 "AEMRF": [
 "AGNICO EAGLE MINES LTD",
-"",
+"materials",
 "Gold and Silver Ores",
-"Precious Metals"
+"Precious Metals",
+"i"
 ],
 "WFCNP": [
 "WELLS FARGO & COMPANY/MN",
@@ -4928,9 +5038,10 @@
 ],
 "BBAAY": [
 "Alibaba Group Holding Ltd",
-"",
+"consumer_discretionary",
 "Services-Business Services, NEC",
-"Business Services"
+"Business Services",
+"c"
 ],
 "PBNAF": [
 "PEMBINA PIPELINE CORP",
@@ -5006,9 +5117,10 @@
 ],
 "NEMCL": [
 "NEWMONT Corp /DE/",
-"",
+"materials",
 "Gold and Silver Ores",
-"Precious Metals"
+"Precious Metals",
+"i"
 ],
 "RVMDW": [
 "Revolution Medicines, Inc.",
@@ -5456,9 +5568,10 @@
 ],
 "NSKFF": [
 "Kongsberg Gruppen ASA/ADR",
-"",
+"industrials",
 "American Depositary Receipts",
-"Personal Services"
+"Personal Services",
+"c"
 ],
 "KKRT": [
 "KKR & Co. Inc.",
