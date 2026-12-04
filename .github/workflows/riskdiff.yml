@@ -1,0 +1,35 @@
+name: risk factor changes
+on:
+  schedule:
+    # weekdays 22:17 UTC (07:17 in Seoul), after most US filings of the day are in EDGAR
+    - cron: "17 22 * * 1-5"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Re-read only companies with a new 10-K or 10-Q (rules in research/riskdiff/preregistration.json)
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python scripts/risk_diff.py --selftest && python scripts/risk_diff.py refresh
+      - name: Rebuild the public page data
+        run: python scripts/build_site.py
+      - name: Commit
+        run: |
+          git config user.name "risk-ledger-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add research/riskdiff/diff.json docs
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -m "risk factors: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git fetch origin main
+          bash scripts/guard.sh "$(git merge-base HEAD origin/main)"   # the workflow token's push does not start guard.yml, so check here
+          git push

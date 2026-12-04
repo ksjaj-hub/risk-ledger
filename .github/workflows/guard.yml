@@ -40,6 +40,8 @@ jobs:
         run: python scripts/shadow_ciss.py --selftest
       - name: Weekly notes already out rebuild as published, and a rule v4 note matches the home page's numbers
         run: python scripts/build_weekly.py --selftest
+      - name: The ticker list's float pick and the Risk Factors comparison work on fixed text, and the saved list follows from its rules
+        run: python scripts/ticker_sectors.py --selftest && python scripts/ticker_sectors.py --check && python scripts/risk_diff.py --selftest
       - name: Every card is checked against the selection criteria
         run: python scripts/selection_check.py --check
       - name: Government source readers
