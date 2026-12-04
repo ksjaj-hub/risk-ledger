@@ -1,0 +1,88 @@
+{
+ "computed": "2026-12-04T07:37Z",
+ "plan": "research/disclosure/preregistration4.json",
+ "asof": "2026-12-04",
+ "R4_reading_check": {
+  "read": 60,
+  "about_the_risk": 50,
+  "share": 0.8333,
+  "per_theme": {
+   "tariffs": [
+    6,
+    6
+   ],
+   "export_controls": [
+    5,
+    6
+   ],
+   "ukraine": [
+    6,
+    6
+   ],
+   "pandemic": [
+    3,
+    6
+   ],
+   "bank_stress": [
+    2,
+    3
+   ],
+   "debt_ceiling": [
+    2,
+    3
+   ],
+   "gov_shutdown": [
+    6,
+    6
+   ],
+   "inflation": [
+    3,
+    6
+   ],
+   "supply_chain": [
+    6,
+    6
+   ],
+   "middle_east": [
+    6,
+    6
+   ],
+   "recession": [
+    5,
+    5
+   ],
+   "brexit": [
+    0,
+    1
+   ]
+  },
+  "themes_removed": [
+   "pandemic",
+   "inflation"
+  ],
+  "pass": false
+ },
+ "reported_not_a_test": {
+  "shown_sentence_same_mark": [
+   56,
+   60
+  ],
+  "flag_rate": {
+   "new": {
+    "companies_with_filings": 232,
+    "flags_in_window": 250,
+    "flags_per_company_per_year": 0.539,
+    "companies_with_any_flag": 151,
+    "latest_filing_with_a_flag": 9
+   },
+   "seen": {
+    "companies_with_filings": 298,
+    "flags_in_window": 264,
+    "flags_per_company_per_year": 0.443,
+    "companies_with_any_flag": 183,
+    "latest_filing_with_a_flag": 10
+   }
+  },
+  "events_in_pool": 250
+ }
+}
