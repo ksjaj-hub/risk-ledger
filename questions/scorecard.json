@@ -1,13 +1,13 @@
 {
  "note": "Brier score, lower is better. One probability per question, never revised. Fewer than about 30 settled questions say very little.",
  "questions": 6,
- "settled": 0,
+ "settled": 3,
  "void": 0,
- "releases_settled": 0,
- "next_release": "2026-12-04",
- "brier": null,
- "always_50pct": null,
- "no_change": null,
+ "releases_settled": 1,
+ "next_release": "2026-12-09",
+ "brier": 0.1625,
+ "always_50pct": 0.25,
+ "no_change": 0.6667,
  "if_exactly_right_all": {
   "questions": 6,
   "expected_brier": 0.2171,
@@ -24,7 +24,8 @@
    "p": 0.35,
    "no_change": 0,
    "void": false,
-   "outcome": null
+   "outcome": 0,
+   "brier": 0.1225
   },
   {
    "id": "2026-12-04-jobs-payrolls",
@@ -34,7 +35,8 @@
    "p": 0.55,
    "no_change": 1,
    "void": false,
-   "outcome": null
+   "outcome": 0,
+   "brier": 0.3025
   },
   {
    "id": "2026-12-04-jobs-earnings",
@@ -44,7 +46,8 @@
    "p": 0.25,
    "no_change": 1,
    "void": false,
-   "outcome": null
+   "outcome": 0,
+   "brier": 0.0625
   },
   {
    "id": "2026-12-09-fomc-hike",
