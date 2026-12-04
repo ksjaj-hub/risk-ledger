@@ -91,6 +91,9 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
             const sm=[...document.querySelectorAll("a,button,input,summary")].filter(vis).filter(e=>e.getBoundingClientRect().height<44);if(sm.length)bad.push(sm.length+" tap targets under 44px: "+sm[0].textContent.slice(0,20));
             await loadTk();for(const k of Object.keys(TK.x)){tkGo(k);if(!document.querySelector("#tkr .hr"))bad.push("no card for "+k)}
             tkGo("NVDA");const h3=document.querySelector("#tkr h3"),n=[...document.querySelectorAll("#tkr h3 ~ *")];let d=0;for(const e of n){if(e.tagName==="H3")break;if(e.classList.contains("hr"))d++}if(d!==3)bad.push("NVDA names "+d+" cards, not 3");
+            // the filings fold opened (CME is one of the 300 covered companies, so the fold is always there): its links are tap targets too
+            tkGo("CME");let fd=null;for(let i=0;i<40&&!(fd=document.querySelector("#tkr details.fil"));i++)await new Promise(r=>setTimeout(r,100));
+            if(!fd)bad.push("no filings fold for CME");else{fd.open=true;const s2=[...document.querySelectorAll("#tkr a,#tkr button,#tkr summary")].filter(vis).filter(e=>e.getBoundingClientRect().height<44);if(s2.length)bad.push(s2.length+" tap targets under 44px in the open filings fold: "+s2[0].textContent.slice(0,20));fd.open=false}
             tkGo("zzzz");if(!document.querySelector("#tkr h2"))bad.push("unknown ticker shows nothing");tkGo("");return bad});await q.close()}
         // the Risks list (stage 2 of the design of 2026-12-02), in both languages: the first view within four phone screens, eight rows until
         // "show all", nearest deadline first, every open row with its deadline and both odds by name, no percentage standing alone;
@@ -136,7 +139,7 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
   }finally{await b.close();srv.kill()}
   add("screen","no_script_errors",errs===0,`${errs} errors`,"0");
   add("screen","risk_list",list.length===0,`${list.length} problems${list.length?": "+list.slice(0,3).join("; "):""}`,"0 (Risks list within 4 phone screens, 8 rows first, deadline order, both odds named on every row; home within 2 screens on a notice day)");
-  add("screen","home_entrance",home.length===0,`${home.length} problems${home.length?": "+home.slice(0,3).join("; "):""}`,"0 (ticker box on the first phone screen, home within 2 screens, one email field, every named ticker gives its cards)");
+  add("screen","home_entrance",home.length===0,`${home.length} problems${home.length?": "+home.slice(0,3).join("; "):""}`,"0 (ticker box on the first phone screen, home within 2 screens, one email field, every named ticker gives its cards, the opened filings fold has 44px tap targets)");
   add("screen","no_sideways_scroll",scroll===0,`${scroll} pages scroll sideways`,"0");
   add("screen","internal_links",broken.length===0,`${broken.length} broken${broken.length?": "+[...new Set(broken)].slice(0,3).join(", "):""}`,"0 (links inside the site; outside links are not checked)");
   add("screen","text_contrast",lowc.length===0,`${lowc.length} texts below the AA contrast ratio${lowc.length?": "+[...new Set(lowc)].slice(0,3).join("; "):""}`,"0 (4.5:1 for normal text, 3:1 for large)");
