@@ -1,5 +1,5 @@
 {
- "checked_at_utc": "2026-12-03T11:09Z",
+ "checked_at_utc": "2026-12-04T07:58Z",
  "passed": 26,
  "total": 26,
  "checks": [
@@ -141,7 +141,7 @@
    "id": "home_entrance",
    "pass": true,
    "now": "0 problems",
-   "bar": "0 (ticker box on the first phone screen, home within 2 screens, one email field, every named ticker gives its cards)"
+   "bar": "0 (ticker box on the first phone screen, home within 2 screens, one email field, every named ticker gives its cards, the opened filings fold has 44px tap targets)"
   },
   {
    "area": "screen",
@@ -182,7 +182,7 @@
    "area": "screen",
    "id": "page_weight",
    "pass": true,
-   "now": "first screen 197 KB in English, 212 KB in Korean; with every card and tab opened 496 KB and 534 KB",
+   "now": "first screen 202 KB in English, 218 KB in Korean; with every card and tab opened 522 KB and 539 KB",
    "bar": "300 KB or less on the first screen, in both languages"
   }
  ],

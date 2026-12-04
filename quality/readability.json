@@ -1,12 +1,12 @@
 {
- "measured_at_utc": "2026-12-03T11:09Z",
+ "measured_at_utc": "2026-12-04T07:58Z",
  "label": "",
  "viewport": "390x844",
  "tabs": {
   "ko": {
    "home": {
     "screens": 1.8,
-    "chars": 553,
+    "chars": 549,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
@@ -147,7 +147,7 @@
   "en": {
    "home": {
     "screens": 1.9,
-    "chars": 921,
+    "chars": 915,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
@@ -225,7 +225,7 @@
    },
    "record": {
     "screens": 2.8,
-    "chars": 5295,
+    "chars": 5293,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,

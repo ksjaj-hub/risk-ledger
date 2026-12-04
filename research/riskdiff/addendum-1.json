@@ -1,0 +1,17 @@
+{
+ "written": "2026-12-04, during the first run, before the full run and before any reading-check item was drawn or read",
+ "why": "The first run stopped after 211 of 666 companies. 18 of 159 companies with two 10-Ks had no section found, among them Microsoft, Mastercard and Oracle. Two causes were implementation faults against the extraction rule as written; they are fixed here. Nothing in preregistration.json is edited.",
+ "seen_before_this": "Extraction status and sentence counts of those 211 companies, and the shown sentences of Apple, Nvidia and JPMorgan (read once to check the code ran) and of Visa (page layout preview). No reading-check item.",
+ "changes": [
+  {
+   "what": "Inline HTML tags (span, font, b) are removed without inserting a space. Block tags still become line breaks.",
+   "reason": "Filers split words across styled spans ('RIS<span>K FACTORS', 'R isk Factors'), so the heading the rule names was not found and quotes showed broken words ('authori ty')."
+  },
+  {
+   "what": "When several 'Item 1A Risk Factors' headings reach the same end heading, the first of them starts the section (the rule still takes the last end heading that qualifies, which skips the table of contents).",
+   "reason": "Some filers repeat 'Item 1A. Risk Factors' as a running header on every page (Mastercard). Taken literally, 'the last heading' then kept only the last page of the section."
+  }
+ ],
+ "not_changed": "Thresholds (0.5 similarity, 12 to 120 words, 30 sentences, 2,000 characters), the primary-document-only rule, the heading words, the draw and both pass bars. Filers that put Risk Factors in an exhibit (most large banks) or without an 'Item 1A' heading (GE, Intel, McDonald's, ICE's '1(A)') stay 'not found', and the page shows nothing for them.",
+ "effect_on_C1": "C1 now measures an extraction that was corrected after seeing failures on 211 companies, so it is weaker evidence than planned. results.json reports C1 on all companies and, separately, on the companies after the first 211 in run order, which no fix was made against."
+}

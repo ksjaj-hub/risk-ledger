@@ -1,0 +1,17 @@
+{
+ "note": "Names of the 12 themes of research/disclosure/preregistration3.json for the ticker box, and which open card each theme is about. The link to a card is AFMX's judgment, not a finding of the reading checks, and the page says so. A theme with no card here links to none. Edited by hand; scripts/ticker_filings.py --check fails on a theme or card id that does not exist.",
+ "themes": {
+  "tariffs": {"en": "Tariffs", "ko": "관세", "cards": ["2026-us-excess-capacity-tariffs"]},
+  "export_controls": {"en": "Export controls", "ko": "수출 규제", "cards": ["2026-us-ai-chip-export-rules"]},
+  "ukraine": {"en": "Ukraine war", "ko": "우크라이나 전쟁", "cards": ["2022-russia-ukraine-war-oil-sanctions"]},
+  "pandemic": {"en": "Pandemic", "ko": "감염병 유행", "cards": []},
+  "bank_stress": {"en": "Bank failures", "ko": "은행 부실", "cards": []},
+  "debt_ceiling": {"en": "US debt limit", "ko": "미국 부채 한도", "cards": ["2027-us-debt-limit"]},
+  "gov_shutdown": {"en": "Government shutdown", "ko": "정부 셧다운", "cards": ["2026-us-appropriations-lapse"]},
+  "inflation": {"en": "Inflation", "ko": "물가 상승", "cards": ["2026-fed-rate-hikes"]},
+  "supply_chain": {"en": "Supply chain disruption", "ko": "공급망 차질", "cards": []},
+  "middle_east": {"en": "Middle East conflict", "ko": "중동 분쟁", "cards": ["2026-us-iran-war-oil"]},
+  "recession": {"en": "Recession", "ko": "경기 침체", "cards": []},
+  "brexit": {"en": "Brexit", "ko": "브렉시트", "cards": []}
+ }
+}

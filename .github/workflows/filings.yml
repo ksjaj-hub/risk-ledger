@@ -1,0 +1,40 @@
+name: ticker filings
+on:
+  schedule:
+    # Tuesday to Saturday, 06:17 UTC: the SEC has posted the previous US business day's filings by then
+    - cron: "17 6 * * 2-6"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ticker-filings
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read 10-K and 10-Q filings not read before, then rebuild the ticker box's filing lines
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          python scripts/ticker_filings.py --selftest
+          python scripts/ticker_filings.py fetch
+          python scripts/ticker_filings.py build
+          python scripts/ticker_filings.py --check
+      - name: Commit
+        run: |
+          git config user.name "risk-ledger-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add research/disclosure/live docs/f
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -m "filings: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git fetch origin main
+          bash scripts/guard.sh "$(git merge-base HEAD origin/main)"   # the workflow token's push does not start guard.yml, so check here
+          git push

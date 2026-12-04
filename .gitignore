@@ -2,3 +2,4 @@ __pycache__/
 private/
 research/own/series/
 .claude/settings.local.json
+research/riskdiff/rows.jsonl

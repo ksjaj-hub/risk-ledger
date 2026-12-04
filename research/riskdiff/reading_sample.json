@@ -1,0 +1,485 @@
+{
+ "seed": 20261204,
+ "items": [
+  {
+   "i": 0,
+   "cik": 1402057,
+   "kind": "dropped",
+   "s": "When made public or otherwise known to us, we attempt to remediate or mitigate these vulnerabilities following guidance provided by the software vendor, and/or appropriate authorities, and before the vulnerability is successfully used in a cyberattack against our systems.",
+   "closest": "Factors not currently known to us or that we currently deem to be immaterial may also materially and adversely affect our business, results of operations, and cash flows.",
+   "sim": 0.074
+  },
+  {
+   "i": 1,
+   "cik": 804328,
+   "kind": "dropped",
+   "s": "Examples (some of which are strategic partners of ours in other areas) include Broadcom, HiSilicon, MediaTek, Mobileye, Nvidia, NXP Semiconductors, Qorvo, Samsung, Skyworks, Texas Instruments and UNISOC.",
+   "closest": "In addition, governments have in the past and may in the future propose and/or enact policies concerning standard-essential patents that may have various consequences, some of which may be detrimental, such as by devaluing standard-essential patents or disrupting worldwide technology standards.",
+   "sim": 0.077
+  },
+  {
+   "i": 2,
+   "cik": 731802,
+   "kind": "dropped",
+   "s": "We maintain liability and property insurance coverage in place for many of these hazards and risks.",
+   "closest": "Even though we have insurance coverage in place for many of these cyber-related risks, if such an attack or act of terrorism were to occur, our operations and financial results could be adversely affected to the extent not fully covered by such insurance coverage.",
+   "sim": 0.467
+  },
+  {
+   "i": 3,
+   "cik": 73309,
+   "kind": "added",
+   "s": "After recent years of weakened effectiveness due to country exemptions and product exclusions, steel tariffs first imposed in 2018 under Section 232 of the Trade Expansion Act were fully reinstated in 2025 without exceptions or exclusions, and were broadened to cover approximately 600 fabricated steel products.",
+   "closest": "In 2018, a 25% tariff or quota limits were imposed under the first Trump Administration under Section 232 of the Trade Expansion Act on all imported steel products for an indefinite period of time.",
+   "sim": 0.273
+  },
+  {
+   "i": 4,
+   "cik": 1137789,
+   "kind": "added",
+   "s": "Actual or perceived cybersecurity vulnerabilities or software or firmware defects affecting our products or services could also expose our customers' systems, data, or operations to unauthorized access or other adverse impacts.",
+   "closest": "Defects in our products could also result in legal actions by our customers for breach of warranty, property damage, injury or death.",
+   "sim": 0.143
+  },
+  {
+   "i": 5,
+   "cik": 2011641,
+   "kind": "qadded",
+   "s": "The acquired deferred tax liabilities primarily reflect differences between the financial reporting basis and tax basis of acquired intangible assets.",
+   "closest": "Integration of businesses into our internal control system could cause us to fail to meet our financial reporting obligations.",
+   "sim": 0.056
+  },
+  {
+   "i": 6,
+   "cik": 7084,
+   "kind": "qadded",
+   "s": "Risk Factors\" in the Company's Annual Report on Form 10-K for the year ended December 31, 2025.",
+   "closest": "The risks described below, as well as the other information contained in this Annual Report on Form 10-K, should be carefully considered.",
+   "sim": 0.278
+  },
+  {
+   "i": 7,
+   "cik": 740260,
+   "kind": "added",
+   "s": "While AI tools may facilitate optimization and operational efficiencies, they also have the potential for inaccuracy, bias, infringement or misappropriation of intellectual property.",
+   "closest": "A high level of indebtedness on an absolute basis or as a ratio to our cash flow could also have the following consequences:",
+   "sim": 0.091
+  },
+  {
+   "i": 8,
+   "cik": 1315098,
+   "kind": "added",
+   "s": "The system is designed to enable chat only between users in similar age groups or Trusted Connections.",
+   "closest": "These additional restrictions will likely have an adverse impact on our revenue and bookings from users in Texas in the near term.",
+   "sim": 0.062
+  },
+  {
+   "i": 9,
+   "cik": 1645590,
+   "kind": "qadded",
+   "s": "Our operations and financial results are subject to various risks and uncertainties, including those described in Part I, Item 1A, \"Risk Factors\" in our Annual Report on Form 10-K for the fiscal period ended October 31, 2025, and Part II, Item IA, \"Risk Factors\" in our Quarterly Report on Form 10-Q for the fiscal period ended April 30, 2026, which could adversely affect our business, financial condition, results of operations, cash flows, and the trading price of our common stock.",
+   "closest": "Each of these risks could negatively affect our business, financial position, results of operations, and cash flows.",
+   "sim": 0.438
+  },
+  {
+   "i": 10,
+   "cik": 1604821,
+   "kind": "added",
+   "s": "AI and ML systems are complex and may generate inaccurate or unintended outputs due to design limitations, algorithmic flaws, or deficiencies in training data.",
+   "closest": "We are and may become subject to counterclaims by patent infringement defendants.",
+   "sim": 0.091
+  },
+  {
+   "i": 11,
+   "cik": 895728,
+   "kind": "added",
+   "s": "For example, Enbridge utilizes cloud-based platforms and internal AI assistants to make workflows and data analysis more efficient.",
+   "closest": "Furthermore, media reports about a cyber attack or other significant security incident affecting Enbridge, whether accurate or not, or, under certain circumstances, our failure to make adequate or timely disclosures to the public, law enforcement, other regulatory agencies or affected individuals following any such event, whether due to delayed discovery or otherwise, could negatively impact our operating results and result in other adverse consequences, including damage to our reputation or competitiveness, harm to our relationships with customers, partners, suppliers, investors, and other third parties, interruption to our management, remediation or increased protection costs, significant litigation or regulatory action, fines or penalties, all of which could materially adversely affect our business, operations, reputation or financial results.",
+   "sim": 0.056
+  },
+  {
+   "i": 12,
+   "cik": 916076,
+   "kind": "added",
+   "s": "Limited availability or higher rates for trucks and licensed drivers, rail service and cars, port capacity, or pipeline interruptions can delay deliveries, reduce operating days, or force us to source from higher-cost alternatives.",
+   "closest": "Transportation logistics play an important role in allowing us to supply products to our customers, whether by road, rail or water.",
+   "sim": 0.05
+  },
+  {
+   "i": 13,
+   "cik": 874716,
+   "kind": "qadded",
+   "s": "Additional risks and uncertainties not currently known to us or that we currently deem to be immaterial also may materially adversely affect our business, financial condition, or future results.",
+   "closest": "Any of these could adversely affect our business, financial condition, or results of operations.",
+   "sim": 0.462
+  },
+  {
+   "i": 14,
+   "cik": 912593,
+   "kind": "qadded",
+   "s": "There have been no material changes to the disclosure on these matters as set forth in such reports.",
+   "closest": "•the laws, rules, and regulations applicable in such jurisdictions outside of the U.S., including those related to property ownership by foreign entities, consumer and data protection, privacy, network security, encryption, payments, and restricting us from removing profits earned from activities within the country to the U.S.",
+   "sim": 0.118
+  },
+  {
+   "i": 15,
+   "cik": 1032975,
+   "kind": "added",
+   "s": "For example, the recent armed conflict in the Middle East has disrupted the supply to our distribution center in Dubai, which serves the EMEA region, and has impacted our distribution partners' ability to reach customers in the region.",
+   "closest": "We may also increase our investments to grow sales in emerging markets, such as Latin America, Eastern Europe, the Middle East and Africa.",
+   "sim": 0.091
+  },
+  {
+   "i": 16,
+   "cik": 804328,
+   "kind": "dropped",
+   "s": "The OECD, representing a coalition of member countries, has made certain changes, including the Pillar Two framework, which imposes a minimum tax of 15% in each taxing jurisdiction.",
+   "closest": "We are subject to many complex environmental, health and safety laws, regulations and rules in each jurisdiction in which we operate our manufacturing and other facilities.",
+   "sim": 0.04
+  },
+  {
+   "i": 17,
+   "cik": 1091667,
+   "kind": "dropped",
+   "s": "Many of the provisions enacted under the 2017 Tax Cuts and Jobs Act are set to expire at the end of 2025.",
+   "closest": "The lead independent director of the Board of Directors of Charter at the Closing will be Eric L.",
+   "sim": 0.118
+  },
+  {
+   "i": 18,
+   "cik": 1560385,
+   "kind": "dropped",
+   "s": "Live Nation relies on a combination of laws and contractual restrictions with employees, customers, suppliers, affiliates and others to establish and protect these proprietary rights.",
+   "closest": "Formula 1 and MotoGP's respective businesses are subject to laws and regulations, including advertising, media rights, environmental and health and safety laws and regulations.",
+   "sim": 0.045
+  },
+  {
+   "i": 19,
+   "cik": 1393311,
+   "kind": "qadded",
+   "s": "•the additional complexities of combining companies with different histories, cultures, markets, strategies and customer bases;",
+   "closest": "",
+   "sim": 0.0
+  },
+  {
+   "i": 20,
+   "cik": 64803,
+   "kind": "added",
+   "s": "•The \"Working Families Tax Cut Act,\" formerly the \"One Big Beautiful Bill Act,\" of 2025 makes changes to Medicaid eligibility rules and financing which will lead to reduced eligibility for Medicaid beneficiaries, particularly expansion populations, and reduced state funding, which will impact Medicaid benefits and payment rates.",
+   "closest": "•In April 2024, CMS issued its final notice detailing final 2025 Medicare Advantage payment rates.",
+   "sim": 0.071
+  },
+  {
+   "i": 21,
+   "cik": 1109357,
+   "kind": "qadded",
+   "s": "The TMA provides that Exelon will reimburse Constellation when those allocated tax attribute carryforwards are utilized.",
+   "closest": "",
+   "sim": 0.0
+  },
+  {
+   "i": 22,
+   "cik": 1001838,
+   "kind": "added",
+   "s": "Recently, in February 2026, clashes between organized crime factions and federal authorities in Jalisco and Guanajuato resulted in periods of instability, disrupting commercial and logistics activities in such areas.",
+   "closest": "In February 2022, the railway between Cuajone and Ilo was blocked and Viña Blanca water reservoir facilities were seized, cutting off the water supply to some residents of the Cuajone mining camp.",
+   "sim": 0.071
+  },
+  {
+   "i": 23,
+   "cik": 1467858,
+   "kind": "qadded",
+   "s": "There have been no material changes to the Risk Factors disclosed in our 2025 Form 10-K, other than as set forth in Part II, Item 1A.",
+   "closest": "For a discussion of economic and market trends, see the \"Overview\" section in Part II, Item 7.",
+   "sim": 0.188
+  },
+  {
+   "i": 24,
+   "cik": 726728,
+   "kind": "dropped",
+   "s": "The $800 million term loan agreement and the $500 million term loan agreement became effective upon the closing of the Merger on January 23, 2024.",
+   "closest": "As of December 31, 2025, we also had a total of $25.3 billion of outstanding unsecured senior debt securities (excluding unamortized net original issuance premiums, deferred financing costs and basis adjustments on interest rate swaps designated as fair value hedges), including approximately $5.4 billion denominated in Sterling (of which $1.2 billion is related to our privately placed Sterling notes), $2.8 billion denominated in Euro thereunder, and approximately $37.9 million of outstanding mortgage debt (excluding unamortized net discounts and deferred financing costs).",
+   "sim": 0.105
+  },
+  {
+   "i": 25,
+   "cik": 1065280,
+   "kind": "qadded",
+   "s": "There have been no material changes from the risk factors previously disclosed under the heading \"Risk Factors\" in the Company's Annual Report on Form 10-K for the year ended December 31, 2025.",
+   "closest": "Such commitments, to the extent estimable under accounting standards, are included in the Contractual Obligations section of Part II, Item 7, \"Management's Discussion and Analysis of Financial Condition and Results of Operations\" and Note 9, Commitments and Contingencies in the accompanying notes to our consolidated financial statements included in Part II, Item 8, \"Financial Statements and Supplementary Data\" of this Annual Report on Form 10-K.",
+   "sim": 0.188
+  },
+  {
+   "i": 26,
+   "cik": 1478242,
+   "kind": "added",
+   "s": "We are also investing significantly in our AI strategy by launching AI-enabled solutions across our business units, developing AI agents for internal use and external offerings, and developing relationships with key strategic partners across the health-tech sector to foster collaboration and facilitate interoperability amongst AI-enabled solutions.",
+   "closest": "If we are unsuccessful at investing in growth opportunities, our business could be materially and adversely affected.",
+   "sim": 0.125
+  },
+  {
+   "i": 27,
+   "cik": 857005,
+   "kind": "added",
+   "s": "While we have not, to date, identified any material cybersecurity incident, future incidents could be material, individually or in the aggregate.",
+   "closest": "We have divested, and may in the future divest, businesses, product lines, or other assets as part of our ongoing business strategy.",
+   "sim": 0.1
+  },
+  {
+   "i": 28,
+   "cik": 814547,
+   "kind": "added",
+   "s": "This complexity makes forecasting of revenues in any given period more difficult.",
+   "closest": "In addition, the volume of our Scores sales depends heavily on macroeconomic conditions, including, for example, the volume of transactions in the U.S. mortgage and credit card markets, which account for a significant portion of the revenues in our Scores segment.",
+   "sim": 0.091
+  },
+  {
+   "i": 29,
+   "cik": 883241,
+   "kind": "qadded",
+   "s": "In addition, we have discovered unauthorized third-party access to our and our customers' proprietary information in various incidents by cybercriminals suspected of being financially motivated and/or state-sponsored actors.",
+   "closest": "In addition, we discovered unauthorized third-party access to our products and product license files hosted on our SolvNet Plus customer license and product delivery system in 2015.",
+   "sim": 0.308
+  },
+  {
+   "i": 30,
+   "cik": 40987,
+   "kind": "added",
+   "s": "On February 17, 2026, following a comprehensive strategic and operational review by our Board of Directors and management team, we announced our intention to separate the Company into two independent, publicly traded companies: Global Automotive and Global Industrial.",
+   "closest": "For instance, the United States imposed Section 232 tariffs on many imported products of steel and aluminum in March 2018 and expanded the tariffs to additional derivative products of steel and aluminum effective February 8, 2020.",
+   "sim": 0.065
+  },
+  {
+   "i": 31,
+   "cik": 49196,
+   "kind": "added",
+   "s": "These costs include legal, financial advisory, accounting, consulting and other advisory fees, public company filing fees and other regulatory fees and financial printing and other related costs.",
+   "closest": "A U.S. government debt default would have a material adverse impact on our business and financial performance, including a decrease in the value of Treasury bonds and other government securities held by us, which could negatively impact Huntington's and the Bank's capital positions and their ability to meet regulatory requirements.",
+   "sim": 0.087
+  },
+  {
+   "i": 32,
+   "cik": 3570,
+   "kind": "qadded",
+   "s": "There have been no material changes from the risk factors disclosed in our annual report on Form 10-K for the fiscal year ended December 31, 2025.",
+   "closest": "During the year ended December 31, 2025, our ad valorem property tax incurred was approximately $89 million across the Cheniere complex.",
+   "sim": 0.2
+  },
+  {
+   "i": 33,
+   "cik": 1811074,
+   "kind": "dropped",
+   "s": "Supply chain issues could also lead to an increase in TPWR's operating costs and disrupt its water sourcing and treatment operations, which could further negatively affect our revenues from our water offerings.",
+   "closest": "Our revenues from the sale of land are subject to substantial fluctuation.",
+   "sim": 0.182
+  },
+  {
+   "i": 34,
+   "cik": 1045810,
+   "kind": "dropped",
+   "s": "UVEUs may choose to favor their own accelerators, platforms, and systems, rather than selecting products based on merit.",
+   "closest": "The efficient operation and scalability of these processes and systems is critical to support our growth.",
+   "sim": 0.067
+  },
+  {
+   "i": 35,
+   "cik": 105770,
+   "kind": "qadded",
+   "s": "Other than the risk factor listed below, there have been no material changes to the risk factors disclosed in Part I, Item 1A of our 2025 Annual Report.",
+   "closest": "Personal injuries relating to the use of our products can also result in product liability claims being brought against us.",
+   "sim": 0.105
+  },
+  {
+   "i": 36,
+   "cik": 4962,
+   "kind": "dropped",
+   "s": "Furthermore, various provisions of the Tax Cut and Jobs Act will expire in 2025 unless extended.",
+   "closest": "Cobrand and other partner arrangements are generally entered into for a fixed period and will terminate in accordance with their terms, including at the end of the fixed period unless extended or renewed at the option of the parties, or upon early termination as a result of an event of default or otherwise.",
+   "sim": 0.133
+  },
+  {
+   "i": 37,
+   "cik": 820027,
+   "kind": "added",
+   "s": "We and our vendors, along with developers of AI solutions, rely on third‑party and commercial AI technologies that could introduce risks that are not anticipated by existing governance, vendor risk management and model oversight frameworks.",
+   "closest": "We have a vendor management process, but at times our software or service providers could push through updates that are not fully disclosed to us (or tested by them) and that could alter the control posture of their products.",
+   "sim": 0.086
+  },
+  {
+   "i": 38,
+   "cik": 2012383,
+   "kind": "added",
+   "s": "The change shortens the standard settlement period from two business days (T+2) to one business day (T+1), requiring significant operational and technological adjustments across the investment lifecycle.",
+   "closest": "Key contract transfers may be costly and complex and expose BlackRock to heightened operational and legal risks.",
+   "sim": 0.062
+  },
+  {
+   "i": 39,
+   "cik": 882184,
+   "kind": "added",
+   "s": "Initial reports of Scope 1 and Scope 2 greenhouse gas emissions under California's Climate Corporate Data Accountability Act were due in November 2026, with Scope 3 reporting and third-party assurance requirements scheduled to begin in 2027, while enforcement of California's Climate-Related Financial Risk Act has been enjoined pending appeal.",
+   "closest": "Similarly, the State of California has enacted its own legislation requiring extensive climate-related disclosures for companies deemed to be doing business in California, and other states are considering similar laws.",
+   "sim": 0.067
+  },
+  {
+   "i": 40,
+   "cik": 10795,
+   "kind": "added",
+   "s": "Where coverage exists, access may depend on the availability, timing and adequacy of coding, billing and payment mechanisms and claims processing practices.",
+   "closest": "We depend on cash on hand and cash flows from operations to make scheduled debt payments.",
+   "sim": 0.067
+  },
+  {
+   "i": 41,
+   "cik": 1664703,
+   "kind": "added",
+   "s": "These delays underscored the operational complexities inherent in coordinating large deployments with multiple external stakeholders.",
+   "closest": "",
+   "sim": 0.0
+  },
+  {
+   "i": 42,
+   "cik": 1397187,
+   "kind": "qadded",
+   "s": "Additionally, our U.S. operating entity was named as a defendant in purported consumer class actions relating to alleged tariff-related pricing actions and potential governmental tariff reimbursements.",
+   "closest": "subject us to potential regulatory enforcement activity, fines, private litigation including class actions, and other costs and might have a materially adverse impact on our reputation, business operations, financial condition, or results of operations.",
+   "sim": 0.074
+  },
+  {
+   "i": 43,
+   "cik": 1640147,
+   "kind": "added",
+   "s": "In particular, certain new product offerings, including through both internal development and strategic acquisitions, may pose different or greater data and security risks than our traditional offerings.",
+   "closest": "In particular, there is significant uncertainty surrounding the applications of intellectual property and privacy laws to AI Technology.",
+   "sim": 0.059
+  },
+  {
+   "i": 44,
+   "cik": 70858,
+   "kind": "dropped",
+   "s": "In particular, we are the subject of litigation regarding our processing of electronic payments through the Zelle network,",
+   "closest": "Also, we may be adversely impacted by matters related to fraud perpetrated against our clients in connection with their use of electronic payments (including Zelle) and other similar products and services, which could result in judgments or settlements, and adversely affect our businesses and strategies.",
+   "sim": 0.118
+  },
+  {
+   "i": 45,
+   "cik": 1585689,
+   "kind": "added",
+   "s": "Our competitors or other third parties may incorporate AI into their operations more quickly or successfully than us, or develop superior offerings with the aid of AI, which could impair our ability to compete effectively and adversely affect our results of operations.",
+   "closest": "The outcome of this regulatory activity may affect our ability to compete for direct bookings through our own internet channels.",
+   "sim": 0.211
+  },
+  {
+   "i": 46,
+   "cik": 1585689,
+   "kind": "dropped",
+   "s": "For example, we suspended payment of our quarterly cash dividend to holders of our common stock beginning in 2020 as a result of the COVID-19 pandemic and did not resume quarterly dividend payments until June 2022.",
+   "closest": "Although we currently pay a quarterly cash dividend to holders of our common stock, we may change our dividend policy at any time.",
+   "sim": 0.364
+  },
+  {
+   "i": 47,
+   "cik": 898173,
+   "kind": "added",
+   "s": "In addition, the increased adoption of artificial intelligence could heighten certain of these risks.",
+   "closest": "If we fail to adequately address any of these risks or difficulties, our stock price would likely suffer.",
+   "sim": 0.154
+  },
+  {
+   "i": 48,
+   "cik": 860730,
+   "kind": "added",
+   "s": "Among other changes, the law limits eligibility for Medicaid by imposing work or community engagement requirements for adults under age 65 in Medicaid expansion states, including states with waiver-based expansions, subject to limited exceptions.",
+   "closest": "Further, if federal contributions for Medicaid expansion populations decrease, states that expanded Medicaid might not be able to offset such funding reductions.",
+   "sim": 0.095
+  },
+  {
+   "i": 49,
+   "cik": 1758730,
+   "kind": "added",
+   "s": "In 2025, we undertook a rebranding initiative to modernize our brand identity and strengthen our market positioning.",
+   "closest": "For example, in 2024, we established offices in Dubai, United Arab Emirates, São Paulo, Brazil, Mumbai, India and Milan, Italy.",
+   "sim": 0.125
+  },
+  {
+   "i": 50,
+   "cik": 320193,
+   "kind": "added",
+   "s": "Sophisticated and widespread cybersecurity attacks pose substantial systemic risks, such as cascading failures across interconnected systems, and potential disruptions to critical infrastructure and market stability.",
+   "closest": "These investments may not achieve expected returns, and the Company may not be able to develop and market new products and services successfully.",
+   "sim": 0.048
+  },
+  {
+   "i": 51,
+   "cik": 1730168,
+   "kind": "qadded",
+   "s": "In addition, our channel partners may not provide our required contractual terms to our end customers.",
+   "closest": "We believe aggregate sales, through all channels, to our top five end customers accounted for approximately 40% of our net revenue for fiscal year 2025.",
+   "sim": 0.133
+  },
+  {
+   "i": 52,
+   "cik": 86312,
+   "kind": "dropped",
+   "s": "We also continue to receive claims from policyholders who allege that they are liable for injury or damage arising out of their alleged disposition of toxic substances.",
+   "closest": "We also continue to be involved in coverage litigation concerning a number of policyholders, some of whom have filed for bankruptcy, who in some instances have asserted that all or a portion of their asbestos-related claims are not subject to aggregate limits on coverage and/or that each individual bodily injury claim should be treated as a separate occurrence under the policy.",
+   "sim": 0.154
+  },
+  {
+   "i": 53,
+   "cik": 820318,
+   "kind": "added",
+   "s": "•inability to meet capital expenditure requirements, including during periods of relatively low free cash flow generation;",
+   "closest": "Our business is subject to various domestic and international laws and other legal requirements, including ant-competition and import/export regulations, such as the U.S.",
+   "sim": 0.067
+  },
+  {
+   "i": 54,
+   "cik": 1097864,
+   "kind": "added",
+   "s": "Our use of AI tools could also result in the loss of confidential information or intellectual property or an inability to claim or enforce intellectual property rights, as well as subject us to risks related to intellectual property infringement or misappropriation, data privacy, cybersecurity, and the unauthorized use of Company data.",
+   "closest": "the 0% Notes, the 0.50% Notes and the 3.875% Notes to require us to repurchase such notes.",
+   "sim": 0.154
+  },
+  {
+   "i": 55,
+   "cik": 1060391,
+   "kind": "dropped",
+   "s": "In response, we have both submitted comments and testified at an IRS hearing to address our concerns.",
+   "closest": "We have invested significant upfront capital costs to purchase and support our CNG vehicles and fueling stations in order to reduce our overall fleet operating costs through lower fuel expenses and to create a competitive advantage in communities that focus on protecting the environment.",
+   "sim": 0.062
+  },
+  {
+   "i": 56,
+   "cik": 1510295,
+   "kind": "dropped",
+   "s": "Moreover, our revenues may not increase immediately upon the expenditure of funds on a particular project.",
+   "closest": "We rely on a variety of systems to transport crude oil, including rail.",
+   "sim": 0.083
+  },
+  {
+   "i": 57,
+   "cik": 1800,
+   "kind": "added",
+   "s": "Additionally, the ongoing Russia-Ukraine conflict has resulted in sanctions, economic and currency volatility, higher inflation, heightened cybersecurity risks, and operational and supply chain disruptions.",
+   "closest": "Many of these factors may manifest individually or collectively, such as Russia's invasion of Ukraine which resulted in political instability, sanctions, economic and currency volatility, inflation and other operational and supply disruptions.",
+   "sim": 0.292
+  },
+  {
+   "i": 58,
+   "cik": 9389,
+   "kind": "added",
+   "s": "In addition, we may be obligated under the joint venture arrangement to assume certain costs, perform certain services or make additional capital investments.",
+   "closest": "We may be subject to disruptions in the supply or price of our raw materials;",
+   "sim": 0.143
+  },
+  {
+   "i": 59,
+   "cik": 26324,
+   "kind": "qadded",
+   "s": "There have been no material changes in our Risk Factors during the nine months ended September 30, 2026.",
+   "closest": "Unanticipated changes in our tax provisions or exposure to additional income tax liabilities could affect our cash flows and financial condition.",
+   "sim": 0.118
+  }
+ ]
+}
