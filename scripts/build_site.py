@@ -429,23 +429,8 @@ def split(data):
             _x.setdefault(tk, []).append(c)
     # ordinary shares only: a ticker with a longer suffix (JPM-PC, a preferred; -WT, a warrant) stays out unless a card names it
     _plain = lambda k: bool(re.fullmatch(r"[A-Z]+(-[A-Z])?", k)) or k in _x
-    # what each company added to or dropped from its Risk Factors (scripts/risk_diff.py), one small file per company fetched
-    # when it is looked up. Built only while research/riskdiff/results.json says the preregistered reading check passed.
-    _rd, _rr = ROOT / "research" / "riskdiff" / "diff.json", ROOT / "research" / "riskdiff" / "results.json"
-    _res = json.loads(_rr.read_text(encoding="utf-8")) if _rr.exists() else {}
-    _rf, _rfv = {}, {}
-    if _res.get("shown") and _rd.exists():
-        _f = lambda m: {"f": m["filed"], "u": m["url"]} if m else None
-        for r in json.loads(_rd.read_text(encoding="utf-8"))["companies"]:
-            if r["status"] == "ok":
-                _rf[f"tabs/rf/{r['cik']}.json"] = {"k1": _f(r["k1"]), "k0": _f(r["k0"]), "q": _f(r.get("q")) if r.get("n_qadded") is not None else None,
-                                                   "n": [r["n_added"], r["n_dropped"], r.get("n_qadded", 0)],
-                                                   "a": [x["s"] for x in r["added"]], "d": [x["s"] for x in r["dropped"]], "qa": [x["s"] for x in r.get("qadded", [])]}
-                _rfv[r["cik"]] = hashlib.sha256(dump(_rf[f"tabs/rf/{r['cik']}.json"]).encode()).hexdigest()[:6] + ":" + ":".join(map(str, (r["n_added"], r["n_dropped"], r.get("n_qadded", 0))))
-    files.update(_rf)
-    _rc = lambda v: [str(v["cik"]) + ":" + _rfv[v["cik"]]] if v["cik"] in _rfv else []   # "cik:mark:added:dropped:10-Q added"
-    files["tabs/tickers.json"] = {"asof": _tk.get("read_on"), "x": _x, "c": {k: [v["name"], v["sector"] or "", v["sic_name"], (_tk.get("french_names") or {}).get(v["ind"], v["ind"] or "")] + _rc(v) for k, v in _tk["companies"].items() if _plain(k)},
-                                   "top": 500, "rf": {"read": _res["R1_reading"]["read"], "ok": _res["R1_reading"]["correct"]} if _rf else None}
+    files["tabs/tickers.json"] = {"asof": _tk.get("read_on"), "x": _x, "c": {k: [v["name"], v["sector"] or "", v["sic_name"], (_tk.get("french_names") or {}).get(v["ind"], v["ind"] or "")] for k, v in _tk["companies"].items() if _plain(k)},
+                                   "top": 500}
     aids.pop("glossary", None); aids.pop("history", None)
     files["ko.json"] = {c: {k: v[k] for k in KO_SUMMARY if k in v} for c, v in ko.items()}
     core = {k: v for k, v in data.items() if k not in ("ko", "hindsight", "events", "aids")} | {"events": events, "aids": aids}
@@ -506,12 +491,10 @@ if __name__ == "__main__":
     files = split(data)
     body = {f: dump(o) for f, o in files.items() if f != "data.json"}
     # each lazily fetched file is asked for by a mark of its content, so a cached old copy is never paired with new data
-    # (the per-company Risk Factors files carry their mark in tabs/tickers.json instead, to keep data.json small)
-    files["data.json"]["v"] = {f: hashlib.sha256(b.encode()).hexdigest()[:6] for f, b in sorted(body.items()) if not f.startswith("tabs/rf/")}
+    files["data.json"]["v"] = {f: hashlib.sha256(b.encode()).hexdigest()[:6] for f, b in sorted(body.items())}
     body["data.json"] = dump(files["data.json"])
     for d in ("cards", "tabs"):
         shutil.rmtree(DOCS / d, ignore_errors=True); (DOCS / d).mkdir(parents=True)
-    (DOCS / "tabs" / "rf").mkdir()
     for f, b in body.items():
         (DOCS / f).write_text(b, encoding="utf-8")
     stamp_strings()
