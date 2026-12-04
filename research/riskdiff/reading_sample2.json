@@ -1,0 +1,545 @@
+{
+ "seed": 20261205,
+ "items": [
+  {
+   "i": 0,
+   "cik": 1113169,
+   "kind": "added",
+   "s": "Additionally, a shutdown could have broader negative effects on consumer and business confidence, the financial markets, and the overall economy.",
+   "closest": "RISKS RELATING TO OUR BUSINESS AND THE FINANCIAL SERVICES INDUSTRY.",
+   "win": 0.3,
+   "sim": 0.222
+  },
+  {
+   "i": 1,
+   "cik": 874716,
+   "kind": "added",
+   "s": "The growth of our CAG business relies in part on a stable pet population and evolving testing patterns of increasing frequency and depth of diagnostic testing.",
+   "closest": "Our ability to achieve any of these goals is subject to numerous risks, many of which are outside of our control and depend in part on third-party performance or data, and there can be no assurance that we will achieve them.",
+   "win": 0.25,
+   "sim": 0.12
+  },
+  {
+   "i": 2,
+   "cik": 1099800,
+   "kind": "added",
+   "s": "Additionally, the United States federal government has shut down several times in recent years, most recently on October 1, 2025, during which many government agencies, including the FDA, furloughed critical employees and stopped critical activities.",
+   "closest": "We are subject to income taxes in the United States as well as other jurisdictions.",
+   "win": 0.211,
+   "sim": 0.143
+  },
+  {
+   "i": 3,
+   "cik": 829224,
+   "kind": "added",
+   "s": "We also rely on third-party service providers to perform certain business processes, and failures in the performance, oversight, or integration of these outsourced activities could adversely affect our operations, financial reporting, or internal controls.",
+   "closest": "Changes in the availability and cost of labor could adversely affect our business.",
+   "win": 0.294,
+   "sim": 0.333
+  },
+  {
+   "i": 4,
+   "cik": 49071,
+   "kind": "added",
+   "s": "On November 21, 2025, the government notified the court of its appeal of that decision, which is now pending at the United States Court of Appeals for the Fifth Circuit and captioned Humana v Kennedy.",
+   "closest": "These programs accounted for approximately 94% of our total premiums and services revenue for the year ended December 31, 2024.",
+   "win": 0.267,
+   "sim": 0.105
+  },
+  {
+   "i": 5,
+   "cik": 1393052,
+   "kind": "added",
+   "s": "Patent and Trademark Office's Patent Trial and Appeal Board (\"PTAB\"), including through Inter Partes Review (\"IPR\") and Post-Grant Review (\"PGR\") proceedings, or in federal district court litigation.",
+   "closest": "There is considerable patent and other intellectual property development activity in our industry.",
+   "win": 0.176,
+   "sim": 0.083
+  },
+  {
+   "i": 6,
+   "cik": 10795,
+   "kind": "dropped",
+   "s": "Among other things, the ID requires medical device sterilization facilities to comply with a new and stricter occupational ethylene oxide exposure limit, establish engineering controls for worker protection, provide workers with personal protective equipment, conduct continuous stationary indoor monitoring and comply with a maximum concentration limit for ethylene oxide (with higher levels permitted if required and approved by the FDA).",
+   "closest": "In addition, the agreements also require us to comply with certain financial covenants, including financial ratios.",
+   "win": 0.143,
+   "sim": 0.133
+  },
+  {
+   "i": 7,
+   "cik": 1754301,
+   "kind": "added",
+   "s": "In addition, the Company will be required to pay Roku a termination fee of approximately $1.2 billion if the Merger Agreement is terminated under certain circumstances related to the failure to obtain certain regulatory approvals or upon the entry of a permanent restraint under certain antitrust laws or investment screening laws.",
+   "closest": "Risks Related to the Company's Separation from 21CF",
+   "win": 0.174,
+   "sim": 0.375
+  },
+  {
+   "i": 8,
+   "cik": 55785,
+   "kind": "added",
+   "s": "As of December 31, 2025, we had approximately $7.2 billion of outstanding indebtedness.",
+   "closest": "In March 2024, we announced our 2024 Transformation Initiative intended to improve our focus on growth and reduce our structural cost base by realigning our internal operating and management structure to streamline our global supply chain and improve the efficiency of our corporate and regional overhead cost structures.",
+   "win": 0.0,
+   "sim": 0.083
+  },
+  {
+   "i": 9,
+   "cik": 860730,
+   "kind": "added",
+   "s": "While our response to the currently enacted tariffs has generally managed their impact on our overall cost of supplies, there can be no assurances that we will effectively be able to mitigate the effects of future changes in tariff policy.",
+   "closest": "There can be no assurance that we will continue to pay dividends.",
+   "win": 0.176,
+   "sim": 0.455
+  },
+  {
+   "i": 10,
+   "cik": 1645590,
+   "kind": "added",
+   "s": "Quantum computing may in the future present a risk to our business by potentially breaking traditional cryptographic methods on which we rely, thereby necessitating the shift to quantum-resistant encryption techniques.",
+   "closest": "competitors in the markets in which we operate.",
+   "win": 0.188,
+   "sim": 0.286
+  },
+  {
+   "i": 11,
+   "cik": 91576,
+   "kind": "added",
+   "s": "We may also be unsuccessful in realizing the intended benefits of AI or otherwise enhancing our business or operations and our competitors may incorporate AI in their businesses or operations more quickly or more successfully than us, all of which could occur despite considerable expense and which could negatively affect our financial condition and results of operations.",
+   "closest": "These regulatory rules could have a material effect on our business, financial condition, and results of operations.",
+   "win": 0.2,
+   "sim": 0.375
+  },
+  {
+   "i": 12,
+   "cik": 1579298,
+   "kind": "dropped",
+   "s": "Our 2025 Convertible Notes are now convertible at any time until the close of business on the second scheduled trading day immediately preceding the maturity date of April 15, 2025.",
+   "closest": "In the event the conditional conversion feature of our 2027 Convertible Notes is triggered, holders of our 2027 Convertible Notes will be entitled to convert their notes at any time during specified periods at their option.",
+   "win": 0.333,
+   "sim": 0.172
+  },
+  {
+   "i": 13,
+   "cik": 927628,
+   "kind": "added",
+   "s": "For example, if the Company were to become a Category II institution, each of the Company and Bank would become subject to the full LCR requirement, which would multiply its total net cash flows by an outflow adjustment percentage of 100% (rather than 85%), and the full NSFR requirement, which would require it to maintain an available stable funding in an amount at least equal to 100% (rather than 85%) of its required stable funding, as well as required daily (rather than monthly) liquidity reporting.",
+   "closest": "Risks Relating to the Acquisition of Discover",
+   "win": 0.156,
+   "sim": 0.167
+  },
+  {
+   "i": 14,
+   "cik": 14272,
+   "kind": "dropped",
+   "s": "In addition, in December 2023, the Biden administration released a proposed framework that for the first time proposed that a drug's price can be a factor in determining that the drug is not accessible to the public and, therefore, that the government could exercise \"march-in rights\" and license it to a third party to manufacture.",
+   "closest": "In December 2025, we announced the U.S.",
+   "win": 0.25,
+   "sim": 0.286
+  },
+  {
+   "i": 15,
+   "cik": 109198,
+   "kind": "added",
+   "s": "Supreme Court's ruling, an executive order was issued imposing a new global tariff, in addition to any existing non-IEEPA tariffs.",
+   "closest": "In addition, new competitors frequently enter the market.",
+   "win": 0.231,
+   "sim": 0.143
+  },
+  {
+   "i": 16,
+   "cik": 790051,
+   "kind": "dropped",
+   "s": "Such restructuring activities may divert management's attention from the Company's core businesses, increase expenses on a short-term basis and lead to potential disputes with the employees, customers or suppliers of the affected businesses.",
+   "closest": "However, the nature of the Company's operations",
+   "win": 0.167,
+   "sim": 0.429
+  },
+  {
+   "i": 17,
+   "cik": 66740,
+   "kind": "added",
+   "s": "Emerging and evolving regulations related to AI use, transparency, safety, and accountability may require additional investment, changes to existing processes, or limitations on the development and application of these technologies.",
+   "closest": "Risks Related to Our Business",
+   "win": 0.235,
+   "sim": 0.25
+  },
+  {
+   "i": 18,
+   "cik": 1281761,
+   "kind": "added",
+   "s": "For example, recent executive actions and proposed legislation has changed agency mandates, modified or reduced federal program funding, altered regulatory frameworks, or adjusted the size and composition of the federal workforce.",
+   "closest": "One factor the federal banking agencies must consider in certain acquisitions is the systemic impact of the transaction.",
+   "win": 0.19,
+   "sim": 0.118
+  },
+  {
+   "i": 19,
+   "cik": 1705696,
+   "kind": "added",
+   "s": "In particular, such risks include potential impacts on our regulatory requirements, including our ability to maintain our REIT status; effectively navigating shared approval rights or governance with partners or investors whose economic interests may diverge from ours; addressing additional capital requirements or partner funding failures requiring us to contribute additional capital or raise funds or incur indebtedness on unfavorable terms; addressing contractual restrictions on our ability to transfer interests or exit investments when desired; and addressing potential disputes with partners that divert management attention and result in potential litigation, arbitration, or termination, and increased expenses.",
+   "closest": "• Our charter contains restrictions on the ownership and transfer of our stock to maintain our qualification as a REIT.",
+   "win": 0.208,
+   "sim": 0.167
+  },
+  {
+   "i": 20,
+   "cik": 1755672,
+   "kind": "added",
+   "s": "including, among others, the filing and effectiveness of a Form 10 registration statement with the SEC, receipt of a tax opinion from external counsel to the effect that, among other things, the transaction will qualify as a tax-free spin-off, and final approval by Corteva's Board of Directors.",
+   "closest": "Risks Related to The Separation",
+   "win": 0.15,
+   "sim": 0.25
+  },
+  {
+   "i": 21,
+   "cik": 1403568,
+   "kind": "added",
+   "s": "Bribery Act, that prohibit companies and their intermediaries from making improper payments or providing anything of value to improperly influence government officials or private individuals for the purpose of obtaining or retaining a business advantage.",
+   "closest": "Failure to protect the value of our brands, or any other harmful acts or omissions by a business partner, could have an adverse effect on our business, financial condition, profitability, cash flows and reputation.",
+   "win": 0.1,
+   "sim": 0.03
+  },
+  {
+   "i": 22,
+   "cik": 827054,
+   "kind": "added",
+   "s": "Additionally, bromine supplies are also at risk, as approximately two‑thirds of the global production originates from Israel and Jordan, and disruptions in the region could affect semiconductor etching, detection, and circuit‑formation processes.",
+   "closest": "•disruptions in international transport or delivery;",
+   "win": 0.158,
+   "sim": 0.2
+  },
+  {
+   "i": 23,
+   "cik": 1178670,
+   "kind": "dropped",
+   "s": "The final language, pathway and timing for either of these bills or their provisions to become law remain uncertain and, although the bill was passed in the House on September 9, 2024, the Senate did not pass the bill before the end of the 118th Congress's term.",
+   "closest": "outside of the U.S.",
+   "win": 0.176,
+   "sim": 0.25
+  },
+  {
+   "i": 24,
+   "cik": 1368622,
+   "kind": "dropped",
+   "s": "As of April 30, 2025 we had fewer than 1,500 employees, and we are presently classified as a small business defense contractor under our primary North American Industry Classification Systems (\"NAICS\") industry and product specific codes (336411 - Aircraft Manufacturing) which are regulated in the United States by the Small Business Administration (\"SBA\").",
+   "closest": "As of April 30, 2026, $747.5 million of Notes was outstanding.",
+   "win": 0.208,
+   "sim": 0.444
+  },
+  {
+   "i": 25,
+   "cik": 898293,
+   "kind": "added",
+   "s": "Our ability to recover excess and obsolete inventory costs varies by customer and industry.",
+   "closest": "The continued success of our business will depend upon our ability to:",
+   "win": 0.556,
+   "sim": 0.182
+  },
+  {
+   "i": 26,
+   "cik": 1932393,
+   "kind": "dropped",
+   "s": "For example, in late 2024 and early 2025, the United States, China, and the European Union each announced either new tariffs, non-tariff barriers (principally related to participation in public procurement of healthcare equipment), or export controls.",
+   "closest": "For example, in 2025, China significantly tightened its export controls on rare earth minerals.",
+   "win": 0.238,
+   "sim": 0.231
+  },
+  {
+   "i": 27,
+   "cik": 320193,
+   "kind": "dropped",
+   "s": "As a result, from time to time the Company's services have not performed as anticipated and may not meet customer expectations.",
+   "closest": "Such diminished control has from time to time had, and may in the future have, an adverse effect on the cost, quality or quantity of products manufactured or services provided, or the Company's flexibility to respond to changing conditions.",
+   "win": 0.571,
+   "sim": 0.286
+  },
+  {
+   "i": 28,
+   "cik": 1133421,
+   "kind": "added",
+   "s": "The U.S. government can also introduce new contract terms that could impact and/or restrict our capital deployment strategy under certain circumstances related to contractor underperformance, noncompliance, insufficient prioritization of a particular contract, insufficient investment or insufficient production speed.",
+   "closest": "•We depend heavily on a single customer, the U.S. government, for a substantial portion of our business.",
+   "win": 0.25,
+   "sim": 0.176
+  },
+  {
+   "i": 29,
+   "cik": 1699150,
+   "kind": "added",
+   "s": "It includes a broad range of tax reform provisions affecting businesses, including extending and modifying certain key provisions (both U.S. and non-U.S.) of the Tax Cuts & Jobs Act of 2017, and expanding certain Inflation Reduction Act incentives while accelerating the phase-out of others.",
+   "closest": "•complying with non-U.S. regulatory requirements;",
+   "win": 0.235,
+   "sim": 0.333
+  },
+  {
+   "i": 30,
+   "cik": 1262039,
+   "kind": "dropped",
+   "s": "To comply with this SEC rule, if such rule goes into effect in its current form, we will be required to establish additional internal controls, engage additional consultants and incur additional costs related to evaluating, managing and reporting on our environmental impact and climate-related risks and opportunities.",
+   "closest": "•tax costs related to intercompany realignments;",
+   "win": 0.348,
+   "sim": 0.4
+  },
+  {
+   "i": 31,
+   "cik": 2023554,
+   "kind": "dropped",
+   "s": "If a court accepts these allegations, it could impose a number of remedies, including, without limitation, voiding the distribution and returning our assets or shares and subjecting WDC and/or us to liability.",
+   "closest": "In addition, the success of our technology transitions and product development depends on a number of other factors, including:",
+   "win": 0.143,
+   "sim": 0.111
+  },
+  {
+   "i": 32,
+   "cik": 16918,
+   "kind": "dropped",
+   "s": "The complaint seeks, among other relief, alleged damages in an unspecified amount, attorneys' fees, and costs.",
+   "closest": "Their failure to perform as expected or as required by contract, or additional cyberattacks on them that disrupts their systems, could result in significant disruptions and costs to our operations or, in the case of third-party service providers, a penetration of our systems.",
+   "win": 0.2,
+   "sim": 0.067
+  },
+  {
+   "i": 33,
+   "cik": 1156039,
+   "kind": "added",
+   "s": "Furthermore, legislative or regulatory actions intended to address rising health-care costs or affordability concerns may result in the imposition of additional requirements on health insurers, including mandated benefits, restrictions on premium increases, or other pricing limitations, which could increase costs, constrain pricing flexibility, and adversely affect our financial condition and results of operations.",
+   "closest": "The health benefits industry is subject to negative publicity, which could adversely affect our business, cash flows, financial condition and results of operations.",
+   "win": 0.346,
+   "sim": 0.364
+  },
+  {
+   "i": 34,
+   "cik": 1474432,
+   "kind": "added",
+   "s": "Recent advances in AI have increased the sophistication of these types of attacks as attackers are able to automate cyberattacks and create more personalized and targeted communications.",
+   "closest": "If any of these types of security incidents occurs and we are unable to protect our Pure Platform, systems and data, or if we are perceived to have such a security incident, our relationships with our business partners and customers could be materially damaged, our reputation and brand could be materially harmed, use of our Pure Platform could decrease and we could be exposed to a risk of loss or litigation, including, without limitation, class action litigation, and other possible liabilities.",
+   "win": 0.143,
+   "sim": 0.115
+  },
+  {
+   "i": 35,
+   "cik": 93751,
+   "kind": "added",
+   "s": "Stock purchases under our common share repurchase program may be made using various types of transactions, including open market purchases, accelerated share repurchases or other transactions off the market, and may be made under Rule 10b5-1 trading programs.",
+   "closest": "Such concentrations may be material.",
+   "win": 0.222,
+   "sim": 0.25
+  },
+  {
+   "i": 36,
+   "cik": 1447669,
+   "kind": "added",
+   "s": "Notwithstanding the OECD's side-by-side elective safe harbor announced in January 2026 for U.S. parented groups, we may still face increased tax rates, compliance complexity and tax provision volatility as a result of Pillar Two.",
+   "closest": "For example, in January 2025, the U.S.",
+   "win": 0.158,
+   "sim": 0.429
+  },
+  {
+   "i": 37,
+   "cik": 8670,
+   "kind": "dropped",
+   "s": "In November 2024, ADP Canada Co. filed its application for registration with the Bank of Canada as a Payment Services Provider as defined and required under the Retail Payment Activities Act.",
+   "closest": "ADP Canada Co. is registered as a Money Services Business with FINTRAC and a Payment Service Provider with the Bank of Canada.",
+   "win": 0.385,
+   "sim": 0.381
+  },
+  {
+   "i": 38,
+   "cik": 70858,
+   "kind": "dropped",
+   "s": "Also, in 2023, U.S. banking regulators issued proposed changes to the long-term debt requirements for TLAC, which may impact eligibility of certain debt instruments, and in 2024, the Federal Reserve separately confirmed it is considering changes to existing, as well as new, liquidity requirements.",
+   "closest": "parts of our business using hypothetical economic scenarios prepared by the Federal Reserve.",
+   "win": 0.429,
+   "sim": 0.167
+  },
+  {
+   "i": 39,
+   "cik": 93410,
+   "kind": "added",
+   "s": "Additionally, other unforeseen risks stemming from either the company's or third-party service providers' use and development of AI tools and technologies, or the company's inability to adopt such technologies at the same pace as its competitors, may arise in the future that could adversely affect its business and results of operations.",
+   "closest": "BUSINESS AND OPERATIONAL RISK FACTORS",
+   "win": 0.25,
+   "sim": 0.25
+  },
+  {
+   "i": 40,
+   "cik": 1335258,
+   "kind": "added",
+   "s": "More recently, the European Unions's DSA came into force in November 2022 and the majority of its substantive provisions took effect in February 2024.",
+   "closest": "•compliance with the ADA and the DDA;",
+   "win": 0.25,
+   "sim": 0.167
+  },
+  {
+   "i": 41,
+   "cik": 1730168,
+   "kind": "added",
+   "s": "We are not obligated to repurchase any specific amount of shares of common stock, and the stock repurchase program may be suspended or terminated at any time.",
+   "closest": "•our distributors' and other channel partners' agreements are generally nonexclusive and may be terminated at any time without cause.",
+   "win": 0.273,
+   "sim": 0.222
+  },
+  {
+   "i": 42,
+   "cik": 97210,
+   "kind": "dropped",
+   "s": "There are provisions in our basic corporate documents and under Massachusetts law that could discourage, delay or prevent a change in control, even if a change in control may be regarded as beneficial to some or all of our stockholders.",
+   "closest": "•changes in our board of directors or management;",
+   "win": 0.154,
+   "sim": 0.143
+  },
+  {
+   "i": 43,
+   "cik": 1673358,
+   "kind": "added",
+   "s": "If we are unable to offset the increase in costs associated with higher delivery sales mix through improvements in operational efficiency or other measures, our profitability could be adversely impacted.",
+   "closest": "If we are unable to achieve our commitments, our reputation, business or financial condition may be adversely affected.",
+   "win": 0.385,
+   "sim": 0.294
+  },
+  {
+   "i": 44,
+   "cik": 1633917,
+   "kind": "added",
+   "s": "There can be no assurance that we will continue to repurchase stock or declare cash dividends, and stock repurchases or dividends could increase the volatility of our stock price and could diminish our cash reserves.",
+   "closest": "There can be no assurance that we will be successful in identifying, negotiating, consummating and integrating transaction opportunities.",
+   "win": 0.167,
+   "sim": 0.412
+  },
+  {
+   "i": 45,
+   "cik": 1163165,
+   "kind": "dropped",
+   "s": "COP28 included a decision on the world's first 'global stocktake' to ratchet up climate action before the end of the decade — including a goal to triple renewable energy capacity by 2030 — and for the first time its final agreement explicitly recommended \"transitioning away from fossil fuels in the energy system.\"",
+   "closest": "•The dismantlement, abandonment and restoration of historic properties and facilities at the end of their useful lives; and",
+   "win": 0.16,
+   "sim": 0.118
+  },
+  {
+   "i": 46,
+   "cik": 1652044,
+   "kind": "dropped",
+   "s": "In addition to the factors discussed in this report, the trading prices of our Class A stock and Class C stock have fluctuated, and may continue to fluctuate widely, in response to various factors, including, among others, the size or continuity of either our share repurchase or dividend programs, the activities of our peers and changes in broader economic and political conditions around the world.",
+   "closest": "Our Class B stock has 10 votes per share, our Class A stock has one vote per share, and our Class C stock has no voting rights.",
+   "win": 0.222,
+   "sim": 0.238
+  },
+  {
+   "i": 47,
+   "cik": 1101239,
+   "kind": "added",
+   "s": "On November 19, 2025, we received correspondence from the SEC indicating that the agency had concluded its investigation and does not intend to recommend an enforcement action.",
+   "closest": "Shortly after the release of the report, we received a subpoena from the U.S.",
+   "win": 0.167,
+   "sim": 0.143
+  },
+  {
+   "i": 48,
+   "cik": 1321655,
+   "kind": "added",
+   "s": "Forthcoming EU regulatory developments, envisioned under the recently published European Commission's Digital Omnibus Package initiative, while aimed at streamlining regulatory obligations, may introduce further considerations or challenges for us or our customers in addressing EU digital compliance frameworks.",
+   "closest": "•announcements by us or our competitors of new platforms, products, services, or capabilities;",
+   "win": 0.182,
+   "sim": 0.167
+  },
+  {
+   "i": 49,
+   "cik": 1674101,
+   "kind": "dropped",
+   "s": "Although the duration and extent of military and other conflict is highly unpredictable, and the magnitude of the potential economic impact may not readily be quantified military and other hostile actions and resulting sanctions could have a negative effect on our financial condition and operating results.",
+   "closest": "These actions may have a negative effect on our pricing, market share and operating results in these markets.",
+   "win": 0.294,
+   "sim": 0.412
+  },
+  {
+   "i": 50,
+   "cik": 1037646,
+   "kind": "added",
+   "s": "We have several initiatives that further strengthen our capabilities to serve customers, and we continue to advance the digital capability of our products and software to provide additional insights and productivity improvements to our customers throughout their value chains.",
+   "closest": "•the financial position of our customers and their willingness to pay for our products and services;",
+   "win": 0.211,
+   "sim": 0.333
+  },
+  {
+   "i": 51,
+   "cik": 1543151,
+   "kind": "added",
+   "s": "For example, shifts in consumer behavior, including the use of new or emerging technologies, such as AI-enabled platforms and digital assistants, may disintermediate our relationship with consumers by controlling how our products are accessed, presented or selected, which could redirect demand to competitors and adversely affect our demand and growth.",
+   "closest": "Additional regulation of our pricing models could increase our operating costs and adversely affect our business.",
+   "win": 0.273,
+   "sim": 0.2
+  },
+  {
+   "i": 52,
+   "cik": 906107,
+   "kind": "dropped",
+   "s": "A transfer of Shares may automatically be deemed void if it causes a person to violate the Ownership Limit.",
+   "closest": "To facilitate maintenance of our REIT qualification, the ownership limit in our Declaration of Trust, subject to certain exceptions, prohibits ownership by any single shareholder of more than 5% of the lesser of the number or value of any outstanding class of common or preferred shares.",
+   "win": 0.333,
+   "sim": 0.111
+  },
+  {
+   "i": 53,
+   "cik": 1937926,
+   "kind": "dropped",
+   "s": "Our asset management business and our managed assets are legally distinct from BAM and some of them are or may become restricted in their ability to pay dividends and distributions or otherwise make funds available to BAM pursuant to local law, regulatory requirements and their contractual agreements, including agreements governing their financing arrangements.",
+   "closest": "Our managed assets are impacted by inflationary pressures.",
+   "win": 0.304,
+   "sim": 0.429
+  },
+  {
+   "i": 54,
+   "cik": 823768,
+   "kind": "added",
+   "s": "While the previous rules under the RFS program reflected the outsized role of biogas under the program and delivered reforms benefiting the solid waste sector, the current administration has retroactively lowered 2024 blending volumes, proposed reductions for 2025, set low targets for 2026–2027 and begun to grant small refinery exemptions from RFS program requirements.",
+   "closest": "Moreover, consistent with its prior approach, the new administration may also increase the frequency with which it grants small refinery exemptions from RFS program requirements.",
+   "win": 0.25,
+   "sim": 0.25
+  },
+  {
+   "i": 55,
+   "cik": 702165,
+   "kind": "added",
+   "s": "Furthermore, if the STB does not provide final approval or imposes conditions on its approval in a final order, and Union Pacific and the Company decide to appeal such final order from the STB, any such appeal might not be resolved for a substantial period of time after the entry of such order by the STB.",
+   "closest": "Set forth below are additional risks pertaining to an investment in the Company that are related to the Incident and the Incident Proceedings.",
+   "win": 0.125,
+   "sim": 0.095
+  },
+  {
+   "i": 56,
+   "cik": 1650372,
+   "kind": "dropped",
+   "s": "Consent is tightly defined and includes a prohibition on pre-checked consents and a requirement to obtain separate consents for each type of cookie or similar technology.",
+   "closest": "The indentures governing our Notes contain certain negative covenants, including a limitation on liens and a limitation on sale/leaseback covenants.",
+   "win": 0.143,
+   "sim": 0.056
+  },
+  {
+   "i": 57,
+   "cik": 91576,
+   "kind": "added",
+   "s": "An inability to grow cash flow or pressure on expenses created by supply chain, insurance, or interest rate increases would result in an increase in the level of payment defaults within the sector, as well as limiting refinance options.",
+   "closest": "•An increase in competition or consolidation in the financial services industry;",
+   "win": 0.182,
+   "sim": 0.3
+  },
+  {
+   "i": 58,
+   "cik": 6281,
+   "kind": "added",
+   "s": "In addition, laws governing connected products, products with digital elements, cybersecurity, artificial intelligence, automated decision-making and access to or use of product or service data, including the European Union Data Act, Cyber Resilience Act and Artificial Intelligence Act, may impose additional product, governance, documentation, monitoring, reporting, incident response, vendor management and customer-support requirements.",
+   "closest": "•changes in geographic, product or customer mix;",
+   "win": 0.176,
+   "sim": 0.167
+  },
+  {
+   "i": 59,
+   "cik": 37996,
+   "kind": "added",
+   "s": "We may decide to settle a matter in anticipation of or during litigation, which may require a monetary or non-monetary payment, a change to our business practices (e.g., to undertake or cease a particular activity), or other remedies.",
+   "closest": "Further, we may lose or be required to repay incentives or forgivable loans as a result of a change we make to our business strategy, e.g., if we elect not to proceed with a previously planned program or project or do not create as many jobs as initially anticipated.",
+   "win": 0.2,
+   "sim": 0.128
+  }
+ ]
+}

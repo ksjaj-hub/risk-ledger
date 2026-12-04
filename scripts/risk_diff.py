@@ -11,6 +11,7 @@ below without a new preregistration.
   python scripts/risk_diff.py sample     # draw the 60 reading items -> research/riskdiff/reading_sample.json
   python scripts/risk_diff.py score      # reading_marks.json + diff.json -> results.json (C1, R1, pass or fail)
   python scripts/risk_diff.py --selftest # extraction, sentences and comparison on fixed text, no network
+  python scripts/risk_diff.py fetch2 | sample2 | score2   # round 2 (preregistration2.json): 10-K only, boilerplate removed
 
 Source: SEC EDGAR (data.sec.gov/submissions for filing lists, www.sec.gov/Archives for the primary documents).
 Only short quoted sentences and counts are stored, never a filing's text. SEC fair access: declared User-Agent, at most
@@ -332,6 +333,124 @@ def score():
     print(json.dumps(res, indent=1))
 
 
+# ------------------------------------------------------------------ round 2 (preregistration2.json)
+P2 = json.loads((OUT / "preregistration2.json").read_text()) if (OUT / "preregistration2.json").exists() else None
+BOILER = [re.compile(x, re.I) for x in (
+    r"forward-looking statement", r"not (currently|presently) known", r"currently (deem|believe|consider)[a-z]* (to be )?immaterial",
+    r"no material change", r"carefully consider",
+    r"\b(see|refer to|described in|discussed in|set forth in|included in)\b.{0,60}\b(part|item|note)\s+[ivx0-9]", r"\bitem\s+[0-9]+[a-c]?\b")]
+STOP = set(P2["changes"]["stop_list"].split()) if P2 else set()
+POOL_W, WIN, WIN_SHARE = 4, 3, 0.6
+SEED2, DRAW2 = 20261205, {"added": 40, "dropped": 20}
+
+
+def sentences_all(body):
+    """Every sentence of 4 words or more: the pool candidates are compared against (round 2)."""
+    out = []
+    for line in body.split("\n"):
+        out += [x.strip() for x in SPLIT.split(line.strip()) if len(x.split()) >= POOL_W]
+    return out
+
+
+def boiler(s):
+    return any(r.search(s) for r in BOILER)
+
+
+def content(s):
+    return {w for w in re.findall(r"[a-z]{4,}", s.lower().replace("’", "'")) if w not in STOP}
+
+
+def windows(pool_words):
+    return [set().union(*pool_words[i:i + WIN]) for i in range(max(1, len(pool_words) - WIN + 1))] if pool_words else [set()]
+
+
+def window_share(cand, pool_words, wins=None):
+    """Highest share of the candidate's content words found in any WIN consecutive sentences of the other section."""
+    c = content(cand)
+    if not c:
+        return 1.0
+    return max(len(c & w) for w in (wins or windows(pool_words))) / len(c)
+
+
+def compare2(cands, pool):
+    """Candidates shown as new against pool: 2-gram similarity under SIM to every pool sentence, no boilerplate pattern,
+    and under WIN_SHARE of content words in any window. Returns (index, window share, similarity, closest)."""
+    wins = windows([content(x) for x in pool])
+    out = []
+    for i, (b, j) in enumerate(best_match(cands, pool)):
+        if b >= SIM or boiler(cands[i]):
+            continue
+        ws = window_share(cands[i], None, wins)
+        if ws < WIN_SHARE:
+            out.append((i, round(ws, 3), round(b, 3), pool[j] if j >= 0 else ""))
+    return out
+
+
+def pick2(items, sents, n):
+    return [{"s": sents[i], "win": w, "sim": b, "close": c} for i, w, b, c in sorted(items, key=lambda x: (x[1], x[2], x[0]))[:n]]
+
+
+def one2(job):
+    cik, tickers, name = job
+    row = {"cik": cik, "tickers": tickers, "name": name}
+    try:
+        k1, k0, _ = filing_list(cik)
+        if not (k1 and k0):
+            return row | {"status": "fewer than two 10-Ks"}
+        b1, s1 = read(cik, k1)
+        b0, s0 = read(cik, k0)
+        meta = lambda f, s: {"form": f[0], "filed": f[1], "url": doc_url(cik, f), "n": None if s is None else len(s)}
+        row |= {"k1": meta(k1, s1), "k0": meta(k0, s0)}
+        if s1 is None or s0 is None or len(s1) < MIN_SENT or len(s0) < MIN_SENT:
+            return row | {"status": "section not found or under 30 sentences"}
+        p1, p0 = sentences_all(b1), sentences_all(b0)
+        add, drop = compare2(s1, p0), compare2(s0, p1)
+        return row | {"status": "ok", "n_added": len(add), "n_dropped": len(drop), "added": pick2(add, s1, 5), "dropped": pick2(drop, s0, 3)}
+    except Exception as e:  # noqa: BLE001
+        return row | {"status": "error: " + str(e)[:80]}
+
+
+def fetch2():
+    jobs = universe()
+    with ThreadPoolExecutor(WORKERS) as ex:
+        rows = list(ex.map(one2, jobs))
+    (OUT / "diff2.json").write_text(json.dumps({
+        "note": "Written by scripts/risk_diff.py fetch2; do not edit by hand. Rules in preregistration2.json.",
+        "read_on": time.strftime("%Y-%m-%d", time.gmtime()), "companies": sorted(rows, key=lambda r: r["cik"])}, ensure_ascii=False, indent=0) + "\n")
+    print(Counter(r["status"] for r in rows))
+
+
+def draw2(rows, seen, seed=SEED2):
+    pools = {k: [(r["cik"], k, x) for r in rows if r["status"] == "ok" for x in r.get(k, []) if x["s"] not in seen] for k in DRAW2}
+    rnd = random.Random(seed)
+    nd = min(DRAW2["dropped"], len(pools["dropped"]))
+    na = min(len(pools["added"]), DRAW2["added"] + DRAW2["dropped"] - nd)
+    out = rnd.sample(pools["dropped"], nd) + rnd.sample(pools["added"], na)
+    rnd.shuffle(out)
+    return [{"i": i, "cik": c, "kind": k, "s": x["s"], "closest": x["close"], "win": x["win"], "sim": x["sim"]} for i, (c, k, x) in enumerate(out)]
+
+
+def sample2():
+    rows = json.loads((OUT / "diff2.json").read_text())["companies"]
+    seen = {x["s"] for x in json.loads((OUT / "reading_sample.json").read_text())["items"]}
+    items = draw2(rows, seen)
+    (OUT / "reading_sample2.json").write_text(json.dumps({"seed": SEED2, "items": items}, ensure_ascii=False, indent=1) + "\n")
+    print(f"{len(items)} items -> reading_sample2.json", Counter(x["kind"] for x in items))
+
+
+def score2():
+    rows = json.loads((OUT / "diff2.json").read_text())["companies"]
+    two, ok = eligible(rows)
+    marks = json.loads((OUT / "reading_marks2.json").read_text())["marks"]
+    right = sum(1 for m in marks if m["correct"])
+    res = {"C1_extraction": {"companies_with_two_10Ks": len(two), "both_sections_found": len(ok), "share": round(len(ok) / len(two), 3), "pass": len(ok) / len(two) >= 0.8},
+           "R2_reading": {"read": len(marks), "correct": right, "pass": len(marks) == 60 and right >= 51,
+                          "by_kind": {k: [sum(1 for m in marks if m["kind"] == k and m["correct"]), sum(1 for m in marks if m["kind"] == k)] for k in DRAW2}}}
+    res["shown"] = res["C1_extraction"]["pass"] and res["R2_reading"]["pass"]
+    (OUT / "results2.json").write_text(json.dumps(res, indent=1) + "\n")
+    print(json.dumps(res, indent=1))
+
+
 # ------------------------------------------------------------------ self-test
 def selftest():
     doc = ("<html><body><p>Table of Contents</p><p>Item 1A. Risk Factors</p><p>10</p><p>Item 1B. Unresolved Staff Comments</p>"
@@ -365,6 +484,20 @@ def selftest():
     d = draw(rows)
     assert len(d) == 60 and Counter(x["kind"] for x in d) == {"added": 45, "dropped": 15}, Counter(x["kind"] for x in d)
     assert draw(rows) == d   # the draw depends on the seed only
+    # round 2: boilerplate never shown; a reworded sentence whose words sit in three neighbouring old sentences is not new
+    assert boiler("There have been no material changes to our risk factors.") and boiler("See Part II, Item 7 for more.")
+    assert not boiler("New tariffs on imported steel could raise our costs and we may not pass them on.")
+    old2 = ["Russia's invasion of Ukraine resulted in political instability and sanctions.", "It also brought economic and currency volatility.",
+            "Inflation and supply disruptions followed in many of our markets."]
+    re2 = ["The ongoing Russia-Ukraine conflict has resulted in sanctions, currency volatility, inflation and supply disruptions in our markets."]
+    assert window_share(re2[0], [content(x) for x in old2]) >= WIN_SHARE and compare2(re2, old2) == []
+    new2 = ["A ransomware attack on our largest payment processor could stop customer billing for several weeks this year."]
+    assert len(compare2(new2, old2)) == 1
+    assert "ukraine" in content("Ukraine's war") and "would" not in content("It would affect results")
+    r2 = [{"cik": c, "status": "ok", "added": [{"s": f"a{c}{i}", "win": .1, "sim": .1, "close": ""} for i in range(5)],
+           "dropped": [{"s": f"d{c}", "win": .1, "sim": .1, "close": ""}]} for c in range(30)]
+    d2 = draw2(r2, {"a00", "d0"})
+    assert len(d2) == 60 and Counter(x["kind"] for x in d2) == {"added": 40, "dropped": 20} and not {"a00", "d0"} & {x["s"] for x in d2}
     print("risk_diff selftest passed")
 
 
@@ -376,6 +509,12 @@ if __name__ == "__main__":
         fetch()
     elif a[:1] == ["refresh"]:
         refresh()
+    elif a[:1] == ["fetch2"]:
+        fetch2()
+    elif a[:1] == ["sample2"]:
+        sample2()
+    elif a[:1] == ["score2"]:
+        score2()
     elif a[:1] == ["sample"]:
         sample()
     elif a[:1] == ["score"]:
