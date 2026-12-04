@@ -1,0 +1,426 @@
+{
+ "read_on": "2026-12-04",
+ "reader": "Claude, with each doubtful item checked against the compared section's text",
+ "marks": [
+  {
+   "i": 0,
+   "cik": 1402057,
+   "kind": "dropped",
+   "correct": true,
+   "why": "Dropped: the patch-before-exploit practice is not in the newer section, which speaks of vulnerabilities only in general."
+  },
+  {
+   "i": 1,
+   "cik": 804328,
+   "kind": "dropped",
+   "correct": true,
+   "why": "Dropped: the named competitor list (Broadcom, MediaTek...) is not in the newer section."
+  },
+  {
+   "i": 2,
+   "cik": 731802,
+   "kind": "dropped",
+   "correct": false,
+   "why": "Dropped, but the newer section still says insurance covers many of these risks; content remains in another wording."
+  },
+  {
+   "i": 3,
+   "cik": 73309,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: 2025 full reinstatement and broadening of Section 232 steel tariffs; the earlier filing describes only 2018."
+  },
+  {
+   "i": 4,
+   "cik": 1137789,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: own product vulnerabilities exposing customers' systems; the earlier filing speaks of vendors' systems and product defects. Borderline."
+  },
+  {
+   "i": 5,
+   "cik": 2011641,
+   "kind": "qadded",
+   "correct": false,
+   "why": "10-Q: a sentence about acquired deferred tax liabilities from the financial notes; the 10-Q section was cut wrongly."
+  },
+  {
+   "i": 6,
+   "cik": 7084,
+   "kind": "qadded",
+   "correct": false,
+   "why": "10-Q: a cross-reference to the 10-K's Risk Factors, boilerplate."
+  },
+  {
+   "i": 7,
+   "cik": 740260,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: inaccuracy and bias of its own AI tools; the earlier filing mentions AI only as a tool of attackers."
+  },
+  {
+   "i": 8,
+   "cik": 1315098,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: chat limited to similar age groups or Trusted Connections, a new safety measure in the child-safety risk. Borderline."
+  },
+  {
+   "i": 9,
+   "cik": 1645590,
+   "kind": "qadded",
+   "correct": false,
+   "why": "10-Q: a cross-reference to the 10-K and earlier 10-Q Risk Factors, boilerplate."
+  },
+  {
+   "i": 10,
+   "cik": 1604821,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: AI and ML outputs may be inaccurate; no AI risk in the earlier section."
+  },
+  {
+   "i": 11,
+   "cik": 895728,
+   "kind": "added",
+   "correct": false,
+   "why": "Added, but the earlier section already says the company incorporated AI into operations for efficiency; reworded."
+  },
+  {
+   "i": 12,
+   "cik": 916076,
+   "kind": "added",
+   "correct": false,
+   "why": "Added, but the earlier section already says it relies on truck and rail transport and that disruptions hurt; reworded."
+  },
+  {
+   "i": 13,
+   "cik": 874716,
+   "kind": "qadded",
+   "correct": false,
+   "why": "10-Q: 'risks not currently known' boilerplate."
+  },
+  {
+   "i": 14,
+   "cik": 912593,
+   "kind": "qadded",
+   "correct": false,
+   "why": "10-Q: 'no material changes' boilerplate."
+  },
+  {
+   "i": 15,
+   "cik": 1032975,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: the Middle East conflict disrupted supply to its Dubai distribution center; new event."
+  },
+  {
+   "i": 16,
+   "cik": 804328,
+   "kind": "dropped",
+   "correct": true,
+   "why": "Dropped: OECD Pillar Two minimum tax is not in the newer section."
+  },
+  {
+   "i": 17,
+   "cik": 1091667,
+   "kind": "dropped",
+   "correct": true,
+   "why": "Dropped: TCJA provisions expiring at the end of 2025 is not in the newer section."
+  },
+  {
+   "i": 18,
+   "cik": 1560385,
+   "kind": "dropped",
+   "correct": true,
+   "why": "Dropped: Live Nation's intellectual property risk, gone after the split."
+  },
+  {
+   "i": 19,
+   "cik": 1393311,
+   "kind": "qadded",
+   "correct": true,
+   "why": "10-Q: combining companies with different histories, a new merger risk not in the 10-K."
+  },
+  {
+   "i": 20,
+   "cik": 64803,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: the 2025 law's Medicaid eligibility and funding cuts."
+  },
+  {
+   "i": 21,
+   "cik": 1109357,
+   "kind": "qadded",
+   "correct": false,
+   "why": "10-Q: a tax matters agreement detail; the 10-Q section ran far past Item 1A (255,000 characters)."
+  },
+  {
+   "i": 22,
+   "cik": 1001838,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: February 2026 clashes in Jalisco and Guanajuato disrupting logistics."
+  },
+  {
+   "i": 23,
+   "cik": 1467858,
+   "kind": "qadded",
+   "correct": false,
+   "why": "10-Q: 'no material changes' boilerplate."
+  },
+  {
+   "i": 24,
+   "cik": 726728,
+   "kind": "dropped",
+   "correct": true,
+   "why": "Dropped: the two term loans tied to the 2024 merger are not in the newer section. Borderline (a debt fact inside a leverage risk)."
+  },
+  {
+   "i": 25,
+   "cik": 1065280,
+   "kind": "qadded",
+   "correct": false,
+   "why": "10-Q: 'no material changes' boilerplate."
+  },
+  {
+   "i": 26,
+   "cik": 1478242,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: its AI strategy and AI agents; no AI strategy text in the earlier section."
+  },
+  {
+   "i": 27,
+   "cik": 857005,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: no material cyber incident so far but future ones could be material; not in the earlier section."
+  },
+  {
+   "i": 28,
+   "cik": 814547,
+   "kind": "added",
+   "correct": false,
+   "why": "Added only because the earlier filing's identical sentence has 11 words and fell under the 12-word floor."
+  },
+  {
+   "i": 29,
+   "cik": 883241,
+   "kind": "qadded",
+   "correct": true,
+   "why": "10-Q: unauthorized access in various incidents by financially motivated or state-sponsored actors; the 10-K names only a 2015 incident."
+  },
+  {
+   "i": 30,
+   "cik": 40987,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: the February 2026 plan to split into two companies."
+  },
+  {
+   "i": 31,
+   "cik": 49196,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: merger transaction costs, a new merger."
+  },
+  {
+   "i": 32,
+   "cik": 3570,
+   "kind": "qadded",
+   "correct": false,
+   "why": "10-Q: 'no material changes' boilerplate."
+  },
+  {
+   "i": 33,
+   "cik": 1811074,
+   "kind": "dropped",
+   "correct": true,
+   "why": "Dropped: supply chain issues at the water business are not in the newer section."
+  },
+  {
+   "i": 34,
+   "cik": 1045810,
+   "kind": "dropped",
+   "correct": true,
+   "why": "Dropped: the UVEU rule text, gone after the rule was rescinded."
+  },
+  {
+   "i": 35,
+   "cik": 105770,
+   "kind": "qadded",
+   "correct": false,
+   "why": "10-Q: 'other than the risk factor below, no material changes' boilerplate."
+  },
+  {
+   "i": 36,
+   "cik": 4962,
+   "kind": "dropped",
+   "correct": true,
+   "why": "Dropped: TCJA provisions expiring in 2025 is not in the newer section."
+  },
+  {
+   "i": 37,
+   "cik": 820027,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: third-party AI outside existing oversight frameworks; the earlier section speaks of AI risk in general. Borderline."
+  },
+  {
+   "i": 38,
+   "cik": 2012383,
+   "kind": "added",
+   "correct": false,
+   "why": "Added, but the earlier section already lists the transition to T+1 settlement; expanded, not new."
+  },
+  {
+   "i": 39,
+   "cik": 882184,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: California climate reporting dates and the injunction, an update beyond the earlier general mention. Borderline."
+  },
+  {
+   "i": 40,
+   "cik": 10795,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: coverage depending on coding, billing and payment mechanisms; not in the earlier section."
+  },
+  {
+   "i": 41,
+   "cik": 1664703,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: deployment delays and their operational complexity; new statement."
+  },
+  {
+   "i": 42,
+   "cik": 1397187,
+   "kind": "qadded",
+   "correct": true,
+   "why": "10-Q: consumer class actions over tariff-related pricing; new."
+  },
+  {
+   "i": 43,
+   "cik": 1640147,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: new product offerings may carry greater data and security risks; not in the earlier section."
+  },
+  {
+   "i": 44,
+   "cik": 70858,
+   "kind": "dropped",
+   "correct": false,
+   "why": "Dropped, but the newer section still names Zelle-related fraud matters that could lead to judgments; content remains."
+  },
+  {
+   "i": 45,
+   "cik": 1585689,
+   "kind": "added",
+   "correct": false,
+   "why": "Added, but the earlier section already says failing to keep pace with AI could hurt its competitive position; reworded."
+  },
+  {
+   "i": 46,
+   "cik": 1585689,
+   "kind": "dropped",
+   "correct": true,
+   "why": "Dropped: the 2020-2022 dividend suspension history is not in the newer section."
+  },
+  {
+   "i": 47,
+   "cik": 898173,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: AI could heighten these risks; no AI in the earlier section."
+  },
+  {
+   "i": 48,
+   "cik": 860730,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: Medicaid work requirements under the 2025 law."
+  },
+  {
+   "i": 49,
+   "cik": 1758730,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: the 2025 rebranding, new content in the brand risk. Borderline."
+  },
+  {
+   "i": 50,
+   "cik": 320193,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: systemic cyber risks to critical infrastructure and markets; not in the earlier section."
+  },
+  {
+   "i": 51,
+   "cik": 1730168,
+   "kind": "qadded",
+   "correct": true,
+   "why": "10-Q: channel partners may not pass on required contract terms; not in the 10-K."
+  },
+  {
+   "i": 52,
+   "cik": 86312,
+   "kind": "dropped",
+   "correct": true,
+   "why": "Dropped: claims over disposal of toxic substances are not in the newer section."
+  },
+  {
+   "i": 53,
+   "cik": 820318,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: inability to meet capital expenditure needs; not in the earlier section."
+  },
+  {
+   "i": 54,
+   "cik": 1097864,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: AI tools risking confidential information and IP; the earlier section mentions AI only as a market and process change."
+  },
+  {
+   "i": 55,
+   "cik": 1060391,
+   "kind": "dropped",
+   "correct": true,
+   "why": "Dropped: comments and testimony at an IRS hearing, gone."
+  },
+  {
+   "i": 56,
+   "cik": 1510295,
+   "kind": "dropped",
+   "correct": true,
+   "why": "Dropped: revenue not rising immediately after project spending, gone."
+  },
+  {
+   "i": 57,
+   "cik": 1800,
+   "kind": "added",
+   "correct": false,
+   "why": "Added, but the earlier section already says the Russia-Ukraine war brought sanctions, volatility, inflation and supply disruption; reworded."
+  },
+  {
+   "i": 58,
+   "cik": 9389,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: obligations under a joint venture arrangement; no joint venture text in the earlier section."
+  },
+  {
+   "i": 59,
+   "cik": 26324,
+   "kind": "qadded",
+   "correct": false,
+   "why": "10-Q: 'no material changes' boilerplate."
+  }
+ ]
+}

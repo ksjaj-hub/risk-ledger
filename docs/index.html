@@ -324,7 +324,7 @@ const COLORS=["#79a596","#b9c06a","#e2a43a","#f0594b"], SCOL=["#79a596","#a3bd7c
 const REPO="https://github.com/ksjaj-hub/risk-ledger";
 // OPEN=false when the repository is private: hides repository links and explains how the record can be proven later.
 const OPEN=true;
-const T={},TV="";  // screen text lives in t.en.js and t.ko.js; TV is their mark, written by scripts/build_site.py
+const T={},TV="be2010e3";  // screen text lives in t.en.js and t.ko.js; TV is their mark, written by scripts/build_site.py
 let lang="en";try{lang=localStorage.getItem("lang")||((navigator.language||"").startsWith("ko")?"ko":"en")}catch(e){if((navigator.language||"").startsWith("ko"))lang="ko"}{const q=new URLSearchParams(location.search).get("lang");if(q==="ko"||q==="en")lang=q}
 let D=null,tab="home";const open=new Set(),openC=new Set(),openG=new Set(),openK=new Set(),openS=new Set();
 // Fetched only when needed: the screen text of one language, a card's detail when it is opened, the Past and Method tabs' text when shown.
@@ -396,7 +396,8 @@ function rMap(){const t=T[lang],M=D.aids.map,sec=document.getElementById("mapsec
   mm.ontoggle=fill;fill()}
 // Ticker box (home): a ticker or company name gives the open cards that name it (aids/reading.json exposure) and, for a company,
 // the cards that reach its sector the way the Sectors tab counts them. The sector comes from the SEC's industry code and
-// French's industry ranges (scripts/ticker_sectors.py); nothing here is a score. A card title also works as a search.
+// French's industry ranges (scripts/ticker_sectors.py), or, for an industry outside the 11 sectors, from AFMX's own table
+// (aids/industry_sectors.json), which the result says; nothing here is a score. A card title also works as a search.
 let tkSel="",TK=null;try{tkSel=localStorage.getItem("tk")||""}catch(e){}
 // the home page stays within two phone screens whatever the week brings: at most this many dates and price rows, the rest counted in the heading
 const HOMEMAX={dates:3,prices:2},HOMEWARN={dates:1,prices:1},TKTRY=["NVDA","JPM","XOM","SPY"],TKMAX=5,nrm=k=>k.toUpperCase().replace(/[^A-Z0-9]/g,"");
@@ -445,9 +446,9 @@ function rTk(){const t=T[lang],box=document.getElementById("tkr"),inp=document.g
   if(dir.length){box.append($("h3","lbl",t.tkd(dir.length)));dir.forEach(e=>box.append(hrow(e)))}
   // cards that reach only the company's sector stay folded: they are about the sector, and the path to the sector is shown first
   if(sec){const d=$("details","fold tkv"),w=$("div");d.open=openS.has("tk:"+key);d.addEventListener("toggle",()=>{d.open?openS.add("tk:"+key):openS.delete("tk:"+key)});
-    w.append($("p",null,t.tkpath(co[2],co[3],sn)),$("p",null,t.tksrc));via.slice(0,TKMAX).forEach(e=>w.append(hrow(e,t.tklv[lk(e).level]||"")));
+    w.append($("p",null,co[4]?t.tkpathA(co[2],sn,co[4]==="c"):t.tkpath(co[2],co[3],sn)),$("p",null,t.tksrc));via.slice(0,TKMAX).forEach(e=>w.append(hrow(e,t.tklv[lk(e).level]||"")));
     if(via.length>TKMAX){const a=$("a","morebtn",t.tkmore(via.length-TKMAX,sn));a.href="#sectors";a.addEventListener("click",()=>setMine([sec]));w.append(a)}
-    d.append($("summary",null,t.tks(sn,via.length)),w);box.append(d)}
+    d.append($("summary",null,t.tks(sn,via.length,!!co[4])),w);box.append(d)}
   else if(co)box.append($("p",null,co[2]?t.tksn(co[2]):t.tkfund));
   if(n)box.append($("p",null,FS.settled?t.tksub:t.tksub0(FS.next_deadline?fmt(FS.next_deadline):"")));else box.append($("p",null,t.tkz));
   if(n){const c=$("a","tkcta",t.tkcta);c.href="alerts.html";box.append(c)}else box.append(all());

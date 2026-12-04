@@ -1,0 +1,43 @@
+{
+ "written": "2026-12-04, before scripts/risk_diff.py existed and before any Risk Factors text of any filing was read for this study",
+ "status": "Fixed. Not edited after results exist. A reading check for a page feature; not part of the ledger; not a forecast; no score.",
+ "decided_by": "The owner chose on 2026-12-04 that the compared sentences go on the page only if this reading check passes.",
+ "what_this_is_for": "The home page ticker box. For a company, show the sentences its latest 10-K added to or dropped from Item 1A Risk Factors compared with its previous 10-K, and the sentences a later 10-Q added to Part II Item 1A, each quoted with a link to the filing. Use in mind: a reader who wants the filings read for them. It does not say what a stock will do.",
+ "basis": "Cohen, Malloy and Nguyen, 'Lazy Prices', Journal of Finance 75(3), 2020: year-on-year changes in 10-K text, Risk Factors most of all, carry information that prices take time to reflect. AFMX makes no price claim from it and has not tested one; the paper is the reason changes are worth reading, not evidence that this tool reads them right. This check is about the second.",
+ "earlier_work_first": "The disclosure studies (research/disclosure, rounds 1 to 3) matched 12 hand-picked themes by word patterns. This is a different method (any sentence, no themes) and nothing from those rounds counts toward it.",
+ "universe": "Every company in aids/tickers.json (scripts/ticker_sectors.py of 2026-12-04: the first 500 of the SEC company list and the 500 US-listed companies with the largest public float), one per CIK, that has filed at least two 10-Ks. Companies filing 20-F or 40-F have no 10-K and are out.",
+ "filings": "Per company: the latest 10-K, the 10-K before it, and the latest 10-Q filed after the latest 10-K if any. Original forms only (no /A). The primary document only.",
+ "extraction": {
+  "text": "HTML tags and the hidden inline-XBRL header removed, entities decoded, whitespace collapsed; case kept for quoting.",
+  "10-K section": "From the last heading 'Item 1A' followed by 'Risk Factors' that is followed by at least 2,000 characters before the next 'Item 1B', 'Item 1C' or 'Item 2' heading, to that next heading. Taking the last qualifying heading skips the table of contents.",
+  "10-Q section": "Part II 'Item 1A' 'Risk Factors' to the next 'Item 2' heading, same rule but with no minimum length.",
+  "sentences": "Split at a period, question mark or exclamation mark followed by a space and a capital letter or an opening quote, and at heading breaks that the HTML marks as separate blocks. A sentence is kept if it has 12 to 120 words.",
+  "normal form": "Lower case, every run of digits replaced by '#', punctuation removed, whitespace collapsed. Comparison is on the normal form, so a changed year or amount alone is not a new sentence."
+ },
+ "definitions": {
+  "similarity": "Of two normal forms: the share of word 2-grams of the shorter one that also occur in the other.",
+  "added (10-K)": "A sentence of the latest 10-K's section whose highest similarity to any sentence of the previous 10-K's section is below 0.5.",
+  "dropped (10-K)": "A sentence of the previous 10-K's section whose highest similarity to any sentence of the latest 10-K's section is below 0.5.",
+  "added (10-Q)": "A sentence of the 10-Q's section whose highest similarity to any sentence of the latest 10-K's section is below 0.5.",
+  "shown": "Per company at most 5 added (10-K), 5 added (10-Q) and 3 dropped, the lowest similarity first, ties in document order."
+ },
+ "tests": {
+  "C1_extraction": {
+   "what": "Share of universe companies for which both 10-K sections were found and each has at least 30 kept sentences.",
+   "pass": "at least 80%"
+  },
+  "R1_reading": {
+   "what": "60 shown items drawn at random (seed 20261204) after the run: 30 added (10-K), 15 dropped (10-K) and 15 added (10-Q); where a pool has fewer, the rest come from added (10-K). Each is read with its closest sentence in the compared filing.",
+   "correct_if": "Added: the sentence is from the Risk Factors section, says something about a risk to the company, and that content is not in the compared filing (a reworded or moved sentence is wrong). Dropped: the same, with the content absent from the newer filing. A sentence cut in the wrong place but whose meaning is clear counts as correct; boilerplate (forward-looking statement notices, cross-references) is wrong.",
+   "pass": "at least 51 of 60 (85%), the bar of the earlier disclosure reading checks",
+   "reader": "Claude, as in the earlier rounds. Each mark is saved with a one-line reason in research/riskdiff/reading_marks.json so anyone can recheck it."
+  }
+ },
+ "rule": "Both C1 and R1 must pass for the sentences to be shown. If either fails, nothing from this study is put on the page, the result is published here as it is, and a second try needs a new preregistration that says this one failed. Thresholds and definitions above are not tuned after the run.",
+ "known_limits": [
+  "A 10-K comes once a year, so an added sentence can be up to a year late; the 10-Q part narrows that only for companies that update Risk Factors in 10-Qs (many say 'no material changes').",
+  "Dropped is not 'resolved': companies drop sentences when they rewrite, merge or move them.",
+  "Survivor bias does not matter here (no history is tested), but the reading check covers only the filings of one moment.",
+  "Quotes are English; the Korean page shows them in English."
+ ]
+}
