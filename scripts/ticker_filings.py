@@ -176,6 +176,11 @@ def quote(t, pat):
     return out
 
 
+def same(q):
+    """The key two cuts of one sentence share: its first 80 characters without the ellipsis a cut may start with."""
+    return q.strip(" …")[:80]
+
+
 def scope():
     """'all' once round 4 passed, else 'seen' (the 300 companies of rounds 1 to 3). Themes the round 4 check removed are dropped."""
     p = RD / "results4.json"
@@ -214,10 +219,12 @@ def build(offline=False, asof=None):
             flags.append({"theme": k, "form": r["form"], "filed": r["filed"], "url": url, "quote": quotes[key], "acc": r["acc"]})
             shown_rows.append({"cik": cik, "ticker": ticker, "form": r["form"], "filed": r["filed"], "acc": r["acc"], "theme": k,
                                "url": url, "quote": quotes[key]})
-        merged = {}  # one sentence can name two themes: show it once
+        merged = {}  # one sentence can name two themes: show it once, even when the two cuts end at different places
         for f in flags:
-            m = merged.setdefault((f["url"], f["quote"]), {k: f[k] for k in ("form", "filed", "url", "quote")} | {"themes": []})
+            m = merged.setdefault((f["url"], same(f["quote"])), {k: f[k] for k in ("form", "filed", "url", "quote")} | {"themes": []})
             m["themes"].append(f["theme"])
+            if len(f["quote"].strip(" …")) > len(m["quote"].strip(" …")):
+                m["quote"] = f["quote"]
         flags = sorted(merged.values(), key=lambda x: (x["filed"], x["url"]), reverse=True)
         inwin = [r for r in fs if 0 <= (asof - r["d"]).days <= DAYS]
         last = max(fs, key=lambda r: (r["d"], r["acc"]))
@@ -401,6 +408,7 @@ def selftest():
         assert record([dict(row, acc="b")], "2026-12-05") == 1 and MENTIONS.read_text().startswith(old)
         assert not MENTIONS.read_text().replace("2026-12-04", "2026-12-03").startswith(old), "a changed row is caught"
     MENTIONS = keep
+    assert same("A" * 90 + " one end.") == same("A" * 90 + " another end …"), "two cuts of one long sentence share a key"
     assert PLAN4["tests"]["R4_reading_check"]["pass"].startswith("At least 51 of 60"), "the bar of the plan"
     print("ticker_filings selftest passed")
 

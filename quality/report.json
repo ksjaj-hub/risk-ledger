@@ -1,5 +1,5 @@
 {
- "checked_at_utc": "2026-12-04T07:41Z",
+ "checked_at_utc": "2026-12-04T07:49Z",
  "passed": 25,
  "total": 25,
  "checks": [
@@ -134,7 +134,7 @@
    "id": "home_entrance",
    "pass": true,
    "now": "0 problems",
-   "bar": "0 (ticker box on the first phone screen, home within 2 screens, one email field, every named ticker gives its cards)"
+   "bar": "0 (ticker box on the first phone screen, home within 2 screens, one email field, every named ticker gives its cards, the opened filings fold has 44px tap targets)"
   },
   {
    "area": "screen",

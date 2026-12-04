@@ -67,7 +67,7 @@ finone:"No first mention of the 12 themes. That does not mean safe: we look for 
 filim:"Limits: only 12 themes, chosen after the fact (tariffs, export controls, the Middle East and others). Only the first mention, not how much it wrote. Filings come weeks after events (27 days in the middle case). Found by word patterns, so a sentence may say it was not affected: read it. Not advice to buy or sell.",
 fichk:d=>`Filings last read ${d}. Read again on US business days.`,fistale:d=>`Filings have not been read since ${d}, more than 3 US business days ago. Newer filings may be missing.`,
 fino:"It files no 10-K or 10-Q (a fund, or a foreign company that files other forms), so there are no filings to read here.",
-fiout:"No filing sentences for this company yet: the reading check for these companies did not pass.",fifail:"Filings could not be loaded.",
+fiout:"No filing sentences for this company yet: the reading check for these companies did not pass.",fiold:"reading stopped",fifail:"Filings could not be loaded.",
 up:"Coming up, next 7 days",upm:n=>`${n} more this week`,upn:"Nothing dated in the next 7 days. The nearest:",upc:s=>"bears on: "+s,ind:n=>n===1?"in 1 day":"in "+n+" days",
 mph:"Open risks by region",mpsum:(n,d)=>`${n} open. Record began ${d}.`,all:n=>"See all ›",tkall:n=>`See all ${n} open risks`,
 mpt:"Tap a region for its risks.",mpall:"Global",mpallh:"Risks that reach more than one region",mpbs:n=>`Global: ${n} open ${n===1?"risk reaches":"risks reach"} more than one region`,
