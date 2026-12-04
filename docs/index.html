@@ -324,7 +324,7 @@ const COLORS=["#79a596","#b9c06a","#e2a43a","#f0594b"], SCOL=["#79a596","#a3bd7c
 const REPO="https://github.com/ksjaj-hub/risk-ledger";
 // OPEN=false when the repository is private: hides repository links and explains how the record can be proven later.
 const OPEN=true;
-const T={},TV="";  // screen text lives in t.en.js and t.ko.js; TV is their mark, written by scripts/build_site.py
+const T={},TV="66444066";  // screen text lives in t.en.js and t.ko.js; TV is their mark, written by scripts/build_site.py
 let lang="en";try{lang=localStorage.getItem("lang")||((navigator.language||"").startsWith("ko")?"ko":"en")}catch(e){if((navigator.language||"").startsWith("ko"))lang="ko"}{const q=new URLSearchParams(location.search).get("lang");if(q==="ko"||q==="en")lang=q}
 let D=null,tab="home";const open=new Set(),openC=new Set(),openG=new Set(),openK=new Set(),openS=new Set();
 // Fetched only when needed: the screen text of one language, a card's detail when it is opened, the Past and Method tabs' text when shown.

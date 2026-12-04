@@ -475,7 +475,10 @@ def strings_version():
 
 def stamp_strings(check=False):
     page = DOCS / "index.html"; src = page.read_text(encoding="utf-8")
-    new = re.sub(r'const TV="[0-9a-f]*"', f'const TV="{strings_version()}"', src, count=1)
+    # matches "const T={},TV=..." too; an unmatched pattern left the mark empty and the cache check silently off
+    new, n = re.subn(r'\bTV="[0-9a-f]*"', f'TV="{strings_version()}"', src, count=1)
+    if n != 1:
+        raise SystemExit('docs/index.html: no TV="..." mark found for the screen text files')
     if check:
         if new != src:
             raise SystemExit("docs/t.en.js or docs/t.ko.js changed: run python3 scripts/build_site.py so the page asks for the new copy")
