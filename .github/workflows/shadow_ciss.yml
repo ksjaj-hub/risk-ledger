@@ -13,6 +13,7 @@ concurrency: shadow
 jobs:
   gate:
     # A new or forced push to claude/** sets off every paths-filtered workflow; run only if the push changes our files (scripts/push_gate.py).
+    # A push that changes only this .yml file does not run it: run it by hand (workflow_dispatch) to try a workflow change.
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
