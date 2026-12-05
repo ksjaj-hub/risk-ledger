@@ -1,0 +1,8 @@
+{
+ "note": "Tickers added to aids/tickers.json by hand because the SEC company list ranks them low: large foreign companies readers ask for. Adding a ticker here says nothing about its risk; scripts/ticker_sectors.py reads its industry from the SEC like any other.",
+ "tickers": [
+  "TSM",
+  "RYAAY",
+  "PHG"
+ ]
+}

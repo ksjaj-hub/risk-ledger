@@ -1,7 +1,7 @@
 {
- "checked_at_utc": "2026-12-02T15:10Z",
- "passed": 23,
- "total": 23,
+ "checked_at_utc": "2026-12-04T07:58Z",
+ "passed": 26,
+ "total": 26,
  "checks": [
   {
    "area": "content",
@@ -28,7 +28,7 @@
    "area": "content",
    "id": "share_text",
    "pass": true,
-   "now": "3 descriptions, 0 still about market states; map and folded chips start hidden",
+   "now": "3 descriptions, 0 still about market states; map starts hidden",
    "bar": "page descriptions match the event-risk home; the map and the chip fold stay hidden until data arrive"
   },
   {
@@ -124,6 +124,27 @@
   },
   {
    "area": "screen",
+   "id": "risk_list",
+   "pass": true,
+   "now": "0 problems",
+   "bar": "0 (Risks list within 4 phone screens, 8 rows first, deadline order, both odds named on every row; home within 2 screens on a notice day)"
+  },
+  {
+   "area": "screen",
+   "id": "open_card",
+   "pass": true,
+   "now": "0 problems",
+   "bar": "0 (every opened card within 2.5 phone screens with folds closed; numbers and alert link on its first screen; six folds at most)"
+  },
+  {
+   "area": "screen",
+   "id": "home_entrance",
+   "pass": true,
+   "now": "0 problems",
+   "bar": "0 (ticker box on the first phone screen, home within 2 screens, one email field, every named ticker gives its cards, the opened filings fold has 44px tap targets)"
+  },
+  {
+   "area": "screen",
    "id": "no_sideways_scroll",
    "pass": true,
    "now": "0 pages scroll sideways",
@@ -161,7 +182,7 @@
    "area": "screen",
    "id": "page_weight",
    "pass": true,
-   "now": "first screen 175 KB in English, 190 KB in Korean; with every card and tab opened 400 KB and 511 KB",
+   "now": "first screen 202 KB in English, 218 KB in Korean; with every card and tab opened 522 KB and 539 KB",
    "bar": "300 KB or less on the first screen, in both languages"
   }
  ],

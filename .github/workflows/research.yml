@@ -7,7 +7,22 @@ on:
 permissions:
   contents: write
 jobs:
+  gate:
+    # A new or forced push to claude/** sets off every paths-filtered workflow; run only if the push changes our files (scripts/push_gate.py).
+    # A push that changes only this .yml file does not run it: run it by hand (workflow_dispatch) to try a workflow change.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: gate
+        run: python3 scripts/push_gate.py .github/workflows/research.yml
   run:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:

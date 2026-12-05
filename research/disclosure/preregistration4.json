@@ -1,0 +1,40 @@
+{
+ "written": "2026-12-04, before scripts/ticker_filings.py existed and before any theme count, new-mention flag or snippet of any of the 368 new companies was computed or read",
+ "status": "Fixed. Not edited after results exist. A reading check for a page feature; not part of the ledger; not a forecast; no score.",
+ "decided_by": "The owner left the choice to the pre-merge verification thread on 2026-12-04 ('검증 담당이 정해'). That thread chose to put the round 3 new-mention flag in the home page ticker box, on the condition that the step from the 300 companies of rounds 1 to 3 to the 668 of the ticker box is checked first, on companies outside those 300, with the round 3 rule and bar unchanged.",
+ "earlier_rounds_first": "Round 1 failed its reading check (50 of 60, bar 51). Round 2 passed four of five tests and failed one, so nothing was built. Round 3 (preregistration3.json) kept only the new-mention flag and passed all three tests on 150 unseen companies: known events 16 of 16, reading 58 of 60, persistence 84%. The 150 companies of rounds 1 and 2 are the set the flag was developed on; the 150 of round 3 are the only out-of-sample evidence so far.",
+ "what_this_round_is_for": "One question: does the round 3 flag read right on the other 368 companies of the ticker box (aids/tickers.json, 668 companies by SEC CIK as of commit ef1642e), most of them smaller, in the two-year window the page shows? Use in mind: under a company's cards in the ticker box, a folded list of 'first wrote about' lines, each the quoted English sentence, the form, the filing date and a link to the filing on sec.gov.",
+ "already_seen": [
+  "everything in results.json, results2.json and results3.json and their reading samples",
+  "the round 3 page draft (PR 40, closed unmerged), which showed flags for the 300 companies; some of its quotes deny the theme (NVIDIA 2026-05-20: 'has not been significantly impacted by the conflict in the Middle East')",
+  "the Risk Factors comparison study (research/riskdiff, PR 77) read Item 1A text of all 668 companies and published 120 sampled sentences from them. That is a different measure (added and dropped sentences, no themes). No theme count, flag or snippet of the 12 themes was computed for any of the 368 companies. So these companies are not unread, but this measure has not been seen on them."
+ ],
+ "universe": "The 668 distinct CIKs of aids/tickers.json at commit ef1642e, saved with their tickers to research/disclosure/universe4.json. 'New' = the 368 CIKs not in research/disclosure/universe.json or universe3.json. 'Seen' = the other 300. A CIK with no 10-K or 10-Q in the window (funds such as SPY, some foreign filers) has nothing to read and is listed as such.",
+ "filings": "Forms 10-K and 10-Q only (amendments excluded), filed 2023-09-01 or later, primary document only, read from www.sec.gov/Archives with the filing lists of data.sec.gov/submissions. Declared User-Agent 'AFMX risk-ledger AFMX.risk@gmail.com', under 6 requests a second. Counts and one short quoted sentence per flag are stored, never the filing text.",
+ "text": "Exactly as round 3 (disclosure_index.clean): HTML tags and the inline-XBRL header removed, entities decoded, lower-cased, whitespace collapsed. A theme matches when its pattern occurs at least once.",
+ "themes": "The 12 patterns of preregistration3.json, read from that file at run time, not one character changed. Still chosen in hindsight.",
+ "definitions": {
+  "eligible": "Unchanged: a filing with at least 3 other 10-K or 10-Q filings of the company in the 400 days before it.",
+  "new": "Unchanged: eligible, matches theme T, and no 10-K or 10-Q of the company in the previous 400 days matches T.",
+  "window": "The page shows flags of filings made in the 730 days up to the day of the run (the same two years as PR 40). 2023-09-01 leaves the full 400-day look-back for every filing in the window."
+ },
+ "tests": {
+  "R4_reading_check": {
+   "what": "60 new-mention events of the 368 new companies whose filing is in the window, drawn with seed 20261204 exactly as round 3 drew its sample: one pool per theme sorted by accession number and shuffled, then round-robin over the 12 themes in the order of preregistration3.json until 60 are taken (a theme with fewer events gives what it has and the others fill in). 220 characters each side of the first match are saved to reading_sample4.json and read by the maintainer (Claude); every mark is written to reading_marks4.json before any total is counted; snippets and marks are published.",
+   "marking_rule": "Unchanged from round 3: 1 when the text presents the named thing as a risk, cost, disruption, uncertainty or adverse event for the company, its customers or the economy, including as one item in a list of risks. 0 when it is neutral or favourable description, a denial ('no shortages'), a geographic or product list, an accounting or funding phrase, or a string accident.",
+   "pass": "At least 51 of 60. Unchanged: a theme under 70% on 4 or more samples is removed from any product use whatever the total. Fewer than 60 events in the window counts as not passed."
+  }
+ },
+ "reported_not_a_test": {
+  "shown_sentence": "For each of the 60, whether the sentence the page would show (cut around the same match) alone carries the same mark. The page shows that sentence, not the 220-character window.",
+  "flag_rate": "Flags per company in the window and the share of companies whose latest filing carries one, for new and seen companies separately.",
+  "no_sentence": "Flags for which no sentence could be cut; the page shows nothing for those."
+ },
+ "not_tested_again": "Known events (V1c) and persistence (P1c) need history before 2023 and are not recomputed. Saturation is still unsolved: a theme most companies already write about (tariffs) gives few new flags when a new event on it comes.",
+ "decision": {
+  "pass": "Flags are shown for all 668 companies, with the limits stated on the page: 12 themes chosen in hindsight, first mentions only, filings arrive weeks after events, an empty result does not mean the company is safe, not a recommendation.",
+  "fail": "Flags are shown only for the 300 companies of rounds 1 to 3; the other 368 show a line saying they are not covered. This design is not tested again on them.",
+  "still_not_tested": "Whether a flag is followed by a different return or volatility for that stock. Until then it is a reading aid, not a signal."
+ },
+ "live_use": "After this check, scripts/ticker_filings.py runs on a weekday schedule, reads only filings not read before, and appends each flag the page shows to research/disclosure/live/mentions.csv. A row there is never changed or removed (scripts/guard.sh). The page says when the last run was and warns when it is more than 3 US business days old."
+}

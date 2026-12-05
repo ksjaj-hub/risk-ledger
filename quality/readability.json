@@ -1,33 +1,35 @@
 {
- "measured_at_utc": "2026-12-02T03:11Z",
+ "measured_at_utc": "2026-12-04T07:58Z",
  "label": "",
  "viewport": "390x844",
  "tabs": {
   "ko": {
    "home": {
-    "screens": 2.3,
-    "chars": 1010,
+    "screens": 1.8,
+    "chars": 549,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
-    "targets": 64,
+    "targets": 37,
     "small_targets": 0,
     "small_target_list": [],
-    "jargon": [],
+    "jargon": [
+     "%p"
+    ],
     "h1": 1,
     "heading_skips": 0,
     "first_heading": 1,
     "landmarks": 4,
     "skip_link": true,
-    "title": "AFMX: 뉴스가 지나간 뒤에 남은 것"
+    "title": "AFMX: 내 종목에 걸린 리스크 보기"
    },
    "risks": {
-    "screens": 5.6,
-    "chars": 4115,
+    "screens": 2.1,
+    "chars": 1181,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
-    "targets": 40,
+    "targets": 25,
     "small_targets": 0,
     "small_target_list": [],
     "jargon": [
@@ -39,7 +41,7 @@
     "landmarks": 4,
     "skip_link": true,
     "title": "리스크 · AFMX",
-    "first_card_open_screens": 4.5
+    "first_card_open_screens": 1.2
    },
    "sectors": {
     "screens": 2.5,
@@ -62,7 +64,7 @@
     "title": "섹터 · AFMX"
    },
    "past": {
-    "screens": 2.5,
+    "screens": 2.4,
     "chars": 3126,
     "small_pct": 0,
     "tiny_pct": 0,
@@ -85,12 +87,12 @@
     "title": "과거 · AFMX"
    },
    "record": {
-    "screens": 2.3,
-    "chars": 2088,
+    "screens": 2.5,
+    "chars": 2879,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
-    "targets": 23,
+    "targets": 27,
     "small_targets": 0,
     "small_target_list": [],
     "jargon": [
@@ -105,12 +107,12 @@
     "title": "기록 · AFMX"
    },
    "method": {
-    "screens": 3.3,
-    "chars": 4986,
+    "screens": 3.4,
+    "chars": 5036,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13.5,
-    "targets": 44,
+    "targets": 46,
     "small_targets": 2,
     "small_target_list": [
      "왜 이 카드들인가: 선정 기준 15",
@@ -125,12 +127,12 @@
     "title": "방법 · AFMX"
    },
    "weekly": {
-    "screens": 1,
-    "chars": 295,
+    "screens": 1.1,
+    "chars": 301,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13.5,
-    "targets": 19,
+    "targets": 20,
     "small_targets": 0,
     "small_target_list": [],
     "jargon": [],
@@ -144,12 +146,12 @@
   },
   "en": {
    "home": {
-    "screens": 2.4,
-    "chars": 1832,
+    "screens": 1.9,
+    "chars": 915,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
-    "targets": 64,
+    "targets": 37,
     "small_targets": 0,
     "small_target_list": [],
     "jargon": [],
@@ -158,15 +160,15 @@
     "first_heading": 1,
     "landmarks": 4,
     "skip_link": true,
-    "title": "AFMX: What is left after the news"
+    "title": "AFMX: See which open risks touch your stocks"
    },
    "risks": {
-    "screens": 6.9,
-    "chars": 7896,
+    "screens": 2.2,
+    "chars": 2172,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
-    "targets": 40,
+    "targets": 25,
     "small_targets": 0,
     "small_target_list": [],
     "jargon": [
@@ -181,7 +183,7 @@
    },
    "sectors": {
     "screens": 2.7,
-    "chars": 2781,
+    "chars": 2780,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
@@ -222,12 +224,12 @@
     "title": "Past · AFMX"
    },
    "record": {
-    "screens": 2.5,
-    "chars": 3858,
+    "screens": 2.8,
+    "chars": 5293,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
-    "targets": 24,
+    "targets": 28,
     "small_targets": 0,
     "small_target_list": [],
     "jargon": [
@@ -242,12 +244,12 @@
     "title": "Record · AFMX"
    },
    "method": {
-    "screens": 3.4,
-    "chars": 9577,
+    "screens": 3.5,
+    "chars": 9679,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13.5,
-    "targets": 44,
+    "targets": 46,
     "small_targets": 2,
     "small_target_list": [
      "Why these cards: sel 15",
@@ -264,12 +266,12 @@
     "title": "Method · AFMX"
    },
    "weekly": {
-    "screens": 1,
-    "chars": 453,
+    "screens": 1.1,
+    "chars": 473,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13.5,
-    "targets": 18,
+    "targets": 19,
     "small_targets": 0,
     "small_target_list": [],
     "jargon": [],

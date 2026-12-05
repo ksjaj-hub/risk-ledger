@@ -419,6 +419,20 @@ def split(data):
     _wp = ROOT / "aids" / "world_map.json"
     if _wp.exists():  # the world outline for the risk map (scripts/world_map.js), one file for both languages
         files["tabs/world.json"] = json.loads(_wp.read_text(encoding="utf-8"))
+    # the ticker box on the home page: which cards name a ticker (aids/reading.json exposure) and each company's name,
+    # sector and SEC industry (aids/tickers.json, written by scripts/ticker_sectors.py). Fetched when the box is first used.
+    # A fifth entry, "c" (by company) or "i" (by industry), marks a sector AFMX chose (aids/industry_sectors.json).
+    _tp = ROOT / "aids" / "tickers.json"
+    _tk = json.loads(_tp.read_text(encoding="utf-8")) if _tp.exists() else {"companies": {}}
+    _x = {}
+    for c, ts in A["exposure"].items():
+        for tk in ts:
+            _x.setdefault(tk, []).append(c)
+    # ordinary shares only: a ticker with a longer suffix (JPM-PC, a preferred; -WT, a warrant) stays out unless a card names it
+    _plain = lambda k: bool(re.fullmatch(r"[A-Z]+(-[A-Z])?", k)) or k in _x
+    files["tabs/tickers.json"] = {"asof": _tk.get("read_on"), "x": _x, "c": {k: [v["name"], v["sector"] or (v.get("afmx") or {}).get("sector") or "", v["sic_name"], (_tk.get("french_names") or {}).get(v["ind"], v["ind"] or "")]
+                                         + ([v["afmx"]["by"][0]] if v.get("afmx") else []) for k, v in _tk["companies"].items() if _plain(k)},
+                                   "top": 500}
     aids.pop("glossary", None); aids.pop("history", None)
     files["ko.json"] = {c: {k: v[k] for k in KO_SUMMARY if k in v} for c, v in ko.items()}
     core = {k: v for k, v in data.items() if k not in ("ko", "hindsight", "events", "aids")} | {"events": events, "aids": aids}
@@ -461,7 +475,10 @@ def strings_version():
 
 def stamp_strings(check=False):
     page = DOCS / "index.html"; src = page.read_text(encoding="utf-8")
-    new = re.sub(r'const TV="[0-9a-f]*"', f'const TV="{strings_version()}"', src, count=1)
+    # matches "const T={},TV=..." too; an unmatched pattern left the mark empty and the cache check silently off
+    new, n = re.subn(r'\bTV="[0-9a-f]*"', f'TV="{strings_version()}"', src, count=1)
+    if n != 1:
+        raise SystemExit('docs/index.html: no TV="..." mark found for the screen text files')
     if check:
         if new != src:
             raise SystemExit("docs/t.en.js or docs/t.ko.js changed: run python3 scripts/build_site.py so the page asks for the new copy")

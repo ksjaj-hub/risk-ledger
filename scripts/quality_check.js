@@ -26,8 +26,8 @@ const MR=JSON.parse(fs.readFileSync(path.join(ROOT,"aids/map_regions.json"),"utf
 const unplaced=[...new Set(ev.flatMap(e=>e.markets))].filter(m=>!known.has(m));
 add("content","map_regions",unplaced.length===0,`${unplaced.length} card markets with no map region${unplaced.length?": "+unplaced.join(", "):""}`,"every card market is placed on the world map (aids/map_regions.json)");
 // the share preview and the first paint describe the event record, not the retired market-state score; data-dependent home parts start hidden
-{const H=fs.readFileSync(path.join(ROOT,"docs/index.html"),"utf8"),meta=[...H.matchAll(/<meta (?:name|property)="(?:description|og:description|twitter:description)" content="([^"]*)"/g)].map(x=>x[1]),bad=meta.filter(x=>/risk states|Calm|Stress/.test(x)),pre=["mapsec","bgf"].filter(id=>!new RegExp(`id="${id}"[^>]*\\shidden`).test(H));
- add("content","share_text",meta.length===3&&!bad.length&&!pre.length,`${meta.length} descriptions, ${bad.length} still about market states; ${pre.length?"not hidden before data: "+pre.join(", "):"map and folded chips start hidden"}`,"page descriptions match the event-risk home; the map and the chip fold stay hidden until data arrive");}
+{const H=fs.readFileSync(path.join(ROOT,"docs/index.html"),"utf8"),meta=[...H.matchAll(/<meta (?:name|property)="(?:description|og:description|twitter:description)" content="([^"]*)"/g)].map(x=>x[1]),bad=meta.filter(x=>/risk states|Calm|Stress/.test(x)),pre=["mapsec"].filter(id=>!new RegExp(`id="${id}"[^>]*\\shidden`).test(H));
+ add("content","share_text",meta.length===3&&!bad.length&&!pre.length,`${meta.length} descriptions, ${bad.length} still about market states; ${pre.length?"not hidden before data: "+pre.join(", "):"map starts hidden"}`,"page descriptions match the event-risk home; the map and the chip fold stay hidden until data arrive");}
 add("content","primary_source_per_card",noPrim===0,`${allSrc.length-noPrim}/${allSrc.length} cards and cases have a primary source`,"every card and case has at least one primary source");
 add("content","no_weak_sources",weak.length===0,`${weak.length} links from sources below the bar (${[...new Set(weak.map(host))].join(", ")})`,"0 (no Wikipedia, blogs, newsletters or fund commentary)");
 const facts=ev.flatMap(e=>e.sourced_facts),linked=facts.filter(f=>typeof f==="object"&&f.url).length;
@@ -64,7 +64,7 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
 // screen
 (async()=>{
   const srv=spawn("python3",["-m","http.server","8791"],{cwd:path.join(ROOT,"docs"),stdio:"ignore"});await new Promise(r=>setTimeout(r,900));
-  const b=await chromium.launch();let errs=0,scroll=0,missing=[],broken=[],lowc=[],kbd=[];
+  const b=await chromium.launch();let errs=0,scroll=0,missing=[],broken=[],lowc=[],kbd=[],home=["home entrance not checked"],list=[],card=[];
   try{
     for(const [w,loc] of [[390,"ko-KR"],[390,"en-US"],[1200,"en-US"]]){
       const c=await b.newContext({viewport:{width:w,height:900},locale:loc});const p=await c.newPage();p.on("pageerror",()=>errs++);
@@ -77,12 +77,58 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
             live.forEach(e=>rs(e).forEach(c=>{n[c]=(n[c]||0)+1}));
             g.forEach(b=>{const k=b.dataset.k,v=+b.querySelector("b").textContent;if(v!==(n[k]||0))bad.push("map region "+k+" shows "+v+", cards "+(n[k]||0));
               const w=document.querySelector('#wmap .wb[data-k="'+k+'"]');if(k!=="ALL"&&w&&+w.textContent!==v)bad.push("map badge "+k+" shows "+w.textContent+", button "+v)});
-            for(const b of g){b.click();const k=b.dataset.k,rows=document.querySelectorAll("#mlist .mit").length;if(rows!==(n[k]||0))bad.push("map region "+k+" lists "+rows+" cards, not "+(n[k]||0))}
+            for(const b of g){b.click();const k=b.dataset.k,rows=document.querySelectorAll("#mlist .mit,#mlist .hr").length;if(rows!==Math.min(n[k]||0,5))bad.push("map region "+k+" lists "+rows+" cards, not "+Math.min(n[k]||0,5))}
             const c=[...g].find(b=>b.dataset.k!=="ALL"&&Object.keys(D.aids.map.k).some(x=>x.endsWith("|"+b.dataset.k)));if(c){c.click();const d=document.querySelector("#mlist details.mcov");if(!d)bad.push("map region without its reading fold");else{d.open=true;d.dispatchEvent(new Event("toggle"));
               for(let i=0;i<20&&!d.querySelector(".md a");i++)await new Promise(r=>setTimeout(r,100));if(!d.querySelector(".md a"))bad.push("map note did not open with its source")}}
             document.querySelector('#mreg button[data-k="ALL"]').click();
             return bad});kbd.push(...m)}
-        if(u==="/#risks"&&w===390){await p.evaluate(()=>document.querySelectorAll("#events button.row").forEach(r=>r.click()));await p.waitForLoadState("networkidle").catch(()=>{});await p.waitForTimeout(300);  // card details arrive when opened
+        // the home entrance (design of 2026-12-02): ticker box on the first screen, one email field, the page within two phone screens,
+        // every ticker a card names gives its cards, and NVDA gives the three cards that name it
+        if(u==="/"&&w===390&&loc==="en-US"){const q=await b.newContext({viewport:{width:375,height:812},locale:loc}),h=await q.newPage();await h.goto("http://localhost:8791/");await h.waitForTimeout(700);
+          home=await h.evaluate(async()=>{const bad=[],vis=e=>e.getBoundingClientRect().height>0&&!e.closest(".hp"),sc=document.documentElement.scrollHeight/812;if(sc>2)bad.push("home is "+sc.toFixed(2)+" screens");
+            if(document.querySelector(".tkc").getBoundingClientRect().bottom>812)bad.push("ticker box below the first screen");
+            const f=[...document.querySelectorAll("main input,main select")].filter(vis);if(f.length!==2)bad.push(f.length+" fields on home, not 2 (ticker, email)");
+            const sm=[...document.querySelectorAll("a,button,input,summary")].filter(vis).filter(e=>e.getBoundingClientRect().height<44);if(sm.length)bad.push(sm.length+" tap targets under 44px: "+sm[0].textContent.slice(0,20));
+            await loadTk();for(const k of Object.keys(TK.x)){tkGo(k);if(!document.querySelector("#tkr .hr"))bad.push("no card for "+k)}
+            tkGo("NVDA");const h3=document.querySelector("#tkr h3"),n=[...document.querySelectorAll("#tkr h3 ~ *")];let d=0;for(const e of n){if(e.tagName==="H3")break;if(e.classList.contains("hr"))d++}if(d!==3)bad.push("NVDA names "+d+" cards, not 3");
+            // the filings fold opened (CME is one of the 300 covered companies, so the fold is always there): its links are tap targets too
+            tkGo("CME");let fd=null;for(let i=0;i<40&&!(fd=document.querySelector("#tkr details.fil"));i++)await new Promise(r=>setTimeout(r,100));
+            if(!fd)bad.push("no filings fold for CME");else{fd.open=true;const s2=[...document.querySelectorAll("#tkr a,#tkr button,#tkr summary")].filter(vis).filter(e=>e.getBoundingClientRect().height<44);if(s2.length)bad.push(s2.length+" tap targets under 44px in the open filings fold: "+s2[0].textContent.slice(0,20));fd.open=false}
+            tkGo("zzzz");if(!document.querySelector("#tkr h2"))bad.push("unknown ticker shows nothing");tkGo("");return bad});await q.close()}
+        // the Risks list (stage 2 of the design of 2026-12-02), in both languages: the first view within four phone screens, eight rows until
+        // "show all", nearest deadline first, every open row with its deadline and both odds by name, no percentage standing alone;
+        // and the home page still within two screens, with its tap targets, on a day both update notices show (the clock moved 8 days on)
+        if(u==="/"&&w===390){const q=await b.newContext({viewport:{width:375,height:812},locale:loc}),h=await q.newPage();await h.goto("http://localhost:8791/#risks");await h.waitForTimeout(700);
+          list.push(...(await h.evaluate(()=>{const bad=[],vis=e=>e.getBoundingClientRect().height>0,rows=()=>[...document.querySelectorAll("#events>button.hr")].filter(vis),sc=document.documentElement.scrollHeight/812;if(sc>4)bad.push("list is "+sc.toFixed(2)+" screens");
+            const live=D.events.filter(e=>e.status!=="resolved").length,r=rows();if(r.length!==Math.min(8,D.events.length))bad.push(r.length+" rows at first, not 8");
+            const ev=x=>D.events.find(e=>"ev-"+e.id===x.nextElementSibling.id),dl=e=>e.status==="resolved"?"9999":((e.forecasts||[]).slice(-1)[0]||{}).deadline||"9999";
+            r.forEach((x,i)=>{const e=ev(x);if(e.status!=="resolved"&&(x.querySelectorAll(".hn b").length!==2||!x.querySelector(".hm span:last-child").textContent.trim()||x.querySelectorAll(".hn span").length<3))bad.push("row without deadline, both odds and conditions met: "+e.id);if(i&&dl(ev(r[i-1]))>dl(e))bad.push("not in deadline order at "+e.id)});
+            const T0=T[document.documentElement.lang]||T.en;[...document.querySelectorAll("main *")].filter(e=>!e.children.length&&vis(e)&&/^\d+(\.\d+)?%$/.test(e.textContent.trim())).forEach(e=>{const s=e.parentElement.textContent;if(!(s.startsWith(T0.pres)||s.startsWith(T0.pwor)))bad.push("a percentage without its name: "+s.slice(0,30))});
+            if(!document.getElementById("lsum").textContent.includes(String(live)))bad.push("top line lacks the open count");
+            if(/not checked against prices|가격 대조 안 함/.test(document.getElementById("events").textContent))bad.push("a row says prices were not checked");
+            const sm=[...document.querySelectorAll("main a,main button,main summary")].filter(vis).filter(e=>!(e.tagName==="A"&&getComputedStyle(e).display==="inline")&&e.getBoundingClientRect().height<44);if(sm.length)bad.push(sm.length+" tap targets under 44px: "+sm[0].textContent.slice(0,20));
+            const mb=document.querySelector("#events .morebtn");if(D.events.length>8){if(!mb)bad.push("no show-all button");else{mb.click();if(rows().length!==D.events.length)bad.push("show all lists "+rows().length+" of "+D.events.length)}}
+            if(document.getElementById("lsc").getBoundingClientRect().height>60)bad.push("chips wrap to a second row");document.querySelectorAll("#lsc button")[1].click();if(rows().some(x=>!ev(x).markets.includes("US")))bad.push("US chip lists a card outside the US");return bad})).map(x=>loc+" "+x));
+          // the opened card (stage 3 of the design): every card, folds closed, within 2.5 phone screens; the three numbers and, where a card
+          // has one, the alert link within one screen of the row; no more than six folds; ticker chips lead to that ticker on the home page
+          await h.goto("http://localhost:8791/#risks");await h.reload();await h.waitForTimeout(600);
+          await h.evaluate(()=>{document.querySelector("#events .morebtn")?.click();document.querySelector("#lsc button").click();document.querySelector("#events .morebtn")?.click();document.querySelectorAll("#events>button.hr").forEach(r=>r.click())});
+          await h.waitForLoadState("networkidle").catch(()=>{});await h.waitForTimeout(500);
+          card.push(...(await h.evaluate(()=>{const bad=[],vis=e=>e.getBoundingClientRect().height>0;
+            document.querySelectorAll("#events>.det").forEach(d=>{const id=d.id.slice(3),e=D.events.find(x=>x.id===id),r=d.previousElementSibling,top=r.getBoundingClientRect().top,sc=d.getBoundingClientRect().height/812;
+              if(!d.querySelector(":scope>.closebtn")){bad.push("did not open: "+id);return}if(sc>2.5)bad.push(id+" is "+sc.toFixed(2)+" screens");
+              const g=d.querySelector(":scope>.c3"),c=d.querySelector(":scope>.cta2"),f=d.querySelectorAll(":scope>details").length;
+              if(e.status!=="resolved"&&(e.forecasts||[]).length&&(!g||g.querySelectorAll("b").length!==3||g.getBoundingClientRect().bottom-top>812))bad.push(id+" lacks the three numbers on its first screen");
+              if(c&&c.getBoundingClientRect().bottom-top>812)bad.push(id+" alert link is below the first screen");if(f>6||f<4)bad.push(id+" has "+f+" folds");
+              if(d.querySelectorAll(":scope>details[open]").length)bad.push(id+" opens with a fold open");
+              const sm=[...d.querySelectorAll("a,button,summary")].filter(vis).filter(x=>!(x.tagName==="A"&&getComputedStyle(x).display==="inline")&&x.getBoundingClientRect().height<44);if(sm.length)bad.push(id+": "+sm.length+" tap targets under 44px: "+sm[0].textContent.slice(0,20))});
+            const a=document.querySelector("#events .tkl a");if(!a)bad.push("no ticker chip on any card");else{const k=a.textContent;a.click();if(document.getElementById("tkq").value!==k)bad.push("ticker chip did not carry "+k+" to the home box");tkGo("")}return bad})).map(x=>loc+" "+x));
+          await h.clock.setFixedTime(new Date(Date.now()+8*864e5));await h.goto("http://localhost:8791/");await h.reload();await h.waitForTimeout(700);
+          list.push(...(await h.evaluate(()=>{const bad=[],vis=e=>e.getBoundingClientRect().height>0&&!e.closest(".hp"),sc=document.documentElement.scrollHeight/812,st=document.getElementById("stale");if(st.hidden)bad.push("no update notice 8 days on");if(sc>2)bad.push("home with update notices is "+sc.toFixed(2)+" screens");
+            if(document.querySelector(".stale+.mbtn"))bad.push("update notice is cut short");
+            const sm=[...document.querySelectorAll("a,button,input,summary")].filter(vis).filter(e=>e.getBoundingClientRect().height<44);if(sm.length)bad.push(sm.length+" tap targets under 44px on a notice day: "+sm[0].textContent.slice(0,20));
+            const x=document.querySelector(".upx");if(x){const n=document.querySelectorAll("#upcoming a").length;x.click();if(document.querySelectorAll("#upcoming a").length<=n)bad.push("the more-dates button shows no more dates")}return bad})).map(x=>loc+" "+x));await q.close()}
+        if(u==="/#risks"&&w===390){await p.evaluate(()=>{document.querySelector("#events .morebtn")?.click();document.querySelectorAll("#events button.hr").forEach(r=>r.click())});await p.waitForLoadState("networkidle").catch(()=>{});await p.waitForTimeout(300);  // card details arrive when opened
           const empty=await p.evaluate(()=>[...document.querySelectorAll("#events .det")].filter(d=>!d.querySelector(".closebtn")).length);if(empty)kbd.push(empty+" cards did not open");
           }
         if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))scroll++;
@@ -106,6 +152,9 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
       await c.close()}
   }finally{await b.close();srv.kill()}
   add("screen","no_script_errors",errs===0,`${errs} errors`,"0");
+  add("screen","risk_list",list.length===0,`${list.length} problems${list.length?": "+list.slice(0,3).join("; "):""}`,"0 (Risks list within 4 phone screens, 8 rows first, deadline order, both odds named on every row; home within 2 screens on a notice day)");
+  add("screen","open_card",card.length===0,`${card.length} problems${card.length?": "+card.slice(0,3).join("; "):""}`,"0 (every opened card within 2.5 phone screens with folds closed; numbers and alert link on its first screen; six folds at most)");
+  add("screen","home_entrance",home.length===0,`${home.length} problems${home.length?": "+home.slice(0,3).join("; "):""}`,"0 (ticker box on the first phone screen, home within 2 screens, one email field, every named ticker gives its cards, the opened filings fold has 44px tap targets)");
   add("screen","no_sideways_scroll",scroll===0,`${scroll} pages scroll sideways`,"0");
   add("screen","internal_links",broken.length===0,`${broken.length} broken${broken.length?": "+[...new Set(broken)].slice(0,3).join(", "):""}`,"0 (links inside the site; outside links are not checked)");
   add("screen","text_contrast",lowc.length===0,`${lowc.length} texts below the AA contrast ratio${lowc.length?": "+[...new Set(lowc)].slice(0,3).join("; "):""}`,"0 (4.5:1 for normal text, 3:1 for large)");

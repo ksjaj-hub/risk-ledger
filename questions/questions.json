@@ -13,7 +13,7 @@
    "no_change_answer": 0,
    "p": 0.35,
    "basis": "The rate was 4.1% in October and BLS says it has stayed between 4.1% and 4.3% since March. A rounded rate moves up by a tenth or more in roughly one month in three, and payrolls were firm in October.",
-   "outcome": null
+   "outcome": {"value": 4.0, "answer": 0, "settled_on": "2026-12-04", "source": "https://www.bls.gov/news.release/empsit.nr0.htm", "retrieved": "2026-12-04T14:01Z", "how": "BLS public data API, series LNS14000000, 2026-M11 (level); settled by scripts/settle_questions.py"}
   },
   {
    "id": "2026-12-04-jobs-payrolls",
@@ -26,7 +26,7 @@
    "no_change_answer": 1,
    "p": 0.55,
    "basis": "October was +165,000, August +186,000 and September +60,000 after revision, but the 12-month average is only +48,000. The first print swings by tens of thousands on sampling alone, so this is close to even.",
-   "outcome": null
+   "outcome": {"value": -6.0, "answer": 0, "settled_on": "2026-12-04", "source": "https://www.bls.gov/news.release/empsit.nr0.htm", "retrieved": "2026-12-04T14:01Z", "how": "BLS public data API, series CES0000000001, 2026-M11 (change); settled by scripts/settle_questions.py"}
   },
   {
    "id": "2026-12-04-jobs-earnings",
@@ -39,7 +39,7 @@
    "no_change_answer": 1,
    "p": 0.25,
    "basis": "October was +0.4%, but the 12-month rise of 3.1% works out to about 0.26% a month. A second 0.4% in a row would be well above that pace.",
-   "outcome": null
+   "outcome": {"value": 0.2, "answer": 0, "settled_on": "2026-12-04", "source": "https://www.bls.gov/news.release/empsit.nr0.htm", "retrieved": "2026-12-04T14:01Z", "how": "BLS public data API, series CES0500000003, 2026-M11 (pct); settled by scripts/settle_questions.py"}
   },
   {
    "id": "2026-12-09-fomc-hike",

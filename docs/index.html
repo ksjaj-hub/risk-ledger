@@ -3,21 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AFMX: what is left after the news</title>
+<title>AFMX: see which open risks touch your stocks</title>
 <meta name="description" content="A public, dated record of event risks around the world: which are still open and which have resolved. Conditions written down before the outcome is known.">
 <link rel="canonical" href="https://ksjaj-hub.github.io/risk-ledger/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AFMX">
 <meta property="og:url" content="https://ksjaj-hub.github.io/risk-ledger/">
-<meta property="og:title" content="AFMX: what is left after the news">
+<meta property="og:title" content="AFMX: see which open risks touch your stocks">
 <meta property="og:description" content="A public, dated record of event risks around the world: which are still open and which have resolved. Conditions written down before the outcome is known.">
 <meta property="og:image" content="https://ksjaj-hub.github.io/risk-ledger/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AFMX: what is left after the news">
+<meta name="twitter:title" content="AFMX: see which open risks touch your stocks">
 <meta name="twitter:description" content="A public, dated record of event risks around the world: which are still open and which have resolved. Conditions written down before the outcome is known.">
 <meta name="twitter:image" content="https://ksjaj-hub.github.io/risk-ledger/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="data.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
@@ -54,7 +55,6 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 .cd .t{font-weight:600;font-size:15.5px}
 .cd .w{color:var(--muted);font-size:13.5px}
 .none{color:var(--muted);font-size:14px;margin-top:8px}
-@media(max-width:640px){.cd b{font-size:38px}}
 .wmap{position:relative;margin:12px 0 8px}.wmap svg{display:block;width:100%;height:auto}.wmap path{fill:#262b33;stroke:var(--bg);stroke-width:.6;cursor:pointer}.wmap path[data-k=EU],.wmap path[data-k=AP]{fill:#30363f}.wmap path[data-k=CN],.wmap path[data-k=AM]{fill:#1f232a}.wmap path.on{fill:#5c4a22}
 .wb{position:absolute;transform:translate(-50%,-50%);min-width:26px;height:26px;padding:0 5px;box-sizing:border-box;border-radius:13px;background:var(--panel);border:1px solid var(--line2);color:var(--fg);font:700 14px/24px var(--sans);text-align:center;pointer-events:none}.wb.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .mreg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 0 12px}.mreg button{min-height:52px;border:1px solid var(--line2);background:transparent;color:var(--fg);font:500 13.5px/1.2 var(--sans);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:4px 2px;word-break:keep-all}
@@ -144,7 +144,7 @@ a.morebtn{display:flex;align-items:center}a.morebtn:hover{text-decoration:none}
 .iss{list-style:none;margin:0;padding:0}.iss li{border-top:1px solid var(--line)}.iss a{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 12px;padding:12px 0;color:var(--fg);min-height:44px;font-size:16px;font-weight:600}.iss a span{color:var(--muted);font-size:13.5px;font-weight:400;padding-top:2px}
 .scale{display:flex;gap:2px;width:100%;max-width:230px;height:8px;position:relative;margin:2px 0 4px}
 .scale span{height:100%;min-width:0;background:var(--line2)}.scale i{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:var(--fg);border-radius:1px}.now .scale{flex-basis:100%}
-@media(max-width:560px){.hero h1{font-size:24px}.glance .big{font-size:28px}}
+@media(max-width:560px){.glance .big{font-size:28px}}
 .asof{color:var(--muted);font-size:13.5px;margin:0 0 4px}
 .comps{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:10px}
 .comp{padding:14px 12px 14px 0;border-right:1px solid var(--line);margin-right:12px;min-width:0}
@@ -189,7 +189,6 @@ button.row:hover{background:var(--hover)}
 .sub input{flex:1;min-width:0;background:transparent;border:1px solid var(--line2);border-right:0;color:var(--fg);font:inherit;font-size:17px;padding:10px 12px;min-height:44px;border-radius:0;outline:none}
 .sub input:focus{border-color:var(--fg)}
 .sub select{background:var(--bg);border:1px solid var(--line2);border-right:0;color:var(--fg);font:inherit;font-size:15px;padding:0 8px;min-height:44px;border-radius:0;max-width:110px}
-.sub form.done select{display:none}
 .sub input::placeholder{color:var(--muted)}
 .sub button.btn{width:auto;background:var(--fg);color:var(--bg);border:1px solid var(--fg);font-weight:600;font-size:14px;padding:0 16px;min-height:44px;white-space:nowrap;cursor:pointer;border-radius:0}
 .sub button.btn:hover{background:#fff}
@@ -245,6 +244,21 @@ a.row.th{display:block;padding:10px 0}.row.th .ti{font-weight:600}.row.th .one{w
 #thh[hidden]{display:none}
 .stale{margin:4px 0 10px;padding:10px 12px;border:1px solid var(--watch);border-left-width:4px;color:var(--fg);font-size:15px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
 .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.hero{padding:14px 0 4px}.hero h1{font-size:21px;line-height:1.25;font-weight:700;font-stretch:100%;letter-spacing:0;color:var(--fg);margin:0 0 10px}
+.tkf{display:flex;border:1px solid #5a626c}.tkf input{flex:1;min-width:0;background:transparent;border:0;color:var(--fg);font:inherit;font-size:17px;padding:0 12px;min-height:48px;border-radius:0}.tkf input:focus-visible{outline:2px solid var(--link);outline-offset:-2px}
+.tkf button{width:auto;flex:none;background:var(--fg);color:var(--bg);border:0;font:inherit;font-weight:700;font-size:15px;padding:0 18px;cursor:pointer;border-radius:0}
+.tkc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0;font-size:13.5px;color:var(--muted)}#tkc{display:flex;gap:6px}.tkc{gap:6px}.tkc button{width:auto;padding:0 10px}.tkc button,.tkp button{border:1px solid var(--line2);background:transparent;color:var(--fg);font:inherit;font-size:14px;font-weight:600;min-height:44px;min-width:44px;padding:0 12px;cursor:pointer;text-align:left}
+.tkc a{margin-left:auto}.tkp{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+#tkr:not(:empty){margin-top:16px;border-top:1px solid var(--line);padding-top:12px}#tkr h2{font-size:17px;margin:0 0 2px;overflow-wrap:anywhere}#tkr h3{margin:16px 0 0}#tkr p{color:var(--muted);font-size:13.5px;margin:2px 0 0;max-width:64ch}#tkr p.say{color:var(--fg);font-size:14.5px;margin-top:6px}
+.hr{display:block;text-decoration:none;padding:11px 0;border-bottom:1px solid var(--line);color:var(--fg)}.hr:hover{text-decoration:none}.hr:hover .ht{text-decoration:underline}
+.hm{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);margin-bottom:3px}.hm span:last-child{white-space:nowrap}.hm .due{color:var(--watch);font-weight:700}
+.ht{font-weight:600;line-height:1.3}.hn{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;margin-top:5px;color:var(--muted)}.hn b{color:var(--fg);font-size:15px}
+#thh small{font-size:13px;font-weight:400;color:var(--muted);white-space:nowrap}.mreg button{min-height:48px}.mreg button i{font-style:normal;display:flex;gap:6px;align-items:baseline}section[data-v=home] .cd{padding:4px 0}section.sub[data-v~=home]{padding:12px 0}.foot{margin-top:10px}.tkv{margin-top:10px}.c3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 8px}.c3 div{border:1px solid var(--line2);padding:8px 10px}.c3 b{display:block;font-size:26px;line-height:1.15;font-weight:700}.c3 span{display:block;font-size:13px;color:var(--muted);line-height:1.35}.c3 .due b{color:var(--watch)}
+.c3 .c3set b{font-size:17px;line-height:30px;white-space:nowrap}.det .c1n{margin:0 0 10px}.tkl{gap:6px;margin:6px 0 4px}.tkl a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:52px;padding:0 10px;border:1px solid var(--line2);color:var(--fg);font-size:14px;font-weight:600;letter-spacing:.03em;text-decoration:none}.c3m{font-size:13.5px;font-weight:600;margin:2px 0 4px}.det h3 .tm{margin:-12px 0 -2px}.cta2{flex-direction:column;align-items:flex-start;text-align:left;padding:8px 12px;margin:10px 0 4px;text-decoration:none}.cta2 b{font-weight:700}.cta2 span{color:var(--link);font-weight:400;font-size:14px}.cf>summary{font-size:14.5px}.cfb{padding:0 0 10px}.cfb>p:first-child{margin-top:0}.cpy{width:auto;min-height:44px;margin:12px 8px 0 0;padding:0 14px;border:1px solid var(--line2);background:transparent;color:var(--fg);font:inherit;font-size:14px;font-weight:600;cursor:pointer}.lsc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}.lsc button{width:auto;border:1px solid var(--line2);background:transparent;color:var(--fg);font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:0 8px;cursor:pointer}.lsc button small{font-size:13px;font-weight:400;color:var(--muted);margin-left:4px}.lsc button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}.lsc button[aria-pressed=true] small{color:inherit}button.hr{width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);font:inherit;cursor:pointer;scroll-margin-top:52px}.hr[hidden]{display:none}.hc{font-size:13.5px;line-height:1.45;color:var(--muted);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.hm i{font-style:normal;border:1px solid var(--line2);padding:0 5px;margin-left:6px;font-size:13px;white-space:nowrap}.hm>span:first-child{line-height:1.6;min-width:0;flex:1}.hr .hitline{color:var(--fg)}#lsum{margin:0}.upx{width:auto;background:none;border:0;color:var(--link);font:inherit;letter-spacing:inherit;text-transform:inherit;min-height:44px;margin:-13px 0;padding:0 0 0 2px;cursor:pointer}#stale span{display:block}.tkv summary{min-height:44px;display:flex;align-items:center;font-weight:600}.thr{display:block;padding:6px 0;border-top:1px solid var(--line);color:var(--fg);text-decoration:none;min-height:44px;box-sizing:border-box}.thr b{font-weight:600}.thr span{display:block;color:var(--muted);font-size:13.5px}.thr:hover b{text-decoration:underline}
+.fil .fir{border-top:1px solid var(--line);padding:10px 0}.fil .fih{font-size:14px}.fil .fih span{color:var(--muted)}.fil blockquote{margin:6px 0;padding:0 0 0 10px;border-left:2px solid var(--line2);font-size:14.5px;line-height:1.5;overflow-wrap:anywhere}.fil2{font-size:13.5px;color:var(--muted)}.fil2 a{display:inline-block;min-height:44px;line-height:44px}.fil2 i{font-style:normal;border:1px solid var(--line2);padding:0 5px;margin-left:6px;font-size:12.5px;white-space:nowrap}.tkfw:empty{display:none}
+.tkcta{display:flex;align-items:center;justify-content:center;min-height:48px;margin:12px 0 0;border:1px solid var(--fg);color:var(--fg);font-weight:700;text-align:center;padding:4px 12px}
+.cd b{font-size:15px;line-height:1.3;font-stretch:100%;min-width:52px;align-self:start;padding-top:1px}.cd{align-items:start;padding:6px 0;margin-top:0}
+.mreg button small{font-size:13px;color:var(--muted);font-weight:400}.mreg button[aria-pressed=true] small{color:inherit}.sub p .more{margin-left:6px}.subt{flex:1;min-width:220px}#subr{display:block;padding:8px 0 4px;min-height:44px;box-sizing:border-box;font-weight:600;color:var(--fg)}section[data-v=home].sec{padding:14px 0 2px}section[data-v=home] .top1{padding-top:12px}.hero{padding-bottom:0}.mps{display:flex;justify-content:space-between;align-items:center;gap:12px}.sec .mps p{margin:0}.mps a{white-space:nowrap}#mlist:empty{display:none}.lang button{min-width:44px}.sub{margin-top:8px}
 </style>
 </head>
 <body>
@@ -259,25 +273,23 @@ a.row.th{display:block;padding:10px 0}.row.th .ti{font-weight:600}.row.th .one{w
   <h1 class="sr" id="vh" tabindex="-1" data-v="risks sectors past record method weekly"></h1>
   <p class="su" id="tabmsg" data-v="past method" role="status" hidden></p>
   <section class="hero" data-v="home">
-    <div class="lbl" data-t="kick"></div>
     <h1 id="hh" tabindex="-1" data-t="h1"></h1>
-    <p class="lead" data-t="lead"></p>
+    <form class="tkf" id="tkf" role="search" novalidate><input id="tkq" type="search" name="q" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search" aria-label="Ticker or company"><button type="submit" data-t="tkb"></button></form>
+    <div class="tkc"><span data-t="tktry"></span><span id="tkc" role="group"></span><a class="more" href="#sectors" data-t="tksec"></a></div>
+    <div id="tkr" aria-live="polite"></div>
     <p class="stale" id="stale" role="status" hidden></p>
     <p class="stale" id="late" role="status" hidden></p>
 </section>
-  <section class="sec" data-v="home" id="mapsec" hidden><h2 data-t="mph"></h2><p id="mpsum"></p>
+  <section class="sec" data-v="home"><div class="top1"><h2 class="lbl" data-t="up"></h2><div id="upcoming"></div></div></section>
+  <section class="sec" data-v="home" id="mapsec" hidden><h2 data-t="mph"></h2><div class="mps"><p id="mpsum"></p><a id="alllink" class="more" href="#risks"></a></div>
     <div class="wmap" id="wmap"></div>
     <div class="mreg" id="mreg" role="group"></div>
     <div id="mlist" aria-live="polite"></div>
-    <details class="fold" id="mmem"><summary data-t="mpm"></summary><ul id="mmeml" class="mml"></ul></details>
-    <p class="hsnote" data-t="mpn"></p>
+    <p class="mhint" data-t="mpn"></p>
   </section>
-  <section class="sec" data-v="home"><h2 id="thh"></h2><div id="theme"></div><p class="thn" id="thn"></p><details class="fold bgf" id="bgf" hidden><summary id="bgl"></summary><div id="bg" class="chips"></div></details><a id="alllink" class="morebtn" href="#risks"></a></section>
-  <section class="sec" data-v="home"><div class="top1"><h2 class="lbl" data-t="up"></h2><div id="upcoming"></div></div></section>
-  <section class="sec hsec" data-v="home"><div class="hsh"><h2 id="hsech"></h2><a class="more" id="hsall" href="#sectors"></a></div><div id="hsecs" class="secs"></div></section>
-  <section class="sec" data-v="risks"><h2 data-t="ev"></h2><p data-t="evp"></p>
-    <div class="tally" id="tally"></div>
-    <details class="fold" id="residual" hidden><summary id="rsm"></summary><p id="rsp"></p><div id="rsd" class="pt"></div></details>
+  <section class="sec" data-v="home"><h2 id="thh"><span data-t="thh"></span> <small id="thn"></small></h2><div id="theme"></div></section>
+  <section class="sec" data-v="risks"><h2 data-t="ev"></h2><p id="lsum"></p>
+    <div class="lsc" id="lsc" role="group"></div>
     <div id="events"></div>
     <p class="su" id="trn" data-t="trn"></p>
   </section>
@@ -294,16 +306,18 @@ a.row.th{display:block;padding:10px 0}.row.th .ti{font-weight:600}.row.th .one{w
     <details class="fold" id="ranges" hidden><summary data-t="rgs"></summary><div id="rng"></div></details>
     <details class="fold" id="bands" hidden><summary data-t="bns"></summary><p data-t="bnp"></p><div id="bnd" role="list"></div></details>
     <details class="fold" id="breadth" hidden><summary id="brsum"></summary><p data-t="brp"></p><div id="brd"></div></details>
+    <details class="fold" id="residual" hidden><summary id="rsm"></summary><p id="rsp"></p><div id="rsd" class="pt"></div></details>
   </section>
   <section class="sec" data-v="record"><h2 data-t="chg"></h2><p data-t="chgp"></p><div id="alerts"></div></section>
   <section class="sec" data-v="method"><h2 id="verh"></h2><p class="sum" data-t="verl"></p><ol id="verify" class="verify"></ol></section>
+  <section class="sec" data-v="method"><details class="fold" id="mmem"><summary data-t="mpm"></summary><ul id="mmeml" class="mml"></ul></details><p class="mhint" data-t="mpne"></p></section>
   <section class="sec" data-v="method"><h2 data-t="crh"></h2><p data-t="crp"></p><ol id="cread" class="verify"></ol><p><a href="selection.html" data-t="selk"></a></p><p><a href="questions.html" data-t="qsk"></a></p></section>
   <section id="glossary" data-v="method"><h2 data-t="glh"></h2><div id="gl" class="gls"></div></section>
   <section id="history" data-v="method"><details><summary><h2 data-t="hist"></h2></summary><ul id="hist" class="wk"></ul></details></section>
-  <p class="glk" data-v="home risks sectors past record"><a class="more" href="#glossary" data-t="glk"></a><a class="more" href="#method" data-t="mthk"></a></p>
+  <p class="glk" data-v="risks sectors past record"><a class="more" href="#glossary" data-t="glk"></a><a class="more" href="#method" data-t="mthk"></a></p>
   <section class="sec" data-v="weekly"><h2 data-t="wkh"></h2><p data-t="wkp"></p><ul id="issues" class="iss"></ul></section>
-  <section class="sub" data-v="home weekly"><p><b data-t="subh"></b> <span data-t="subp"></span> <a id="subr" href="weekly/1.html" data-t="subr"></a></p><form id="subf" novalidate><input id="subm" type="email" name="email" autocomplete="email" inputmode="email" required aria-label="Email address"><select id="subl" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option></select><div class="hp" aria-hidden="true"><label for="ssite">Leave this empty</label><input id="ssite" name="website" type="text" tabindex="-1" autocomplete="off"></div><button class="btn" type="submit" data-t="subb"></button><span id="subs" role="status" aria-live="polite"></span></form></section>
-  <p class="wl" data-v="home weekly"><span data-t="wlp"></span> <a class="more" href="alerts.html" data-t="wlk"></a> · <a class="more" href="privacy.html" data-t="prv"></a></p>
+  <section class="sub" data-v="home weekly"><div class="subt"><a id="subr" href="weekly/1.html"></a><p><span data-t="subp"></span> <a class="more" href="privacy.html" data-t="prv"></a></p></div><form id="subf" novalidate><input id="subm" type="email" name="email" autocomplete="email" inputmode="email" required aria-label="Email address"><div class="hp" aria-hidden="true"><label for="ssite">Leave this empty</label><input id="ssite" name="website" type="text" tabindex="-1" autocomplete="off"></div><button class="btn" type="submit" data-t="subb"></button><span id="subs" role="status" aria-live="polite"></span></form></section>
+  <p class="wl" data-v="weekly"><span data-t="wlp"></span> <a class="more" href="alerts.html" data-t="wlk"></a> · <a class="more" href="privacy.html" data-t="prv"></a></p>
 </main>
 <footer class="foot"><div class="wrap" data-t="foot"></div></footer>
 <script>
@@ -312,7 +326,7 @@ const COLORS=["#79a596","#b9c06a","#e2a43a","#f0594b"], SCOL=["#79a596","#a3bd7c
 const REPO="https://github.com/ksjaj-hub/risk-ledger";
 // OPEN=false when the repository is private: hides repository links and explains how the record can be proven later.
 const OPEN=true;
-const T={},TV="";  // screen text lives in t.en.js and t.ko.js; TV is their mark, written by scripts/build_site.py
+const T={},TV="cb04632c";  // screen text lives in t.en.js and t.ko.js; TV is their mark, written by scripts/build_site.py
 let lang="en";try{lang=localStorage.getItem("lang")||((navigator.language||"").startsWith("ko")?"ko":"en")}catch(e){if((navigator.language||"").startsWith("ko"))lang="ko"}{const q=new URLSearchParams(location.search).get("lang");if(q==="ko"||q==="en")lang=q}
 let D=null,tab="home";const open=new Set(),openC=new Set(),openG=new Set(),openK=new Set(),openS=new Set();
 // Fetched only when needed: the screen text of one language, a card's detail when it is opened, the Past and Method tabs' text when shown.
@@ -332,10 +346,11 @@ const loadTab=()=>{const tb=tab,l=lang;return tabReady()?Promise.resolve():get("
 const TABS=["home","risks","sectors","past","record","method","weekly"],LEG={backdrop:"record",bands:"record",ranges:"record",stages:"record",breadth:"record",durations:"record",patterns:"past","cases-sec":"past",glossary:"method",history:"method",subf:"weekly"};
 const ISSUES=[{n:1,date:"2026-11-26",en:["weekly/1.html","The CEO came back. The inquiry did not go away."],ko:["weekly/1.ko.html","CEO는 돌아왔다. 조사는 사라지지 않았다."]},{n:2,date:"2026-11-30",en:["weekly/2.html","Inflation is at 3.8%. Five-year bonds price in 2.16%."],ko:["weekly/2.ko.html","물가는 3.8%. 5년 국채에 반영된 물가는 2.16%."]}];
 // one page, seven sections: the hash picks the section; old anchors (#backdrop, #ev-...) still land in the right place
+let lsSel="all",lsAll=false,upAll=false,warnN=0;const LSMAX=8,DUE=30;
 function route(user){
   if(!T[lang])return;
   let h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}let to=null;
-  if(TABS.includes(h))tab=h;else if(h.startsWith("ev-")){tab="risks";open.add(h.slice(3));to=h}else if(LEG[h]){tab=LEG[h];to=h==="durations"?"ranges":h}else tab="home";
+  if(TABS.includes(h))tab=h;else if(h.startsWith("ev-")){tab="risks";open.add(h.slice(3));lsSel="all";to=h}else if(LEG[h]){tab=LEG[h];to=h==="durations"?"ranges":h}else tab="home";
   document.querySelectorAll("[data-v]").forEach(s=>s.classList.toggle("off",!s.dataset.v.split(" ").includes(tab)));
   const bar=document.querySelector("#tabs .wrap");
   bar.querySelectorAll("a").forEach(a=>{if(a.dataset.tab===tab){a.setAttribute("aria-current","page");bar.scrollLeft=a.offsetLeft-(bar.clientWidth-a.offsetWidth)/2}else a.removeAttribute("aria-current")});
@@ -348,38 +363,123 @@ function route(user){
 // risk map: a world map split into seven regions (aids/map_regions.json). Tapping a region lists the cards that reach it,
 // still open or resolved; cards that reach more than one region are also gathered under "several regions".
 // Counts are of cards, not a score. Regions without a card show what was read there (coverage/g20.json).
-let mapSel=null;const MP={},MREG=["US","EU","CN","JP","AP","AM","XX"];
+let mapSel=null;const MAPMAX=5,MP={},MREG=["US","EU","CN","JP","AP","AM","XX"];
 const loadMap=()=>MP[lang]?Promise.resolve(MP[lang]):get("tabs/map."+lang+".json").then(x=>MP[lang]=x);
 function rMap(){const t=T[lang],M=D.aids.map,sec=document.getElementById("mapsec");sec.hidden=!M;if(!M)return;
   const reg=m=>MREG.includes(m)?m:(M.g[m]||"XX"),route=c=>c==="sector"?"company":c,regs=e=>[...new Set(e.markets.map(reg))].sort((a,b)=>MREG.indexOf(a)-MREG.indexOf(b));
   const all=D.events.filter(e=>e.category).map(e=>({e,r:regs(e),f:(e.forecasts||[]).slice(-1)[0]})),live=all.filter(x=>x.e.status!=="resolved"),gone=all.filter(x=>x.e.status==="resolved");
   const multi=x=>x.r.length>1,at=(k,a)=>k==="ALL"?a.filter(multi):a.filter(x=>x.r.includes(k)),pw=x=>x.f?x.f.p_worsened:0;
   const cov=k=>Object.keys(M.k).filter(c=>c.endsWith("|"+k)).length,title=e=>{const ko=lang==="ko"&&D.ko&&D.ko[e.id];return ko?ko.title:e.title};
-  const B=document.getElementById("mreg"),L=document.getElementById("mlist"),W=document.getElementById("wmap");B.setAttribute("aria-label",t.mph);
+  const td=new Date().toISOString().slice(0,10),B=document.getElementById("mreg"),L=document.getElementById("mlist"),W=document.getElementById("wmap");B.setAttribute("aria-label",t.mph);
   const row=x=>{const e=x.e,it=$("div","mit"),a=$("a","mt",title(e));a.href="#ev-"+e.id;it.append(a,$("div","mp",x.f&&e.status!=="resolved"?Math.round(pw(x)*100)+"%":""));
     const n=e.nres||[0,0],m1=[...(e.status==="open"?[]:[t.status[e.status]||e.status]),t.mpr[route(e.category)]];if(multi(x))m1.push(t.mpat+x.r.map(r=>t.mph2[r]).join(", "));
     it.append($("div","md",m1.join(" · ")),$("div","md",e.status==="resolved"?fmt(e.last_date):t.rowm(n[0],n[1])+(x.f?" · "+t.mpd(fmt(x.f.deadline)):"")));return it};
-  const group=(h,xs)=>{L.append($("h4","lbl mgh",h));xs.slice().sort((a,b)=>pw(b)-pw(a)).forEach(x=>L.append(row(x)))};
+  let left=0;const group=(h,xs)=>{const sh=xs.slice().sort((a,b)=>pw(b)-pw(a)).slice(0,left);left-=sh.length;if(!sh.length&&xs.length)return;L.append($("h4","lbl mgh",h));sh.forEach(x=>L.append(x.e.status==="resolved"?row(x):hrow(x.e)))};
   const show=k=>{mapSel=k;B.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===k)));
     W.querySelectorAll("path").forEach(p=>p.classList.toggle("on",p.dataset.k===k));
     W.querySelectorAll(".wb").forEach(b=>b.classList.toggle("on",b.dataset.k===k));
     const lv=at(k,live),gn=at(k,gone);L.replaceChildren($("h3",null,k==="ALL"?t.mpallh:t.mph3(t.mpc[k],lv.length)));if(t.mpex[k])L.append($("p","mhint",t.mpex[k]));
-    if(k==="ALL")group(t.mpg0(lv.length),lv);else{const one=lv.filter(x=>!multi(x)),sh=lv.filter(multi);if(one.length||!sh.length)group(t.mpg1(one.length),one);if(sh.length)group(t.mpg2(sh.length),sh)}
-    group(t.mpg3(gn.length),gn);
+    left=MAPMAX;if(k==="ALL")group(t.mpg0(lv.length),lv);else{const one=lv.filter(x=>!multi(x)),sh=lv.filter(multi);if(one.length||!sh.length)group(t.mpg1(one.length),one);if(sh.length)group(t.mpg2(sh.length),sh)}
+    if(lv.length>MAPMAX){const a=$("a","morebtn",t.mpmore(lv.length));a.href="#risks";a.addEventListener("click",()=>{lsSel=k==="US"?"us":k==="ALL"?"multi":"all";lsAll=false});L.append(a)}
+    left=gn.length;if(gn.length)group(t.mpg3(gn.length),gn);
     const nk=k==="ALL"?0:cov(k);if(!nk)return;const d=$("details","fold mcov"),s=$("summary",null,t.mpcov(nk)),box=$("div");d.append(s,box);L.append(d);const l=lang;
     d.addEventListener("toggle",()=>{if(!d.open||box.childNodes.length)return;box.append($("p","mhint",t.mpl));loadMap().then(x=>{if(mapSel!==k||lang!==l)return;box.replaceChildren();
       const SYM={calm:"○",watch:"△",unread:"?",rule:"–"};x.notes.filter(n=>n.g===k).sort((a,b)=>Object.keys(t.mpr).indexOf(a.c)-Object.keys(t.mpr).indexOf(b.c)).forEach(n=>{const it=$("div","mit"),dd=$("div","md",n.t+" "),a=$("a",null,t.mps);a.href=n.u;a.rel="noopener";dd.append(a);it.append($("div","mk",SYM[n.k]+" "+t.mpr[route(n.c)]+(n.n?" · "+n.n:"")+" · "+t.mpk[n.k]),dd);box.append(it)})},()=>{if(mapSel===k)box.replaceChildren($("p","mhint",t.ldf))})})};
-  B.replaceChildren();["ALL",...MREG].forEach(k=>{const n=at(k,live).length,b=$("button",k==="ALL"?"all":"");b.type="button";b.dataset.k=k;b.append($("span",null,k==="ALL"?t.mpall:t.mph2[k]),$("b",null,String(n)));
+  B.replaceChildren();["ALL",...MREG].forEach(k=>{const n=at(k,live).length,b=$("button",k==="ALL"?"all":"");b.type="button";b.dataset.k=k;{const ids=at(k,live).map(x=>x.e.id),nx=(D.aids.dates||[]).filter(d=>ids.includes(d.event)&&d.date>=td).map(d=>d.date).sort()[0],r=$("i");r.append($("b",null,String(n)));if(nx)r.append($("small",null,fmtS(nx)));b.append($("span",null,k==="ALL"?t.mpall:t.mph2[k]),r)}
     b.setAttribute("aria-label",k==="ALL"?t.mpbs(n):t.mpba(t.mpc[k],n,live.filter(x=>x.r.length===1&&x.r[0]===k).length));b.addEventListener("click",()=>show(k));B.append(b)});
-  document.getElementById("mpsum").textContent=t.mpsum(live.length,gone.length);
+  document.getElementById("mpsum").textContent=t.mpsum(live.length,fmt(((D.history||[])[0]||{}).date||"2026-11-26"));
   // the outline is fetched only on the Risks tab; until it arrives (or if it fails) the region buttons work on their own
   const draw=w=>{if(W.dataset.l===lang+mapSel&&W.querySelector("svg"))return;W.replaceChildren();const NS="http://www.w3.org/2000/svg",svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox","0 0 "+w.w+" "+w.h);svg.setAttribute("aria-hidden","true");
     Object.entries(w.paths).forEach(([k,d])=>{const p=document.createElementNS(NS,"path");p.setAttribute("d",d);p.dataset.k=k;p.addEventListener("click",()=>show(k));svg.append(p)});W.append(svg);
-    MREG.forEach(k=>{const n=at(k,live).length,pn=w.pins[k];if(!pn)return;const b=$("span","wb",String(n));b.dataset.k=k;b.setAttribute("aria-hidden","true");b.style.left=pn[0]+"%";b.style.top=pn[1]+"%";W.append(b)});W.dataset.l=lang+mapSel};
+    W.dataset.l=lang+mapSel};
   if(tab==="home")get("tabs/world.json").then(w=>{draw(w);if(mapSel)show(mapSel)},()=>{W.hidden=true});
-  if(mapSel)show(mapSel);else{B.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed","false"));W.querySelectorAll("path,.wb").forEach(x=>x.classList.remove("on"));L.replaceChildren($("p","mhint",t.mpt))}
+  if(mapSel)show(mapSel);else{B.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed","false"));W.querySelectorAll("path,.wb").forEach(x=>x.classList.remove("on"));L.replaceChildren()}
   const mm=document.getElementById("mmem"),ul=document.getElementById("mmeml"),fill=()=>{if(!mm.open)return;const l=lang;loadMap().then(x=>{if(lang!==l)return;ul.replaceChildren();x.members.forEach(m=>{const n=live.filter(y=>y.e.markets.includes(m.m)).length,li=$("li");li.append($("span",null,m.n),$("span","mo",n?t.mpo(n):m.o==="not_covered"?t.mpu:t.mpv),$("span","mrd",m.r));ul.append(li)})},()=>{ul.replaceChildren($("li",null,t.ldf))})};
   mm.ontoggle=fill;fill()}
+// Ticker box (home): a ticker or company name gives the open cards that name it (aids/reading.json exposure) and, for a company,
+// the cards that reach its sector the way the Sectors tab counts them. The sector comes from the SEC's industry code and
+// French's industry ranges (scripts/ticker_sectors.py), or, for an industry outside the 11 sectors, from AFMX's own table
+// (aids/industry_sectors.json), which the result says; nothing here is a score. A card title also works as a search.
+let tkSel="",TK=null;try{tkSel=localStorage.getItem("tk")||""}catch(e){}
+// the home page stays within two phone screens whatever the week brings: at most this many dates and price rows, the rest counted in the heading
+const HOMEMAX={dates:3,prices:2},HOMEWARN={dates:1,prices:1},TKTRY=["NVDA","JPM","XOM","SPY"],TKMAX=5,nrm=k=>k.toUpperCase().replace(/[^A-Z0-9]/g,"");
+const loadTk=()=>TK?Promise.resolve(TK):get("tabs/tickers.json").then(x=>{x.k={};Object.keys(x.c).concat(Object.keys(x.x)).forEach(k=>x.k[nrm(k)]=k);return TK=x});
+function tkGo(q){tkSel=(q||"").trim().slice(0,60);try{localStorage.setItem("tk",tkSel)}catch(e){}rTk()}
+// One shape for a card wherever it is listed: region, kind and caveat tags with the deadline; the title; on the Risks list the
+// first resolution condition (labelled "still needed" only while none of the card's measures is met, since the page data does not say
+// which condition a met measure belongs to); then both odds by name and the conditions met. A caveat the card carries in brackets at the
+// end of its title is shown as a tag on the first line; the card's own title is unchanged and shows in full when opened.
+function hparts(e,tag,full){const t=T[lang],G=(D.aids.map||{g:{}}).g,ko=lang==="ko"&&D.ko&&D.ko[e.id],f=(e.forecasts||[]).slice(-1)[0],n=e.nres||[0,0],gone=e.status==="resolved";
+  const rg=[...new Set(e.markets.map(m=>MREG.includes(m)?m:(G[m]||"XX")))].sort((a,b)=>MREG.indexOf(a)-MREG.indexOf(b)),m=$("div","hm"),nu=$("div","hn"),out=[m];
+  let ti=ko?ko.title:e.title;const tags=[],pm=/\s*\(([^()]*)\)$/.exec(ti),tg=pm&&(/SEC probe.*not confirmed|SEC 조사.*미확인/.test(pm[1])?t.tgu:/link is press-reported|연결은 보도 기준/.test(pm[1])?t.tgp:null);if(tg){tags.push(tg);ti=ti.slice(0,pm.index)}
+  if(e.selection_mark)tags.push(t.tgs);if(e.status!=="open")tags.unshift(t.status[e.status]||e.status);
+  const m1=$("span",null,[rg.length>3?t.mpall:rg.map(r=>t.mph2[r]).join(", "),t.mpr[e.category==="sector"?"company":e.category],tag].filter(Boolean).join(" · "));tags.forEach(x=>m1.append($("i",null,x)));m.append(m1);
+  if(gone)m.append($("span",null,fmt(e.last_date)));
+  else if(f){const d=Math.round((new Date(f.deadline+"T00:00:00Z")-new Date(new Date().toISOString().slice(0,10)+"T00:00:00Z"))/864e5);m.append(d>=0&&d<=DUE?$("span","due",t.left(d)):$("span",null,t.by(fmt(f.deadline))));
+    const p=(l,v)=>{const s=$("span",null,l+" ");s.append($("b",null,Math.round(v*100)+"%"));return s};nu.append(p(t.pres,f.p_resolved),p(t.pwor,f.p_worsened))}
+  out.push($("div","ht",ti));
+  if(full&&!gone){const need=(ko?ko.resolved:e.resolution_conditions.resolved_when_all)||[];if(need.length)out.push($("div","hc",(n[0]?t.lscond:t.need)+": "+need[0]+(need.length>1?t.more(need.length-1):"")))}
+  if(!gone){nu.append($("span",null,t.met(n[0],n[1])));if(((((D.aids.market||{}).cards||{})[e.id])||{}).verdict==="shows")nu.append($("span",null,t.rowk.shows));out.push(nu)}
+  return out}
+function hrow(e,tag){const a=$("a","hr");a.href="#ev-"+e.id;a.append(...hparts(e,tag));return a}
+function rTk(){const t=T[lang],box=document.getElementById("tkr"),inp=document.getElementById("tkq"),ch=document.getElementById("tkc");
+  inp.placeholder=t.tkph;inp.setAttribute("aria-label",t.tkl);ch.setAttribute("aria-label",t.tktry);if(document.activeElement!==inp)inp.value=tkSel;
+  ch.replaceChildren();TKTRY.forEach(x=>{const b=$("button",null,x);b.type="button";b.addEventListener("click",()=>{inp.value=x;tkGo(x)});ch.append(b)});
+  box.replaceChildren();if(!tkSel||!D)return;
+  if(!TK){box.append($("p",null,t.tkld));const q=tkSel;loadTk().then(()=>{if(q===tkSel)rTk()},()=>{if(q===tkSel)box.replaceChildren($("p",null,t.ldf))});return}
+  const q=tkSel,lq=q.toLowerCase(),A=D.aids,live=D.events.filter(e=>e.status!=="resolved"),nm=k=>TK.c[k][0].replace(/\s*\/[A-Z]{2,4}\/?\s*$/,"");
+  const all=()=>{const a=$("a","morebtn",t.tkall(live.length));a.href="#risks";return a};
+  let key=TK.k[nrm(q)],extra=[];
+  if(!key){
+    // not a ticker: companies whose name has the words, and open risks whose title or short name has them (either language), side by side
+    const esc=lq.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),has=/^[a-z0-9 .&-]+$/.test(lq)?(r=>x=>r.test(x))(new RegExp("(^|[^a-z0-9])"+esc+(lq.length<4?"($|[^a-z0-9])":""))):x=>x.includes(lq);
+    // one line per company: the first ticker the SEC lists for a name stands for its other share classes and notes
+    const seen=new Set(),hits=lq.length>1?Object.keys(TK.c).filter(k=>has(TK.c[k][0].toLowerCase())&&!seen.has(TK.c[k][0])&&seen.add(TK.c[k][0])):[];hits.sort((a,b)=>TK.c[b][0].toLowerCase().startsWith(lq)-TK.c[a][0].toLowerCase().startsWith(lq));
+    const txt=e=>[e.title,((D.ko||{})[e.id]||{}).title,...Object.values((A.short||{})[e.id]||{})].join(" ").toLowerCase(),cs=lq.length>1?live.filter(e=>has(txt(e))):[];
+    if(hits.length===1){key=hits[0];extra=cs}
+    else{if(!hits.length&&!cs.length){box.append($("h2",null,t.tkno(q)),$("p",null,t.tknop(TK.top||500)),all());return}
+      if(cs.length){box.append($("h2",null,t.tkcards(q,cs.length)));cs.slice(0,TKMAX).forEach(e=>box.append(hrow(e)));if(cs.length>TKMAX)box.append(all())}
+      if(hits.length){const g=$("div","tkp");hits.slice(0,6).forEach(k=>{const b=$("button",null,k+" · "+nm(k));b.type="button";b.addEventListener("click",()=>{inp.value=k;tkGo(k)});g.append(b)});box.append($(cs.length?"h3":"h2",cs.length?"lbl":null,t.tkpick(q)),g)}
+      return}}
+  const co=TK.c[key],sec=co&&co[1],LK=A.links||{},PT=A.score_points||{},SN=A.sector_names||{},sn=(SN[sec]||{})[lang]||(SN[sec]||{}).en||sec,pw=e=>((e.forecasts||[]).slice(-1)[0]||{}).p_worsened||0;
+  const dir=live.filter(e=>(TK.x[key]||[]).includes(e.id)).sort((a,b)=>pw(b)-pw(a)),lk=e=>(LK[e.id]||{})[sec],hit=l=>l&&!l.lm&&(l.direction==="lagged"||l.level==="direct");
+  const via=sec?live.filter(e=>!dir.includes(e)&&hit(lk(e))).sort((a,b)=>((PT[lk(b).level]||0)-(PT[lk(a).level]||0))||(pw(b)-pw(a))):[],n=dir.length+via.length,FS=A.forecast_score||{};
+  box.append($("h2",null,key+(co?" · "+nm(key):"")),$("p","say",t.tkn(dir.length,via.length,!!sec)));
+  if(dir.length){box.append($("h3","lbl",t.tkd(dir.length)));dir.forEach(e=>box.append(hrow(e)))}
+  // cards that reach only the company's sector stay folded: they are about the sector, and the path to the sector is shown first
+  if(sec){const d=$("details","fold tkv"),w=$("div");d.open=openS.has("tk:"+key);d.addEventListener("toggle",()=>{d.open?openS.add("tk:"+key):openS.delete("tk:"+key)});
+    w.append($("p",null,co[4]?t.tkpathA(co[2],sn,co[4]==="c"):t.tkpath(co[2],co[3],sn)),$("p",null,t.tksrc));via.slice(0,TKMAX).forEach(e=>w.append(hrow(e,t.tklv[lk(e).level]||"")));
+    if(via.length>TKMAX){const a=$("a","morebtn",t.tkmore(via.length-TKMAX,sn));a.href="#sectors";a.addEventListener("click",()=>setMine([sec]));w.append(a)}
+    d.append($("summary",null,t.tks(sn,via.length,!!co[4])),w);box.append(d)}
+  else if(co)box.append($("p",null,co[2]?t.tksn(co[2]):t.tkfund));
+  if(n)box.append($("p",null,FS.settled?t.tksub:t.tksub0(FS.next_deadline?fmt(FS.next_deadline):"")));else box.append($("p",null,t.tkz));
+  if(n){const c=$("a","tkcta",t.tkcta);c.href="alerts.html";box.append(c)}else box.append(all());
+  const fw=$("div","tkfw");box.append(fw);rFil(fw,key,live);
+  extra=extra.filter(e=>!dir.includes(e));if(extra.length){box.append($("h3","lbl",t.tkcards(q,extra.length)));extra.slice(0,TKMAX).forEach(e=>box.append(hrow(e)))}}
+// Filings (scripts/ticker_filings.py, research/disclosure/preregistration3.json and 4): under a company's cards, folded, the first time
+// one of its 10-K or 10-Q filings of the last two years wrote about one of 12 themes, quoted in English as filed, with the form, the date
+// and the SEC link. A reading aid: no score. The link from a theme to an open card is AFMX's own (aids/disclosure_themes.json) and says so;
+// it is drawn only for a filing made on or after the card's event_started, so an old sentence is not tied to a newer event.
+// f/index.json is asked for once an hour at most; a company's file only when that company is picked.
+let FI=null;const loadFi=()=>FI?Promise.resolve(FI):fetch("f/index.json?h="+new Date().toISOString().slice(0,13)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(x=>FI=x),fiGot={};
+const loadFc=c=>fiGot[c]||(fiGot[c]=fetch("f/"+c+".json?v="+encodeURIComponent(FI.checked)).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete fiGot[c];throw e}));
+function rFil(w,key,live){const t=T[lang],q=tkSel,ok=()=>q===tkSel&&w.isConnected,SH=D.aids.short||{},nm=e=>(SH[e.id]||{})[lang]||(SH[e.id]||{}).en||(lang==="ko"&&D.ko&&D.ko[e.id]||e).title;
+  loadFi().then(()=>{if(!ok())return;const c=FI.t[key];
+    if(c==null){w.append($("p",null,t.fino));return}
+    if(!FI.c[c][1]){w.append($("p",null,t.fiout));return}
+    return loadFc(c).then(o=>{if(!ok())return;const d=$("details","fold tkv fil"),b=$("div"),L=o.flags,old=tdays(nyDate(new Date(FI.checked)),nyDate(Date.now()))>3;
+      d.open=openS.has("fi:"+key);d.addEventListener("toggle",()=>{d.open?openS.add("fi:"+key):openS.delete("fi:"+key)});
+      if(old)b.append($("p","stale",t.fistale(fmt(nyDate(new Date(FI.checked))))));
+      b.append($("p",null,t.fiwhat(o.read,FI.days)));
+      L.forEach(f=>{const r=$("div","fir"),h=$("div","fih");h.append($("b",null,f.themes.map(k=>(FI.themes[k]||{})[lang]||k).join(", ")),$("span",null," · "+f.form+" · "+fmt(f.filed)));
+        const qt=$("blockquote",null,f.quote);qt.lang="en";const a=$("a",null,t.fisec(f.form));a.href=f.url;a.rel="noopener";a.target="_blank";const l=$("div","fil2");l.append(a);
+        const st=e=>(/^\d{4}-\d{2}(-\d{2})?/.exec(e.event_started||"")||["9"])[0],cs=[...new Set(f.themes.flatMap(k=>(FI.themes[k]||{}).cards||[]))].map(id=>live.find(e=>e.id===id)).filter(e=>e&&f.filed.slice(0,st(e).length)>=st(e));
+        cs.forEach(e=>{const x=$("a",null,nm(e));x.href="#ev-"+e.id;l.append($("span",null," · "+t.ficard+" "),x,$("i",null,t.fiafmx))});
+        r.append(h,qt,l);b.append(r)});
+      if(!L.length)b.append($("p","say",t.finone));
+      b.append($("p",null,t.filim),$("p",null,t.fichk(fmt(nyDate(new Date(FI.checked))))));
+      d.append($("summary",null,t.fis(L.length)+(old?" · "+t.fiold:"")),b);w.append(d)})}).catch(()=>{if(ok())w.replaceChildren($("p",null,t.fifail))})}
+document.getElementById("tkf").addEventListener("submit",e=>{e.preventDefault();const i=document.getElementById("tkq");tkGo(i.value);i.blur()});
 function head(){const t=T[lang];document.getElementById("vh").textContent=t.nav[tab];document.title=tab==="home"?"AFMX: "+t.h1.replace(/\.$/,""):t.nav[tab]+" · AFMX"}
 function mine(){let v="";try{v=localStorage.getItem("sectors")||""}catch(e){v=window._sc||""}return v?v.split(","):[]}
 function setMine(a){window._sc=a.join(",");try{localStorage.setItem("sectors",window._sc)}catch(e){}}
@@ -390,6 +490,7 @@ const NYSE_OFF="2026-01-01 2026-01-19 2026-02-16 2026-04-03 2026-05-25 2026-06-1
 const nyDate=ms=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(ms);
 const ageD=s=>{const d=new Date(String(s).slice(0,10)+"T00:00:00Z"),n=new Date();return isNaN(d)?Infinity:Math.floor((Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate())-d)/864e5)};
 const tdays=(a,b)=>{let n=0;const d=new Date(a+"T12:00:00Z"),e=new Date(b+"T12:00:00Z");while(d<e){d.setUTCDate(d.getUTCDate()+1);const w=d.getUTCDay();if(w&&w<6&&!NYSE_OFF.includes(d.toISOString().slice(0,10)))n++}return n};
+const fmtS=d=>lang==="ko"?+d.slice(5,7)+"."+ +d.slice(8):new Date(d+"T00:00:00Z").toLocaleDateString(T[lang].loc,{month:"short",day:"numeric",timeZone:"UTC"});
 const fmt=d=>lang==="ko"?d.replaceAll("-","."):new Date(d+"T00:00:00Z").toLocaleDateString(T[lang].loc,{year:"numeric",month:"short",day:"numeric",timeZone:"UTC"});
 // a term the reader can tap: its meaning opens right under it, read from the same glossary the Method page shows
 function tm(key,label,cls){const b=$("button","tm"+(cls?" "+cls:""),label);b.type="button";b.setAttribute("aria-expanded","false");
@@ -402,11 +503,11 @@ const yr0=d=>d.slice(5,7)==="12"?String(+d.slice(0,4)+1):d.slice(0,4);// a table
 const hlx=(t,R,x,short)=>{let s=short?"":t.hl(stName(x.state),Math.round(100*x.share),baseFall(R),yr0(R.first));if(R.source==="research/ofr"&&t.hl4){const r=R.recent&&R.recent.states.find(y=>y.state===x.state);s+=t.hl4(Math.round(100*x.share),baseFall(R),r?Math.round(100*r.share):null,R.recent?baseFall(R.recent):null)}return s.trim()};
 const baseFall=R=>{const n=R.states.reduce((a,y)=>a+y.days,0);return n?Math.round(100*R.states.reduce((a,y)=>a+y.days*y.share,0)/n):null};
 const th=(title,key)=>{const h=$("h3","lbl");h.append(tm(key,title));return h};
-function list(title,items,key){const f=document.createDocumentFragment();if(!items||!items.length)return f;f.append(key?th(title,key):$("h3","lbl",title));const ul=$("ul");items.forEach(i=>ul.append($("li",null,i)));f.append(ul);return f}
+function list(title,items,key){const f=document.createDocumentFragment();if(!items||!items.length)return f;if(title)f.append(key?th(title,key):$("h3","lbl",title));const ul=$("ul");items.forEach(i=>ul.append($("li",null,i)));f.append(ul);return f}
 const steps=(k,n=3)=>{const w=$("div","st"),dots=$("span","dots");dots.setAttribute("aria-hidden","true");for(let i=0;i<n;i++){const x=$("i");if(i<k)x.style.background=COLORS[k+(n<3)];dots.append(x)}w.append(dots,$("b","",T[lang].stepn(k,n)));return w};
 const nSteps=id=>((D&&D.rule.cuts||{})[id]||[0,0,0]).length;
 function clampAll(){const t=T[lang];document.querySelectorAll("main p,main div.su").forEach(e=>{
-  if(e.dataset.cl||!e.offsetParent||e.closest(".det,a,button,summary,details.case,.gls,form"))return;const cs=getComputedStyle(e),lh=parseFloat(cs.lineHeight)||21;
+  if(e.dataset.cl||!e.offsetParent||e.closest(".det,.fil,a,button,summary,details.case,.gls,form,.stale"))return;const cs=getComputedStyle(e),lh=parseFloat(cs.lineHeight)||21;
   if((e.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom))/lh<4.6)return;
   const b=$("button","mbtn"),set=o=>{e.classList.toggle("cl",!o);b.textContent=o?t.lessl:t.morel;b.setAttribute("aria-expanded",String(o));e.querySelectorAll("a").forEach(a=>o?a.removeAttribute("tabindex"):a.tabIndex=-1)};
   b.type="button";e.dataset.cl="1";e.after(b);set(false);b.addEventListener("click",()=>set(e.classList.contains("cl")))})}
@@ -456,7 +557,7 @@ function waveBlock(w,t,lang){
 function render(){
   const t=T[lang];document.documentElement.lang=lang;
   document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
-  document.getElementById("subm").placeholder=t.subph;document.getElementById("subr").href=ISSUES[ISSUES.length-1][lang][0];{const sl=document.getElementById("subl");if(!sl.dataset.touched)sl.value=lang;sl.setAttribute("aria-label",t.subl)}if(window.subState)document.getElementById("subs").textContent=t[window.subState];
+  document.getElementById("subm").placeholder=t.subph;{const i=ISSUES[ISSUES.length-1][lang],a=document.getElementById("subr");a.href=i[0];a.textContent=t.subw(i[1])}if(window.subState)document.getElementById("subs").textContent=t[window.subState];
   document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
   head();document.getElementById("langg").setAttribute("aria-label",t.langl);document.getElementById("comps").setAttribute("aria-label",t.bdh);document.getElementById("subm").setAttribute("aria-label",t.subml);
   document.getElementById("tabs").setAttribute("aria-label",t.navl);document.querySelectorAll("#tabs a").forEach(a=>a.textContent=t.nav[a.dataset.tab]);
@@ -475,7 +576,9 @@ function render(){
     {const s=document.getElementById("stale"),r=L.recorded_at_utc?new Date(L.recorded_at_utc):null,late=r&&!isNaN(r)&&tdays(nyDate(r),nyDate(Date.now()))>3;
      s.hidden=!late;s.textContent=late?t.stale(fmt(nyDate(r))):""}  // New York date, the same day the count starts from
     {const lt=document.getElementById("late"),lim=((D.aids||{}).check_days||{}).cards,od=lim==null?[]:D.events.filter(e=>e.status!=="resolved"&&ageD(e.checked||e.last_date)>lim).map(e=>e.checked||e.last_date).sort();
-     lt.hidden=!od.length;lt.textContent=od.length?t.late(od.length,fmt(od[0])):""}  // cards not checked within checks/cards.json max_days (UTC dates)
+     lt.hidden=!od.length;lt.textContent=od.length?t.late(od.length,fmt(od[0])):"";
+     // both notices share one box, and while either shows the home lists fewer dates and price rows so it stays within two screens
+     {const s=document.getElementById("stale");if(!s.hidden&&od.length){s.replaceChildren($("span",null,s.textContent),$("span",null,lt.textContent));lt.hidden=true}warnN=(!s.hidden||!lt.hidden)?1:0}}  // cards not checked within checks/cards.json max_days (UTC dates)
     const si=STATES.indexOf(L.state);
     {const n2=document.getElementById("now2"),b=$("span","big",stName(L.state)),s2=$("span","scale");b.style.color=SCOL[si];s2.setAttribute("aria-hidden","true");scaleBar(s2,L.score,si);n2.replaceChildren(b,s2,$("span","bn",V4?t.v4line(L.score)+" · "+t.v4src(fmt(C4.observation_date)):"AFMX "+L.score+t.of+inBand(t,L,si)))}
     {const dt=new Date(L.recorded_at_utc),p2=n=>String(n).padStart(2,"0");document.getElementById("asof").textContent=t.rec(fmt(dt.getFullYear()+"-"+p2(dt.getMonth()+1)+"-"+p2(dt.getDate())),p2(dt.getHours())+":"+p2(dt.getMinutes()),L.rule_version,D.history.length)+(L.indicated_state&&L.indicated_state!==L.state?" "+t.held(stName(L.indicated_state)):"")}
@@ -518,18 +621,19 @@ function render(){
   // coming up
   const up=document.getElementById("upcoming");up.replaceChildren();
   const today=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));
-  // the home is US first: inside the next 7 days (today and 6 more), dates of cards that reach the US market come first, then the nearest
-  const evm=id=>D.events.find(e=>e.id===id&&e.status!=="resolved"),usd=x=>x.n<7&&(x.e.markets||[]).includes("US")?0:1;
-  const dates=(A.dates||[]).map(x=>({...x,n:Math.round((new Date(x.date+"T00:00:00Z")-today)/day),e:evm(x.event)})).filter(x=>x.n>=0&&x.e).sort((x,y)=>(usd(x)-usd(y))||(x.n-y.n)).slice(0,2).sort((x,y)=>x.n-y.n);
-  dates.forEach(x=>{const a=$("a","cd");a.href="#ev-"+x.event;const b=$("b",null,x.n?String(x.n):t.today);if(x.n)b.append($("small",null,t.days(x.n)));const w=$("div");w.append($("div","t",x[lang]||x.en),$("div","w",fmt(x.date)));a.append(b,w);
-    up.append(a)});
+  // the next 7 days (today and 6 more), each date with the card whose condition it bears on; if the week is empty, the nearest date
+  const evm=id=>D.events.find(e=>e.id===id&&e.status!=="resolved"),shs=e=>((A.short||{})[e.id]||{})[lang]||((A.short||{})[e.id]||{}).en||title(e);
+  const alld=(A.dates||[]).map(x=>({...x,n:Math.round((new Date(x.date+"T00:00:00Z")-today)/day),e:evm(x.event)})).filter(x=>x.n>=0&&x.e).sort((x,y)=>x.n-y.n),wk=alld.filter(x=>x.n<7),dcap=upAll?99:warnN?HOMEWARN.dates:HOMEMAX.dates,dates=wk.length?wk.slice(0,dcap):alld.slice(0,1);
+  if(!wk.length&&dates.length)up.append($("div","none",t.upn));
+  dates.forEach(x=>{const a=$("a","cd");a.href="#ev-"+x.event;const w=$("div");w.append($("div","t",x[lang]||x.en),$("div","w",t.upc(shs(x.e))+" · "+(x.n?t.ind(x.n):t.today)));a.append($("b",null,fmtS(x.date)),w);up.append(a)});{const h=document.querySelector("#upcoming").previousElementSibling;if(wk.length>dcap){const b=$("button","upx",t.upm(wk.length-dcap));b.type="button";b.addEventListener("click",()=>{upAll=true;render();const x=document.querySelectorAll("#upcoming a")[dcap];if(x)x.focus({preventScroll:true})});h.append(" · ",b)}}
   if(!dates.length)up.append($("div","none",t.nodate));
   // events
   const ev=document.getElementById("events"),mc=document.getElementById("minecards");ev.replaceChildren();mc.replaceChildren();
   const order={worsened:0,open:1,easing:2,resolved:3};
   const mk=(e,rich,link)=>{
     const k=kOf(e), id="ev-"+e.id, hits=hitsOf(e);
-    const r=$(link?"a":"button",rich===1?"row cmp":"row");if(link)r.href="#"+id;else{r.type="button";r.setAttribute("aria-expanded",String(open.has(e.id)));r.setAttribute("aria-controls",id)}
+    const L1=rich===1&&!link,r=$(link?"a":"button",L1?"hr":"row");if(link)r.href="#"+id;else{r.type="button";r.setAttribute("aria-expanded",String(open.has(e.id)));r.setAttribute("aria-controls",id)}
+    if(L1){r.append(...hparts(e,null,1));if(hits.length)r.append($("div","hitline",t.touch+hits.map(x=>sn(x)+" ("+t.lv[lk(e,x).level]+")").join(", ")))}else{
     if(rich===3)r.className="row th";
     if(rich!==3)r.append($("div","d",fmt(e.last_date)));if(rich!==3||e.status!=="open")r.append($("span","tag "+e.status,t.status[e.status]||e.status));
     const b=$("div","body");b.append($("div",rich&&rich!==3?"ti big":"ti",title(e)));
@@ -543,39 +647,50 @@ function render(){
     if(rich&&e.selection_mark)b.append($("div","su",e.selection_mark[lang]));
     const wv=(A.waves||{})[e.id];if(rich===2&&wv&&e.status!=="resolved")b.append($("div","su",wv.kind==="oil"?t.woOne(wv,sg):t.wtOne(wv.eps[0],wv.eps[1])));
     {const fc1=(e.forecasts||[]).slice(-1)[0],nr=e.nres||[0,0],mv=(((A.market||{}).cards||{})[e.id]||{}).verdict;if(rich===3){if(fc1&&e.status!=="resolved")b.append($("div","su",t.fcs(fmt(fc1.deadline),Math.round(fc1.p_resolved*100))))}else if(rich&&e.status!=="resolved"&&nr[1])b.append($("div","su",t.rowm(nr[0],nr[1])+(mv?" · "+t.rowk[mv]:"")+(fc1?" · "+t.fcs(fmt(fc1.deadline),Math.round(fc1.p_resolved*100)):"")))}
-r.append(b);if(link)return [r];
+r.append(b)}if(link)return [r];
     const d=$("div","det");d.id=id;d.hidden=!open.has(e.id);let wb=null;
     // the detail is built when the card is opened, once its file has arrived
     const fill=()=>{const k=kOf(e),wv=(A.waves||{})[e.id];
     {const h=$("div","dh"),w=$("div"),x=$("button","dhx",t.lessl);x.type="button";x.setAttribute("aria-label",t.lessl+": "+title(e));x.addEventListener("click",shut);const nm=$("b",null,title(e));nm.setAttribute("aria-hidden","true");w.append(nm,x);h.append(w);d.append(h)}
-    d.append($("h3","lbl",t.what),$("p",null,k?k.what:e.what_happened));
-    d.append($("h3","lbl",t.how),$("p",null,k?k.channel:e.how_it_reaches_markets));
-    if(e.selection_mark){const n=$("p","su",e.selection_mark[lang]+" "),a=$("a",null,t.selk);a.href="selection.html#"+e.id;n.append(a);d.append(n)}
-    d.append(list(t.res,k?k.resolved:e.resolution_conditions.resolved_when_all,"resolution_condition"));
+    // The opened card (stage 3 of the design of 2026-12-02): the numbers first, then what it touches, the conditions, the good news that
+    // does not resolve it and the alert; everything else in six folds. The card's own text is shown as written.
+    const fc=(e.forecasts||[]).slice(-1)[0],nr=e.nres||[0,0],FS=A.forecast_score||{};
+    if(fc&&e.status!=="resolved"){const P=x=>Math.round(x*100),dd=Math.round((new Date(fc.deadline+"T00:00:00Z")-new Date(new Date().toISOString().slice(0,10)+"T00:00:00Z"))/864e5),g=$("div","c3"),bx=(v,l,c)=>{const x=$("div",c||"");x.append($("b",null,v),$("span",null,l));return x};
+      const oc=fc.outcome||{},st=oc.resolved!=null&&oc.worsened!=null;
+      g.append(st?bx(t.c3o[oc.resolved&&oc.worsened?3:oc.resolved?0:oc.worsened?2:1],t.c3s(fmt(oc.settled_on||fc.deadline)),"c3set"):bx(String(Math.abs(dd)),dd>=0?t.c3d(fmt(fc.deadline)):t.c3p(fmt(fc.deadline)),dd>=0&&dd<=DUE?"due":""),bx(P(fc.p_resolved)+"%",t.pres),bx(P(fc.p_worsened)+"%",t.pwor));
+      const n=$("p","su c1n",t.c1def+" "+t.c1n(fmt(fc.written_on),FS.settled||0,FS.next_deadline?fmt(FS.next_deadline):"")+" "),a=$("a",null,t.fck);a.href="odds.html";n.append(a);d.append(g,n)}
+    {const xs=A.exposure[e.id]||[];if(xs.length){d.append($("h3","lbl",t.c2h));const c=$("div","tk tkl");xs.forEach(x=>{const a=$("a",null,x);a.href="./";a.setAttribute("aria-label",t.c2a(x));a.addEventListener("click",ev=>{ev.preventDefault();tkGo(x);location.hash="";window.scrollTo(0,0)});c.append(a)});d.append(c)}}
+    // the alert, offered once and high enough to show without scrolling; only on cards a membership could follow (tied to a sector, or market-wide)
+    {const sx=(A.sectors||{})[e.id]||{};if(e.status!=="resolved"&&(sx.market_wide||(sx.direct||[]).length)){const a=$("a","tkcta cta2");a.href="alerts.html?card="+encodeURIComponent(e.id);a.append($("b",null,t.cta),$("span",null,t.ctal+" ›"));d.append(a)}}
+    if(e.status!=="resolved"){d.append(th(t.res,"resolution_condition"),$("div","c3m",t.met(nr[0],nr[1])));const ul=$("ul");(k?k.resolved:e.resolution_conditions.resolved_when_all).forEach(i=>ul.append($("li",null,i)));d.append(ul)}
+    else d.append(list(t.res,k?k.resolved:e.resolution_conditions.resolved_when_all,"resolution_condition"));
     d.append(list(t.wor,k?k.worse:e.resolution_conditions.worsened_when_any,"worsening_condition"));
     d.append(list(t.rel,k?k.relief:e.relief_headlines_that_do_not_resolve_it,"relief_headline"));
-    {const fc=(e.forecasts||[]).slice(-1)[0];if(fc&&e.status!=="resolved"){const P=x=>Math.round(x*100),n=$("p","su",t.fcn((A.forecast_score||{}).settled||0)),a=$("a",null,t.fck);a.href="odds.html";n.append(a);d.append($("h3","lbl",t.fch),$("p",null,t.fcl(fmt(fc.deadline),P(fc.p_resolved),P(fc.p_worsened))),n)}}
-    // where interest peaks: the paid alert, offered on the card itself (the waitlist page shows this card as its sample email)
-    // only on cards a membership could follow: tied to a sector, or bearing on the whole market
-    {const sx=(A.sectors||{})[e.id]||{};if(e.status!=="resolved"&&(sx.market_wide||(sx.direct||[]).length)){const p=$("p","cta"),a=$("a","more",t.ctal+" ›");a.href="alerts.html?card="+encodeURIComponent(e.id);a.addEventListener("click",ev=>ev.stopPropagation());p.append($("b",null,t.cta+". "),a);d.append(p)}}
-    if(e.counter_view)d.append(th(t.cv,"counter_view"),$("p",null,(k&&k.counter)||e.counter_view.text));
-    {const nc=e.numeric_criteria,its=(nc&&nc.items)||[];if(its.length){const rs=its.filter(x=>x.side==="resolved"),f=$("details","fold nums");f.append($("summary",null,t.num(rs.filter(x=>x.state==="met").length,rs.length)));
+
+    const fold=(title,build)=>{const f=$("details","fold cf"),q=$("div","cfb");build(q);if(!q.childNodes.length)return null;f.append($("summary",null,title),q);d.append(f);return f};
+    fold(t.what,q=>{q.append($("p",null,k?k.what:e.what_happened),$("h3","lbl",t.how),$("p",null,k?k.channel:e.how_it_reaches_markets));
+      if(e.selection_mark){const n=$("p","su",e.selection_mark[lang]+" "),a=$("a",null,t.selk);a.href="selection.html#"+e.id;n.append(a);q.append(n)}});
+    fold(t.cv,q=>{if(e.counter_view)q.append($("p",null,(k&&k.counter)||e.counter_view.text));
+      const rn=(k&&k.reading)||(e.condition_reading_notes||{}).notes||[];if(rn.length)q.append(list(t.rdn,rn));
+      const un=(k&&k.unconfirmed)||e.unconfirmed_facts||[];if(un.length){q.append(th(t.unc,"unconfirmed_fact"));const ul=$("ul","unc");un.forEach(x=>ul.append($("li",null,x)));q.append(ul)}});
+    {const rows=((A.past||{}).cards||{})[e.id],f3=fold(rows&&!wv?t.pch(rows.length):t.f3,q=>{
+      {const PA=A.past||{},rows=(PA.cards||{})[e.id],none=(PA.none||{})[e.id];if(rows&&!wv){const f=$("div","nums");const ul=$("ul","nm");rows.forEach(r=>{const li=$("li");li.append($("span",null,r[lang]||r.en));const sm=$("small",null,t.pcl(r,sg)+" ");const a=$("a",null,t.pcs);a.href=r.src;a.rel="noopener";sm.append(a);li.append(sm);ul.append(li)});f.append(ul,$("p","su",t.pcn(sg(PA.base_fall))));q.append(f)}else if(none&&!wv){q.append($("p","su",none[lang]||none.en))}}
+      if(wv){wb=waveBlock(wv,t,lang);q.append(wb)}});if(f3&&wb)f3.addEventListener("toggle",()=>{if(f3.open)requestAnimationFrame(wb._draw)})}
+    fold(t.f4,q=>{const ls=Object.entries(LK[e.id]||{}).sort((a,b)=>(press(b[1])-press(a[1]))||Math.abs(b[1].t||0)-Math.abs(a[1].t||0));if(ls.length||isMW(e)){q.append(th(t.sect,"sector_link"));const ul=$("ul","sl");if(isMW(e))ul.append($("li",null,t.mwl));
+      ls.forEach(([x,l])=>{const li=$("li",tks.includes(x)&&press(l)?"hit":"");li.append($("b",null,sn(x)),$("span","lv "+l.level,t.lv[l.level]));const fn=l.factor&&((A.factor_names||{})[l.factor]||{})[lang];li.append($("span",null,l.factor?t.lfact(fn,l.n,l.since,l.mean_excess_pct):l.case?t.lcase(l["case_"+lang]||l.case_en,l.start,l.end,l.excess_pct):(l.level==="direct"?t.ldir:t.lunc)));ul.append(li)});q.append(ul);const cf=((A.card_factors||{})[e.id]||[]).map(f=>((A.factor_names||{})[f]||{})[lang]||f);if(cf.length)q.append($("p","su",t.cfact+cf.join(", ")+"."));
+      {const hs=ls.filter(([x,l])=>press(l)).map(([x])=>x),a=$("a","more",t.tosec);a.href="#sectors";a.addEventListener("click",()=>{if(!mine().length&&hs.length)setMine(hs)});const p=$("p");p.append(a);q.append(p)}}});
+    fold(t.f5,q=>{
+      {const nc=e.numeric_criteria,its=(nc&&nc.items)||[];if(its.length){const rs=its.filter(x=>x.side==="resolved"),f=$("div","nums");f.append($("h3","lbl",t.num(rs.filter(x=>x.state==="met").length,rs.length)));
       ["resolved","worsened","added"].forEach(g=>{const ul=$("ul","nm");its.forEach((x,i)=>{if(x.side!==g)return;const kk=k&&k.numeric&&k.numeric[i],li=$("li",x.state==="met"||x.state==="reached"?"on":"");li.append($("span",null,(kk&&kk.m)||x.measure));const nw=$("small",null,t.now+((kk&&kk.now)||x.latest));if(t.nst[x.state])nw.append($("i",null,t.nst[x.state]));li.append(nw);ul.append(li)});if(ul.childNodes.length)f.append($("h3","lbl",t.numg[g]),ul)});
-      f.append($("p","su",t.numn(fmt(nc.written_on))));d.append(f)}}
-    {const mk=((A.market||{}).cards||{})[e.id];if(mk&&e.status!=="resolved"){d.append(th(t.mkh,"market_check"));const p=$("p",null,mk.verdict==="not_checked"&&mk.none?(mk.none[lang]||mk.none.en):t.mkv[mk.verdict]);d.append(p);
-      if(mk.readings.length){const ul=$("ul","nm");mk.readings.forEach(x=>{const li=$("li",x.shows?"on":"");li.append($("span",null,x[lang]||x.en));const v=x.steps!=null?t.stepn(x.steps):(t.mku[x.unit]?t.mku[x.unit](x.value):String(x.value))+(x.rule==="high_in_5y"?" · "+t.mkr(x.percentile_5y):"");const sm=$("small",null,v+" ("+fmt(x.as_of)+")");sm.append($("i",null,t.mks[x.shows]));li.append(sm);ul.append(li)});d.append(ul);
-        const n=$("p","su",t.mkn(fmt(A.market.as_of)+(A.market.at?" "+A.market.at:""))+" ");const a=$("a",null,t.mkl);a.href="https://github.com/ksjaj-hub/risk-ledger/blob/main/market/README.md";a.rel="noopener";n.append(a);d.append(n)}}}
-    {const PA=A.past||{},rows=(PA.cards||{})[e.id],none=(PA.none||{})[e.id];if(rows&&!wv){const f=$("details","fold nums");f.append($("summary",null,t.pch(rows.length)));const ul=$("ul","nm");rows.forEach(r=>{const li=$("li");li.append($("span",null,r[lang]||r.en));const sm=$("small",null,t.pcl(r,sg)+" ");const a=$("a",null,t.pcs);a.href=r.src;a.rel="noopener";sm.append(a);li.append(sm);ul.append(li)});f.append(ul,$("p","su",t.pcn(sg(PA.base_fall))));d.append(f)}else if(none&&!wv){d.append($("p","su",none[lang]||none.en))}}
-    if(wv){wb=waveBlock(wv,t,lang);d.append(wb)}
-    const rn=(k&&k.reading)||(e.condition_reading_notes||{}).notes||[];if(rn.length)d.append(list(t.rdn,rn));
-    const fs=(e.sourced_facts||[]).filter(f=>f&&f.url);if(fs.length){d.append($("h3","lbl",t.fct));const ul=$("ul","fx");fs.forEach((f,i)=>{const li=$("li",null,(k&&k.facts&&k.facts[i])||f.text);const a=$("a",null,new URL(f.url).hostname.replace(/^www\./,""));a.href=f.url;a.rel="noopener";a.addEventListener("click",ev=>ev.stopPropagation());li.append(a);ul.append(li)});d.append(ul)}
-    const un=(k&&k.unconfirmed)||e.unconfirmed_facts||[];if(un.length){d.append(th(t.unc,"unconfirmed_fact"));const ul=$("ul","unc");un.forEach(x=>ul.append($("li",null,x)));d.append(ul)}
-    const ls=Object.entries(LK[e.id]||{}).sort((a,b)=>(press(b[1])-press(a[1]))||Math.abs(b[1].t||0)-Math.abs(a[1].t||0));if(ls.length||isMW(e)){d.append(th(t.sect,"sector_link"));const ul=$("ul","sl");if(isMW(e))ul.append($("li",null,t.mwl));
-      ls.forEach(([x,l])=>{const li=$("li",tks.includes(x)&&press(l)?"hit":"");li.append($("b",null,sn(x)),$("span","lv "+l.level,t.lv[l.level]));const fn=l.factor&&((A.factor_names||{})[l.factor]||{})[lang];li.append($("span",null,l.factor?t.lfact(fn,l.n,l.since,l.mean_excess_pct):l.case?t.lcase(l["case_"+lang]||l.case_en,l.start,l.end,l.excess_pct):(l.level==="direct"?t.ldir:t.lunc)));ul.append(li)});d.append(ul);const cf=((A.card_factors||{})[e.id]||[]).map(f=>((A.factor_names||{})[f]||{})[lang]||f);if(cf.length)d.append($("p","su",t.cfact+cf.join(", ")+"."));
-      {const hs=ls.filter(([x,l])=>press(l)).map(([x])=>x),a=$("a","more",t.tosec);a.href="#sectors";a.addEventListener("click",()=>{if(!mine().length&&hs.length)setMine(hs)});const p=$("p");p.append(a);d.append(p)}}
-    const xs=A.exposure[e.id]||[];if(xs.length){d.append($("h3","lbl",t.relt));const c=$("div","tk");xs.forEach(x=>c.append($("i",null,x)));d.append(c)}
-    d.append(list(t.log,e.history.map(h=>fmt(h.date)+" · "+(t.status[h.status]||h.status)+" · "+h.note)));
-    const s=$("div","src",t.srcs);e.sources.forEach((u,j)=>{const a=$("a",null,new URL(u).hostname.replace(/^www\./,""));a.href=u;a.rel="noopener";if(j)s.append(", ");s.append(a)});d.append(s);
+      f.append($("p","su",t.numn(fmt(nc.written_on))));q.append(f)}}
+      {const mk=((A.market||{}).cards||{})[e.id];if(mk&&e.status!=="resolved"){q.append(th(t.mkh,"market_check"));const p=$("p",null,mk.verdict==="not_checked"&&mk.none?(mk.none[lang]||mk.none.en):t.mkv[mk.verdict]);q.append(p);
+      if(mk.readings.length){const ul=$("ul","nm");mk.readings.forEach(x=>{const li=$("li",x.shows?"on":"");li.append($("span",null,x[lang]||x.en));const v=x.steps!=null?t.stepn(x.steps):(t.mku[x.unit]?t.mku[x.unit](x.value):String(x.value))+(x.rule==="high_in_5y"?" · "+t.mkr(x.percentile_5y):"");const sm=$("small",null,v+" ("+fmt(x.as_of)+")");sm.append($("i",null,t.mks[x.shows]));li.append(sm);ul.append(li)});q.append(ul);
+        const n=$("p","su",t.mkn(fmt(A.market.as_of)+(A.market.at?" "+A.market.at:""))+" ");const a=$("a",null,t.mkl);a.href="https://github.com/ksjaj-hub/risk-ledger/blob/main/market/README.md";a.rel="noopener";n.append(a);q.append(n)}}}
+      const fs=(e.sourced_facts||[]).filter(f=>f&&f.url);if(fs.length){q.append($("h3","lbl",t.fct));const ul=$("ul","fx");fs.forEach((f,i)=>{const li=$("li",null,(k&&k.facts&&k.facts[i])||f.text);const a=$("a",null,new URL(f.url).hostname.replace(/^www\./,""));a.href=f.url;a.rel="noopener";a.addEventListener("click",ev=>ev.stopPropagation());li.append(a);ul.append(li)});q.append(ul)}
+      const s=$("div","src",t.srcs);e.sources.forEach((u,j)=>{const a=$("a",null,new URL(u).hostname.replace(/^www\./,""));a.href=u;a.rel="noopener";if(j)s.append(", ");s.append(a)});q.append(s);});
+    fold(t.f6(e.history.length),q=>{q.append(list("",e.history.slice().reverse().map(h=>fmt(h.date)+" · "+(t.status[h.status]||h.status)+" · "+h.note)))});
+    {const cp=$("button","cpy",t.cpy);cp.type="button";cp.addEventListener("click",()=>{const u=location.origin+location.pathname+"#ev-"+e.id,ok=()=>{cp.textContent=t.cpd;setTimeout(()=>{cp.textContent=t.cpy},2000)};
+      (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(u):Promise.reject()).then(ok,()=>{history.replaceState(null,"","#ev-"+e.id);cp.textContent=t.cpf})});d.append(cp)}
     {const cb=$("button","closebtn",t.close);cb.type="button";cb.addEventListener("click",shut);d.append(cb)}};
     const shut=()=>{r.click();r.focus({preventScroll:true});r.scrollIntoView({block:"nearest"})};
     const show=()=>{if(d._ok){if(wb)wb._draw();return}
@@ -596,26 +711,28 @@ r.append(b);if(link)return [r];
   const top=(feat.length?feat:live).slice(0,3);
   // home: which open risks show in prices now (market/README.md decides, not AFMX's opinion); the rest is background
   const MK=(A.market||{}).cards||{},shown=live.filter(e=>(MK[e.id]||{}).verdict==="shows"),thb=document.getElementById("theme"),TH=A.theme||{},SH=A.short||{},shn=e=>(SH[e.id]||{})[lang]||(SH[e.id]||{}).en||title(e);thb.replaceChildren();
-  {const hh=document.getElementById("thh"),main=ageD(TH.reviewed)<=((A.check_days||{}).theme??-1)?shown.find(e=>e.id===TH.main):null,rdg=x=>x?(x[lang]||x.en)+" · "+(x.steps!=null?t.stepn(x.steps):(t.mku[x.unit]?t.mku[x.unit](x.value):String(x.value))+(x.rule==="high_in_5y"?" · "+t.mkr(x.percentile_5y):"")):"";hh.hidden=!shown.length;hh.replaceChildren(tm("market_check",t.thh));
-    (main?[main,...shown.filter(e=>e!==main)]:shown).forEach(e=>{const a=$("a","row th"+(e===main?" mainr":"")),b=$("div","body");a.href="#ev-"+e.id;
-      if(e===main)b.append($("span","tag open",t.thm));b.append($("div",e===main?"ti big":"ti",shn(e)));if(e===main){const k=MK[e.id].k;if(k)b.append($("div","why",t.thw(k[0],k[1])))}b.append($("div","su",rdg(MK[e.id].top)));a.append(b);thb.append(a)});
-    const rest=live.filter(e=>!shown.includes(e)),bg=document.getElementById("bg");bg.replaceChildren();document.getElementById("bgl").textContent=rest.length?t.bgl(rest.length):"";document.getElementById("bgf").hidden=!rest.length;
-    rest.forEach(e=>{const a=$("a",hitsOf(e).length?"hit":"",shn(e));a.href="#ev-"+e.id;bg.append(a)});
-    document.getElementById("thn").textContent=shown.length?t.thn(fmt(A.market.as_of)):""}
-  sorted.forEach(e=>ev.append(...mk(e,1,false)));mineHits.forEach(e=>mc.append(...mk(e,0,true)));
-  if(window._io)window._io.disconnect();if("IntersectionObserver" in window){window._io=new IntersectionObserver(es=>es.forEach(x=>{const dd=x.target.nextElementSibling;if(dd)dd.classList.toggle("past",!x.isIntersecting&&x.boundingClientRect.bottom<60)}),{rootMargin:"-45px 0px 0px 0px"});ev.querySelectorAll("button.row").forEach(x=>window._io.observe(x))}
+  const pcap=warnN?HOMEWARN.prices:HOMEMAX.prices;
+  {document.getElementById("thh").hidden=!shown.length;shown.slice(0,pcap).forEach(e=>{const a=$("a","thr"),x=MK[e.id].top;a.href="#ev-"+e.id;a.append($("b",null,shn(e)));if(x)a.append($("span",null,(x[lang]||x.en)+": "+(x.steps!=null?t.stepn(x.steps):(t.mku[x.unit]?t.mku[x.unit](x.value):String(x.value)))+(x.rule==="high_in_5y"?", "+t.mkr2(x.percentile_5y):x.rule==="above_zero"?", "+t.mkz:"")+(x.as_of?" ("+fmtS(x.as_of)+")":"")));thb.append(a)});
+    document.getElementById("thn").textContent=shown.length?t.thn(Math.max(0,shown.length-pcap)):""}
+  // Risks list: nearest deadline first (then the nearest dated step, then US), resolved cards last; eight rows until the reader asks for all
+  {const G=(A.map||{g:{}}).g,nreg=e=>new Set(e.markets.map(m=>MREG.includes(m)?m:(G[m]||"XX"))).size,dl=e=>((e.forecasts||[]).slice(-1)[0]||{}).deadline||"9999",nd=e=>(alld.find(x=>x.event===e.id)||{}).date||"9999",gone=e=>e.status==="resolved"?1:0;
+   const listed=D.events.slice().sort((a,b)=>(gone(a)-gone(b))||dl(a).localeCompare(dl(b))||nd(a).localeCompare(nd(b))||(us(b)-us(a))||a.title.localeCompare(b.title));
+   const F={all:()=>true,us:e=>us(e)===1,multi:e=>nreg(e)>1,mine:e=>hitsOf(e).length>0},lst=listed.filter(F[lsSel]||F.all),nres=D.events.length-live.length;
+   document.getElementById("lsum").textContent=t.lsum(live.length,fmt(((D.history||[])[0]||{}).date||"2026-11-26"),nres)+" "+t.lsun((A.forecast_score||{}).settled||0,(A.forecast_score||{}).next_deadline?fmt(A.forecast_score.next_deadline):"");
+   const cb=document.getElementById("lsc");cb.setAttribute("aria-label",t.lsl);cb.replaceChildren();[["all",t.lsd],["us",t.mph2.US],["multi",t.lsmulti],["mine",t.lsm]].forEach(([k,l])=>{const b=$("button",null,l);b.type="button";if(k!=="all"&&(k!=="mine"||tks.length))b.append($("small",null,String(live.filter(F[k]).length)));b.setAttribute("aria-pressed",String(lsSel===k));b.addEventListener("click",()=>{lsSel=k;lsAll=false;render()});cb.append(b)});
+   lst.forEach((e,i)=>{const x=mk(e,1,false);x[0].hidden=!lsAll&&i>=LSMAX&&!open.has(e.id);ev.append(...x)});
+   if(!lst.length){const p=$("p","su",lsSel==="mine"&&!tks.length?t.lspick+" ":t.lsnone);if(lsSel==="mine"&&!tks.length){const a=$("a","more",t.tksec);a.href="#sectors";p.append(a)}ev.append(p)}
+   if(!lsAll&&lst.length>LSMAX){const b=$("button","morebtn",t.lsall(lst.length));b.type="button";b.addEventListener("click",()=>{lsAll=true;render();const x=ev.querySelectorAll("button.hr")[LSMAX];if(x)x.focus({preventScroll:true})});ev.append(b)}}mineHits.forEach(e=>mc.append(...mk(e,0,true)));
+  if(window._io)window._io.disconnect();if("IntersectionObserver" in window){window._io=new IntersectionObserver(es=>es.forEach(x=>{const dd=x.target.nextElementSibling;if(dd)dd.classList.toggle("past",!x.isIntersecting&&x.boundingClientRect.bottom<60)}),{rootMargin:"-45px 0px 0px 0px"});ev.querySelectorAll("button.hr").forEach(x=>window._io.observe(x))}
   document.getElementById("alllink").textContent=t.all(live.length);
   const mm=document.getElementById("minemsg"),sb=document.getElementById("secs");sb.setAttribute("aria-label",t.mine);sb.replaceChildren();
   Object.keys(SN).forEach(x=>{const bt=$("button",null,sn(x));if(SS[x])bt.append($("small","bd "+SS[x].band,t.band[SS[x].band]));bt.type="button";bt.setAttribute("aria-pressed",String(tks.includes(x)));bt.addEventListener("click",()=>{const c=mine();setMine(c.includes(x)?c.filter(y=>y!==x):[...c,x]);render()});sb.append(bt)});
-  {const hb=document.getElementById("hsecs"),hot=Object.keys(SN).filter(x=>SS[x]&&SS[x].band==="high"),sh=tks.length?tks:hot;hb.replaceChildren();document.getElementById("hsech").textContent=tks.length?t.hsecm:t.sechigh;document.getElementById("hsall").textContent=t.hsecall(Object.keys(SN).length);
-   sh.forEach(x=>{const a=$("a",null,sn(x));a.href="#sectors";if(SS[x]&&tks.length)a.append($("small",SS[x].band,t.band[SS[x].band]));if(!tks.length)a.addEventListener("click",()=>setMine([x]));hb.append(a)})}
   const nmw=live.filter(e=>isMW(e)&&!hitsOf(e).length).length, names=tks.map(sn).join(", ");
   mm.replaceChildren();const show=tks.length?tks:Object.keys(SN).filter(x=>SS[x]&&SS[x].band==="high");if(show.length){const bx=$("div","scs"),cnt=[];if(!tks.length)mm.append($("div","lbl mmt",t.sechigh));show.forEach(x=>{const v=SS[x];if(!v)return;const r=$("div","sc");const h=$("div","sch");h.append($("b",null,sn(x)),tm("sector_band",t.band[v.band],"num "+v.band));r.append(h);const W=(A.why||{})[x]||{};const also=[];(v.reasons||[]).forEach((id,ri)=>{const e=D.events.find(e=>e.id===id),l=W[id];if(!e)return;if(ri){const x=$("a",null,shn(e));x.href="#ev-"+id;also.push(x);return}const a=$("div","whyr"),ta=$("a",null,shn(e));ta.href="#ev-"+id;a.append(ta);
       if(l){const fn=l.factor&&((A.factor_names||{})[l.factor]||{})[lang];a.append($("span",null,[l.level==="direct"?t.ldir2:"",l.factor?t.lfp(fn,l.mean_excess_pct,l.n):l.case?t.lcase(l["case_"+lang]||l.case_en,l.start,l.end,l.excess_pct):l.level==="direct"?"":t.lunc].filter(Boolean).join(" ")));if(l.fact){const f=$("span","wf",t.wfact+(l.fact[lang]||l.fact.en)+" "),x=$("a",null,new URL(l.fact.url).hostname.replace(/^www\./,""));x.href=l.fact.url;x.rel="noopener";f.append(x);a.append(f)}}r.append(a)});if(also.length){const d=$("div","also",t.also);also.forEach((x,k)=>{if(k)d.append(", ");d.append(x)});r.append(d)}
       cnt.push(sn(x)+": "+t.scline(v.open_cards,v.groups));bx.append(r)});const K=A.scorecard,g=K?K.graded_months:0,sf=$("details","fold");sf.id="scfold";sf.open=!!window._scf;sf.addEventListener("toggle",()=>{window._scf=sf.open});sf.append($("summary",null,t.scfold),$("div","su",cnt.join(" / ")),$("div","su",t.scnote),$("div","su",g?t.graded(g,K.as_expected_months):t.nograde));mm.append(bx,sf);if(tks.length)mm.append($("div","mmt",mineHits.length?t.minehit(mineHits.length,nmw,names):t.minenone(nmw,names)))}
-  rMap();
-  ["tally"].forEach(id=>{const el=document.getElementById(id);el.replaceChildren();["open","worsened","easing","resolved"].forEach(k=>{const n=D.events.filter(e=>e.status===k).length;if(!n&&k!=="open")return;if(el.childNodes.length)el.append(" · ");const w=$("span");if(id==="tally")w.append(tm("card_status",(t.status[k]||k)+" "+n));else w.textContent=(t.status[k]||k)+" "+n;el.append(w)})});
-  {const R=A.residual,f=document.getElementById("residual"),r1e={};f.hidden=!R;if(R){const x=R.index.toFixed(1),bx=document.getElementById("rsd");r1e.textContent=t.rs1(x);const V=R.v2,y=V?V.index.toFixed(1):null;document.getElementById("rsm").textContent=t.rsm(x,y);document.getElementById("rsp").textContent=t.rsp(x,R.open_cards,R.max.toFixed(1))+(V?" "+t.rs2(y,V.causes,V.dropped):"");bx.replaceChildren($("div","lbl",t.rsb));const mx=Math.max(...R.cards.map(c=>c[1]));R.cards.forEach(c=>{const e=D.events.find(e=>e.id===c[0]),r=$("div","br"),b=$("i"),w=$("div");b.style.width=Math.max(2,Math.round(100*c[1]/mx))+"%";w.append(b);r.append($("span",null,e?title(e):c[0]),w,$("b",null,Math.round(100*c[1])+"%"));bx.append(r)});bx.append($("div","lbl",t.rsh));const ul=$("ul","wk");R.history.forEach(h=>{const li=$("li"),tm=$("time",null,fmt(h[0]));tm.dateTime=h[0];li.append(tm,$("span",null,h[1].toFixed(2)));ul.append(li)});const nt=$("p","hsnote",t.rsn(R.equal_reach.toFixed(1))+" "),a=$("a","",t.rsl);a.href="https://github.com/ksjaj-hub/risk-ledger/blob/main/residual/README.md";nt.append(a);bx.append(ul,nt)}}
+  rMap();rTk();
+    {const R=A.residual,f=document.getElementById("residual"),r1e={};f.hidden=!R;if(R){const x=R.index.toFixed(1),bx=document.getElementById("rsd");r1e.textContent=t.rs1(x);const V=R.v2,y=V?V.index.toFixed(1):null;document.getElementById("rsm").textContent=t.rsm(x,y);document.getElementById("rsp").textContent=t.rsp(x,R.open_cards,R.max.toFixed(1))+(V?" "+t.rs2(y,V.causes,V.dropped):"");bx.replaceChildren($("div","lbl",t.rsb));const mx=Math.max(...R.cards.map(c=>c[1]));R.cards.forEach(c=>{const e=D.events.find(e=>e.id===c[0]),r=$("div","br"),b=$("i"),w=$("div");b.style.width=Math.max(2,Math.round(100*c[1]/mx))+"%";w.append(b);r.append($("span",null,e?title(e):c[0]),w,$("b",null,Math.round(100*c[1])+"%"));bx.append(r)});bx.append($("div","lbl",t.rsh));const ul=$("ul","wk");R.history.forEach(h=>{const li=$("li"),tm=$("time",null,fmt(h[0]));tm.dateTime=h[0];li.append(tm,$("span",null,h[1].toFixed(2)));ul.append(li)});const nt=$("p","hsnote",t.rsn(R.equal_reach.toFixed(1))+" "),a=$("a","",t.rsl);a.href="https://github.com/ksjaj-hub/risk-ledger/blob/main/residual/README.md";nt.append(a);bx.append(ul,nt)}}
   const hi=document.getElementById("hist");hi.replaceChildren();((TD.method[lang]||{}).history||[]).forEach(h=>{const li=$("li");const tm=$("time",null,fmt(h.date));tm.dateTime=h.date;li.append(tm,$("span",null,h[lang]||h.en));hi.append(li)});
   const gl=document.getElementById("gl");gl.replaceChildren();Object.entries((TD.method[lang]||{}).glossary||{}).forEach(([k,g])=>{const x=g[lang]||g.en,d=$("details");d.open=openG.has(k);d.append($("summary",null,x.term),$("p",null,x.def));d.addEventListener("toggle",()=>{d.open?openG.add(k):openG.delete(k)});gl.append(d)});
   // market breadth, a reference reading outside the rule (shadow/README.md)
@@ -675,15 +792,14 @@ document.getElementById("skip").addEventListener("click",ev=>{ev.preventDefault(
   // spam guard in this browser only: hidden field, one send a minute (last send time kept in this browser), stricter email check
   const okMail=v=>v.length<=254&&/^[^\s@|,;"<>()]{1,64}@([\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?\.)+[\p{L}][\p{L}\p{N}-]*[\p{L}\p{N}]$/u.test(v)&&!/^\.|\.\.|\.@/.test(v);
   const recent=k=>{try{const d=Date.now()-(+localStorage.getItem(k)||0);return d>=0&&d<60000}catch(e){return false}},mark=k=>{try{localStorage.setItem(k,String(Date.now()))}catch(e){}};
-  const sl=document.getElementById("subl"),LANG_ENTRY="";sl.addEventListener("change",()=>{sl.dataset.touched="1"});
-  f.addEventListener("submit",ev=>{
+    f.addEventListener("submit",ev=>{
     ev.preventDefault();
     const v=m.value.trim();
     if(!okMail(v)){say("subbad");m.focus();return}
     if(document.getElementById("ssite").value){f.classList.add("done");say("subok");return}  // hidden field filled: a bot
     if(recent("sent:weekly")){say("subwait");return}
     b.disabled=true;
-    fetch(U,{method:"POST",mode:"no-cors",body:new URLSearchParams(LANG_ENTRY?{"entry.709984895":v,[LANG_ENTRY]:sl.value}:{"entry.709984895":v})})
+    fetch(U,{method:"POST",mode:"no-cors",body:new URLSearchParams({"entry.709984895":v})})
       .then(()=>{mark("sent:weekly");f.classList.add("done");say("subok")})
       .catch(()=>{b.disabled=false;say("suberr")});
   });

@@ -1,15 +1,7 @@
 {
  "note": "Written by scripts/official_calendar.py from the agencies' own calendars (calendar/sources.json). Do not edit by hand.",
- "generated_at_utc": "2026-12-02T07:16Z",
+ "generated_at_utc": "2026-12-05T16:36Z",
  "items": [
-  {
-   "date": "2026-12-04",
-   "event": "2026-fed-rate-hikes",
-   "en": "US jobs report (BLS)",
-   "ko": "미국 고용 발표 (BLS)",
-   "source": "https://www.bls.gov/schedule/news_release/bls.ics",
-   "decides": []
-  },
   {
    "date": "2026-12-09",
    "event": "2026-fed-rate-hikes",

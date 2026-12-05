@@ -35,21 +35,13 @@
 "latest": {
 "schema": 1,
 "market": "US",
-"recorded_at_utc": "2026-12-02T17:52:20Z",
+"recorded_at_utc": "2026-12-04T21:31:10Z",
 "rule_version": "v4",
 "rule_sha256": "02cd8acb9402434157b0307f477b6da9b15f50fdf094f9ed200cb2233f0e4581",
 "state": "Watch",
-"score": 44,
+"score": 42,
 "indicated_state": "Calm",
 "recent_indicated_states": [
-{
-"date": "2026-11-24",
-"indicated": "Watch"
-},
-{
-"date": "2026-11-25",
-"indicated": "Watch"
-},
 {
 "date": "2026-11-26",
 "indicated": "Watch"
@@ -61,27 +53,35 @@
 {
 "date": "2026-11-30",
 "indicated": "Calm"
+},
+{
+"date": "2026-12-01",
+"indicated": "Calm"
+},
+{
+"date": "2026-12-02",
+"indicated": "Calm"
 }
 ],
 "components": {
 "financial_stress": {
-"observation_date": "2026-11-30",
+"observation_date": "2026-12-02",
 "level": 0,
 "label": "Low",
-"value": 44,
-"index_value": -1.659,
+"value": 42,
+"index_value": -1.783,
 "ranked_against": {
 "from": "2000-01-03",
-"observations": 6813
+"observations": 6815
 }
 }
 },
 "previous_record": {
-"path": "records/us/2026/2026-12-02.json",
-"sha256": "3e17919da7e830dbbbef1e76e3ef9431f77c5ab396dda9f6a4232f17e4b180a0"
+"path": "records/us/2026/2026-12-03.json",
+"sha256": "a961eba5f6089786d6bc5f084ecf10609bf5c8ac287fd62faef28efd1ac11efe"
 },
 "note": "Risk state only. Not a forecast and not investment advice.",
-"_path": "records/us/2026/2026-12-02T1752Z.json"
+"_path": "records/us/2026/2026-12-04.json"
 },
 "history": [
 {
@@ -130,6 +130,18 @@
 "date": "2026-12-02",
 "state": "Watch",
 "score": 44,
+"rule": "v4"
+},
+{
+"date": "2026-12-03",
+"state": "Watch",
+"score": 42,
+"rule": "v4"
+},
+{
+"date": "2026-12-04",
+"state": "Watch",
+"score": 42,
 "rule": "v4"
 }
 ],
@@ -251,7 +263,7 @@
 "A ceasefire with every sanction still in place: the limits on Russian oil, tankers and banks are what reach prices"
 ],
 "last_date": "2026-11-30",
-"checked": "2026-12-02",
+"checked": "2026-12-04",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -289,7 +301,7 @@
 "One company's strong results"
 ],
 "last_date": "2026-11-30",
-"checked": "2026-12-02",
+"checked": "2026-12-04",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -326,7 +338,7 @@
 "One monthly rise in house prices: the Board expects falling prices and turnover to weigh on dwelling investment"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-01",
+"checked": "2026-12-03",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -361,7 +373,7 @@
 "Market forecasts of cuts: the condition is a decision by the Committee"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-01",
+"checked": "2026-12-03",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -396,7 +408,7 @@
 "A fall in gasoline prices alone: the Bank expects inflation to average 3% in 2027"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-01",
+"checked": "2026-12-03",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -430,7 +442,7 @@
 "Announcements of stimulus without subsequent improvement in the monthly data"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-01",
+"checked": "2026-12-03",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -466,7 +478,7 @@
 "A single lower inflation reading"
 ],
 "last_date": "2026-11-27",
-"checked": "2026-12-02",
+"checked": "2026-12-04",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -502,7 +514,7 @@
 "A hike that was fully priced in being delivered as expected"
 ],
 "last_date": "2026-11-30",
-"checked": "2026-12-02",
+"checked": "2026-12-04",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -539,7 +551,7 @@
 "The yield gap to Germany narrowing for a few days"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-01",
+"checked": "2026-12-03",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -575,7 +587,7 @@
 "One lower monthly inflation reading: the Bank projects 5.2% for the year"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-01",
+"checked": "2026-12-03",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -610,7 +622,7 @@
 "Net capital inflows that come from government bond sales abroad while foreigners sell shares"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-01",
+"checked": "2026-12-03",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -646,7 +658,7 @@
 "Verbal warnings by officials against excessive currency moves"
 ],
 "last_date": "2026-11-30",
-"checked": "2026-12-02",
+"checked": "2026-12-04",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -682,7 +694,7 @@
 "Strong export or growth figures: they do not lower borrowing costs"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-01",
+"checked": "2026-12-03",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -720,7 +732,7 @@
 "The CEO's return: the reported accounting inquiry is unchanged by it (press described the return as a temporary reprieve)"
 ],
 "last_date": "2026-11-27",
-"checked": "2026-12-02",
+"checked": "2026-12-04",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -756,7 +768,7 @@
 "A few weeks of lower oil prices: the bank noted that oil had eased and still judged inflation risks to the upside"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-01",
+"checked": "2026-12-03",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -792,7 +804,7 @@
 "A statement that the banks are resilient: IMF staff said so in the same document that reports the fall in reserves"
 ],
 "last_date": "2026-11-30",
-"checked": "2026-12-02",
+"checked": "2026-12-04",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -829,7 +841,7 @@
 "A fall in oil prices that has not yet shown in the CPI"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-01",
+"checked": "2026-12-03",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -868,7 +880,7 @@
 "Reports that licenses 'will be granted' without confirmed resumed shipments"
 ],
 "last_date": "2026-11-27",
-"checked": "2026-12-01",
+"checked": "2026-12-03",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -902,7 +914,7 @@
 "A short stopgap of under 30 days (the deadline moves, the risk stays open; record the new date in history)"
 ],
 "last_date": "2026-11-27",
-"checked": "2026-12-02",
+"checked": "2026-12-04",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -950,7 +962,7 @@
 "Reports of talks or delays without a published change to the proposed rates"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-01",
+"checked": "2026-12-03",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -988,7 +1000,7 @@
 "Single-day falls in oil prices"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-01",
+"checked": "2026-12-03",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1032,7 +1044,7 @@
 "A one-quarter dip in non-accrual loans at one lender"
 ],
 "last_date": "2026-11-28",
-"checked": "2026-12-02",
+"checked": "2026-12-04",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1069,7 +1081,7 @@
 "Treasury starting extraordinary measures (this postpones the X-date, it does not remove it)"
 ],
 "last_date": "2026-11-27",
-"checked": "2026-12-01",
+"checked": "2026-12-03",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1227,12 +1239,6 @@
 "date": "2027-01-27",
 "en": "Bank of Canada rate announcement",
 "ko": "캐나다 중앙은행 금리 발표"
-},
-{
-"event": "2026-fed-rate-hikes",
-"date": "2026-12-04",
-"en": "US jobs report (BLS)",
-"ko": "미국 고용 발표 (BLS)"
 },
 {
 "event": "2026-fed-rate-hikes",
@@ -1644,8 +1650,8 @@
 },
 "shadow_breadth": {
 "sector_funds": {
-"as_of": "2026-11-30",
-"below": 4,
+"as_of": "2026-12-03",
+"below": 3,
 "members": 11,
 "level": 1
 },
@@ -2236,8 +2242,8 @@
 "theme": 7
 },
 "market": {
-"as_of": "2026-12-02",
-"at": "23:47",
+"as_of": "2026-12-05",
+"at": "03:38",
 "cards": {
 "2026-us-iran-war-oil": {
 "verdict": "shows",
@@ -2262,9 +2268,9 @@
 "en": "2-year Treasury yield minus the top of the Fed's target range",
 "ko": "2년 국채 금리에서 연준 목표 범위 상단을 뺀 값",
 "unit": "pt",
-"value": 0.86,
-"as_of": "2026-12-02",
-"percentile_5y": 86,
+"value": 0.79,
+"as_of": "2026-12-04",
+"percentile_5y": 84,
 "shows": true,
 "rule": "above_zero"
 },
@@ -2741,7 +2747,7 @@
 "cards/2026-china-domestic-demand-property.ko.json": "f3af84",
 "cards/2026-eurozone-inflation-ecb.json": "07a5cc",
 "cards/2026-eurozone-inflation-ecb.ko.json": "4b06c9",
-"cards/2026-fed-rate-hikes.json": "89aaa6",
+"cards/2026-fed-rate-hikes.json": "e5a330",
 "cards/2026-fed-rate-hikes.ko.json": "0f0d3d",
 "cards/2026-france-budget-deficit.json": "feba53",
 "cards/2026-france-budget-deficit.ko.json": "59f7a4",
@@ -2767,11 +2773,11 @@
 "cards/2026-us-appropriations-lapse.ko.json": "2f4401",
 "cards/2026-us-excess-capacity-tariffs.json": "c9f12a",
 "cards/2026-us-excess-capacity-tariffs.ko.json": "ff1b60",
-"cards/2026-us-iran-war-oil.json": "033406",
+"cards/2026-us-iran-war-oil.json": "4577c3",
 "cards/2026-us-iran-war-oil.ko.json": "7cc8e7",
 "cards/2026-us-private-credit-defaults.json": "a15516",
 "cards/2026-us-private-credit-defaults.ko.json": "676711",
-"cards/2027-us-debt-limit.json": "d79089",
+"cards/2027-us-debt-limit.json": "227be0",
 "cards/2027-us-debt-limit.ko.json": "39505e",
 "ko.json": "990a56",
 "tabs/map.en.json": "0cd56b",
@@ -2780,6 +2786,7 @@
 "tabs/method.ko.json": "0aa636",
 "tabs/past.en.json": "77f7ca",
 "tabs/past.ko.json": "01b091",
+"tabs/tickers.json": "be923b",
 "tabs/world.json": "2537d4"
 }
 }

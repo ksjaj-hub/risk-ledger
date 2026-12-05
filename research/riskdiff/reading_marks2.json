@@ -1,0 +1,426 @@
+{
+ "read_on": "2026-12-04",
+ "reader": "Claude, with the compared section searched by hand for each item",
+ "marks": [
+  {
+   "i": 0,
+   "cik": 1113169,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: a US government shutdown and its effects; not in the earlier section."
+  },
+  {
+   "i": 1,
+   "cik": 874716,
+   "kind": "added",
+   "correct": false,
+   "why": "Added, but the earlier section already says changes in testing patterns could hurt results; reworded. Borderline."
+  },
+  {
+   "i": 2,
+   "cik": 1099800,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: content not found in the earlier section when searched by hand."
+  },
+  {
+   "i": 3,
+   "cik": 829224,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: outsourcing risk; no outsourcing text in the earlier section."
+  },
+  {
+   "i": 4,
+   "cik": 49071,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: the appeal named in the sentence is not in the earlier section."
+  },
+  {
+   "i": 5,
+   "cik": 1393052,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: the PTAB proceeding is not in the earlier section."
+  },
+  {
+   "i": 6,
+   "cik": 10795,
+   "kind": "dropped",
+   "correct": true,
+   "why": "Dropped: the ethylene oxide matter named here is not in the newer section."
+  },
+  {
+   "i": 7,
+   "cik": 1754301,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: the termination fee is not in the earlier section."
+  },
+  {
+   "i": 8,
+   "cik": 55785,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: outstanding indebtedness of the deal; the earlier section speaks of debt and credit only in general. Borderline."
+  },
+  {
+   "i": 9,
+   "cik": 860730,
+   "kind": "added",
+   "correct": false,
+   "why": "Added, but the earlier section already describes the effect of tariffs; reworded."
+  },
+  {
+   "i": 10,
+   "cik": 1645590,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: quantum computing risk; not in the earlier section."
+  },
+  {
+   "i": 11,
+   "cik": 91576,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: falling behind competitors on AI; the earlier section covers AI risks of its own use only. Borderline."
+  },
+  {
+   "i": 12,
+   "cik": 1579298,
+   "kind": "dropped",
+   "correct": true,
+   "why": "Dropped: the content is not in the newer section."
+  },
+  {
+   "i": 13,
+   "cik": 927628,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: Category II standards and the liquidity coverage ratio; not in the earlier section."
+  },
+  {
+   "i": 14,
+   "cik": 14272,
+   "kind": "dropped",
+   "correct": true,
+   "why": "Dropped: march-in rights are not in the newer section."
+  },
+  {
+   "i": 15,
+   "cik": 109198,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: the IEEPA tariff case at the Supreme Court; not in the earlier section."
+  },
+  {
+   "i": 16,
+   "cik": 790051,
+   "kind": "dropped",
+   "correct": true,
+   "why": "Dropped: the restructuring is not in the newer section."
+  },
+  {
+   "i": 17,
+   "cik": 66740,
+   "kind": "added",
+   "correct": false,
+   "why": "Added, but the earlier section already covers evolving AI regulation; reworded."
+  },
+  {
+   "i": 18,
+   "cik": 1281761,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: executive actions changing agency mandates and the federal workforce; not in the earlier section."
+  },
+  {
+   "i": 19,
+   "cik": 1705696,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: joint venture partner risks; no joint venture text in the earlier section."
+  },
+  {
+   "i": 20,
+   "cik": 1755672,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: conditions of the planned spin-off (Form 10, tax opinion); the earlier section has only past separations."
+  },
+  {
+   "i": 21,
+   "cik": 1403568,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: anti-bribery laws; no bribery or corruption text in the earlier section."
+  },
+  {
+   "i": 22,
+   "cik": 827054,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: bromine supply from Israel and Jordan; not in the earlier section."
+  },
+  {
+   "i": 23,
+   "cik": 1178670,
+   "kind": "dropped",
+   "correct": true,
+   "why": "Dropped: the pending bill not passed by the Senate; the newer section says the law was enacted, so this content is gone."
+  },
+  {
+   "i": 24,
+   "cik": 1368622,
+   "kind": "dropped",
+   "correct": true,
+   "why": "Dropped: being a small business contractor; the newer section says it is now ineligible."
+  },
+  {
+   "i": 25,
+   "cik": 898293,
+   "kind": "added",
+   "correct": false,
+   "why": "Added, but the earlier section already says obsolete inventory costs may not be recoverable from customers; reworded."
+  },
+  {
+   "i": 26,
+   "cik": 1932393,
+   "kind": "dropped",
+   "correct": false,
+   "why": "Dropped, but the newer section still says tariffs, non-tariff barriers and export restrictions were imposed; only the dates went."
+  },
+  {
+   "i": 27,
+   "cik": 320193,
+   "kind": "dropped",
+   "correct": true,
+   "why": "Dropped: services not performing as expected is not in the newer section."
+  },
+  {
+   "i": 28,
+   "cik": 1133421,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: new contract terms that can restrict capital deployment; the earlier section has contract terms only in general."
+  },
+  {
+   "i": 29,
+   "cik": 1699150,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: the 2025 tax law; the earlier section names only the 2017 law."
+  },
+  {
+   "i": 30,
+   "cik": 1262039,
+   "kind": "dropped",
+   "correct": true,
+   "why": "Dropped: the SEC climate disclosure rule is not in the newer section."
+  },
+  {
+   "i": 31,
+   "cik": 2023554,
+   "kind": "dropped",
+   "correct": true,
+   "why": "Dropped: a court voiding the spin-off distribution; not in the newer section."
+  },
+  {
+   "i": 32,
+   "cik": 16918,
+   "kind": "dropped",
+   "correct": true,
+   "why": "Dropped: the lawsuit's damages claim; no such lawsuit in the newer section."
+  },
+  {
+   "i": 33,
+   "cik": 1156039,
+   "kind": "added",
+   "correct": false,
+   "why": "Added, but the earlier section already covers mandated benefits and laws affecting premium rates; reworded."
+  },
+  {
+   "i": 34,
+   "cik": 1474432,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: AI making cyberattacks more sophisticated; the earlier section mentions AI only as a market opportunity."
+  },
+  {
+   "i": 35,
+   "cik": 93751,
+   "kind": "added",
+   "correct": false,
+   "why": "Added: how repurchases are made; this states no risk."
+  },
+  {
+   "i": 36,
+   "cik": 1447669,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: the January 2026 side-by-side safe harbor; the earlier section has Pillar Two but not this."
+  },
+  {
+   "i": 37,
+   "cik": 8670,
+   "kind": "dropped",
+   "correct": false,
+   "why": "Dropped, but the newer section still states the Bank of Canada registration, now completed; content remains."
+  },
+  {
+   "i": 38,
+   "cik": 70858,
+   "kind": "dropped",
+   "correct": true,
+   "why": "Dropped: the 2023 TLAC proposal is not in the newer section."
+  },
+  {
+   "i": 39,
+   "cik": 93410,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: AI risks; no AI text in the earlier section."
+  },
+  {
+   "i": 40,
+   "cik": 1335258,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: the EU Digital Services Act; not in the earlier section."
+  },
+  {
+   "i": 41,
+   "cik": 1730168,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: the repurchase program may be suspended; no repurchase text in the earlier section. Borderline (standard wording)."
+  },
+  {
+   "i": 42,
+   "cik": 97210,
+   "kind": "dropped",
+   "correct": true,
+   "why": "Dropped: Massachusetts anti-takeover provisions; not in the newer section."
+  },
+  {
+   "i": 43,
+   "cik": 1673358,
+   "kind": "added",
+   "correct": false,
+   "why": "Added, but the earlier section already says rider rates could raise delivery costs; reworded."
+  },
+  {
+   "i": 44,
+   "cik": 1633917,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: dividends and repurchases may not continue; not in the earlier section."
+  },
+  {
+   "i": 45,
+   "cik": 1163165,
+   "kind": "dropped",
+   "correct": true,
+   "why": "Dropped: the COP28 decisions; the newer section speaks of climate summits only in general. Borderline."
+  },
+  {
+   "i": 46,
+   "cik": 1652044,
+   "kind": "dropped",
+   "correct": false,
+   "why": "Dropped, but the newer section still says repurchases and dividends can make the stock price volatile; content remains."
+  },
+  {
+   "i": 47,
+   "cik": 1101239,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: the SEC closed its investigation; the earlier section has only the subpoena."
+  },
+  {
+   "i": 48,
+   "cik": 1321655,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: the EU Digital Omnibus package; not in the earlier section."
+  },
+  {
+   "i": 49,
+   "cik": 1674101,
+   "kind": "dropped",
+   "correct": false,
+   "why": "Dropped, but the newer section still describes war, conflict and sanctions hurting results; content remains."
+  },
+  {
+   "i": 50,
+   "cik": 1037646,
+   "kind": "added",
+   "correct": false,
+   "why": "Added: describes the company's own initiatives; states no risk."
+  },
+  {
+   "i": 51,
+   "cik": 1543151,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: AI assistants cutting it off from consumers; the earlier section covers only its own use of AI."
+  },
+  {
+   "i": 52,
+   "cik": 906107,
+   "kind": "dropped",
+   "correct": false,
+   "why": "Dropped, but the newer section still describes the ownership limit; only the void detail went. Borderline."
+  },
+  {
+   "i": 53,
+   "cik": 1937926,
+   "kind": "dropped",
+   "correct": true,
+   "why": "Dropped: limits on managed assets paying funds to the parent; not in the newer section."
+  },
+  {
+   "i": 54,
+   "cik": 823768,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: the actual 2024-2027 RFS cuts and refinery exemptions; the earlier section speaks of policy changes only in general."
+  },
+  {
+   "i": 55,
+   "cik": 702165,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: STB approval of the Union Pacific merger; the earlier section has STB merger power only in general."
+  },
+  {
+   "i": 56,
+   "cik": 1650372,
+   "kind": "dropped",
+   "correct": false,
+   "why": "Dropped, but the newer section still says cookies need consent; content remains."
+  },
+  {
+   "i": 57,
+   "cik": 91576,
+   "kind": "added",
+   "correct": false,
+   "why": "Added, but the earlier section already says borrowers may fail to pay or refinance; reworded."
+  },
+  {
+   "i": 58,
+   "cik": 6281,
+   "kind": "added",
+   "correct": true,
+   "why": "Added: EU Data Act, Cyber Resilience Act and AI Act; not in the earlier section."
+  },
+  {
+   "i": 59,
+   "cik": 37996,
+   "kind": "added",
+   "correct": false,
+   "why": "Added, but the earlier section already says matters may be resolved by settlement with adverse effect; reworded."
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "written": "2026-12-04, after round 1 failed and before any round 2 code existed or any round 2 output was seen",
+ "status": "Fixed. Not edited after results exist. A reading check for a page feature; not part of the ledger; not a forecast; no score.",
+ "decided_by": "The owner chose on 2026-12-04 to try again with 10-Ks only and boilerplate removed; sentences go on the page only if this check passes.",
+ "round_1_first": "Round 1 (preregistration.json, addendum-1.json) failed its reading check: 41 of 60, bar 51. 10-K added 24 of 30, 10-K dropped 13 of 15, 10-Q added 4 of 15. Nothing was shown.",
+ "is_this_a_retest_of_the_same_candidate": "No. Three rules change, each aimed at a failure seen in round 1's marks: the 10-Q part is removed, boilerplate is removed by a fixed list, and a second rewording test is added. Because these changes were chosen after reading round 1's 60 items, round 1's items are evidence of nothing here and are excluded from the draw. The only evidence this round produces is the reading of 60 new items. Round 1's 10-K items alone were 37 of 45 (82%), under the bar, so a pass is not expected by default.",
+ "same_as_round_1": "Universe rule (every company in aids/tickers.json with two 10-Ks, one per CIK), filings (latest 10-K and the one before, original forms, primary document), section extraction (preregistration.json plus addendum-1.json), sentence split, normal form, 2-gram similarity and its 0.5 bar, the C1 bar (80%) and the reading bar (51 of 60) with the same 'correct_if' wording for added and dropped.",
+ "changes": {
+  "no_10Q": "Only the latest 10-K against the one before. Nothing from 10-Qs.",
+  "all_sentences_compared": "Each section's sentences of 4 words or more form the pool a candidate is compared against (round 1 compared only 12 to 120 word sentences). Candidates are still 12 to 120 words.",
+  "boilerplate": "A candidate matching any of these patterns (case-insensitive) is never shown: 'forward-looking statement'; 'not (currently|presently) known'; 'currently (deem|believe|consider)[a-z]* (to be )?immaterial'; 'no material change'; 'carefully consider'; '\\b(see|refer to|described in|discussed in|set forth in|included in)\\b.{0,60}\\b(part|item|note)\\s+[ivx0-9]'; '\\bitem\\s+[0-9]+[a-c]?\\b'.",
+  "second_rewording_test": "Content words of a sentence: lower-case words of 4 or more letters, digits removed, minus the fixed stop list below. A candidate is a rewording, and not shown, if 60% or more of its distinct content words occur in some window of 3 consecutive sentences of the compared section. This is in addition to the 0.5 2-gram test.",
+  "stop_list": "about above after again against also although among another because been before being below between both business could cause caused causes company company's condition conditions continue could during each either even ever financial from further future have however including into itself like likely material materially might more most much other others otherwise over result results resulting operations same should since some such than that their them then there these they this those through under until upon very what when where whether which while will with within without would years adverse adversely affect affected affecting impact impacted",
+  "order_shown": "Per company at most 5 added and 3 dropped, the lowest window share first, ties by lowest 2-gram similarity, then document order."
+ },
+ "tests": {
+  "C1_extraction": {"what": "As round 1.", "pass": "at least 80%"},
+  "R2_reading": {
+   "what": "60 shown items drawn at random (seed 20261205) after the run: 40 added and 20 dropped; where a pool has fewer, the rest come from the other. Any item whose sentence was read in round 1 is skipped before drawing. Each is read with the compared section searched by hand for the same content, not only with its closest sentence.",
+   "correct_if": "As round 1: added means the sentence is from Risk Factors, says something about a risk to the company, and that content is not in the earlier 10-K (a reworded or moved sentence is wrong); dropped is the same with the content absent from the newer 10-K. Boilerplate is wrong.",
+   "pass": "at least 51 of 60",
+   "reader": "Claude. Each mark is saved with a one-line reason in reading_marks2.json."
+  }
+ },
+ "rule": "Both C1 and R2 must pass for the sentences to be shown. If R2 fails, nothing is shown, the result is published as it is, and this design is not tried a third time.",
+ "known_limits": [
+  "Chosen after seeing round 1's failures; only the new 60 items count.",
+  "A 10-K comes once a year, so an added sentence can be up to a year late.",
+  "Dropped is not 'resolved'.",
+  "The second rewording test can also hide a genuinely new sentence that reuses many words of the old text; the reading check does not measure such misses, only the precision of what is shown."
+ ]
+}

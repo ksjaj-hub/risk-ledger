@@ -1,0 +1,33 @@
+{
+ "C1_extraction": {
+  "companies_with_two_10Ks": 520,
+  "both_sections_found": 496,
+  "share": 0.954,
+  "pass": true,
+  "after_first_211": {
+   "companies": 361,
+   "found": 347,
+   "share": 0.961
+  }
+ },
+ "R1_reading": {
+  "read": 60,
+  "correct": 41,
+  "pass": false,
+  "by_kind": {
+   "added": [
+    24,
+    30
+   ],
+   "dropped": [
+    13,
+    15
+   ],
+   "qadded": [
+    4,
+    15
+   ]
+  }
+ },
+ "shown": false
+}
