@@ -30,6 +30,8 @@ jobs:
         run: python scripts/build_site.py --check-strings
       - name: The card check-age arithmetic still holds, and the check file names only real cards
         run: python scripts/card_age.py --selftest
+      - name: Every workflow that commits back on a claude/** push waits for the push gate
+        run: python scripts/push_gate.py --selftest && python scripts/push_gate.py --check
       - name: The official calendar and question settling read the saved agency pages correctly
         run: python scripts/official_calendar.py --selftest && python scripts/settle_questions.py --selftest
       - name: The main theme rule picks as its preregistration says, and its record only grows
