@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at_utc": "2026-12-03T21:32:50Z",
+  "generated_at_utc": "2026-12-05T03:38:44Z",
   "config_version": 1,
   "rules": {
    "high_in_5y": "The latest value is in the top fifth of its own last 1,260 observations (about five years).",
@@ -45,9 +45,9 @@
      "ko": "5년 국채에 반영된 기대 물가",
      "unit": "pct",
      "owner": "Computed by AFMX from U.S. Treasury nominal and real yields",
-     "value": 2.15,
-     "as_of": "2026-12-03",
-     "percentile_5y": 9,
+     "value": 2.12,
+     "as_of": "2026-12-04",
+     "percentile_5y": 6,
      "observations": 1260,
      "series": [
       "T5YIE"
@@ -66,9 +66,9 @@
      "ko": "2년 국채 금리에서 연준 목표 범위 상단을 뺀 값",
      "unit": "pt",
      "owner": "U.S. Treasury (yield) and Federal Reserve Bank of New York (target range)",
-     "value": 0.86,
-     "as_of": "2026-12-03",
-     "percentile_5y": 86,
+     "value": 0.79,
+     "as_of": "2026-12-04",
+     "percentile_5y": 84,
      "observations": 1260,
      "series": [
       "DGS2",
@@ -83,9 +83,9 @@
      "ko": "5년 국채에 반영된 기대 물가",
      "unit": "pct",
      "owner": "Computed by AFMX from U.S. Treasury nominal and real yields",
-     "value": 2.15,
-     "as_of": "2026-12-03",
-     "percentile_5y": 9,
+     "value": 2.12,
+     "as_of": "2026-12-04",
+     "percentile_5y": 6,
      "observations": 1260,
      "series": [
       "T5YIE"
@@ -146,9 +146,9 @@
      "ko": "1개월 국채 금리에서 3개월 금리를 뺀 값",
      "unit": "pt",
      "owner": "U.S. Department of the Treasury",
-     "value": -0.05,
-     "as_of": "2026-12-03",
-     "percentile_5y": 43,
+     "value": -0.06,
+     "as_of": "2026-12-04",
+     "percentile_5y": 41,
      "observations": 1260,
      "series": [
       "DGS1MO",
