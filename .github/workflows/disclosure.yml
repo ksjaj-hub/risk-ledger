@@ -9,7 +9,21 @@ permissions:
 concurrency:
   group: disclosure-${{ github.ref_name }}
 jobs:
+  gate:
+    # A new or forced push to claude/** sets off every paths-filtered workflow; run only if the push changes our files (scripts/push_gate.py).
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: gate
+        run: python3 scripts/push_gate.py .github/workflows/disclosure.yml
   run:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 330
     steps:
