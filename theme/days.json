@@ -11,6 +11,17 @@
    "ko": "인도 중앙은행 금리 결정",
    "source": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63839",
    "from": "aids/reading.json"
+  },
+  {
+   "date": "2026-12-08",
+   "commit": "428b5ac7bd500a708a64ecf148b20fb5c85c44d2",
+   "card": "2026-australia-rba-rate-rise-housing",
+   "tier": 2,
+   "label": "decision_ahead",
+   "en": "Reserve Bank of Australia rate decision",
+   "ko": "호주 중앙은행 금리 결정",
+   "source": "https://www.rba.gov.au/schedules-events/board-meeting-schedules.html",
+   "from": "aids/reading.json"
   }
  ]
 }
