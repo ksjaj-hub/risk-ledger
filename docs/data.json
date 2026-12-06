@@ -338,7 +338,7 @@
 "One monthly rise in house prices: the Board expects falling prices and turnover to weigh on dwelling investment"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-03",
+"checked": "2026-12-06",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -373,7 +373,7 @@
 "Market forecasts of cuts: the condition is a decision by the Committee"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-03",
+"checked": "2026-12-06",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -408,7 +408,7 @@
 "A fall in gasoline prices alone: the Bank expects inflation to average 3% in 2027"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-03",
+"checked": "2026-12-06",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -442,7 +442,7 @@
 "Announcements of stimulus without subsequent improvement in the monthly data"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-03",
+"checked": "2026-12-06",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -551,7 +551,7 @@
 "The yield gap to Germany narrowing for a few days"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-03",
+"checked": "2026-12-06",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -572,7 +572,7 @@
 "IN"
 ],
 "event_started": "2026-10-07",
-"status": "open",
+"status": "worsened",
 "forecasts": [
 {
 "n": 1,
@@ -586,8 +586,8 @@
 "One meeting with no change in the repo rate",
 "One lower monthly inflation reading: the Bank projects 5.2% for the year"
 ],
-"last_date": "2026-11-29",
-"checked": "2026-12-03",
+"last_date": "2026-12-06",
+"checked": "2026-12-06",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -622,7 +622,7 @@
 "Net capital inflows that come from government bond sales abroad while foreigners sell shares"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-03",
+"checked": "2026-12-06",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -694,7 +694,7 @@
 "Strong export or growth figures: they do not lower borrowing costs"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-03",
+"checked": "2026-12-06",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -768,7 +768,7 @@
 "A few weeks of lower oil prices: the bank noted that oil had eased and still judged inflation risks to the upside"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-03",
+"checked": "2026-12-06",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -841,7 +841,7 @@
 "A fall in oil prices that has not yet shown in the CPI"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-03",
+"checked": "2026-12-06",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -880,7 +880,7 @@
 "Reports that licenses 'will be granted' without confirmed resumed shipments"
 ],
 "last_date": "2026-11-27",
-"checked": "2026-12-03",
+"checked": "2026-12-06",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -962,7 +962,7 @@
 "Reports of talks or delays without a published change to the proposed rates"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-03",
+"checked": "2026-12-06",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1000,7 +1000,7 @@
 "Single-day falls in oil prices"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-03",
+"checked": "2026-12-06",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1081,7 +1081,7 @@
 "Treasury starting extraordinary measures (this postpones the X-date, it does not remove it)"
 ],
 "last_date": "2026-11-27",
-"checked": "2026-12-03",
+"checked": "2026-12-06",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1472,7 +1472,7 @@
 "theme": {
 "main": "2026-ai-buildout-financing",
 "since": "2026-11-29",
-"reviewed": "2026-12-01"
+"reviewed": "2026-12-06"
 },
 "short": {
 "2026-ai-buildout-financing": {
@@ -2756,7 +2756,7 @@
 "cards/2026-fed-rate-hikes.ko.json": "0f0d3d",
 "cards/2026-france-budget-deficit.json": "feba53",
 "cards/2026-france-budget-deficit.ko.json": "59f7a4",
-"cards/2026-india-rbi-rate-rise.json": "fc6652",
+"cards/2026-india-rbi-rate-rise.json": "8f16ff",
 "cards/2026-india-rbi-rate-rise.ko.json": "dee606",
 "cards/2026-indonesia-rupiah-bi-rate.json": "fec694",
 "cards/2026-indonesia-rupiah-bi-rate.ko.json": "145436",
