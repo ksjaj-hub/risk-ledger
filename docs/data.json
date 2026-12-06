@@ -2183,7 +2183,7 @@
 "score_version": 3,
 "mapping_version": 2,
 "card_factors": {},
-"sensitivity_generated": "2026-11-26T07:01:45Z",
+"sensitivity_generated": "2026-12-06T14:26:31Z",
 "waves": {
 "2026-us-iran-war-oil": {
 "kind": "oil",
@@ -2411,6 +2411,11 @@
 {
 "snapshot": "2026-11",
 "graded_month": "2026-12",
+"status": "waiting for data"
+},
+{
+"snapshot": "2026-12",
+"graded_month": "2027-01",
 "status": "waiting for data"
 }
 ]
