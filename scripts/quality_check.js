@@ -64,7 +64,7 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
 // screen
 (async()=>{
   const srv=spawn("python3",["-m","http.server","8791"],{cwd:path.join(ROOT,"docs"),stdio:"ignore"});await new Promise(r=>setTimeout(r,900));
-  const b=await chromium.launch();let errs=0,scroll=0,missing=[],broken=[],lowc=[],kbd=[],home=["home entrance not checked"],list=[],card=[],sign=[];
+  const b=await chromium.launch();let errs=0,scroll=0,missing=[],broken=[],lowc=[],kbd=[],home=["home entrance not checked"],list=[],card=[],sign=[],tabs5=[];
   try{
     for(const [w,loc] of [[390,"ko-KR"],[390,"en-US"],[1200,"en-US"]]){
       const c=await b.newContext({viewport:{width:w,height:900},locale:loc});const p=await c.newPage();p.on("pageerror",()=>errs++);
@@ -169,12 +169,19 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
           sign.push(...(await s.evaluate(rec=>{const bad=[],n=document.querySelector("#tabs .wrap"),f=document.querySelector("footer"),d=document.getElementById("footd");
             if(n.scrollWidth>n.clientWidth)bad.push("menu scrolls sideways");if(!rec&&f.getBoundingClientRect().height>160)bad.push("footer "+Math.round(f.getBoundingClientRect().height)+"px");const f1=f.querySelector(".f1");if(!f1||!/FRED/.test(f1.textContent)||f1.closest("details"))bad.push("FRED notice not on the unfolded footer line");
             if(!d||d.open!==rec)bad.push("data sources "+(rec?"folded on the Market tab":"open off the Market tab"));return bad},h==="/#record")).map(x=>loc+" "+h+": "+x))}
+        // the other tabs (stage 5): text in a grey colour at most 40% of what shows, and the tab's content (above the footer, whose notices
+        // are fixed) within 2.5 phone screens; Method is a reference page and is left out of the length bar
+        for(const h of ["risks","sectors","past","record","method"]){await s.goto("http://localhost:8791/#"+h);await s.reload();await s.waitForLoadState("networkidle").catch(()=>{});await s.waitForTimeout(500);
+          tabs5.push(...(await s.evaluate(h=>{const bad=[],main=document.querySelector("main"),fg=getComputedStyle(document.body).color;let all=0,grey=0;const w=document.createTreeWalker(main,NodeFilter.SHOW_TEXT);let n;
+            while(n=w.nextNode()){const x=n.textContent.trim(),el=n.parentElement;if(!x||!el.offsetParent||!el.getBoundingClientRect().height)continue;all+=x.length;if(getComputedStyle(el).color!==fg&&!el.closest("a"))grey+=x.length}
+            const g=Math.round(100*grey/Math.max(1,all)),sc=(main.getBoundingClientRect().bottom+scrollY)/812;if(g>40)bad.push(g+"% grey text");if(h!=="method"&&sc>2.5)bad.push(sc.toFixed(2)+" screens");return bad},h)).map(x=>loc+" #"+h+": "+x))}
         await sc.close()}
       await c.close()}
   }finally{await b.close();srv.kill()}
   add("screen","no_script_errors",errs===0,`${errs} errors`,"0");
   add("screen","risk_list",list.length===0,`${list.length} problems${list.length?": "+list.slice(0,3).join("; "):""}`,"0 (Risks list within 4 phone screens, 8 rows first, deadline order, both odds named on every row; home within 2 screens on a notice day)");
   add("screen","open_card",card.length===0,`${card.length} problems${card.length?": "+card.slice(0,3).join("; "):""}`,"0 (every opened card within 2.5 phone screens with folds closed; numbers and alert link on its first screen; six folds at most)");
+  add("screen","other_tabs",tabs5.length===0,`${tabs5.length} problems${tabs5.length?": "+tabs5.slice(0,3).join("; "):""}`,"0 (Risks, Sectors, Cases, Market and Method: grey text 40% or less of what shows; each tab but Method within 2.5 phone screens above the footer, 375 x 812)");
   add("screen","signup_and_frame",sign.length===0,`${sign.length} problems${sign.length?": "+sign.slice(0,3).join("; "):""}`,"0 (signup: email field, button and no-payment line on the first 375 x 812 screen, 2 required fields, within 2 screens with folds closed, no tap target under 44px; menu fits; footer within 160px with the FRED notice unfolded, data sources open only on Market)");
   add("screen","home_entrance",home.length===0,`${home.length} problems${home.length?": "+home.slice(0,3).join("; "):""}`,"0 (ticker box on the first phone screen, home within 2 screens, one email field, every named ticker gives its cards, the opened filings fold has 44px tap targets)");
   add("screen","no_sideways_scroll",scroll===0,`${scroll} pages scroll sideways`,"0");
