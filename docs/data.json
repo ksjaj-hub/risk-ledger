@@ -1574,6 +1574,12 @@
 "yardstick_nothing_happens": null,
 "next_deadline": "2026-12-12"
 },
+"question_score": {
+"settled": 3,
+"brier": 0.1625,
+"always_50pct": 0.25,
+"no_change": 0.6667
+},
 "state_ranges": {
 "first": "2003-12-29",
 "last": "2026-07-01",
