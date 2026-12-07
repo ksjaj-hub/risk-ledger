@@ -167,7 +167,7 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
           if(sm.length)bad.push(sm.length+" tap targets under 44px with folds open: "+(sm[0].textContent||sm[0].id).trim().slice(0,20));return bad})).map(x=>loc+" signup: "+x));
         for(const h of ["/","/#record"]){await s.goto("http://localhost:8791"+h);await s.reload();await s.waitForTimeout(600);
           sign.push(...(await s.evaluate(rec=>{const bad=[],n=document.querySelector("#tabs .wrap"),f=document.querySelector("footer"),d=document.getElementById("footd");
-            if(n.scrollWidth>n.clientWidth)bad.push("menu scrolls sideways");if(!rec&&f.getBoundingClientRect().height>160)bad.push("footer "+Math.round(f.getBoundingClientRect().height)+"px");
+            if(n.scrollWidth>n.clientWidth)bad.push("menu scrolls sideways");if(!rec&&f.getBoundingClientRect().height>160)bad.push("footer "+Math.round(f.getBoundingClientRect().height)+"px");const f1=f.querySelector(".f1");if(!f1||!/FRED/.test(f1.textContent)||f1.closest("details"))bad.push("FRED notice not on the unfolded footer line");
             if(!d||d.open!==rec)bad.push("data sources "+(rec?"folded on the Market tab":"open off the Market tab"));return bad},h==="/#record")).map(x=>loc+" "+h+": "+x))}
         await sc.close()}
       await c.close()}
