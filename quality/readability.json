@@ -1,12 +1,12 @@
 {
- "measured_at_utc": "2026-12-07T18:17Z",
+ "measured_at_utc": "2026-12-07T19:06Z",
  "label": "",
  "viewport": "390x844",
  "tabs": {
   "ko": {
    "home": {
     "screens": 1.7,
-    "chars": 556,
+    "chars": 550,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
@@ -64,12 +64,12 @@
     "title": "섹터 · AFMX"
    },
    "past": {
-    "screens": 2.4,
-    "chars": 3126,
+    "screens": 2.2,
+    "chars": 3132,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
-    "targets": 30,
+    "targets": 31,
     "small_targets": 0,
     "small_target_list": [],
     "jargon": [
@@ -87,8 +87,8 @@
     "title": "사례 · AFMX"
    },
    "record": {
-    "screens": 2.7,
-    "chars": 2880,
+    "screens": 2.5,
+    "chars": 2881,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
@@ -107,17 +107,14 @@
     "title": "시장 · AFMX"
    },
    "method": {
-    "screens": 3.3,
+    "screens": 3.4,
     "chars": 5036,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13.5,
     "targets": 46,
-    "small_targets": 2,
-    "small_target_list": [
-     "왜 이 카드들인가: 선정 기준 15",
-     "공식 발표를 두고 미리 말한 확률과  15"
-    ],
+    "small_targets": 0,
+    "small_target_list": [],
     "jargon": [],
     "h1": 1,
     "heading_skips": 0,
@@ -127,12 +124,12 @@
     "title": "방법 · AFMX"
    },
    "weekly": {
-    "screens": 1,
-    "chars": 301,
+    "screens": 1.1,
+    "chars": 335,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13.5,
-    "targets": 20,
+    "targets": 21,
     "small_targets": 0,
     "small_target_list": [],
     "jargon": [],
@@ -147,7 +144,7 @@
   "en": {
    "home": {
     "screens": 1.7,
-    "chars": 932,
+    "chars": 929,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
@@ -201,8 +198,8 @@
     "title": "Sectors · AFMX"
    },
    "past": {
-    "screens": 2.6,
-    "chars": 5818,
+    "screens": 2.4,
+    "chars": 5820,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
@@ -224,8 +221,8 @@
     "title": "Cases · AFMX"
    },
    "record": {
-    "screens": 3,
-    "chars": 5294,
+    "screens": 2.7,
+    "chars": 5295,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
@@ -250,11 +247,8 @@
     "tiny_pct": 0,
     "min_px": 13.5,
     "targets": 46,
-    "small_targets": 2,
-    "small_target_list": [
-     "Why these cards: sel 15",
-     "Short questions on o 15"
-    ],
+    "small_targets": 0,
+    "small_target_list": [],
     "jargon": [
      "commit"
     ],
@@ -267,11 +261,11 @@
    },
    "weekly": {
     "screens": 1,
-    "chars": 473,
+    "chars": 539,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13.5,
-    "targets": 19,
+    "targets": 20,
     "small_targets": 0,
     "small_target_list": [],
     "jargon": [],
