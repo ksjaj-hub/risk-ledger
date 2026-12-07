@@ -31338,8 +31338,8 @@
     "63": 39.5,
     "126": 46.3
    },
-   "latest_rise_pct": 40.7,
-   "latest_day": 188,
+   "latest_rise_pct": 31.4,
+   "latest_day": 183,
    "day_0": "2026-03-05",
    "pre_shock_date": "2026-02-05",
    "pre_shock_price": 69.87,
@@ -31348,7 +31348,7 @@
    "peak_rise_pct": 97.8,
    "peak_day": 21,
    "half_life_days": 8,
-   "days_observed_after_peak": 167,
+   "days_observed_after_peak": 162,
    "oil_path": [
     26.8,
     37.0,
@@ -31533,12 +31533,7 @@
     36.2,
     32.8,
     30.5,
-    31.4,
-    37.6,
-    40.5,
-    43.0,
-    41.9,
-    40.7
+    31.4
    ],
    "equity": {
     "baseline": "2026-03-05",
@@ -31739,7 +31734,7 @@
      "arrival_day": 48,
      "half_life_days": null,
      "back_at_baseline_day": null,
-     "days_observed_after_extreme": 63
+     "days_observed_after_extreme": 59
     },
     "yield_10y": {
      "base": 4.13,
@@ -31755,7 +31750,7 @@
      "arrival_day": 48,
      "half_life_days": null,
      "back_at_baseline_day": null,
-     "days_observed_after_extreme": 63
+     "days_observed_after_extreme": 59
     },
     "vix": {
      "base": 23.75,
@@ -31771,7 +31766,7 @@
      "arrival_day": 27,
      "half_life_days": 45,
      "back_at_baseline_day": 174,
-     "days_observed_after_extreme": 80
+     "days_observed_after_extreme": 75
     },
     "credit_spread": {
      "base": 1.76,
@@ -31787,7 +31782,7 @@
      "arrival_day": 49,
      "half_life_days": 29,
      "back_at_baseline_day": null,
-     "days_observed_after_extreme": 115
+     "days_observed_after_extreme": 111
     },
     "breakeven_5y": {
      "base": 2.51,
@@ -31803,7 +31798,7 @@
      "arrival_day": 73,
      "half_life_days": 17,
      "back_at_baseline_day": null,
-     "days_observed_after_extreme": 89
+     "days_observed_after_extreme": 85
     }
    }
   }
@@ -32532,7 +32527,7 @@
   "oil_half_life_not_reached": 0
  },
  "meta": {
-  "generated_at_utc": "2026-12-07T17:56:41Z",
+  "generated_at_utc": "2026-12-01T07:44:44Z",
   "warning": "Hindsight measurements of a small number of past episodes. A range of what happened, not a forecast and not a recommendation.",
   "window_trading_days": 126,
   "half_life_search_trading_days": 252,
@@ -32545,7 +32540,7 @@
    "text": "A rule-based oil episode starts on the first day Brent closes at least 20% above its close 20 trading days earlier and at its highest close in 252 trading days. No new episode can start for 126 trading days."
   },
   "last_equity_day": "2026-09-30",
-  "last_brent_day": "2026-12-01",
+  "last_brent_day": "2026-11-24",
   "sources": [
    "Kenneth R. French Data Library, 49 Industry Portfolios (daily) and Fama/French factors (daily)",
    "FRED, Federal Reserve Bank of St. Louis (Brent spot from the U.S. Energy Information Administration)"
