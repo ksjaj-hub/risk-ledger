@@ -880,7 +880,7 @@
 "Reports that licenses 'will be granted' without confirmed resumed shipments"
 ],
 "last_date": "2026-11-27",
-"checked": "2026-12-06",
+"checked": "2026-12-07",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -962,7 +962,7 @@
 "Reports of talks or delays without a published change to the proposed rates"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-06",
+"checked": "2026-12-07",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1000,7 +1000,7 @@
 "Single-day falls in oil prices"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-06",
+"checked": "2026-12-07",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
