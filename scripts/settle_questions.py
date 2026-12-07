@@ -20,6 +20,7 @@ emails the owner) and a person settles that question from the release text.
 import datetime as dt
 import json
 import pathlib
+import re
 import subprocess
 import sys
 import zoneinfo
@@ -145,7 +146,8 @@ def selftest():
            "CES0000000001": {"2026-M11": (159600.0, True), "2026-M10": (159520.0, False)},
            "CES0500000003": {"2026-M11": (37.15, True), "2026-M10": (37.00, False)},   # +0.405%: prints as 0.4
            "CUSR0000SA0": {"2026-M11": (331.500, True), "2026-M10": (330.000, False)}}  # +0.4545%: near the 0.45 edge
-    qs = json.loads(QS.read_text())["questions"]
+    # the live file with every outcome emptied: the test must keep passing after real questions settle
+    qs = [dict(q, outcome=None) for q in json.loads(QS.read_text())["questions"]]
     auto = json.loads(AUTO.read_text())["questions"]
     before = dt.datetime(2026, 12, 4, 8, 35, tzinfo=ET)
     d, w, p = settle(json.loads(json.dumps(qs)), auto, before, nov, meetings, get)
@@ -170,7 +172,7 @@ def selftest():
                      lambda u: pages[meetings[0][1]] if u == meetings[0][1] else (_ for _ in ()).throw(RuntimeError("HTTP Error 404: Not Found")))
     assert w == ["2026-12-09-fomc-hike"], w
     # the file keeps its layout; only the two outcomes change, and the result is what settle() produced
-    raw = QS.read_text()
+    raw = re.sub(r'"outcome": \{[^{}]*\}', '"outcome": null', QS.read_text())
     out = fill(raw, {k: got[k] for k in ("2026-12-04-jobs-unemployment", "2026-12-09-fomc-hike")})
     assert len(out.splitlines()) == len(raw.splitlines())
     new = {q["id"]: q["outcome"] for q in json.loads(out)["questions"]}

@@ -56,6 +56,17 @@
 "date": "2026-11-29",
 "status": "open",
 "note": "Card opened under selection criteria version 2, with numeric_criteria, counter_view and forecast 1 (by 2027-04-30: 40% resolved, 12% worsened)."
+},
+{
+"date": "2026-12-06",
+"status": "worsened",
+"note": "At the 2026-12-02 to 04 meeting the Reserve Bank of India raised the policy repo rate by 0.50 points, from 5.50% to 6.00%, as reported on 2026-12-04 by many outlets in the same terms. That meets both worsened conditions (a rise of 0.50 points or more at one meeting, and a repo rate of 6.00% or higher). Read from news headlines only: the RBI's own statement page (listed first) could not be opened from this run, and no Reuters, Bloomberg, FT, WSJ or AP copy was opened either. numeric_criteria items 1 and 2 are left unchanged until the RBI document is opened, so their criteria_change can name it. Forecast 1 is left for the scoring script.",
+"sources": [
+"https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+"https://www.theweek.in/news/biz-tech/2026/12/04/rbi-raises-repo-rate-to-6-percent-dec.amp.html",
+"https://www.businesstoday.in/india/story/rbi-mpc-10-key-takeaways-as-inflation-triggers-a-50-bps-repo-rate-hike-to-6-571200-2026-12-04",
+"https://www.deccanherald.com/business/rbi-mpc-meeting-live-updtaes-repo-rate-hiked-by-50-bps-to-6-4241534"
+]
 }
 ],
 "unconfirmed_facts": [
