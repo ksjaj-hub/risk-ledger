@@ -1,5 +1,5 @@
 {
-"asof": "2026-12-04",
+"asof": "2026-12-07",
 "x": {
 "SPY": [
 "2026-us-appropriations-lapse",
@@ -180,17 +180,17 @@
 "Motor Vehicles & Passenger Car Bodies",
 "Automobiles and Trucks"
 ],
-"META": [
-"Meta Platforms, Inc.",
-"technology",
-"Services-Computer Programming, Data Processing, Etc.",
-"Computer Software"
-],
 "AVGO": [
 "Broadcom Inc.",
 "technology",
 "Semiconductors & Related Devices",
 "Electronic Equipment"
+],
+"META": [
+"Meta Platforms, Inc.",
+"technology",
+"Services-Computer Programming, Data Processing, Etc.",
+"Computer Software"
 ],
 "LLY": [
 "ELI LILLY & Co",
@@ -216,17 +216,17 @@
 "Semiconductors & Related Devices",
 "Electronic Equipment"
 ],
-"JPM": [
-"JPMORGAN CHASE & CO",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
 "MU": [
 "MICRON TECHNOLOGY INC",
 "technology",
 "Semiconductors & Related Devices",
 "Electronic Equipment"
+],
+"JPM": [
+"JPMORGAN CHASE & CO",
+"financials",
+"National Commercial Banks",
+"Banking"
 ],
 "V": [
 "VISA INC.",
@@ -284,6 +284,12 @@
 "Services-Prepackaged Software",
 "Computer Software"
 ],
+"CSCO": [
+"CISCO SYSTEMS, INC.",
+"technology",
+"Computer Communications Equipment",
+"Computers"
+],
 "CVX": [
 "CHEVRON CORP",
 "energy",
@@ -296,53 +302,11 @@
 "Beverages",
 "Beer & Liquor"
 ],
-"CSCO": [
-"CISCO SYSTEMS, INC.",
-"technology",
-"Computer Communications Equipment",
-"Computers"
-],
 "PG": [
 "PROCTER & GAMBLE Co",
 "consumer_staples",
 "Soap, Detergents, Cleang Preparations, Perfumes, Cosmetics",
 "Consumer Goods"
-],
-"HD": [
-"HOME DEPOT, INC.",
-"consumer_discretionary",
-"Retail-Lumber & Other Building Materials Dealers",
-"Retail"
-],
-"MRK": [
-"Merck & Co., Inc.",
-"health_care",
-"Pharmaceutical Preparations",
-"Pharmaceutical Products"
-],
-"GE": [
-"GENERAL ELECTRIC CO",
-"industrials",
-"Electronic & Other Electrical Equipment (No Computer Equip)",
-"Electrical Equipment"
-],
-"ORCL": [
-"ORACLE CORP",
-"technology",
-"Services-Prepackaged Software",
-"Computer Software"
-],
-"BAC": [
-"BANK OF AMERICA CORP /DE/",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"INTC": [
-"INTEL CORP",
-"technology",
-"Semiconductors & Related Devices",
-"Electronic Equipment"
 ],
 "PANW": [
 "Palo Alto Networks Inc",
@@ -350,29 +314,47 @@
 "Computer Peripheral Equipment, NEC",
 "Computers"
 ],
+"HD": [
+"HOME DEPOT, INC.",
+"consumer_discretionary",
+"Retail-Lumber & Other Building Materials Dealers",
+"Retail"
+],
+"GE": [
+"GENERAL ELECTRIC CO",
+"industrials",
+"Electronic & Other Electrical Equipment (No Computer Equip)",
+"Electrical Equipment"
+],
+"MRK": [
+"Merck & Co., Inc.",
+"health_care",
+"Pharmaceutical Preparations",
+"Pharmaceutical Products"
+],
+"ORCL": [
+"ORACLE CORP",
+"technology",
+"Services-Prepackaged Software",
+"Computer Software"
+],
+"INTC": [
+"INTEL CORP",
+"technology",
+"Semiconductors & Related Devices",
+"Electronic Equipment"
+],
+"BAC": [
+"BANK OF AMERICA CORP /DE/",
+"financials",
+"National Commercial Banks",
+"Banking"
+],
 "UNH": [
 "UNITEDHEALTH GROUP INC",
 "financials",
 "Hospital & Medical Service Plans",
 "Insurance"
-],
-"HSBC": [
-"HSBC HOLDINGS PLC",
-"financials",
-"Savings Institution, Federally Chartered",
-"Banking"
-],
-"AZN": [
-"ASTRAZENECA PLC",
-"health_care",
-"Pharmaceutical Preparations",
-"Pharmaceutical Products"
-],
-"NVS": [
-"NOVARTIS AG",
-"health_care",
-"Pharmaceutical Preparations",
-"Pharmaceutical Products"
 ],
 "PM": [
 "Philip Morris International Inc.",
@@ -380,35 +362,29 @@
 "Cigarettes",
 "Tobacco Products"
 ],
-"MS": [
-"MORGAN STANLEY",
+"NVS": [
+"NOVARTIS AG",
+"health_care",
+"Pharmaceutical Preparations",
+"Pharmaceutical Products"
+],
+"AZN": [
+"ASTRAZENECA PLC",
+"health_care",
+"Pharmaceutical Preparations",
+"Pharmaceutical Products"
+],
+"HSBC": [
+"HSBC HOLDINGS PLC",
 "financials",
-"Security Brokers, Dealers & Flotation Companies",
-"Trading"
+"Savings Institution, Federally Chartered",
+"Banking"
 ],
-"SHEL": [
-"Shell plc",
-"energy",
-"Crude Petroleum & Natural Gas",
-"Petroleum and Natural Gas"
-],
-"AMAT": [
-"APPLIED MATERIALS INC /DE",
+"CRWD": [
+"CrowdStrike Holdings, Inc.",
 "technology",
-"Semiconductors & Related Devices",
-"Electronic Equipment"
-],
-"CAT": [
-"CATERPILLAR INC",
-"industrials",
-"Construction Machinery & Equip",
-"Machinery"
-],
-"TXN": [
-"TEXAS INSTRUMENTS INC",
-"technology",
-"Semiconductors & Related Devices",
-"Electronic Equipment"
+"Services-Prepackaged Software",
+"Computer Software"
 ],
 "RTX": [
 "RTX Corp",
@@ -416,17 +392,47 @@
 "Aircraft Engines & Engine Parts",
 "Aircraft"
 ],
+"SHEL": [
+"Shell plc",
+"energy",
+"Crude Petroleum & Natural Gas",
+"Petroleum and Natural Gas"
+],
+"CAT": [
+"CATERPILLAR INC",
+"industrials",
+"Construction Machinery & Equip",
+"Machinery"
+],
+"MS": [
+"MORGAN STANLEY",
+"financials",
+"Security Brokers, Dealers & Flotation Companies",
+"Trading"
+],
+"AMAT": [
+"APPLIED MATERIALS INC /DE",
+"technology",
+"Semiconductors & Related Devices",
+"Electronic Equipment"
+],
+"TXN": [
+"TEXAS INSTRUMENTS INC",
+"technology",
+"Semiconductors & Related Devices",
+"Electronic Equipment"
+],
+"IBM": [
+"INTERNATIONAL BUSINESS MACHINES CORP",
+"technology",
+"Computer & office Equipment",
+"Computers"
+],
 "LRCX": [
 "LAM RESEARCH CORP",
 "industrials",
 "Special Industry Machinery, NEC",
 "Machinery"
-],
-"RY": [
-"ROYAL BANK OF CANADA",
-"financials",
-"Commercial Banks, NEC",
-"Banking"
 ],
 "AMGN": [
 "AMGEN INC",
@@ -441,17 +447,11 @@
 "Measuring and Control Equipment",
 "c"
 ],
-"TM": [
-"TOYOTA MOTOR CORP/",
-"consumer_discretionary",
-"Motor Vehicles & Passenger Car Bodies",
-"Automobiles and Trucks"
-],
-"NFLX": [
-"NETFLIX INC",
-"communication",
-"Services-Video Tape Rental",
-"Entertainment"
+"RY": [
+"ROYAL BANK OF CANADA",
+"financials",
+"Commercial Banks, NEC",
+"Banking"
 ],
 "ANET": [
 "Arista Networks, Inc.",
@@ -459,23 +459,11 @@
 "Computer Communications Equipment",
 "Computers"
 ],
-"WFC": [
-"WELLS FARGO & COMPANY/MN",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"GS": [
-"GOLDMAN SACHS GROUP INC",
-"financials",
-"Security Brokers, Dealers & Flotation Companies",
-"Trading"
-],
-"CRWD": [
-"CrowdStrike Holdings, Inc.",
-"technology",
-"Services-Prepackaged Software",
-"Computer Software"
+"TM": [
+"TOYOTA MOTOR CORP/",
+"consumer_discretionary",
+"Motor Vehicles & Passenger Car Bodies",
+"Automobiles and Trucks"
 ],
 "LIN": [
 "LINDE PLC",
@@ -483,28 +471,22 @@
 "Industrial Inorganic Chemicals",
 "Chemicals"
 ],
-"SAP": [
-"SAP SE",
-"technology",
-"Services-Prepackaged Software",
-"Computer Software"
-],
-"IBM": [
-"INTERNATIONAL BUSINESS MACHINES CORP",
-"technology",
-"Computer & office Equipment",
-"Computers"
-],
-"MUFG": [
-"MITSUBISHI UFJ FINANCIAL GROUP INC",
+"GS": [
+"GOLDMAN SACHS GROUP INC",
 "financials",
-"Commercial Banks, NEC",
+"Security Brokers, Dealers & Flotation Companies",
+"Trading"
+],
+"WFC": [
+"WELLS FARGO & COMPANY/MN",
+"financials",
+"National Commercial Banks",
 "Banking"
 ],
-"DIS": [
-"Walt Disney Co",
+"NFLX": [
+"NETFLIX INC",
 "communication",
-"Services-Miscellaneous Amusement & Recreation",
+"Services-Video Tape Rental",
 "Entertainment"
 ],
 "DELL": [
@@ -512,6 +494,30 @@
 "technology",
 "Electronic Computers",
 "Computers"
+],
+"SAP": [
+"SAP SE",
+"technology",
+"Services-Prepackaged Software",
+"Computer Software"
+],
+"MUFG": [
+"MITSUBISHI UFJ FINANCIAL GROUP INC",
+"financials",
+"Commercial Banks, NEC",
+"Banking"
+],
+"GEV": [
+"GE Vernova Inc.",
+"industrials",
+"Electronic & Other Electrical Equipment (No Computer Equip)",
+"Electrical Equipment"
+],
+"DIS": [
+"Walt Disney Co",
+"communication",
+"Services-Miscellaneous Amusement & Recreation",
+"Entertainment"
 ],
 "BABA": [
 "Alibaba Group Holding Ltd",
@@ -525,12 +531,6 @@
 "health_care",
 "Biological Products, (No Diagnostic Substances)",
 "Pharmaceutical Products"
-],
-"GEV": [
-"GE Vernova Inc.",
-"industrials",
-"Electronic & Other Electrical Equipment (No Computer Equip)",
-"Electrical Equipment"
 ],
 "AXP": [
 "AMERICAN EXPRESS CO",
@@ -551,23 +551,29 @@
 "Measuring and Control Equipment",
 "c"
 ],
-"C": [
-"CITIGROUP INC",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"ARM": [
-"ARM HOLDINGS PLC /UK",
-"technology",
-"Semiconductors & Related Devices",
-"Electronic Equipment"
+"MCD": [
+"MCDONALDS CORP",
+"consumer_discretionary",
+"Retail-Eating  Places",
+"Restaurants, Hotels, Motels"
 ],
 "VZ": [
 "VERIZON COMMUNICATIONS INC",
 "communication",
 "Telephone Communications (No Radiotelephone)",
 "Communication"
+],
+"C": [
+"CITIGROUP INC",
+"financials",
+"National Commercial Banks",
+"Banking"
+],
+"BHP": [
+"BHP Group Ltd",
+"materials",
+"Metal Mining",
+"Non-Metallic and Industrial Metal Mining"
 ],
 "TTE": [
 "TotalEnergies SE",
@@ -581,29 +587,71 @@
 "Beverages",
 "Beer & Liquor"
 ],
+"ARM": [
+"ARM HOLDINGS PLC /UK",
+"technology",
+"Semiconductors & Related Devices",
+"Electronic Equipment"
+],
 "CYATY": [
 "Contemporary Amperex Technology Co., Limited/ADR",
 "",
 "",
 ""
 ],
-"MCD": [
-"MCDONALDS CORP",
-"consumer_discretionary",
-"Retail-Eating  Places",
-"Restaurants, Hotels, Motels"
-],
-"BHP": [
-"BHP Group Ltd",
-"materials",
-"Metal Mining",
-"Non-Metallic and Industrial Metal Mining"
-],
 "TD": [
 "TORONTO DOMINION BANK",
 "financials",
 "Commercial Banks, NEC",
 "Banking"
+],
+"NEE": [
+"NEXTERA ENERGY INC",
+"utilities",
+"Electric Services",
+"Utilities"
+],
+"NVO": [
+"NOVO NORDISK A S",
+"health_care",
+"Pharmaceutical Preparations",
+"Pharmaceutical Products"
+],
+"WELL": [
+"WELLTOWER INC.",
+"financials",
+"Real Estate Investment Trusts",
+"Trading"
+],
+"SHOP": [
+"SHOPIFY INC.",
+"technology",
+"Services-Prepackaged Software",
+"Computer Software"
+],
+"UNP": [
+"UNION PACIFIC CORP",
+"industrials",
+"Railroads, Line-Haul Operating",
+"Transportation"
+],
+"DE": [
+"DEERE & CO",
+"industrials",
+"Farm Machinery & Equipment",
+"Machinery"
+],
+"BLK": [
+"BlackRock, Inc.",
+"financials",
+"Security Brokers, Dealers & Flotation Companies",
+"Trading"
+],
+"TMUS": [
+"T-Mobile US, Inc.",
+"communication",
+"Radiotelephone Communications",
+"Communication"
 ],
 "QCOM": [
 "QUALCOMM INC/DE",
@@ -617,59 +665,11 @@
 "Pharmaceutical Preparations",
 "Pharmaceutical Products"
 ],
-"SHOP": [
-"SHOPIFY INC.",
-"technology",
-"Services-Prepackaged Software",
-"Computer Software"
-],
-"BLK": [
-"BlackRock, Inc.",
-"financials",
-"Security Brokers, Dealers & Flotation Companies",
-"Trading"
-],
-"UNP": [
-"UNION PACIFIC CORP",
-"industrials",
-"Railroads, Line-Haul Operating",
-"Transportation"
-],
-"NVO": [
-"NOVO NORDISK A S",
-"health_care",
-"Pharmaceutical Preparations",
-"Pharmaceutical Products"
-],
-"TMUS": [
-"T-Mobile US, Inc.",
-"communication",
-"Radiotelephone Communications",
-"Communication"
-],
-"NEE": [
-"NEXTERA ENERGY INC",
-"utilities",
-"Electric Services",
-"Utilities"
-],
 "ADI": [
 "ANALOG DEVICES INC",
 "technology",
 "Semiconductors & Related Devices",
 "Electronic Equipment"
-],
-"WELL": [
-"WELLTOWER INC.",
-"financials",
-"Real Estate Investment Trusts",
-"Trading"
-],
-"DE": [
-"DEERE & CO",
-"industrials",
-"Farm Machinery & Equipment",
-"Machinery"
 ],
 "SAN": [
 "Banco Santander, S.A.",
@@ -683,23 +683,11 @@
 "Petroleum Refining",
 "Petroleum and Natural Gas"
 ],
-"SCHW": [
-"SCHWAB CHARLES CORP",
-"financials",
-"Security Brokers, Dealers & Flotation Companies",
-"Trading"
-],
 "PFE": [
 "PFIZER INC",
 "health_care",
 "Pharmaceutical Preparations",
 "Pharmaceutical Products"
-],
-"CRM": [
-"Salesforce, Inc.",
-"technology",
-"Services-Prepackaged Software",
-"Computer Software"
 ],
 "DHR": [
 "DANAHER CORP /DE/",
@@ -708,47 +696,11 @@
 "Measuring and Control Equipment",
 "c"
 ],
-"SONY": [
-"Sony Group Corp",
-"consumer_discretionary",
-"Household Audio & Video Equipment",
-"Recreation"
-],
-"BUD": [
-"Anheuser-Busch InBev SA/NV",
-"consumer_staples",
-"Malt Beverages",
-"Beer & Liquor"
-],
-"T": [
-"AT&T INC.",
-"communication",
-"Telephone Communications (No Radiotelephone)",
-"Communication"
-],
-"TJX": [
-"TJX COMPANIES INC /DE/",
-"consumer_discretionary",
-"Retail-Family Clothing Stores",
-"Retail"
-],
 "RTNTF": [
 "RIO TINTO LTD",
 "materials",
 "Metal Mining",
 "Non-Metallic and Industrial Metal Mining"
-],
-"BX": [
-"Blackstone Inc.",
-"financials",
-"Investment Advice",
-"Trading"
-],
-"SMFG": [
-"SUMITOMO MITSUI FINANCIAL GROUP, INC.",
-"financials",
-"Commercial Banks, NEC",
-"Banking"
 ],
 "HTHIY": [
 "HITACHI LTD",
@@ -756,35 +708,60 @@
 "Heavy Construction Other Than Bldg Const - Contractors",
 "Construction"
 ],
-"HDB": [
-"HDFC BANK LTD",
+"SCHW": [
+"SCHWAB CHARLES CORP",
+"financials",
+"Security Brokers, Dealers & Flotation Companies",
+"Trading"
+],
+"BUD": [
+"Anheuser-Busch InBev SA/NV",
+"consumer_staples",
+"Malt Beverages",
+"Beer & Liquor"
+],
+"SONY": [
+"Sony Group Corp",
+"consumer_discretionary",
+"Household Audio & Video Equipment",
+"Recreation"
+],
+"T": [
+"AT&T INC.",
+"communication",
+"Telephone Communications (No Radiotelephone)",
+"Communication"
+],
+"BX": [
+"Blackstone Inc.",
+"financials",
+"Investment Advice",
+"Trading"
+],
+"TJX": [
+"TJX COMPANIES INC /DE/",
+"consumer_discretionary",
+"Retail-Family Clothing Stores",
+"Retail"
+],
+"CRM": [
+"Salesforce, Inc.",
+"technology",
+"Services-Prepackaged Software",
+"Computer Software"
+],
+"SMFG": [
+"SUMITOMO MITSUI FINANCIAL GROUP, INC.",
 "financials",
 "Commercial Banks, NEC",
 "Banking"
 ],
-"ISRG": [
-"INTUITIVE SURGICAL INC",
-"health_care",
-"Orthopedic, Prosthetic & Surgical Appliances & Supplies",
-"Medical Equipment"
-],
-"DTEGY": [
-"DEUTSCHE TELEKOM AG",
-"communication",
-"Radiotelephone Communications",
-"Communication"
-],
-"CB": [
-"Chubb Ltd",
-"financials",
-"Fire, Marine & Casualty Insurance",
-"Insurance"
-],
-"APP": [
-"AppLovin Corp",
+"ACN": [
+"Accenture plc",
 "technology",
-"Services-Computer Programming, Data Processing, Etc.",
-"Computer Software"
+"Services-Business Services, NEC",
+"Business Services",
+"c"
 ],
 "MRVL": [
 "Marvell Technology, Inc.",
@@ -792,16 +769,16 @@
 "Semiconductors & Related Devices",
 "Electronic Equipment"
 ],
-"UL": [
-"UNILEVER PLC",
-"consumer_staples",
-"Soap, Detergents, Cleang Preparations, Perfumes, Cosmetics",
-"Consumer Goods"
+"ISRG": [
+"INTUITIVE SURGICAL INC",
+"health_care",
+"Orthopedic, Prosthetic & Surgical Appliances & Supplies",
+"Medical Equipment"
 ],
-"UBS": [
-"UBS Group AG",
+"HDB": [
+"HDFC BANK LTD",
 "financials",
-"National Commercial Banks",
+"Commercial Banks, NEC",
 "Banking"
 ],
 "LMT": [
@@ -811,11 +788,23 @@
 "Defense",
 "i"
 ],
-"BA": [
-"BOEING CO",
-"industrials",
-"Aircraft",
-"Aircraft"
+"CB": [
+"Chubb Ltd",
+"financials",
+"Fire, Marine & Casualty Insurance",
+"Insurance"
+],
+"DTEGY": [
+"DEUTSCHE TELEKOM AG",
+"communication",
+"Radiotelephone Communications",
+"Communication"
+],
+"UL": [
+"UNILEVER PLC",
+"consumer_staples",
+"Soap, Detergents, Cleang Preparations, Perfumes, Cosmetics",
+"Consumer Goods"
 ],
 "ETN": [
 "Eaton Corp plc",
@@ -823,25 +812,35 @@
 "Misc Industrial & Commercial Machinery & Equipment",
 "Machinery"
 ],
-"STX": [
-"Seagate Technology Holdings plc",
-"technology",
-"Computer Storage Devices",
-"Computers"
+"BA": [
+"BOEING CO",
+"industrials",
+"Aircraft",
+"Aircraft"
 ],
-"UBER": [
-"Uber Technologies, Inc",
-"consumer_discretionary",
-"Services-Business Services, NEC",
-"Business Services",
-"c"
-],
-"ACN": [
-"Accenture plc",
+"NET": [
+"Cloudflare, Inc.",
 "technology",
-"Services-Business Services, NEC",
-"Business Services",
-"c"
+"Services-Prepackaged Software",
+"Computer Software"
+],
+"UBS": [
+"UBS Group AG",
+"financials",
+"National Commercial Banks",
+"Banking"
+],
+"VRTX": [
+"VERTEX PHARMACEUTICALS INC / MA",
+"health_care",
+"Pharmaceutical Preparations",
+"Pharmaceutical Products"
+],
+"ATEYY": [
+"ADVANTEST CORP",
+"technology",
+"Semiconductors & Related Devices",
+"Electronic Equipment"
 ],
 "SPGI": [
 "S&P Global Inc.",
@@ -856,35 +855,24 @@
 "Retail-Lumber & Other Building Materials Dealers",
 "Retail"
 ],
-"VRTX": [
-"VERTEX PHARMACEUTICALS INC / MA",
-"health_care",
-"Pharmaceutical Preparations",
-"Pharmaceutical Products"
+"STX": [
+"Seagate Technology Holdings plc",
+"technology",
+"Computer Storage Devices",
+"Computers"
 ],
-"BBVA": [
-"BANCO BILBAO VIZCAYA ARGENTARIA, S.A.",
-"financials",
-"Commercial Banks, NEC",
-"Banking"
+"UBER": [
+"Uber Technologies, Inc",
+"consumer_discretionary",
+"Services-Business Services, NEC",
+"Business Services",
+"c"
 ],
-"PGR": [
-"PROGRESSIVE CORP/OH/",
-"financials",
-"Fire, Marine & Casualty Insurance",
-"Insurance"
-],
-"IBKR": [
-"Interactive Brokers Group, Inc.",
-"financials",
-"Security Brokers, Dealers & Flotation Companies",
-"Trading"
-],
-"SNY": [
-"Sanofi",
-"health_care",
-"Pharmaceutical Preparations",
-"Pharmaceutical Products"
+"APP": [
+"AppLovin Corp",
+"technology",
+"Services-Computer Programming, Data Processing, Etc.",
+"Computer Software"
 ],
 "IBN": [
 "ICICI BANK LTD",
@@ -892,23 +880,29 @@
 "Commercial Banks, NEC",
 "Banking"
 ],
-"ATEYY": [
-"ADVANTEST CORP",
-"technology",
-"Semiconductors & Related Devices",
-"Electronic Equipment"
+"IBKR": [
+"Interactive Brokers Group, Inc.",
+"financials",
+"Security Brokers, Dealers & Flotation Companies",
+"Trading"
 ],
-"SPOT": [
-"Spotify Technology S.A.",
-"communication",
-"Radio Broadcasting Stations",
-"Communication"
+"PGR": [
+"PROGRESSIVE CORP/OH/",
+"financials",
+"Fire, Marine & Casualty Insurance",
+"Insurance"
 ],
-"BTI": [
-"British American Tobacco p.l.c.",
-"consumer_staples",
-"Cigarettes",
-"Tobacco Products"
+"BBVA": [
+"BANCO BILBAO VIZCAYA ARGENTARIA, S.A.",
+"financials",
+"Commercial Banks, NEC",
+"Banking"
+],
+"SNY": [
+"Sanofi",
+"health_care",
+"Pharmaceutical Preparations",
+"Pharmaceutical Products"
 ],
 "SCCO": [
 "SOUTHERN COPPER CORP/",
@@ -922,11 +916,17 @@
 "Metal Mining",
 "Non-Metallic and Industrial Metal Mining"
 ],
-"BMY": [
-"BRISTOL MYERS SQUIBB CO",
-"health_care",
-"Pharmaceutical Preparations",
-"Pharmaceutical Products"
+"SPOT": [
+"Spotify Technology S.A.",
+"communication",
+"Radio Broadcasting Stations",
+"Communication"
+],
+"BTI": [
+"British American Tobacco p.l.c.",
+"consumer_staples",
+"Cigarettes",
+"Tobacco Products"
 ],
 "MO": [
 "ALTRIA GROUP, INC.",
@@ -934,18 +934,11 @@
 "Cigarettes",
 "Tobacco Products"
 ],
-"PDD": [
-"PDD Holdings Inc.",
-"consumer_discretionary",
-"Services-Business Services, NEC",
-"Business Services",
-"c"
-],
-"WDC": [
-"WESTERN DIGITAL CORP",
-"technology",
-"Computer Storage Devices",
-"Computers"
+"BMY": [
+"BRISTOL MYERS SQUIBB CO",
+"health_care",
+"Pharmaceutical Preparations",
+"Pharmaceutical Products"
 ],
 "SBUX": [
 "STARBUCKS CORP",
@@ -953,11 +946,11 @@
 "Retail-Eating & Drinking Places",
 "Restaurants, Hotels, Motels"
 ],
-"PLD": [
-"Prologis, Inc.",
-"financials",
-"Real Estate Investment Trusts",
-"Trading"
+"WDC": [
+"WESTERN DIGITAL CORP",
+"technology",
+"Computer Storage Devices",
+"Computers"
 ],
 "ADP": [
 "AUTOMATIC DATA PROCESSING INC",
@@ -965,6 +958,24 @@
 "Services-Computer Processing & Data Preparation",
 "Business Services",
 "i"
+],
+"PLD": [
+"Prologis, Inc.",
+"financials",
+"Real Estate Investment Trusts",
+"Trading"
+],
+"SMERY": [
+"Siemens Energy AG/ADR",
+"",
+"",
+""
+],
+"FTNT": [
+"Fortinet, Inc.",
+"technology",
+"Computer Peripheral Equipment, NEC",
+"Computers"
 ],
 "MFG": [
 "MIZUHO FINANCIAL GROUP INC",
@@ -985,47 +996,24 @@
 "Wholesale",
 "c"
 ],
+"PDD": [
+"PDD Holdings Inc.",
+"consumer_discretionary",
+"Services-Business Services, NEC",
+"Business Services",
+"c"
+],
 "SYK": [
 "STRYKER CORP",
 "health_care",
 "Surgical & Medical Instruments & Apparatus",
 "Medical Equipment"
 ],
-"NET": [
-"Cloudflare, Inc.",
-"technology",
-"Services-Prepackaged Software",
-"Computer Software"
-],
 "MDT": [
 "Medtronic plc",
 "health_care",
 "Electromedical & Electrotherapeutic Apparatus",
 "Medical Equipment"
-],
-"SMERY": [
-"Siemens Energy AG/ADR",
-"",
-"",
-""
-],
-"BP": [
-"BP PLC",
-"energy",
-"Petroleum Refining",
-"Petroleum and Natural Gas"
-],
-"CME": [
-"CME GROUP INC.",
-"financials",
-"Security & Commodity Brokers, Dealers, Exchanges & Services",
-"Trading"
-],
-"BKNG": [
-"Booking Holdings Inc.",
-"industrials",
-"Transportation Services",
-"Transportation"
 ],
 "NEM": [
 "NEWMONT Corp /DE/",
@@ -1034,11 +1022,59 @@
 "Precious Metals",
 "i"
 ],
-"COF": [
-"CAPITAL ONE FINANCIAL CORP",
+"SNDK": [
+"Sandisk Corp",
+"technology",
+"Computer Storage Devices",
+"Computers"
+],
+"CME": [
+"CME GROUP INC.",
 "financials",
-"National Commercial Banks",
+"Security & Commodity Brokers, Dealers, Exchanges & Services",
+"Trading"
+],
+"BP": [
+"BP PLC",
+"energy",
+"Petroleum Refining",
+"Petroleum and Natural Gas"
+],
+"SO": [
+"SOUTHERN CO",
+"utilities",
+"Electric Services",
+"Utilities"
+],
+"BMO": [
+"BANK OF MONTREAL /CAN/",
+"financials",
+"Commercial Banks, NEC",
 "Banking"
+],
+"MAR": [
+"MARRIOTT INTERNATIONAL INC /MD/",
+"consumer_discretionary",
+"Hotels & Motels",
+"Restaurants, Hotels, Motels"
+],
+"BKNG": [
+"Booking Holdings Inc.",
+"industrials",
+"Transportation Services",
+"Transportation"
+],
+"CVS": [
+"CVS HEALTH Corp",
+"consumer_discretionary",
+"Retail-Drug Stores and Proprietary Stores",
+"Retail"
+],
+"ENB": [
+"ENBRIDGE INC",
+"industrials",
+"Pipe Lines (No Natural Gas)",
+"Transportation"
 ],
 "ABNB": [
 "Airbnb, Inc.",
@@ -1047,23 +1083,11 @@
 "Business Services",
 "c"
 ],
-"MAR": [
-"MARRIOTT INTERNATIONAL INC /MD/",
-"consumer_discretionary",
-"Hotels & Motels",
-"Restaurants, Hotels, Motels"
-],
-"TKOMY": [
-"TOKIO MARINE HOLDINGS, INC.",
+"COF": [
+"CAPITAL ONE FINANCIAL CORP",
 "financials",
-"Fire, Marine & Casualty Insurance",
-"Insurance"
-],
-"SO": [
-"SOUTHERN CO",
-"utilities",
-"Electric Services",
-"Utilities"
+"National Commercial Banks",
+"Banking"
 ],
 "PBR": [
 "PETROBRAS - PETROLEO BRASILEIRO SA",
@@ -1071,47 +1095,17 @@
 "Crude Petroleum & Natural Gas",
 "Petroleum and Natural Gas"
 ],
-"BMO": [
-"BANK OF MONTREAL /CAN/",
+"TKOMY": [
+"TOKIO MARINE HOLDINGS, INC.",
 "financials",
-"Commercial Banks, NEC",
-"Banking"
+"Fire, Marine & Casualty Insurance",
+"Insurance"
 ],
-"SNOW": [
-"Snowflake Inc.",
-"technology",
-"Services-Prepackaged Software",
-"Computer Software"
-],
-"ENB": [
-"ENBRIDGE INC",
+"PWR": [
+"QUANTA SERVICES, INC.",
 "industrials",
-"Pipe Lines (No Natural Gas)",
-"Transportation"
-],
-"FTNT": [
-"Fortinet, Inc.",
-"technology",
-"Computer Peripheral Equipment, NEC",
-"Computers"
-],
-"SNDK": [
-"Sandisk Corp",
-"technology",
-"Computer Storage Devices",
-"Computers"
-],
-"MPC": [
-"Marathon Petroleum Corp",
-"energy",
-"Petroleum Refining",
-"Petroleum and Natural Gas"
-],
-"CVS": [
-"CVS HEALTH Corp",
-"consumer_discretionary",
-"Retail-Drug Stores and Proprietary Stores",
-"Retail"
+"Electrical Work",
+"Construction"
 ],
 "GLW": [
 "CORNING INC /NY",
@@ -1119,23 +1113,11 @@
 "Drawing & Insulating of  Nonferrous Wire",
 "Steel Works Etc"
 ],
-"BNS": [
-"BANK OF NOVA SCOTIA",
-"financials",
-"State Commercial Banks",
-"Banking"
-],
-"DUK": [
-"Duke Energy CORP",
-"utilities",
-"Electric & Other Services Combined",
-"Utilities"
-],
-"BNY": [
-"Bank of New York Mellon Corp",
-"financials",
-"State Commercial Banks",
-"Banking"
+"GSK": [
+"GSK plc",
+"health_care",
+"Pharmaceutical Preparations",
+"Pharmaceutical Products"
 ],
 "REGN": [
 "REGENERON PHARMACEUTICALS, INC.",
@@ -1143,29 +1125,29 @@
 "Pharmaceutical Preparations",
 "Pharmaceutical Products"
 ],
-"MRSH": [
-"MARSH & MCLENNAN COMPANIES, INC.",
-"financials",
-"Insurance Agents, Brokers & Service",
-"Insurance"
+"MPC": [
+"Marathon Petroleum Corp",
+"energy",
+"Petroleum Refining",
+"Petroleum and Natural Gas"
 ],
-"GSK": [
-"GSK plc",
-"health_care",
-"Pharmaceutical Preparations",
-"Pharmaceutical Products"
+"DUK": [
+"Duke Energy CORP",
+"utilities",
+"Electric & Other Services Combined",
+"Utilities"
 ],
-"ICE": [
-"Intercontinental Exchange, Inc.",
-"financials",
-"Security & Commodity Brokers, Dealers, Exchanges & Services",
-"Trading"
+"SNOW": [
+"Snowflake Inc.",
+"technology",
+"Services-Prepackaged Software",
+"Computer Software"
 ],
-"EQIX": [
-"EQUINIX INC",
+"BNS": [
+"BANK OF NOVA SCOTIA",
 "financials",
-"Real Estate Investment Trusts",
-"Trading"
+"State Commercial Banks",
+"Banking"
 ],
 "GD": [
 "GENERAL DYNAMICS CORP",
@@ -1174,11 +1156,11 @@
 "Shipbuilding, Railroad Equipment",
 "i"
 ],
-"MMM": [
-"3M CO",
-"health_care",
-"Surgical & Medical Instruments & Apparatus",
-"Medical Equipment"
+"MRSH": [
+"MARSH & MCLENNAN COMPANIES, INC.",
+"financials",
+"Insurance Agents, Brokers & Service",
+"Insurance"
 ],
 "UPS": [
 "UNITED PARCEL SERVICE INC",
@@ -1186,29 +1168,11 @@
 "Trucking & Courier Services (No Air)",
 "Transportation"
 ],
-"HCA": [
-"HCA Healthcare, Inc.",
-"health_care",
-"Services-General Medical & Surgical Hospitals, NEC",
-"Healthcare"
-],
-"PWR": [
-"QUANTA SERVICES, INC.",
-"industrials",
-"Electrical Work",
-"Construction"
-],
-"PSX": [
-"Phillips 66",
-"energy",
-"Petroleum Refining",
-"Petroleum and Natural Gas"
-],
-"MRNA": [
-"Moderna, Inc.",
-"health_care",
-"Biological Products, (No Diagnostic Substances)",
-"Pharmaceutical Products"
+"EQIX": [
+"EQUINIX INC",
+"financials",
+"Real Estate Investment Trusts",
+"Trading"
 ],
 "VLO": [
 "VALERO ENERGY CORP/TX",
@@ -1216,11 +1180,53 @@
 "Petroleum Refining",
 "Petroleum and Natural Gas"
 ],
-"CNQ": [
-"CANADIAN NATURAL RESOURCES Ltd",
+"BNY": [
+"Bank of New York Mellon Corp",
+"financials",
+"State Commercial Banks",
+"Banking"
+],
+"MMM": [
+"3M CO",
+"health_care",
+"Surgical & Medical Instruments & Apparatus",
+"Medical Equipment"
+],
+"ICE": [
+"Intercontinental Exchange, Inc.",
+"financials",
+"Security & Commodity Brokers, Dealers, Exchanges & Services",
+"Trading"
+],
+"CM": [
+"CANADIAN IMPERIAL BANK OF COMMERCE /CAN/",
+"financials",
+"Commercial Banks, NEC",
+"Banking"
+],
+"MRNA": [
+"Moderna, Inc.",
+"health_care",
+"Biological Products, (No Diagnostic Substances)",
+"Pharmaceutical Products"
+],
+"PSX": [
+"Phillips 66",
 "energy",
-"Crude Petroleum & Natural Gas",
+"Petroleum Refining",
 "Petroleum and Natural Gas"
+],
+"CSX": [
+"CSX CORP",
+"industrials",
+"Railroads, Line-Haul Operating",
+"Transportation"
+],
+"BN": [
+"Brookfield Corp Ltd.",
+"real_estate",
+"Opeators of  Nonresidential Buildings",
+"Real Estate"
 ],
 "MGCLY": [
 "Midea Group Co., Ltd./ADR",
@@ -1235,35 +1241,17 @@
 "Almost Nothing",
 "c"
 ],
-"CSX": [
-"CSX CORP",
-"industrials",
-"Railroads, Line-Haul Operating",
-"Transportation"
-],
-"EQNR": [
-"EQUINOR ASA",
+"CNQ": [
+"CANADIAN NATURAL RESOURCES Ltd",
 "energy",
-"Petroleum Refining",
+"Crude Petroleum & Natural Gas",
 "Petroleum and Natural Gas"
 ],
-"CM": [
-"CANADIAN IMPERIAL BANK OF COMMERCE /CAN/",
-"financials",
-"Commercial Banks, NEC",
-"Banking"
-],
-"BN": [
-"BROOKFIELD Corp /ON/",
-"real_estate",
-"Opeators of  Nonresidential Buildings",
-"Real Estate"
-],
-"NOW": [
-"ServiceNow, Inc.",
-"technology",
-"Services-Prepackaged Software",
-"Computer Software"
+"HCA": [
+"HCA Healthcare, Inc.",
+"health_care",
+"Services-General Medical & Surgical Hospitals, NEC",
+"Healthcare"
 ],
 "WAT": [
 "WATERS CORP /DE/",
@@ -1272,12 +1260,6 @@
 "Measuring and Control Equipment",
 "c"
 ],
-"EMR": [
-"EMERSON ELECTRIC CO",
-"industrials",
-"Electronic & Other Electrical Equipment (No Computer Equip)",
-"Electrical Equipment"
-],
 "TT": [
 "Trane Technologies plc",
 "industrials",
@@ -1285,11 +1267,17 @@
 "Measuring and Control Equipment",
 "i"
 ],
-"USB": [
-"US BANCORP \\DE\\",
-"financials",
-"National Commercial Banks",
-"Banking"
+"EQNR": [
+"EQUINOR ASA",
+"energy",
+"Petroleum Refining",
+"Petroleum and Natural Gas"
+],
+"EMR": [
+"EMERSON ELECTRIC CO",
+"industrials",
+"Electronic & Other Electrical Equipment (No Computer Equip)",
+"Electrical Equipment"
 ],
 "MSI": [
 "Motorola Solutions, Inc.",
@@ -1297,41 +1285,11 @@
 "Radio & Tv Broadcasting & Communications Equipment",
 "Electronic Equipment"
 ],
-"CMCSA": [
-"COMCAST CORP",
-"communication",
-"Cable & Other Pay Television Services",
-"Communication"
-],
-"HWM": [
-"Howmet Aerospace Inc.",
-"materials",
-"Rolling Drawing & Extruding of  Nonferrous Metals",
-"Steel Works Etc"
-],
-"KKR": [
-"KKR & Co. Inc.",
-"financials",
-"Investment Advice",
-"Trading"
-],
-"CTAS": [
-"CINTAS CORP",
-"consumer_discretionary",
-"Men's & Boys' Furnishgs, Work Clothg, & Allied Garments",
-"Apparel"
-],
 "CEG": [
 "Constellation Energy Corp",
 "utilities",
 "Electric Services",
 "Utilities"
-],
-"RCL": [
-"ROYAL CARIBBEAN CRUISES LTD",
-"industrials",
-"Water Transportation",
-"Transportation"
 ],
 "WMB": [
 "WILLIAMS COMPANIES, INC.",
@@ -1339,41 +1297,17 @@
 "Natural Gas Transmission",
 "Utilities"
 ],
-"SPG": [
-"SIMON PROPERTY GROUP INC.",
-"financials",
-"Real Estate Investment Trusts",
-"Trading"
+"HWM": [
+"Howmet Aerospace Inc.",
+"materials",
+"Rolling Drawing & Extruding of  Nonferrous Metals",
+"Steel Works Etc"
 ],
-"BAM": [
-"Brookfield Asset Management Ltd.",
-"financials",
-"Investment Advice",
-"Trading"
-],
-"SNHIY": [
-"Sany Heavy Industries Co., Ltd./ADR",
-"",
-"",
-""
-],
-"ADBE": [
-"ADOBE INC.",
+"NOW": [
+"ServiceNow, Inc.",
 "technology",
 "Services-Prepackaged Software",
 "Computer Software"
-],
-"PNC": [
-"PNC FINANCIAL SERVICES GROUP, INC.",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"SHW": [
-"SHERWIN WILLIAMS CO",
-"consumer_discretionary",
-"Retail-Building Materials, Hardware, Garden Supply",
-"Retail"
 ],
 "AEM": [
 "AGNICO EAGLE MINES LTD",
@@ -1382,11 +1316,11 @@
 "Precious Metals",
 "i"
 ],
-"ECL": [
-"ECOLAB INC.",
-"consumer_staples",
-"Soap, Detergents, Cleang Preparations, Perfumes, Cosmetics",
-"Consumer Goods"
+"RCL": [
+"ROYAL CARIBBEAN CRUISES LTD",
+"industrials",
+"Water Transportation",
+"Transportation"
 ],
 "JCI": [
 "Johnson Controls International plc",
@@ -1394,14 +1328,80 @@
 "Air-Cond & Warm Air Heatg Equip & Comm & Indl Refrig Equip",
 "Machinery"
 ],
+"USB": [
+"US BANCORP DE",
+"financials",
+"National Commercial Banks",
+"Banking"
+],
+"CMCSA": [
+"COMCAST CORP",
+"communication",
+"Cable & Other Pay Television Services",
+"Communication"
+],
+"KKR": [
+"KKR & Co. Inc.",
+"financials",
+"Investment Advice",
+"Trading"
+],
+"BAM": [
+"Brookfield Asset Management Ltd.",
+"financials",
+"Investment Advice",
+"Trading"
+],
+"ECL": [
+"ECOLAB INC.",
+"consumer_staples",
+"Soap, Detergents, Cleang Preparations, Perfumes, Cosmetics",
+"Consumer Goods"
+],
+"SPG": [
+"SIMON PROPERTY GROUP INC.",
+"financials",
+"Real Estate Investment Trusts",
+"Trading"
+],
+"SNHIY": [
+"Sany Heavy Industries Co., Ltd./ADR",
+"",
+"",
+""
+],
+"SHW": [
+"SHERWIN WILLIAMS CO",
+"consumer_discretionary",
+"Retail-Building Materials, Hardware, Garden Supply",
+"Retail"
+],
+"CTAS": [
+"CINTAS CORP",
+"consumer_discretionary",
+"Men's & Boys' Furnishgs, Work Clothg, & Allied Garments",
+"Apparel"
+],
+"MNST": [
+"Monster Beverage Corp",
+"consumer_staples",
+"Bottled & Canned Soft Drinks & Carbonated Waters",
+"Candy & Soda"
+],
 "ING": [
 "ING GROEP NV",
 "financials",
 "Commercial Banks, NEC",
 "Banking"
 ],
-"CDNS": [
-"CADENCE DESIGN SYSTEMS INC",
+"PNC": [
+"PNC FINANCIAL SERVICES GROUP, INC.",
+"financials",
+"National Commercial Banks",
+"Banking"
+],
+"ADBE": [
+"ADOBE INC.",
 "technology",
 "Services-Prepackaged Software",
 "Computer Software"
@@ -1418,23 +1418,29 @@
 "Real Estate Investment Trusts",
 "Trading"
 ],
-"ITUB": [
-"Itau Unibanco Holding S.A.",
-"financials",
-"State Commercial Banks",
-"Banking"
-],
-"HLT": [
-"Hilton Worldwide Holdings Inc.",
-"consumer_discretionary",
-"Hotels & Motels",
-"Restaurants, Hotels, Motels"
-],
-"SNPS": [
-"SYNOPSYS INC",
+"CDNS": [
+"CADENCE DESIGN SYSTEMS INC",
 "technology",
 "Services-Prepackaged Software",
 "Computer Software"
+],
+"CP": [
+"CANADIAN PACIFIC KANSAS CITY LTD/CN",
+"industrials",
+"Railroads, Line-Haul Operating",
+"Transportation"
+],
+"NOC": [
+"NORTHROP GRUMMAN CORP /DE/",
+"technology",
+"Search, Detection, Navigation, Guidance, Aeronautical Sys",
+"Electronic Equipment"
+],
+"ELV": [
+"Elevance Health, Inc.",
+"financials",
+"Hospital & Medical Service Plans",
+"Insurance"
 ],
 "MCO": [
 "MOODYS CORP /DE/",
@@ -1443,17 +1449,17 @@
 "Business Services",
 "c"
 ],
-"MNST": [
-"Monster Beverage Corp",
-"consumer_staples",
-"Bottled & Canned Soft Drinks & Carbonated Waters",
-"Candy & Soda"
+"NGG": [
+"NATIONAL GRID PLC",
+"utilities",
+"Natural Gas Transmission",
+"Utilities"
 ],
-"CP": [
-"CANADIAN PACIFIC KANSAS CITY LTD/CN",
-"industrials",
-"Railroads, Line-Haul Operating",
-"Transportation"
+"HLT": [
+"Hilton Worldwide Holdings Inc.",
+"consumer_discretionary",
+"Hotels & Motels",
+"Restaurants, Hotels, Motels"
 ],
 "TRV": [
 "TRAVELERS COMPANIES, INC.",
@@ -1461,17 +1467,11 @@
 "Fire, Marine & Casualty Insurance",
 "Insurance"
 ],
-"NGG": [
-"NATIONAL GRID PLC",
-"utilities",
-"Natural Gas Transmission",
-"Utilities"
-],
-"ELV": [
-"Elevance Health, Inc.",
-"financials",
-"Hospital & Medical Service Plans",
-"Insurance"
+"SNPS": [
+"SYNOPSYS INC",
+"technology",
+"Services-Prepackaged Software",
+"Computer Software"
 ],
 "ITW": [
 "ILLINOIS TOOL WORKS INC",
@@ -1479,48 +1479,11 @@
 "General Industrial Machinery & Equipment",
 "Machinery"
 ],
-"CVNA": [
-"CARVANA CO.",
-"consumer_discretionary",
-"Retail-Auto Dealers & Gasoline Stations",
-"Retail"
-],
 "EPD": [
 "ENTERPRISE PRODUCTS PARTNERS L.P.",
 "utilities",
 "Natural Gas Transmission",
 "Utilities"
-],
-"EOG": [
-"EOG RESOURCES INC",
-"energy",
-"Crude Petroleum & Natural Gas",
-"Petroleum and Natural Gas"
-],
-"NOC": [
-"NORTHROP GRUMMAN CORP /DE/",
-"technology",
-"Search, Detection, Navigation, Guidance, Aeronautical Sys",
-"Electronic Equipment"
-],
-"MELI": [
-"MERCADOLIBRE INC",
-"consumer_discretionary",
-"Services-Business Services, NEC",
-"Business Services",
-"c"
-],
-"VRT": [
-"Vertiv Holdings Co",
-"technology",
-"Electronic Components, NEC",
-"Electronic Equipment"
-],
-"ASX": [
-"ASE Technology Holding Co., Ltd.",
-"technology",
-"Semiconductors & Related Devices",
-"Electronic Equipment"
 ],
 "TGT": [
 "TARGET CORP",
@@ -1528,14 +1491,38 @@
 "Retail-Variety Stores",
 "Retail"
 ],
-"CNI": [
-"CANADIAN NATIONAL RAILWAY CO",
-"industrials",
-"Railroads, Line-Haul Operating",
-"Transportation"
+"VRT": [
+"Vertiv Holdings Co",
+"technology",
+"Electronic Components, NEC",
+"Electronic Equipment"
 ],
-"E": [
-"ENI SPA",
+"ITUB": [
+"Itau Unibanco Holding S.A.",
+"financials",
+"State Commercial Banks",
+"Banking"
+],
+"SU": [
+"SUNCOR ENERGY INC",
+"energy",
+"Petroleum Refining",
+"Petroleum and Natural Gas"
+],
+"ASX": [
+"ASE Technology Holding Co., Ltd.",
+"technology",
+"Semiconductors & Related Devices",
+"Electronic Equipment"
+],
+"BAESY": [
+"BAE SYSTEMS PLC /FI/",
+"",
+"",
+""
+],
+"EOG": [
+"EOG RESOURCES INC",
 "energy",
 "Crude Petroleum & Natural Gas",
 "Petroleum and Natural Gas"
@@ -1546,24 +1533,17 @@
 "Perfumes, Cosmetics & Other Toilet Preparations",
 "Consumer Goods"
 ],
-"SU": [
-"SUNCOR ENERGY INC",
-"energy",
-"Petroleum Refining",
-"Petroleum and Natural Gas"
+"CVNA": [
+"CARVANA CO.",
+"consumer_discretionary",
+"Retail-Auto Dealers & Gasoline Stations",
+"Retail"
 ],
-"FDX": [
-"FEDEX CORP",
+"CNI": [
+"CANADIAN NATIONAL RAILWAY CO",
 "industrials",
-"Air Courier Services",
+"Railroads, Line-Haul Operating",
 "Transportation"
-],
-"RSG": [
-"REPUBLIC SERVICES, INC.",
-"industrials",
-"Refuse Systems",
-"Almost Nothing",
-"c"
 ],
 "FCX": [
 "FREEPORT-MCMORAN INC",
@@ -1571,29 +1551,23 @@
 "Metal Mining",
 "Non-Metallic and Industrial Metal Mining"
 ],
+"E": [
+"ENI SPA",
+"energy",
+"Crude Petroleum & Natural Gas",
+"Petroleum and Natural Gas"
+],
 "NSC": [
 "NORFOLK SOUTHERN CORP",
 "industrials",
 "Railroads, Line-Haul Operating",
 "Transportation"
 ],
-"ORLY": [
-"O REILLY AUTOMOTIVE INC",
-"consumer_discretionary",
-"Retail-Auto & Home Supply Stores",
-"Retail"
-],
-"HON": [
-"HONEYWELL INTERNATIONAL INC",
+"FDX": [
+"FEDEX CORP",
 "industrials",
-"Aircraft Engines & Engine Parts",
-"Aircraft"
-],
-"BAESY": [
-"BAE SYSTEMS PLC /FI/",
-"",
-"",
-""
+"Air Courier Services",
+"Transportation"
 ],
 "DASH": [
 "DoorDash, Inc.",
@@ -1602,23 +1576,31 @@
 "Business Services",
 "c"
 ],
-"SLB": [
-"SLB LIMITED/NV",
-"energy",
-"Oil & Gas Field Services, NEC",
-"Petroleum and Natural Gas"
+"HON": [
+"HONEYWELL INTERNATIONAL INC",
+"industrials",
+"Aircraft Engines & Engine Parts",
+"Aircraft"
 ],
-"AMX": [
-"AMERICA MOVIL SAB DE CV/",
-"communication",
-"Telephone Communications (No Radiotelephone)",
-"Communication"
+"MELI": [
+"MERCADOLIBRE INC",
+"consumer_discretionary",
+"Services-Business Services, NEC",
+"Business Services",
+"c"
 ],
-"APO": [
-"Apollo Global Management, Inc.",
-"financials",
-"Investment Advice",
-"Trading"
+"RSG": [
+"REPUBLIC SERVICES, INC.",
+"industrials",
+"Refuse Systems",
+"Almost Nothing",
+"c"
+],
+"ARGX": [
+"ARGENX SE",
+"health_care",
+"Biological Products, (No Diagnostic Substances)",
+"Pharmaceutical Products"
 ],
 "KMI": [
 "KINDER MORGAN, INC.",
@@ -1632,47 +1614,23 @@
 "Insurance Agents, Brokers & Service",
 "Insurance"
 ],
-"AON": [
-"Aon plc",
-"financials",
-"Insurance Agents, Brokers & Service",
-"Insurance"
+"AMX": [
+"AMERICA MOVIL SAB DE CV/",
+"communication",
+"Telephone Communications (No Radiotelephone)",
+"Communication"
 ],
-"GM": [
-"General Motors Co",
+"ORLY": [
+"O REILLY AUTOMOTIVE INC",
 "consumer_discretionary",
-"Motor Vehicles & Passenger Car Bodies",
-"Automobiles and Trucks"
+"Retail-Auto & Home Supply Stores",
+"Retail"
 ],
-"BCS": [
-"BARCLAYS PLC",
+"APO": [
+"Apollo Global Management, Inc.",
 "financials",
-"Commercial Banks, NEC",
-"Banking"
-],
-"INTU": [
-"INTUIT INC.",
-"technology",
-"Services-Prepackaged Software",
-"Computer Software"
-],
-"TAK": [
-"TAKEDA PHARMACEUTICAL CO LTD",
-"health_care",
-"Pharmaceutical Preparations",
-"Pharmaceutical Products"
-],
-"CI": [
-"Cigna Group",
-"financials",
-"Hospital & Medical Service Plans",
-"Insurance"
-],
-"LYG": [
-"Lloyds Banking Group plc",
-"financials",
-"Commercial Banks, NEC",
-"Banking"
+"Investment Advice",
+"Trading"
 ],
 "APD": [
 "Air Products & Chemicals, Inc.",
@@ -1680,11 +1638,17 @@
 "Industrial Inorganic Chemicals",
 "Chemicals"
 ],
-"MPWR": [
-"MONOLITHIC POWER SYSTEMS, INC.",
-"technology",
-"Semiconductors & Related Devices",
-"Electronic Equipment"
+"TAK": [
+"TAKEDA PHARMACEUTICAL CO LTD",
+"health_care",
+"Pharmaceutical Preparations",
+"Pharmaceutical Products"
+],
+"SLB": [
+"SLB LIMITED/NV",
+"energy",
+"Oil & Gas Field Services, NEC",
+"Petroleum and Natural Gas"
 ],
 "URI": [
 "UNITED RENTALS, INC.",
@@ -1693,17 +1657,53 @@
 "Business Services",
 "i"
 ],
-"MFC": [
-"MANULIFE FINANCIAL CORP",
+"INTU": [
+"INTUIT INC.",
+"technology",
+"Services-Prepackaged Software",
+"Computer Software"
+],
+"NXPI": [
+"NXP Semiconductors N.V.",
+"technology",
+"Semiconductors & Related Devices",
+"Electronic Equipment"
+],
+"BCS": [
+"BARCLAYS PLC",
 "financials",
-"Life Insurance",
-"Insurance"
+"Commercial Banks, NEC",
+"Banking"
 ],
 "AEP": [
 "AMERICAN ELECTRIC POWER CO INC",
 "utilities",
 "Electric Services",
 "Utilities"
+],
+"AON": [
+"Aon plc",
+"financials",
+"Insurance Agents, Brokers & Service",
+"Insurance"
+],
+"CI": [
+"Cigna Group",
+"financials",
+"Hospital & Medical Service Plans",
+"Insurance"
+],
+"MPWR": [
+"MONOLITHIC POWER SYSTEMS, INC.",
+"technology",
+"Semiconductors & Related Devices",
+"Electronic Equipment"
+],
+"DDOG": [
+"Datadog, Inc.",
+"technology",
+"Services-Prepackaged Software",
+"Computer Software"
 ],
 "RACE": [
 "Ferrari N.V.",
@@ -1718,23 +1718,23 @@
 "Business Services",
 "i"
 ],
-"BE": [
-"Bloom Energy Corp",
-"industrials",
-"Electrical Industrial Apparatus",
-"Electrical Equipment"
+"MFC": [
+"MANULIFE FINANCIAL CORP",
+"financials",
+"Life Insurance",
+"Insurance"
 ],
-"ROST": [
-"ROSS STORES, INC.",
+"LYG": [
+"Lloyds Banking Group plc",
+"financials",
+"Commercial Banks, NEC",
+"Banking"
+],
+"GM": [
+"General Motors Co",
 "consumer_discretionary",
-"Retail-Family Clothing Stores",
-"Retail"
-],
-"NXPI": [
-"NXP Semiconductors N.V.",
-"technology",
-"Semiconductors & Related Devices",
-"Electronic Equipment"
+"Motor Vehicles & Passenger Car Bodies",
+"Automobiles and Trucks"
 ],
 "GWW": [
 "W.W. GRAINGER, INC.",
@@ -1743,35 +1743,11 @@
 "Wholesale",
 "i"
 ],
-"NTES": [
-"NetEase, Inc.",
-"technology",
-"Services-Prepackaged Software",
-"Computer Software"
-],
-"HOOD": [
-"Robinhood Markets, Inc.",
-"financials",
-"Security Brokers, Dealers & Flotation Companies",
-"Trading"
-],
-"ET": [
-"Energy Transfer LP",
-"utilities",
-"Natural Gas Transmission",
-"Utilities"
-],
-"DDOG": [
-"Datadog, Inc.",
-"technology",
-"Services-Prepackaged Software",
-"Computer Software"
-],
-"CSLLY": [
-"CSL LTD",
-"",
-"",
-""
+"BE": [
+"Bloom Energy Corp",
+"industrials",
+"Electrical Industrial Apparatus",
+"Electrical Equipment"
 ],
 "KMB": [
 "KIMBERLY CLARK CORP",
@@ -1779,11 +1755,11 @@
 "Converted Paper & Paperboard Prods (No Contaners/Boxes)",
 "Business Supplies"
 ],
-"LNG": [
-"Cheniere Energy, Inc.",
-"utilities",
-"Natural Gas Distribution",
-"Utilities"
+"IFNNY": [
+"INFINEON TECHNOLOGIES AG",
+"technology",
+"Semiconductors & Related Devices",
+"Electronic Equipment"
 ],
 "COR": [
 "Cencora, Inc.",
@@ -1792,11 +1768,11 @@
 "Wholesale",
 "c"
 ],
-"LSEGY": [
-"London Stock Exchange Group plc",
-"",
-"",
-""
+"ET": [
+"Energy Transfer LP",
+"utilities",
+"Natural Gas Transmission",
+"Utilities"
 ],
 "TDG": [
 "TransDigm Group INC",
@@ -1804,17 +1780,35 @@
 "Aircraft Parts & Auxiliary Equipment, NEC",
 "Aircraft"
 ],
+"LNG": [
+"Cheniere Energy, Inc.",
+"utilities",
+"Natural Gas Distribution",
+"Utilities"
+],
+"NTES": [
+"NetEase, Inc.",
+"technology",
+"Services-Prepackaged Software",
+"Computer Software"
+],
+"ROST": [
+"ROSS STORES, INC.",
+"consumer_discretionary",
+"Retail-Family Clothing Stores",
+"Retail"
+],
 "DLR": [
 "DIGITAL REALTY TRUST, INC.",
 "financials",
 "Real Estate Investment Trusts",
 "Trading"
 ],
-"ALL": [
-"ALLSTATE CORP",
+"HOOD": [
+"Robinhood Markets, Inc.",
 "financials",
-"Fire, Marine & Casualty Insurance",
-"Insurance"
+"Security Brokers, Dealers & Flotation Companies",
+"Trading"
 ],
 "TRGP": [
 "Targa Resources Corp.",
@@ -1822,11 +1816,11 @@
 "Natural Gas Transmission",
 "Utilities"
 ],
-"IFNNY": [
-"INFINEON TECHNOLOGIES AG",
-"technology",
-"Semiconductors & Related Devices",
-"Electronic Equipment"
+"ALL": [
+"ALLSTATE CORP",
+"financials",
+"Fire, Marine & Casualty Insurance",
+"Insurance"
 ],
 "BSX": [
 "BOSTON SCIENTIFIC CORP",
@@ -1834,73 +1828,17 @@
 "Surgical & Medical Instruments & Apparatus",
 "Medical Equipment"
 ],
+"LSEGY": [
+"London Stock Exchange Group plc",
+"",
+"",
+""
+],
 "CRH": [
 "CRH PUBLIC LTD CO",
 "industrials",
 "Cement, Hydraulic",
 "Construction Materials"
-],
-"MET": [
-"METLIFE INC",
-"financials",
-"Life Insurance",
-"Insurance"
-],
-"TEL": [
-"TE Connectivity plc",
-"technology",
-"Wholesale-Electronic Parts & Equipment, NEC",
-"Wholesale",
-"c"
-],
-"DB": [
-"DEUTSCHE BANK AKTIENGESELLSCHAFT",
-"financials",
-"State Commercial Banks",
-"Banking"
-],
-"NU": [
-"Nu Holdings Ltd.",
-"financials",
-"Finance Services",
-"Banking"
-],
-"ARGX": [
-"ARGENX SE",
-"health_care",
-"Biological Products, (No Diagnostic Substances)",
-"Pharmaceutical Products"
-],
-"CMI": [
-"CUMMINS INC",
-"industrials",
-"Engines & Turbines",
-"Machinery"
-],
-"AFL": [
-"AFLAC INC",
-"financials",
-"Accident & Health Insurance",
-"Insurance"
-],
-"NDAQ": [
-"NASDAQ, INC.",
-"financials",
-"Security & Commodity Brokers, Dealers, Exchanges & Services",
-"Trading"
-],
-"CAH": [
-"CARDINAL HEALTH INC",
-"health_care",
-"Wholesale-Drugs, Proprietaries & Druggists' Sundries",
-"Wholesale",
-"c"
-],
-"FAST": [
-"FASTENAL CO",
-"consumer_discretionary",
-"Retail-Building Materials, Hardware, Garden Supply",
-"Retail"
 ],
 "HPE": [
 "Hewlett Packard Enterprise Co",
@@ -1914,32 +1852,21 @@
 "Real Estate Investment Trusts",
 "Trading"
 ],
-"NWG": [
-"NatWest Group plc",
-"financials",
-"Commercial Banks, NEC",
-"Banking"
+"CMI": [
+"CUMMINS INC",
+"industrials",
+"Engines & Turbines",
+"Machinery"
 ],
-"NUE": [
-"NUCOR CORP",
-"materials",
-"Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens)",
-"Steel Works Etc"
+"TEL": [
+"TE Connectivity plc",
+"technology",
+"Wholesale-Electronic Parts & Equipment, NEC",
+"Wholesale",
+"c"
 ],
-"EW": [
-"Edwards Lifesciences Corp",
-"health_care",
-"Orthopedic, Prosthetic & Surgical Appliances & Supplies",
-"Medical Equipment"
-],
-"D": [
-"DOMINION ENERGY, INC",
-"utilities",
-"Electric Services",
-"Utilities"
-],
-"GWLIF": [
-"GREAT-WEST LIFECO INC.",
+"MET": [
+"METLIFE INC",
 "financials",
 "Life Insurance",
 "Insurance"
@@ -1951,6 +1878,49 @@
 "Precious Metals",
 "i"
 ],
+"NDAQ": [
+"NASDAQ, INC.",
+"financials",
+"Security & Commodity Brokers, Dealers, Exchanges & Services",
+"Trading"
+],
+"FAST": [
+"FASTENAL CO",
+"consumer_discretionary",
+"Retail-Building Materials, Hardware, Garden Supply",
+"Retail"
+],
+"CAH": [
+"CARDINAL HEALTH INC",
+"health_care",
+"Wholesale-Drugs, Proprietaries & Druggists' Sundries",
+"Wholesale",
+"c"
+],
+"DB": [
+"DEUTSCHE BANK AKTIENGESELLSCHAFT",
+"financials",
+"State Commercial Banks",
+"Banking"
+],
+"D": [
+"DOMINION ENERGY, INC",
+"utilities",
+"Electric Services",
+"Utilities"
+],
+"CSLLY": [
+"CSL LTD",
+"",
+"",
+""
+],
+"AFL": [
+"AFLAC INC",
+"financials",
+"Accident & Health Insurance",
+"Insurance"
+],
 "B": [
 "BARRICK MINING CORP",
 "materials",
@@ -1958,11 +1928,29 @@
 "Precious Metals",
 "i"
 ],
+"EW": [
+"Edwards Lifesciences Corp",
+"health_care",
+"Orthopedic, Prosthetic & Surgical Appliances & Supplies",
+"Medical Equipment"
+],
+"NWG": [
+"NatWest Group plc",
+"financials",
+"Commercial Banks, NEC",
+"Banking"
+],
 "PCAR": [
 "PACCAR INC",
 "consumer_discretionary",
 "Motor Vehicles & Passenger Car Bodies",
 "Automobiles and Trucks"
+],
+"NUE": [
+"NUCOR CORP",
+"materials",
+"Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens)",
+"Steel Works Etc"
 ],
 "IMO": [
 "IMPERIAL OIL LTD",
@@ -1970,11 +1958,23 @@
 "Petroleum Refining",
 "Petroleum and Natural Gas"
 ],
+"NU": [
+"Nu Holdings Ltd.",
+"financials",
+"Finance Services",
+"Banking"
+],
 "BDX": [
 "BECTON DICKINSON & CO",
 "health_care",
 "Surgical & Medical Instruments & Apparatus",
 "Medical Equipment"
+],
+"GWLIF": [
+"GREAT-WEST LIFECO INC.",
+"financials",
+"Life Insurance",
+"Insurance"
 ],
 "MPLX": [
 "MPLX LP",
@@ -1982,11 +1982,42 @@
 "Pipe Lines (No Natural Gas)",
 "Transportation"
 ],
+"DEO": [
+"DIAGEO PLC",
+"consumer_staples",
+"Beverages",
+"Beer & Liquor"
+],
 "OKE": [
 "ONEOK INC /NEW/",
 "utilities",
 "Natural Gas Transmisison & Distribution",
 "Utilities"
+],
+"O": [
+"REALTY INCOME CORP",
+"financials",
+"Real Estate Investment Trusts",
+"Trading"
+],
+"LITE": [
+"Lumentum Holdings Inc.",
+"technology",
+"Communications Equipment, NEC",
+"Electronic Equipment"
+],
+"AME": [
+"AMETEK INC/",
+"industrials",
+"Industrial Instruments For Measurement, Display, and Control",
+"Measuring and Control Equipment",
+"i"
+],
+"IDXX": [
+"IDEXX LABORATORIES INC /DE",
+"health_care",
+"In Vitro & In Vivo Diagnostic Substances",
+"Pharmaceutical Products"
 ],
 "GRMN": [
 "GARMIN LTD",
@@ -2000,11 +2031,11 @@
 "National Commercial Banks",
 "Banking"
 ],
-"IDXX": [
-"IDEXX LABORATORIES INC /DE",
-"health_care",
-"In Vitro & In Vivo Diagnostic Substances",
-"Pharmaceutical Products"
+"DAL": [
+"DELTA AIR LINES, INC.",
+"industrials",
+"Air Transportation, Scheduled",
+"Transportation"
 ],
 "OXY": [
 "OCCIDENTAL PETROLEUM CORP /DE/",
@@ -2012,36 +2043,11 @@
 "Crude Petroleum & Natural Gas",
 "Petroleum and Natural Gas"
 ],
-"O": [
-"REALTY INCOME CORP",
-"financials",
-"Real Estate Investment Trusts",
-"Trading"
-],
-"AME": [
-"AMETEK INC/",
-"industrials",
-"Industrial Instruments For Measurement, Display, and Control",
-"Measuring and Control Equipment",
-"i"
-],
-"DEO": [
-"DIAGEO PLC",
-"consumer_staples",
-"Beverages",
-"Beer & Liquor"
-],
 "HONA": [
 "Honeywell Aerospace Inc.",
 "industrials",
 "Aircraft Engines & Engine Parts",
 "Aircraft"
-],
-"DAL": [
-"DELTA AIR LINES, INC.",
-"industrials",
-"Air Transportation, Scheduled",
-"Transportation"
 ],
 "EONGY": [
 "E.ON SE",
@@ -2049,11 +2055,11 @@
 "Electric, Gas & Sanitary Services",
 "Utilities"
 ],
-"LITE": [
-"Lumentum Holdings Inc.",
-"technology",
-"Communications Equipment, NEC",
-"Electronic Equipment"
+"SRE": [
+"SEMPRA",
+"utilities",
+"Gas & Other Services Combined",
+"Utilities"
 ],
 "COHR": [
 "COHERENT CORP.",
@@ -2062,53 +2068,17 @@
 "Measuring and Control Equipment",
 "c"
 ],
+"GALDY": [
+"Galderma Group AG/ADR",
+"",
+"",
+""
+],
 "NKE": [
 "NIKE, Inc.",
 "consumer_discretionary",
 "Rubber & Plastics Footwear",
 "Apparel"
-],
-"FANG": [
-"Diamondback Energy, Inc.",
-"energy",
-"Crude Petroleum & Natural Gas",
-"Petroleum and Natural Gas"
-],
-"SMMNY": [
-"Siemens Healthineers AG/ADR",
-"",
-"",
-""
-],
-"MDLN": [
-"Medline Inc.",
-"health_care",
-"Surgical & Medical Instruments & Apparatus",
-"Medical Equipment"
-],
-"INFY": [
-"Infosys Ltd",
-"technology",
-"Services-Computer Programming Services",
-"Computer Software"
-],
-"SRE": [
-"SEMPRA",
-"utilities",
-"Gas & Other Services Combined",
-"Utilities"
-],
-"AZO": [
-"AUTOZONE INC",
-"consumer_discretionary",
-"Retail-Auto & Home Supply Stores",
-"Retail"
-],
-"ETR": [
-"ENTERGY CORP /DE/",
-"utilities",
-"Electric Services",
-"Utilities"
 ],
 "XEL": [
 "XCEL ENERGY INC",
@@ -2116,17 +2086,36 @@
 "Electric & Other Services Combined",
 "Utilities"
 ],
-"GALDY": [
-"Galderma Group AG/ADR",
+"CCEP": [
+"COCA-COLA EUROPACIFIC PARTNERS plc",
+"consumer_staples",
+"Bottled & Canned Soft Drinks & Carbonated Waters",
+"Candy & Soda"
+],
+"SMMNY": [
+"Siemens Healthineers AG/ADR",
 "",
 "",
 ""
 ],
-"CVE": [
-"CENOVUS ENERGY INC.",
-"energy",
-"Crude Petroleum & Natural Gas",
-"Petroleum and Natural Gas"
+"ETR": [
+"ENTERGY CORP /DE/",
+"utilities",
+"Electric Services",
+"Utilities"
+],
+"HUM": [
+"HUMANA INC",
+"financials",
+"Hospital & Medical Service Plans",
+"Insurance"
+],
+"KEYS": [
+"Keysight Technologies, Inc.",
+"technology",
+"Industrial Instruments For Measurement, Display, and Control",
+"Measuring and Control Equipment",
+"c"
 ],
 "BIP": [
 "Brookfield Infrastructure Partners Inc.",
@@ -2134,12 +2123,105 @@
 "Natural Gas Transmisison & Distribution",
 "Utilities"
 ],
+"INFY": [
+"Infosys Ltd",
+"technology",
+"Services-Computer Programming Services",
+"Computer Software"
+],
+"CVE": [
+"CENOVUS ENERGY INC.",
+"energy",
+"Crude Petroleum & Natural Gas",
+"Petroleum and Natural Gas"
+],
 "A": [
 "AGILENT TECHNOLOGIES, INC.",
 "health_care",
 "Laboratory Analytical Instruments",
 "Measuring and Control Equipment",
 "c"
+],
+"HEI": [
+"HEICO CORP",
+"industrials",
+"Aircraft Engines & Engine Parts",
+"Aircraft"
+],
+"FANG": [
+"Diamondback Energy, Inc.",
+"energy",
+"Crude Petroleum & Natural Gas",
+"Petroleum and Natural Gas"
+],
+"FNV": [
+"FRANCO NEVADA Corp",
+"materials",
+"Gold and Silver Ores",
+"Precious Metals",
+"i"
+],
+"WAB": [
+"WESTINGHOUSE AIR BRAKE TECHNOLOGIES CORP",
+"industrials",
+"Railroad Equipment",
+"Shipbuilding, Railroad Equipment",
+"i"
+],
+"AZO": [
+"AUTOZONE INC",
+"consumer_discretionary",
+"Retail-Auto & Home Supply Stores",
+"Retail"
+],
+"FERG": [
+"Ferguson Enterprises Inc. /DE/",
+"industrials",
+"Wholesale-Hardware & Plumbing & Heating Equipment & Supplies",
+"Wholesale",
+"i"
+],
+"VMRK": [
+"VIVMARK RESIDENTIAL",
+"financials",
+"Real Estate Investment Trusts",
+"Trading"
+],
+"LXSPY": [
+"Luxshare Precision Industry Co., Ltd./ADR",
+"",
+"",
+""
+],
+"LHX": [
+"L3HARRIS TECHNOLOGIES, INC. /DE/",
+"technology",
+"Search, Detection, Navigation, Guidance, Aeronautical Sys",
+"Electronic Equipment"
+],
+"KDP": [
+"Keurig Dr Pepper Inc.",
+"consumer_staples",
+"Beverages",
+"Beer & Liquor"
+],
+"MDLN": [
+"Medline Inc.",
+"health_care",
+"Surgical & Medical Instruments & Apparatus",
+"Medical Equipment"
+],
+"ONC": [
+"BeOne Medicines Ltd.",
+"health_care",
+"Pharmaceutical Preparations",
+"Pharmaceutical Products"
+],
+"ZS": [
+"Zscaler, Inc.",
+"technology",
+"Services-Computer Programming Services",
+"Computer Software"
 ],
 "DVN": [
 "DEVON ENERGY CORP/DE",
@@ -2153,57 +2235,17 @@
 "Services-Prepackaged Software",
 "Computer Software"
 ],
-"KEYS": [
-"Keysight Technologies, Inc.",
-"technology",
-"Industrial Instruments For Measurement, Display, and Control",
-"Measuring and Control Equipment",
-"c"
-],
-"CCEP": [
-"COCA-COLA EUROPACIFIC PARTNERS plc",
-"consumer_staples",
-"Bottled & Canned Soft Drinks & Carbonated Waters",
-"Candy & Soda"
-],
-"FERG": [
-"Ferguson Enterprises Inc. /DE/",
+"BKR": [
+"Baker Hughes Co",
 "industrials",
-"Wholesale-Hardware & Plumbing & Heating Equipment & Supplies",
-"Wholesale",
-"i"
+"Oil & Gas Field Machinery & Equipment",
+"Machinery"
 ],
-"LXSPY": [
-"Luxshare Precision Industry Co., Ltd./ADR",
-"",
-"",
-""
-],
-"WAB": [
-"WESTINGHOUSE AIR BRAKE TECHNOLOGIES CORP",
-"industrials",
-"Railroad Equipment",
-"Shipbuilding, Railroad Equipment",
-"i"
-],
-"FNV": [
-"FRANCO NEVADA Corp",
-"materials",
-"Gold and Silver Ores",
-"Precious Metals",
-"i"
-],
-"VMRK": [
-"VIVMARK RESIDENTIAL",
-"financials",
-"Real Estate Investment Trusts",
-"Trading"
-],
-"LHX": [
-"L3HARRIS TECHNOLOGIES, INC. /DE/",
-"technology",
-"Search, Detection, Navigation, Guidance, Aeronautical Sys",
-"Electronic Equipment"
+"CMG": [
+"CHIPOTLE MEXICAN GRILL INC",
+"consumer_discretionary",
+"Retail-Eating  Places",
+"Restaurants, Hotels, Motels"
 ],
 "PYPL": [
 "PayPal Holdings, Inc.",
@@ -2212,54 +2254,6 @@
 "Business Services",
 "c"
 ],
-"HUM": [
-"HUMANA INC",
-"financials",
-"Hospital & Medical Service Plans",
-"Insurance"
-],
-"BKR": [
-"Baker Hughes Co",
-"industrials",
-"Oil & Gas Field Machinery & Equipment",
-"Machinery"
-],
-"KDP": [
-"Keurig Dr Pepper Inc.",
-"consumer_staples",
-"Beverages",
-"Beer & Liquor"
-],
-"ONC": [
-"BeOne Medicines Ltd.",
-"health_care",
-"Pharmaceutical Preparations",
-"Pharmaceutical Products"
-],
-"F": [
-"FORD MOTOR CO",
-"consumer_discretionary",
-"Motor Vehicles & Passenger Car Bodies",
-"Automobiles and Trucks"
-],
-"HEI": [
-"HEICO CORP",
-"industrials",
-"Aircraft Engines & Engine Parts",
-"Aircraft"
-],
-"CMG": [
-"CHIPOTLE MEXICAN GRILL INC",
-"consumer_discretionary",
-"Retail-Eating  Places",
-"Restaurants, Hotels, Motels"
-],
-"XYZ": [
-"Block, Inc.",
-"technology",
-"Services-Prepackaged Software",
-"Computer Software"
-],
 "ROP": [
 "ROPER TECHNOLOGIES INC",
 "technology",
@@ -2267,93 +2261,17 @@
 "Measuring and Control Equipment",
 "c"
 ],
-"EBAY": [
-"EBAY INC",
-"consumer_discretionary",
-"Services-Business Services, NEC",
-"Business Services",
-"c"
-],
-"RBGLY": [
-"RECKITT BENCKISER GROUP PLC",
-"",
-"",
-""
-],
 "EXC": [
 "EXELON CORP",
 "utilities",
 "Electric & Other Services Combined",
 "Utilities"
 ],
-"TEVA": [
-"TEVA PHARMACEUTICAL INDUSTRIES LTD",
-"health_care",
-"Pharmaceutical Preparations",
-"Pharmaceutical Products"
-],
-"NTRA": [
-"Natera, Inc.",
-"health_care",
-"Services-Medical Laboratories",
-"Healthcare"
-],
-"MT": [
-"ArcelorMittal",
-"materials",
-"Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens)",
-"Steel Works Etc"
-],
-"NOK": [
-"NOKIA CORP",
-"technology",
-"Radio & Tv Broadcasting & Communications Equipment",
-"Electronic Equipment"
-],
-"MSCI": [
-"MSCI Inc.",
-"financials",
-"Services-Business Services, NEC",
-"Business Services",
-"c"
-],
-"FITB": [
-"FIFTH THIRD BANCORP",
-"financials",
-"State Commercial Banks",
-"Banking"
-],
-"TRI": [
-"THOMSON REUTERS CORP /CAN/",
-"communication",
-"Miscellaneous Publishing",
-"Printing and Publishing",
-"i"
-],
-"ARES": [
-"Ares Management Corp",
-"financials",
-"Investment Advice",
-"Trading"
-],
-"VTR": [
-"Ventas, Inc.",
-"financials",
-"Real Estate Investment Trusts",
-"Trading"
-],
-"WCN": [
-"Waste Connections, Inc.",
-"industrials",
-"Refuse Systems",
-"Almost Nothing",
-"c"
-],
-"TTWO": [
-"TAKE TWO INTERACTIVE SOFTWARE INC",
-"technology",
-"Services-Prepackaged Software",
-"Computer Software"
+"RBGLY": [
+"RECKITT BENCKISER GROUP PLC",
+"",
+"",
+""
 ],
 "VYLR": [
 "Vylor Inc.",
@@ -2362,11 +2280,110 @@
 "Agriculture",
 "i"
 ],
-"STT": [
-"STATE STREET CORP",
+"MSCI": [
+"MSCI Inc.",
+"financials",
+"Services-Business Services, NEC",
+"Business Services",
+"c"
+],
+"VTR": [
+"Ventas, Inc.",
+"financials",
+"Real Estate Investment Trusts",
+"Trading"
+],
+"XYZ": [
+"Block, Inc.",
+"technology",
+"Services-Prepackaged Software",
+"Computer Software"
+],
+"EBAY": [
+"EBAY INC",
+"consumer_discretionary",
+"Services-Business Services, NEC",
+"Business Services",
+"c"
+],
+"NOK": [
+"NOKIA CORP",
+"technology",
+"Radio & Tv Broadcasting & Communications Equipment",
+"Electronic Equipment"
+],
+"TRI": [
+"THOMSON REUTERS CORP /CAN/",
+"communication",
+"Miscellaneous Publishing",
+"Printing and Publishing",
+"i"
+],
+"TEVA": [
+"TEVA PHARMACEUTICAL INDUSTRIES LTD",
+"health_care",
+"Pharmaceutical Preparations",
+"Pharmaceutical Products"
+],
+"MT": [
+"ArcelorMittal",
+"materials",
+"Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens)",
+"Steel Works Etc"
+],
+"CARR": [
+"CARRIER GLOBAL Corp",
+"industrials",
+"Air-Cond & Warm Air Heatg Equip & Comm & Indl Refrig Equip",
+"Machinery"
+],
+"ARES": [
+"Ares Management Corp",
+"financials",
+"Investment Advice",
+"Trading"
+],
+"VST": [
+"Vistra Corp.",
+"utilities",
+"Electric Services",
+"Utilities"
+],
+"NTRA": [
+"Natera, Inc.",
+"health_care",
+"Services-Medical Laboratories",
+"Healthcare"
+],
+"UI": [
+"Ubiquiti Inc.",
+"technology",
+"Radio & Tv Broadcasting & Communications Equipment",
+"Electronic Equipment"
+],
+"VIK": [
+"Viking Holdings Ltd",
+"industrials",
+"Water Transportation",
+"Transportation"
+],
+"FITB": [
+"FIFTH THIRD BANCORP",
 "financials",
 "State Commercial Banks",
 "Banking"
+],
+"FER": [
+"Ferrovial N.V.",
+"industrials",
+"Heavy Construction Other Than Bldg Const - Contractors",
+"Construction"
+],
+"F": [
+"FORD MOTOR CO",
+"consumer_discretionary",
+"Motor Vehicles & Passenger Car Bodies",
+"Automobiles and Trucks"
 ],
 "ROK": [
 "ROCKWELL AUTOMATION, INC",
@@ -2375,11 +2392,11 @@
 "Measuring and Control Equipment",
 "i"
 ],
-"VST": [
-"Vistra Corp.",
-"utilities",
-"Electric Services",
-"Utilities"
+"STT": [
+"STATE STREET CORP",
+"financials",
+"State Commercial Banks",
+"Banking"
 ],
 "LYV": [
 "Live Nation Entertainment, Inc.",
@@ -2387,23 +2404,11 @@
 "Services-Amusement & Recreation Services",
 "Entertainment"
 ],
-"VIK": [
-"Viking Holdings Ltd",
-"industrials",
-"Water Transportation",
-"Transportation"
-],
-"HMC": [
-"HONDA MOTOR CO LTD",
-"consumer_discretionary",
-"Motor Vehicles & Passenger Car Bodies",
-"Automobiles and Trucks"
-],
-"FER": [
-"Ferrovial N.V.",
-"industrials",
-"Heavy Construction Other Than Bldg Const - Contractors",
-"Construction"
+"ED": [
+"CONSOLIDATED EDISON INC",
+"utilities",
+"Electric & Other Services Combined",
+"Utilities"
 ],
 "YUM": [
 "YUM BRANDS INC",
@@ -2411,17 +2416,48 @@
 "Retail-Eating  Places",
 "Restaurants, Hotels, Motels"
 ],
-"AMP": [
-"AMERIPRISE FINANCIAL INC",
-"financials",
-"Investment Advice",
-"Trading"
+"WCN": [
+"Waste Connections, Inc.",
+"industrials",
+"Refuse Systems",
+"Almost Nothing",
+"c"
 ],
-"ED": [
-"CONSOLIDATED EDISON INC",
-"utilities",
-"Electric & Other Services Combined",
-"Utilities"
+"BIIB": [
+"BIOGEN INC.",
+"health_care",
+"Biological Products, (No Diagnostic Substances)",
+"Pharmaceutical Products"
+],
+"FIX": [
+"COMFORT SYSTEMS USA INC",
+"industrials",
+"Electrical Work",
+"Construction"
+],
+"HMC": [
+"HONDA MOTOR CO LTD",
+"consumer_discretionary",
+"Motor Vehicles & Passenger Car Bodies",
+"Automobiles and Trucks"
+],
+"FMX": [
+"MEXICAN ECONOMIC DEVELOPMENT INC",
+"consumer_staples",
+"Bottled & Canned Soft Drinks & Carbonated Waters",
+"Candy & Soda"
+],
+"VEEV": [
+"VEEVA SYSTEMS INC",
+"technology",
+"Services-Prepackaged Software",
+"Computer Software"
+],
+"TTWO": [
+"TAKE TWO INTERACTIVE SOFTWARE INC",
+"technology",
+"Services-Prepackaged Software",
+"Computer Software"
 ],
 "VALE": [
 "Vale S.A.",
@@ -2429,23 +2465,18 @@
 "Metal Mining",
 "Non-Metallic and Industrial Metal Mining"
 ],
-"CARR": [
-"CARRIER GLOBAL Corp",
-"industrials",
-"Air-Cond & Warm Air Heatg Equip & Comm & Indl Refrig Equip",
-"Machinery"
+"AMP": [
+"AMERIPRISE FINANCIAL INC",
+"financials",
+"Investment Advice",
+"Trading"
 ],
-"UI": [
-"Ubiquiti Inc.",
-"technology",
-"Radio & Tv Broadcasting & Communications Equipment",
-"Electronic Equipment"
-],
-"FMX": [
-"MEXICAN ECONOMIC DEVELOPMENT INC",
-"consumer_staples",
-"Bottled & Canned Soft Drinks & Carbonated Waters",
-"Candy & Soda"
+"IQV": [
+"IQVIA HOLDINGS INC.",
+"health_care",
+"Services-Commercial Physical & Biological Research",
+"Business Services",
+"c"
 ],
 "SE": [
 "Sea Ltd",
@@ -2454,35 +2485,23 @@
 "Business Services",
 "c"
 ],
-"VEEV": [
-"VEEVA SYSTEMS INC",
-"technology",
-"Services-Prepackaged Software",
-"Computer Software"
-],
 "ABEV": [
 "AMBEV S.A.",
 "consumer_staples",
 "Beverages",
 "Beer & Liquor"
 ],
-"FIX": [
-"COMFORT SYSTEMS USA INC",
-"industrials",
-"Electrical Work",
-"Construction"
+"EL": [
+"ESTEE LAUDER COMPANIES INC",
+"consumer_staples",
+"Perfumes, Cosmetics & Other Toilet Preparations",
+"Consumer Goods"
 ],
-"ZS": [
-"Zscaler, Inc.",
-"technology",
-"Services-Computer Programming Services",
-"Computer Software"
-],
-"CIEN": [
-"CIENA CORP",
-"technology",
-"Telephone & Telegraph Apparatus",
-"Electronic Equipment"
+"PSTEY": [
+"Poste Italiane S.p.A./ADR",
+"",
+"",
+""
 ],
 "RKT": [
 "Rocket Companies, Inc.",
@@ -2490,8 +2509,20 @@
 "Mortgage Bankers & Loan Correspondents",
 "Banking"
 ],
-"EL": [
-"ESTEE LAUDER COMPANIES INC",
+"CIEN": [
+"CIENA CORP",
+"technology",
+"Telephone & Telegraph Apparatus",
+"Electronic Equipment"
+],
+"RPRX": [
+"Royalty Pharma plc",
+"health_care",
+"Pharmaceutical Preparations",
+"Pharmaceutical Products"
+],
+"HLN": [
+"Haleon plc",
 "consumer_staples",
 "Perfumes, Cosmetics & Other Toilet Preparations",
 "Consumer Goods"
@@ -2502,18 +2533,18 @@
 "Telephone Communications (No Radiotelephone)",
 "Communication"
 ],
+"AU": [
+"AngloGold Ashanti PLC",
+"materials",
+"Gold and Silver Ores",
+"Precious Metals",
+"i"
+],
 "AIG": [
 "AMERICAN INTERNATIONAL GROUP, INC.",
 "financials",
 "Fire, Marine & Casualty Insurance",
 "Insurance"
-],
-"IQV": [
-"IQVIA HOLDINGS INC.",
-"health_care",
-"Services-Commercial Physical & Biological Research",
-"Business Services",
-"c"
 ],
 "RBLX": [
 "Roblox Corp",
@@ -2521,36 +2552,11 @@
 "Services-Prepackaged Software",
 "Computer Software"
 ],
-"PRU": [
-"PRUDENTIAL FINANCIAL INC",
-"financials",
-"Life Insurance",
-"Insurance"
-],
-"DLMAY": [
-"Dollarama Inc./ADR",
-"",
-"",
-""
-],
-"WDAY": [
-"Workday, Inc.",
+"OKTA": [
+"Okta, Inc.",
 "technology",
-"Services-Computer Processing & Data Preparation",
-"Business Services",
-"c"
-],
-"JHPCY": [
-"Jiangsu Hengrui Pharmaceuticals Co., Ltd./ADR",
-"",
-"",
-""
-],
-"HLN": [
-"Haleon plc",
-"consumer_staples",
-"Perfumes, Cosmetics & Other Toilet Preparations",
-"Consumer Goods"
+"Services-Prepackaged Software",
+"Computer Software"
 ],
 "PAYX": [
 "PAYCHEX INC",
@@ -2559,61 +2565,17 @@
 "Business Services",
 "i"
 ],
-"ALAB": [
-"Astera Labs, Inc.",
-"technology",
-"Semiconductors & Related Devices",
-"Electronic Equipment"
-],
-"RPRX": [
-"Royalty Pharma plc",
-"health_care",
-"Pharmaceutical Preparations",
-"Pharmaceutical Products"
-],
-"FRFHF": [
-"FAIRFAX FINANCIAL HOLDINGS LTD/ CAN",
+"PRU": [
+"PRUDENTIAL FINANCIAL INC",
 "financials",
-"Fire, Marine & Casualty Insurance",
+"Life Insurance",
 "Insurance"
 ],
-"AU": [
-"AngloGold Ashanti PLC",
-"materials",
-"Gold and Silver Ores",
-"Precious Metals",
-"i"
-],
-"CCL": [
-"Carnival Corp Ltd.",
-"industrials",
-"Water Transportation",
-"Transportation"
-],
-"DHI": [
-"HORTON D R INC /DE/",
-"industrials",
-"Operative Builders",
-"Construction"
-],
-"SYY": [
-"SYSCO CORP",
-"consumer_staples",
-"Wholesale-Groceries & Related Products",
-"Wholesale",
-"c"
-],
-"CBRE": [
-"CBRE GROUP, INC.",
-"real_estate",
-"Real Estate",
-"Real Estate"
-],
-"KB": [
-"KB Financial Group Inc.",
-"financials",
-"Commercial Banks, NEC",
-"Banking"
+"JHPCY": [
+"Jiangsu Hengrui Pharmaceuticals Co., Ltd./ADR",
+"",
+"",
+""
 ],
 "RKLB": [
 "Rocket Lab Corp",
@@ -2622,11 +2584,37 @@
 "Defense",
 "i"
 ],
-"SLF": [
-"SUN LIFE FINANCIAL INC",
+"WDAY": [
+"Workday, Inc.",
+"technology",
+"Services-Computer Processing & Data Preparation",
+"Business Services",
+"c"
+],
+"SYY": [
+"SYSCO CORP",
+"consumer_staples",
+"Wholesale-Groceries & Related Products",
+"Wholesale",
+"c"
+],
+"RVMD": [
+"Revolution Medicines, Inc.",
+"health_care",
+"Biological Products, (No Diagnostic Substances)",
+"Pharmaceutical Products"
+],
+"FRFHF": [
+"FAIRFAX FINANCIAL HOLDINGS LTD/ CAN",
 "financials",
-"Life Insurance",
+"Fire, Marine & Casualty Insurance",
 "Insurance"
+],
+"DLMAY": [
+"Dollarama Inc./ADR",
+"",
+"",
+""
 ],
 "KR": [
 "KROGER CO",
@@ -2634,11 +2622,29 @@
 "Retail-Grocery Stores",
 "Retail"
 ],
+"P": [
+"Everpure, Inc.",
+"technology",
+"Computer Storage Devices",
+"Computers"
+],
 "STM": [
 "STMicroelectronics N.V.",
 "technology",
 "Semiconductors & Related Devices",
 "Electronic Equipment"
+],
+"MLM": [
+"MARTIN MARIETTA MATERIALS INC",
+"materials",
+"Mining & Quarrying of  Nonmetallic Minerals (No Fuels)",
+"Non-Metallic and Industrial Metal Mining"
+],
+"CCL": [
+"Carnival Corp Ltd.",
+"industrials",
+"Water Transportation",
+"Transportation"
 ],
 "TER": [
 "TERADYNE, INC",
@@ -2647,53 +2653,35 @@
 "Measuring and Control Equipment",
 "c"
 ],
-"FOXA": [
-"Fox Corp",
-"communication",
-"Television Broadcasting Stations",
-"Communication"
-],
 "WEC": [
 "WEC ENERGY GROUP, INC.",
 "utilities",
 "Electric & Other Services Combined",
 "Utilities"
 ],
-"RVMD": [
-"Revolution Medicines, Inc.",
-"health_care",
-"Biological Products, (No Diagnostic Substances)",
-"Pharmaceutical Products"
+"DHI": [
+"HORTON D R INC /DE/",
+"industrials",
+"Operative Builders",
+"Construction"
 ],
-"MLM": [
-"MARTIN MARIETTA MATERIALS INC",
-"materials",
-"Mining & Quarrying of  Nonmetallic Minerals (No Fuels)",
-"Non-Metallic and Industrial Metal Mining"
-],
-"TKO": [
-"TKO Group Holdings, Inc.",
-"communication",
-"Services-Amusement & Recreation Services",
-"Entertainment"
-],
-"CHT": [
-"CHUNGHWA TELECOM CO LTD",
-"communication",
-"Radiotelephone Communications",
-"Communication"
-],
-"IX": [
-"ORIX CORP",
+"KB": [
+"KB Financial Group Inc.",
 "financials",
-"Miscellaneous Business Credit Institution",
+"Commercial Banks, NEC",
 "Banking"
 ],
-"GEHC": [
-"GE HealthCare Technologies Inc.",
-"health_care",
-"X-Ray Apparatus & Tubes & Related Irradiation Apparatus",
-"Medical Equipment"
+"SLF": [
+"SUN LIFE FINANCIAL INC",
+"financials",
+"Life Insurance",
+"Insurance"
+],
+"CBRE": [
+"CBRE GROUP, INC.",
+"real_estate",
+"Real Estate",
+"Real Estate"
 ],
 "CBOE": [
 "Cboe Global Markets, Inc.",
@@ -2701,23 +2689,11 @@
 "Security & Commodity Brokers, Dealers, Exchanges & Services",
 "Trading"
 ],
-"BIIB": [
-"BIOGEN INC.",
-"health_care",
-"Biological Products, (No Diagnostic Substances)",
-"Pharmaceutical Products"
-],
-"ODFL": [
-"OLD DOMINION FREIGHT LINE, INC.",
-"industrials",
-"Trucking (No Local)",
-"Transportation"
-],
-"INSM": [
-"INSMED Inc",
-"health_care",
-"Pharmaceutical Preparations",
-"Pharmaceutical Products"
+"TKO": [
+"TKO Group Holdings, Inc.",
+"communication",
+"Services-Amusement & Recreation Services",
+"Entertainment"
 ],
 "PEG": [
 "PUBLIC SERVICE ENTERPRISE GROUP INC",
@@ -2725,41 +2701,17 @@
 "Electric & Other Services Combined",
 "Utilities"
 ],
-"VMC": [
-"Vulcan Materials CO",
-"materials",
-"Mining & Quarrying of  Nonmetallic Minerals (No Fuels)",
-"Non-Metallic and Industrial Metal Mining"
+"ODFL": [
+"OLD DOMINION FREIGHT LINE, INC.",
+"industrials",
+"Trucking (No Local)",
+"Transportation"
 ],
-"BSBR": [
-"Banco Santander (Brasil) S.A.",
-"financials",
-"Commercial Banks, NEC",
-"Banking"
-],
-"P": [
-"Everpure, Inc.",
-"technology",
-"Computer Storage Devices",
-"Computers"
-],
-"UMC": [
-"UNITED MICROELECTRONICS CORP",
-"technology",
-"Semiconductors & Related Devices",
-"Electronic Equipment"
-],
-"TEAM": [
-"Atlassian Corp",
-"technology",
-"Services-Prepackaged Software",
-"Computer Software"
-],
-"MSTR": [
-"Strategy Inc",
-"financials",
-"Finance Services",
-"Banking"
+"FOXA": [
+"Fox Corp",
+"communication",
+"Television Broadcasting Stations",
+"Communication"
 ],
 "TYHOY": [
 "Toyota Tsusho Corporation/ADR",
@@ -2767,11 +2719,65 @@
 "",
 ""
 ],
-"HIG": [
-"HARTFORD INSURANCE GROUP, INC.",
+"CHT": [
+"CHUNGHWA TELECOM CO LTD",
+"communication",
+"Radiotelephone Communications",
+"Communication"
+],
+"INSM": [
+"INSMED Inc",
+"health_care",
+"Pharmaceutical Preparations",
+"Pharmaceutical Products"
+],
+"IX": [
+"ORIX CORP",
 "financials",
-"Fire, Marine & Casualty Insurance",
-"Insurance"
+"Miscellaneous Business Credit Institution",
+"Banking"
+],
+"VMC": [
+"Vulcan Materials CO",
+"materials",
+"Mining & Quarrying of  Nonmetallic Minerals (No Fuels)",
+"Non-Metallic and Industrial Metal Mining"
+],
+"GEHC": [
+"GE HealthCare Technologies Inc.",
+"health_care",
+"X-Ray Apparatus & Tubes & Related Irradiation Apparatus",
+"Medical Equipment"
+],
+"GMAB": [
+"GENMAB A/S",
+"health_care",
+"Pharmaceutical Preparations",
+"Pharmaceutical Products"
+],
+"ALAB": [
+"Astera Labs, Inc.",
+"technology",
+"Semiconductors & Related Devices",
+"Electronic Equipment"
+],
+"QSR": [
+"Restaurant Brands International Inc.",
+"consumer_discretionary",
+"Retail-Eating  Places",
+"Restaurants, Hotels, Motels"
+],
+"BSBR": [
+"Banco Santander (Brasil) S.A.",
+"financials",
+"Commercial Banks, NEC",
+"Banking"
+],
+"SN": [
+"SharkNinja, Inc.",
+"consumer_staples",
+"Household Appliances",
+"Consumer Goods"
 ],
 "ALC": [
 "ALCON INC",
@@ -2779,8 +2785,26 @@
 "Ophthalmic Goods",
 "Medical Equipment"
 ],
-"OKTA": [
-"Okta, Inc.",
+"MCHP": [
+"MICROCHIP TECHNOLOGY INC",
+"technology",
+"Semiconductors & Related Devices",
+"Electronic Equipment"
+],
+"UMC": [
+"UNITED MICROELECTRONICS CORP",
+"technology",
+"Semiconductors & Related Devices",
+"Electronic Equipment"
+],
+"HIG": [
+"HARTFORD INSURANCE GROUP, INC.",
+"financials",
+"Fire, Marine & Casualty Insurance",
+"Insurance"
+],
+"TEAM": [
+"Atlassian Corp",
 "technology",
 "Services-Prepackaged Software",
 "Computer Software"
@@ -2791,59 +2815,23 @@
 "Real Estate Investment Trusts",
 "Trading"
 ],
-"GMAB": [
-"GENMAB A/S",
-"health_care",
-"Pharmaceutical Preparations",
-"Pharmaceutical Products"
-],
-"JD": [
-"JD.com, Inc.",
-"consumer_discretionary",
-"Retail-Retail Stores, NEC",
-"Retail"
-],
-"MCHP": [
-"MICROCHIP TECHNOLOGY INC",
-"technology",
-"Semiconductors & Related Devices",
-"Electronic Equipment"
-],
 "HSY": [
 "HERSHEY CO",
 "consumer_staples",
 "Sugar & Confectionery Products",
 "Food Products"
 ],
-"ACGL": [
-"ARCH CAPITAL GROUP LTD.",
-"financials",
-"Fire, Marine & Casualty Insurance",
-"Insurance"
-],
-"NTAP": [
-"NetApp, Inc.",
-"technology",
-"Computer Storage Devices",
-"Computers"
-],
-"QSR": [
-"Restaurant Brands International Inc.",
-"consumer_discretionary",
-"Retail-Eating  Places",
-"Restaurants, Hotels, Motels"
+"UAL": [
+"United Airlines Holdings, Inc.",
+"industrials",
+"Air Transportation, Scheduled",
+"Transportation"
 ],
 "EXR": [
 "Extra Space Storage Inc.",
 "financials",
 "Real Estate Investment Trusts",
 "Trading"
-],
-"UAL": [
-"United Airlines Holdings, Inc.",
-"industrials",
-"Air Transportation, Scheduled",
-"Transportation"
 ],
 "SUNB": [
 "Sunbelt Rentals Holdings, Inc.",
@@ -2852,60 +2840,23 @@
 "Business Services",
 "i"
 ],
-"MTD": [
-"METTLER TOLEDO INTERNATIONAL INC/",
-"health_care",
-"Laboratory Analytical Instruments",
-"Measuring and Control Equipment",
-"c"
-],
-"IR": [
-"Ingersoll Rand Inc.",
-"industrials",
-"General Industrial Machinery & Equipment",
-"Machinery"
-],
-"UNVGY": [
-"Universal Music Group N.V./ADR",
-"",
-"",
-""
-],
-"SN": [
-"SharkNinja, Inc.",
-"consumer_staples",
-"Household Appliances",
-"Consumer Goods"
-],
-"ERIC": [
-"ERICSSON LM TELEPHONE CO",
-"technology",
-"Radio & Tv Broadcasting & Communications Equipment",
-"Electronic Equipment"
-],
 "ESLT": [
 "ELBIT SYSTEMS LTD",
 "industrials",
 "Aircraft Parts & Auxiliary Equipment, NEC",
 "Aircraft"
 ],
-"SKYD": [
-"Skydance Corp",
-"communication",
-"Television Broadcasting Stations",
-"Communication"
-],
-"EQT": [
-"EQT Corp",
-"energy",
-"Crude Petroleum & Natural Gas",
-"Petroleum and Natural Gas"
-],
-"RMD": [
-"RESMED INC",
+"ROIV": [
+"Roivant Sciences Ltd.",
 "health_care",
-"Surgical & Medical Instruments & Apparatus",
-"Medical Equipment"
+"Pharmaceutical Preparations",
+"Pharmaceutical Products"
+],
+"NTAP": [
+"NetApp, Inc.",
+"technology",
+"Computer Storage Devices",
+"Computers"
 ],
 "KBGGY": [
 "Kongsberg Gruppen ASA/ADR",
@@ -2914,50 +2865,51 @@
 "Personal Services",
 "c"
 ],
-"ROIV": [
-"Roivant Sciences Ltd.",
-"health_care",
-"Pharmaceutical Preparations",
-"Pharmaceutical Products"
+"JD": [
+"JD.com, Inc.",
+"consumer_discretionary",
+"Retail-Retail Stores, NEC",
+"Retail"
 ],
-"STLD": [
-"STEEL DYNAMICS INC",
-"materials",
-"Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens)",
-"Steel Works Etc"
+"IR": [
+"Ingersoll Rand Inc.",
+"industrials",
+"General Industrial Machinery & Equipment",
+"Machinery"
 ],
-"VG": [
-"Venture Global, Inc.",
-"utilities",
-"Natural Gas Distribution",
-"Utilities"
-],
-"ADM": [
-"Archer-Daniels-Midland Co",
-"consumer_staples",
-"Fats & Oils",
-"Food Products"
-],
-"WTW": [
-"WILLIS TOWERS WATSON PLC",
+"ACGL": [
+"ARCH CAPITAL GROUP LTD.",
 "financials",
-"Insurance Agents, Brokers & Service",
+"Fire, Marine & Casualty Insurance",
 "Insurance"
 ],
-"NTR": [
-"Nutrien Ltd.",
-"materials",
-"Agricultural Chemicals",
-"Chemicals"
+"ERIC": [
+"ERICSSON LM TELEPHONE CO",
+"technology",
+"Radio & Tv Broadcasting & Communications Equipment",
+"Electronic Equipment"
 ],
-"ZTS": [
-"Zoetis Inc.",
+"MTD": [
+"METTLER TOLEDO INTERNATIONAL INC/",
 "health_care",
-"Pharmaceutical Preparations",
-"Pharmaceutical Products"
+"Laboratory Analytical Instruments",
+"Measuring and Control Equipment",
+"c"
 ],
-"FSNUY": [
-"Fresenius SE & Co. KGaA",
+"UNVGY": [
+"Universal Music Group N.V./ADR",
+"",
+"",
+""
+],
+"NBIS": [
+"Nebius Group N.V.",
+"technology",
+"Services-Computer Programming, Data Processing, Etc.",
+"Computer Software"
+],
+"RMD": [
+"RESMED INC",
 "health_care",
 "Surgical & Medical Instruments & Apparatus",
 "Medical Equipment"
@@ -2969,23 +2921,17 @@
 "Measuring and Control Equipment",
 "c"
 ],
-"VOD": [
-"VODAFONE GROUP PUBLIC LTD CO",
-"communication",
-"Radiotelephone Communications",
-"Communication"
+"NTR": [
+"Nutrien Ltd.",
+"materials",
+"Agricultural Chemicals",
+"Chemicals"
 ],
-"CKHGF": [
-"Capitec Limited/ADR",
-"",
-"",
-""
-],
-"DXCM": [
-"DEXCOM INC",
-"health_care",
-"Surgical & Medical Instruments & Apparatus",
-"Medical Equipment"
+"WTW": [
+"WILLIS TOWERS WATSON PLC",
+"financials",
+"Insurance Agents, Brokers & Service",
+"Insurance"
 ],
 "GFI": [
 "GOLD FIELDS LTD",
@@ -2993,6 +2939,24 @@
 "Gold and Silver Ores",
 "Precious Metals",
 "i"
+],
+"FSNUY": [
+"Fresenius SE & Co. KGaA",
+"health_care",
+"Surgical & Medical Instruments & Apparatus",
+"Medical Equipment"
+],
+"EQT": [
+"EQT Corp",
+"energy",
+"Crude Petroleum & Natural Gas",
+"Petroleum and Natural Gas"
+],
+"PCG": [
+"PG&E Corp",
+"utilities",
+"Electric & Other Services Combined",
+"Utilities"
 ],
 "CNC": [
 "CENTENE CORP",
@@ -3006,11 +2970,41 @@
 "Real Estate Investment Trusts",
 "Trading"
 ],
-"PCG": [
-"PG&E Corp",
+"ADM": [
+"Archer-Daniels-Midland Co",
+"consumer_staples",
+"Fats & Oils",
+"Food Products"
+],
+"VG": [
+"Venture Global, Inc.",
 "utilities",
-"Electric & Other Services Combined",
+"Natural Gas Distribution",
 "Utilities"
+],
+"STLD": [
+"STEEL DYNAMICS INC",
+"materials",
+"Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens)",
+"Steel Works Etc"
+],
+"ZTS": [
+"Zoetis Inc.",
+"health_care",
+"Pharmaceutical Preparations",
+"Pharmaceutical Products"
+],
+"SKYD": [
+"Skydance Corp",
+"communication",
+"Television Broadcasting Stations",
+"Communication"
+],
+"CKHGF": [
+"Capitec Limited/ADR",
+"",
+"",
+""
 ],
 "AEE": [
 "AMEREN CORP",
@@ -3018,29 +3012,30 @@
 "Electric & Other Services Combined",
 "Utilities"
 ],
-"RJF": [
-"RAYMOND JAMES FINANCIAL INC",
-"financials",
-"Security Brokers, Dealers & Flotation Companies",
-"Trading"
+"VOD": [
+"VODAFONE GROUP PUBLIC LTD CO",
+"communication",
+"Radiotelephone Communications",
+"Communication"
 ],
-"PUK": [
-"PRUDENTIAL PLC",
-"financials",
-"Life Insurance",
-"Insurance"
-],
-"NBIS": [
-"Nebius Group N.V.",
+"TDY": [
+"TELEDYNE TECHNOLOGIES INC",
 "technology",
-"Services-Computer Programming, Data Processing, Etc.",
-"Computer Software"
+"Search, Detection, Navigation, Guidance, Aeronautical Sys",
+"Electronic Equipment"
 ],
-"BBD": [
-"BANK BRADESCO",
-"financials",
-"State Commercial Banks",
-"Banking"
+"SMTOY": [
+"SUMITOMO ELECTRIC INDUSTRIES LTD/ADR/",
+"industrials",
+"American Depositary Receipts",
+"Personal Services",
+"c"
+],
+"CBRS": [
+"Cerebras Systems Inc.",
+"technology",
+"Semiconductors & Related Devices",
+"Electronic Equipment"
 ],
 "NTRS": [
 "NORTHERN TRUST CORP",
@@ -3048,10 +3043,155 @@
 "State Commercial Banks",
 "Banking"
 ],
-"TDY": [
-"TELEDYNE TECHNOLOGIES INC",
+"FTS": [
+"Fortis Inc.",
+"utilities",
+"Electric Services",
+"Utilities"
+],
+"AWK": [
+"American Water Works Company, Inc.",
+"utilities",
+"Water Supply",
+"Utilities"
+],
+"PUK": [
+"PRUDENTIAL PLC",
+"financials",
+"Life Insurance",
+"Insurance"
+],
+"RJF": [
+"RAYMOND JAMES FINANCIAL INC",
+"financials",
+"Security Brokers, Dealers & Flotation Companies",
+"Trading"
+],
+"LH": [
+"LABCORP HOLDINGS INC.",
+"health_care",
+"Services-Medical Laboratories",
+"Healthcare"
+],
+"SHG": [
+"SHINHAN FINANCIAL GROUP CO LTD",
+"financials",
+"National Commercial Banks",
+"Banking"
+],
+"CRWV": [
+"CoreWeave, Inc.",
 "technology",
-"Search, Detection, Navigation, Guidance, Aeronautical Sys",
+"Services-Prepackaged Software",
+"Computer Software"
+],
+"EME": [
+"EMCOR Group, Inc.",
+"industrials",
+"Electrical Work",
+"Construction"
+],
+"PBA": [
+"PEMBINA PIPELINE CORP",
+"energy",
+"Oil & Gas Field Exploration Services",
+"Petroleum and Natural Gas"
+],
+"TWLO": [
+"TWILIO INC",
+"technology",
+"Services-Prepackaged Software",
+"Computer Software"
+],
+"KHC": [
+"Kraft Heinz Co",
+"consumer_staples",
+"Canned, Frozen & Preservd Fruit, Veg & Food Specialties",
+"Food Products"
+],
+"FLEX": [
+"FLEX LTD.",
+"technology",
+"Printed Circuit Boards",
+"Electronic Equipment"
+],
+"OTIS": [
+"Otis Worldwide Corp",
+"industrials",
+"Electronic & Other Electrical Equipment (No Computer Equip)",
+"Electrical Equipment"
+],
+"MTB": [
+"M&T BANK CORP",
+"financials",
+"State Commercial Banks",
+"Banking"
+],
+"CPNG": [
+"Coupang, Inc.",
+"consumer_discretionary",
+"Retail-Catalog & Mail-Order Houses",
+"Retail"
+],
+"EXPE": [
+"Expedia Group, Inc.",
+"industrials",
+"Transportation Services",
+"Transportation"
+],
+"MSTR": [
+"Strategy Inc",
+"financials",
+"Finance Services",
+"Banking"
+],
+"CPAY": [
+"CORPAY, INC.",
+"financials",
+"Services-Business Services, NEC",
+"Business Services",
+"c"
+],
+"CQP": [
+"Cheniere Energy Partners, L.P.",
+"utilities",
+"Natural Gas Distribution",
+"Utilities"
+],
+"VRSN": [
+"VERISIGN INC/CA",
+"technology",
+"Services-Computer Programming Services",
+"Computer Software"
+],
+"CCJ": [
+"CAMECO CORP",
+"materials",
+"Miscellaneous Metal Ores",
+"Non-Metallic and Industrial Metal Mining"
+],
+"RSHGY": [
+"RESONA HOLDINGS INC",
+"",
+"",
+""
+],
+"AVVIY": [
+"AVIVA PLC",
+"financials",
+"Life Insurance",
+"Insurance"
+],
+"ATO": [
+"ATMOS ENERGY CORP",
+"utilities",
+"Natural Gas Distribution",
+"Utilities"
+],
+"CLS": [
+"CELESTICA INC",
+"technology",
+"Printed Circuit Boards",
 "Electronic Equipment"
 ],
 "FISV": [
@@ -3061,60 +3201,17 @@
 "Business Services",
 "c"
 ],
-"SHG": [
-"SHINHAN FINANCIAL GROUP CO LTD",
-"financials",
-"National Commercial Banks",
-"Banking"
+"TS": [
+"TENARIS SA",
+"materials",
+"Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens)",
+"Steel Works Etc"
 ],
-"FTS": [
-"Fortis Inc.",
-"utilities",
-"Electric Services",
-"Utilities"
-],
-"LH": [
-"LABCORP HOLDINGS INC.",
+"DGX": [
+"QUEST DIAGNOSTICS INC",
 "health_care",
 "Services-Medical Laboratories",
 "Healthcare"
-],
-"AWK": [
-"American Water Works Company, Inc.",
-"utilities",
-"Water Supply",
-"Utilities"
-],
-"OTIS": [
-"Otis Worldwide Corp",
-"industrials",
-"Electronic & Other Electrical Equipment (No Computer Equip)",
-"Electrical Equipment"
-],
-"FLEX": [
-"FLEX LTD.",
-"technology",
-"Printed Circuit Boards",
-"Electronic Equipment"
-],
-"MTB": [
-"M&T BANK CORP",
-"financials",
-"State Commercial Banks",
-"Banking"
-],
-"SMTOY": [
-"SUMITOMO ELECTRIC INDUSTRIES LTD/ADR/",
-"industrials",
-"American Depositary Receipts",
-"Personal Services",
-"c"
-],
-"TWLO": [
-"TWILIO INC",
-"technology",
-"Services-Prepackaged Software",
-"Computer Software"
 ],
 "DG": [
 "DOLLAR GENERAL CORP",
@@ -3122,95 +3219,11 @@
 "Retail-Variety Stores",
 "Retail"
 ],
-"HBAN": [
-"HUNTINGTON BANCSHARES INC /MD/",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"AVVIY": [
-"AVIVA PLC",
-"financials",
-"Life Insurance",
-"Insurance"
-],
-"RSHGY": [
-"RESONA HOLDINGS INC",
-"",
-"",
-""
-],
-"CLS": [
-"CELESTICA INC",
-"technology",
-"Printed Circuit Boards",
-"Electronic Equipment"
-],
-"TS": [
-"TENARIS SA",
-"materials",
-"Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens)",
-"Steel Works Etc"
-],
-"EME": [
-"EMCOR Group, Inc.",
-"industrials",
-"Electrical Work",
-"Construction"
-],
-"EXPE": [
-"Expedia Group, Inc.",
-"industrials",
-"Transportation Services",
-"Transportation"
-],
-"CQP": [
-"Cheniere Energy Partners, L.P.",
-"utilities",
-"Natural Gas Distribution",
-"Utilities"
-],
-"COIN": [
-"Coinbase Global, Inc.",
-"financials",
-"Finance Services",
-"Banking"
-],
-"KHC": [
-"Kraft Heinz Co",
-"consumer_staples",
-"Canned, Frozen & Preservd Fruit, Veg & Food Specialties",
-"Food Products"
-],
-"PBA": [
-"PEMBINA PIPELINE CORP",
-"energy",
-"Oil & Gas Field Exploration Services",
-"Petroleum and Natural Gas"
-],
-"BSP": [
-"Bending Spoons S.p.A.",
-"technology",
-"Services-Computer Programming, Data Processing, Etc.",
-"Computer Software"
-],
-"VRSN": [
-"VERISIGN INC/CA",
+"CTSH": [
+"COGNIZANT TECHNOLOGY SOLUTIONS CORP",
 "technology",
 "Services-Computer Programming Services",
 "Computer Software"
-],
-"CPNG": [
-"Coupang, Inc.",
-"consumer_discretionary",
-"Retail-Catalog & Mail-Order Houses",
-"Retail"
-],
-"ATO": [
-"ATMOS ENERGY CORP",
-"utilities",
-"Natural Gas Distribution",
-"Utilities"
 ],
 "AXON": [
 "AXON ENTERPRISE, INC.",
@@ -3219,49 +3232,6 @@
 "Defense",
 "i"
 ],
-"DGX": [
-"QUEST DIAGNOSTICS INC",
-"health_care",
-"Services-Medical Laboratories",
-"Healthcare"
-],
-"CRWV": [
-"CoreWeave, Inc.",
-"technology",
-"Services-Prepackaged Software",
-"Computer Software"
-],
-"CINF": [
-"CINCINNATI FINANCIAL CORP",
-"financials",
-"Fire, Marine & Casualty Insurance",
-"Insurance"
-],
-"PHG": [
-"KONINKLIJKE PHILIPS NV",
-"health_care",
-"X-Ray Apparatus & Tubes & Related Irradiation Apparatus",
-"Medical Equipment"
-],
-"DTE": [
-"DTE ENERGY CO",
-"utilities",
-"Electric Services",
-"Utilities"
-],
-"CPAY": [
-"CORPAY, INC.",
-"financials",
-"Services-Business Services, NEC",
-"Business Services",
-"c"
-],
-"WRB": [
-"BERKLEY W R CORP",
-"financials",
-"Fire, Marine & Casualty Insurance",
-"Insurance"
-],
 "VLTO": [
 "Veralto Corp",
 "industrials",
@@ -3269,35 +3239,41 @@
 "Measuring and Control Equipment",
 "i"
 ],
+"PHG": [
+"KONINKLIJKE PHILIPS NV",
+"health_care",
+"X-Ray Apparatus & Tubes & Related Irradiation Apparatus",
+"Medical Equipment"
+],
 "RYAAY": [
 "RYANAIR HOLDINGS PLC",
 "industrials",
 "Air Transportation, Scheduled",
 "Transportation"
 ],
-"ON": [
-"ON SEMICONDUCTOR CORP",
-"technology",
-"Semiconductors & Related Devices",
-"Electronic Equipment"
+"HBAN": [
+"HUNTINGTON BANCSHARES INC /MD/",
+"financials",
+"National Commercial Banks",
+"Banking"
 ],
-"CPRT": [
-"COPART INC",
-"consumer_discretionary",
-"Retail-Auto Dealers & Gasoline Stations",
-"Retail"
+"DTE": [
+"DTE ENERGY CO",
+"utilities",
+"Electric Services",
+"Utilities"
 ],
-"DOV": [
-"DOVER Corp",
-"industrials",
-"Construction, Mining & Materials Handling Machinery & Equip",
-"Machinery"
+"CINF": [
+"CINCINNATI FINANCIAL CORP",
+"financials",
+"Fire, Marine & Casualty Insurance",
+"Insurance"
 ],
-"CTSH": [
-"COGNIZANT TECHNOLOGY SOLUTIONS CORP",
-"technology",
-"Services-Computer Programming Services",
-"Computer Software"
+"WRB": [
+"BERKLEY W R CORP",
+"financials",
+"Fire, Marine & Casualty Insurance",
+"Insurance"
 ],
 "TW": [
 "Tradeweb Markets Inc.",
@@ -3305,11 +3281,35 @@
 "Security & Commodity Brokers, Dealers, Exchanges & Services",
 "Trading"
 ],
+"DOV": [
+"DOVER Corp",
+"industrials",
+"Construction, Mining & Materials Handling Machinery & Equip",
+"Machinery"
+],
 "HPQ": [
 "HP INC",
 "technology",
 "Computer & office Equipment",
 "Computers"
+],
+"CNP": [
+"CENTERPOINT ENERGY INC",
+"utilities",
+"Electric Services",
+"Utilities"
+],
+"ON": [
+"ON SEMICONDUCTOR CORP",
+"technology",
+"Semiconductors & Related Devices",
+"Electronic Equipment"
+],
+"FE": [
+"FIRSTENERGY CORP",
+"utilities",
+"Electric Services",
+"Utilities"
 ],
 "ULTA": [
 "Ulta Beauty, Inc.",
@@ -3329,65 +3329,11 @@
 "Paints, Varnishes, Lacquers, Enamels & Allied Prods",
 "Chemicals"
 ],
-"HAL": [
-"HALLIBURTON CO",
-"energy",
-"Oil & Gas Field Services, NEC",
-"Petroleum and Natural Gas"
-],
-"FE": [
-"FIRSTENERGY CORP",
-"utilities",
-"Electric Services",
-"Utilities"
-],
-"MDB": [
-"MongoDB, Inc.",
-"technology",
-"Services-Prepackaged Software",
-"Computer Software"
-],
-"ES": [
-"EVERSOURCE ENERGY",
-"utilities",
-"Electric Services",
-"Utilities"
-],
-"CNP": [
-"CENTERPOINT ENERGY INC",
-"utilities",
-"Electric Services",
-"Utilities"
-],
-"VICI": [
-"VICI PROPERTIES INC.",
-"financials",
-"Real Estate Investment Trusts",
-"Trading"
-],
-"FWONA": [
-"Liberty Media Corp",
-"communication",
-"Television Broadcasting Stations",
-"Communication"
-],
-"JBL": [
-"JABIL INC",
-"technology",
-"Printed Circuit Boards",
-"Electronic Equipment"
-],
 "DLTR": [
 "DOLLAR TREE, INC.",
 "consumer_discretionary",
 "Retail-Variety Stores",
 "Retail"
-],
-"CHTR": [
-"CHARTER COMMUNICATIONS, INC. /MO/",
-"communication",
-"Cable & Other Pay Television Services",
-"Communication"
 ],
 "EXPD": [
 "EXPEDITORS INTERNATIONAL OF WASHINGTON INC",
@@ -3395,11 +3341,35 @@
 "Arrangement of  Transportation of  Freight & Cargo",
 "Transportation"
 ],
-"TPR": [
-"TAPESTRY, INC.",
-"consumer_discretionary",
-"Leather & Leather Products",
-"Apparel"
+"ES": [
+"EVERSOURCE ENERGY",
+"utilities",
+"Electric Services",
+"Utilities"
+],
+"FWONA": [
+"Liberty Media Corp",
+"communication",
+"Television Broadcasting Stations",
+"Communication"
+],
+"CHTR": [
+"CHARTER COMMUNICATIONS, INC. /MO/",
+"communication",
+"Cable & Other Pay Television Services",
+"Communication"
+],
+"DXCM": [
+"DEXCOM INC",
+"health_care",
+"Surgical & Medical Instruments & Apparatus",
+"Medical Equipment"
+],
+"VICI": [
+"VICI PROPERTIES INC.",
+"financials",
+"Real Estate Investment Trusts",
+"Trading"
 ],
 "CHD": [
 "CHURCH & DWIGHT CO INC /DE/",
@@ -3407,11 +3377,53 @@
 "Soap, Detergents, Cleang Preparations, Perfumes, Cosmetics",
 "Consumer Goods"
 ],
+"JBL": [
+"JABIL INC",
+"technology",
+"Printed Circuit Boards",
+"Electronic Equipment"
+],
 "ZM": [
 "Zoom Communications, Inc.",
 "technology",
 "Services-Computer Programming, Data Processing, Etc.",
 "Computer Software"
+],
+"HAL": [
+"HALLIBURTON CO",
+"energy",
+"Oil & Gas Field Services, NEC",
+"Petroleum and Natural Gas"
+],
+"CASY": [
+"CASEYS GENERAL STORES INC",
+"consumer_discretionary",
+"Retail-Auto Dealers & Gasoline Stations",
+"Retail"
+],
+"TPR": [
+"TAPESTRY, INC.",
+"consumer_discretionary",
+"Leather & Leather Products",
+"Apparel"
+],
+"CPRT": [
+"COPART INC",
+"consumer_discretionary",
+"Retail-Auto Dealers & Gasoline Stations",
+"Retail"
+],
+"COIN": [
+"Coinbase Global, Inc.",
+"financials",
+"Finance Services",
+"Banking"
+],
+"Q": [
+"Qnity Electronics, Inc.",
+"technology",
+"Semiconductors & Related Devices",
+"Electronic Equipment"
 ],
 "VRSK": [
 "Verisk Analytics, Inc.",
@@ -3420,35 +3432,17 @@
 "Business Services",
 "c"
 ],
-"CASY": [
-"CASEYS GENERAL STORES INC",
-"consumer_discretionary",
-"Retail-Auto Dealers & Gasoline Stations",
-"Retail"
-],
-"CFG": [
-"CITIZENS FINANCIAL GROUP INC/RI",
-"financials",
-"State Commercial Banks",
-"Banking"
-],
 "WST": [
 "WEST PHARMACEUTICAL SERVICES INC",
 "health_care",
 "Surgical & Medical Instruments & Apparatus",
 "Medical Equipment"
 ],
-"Q": [
-"Qnity Electronics, Inc.",
-"technology",
-"Semiconductors & Related Devices",
-"Electronic Equipment"
-],
-"BRO": [
-"BROWN & BROWN, INC.",
+"CFG": [
+"CITIZENS FINANCIAL GROUP INC/RI",
 "financials",
-"Insurance Agents, Brokers & Service",
-"Insurance"
+"State Commercial Banks",
+"Banking"
 ],
 "GPN": [
 "GLOBAL PAYMENTS INC",
@@ -3457,23 +3451,17 @@
 "Business Services",
 "c"
 ],
+"BRO": [
+"BROWN & BROWN, INC.",
+"financials",
+"Insurance Agents, Brokers & Service",
+"Insurance"
+],
 "STE": [
 "STERIS plc",
 "health_care",
 "Orthopedic, Prosthetic & Surgical Appliances & Supplies",
 "Medical Equipment"
-],
-"FCNCA": [
-"FIRST CITIZENS BANCSHARES INC /DE/",
-"financials",
-"State Commercial Banks",
-"Banking"
-],
-"STZ": [
-"CONSTELLATION BRANDS, INC.",
-"consumer_staples",
-"Beverages",
-"Beer & Liquor"
 ],
 "EIX": [
 "EDISON INTERNATIONAL",
@@ -3481,23 +3469,11 @@
 "Electric Services",
 "Utilities"
 ],
-"MKL": [
-"MARKEL GROUP INC.",
-"financials",
-"Fire, Marine & Casualty Insurance",
-"Insurance"
-],
-"WSM": [
-"WILLIAMS SONOMA INC",
-"consumer_discretionary",
-"Retail-Home Furniture, Furnishings & Equipment Stores",
-"Retail"
-],
-"HUBB": [
-"HUBBELL INC",
-"technology",
-"Electronic Components & Accessories",
-"Electronic Equipment"
+"STZ": [
+"CONSTELLATION BRANDS, INC.",
+"consumer_staples",
+"Beverages",
+"Beer & Liquor"
 ],
 "USFD": [
 "US Foods Holding Corp.",
@@ -3506,11 +3482,35 @@
 "Wholesale",
 "c"
 ],
+"HUBB": [
+"HUBBELL INC",
+"technology",
+"Electronic Components & Accessories",
+"Electronic Equipment"
+],
+"ALNY": [
+"ALNYLAM PHARMACEUTICALS, INC.",
+"health_care",
+"Pharmaceutical Preparations",
+"Pharmaceutical Products"
+],
+"MKL": [
+"MARKEL GROUP INC.",
+"financials",
+"Fire, Marine & Casualty Insurance",
+"Insurance"
+],
 "PHM": [
 "PULTEGROUP INC/MI/",
 "industrials",
 "Operative Builders",
 "Construction"
+],
+"FCNCA": [
+"FIRST CITIZENS BANCSHARES INC /DE/",
+"financials",
+"State Commercial Banks",
+"Banking"
 ],
 "PFG": [
 "PRINCIPAL FINANCIAL GROUP INC",
@@ -3524,30 +3524,6 @@
 "Cement, Hydraulic",
 "Construction Materials"
 ],
-"RF": [
-"REGIONS FINANCIAL CORP",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"CRDO": [
-"Credo Technology Group Holding Ltd",
-"technology",
-"Semiconductors & Related Devices",
-"Electronic Equipment"
-],
-"TROW": [
-"PRICE T ROWE GROUP INC",
-"financials",
-"Investment Advice",
-"Trading"
-],
-"XYL": [
-"Xylem Inc.",
-"industrials",
-"Pumps & Pumping Equipment",
-"Machinery"
-],
 "LUV": [
 "SOUTHWEST AIRLINES CO",
 "industrials",
@@ -3559,6 +3535,54 @@
 "industrials",
 "Transportation Services",
 "Transportation"
+],
+"XYL": [
+"Xylem Inc.",
+"industrials",
+"Pumps & Pumping Equipment",
+"Machinery"
+],
+"CDW": [
+"CDW Corp",
+"consumer_discretionary",
+"Retail-Catalog & Mail-Order Houses",
+"Retail"
+],
+"WSM": [
+"WILLIAMS SONOMA INC",
+"consumer_discretionary",
+"Retail-Home Furniture, Furnishings & Equipment Stores",
+"Retail"
+],
+"RF": [
+"REGIONS FINANCIAL CORP",
+"financials",
+"National Commercial Banks",
+"Banking"
+],
+"FFIV": [
+"F5, INC.",
+"technology",
+"Computer Communications Equipment",
+"Computers"
+],
+"CMS": [
+"CMS ENERGY CORP",
+"utilities",
+"Electric & Other Services Combined",
+"Utilities"
+],
+"TROW": [
+"PRICE T ROWE GROUP INC",
+"financials",
+"Investment Advice",
+"Trading"
+],
+"SW": [
+"Smurfit Westrock plc",
+"materials",
+"Paperboard Containers & Boxes",
+"Shipping Containers"
 ],
 "PKG": [
 "PACKAGING CORP OF AMERICA",
@@ -3572,36 +3596,17 @@
 "Fire, Marine & Casualty Insurance",
 "Insurance"
 ],
-"CMS": [
-"CMS ENERGY CORP",
+"WWD": [
+"Woodward, Inc.",
+"industrials",
+"Electrical Industrial Apparatus",
+"Electrical Equipment"
+],
+"NRG": [
+"NRG ENERGY, INC.",
 "utilities",
-"Electric & Other Services Combined",
+"Electric Services",
 "Utilities"
-],
-"LPLA": [
-"LPL Financial Holdings Inc.",
-"financials",
-"Security & Commodity Brokers, Dealers, Exchanges & Services",
-"Trading"
-],
-"ALNY": [
-"ALNYLAM PHARMACEUTICALS, INC.",
-"health_care",
-"Pharmaceutical Preparations",
-"Pharmaceutical Products"
-],
-"SW": [
-"Smurfit Westrock plc",
-"materials",
-"Paperboard Containers & Boxes",
-"Shipping Containers"
-],
-"RS": [
-"RELIANCE, INC.",
-"materials",
-"Wholesale-Metals Service Centers & of fices",
-"Wholesale",
-"c"
 ],
 "AFRM": [
 "Affirm Holdings, Inc.",
@@ -3609,40 +3614,10 @@
 "Personal Credit Institutions",
 "Banking"
 ],
-"CDW": [
-"CDW Corp",
-"consumer_discretionary",
-"Retail-Catalog & Mail-Order Houses",
-"Retail"
-],
 "NI": [
 "NISOURCE INC.",
 "utilities",
 "Electric & Other Services Combined",
-"Utilities"
-],
-"WWD": [
-"Woodward, Inc.",
-"industrials",
-"Electrical Industrial Apparatus",
-"Electrical Equipment"
-],
-"DOW": [
-"DOW INC.",
-"materials",
-"Plastic Materials, Synth Resins & Nonvulcan Elastomers",
-"Chemicals"
-],
-"PTC": [
-"PTC INC.",
-"technology",
-"Services-Prepackaged Software",
-"Computer Software"
-],
-"NRG": [
-"NRG ENERGY, INC.",
-"utilities",
-"Electric Services",
 "Utilities"
 ],
 "TSN": [
@@ -3651,23 +3626,60 @@
 "Poultry Slaughtering and Processing",
 "Food Products"
 ],
-"SYF": [
-"Synchrony Financial",
-"financials",
-"Finance Services",
-"Banking"
+"PTC": [
+"PTC INC.",
+"technology",
+"Services-Prepackaged Software",
+"Computer Software"
 ],
-"KEY": [
-"KEYCORP /NEW/",
+"RS": [
+"RELIANCE, INC.",
+"materials",
+"Wholesale-Metals Service Centers & of fices",
+"Wholesale",
+"c"
+],
+"LPLA": [
+"LPL Financial Holdings Inc.",
 "financials",
-"National Commercial Banks",
-"Banking"
+"Security & Commodity Brokers, Dealers, Exchanges & Services",
+"Trading"
 ],
 "IFF": [
 "INTERNATIONAL FLAVORS & FRAGRANCES INC",
 "materials",
 "Industrial Organic Chemicals",
 "Chemicals"
+],
+"DOW": [
+"DOW INC.",
+"materials",
+"Plastic Materials, Synth Resins & Nonvulcan Elastomers",
+"Chemicals"
+],
+"CRDO": [
+"Credo Technology Group Holding Ltd",
+"technology",
+"Semiconductors & Related Devices",
+"Electronic Equipment"
+],
+"MDB": [
+"MongoDB, Inc.",
+"technology",
+"Services-Prepackaged Software",
+"Computer Software"
+],
+"EVRG": [
+"Evergy, Inc.",
+"utilities",
+"Electric & Other Services Combined",
+"Utilities"
+],
+"SYF": [
+"Synchrony Financial",
+"financials",
+"Finance Services",
+"Banking"
 ],
 "AMCR": [
 "Amcor plc",
@@ -3676,23 +3688,16 @@
 "Almost Nothing",
 "c"
 ],
+"KEY": [
+"KEYCORP /NEW/",
+"financials",
+"National Commercial Banks",
+"Banking"
+],
 "EFX": [
 "EQUIFAX INC",
 "financials",
 "Services-Consumer Credit Reporting, Collection Agencies",
-"Business Services",
-"c"
-],
-"EVRG": [
-"Evergy, Inc.",
-"utilities",
-"Electric & Other Services Combined",
-"Utilities"
-],
-"BR": [
-"BROADRIDGE FINANCIAL SOLUTIONS, INC.",
-"financials",
-"Services-Business Services, NEC",
 "Business Services",
 "c"
 ],
@@ -3703,12 +3708,6 @@
 "Business Services",
 "c"
 ],
-"EXE": [
-"EXPAND ENERGY Corp",
-"energy",
-"Crude Petroleum & Natural Gas",
-"Petroleum and Natural Gas"
-],
 "FTV": [
 "Fortive Corp",
 "industrials",
@@ -3716,11 +3715,12 @@
 "Measuring and Control Equipment",
 "i"
 ],
-"TSCO": [
-"TRACTOR SUPPLY CO /DE/",
-"consumer_discretionary",
-"Retail-Building Materials, Hardware, Garden Supply",
-"Retail"
+"BR": [
+"BROADRIDGE FINANCIAL SOLUTIONS, INC.",
+"financials",
+"Services-Business Services, NEC",
+"Business Services",
+"c"
 ],
 "ZBH": [
 "ZIMMER BIOMET HOLDINGS, INC.",
@@ -3728,23 +3728,29 @@
 "Orthopedic, Prosthetic & Surgical Appliances & Supplies",
 "Medical Equipment"
 ],
-"LEN": [
-"LENNAR CORP /NEW/",
-"industrials",
-"General Bldg Contractors - Residential Bldgs",
-"Construction"
+"EXE": [
+"EXPAND ENERGY Corp",
+"energy",
+"Crude Petroleum & Natural Gas",
+"Petroleum and Natural Gas"
 ],
-"TPL": [
-"Texas Pacific Land Corp",
-"financials",
-"Oil Royalty Traders",
-"Trading"
+"TSCO": [
+"TRACTOR SUPPLY CO /DE/",
+"consumer_discretionary",
+"Retail-Building Materials, Hardware, Garden Supply",
+"Retail"
 ],
-"FFIV": [
-"F5, INC.",
+"LNT": [
+"ALLIANT ENERGY CORP",
+"utilities",
+"Electric & Other Services Combined",
+"Utilities"
+],
+"MTSI": [
+"MACOM Technology Solutions Holdings, Inc.",
 "technology",
-"Computer Communications Equipment",
-"Computers"
+"Semiconductors & Related Devices",
+"Electronic Equipment"
 ],
 "ESS": [
 "ESSEX PROPERTY TRUST, INC.",
@@ -3752,11 +3758,11 @@
 "Real Estate Investment Trusts",
 "Trading"
 ],
-"LNT": [
-"ALLIANT ENERGY CORP",
-"utilities",
-"Electric & Other Services Combined",
-"Utilities"
+"TPL": [
+"Texas Pacific Land Corp",
+"financials",
+"Oil Royalty Traders",
+"Trading"
 ],
 "RDDT": [
 "Reddit, Inc.",
@@ -3765,47 +3771,11 @@
 "Business Services",
 "c"
 ],
-"SNA": [
-"Snap-on Inc",
+"LEN": [
+"LENNAR CORP /NEW/",
 "industrials",
-"Cutlery, Handtools & General Hardware",
-"Construction Materials"
-],
-"LYB": [
-"LyondellBasell Industries N.V.",
-"materials",
-"Industrial Organic Chemicals",
-"Chemicals"
-],
-"MTSI": [
-"MACOM Technology Solutions Holdings, Inc.",
-"technology",
-"Semiconductors & Related Devices",
-"Electronic Equipment"
-],
-"SBAC": [
-"SBA COMMUNICATIONS CORP",
-"financials",
-"Real Estate Investment Trusts",
-"Trading"
-],
-"RIVN": [
-"Rivian Automotive, Inc. / DE",
-"consumer_discretionary",
-"Motor Vehicles & Passenger Car Bodies",
-"Automobiles and Trucks"
-],
-"SOFI": [
-"SoFi Technologies, Inc.",
-"financials",
-"Finance Services",
-"Banking"
-],
-"SSNC": [
-"SS&C Technologies Holdings Inc",
-"technology",
-"Services-Prepackaged Software",
-"Computer Software"
+"General Bldg Contractors - Residential Bldgs",
+"Construction"
 ],
 "GEN": [
 "Gen Digital Inc.",
@@ -3813,18 +3783,54 @@
 "Services-Prepackaged Software",
 "Computer Software"
 ],
-"ROL": [
-"ROLLINS INC",
+"SNA": [
+"Snap-on Inc",
 "industrials",
-"Services-To Dwellings & Other Buildings",
-"Business Services",
-"i"
+"Cutlery, Handtools & General Hardware",
+"Construction Materials"
+],
+"SBAC": [
+"SBA COMMUNICATIONS CORP",
+"financials",
+"Real Estate Investment Trusts",
+"Trading"
+],
+"J": [
+"JACOBS SOLUTIONS INC.",
+"industrials",
+"Heavy Construction Other Than Bldg Const - Contractors",
+"Construction"
+],
+"SSNC": [
+"SS&C Technologies Holdings Inc",
+"technology",
+"Services-Prepackaged Software",
+"Computer Software"
 ],
 "GIS": [
 "GENERAL MILLS INC",
 "consumer_staples",
 "Grain Mill Products",
 "Food Products"
+],
+"RIVN": [
+"Rivian Automotive, Inc. / DE",
+"consumer_discretionary",
+"Motor Vehicles & Passenger Car Bodies",
+"Automobiles and Trucks"
+],
+"LYB": [
+"LyondellBasell Industries N.V.",
+"materials",
+"Industrial Organic Chemicals",
+"Chemicals"
+],
+"ROL": [
+"ROLLINS INC",
+"industrials",
+"Services-To Dwellings & Other Buildings",
+"Business Services",
+"i"
 ],
 "CF": [
 "CF Industries Holdings, Inc.",
@@ -3838,17 +3844,36 @@
 "Misc Industrial & Commercial Machinery & Equipment",
 "Machinery"
 ],
+"SOFI": [
+"SoFi Technologies, Inc.",
+"financials",
+"Finance Services",
+"Banking"
+],
+"RBA": [
+"RB GLOBAL INC.",
+"industrials",
+"Services-Business Services, NEC",
+"Business Services",
+"i"
+],
+"LDOS": [
+"Leidos Holdings, Inc.",
+"technology",
+"Services-Computer Integrated Systems Design",
+"Computer Software"
+],
 "BALL": [
 "BALL Corp",
 "materials",
 "Metal Cans",
 "Shipping Containers"
 ],
-"J": [
-"JACOBS SOLUTIONS INC.",
-"industrials",
-"Heavy Construction Other Than Bldg Const - Contractors",
-"Construction"
+"SMCI": [
+"Super Micro Computer, Inc.",
+"technology",
+"Electronic Computers",
+"Computers"
 ],
 "IP": [
 "INTERNATIONAL PAPER CO /NEW/",
@@ -3862,31 +3887,12 @@
 "Retail-Eating  Places",
 "Restaurants, Hotels, Motels"
 ],
-"RBA": [
-"RB GLOBAL INC.",
-"industrials",
-"Services-Business Services, NEC",
-"Business Services",
-"i"
-],
 "GPC": [
 "GENUINE PARTS CO",
 "consumer_discretionary",
 "Wholesale-Motor Vehicle Supplies & New Parts",
 "Wholesale",
 "c"
-],
-"SMCI": [
-"Super Micro Computer, Inc.",
-"technology",
-"Electronic Computers",
-"Computers"
-],
-"FSLR": [
-"FIRST SOLAR, INC.",
-"technology",
-"Semiconductors & Related Devices",
-"Electronic Equipment"
 ],
 "KIM": [
 "KIMCO REALTY CORP",
@@ -3899,6 +3905,12 @@
 "technology",
 "Services-Prepackaged Software",
 "Computer Software"
+],
+"FSLR": [
+"FIRST SOLAR, INC.",
+"technology",
+"Semiconductors & Related Devices",
+"Electronic Equipment"
 ],
 "CSL": [
 "CARLISLE COMPANIES INC",
@@ -3913,11 +3925,17 @@
 "Real Estate Operators (No Developers) & Lessors",
 "Real Estate"
 ],
-"LDOS": [
-"Leidos Holdings, Inc.",
-"technology",
-"Services-Computer Integrated Systems Design",
-"Computer Software"
+"CRS": [
+"CARPENTER TECHNOLOGY CORP",
+"materials",
+"Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens)",
+"Steel Works Etc"
+],
+"ZBRA": [
+"ZEBRA TECHNOLOGIES CORP",
+"industrials",
+"General Industrial Machinery & Equipment",
+"Machinery"
 ],
 "EG": [
 "EVEREST GROUP, LTD.",
@@ -3925,11 +3943,11 @@
 "Fire, Marine & Casualty Insurance",
 "Insurance"
 ],
-"ZBRA": [
-"ZEBRA TECHNOLOGIES CORP",
-"industrials",
-"General Industrial Machinery & Equipment",
-"Machinery"
+"SUI": [
+"SUN COMMUNITIES INC",
+"financials",
+"Real Estate Investment Trusts",
+"Trading"
 ],
 "NVR": [
 "NVR INC",
@@ -3943,11 +3961,42 @@
 "Real Estate Investment Trusts",
 "Trading"
 ],
+"TRU": [
+"TransUnion",
+"financials",
+"Services-Consumer Credit Reporting, Collection Agencies",
+"Business Services",
+"c"
+],
+"DT": [
+"Dynatrace, Inc.",
+"technology",
+"Services-Prepackaged Software",
+"Computer Software"
+],
 "BURL": [
 "Burlington Stores, Inc.",
 "consumer_discretionary",
 "Retail-Department Stores",
 "Retail"
+],
+"DOCU": [
+"DOCUSIGN, INC.",
+"technology",
+"Services-Prepackaged Software",
+"Computer Software"
+],
+"EQH": [
+"Equitable Holdings, Inc.",
+"financials",
+"Insurance Agents, Brokers & Service",
+"Insurance"
+],
+"TXT": [
+"TEXTRON INC",
+"industrials",
+"Aircraft & Parts",
+"Aircraft"
 ],
 "FICO": [
 "FAIR ISAAC CORP",
@@ -3956,48 +4005,23 @@
 "Business Services",
 "c"
 ],
-"SUI": [
-"SUN COMMUNITIES INC",
-"financials",
-"Real Estate Investment Trusts",
-"Trading"
-],
-"EQH": [
-"Equitable Holdings, Inc.",
-"financials",
-"Insurance Agents, Brokers & Service",
-"Insurance"
-],
-"TRU": [
-"TransUnion",
-"financials",
-"Services-Consumer Credit Reporting, Collection Agencies",
-"Business Services",
-"c"
-],
-"DOCU": [
-"DOCUSIGN, INC.",
-"technology",
-"Services-Prepackaged Software",
-"Computer Software"
-],
-"CRS": [
-"CARPENTER TECHNOLOGY CORP",
-"materials",
-"Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens)",
-"Steel Works Etc"
-],
-"TXT": [
-"TEXTRON INC",
-"industrials",
-"Aircraft & Parts",
-"Aircraft"
-],
 "LOGI": [
 "LOGITECH INTERNATIONAL S.A.",
 "technology",
 "Computer Peripheral Equipment, NEC",
 "Computers"
+],
+"ARCC": [
+"ARES CAPITAL CORP",
+"",
+"",
+""
+],
+"CLX": [
+"CLOROX CO /DE/",
+"consumer_staples",
+"Specialty Cleaning, Polishing and Sanitation Preparations",
+"Consumer Goods"
 ],
 "FIS": [
 "Fidelity National Information Services, Inc.",
@@ -4006,60 +4030,17 @@
 "Business Services",
 "c"
 ],
-"ARCC": [
-"ARES CAPITAL CORP",
-"",
-"",
-""
-],
-"DT": [
-"Dynatrace, Inc.",
-"technology",
-"Services-Prepackaged Software",
-"Computer Software"
-],
-"CLX": [
-"CLOROX CO /DE/",
-"consumer_staples",
-"Specialty Cleaning, Polishing and Sanitation Preparations",
-"Consumer Goods"
-],
 "BAX": [
 "BAXTER INTERNATIONAL INC",
 "health_care",
 "Surgical & Medical Instruments & Apparatus",
 "Medical Equipment"
 ],
-"MKC": [
-"MCCORMICK & CO INC",
-"consumer_staples",
-"Miscellaneous Food Preparations & Kindred Products",
-"Food Products"
-],
-"FN": [
-"Fabrinet",
-"technology",
-"Telephone & Telegraph Apparatus",
-"Electronic Equipment"
-],
 "CSGP": [
 "COSTAR GROUP, INC.",
 "real_estate",
 "Services-Business Services, NEC",
 "Business Services",
-"c"
-],
-"CRCL": [
-"Circle Internet Group, Inc.",
-"financials",
-"Finance Services",
-"Banking"
-],
-"TRMB": [
-"TRIMBLE INC.",
-"technology",
-"Measuring & Controlling Devices, NEC",
-"Measuring and Control Equipment",
 "c"
 ],
 "WSO": [
@@ -4069,23 +4050,30 @@
 "Wholesale",
 "i"
 ],
+"FN": [
+"Fabrinet",
+"technology",
+"Telephone & Telegraph Apparatus",
+"Electronic Equipment"
+],
+"MKC": [
+"MCCORMICK & CO INC",
+"consumer_staples",
+"Miscellaneous Food Preparations & Kindred Products",
+"Food Products"
+],
 "BJ": [
 "BJ's Wholesale Club Holdings, Inc.",
 "consumer_discretionary",
 "Retail-Variety Stores",
 "Retail"
 ],
-"GDDY": [
-"GoDaddy Inc.",
+"TRMB": [
+"TRIMBLE INC.",
 "technology",
-"Services-Computer Integrated Systems Design",
-"Computer Software"
-],
-"LULU": [
-"lululemon athletica inc.",
-"consumer_discretionary",
-"Apparel & Other Finishd Prods of  Fabrics & Similar Matl",
-"Apparel"
+"Measuring & Controlling Devices, NEC",
+"Measuring and Control Equipment",
+"c"
 ],
 "FLUT": [
 "Flutter Entertainment plc",
@@ -4099,24 +4087,23 @@
 "Services-Computer Programming, Data Processing, Etc.",
 "Computer Software"
 ],
-"DPZ": [
-"DOMINOS PIZZA INC",
-"consumer_discretionary",
-"Wholesale-Groceries & Related Products",
-"Wholesale",
-"c"
-],
 "LII": [
 "LENNOX INTERNATIONAL INC",
 "industrials",
 "Air-Cond & Warm Air Heatg Equip & Comm & Indl Refrig Equip",
 "Machinery"
 ],
-"PNR": [
-"PENTAIR plc",
-"industrials",
-"Special Industry Machinery (No Metalworking Machinery)",
-"Machinery"
+"LULU": [
+"lululemon athletica inc.",
+"consumer_discretionary",
+"Apparel & Other Finishd Prods of  Fabrics & Similar Matl",
+"Apparel"
+],
+"GDDY": [
+"GoDaddy Inc.",
+"technology",
+"Services-Computer Integrated Systems Design",
+"Computer Software"
 ],
 "IT": [
 "GARTNER INC",
@@ -4125,23 +4112,42 @@
 "Business Services",
 "c"
 ],
+"DPZ": [
+"DOMINOS PIZZA INC",
+"consumer_discretionary",
+"Wholesale-Groceries & Related Products",
+"Wholesale",
+"c"
+],
+"CRCL": [
+"Circle Internet Group, Inc.",
+"financials",
+"Finance Services",
+"Banking"
+],
+"PNR": [
+"PENTAIR plc",
+"industrials",
+"Special Industry Machinery (No Metalworking Machinery)",
+"Machinery"
+],
 "COO": [
 "COOPER COMPANIES, INC.",
 "health_care",
 "Ophthalmic Goods",
 "Medical Equipment"
 ],
-"DECK": [
-"DECKERS OUTDOOR CORP",
-"consumer_discretionary",
-"Rubber & Plastics Footwear",
-"Apparel"
-],
 "MOH": [
 "MOLINA HEALTHCARE, INC.",
 "financials",
 "Hospital & Medical Service Plans",
 "Insurance"
+],
+"DECK": [
+"DECKERS OUTDOOR CORP",
+"consumer_discretionary",
+"Rubber & Plastics Footwear",
+"Apparel"
 ],
 "HUBS": [
 "HUBSPOT INC",
@@ -4199,20 +4205,14 @@
 "Retail-Grocery Stores",
 "Retail"
 ],
-"USO": [
-"United States Oil Fund, LP",
+"FXE": [
+"Invesco CurrencyShares Euro Trust",
 "financials",
 "Commodity Contracts Brokers & Dealers",
 "Trading"
 ],
-"SPY": [
-"SPDR S&P 500 ETF TRUST",
-"",
-"",
-""
-],
-"BNO": [
-"United States Brent Oil Fund, LP",
+"USO": [
+"United States Oil Fund, LP",
 "financials",
 "Commodity Contracts Brokers & Dealers",
 "Trading"
@@ -4229,8 +4229,14 @@
 "Commodity Contracts Brokers & Dealers",
 "Trading"
 ],
-"FXE": [
-"Invesco CurrencyShares Euro Trust",
+"SPY": [
+"SPDR S&P 500 ETF TRUST",
+"",
+"",
+""
+],
+"BNO": [
+"United States Brent Oil Fund, LP",
 "financials",
 "Commodity Contracts Brokers & Dealers",
 "Trading"
@@ -4290,17 +4296,17 @@
 "Services-Prepackaged Software",
 "Computer Software"
 ],
-"BHPLF": [
-"BHP Group Ltd",
-"materials",
-"Metal Mining",
-"Non-Metallic and Industrial Metal Mining"
-],
 "MBFJF": [
 "MITSUBISHI UFJ FINANCIAL GROUP INC",
 "financials",
 "Commercial Banks, NEC",
 "Banking"
+],
+"BHPLF": [
+"BHP Group Ltd",
+"materials",
+"Metal Mining",
+"Non-Metallic and Industrial Metal Mining"
 ],
 "HBCYF": [
 "HSBC HOLDINGS PLC",
@@ -4501,17 +4507,17 @@
 "Services-Prepackaged Software",
 "Computer Software"
 ],
-"INGVF": [
-"ING GROEP NV",
-"financials",
-"Commercial Banks, NEC",
-"Banking"
-],
 "NOKBF": [
 "NOKIA CORP",
 "technology",
 "Radio & Tv Broadcasting & Communications Equipment",
 "Electronic Equipment"
+],
+"INGVF": [
+"ING GROEP NV",
+"financials",
+"Commercial Banks, NEC",
+"Banking"
 ],
 "LLDTF": [
 "Lloyds Banking Group plc",
@@ -4548,12 +4554,6 @@
 "financials",
 "Fire, Marine & Casualty Insurance",
 "Insurance"
-],
-"BAMGF": [
-"BROOKFIELD Corp /ON/",
-"real_estate",
-"Opeators of  Nonresidential Buildings",
-"Real Estate"
 ],
 "HEI-A": [
 "HEICO CORP",
@@ -4621,23 +4621,17 @@
 "Radiotelephone Communications",
 "Communication"
 ],
-"BBDO": [
-"BANK BRADESCO",
-"financials",
-"State Commercial Banks",
-"Banking"
+"GNMSF": [
+"GENMAB A/S",
+"health_care",
+"Pharmaceutical Preparations",
+"Pharmaceutical Products"
 ],
 "FOX": [
 "Fox Corp",
 "communication",
 "Television Broadcasting Stations",
 "Communication"
-],
-"GNMSF": [
-"GENMAB A/S",
-"health_care",
-"Pharmaceutical Preparations",
-"Pharmaceutical Products"
 ],
 "STMEF": [
 "STMicroelectronics N.V.",
@@ -4676,17 +4670,17 @@
 "Business Services",
 "c"
 ],
-"FCNCB": [
-"FIRST CITIZENS BANCSHARES INC /DE/",
-"financials",
-"State Commercial Banks",
-"Banking"
-],
 "FWONB": [
 "Liberty Media Corp",
 "communication",
 "Television Broadcasting Stations",
 "Communication"
+],
+"FCNCB": [
+"FIRST CITIZENS BANCSHARES INC /DE/",
+"financials",
+"State Commercial Banks",
+"Banking"
 ],
 "AMCCF": [
 "Amcor plc",
@@ -4782,54 +4776,6 @@
 "Electric Services",
 "Utilities"
 ],
-"SLFQF": [
-"SUN LIFE FINANCIAL INC",
-"financials",
-"Life Insurance",
-"Insurance"
-],
-"SLFIF": [
-"SUN LIFE FINANCIAL INC",
-"financials",
-"Life Insurance",
-"Insurance"
-],
-"SUNFF": [
-"SUN LIFE FINANCIAL INC",
-"financials",
-"Life Insurance",
-"Insurance"
-],
-"BEIGF": [
-"BeOne Medicines Ltd.",
-"health_care",
-"Pharmaceutical Preparations",
-"Pharmaceutical Products"
-],
-"GRWLF": [
-"GREAT-WEST LIFECO INC.",
-"financials",
-"Life Insurance",
-"Insurance"
-],
-"GRWTF": [
-"GREAT-WEST LIFECO INC.",
-"financials",
-"Life Insurance",
-"Insurance"
-],
-"GWLPF": [
-"GREAT-WEST LIFECO INC.",
-"financials",
-"Life Insurance",
-"Insurance"
-],
-"CHTRP": [
-"CHARTER COMMUNICATIONS, INC. /MO/",
-"communication",
-"Cable & Other Pay Television Services",
-"Communication"
-],
 "XELLL": [
 "XCEL ENERGY INC",
 "utilities",
@@ -4841,6 +4787,25 @@
 "communication",
 "Miscellaneous Publishing",
 "Printing and Publishing",
+"i"
+],
+"BEIGF": [
+"BeOne Medicines Ltd.",
+"health_care",
+"Pharmaceutical Preparations",
+"Pharmaceutical Products"
+],
+"UMGNF": [
+"Universal Music Group N.V./ADR",
+"",
+"",
+""
+],
+"AEMRF": [
+"AGNICO EAGLE MINES LTD",
+"materials",
+"Gold and Silver Ores",
+"Precious Metals",
 "i"
 ],
 "FORFF": [
@@ -4879,8 +4844,20 @@
 "Electric Services",
 "Utilities"
 ],
-"RYLBF": [
-"ROYAL BANK OF CANADA",
+"SMCIP": [
+"Super Micro Computer, Inc.",
+"technology",
+"Electronic Computers",
+"Computers"
+],
+"SREA": [
+"SEMPRA",
+"utilities",
+"Gas & Other Services Combined",
+"Utilities"
+],
+"TDBCP": [
+"TORONTO DOMINION BANK",
 "financials",
 "Commercial Banks, NEC",
 "Banking"
@@ -4890,121 +4867,6 @@
 "",
 "",
 ""
-],
-"MCHPP": [
-"MICROCHIP TECHNOLOGY INC",
-"technology",
-"Semiconductors & Related Devices",
-"Electronic Equipment"
-],
-"TDBCP": [
-"TORONTO DOMINION BANK",
-"financials",
-"Commercial Banks, NEC",
-"Banking"
-],
-"AEMRF": [
-"AGNICO EAGLE MINES LTD",
-"materials",
-"Gold and Silver Ores",
-"Precious Metals",
-"i"
-],
-"WFCNP": [
-"WELLS FARGO & COMPANY/MN",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"METAM": [
-"Meta Platforms, Inc.",
-"technology",
-"Services-Computer Programming, Data Processing, Etc.",
-"Computer Software"
-],
-"CKHGY": [
-"Capitec Limited/ADR",
-"",
-"",
-""
-],
-"GOOGN": [
-"Alphabet Inc.",
-"technology",
-"Services-Computer Programming, Data Processing, Etc.",
-"Computer Software"
-],
-"GOOGM": [
-"Alphabet Inc.",
-"technology",
-"Services-Computer Programming, Data Processing, Etc.",
-"Computer Software"
-],
-"NMPWP": [
-"NATIONAL GRID PLC",
-"utilities",
-"Natural Gas Transmission",
-"Utilities"
-],
-"VYLD": [
-"JPMORGAN CHASE & CO",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"AMJB": [
-"JPMORGAN CHASE & CO",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"NMKCP": [
-"NATIONAL GRID PLC",
-"utilities",
-"Natural Gas Transmission",
-"Utilities"
-],
-"NMKBP": [
-"NATIONAL GRID PLC",
-"utilities",
-"Natural Gas Transmission",
-"Utilities"
-],
-"NEWEN": [
-"NATIONAL GRID PLC",
-"utilities",
-"Natural Gas Transmission",
-"Utilities"
-],
-"GENVR": [
-"Gen Digital Inc.",
-"technology",
-"Services-Prepackaged Software",
-"Computer Software"
-],
-"FCNCO": [
-"FIRST CITIZENS BANCSHARES INC /DE/",
-"financials",
-"State Commercial Banks",
-"Banking"
-],
-"FCNCP": [
-"FIRST CITIZENS BANCSHARES INC /DE/",
-"financials",
-"State Commercial Banks",
-"Banking"
-],
-"MGCOF": [
-"Midea Group Co., Ltd./ADR",
-"",
-"",
-""
-],
-"FCNCN": [
-"FIRST CITIZENS BANCSHARES INC /DE/",
-"financials",
-"State Commercial Banks",
-"Banking"
 ],
 "HBANZ": [
 "HUNTINGTON BANCSHARES INC /MD/",
@@ -5030,271 +4892,11 @@
 "National Commercial Banks",
 "Banking"
 ],
-"INPAP": [
-"INTERNATIONAL PAPER CO /NEW/",
-"materials",
-"Paper Mills",
-"Business Supplies"
-],
-"BBAAY": [
-"Alibaba Group Holding Ltd",
-"consumer_discretionary",
-"Services-Business Services, NEC",
-"Business Services",
-"c"
-],
-"PBNAF": [
-"PEMBINA PIPELINE CORP",
-"energy",
-"Oil & Gas Field Exploration Services",
-"Petroleum and Natural Gas"
-],
-"PPLOF": [
-"PEMBINA PIPELINE CORP",
-"energy",
-"Oil & Gas Field Exploration Services",
-"Petroleum and Natural Gas"
-],
-"PBPRF": [
-"PEMBINA PIPELINE CORP",
-"energy",
-"Oil & Gas Field Exploration Services",
-"Petroleum and Natural Gas"
-],
-"PMBPF": [
-"PEMBINA PIPELINE CORP",
-"energy",
-"Oil & Gas Field Exploration Services",
-"Petroleum and Natural Gas"
-],
-"PMMBF": [
-"PEMBINA PIPELINE CORP",
-"energy",
-"Oil & Gas Field Exploration Services",
-"Petroleum and Natural Gas"
-],
-"PPLAF": [
-"PEMBINA PIPELINE CORP",
-"energy",
-"Oil & Gas Field Exploration Services",
-"Petroleum and Natural Gas"
-],
-"SMCIP": [
-"Super Micro Computer, Inc.",
-"technology",
-"Electronic Computers",
-"Computers"
-],
-"SREA": [
-"SEMPRA",
-"utilities",
-"Gas & Other Services Combined",
-"Utilities"
-],
-"MNLCF": [
-"MANULIFE FINANCIAL CORP",
+"APOS": [
+"Apollo Global Management, Inc.",
 "financials",
-"Life Insurance",
-"Insurance"
-],
-"MNQFF": [
-"MANULIFE FINANCIAL CORP",
-"financials",
-"Life Insurance",
-"Insurance"
-],
-"MNUPF": [
-"MANULIFE FINANCIAL CORP",
-"financials",
-"Life Insurance",
-"Insurance"
-],
-"MNUFF": [
-"MANULIFE FINANCIAL CORP",
-"financials",
-"Life Insurance",
-"Insurance"
-],
-"NEMCL": [
-"NEWMONT Corp /DE/",
-"materials",
-"Gold and Silver Ores",
-"Precious Metals",
-"i"
-],
-"RVMDW": [
-"Revolution Medicines, Inc.",
-"health_care",
-"Biological Products, (No Diagnostic Substances)",
-"Pharmaceutical Products"
-],
-"EPDU": [
-"ENTERPRISE PRODUCTS PARTNERS L.P.",
-"utilities",
-"Natural Gas Transmission",
-"Utilities"
-],
-"SWZCF": [
-"SWISSCOM AG",
-"communication",
-"Telephone Communications (No Radiotelephone)",
-"Communication"
-],
-"GSCE": [
-"GOLDMAN SACHS GROUP INC",
-"financials",
-"Security Brokers, Dealers & Flotation Companies",
+"Investment Advice",
 "Trading"
-],
-"TMUSZ": [
-"T-Mobile US, Inc.",
-"communication",
-"Radiotelephone Communications",
-"Communication"
-],
-"TMUSI": [
-"T-Mobile US, Inc.",
-"communication",
-"Radiotelephone Communications",
-"Communication"
-],
-"TMUSL": [
-"T-Mobile US, Inc.",
-"communication",
-"Radiotelephone Communications",
-"Communication"
-],
-"BPPFF": [
-"BP PLC",
-"energy",
-"Petroleum Refining",
-"Petroleum and Natural Gas"
-],
-"DGP": [
-"DEUTSCHE BANK AKTIENGESELLSCHAFT",
-"financials",
-"State Commercial Banks",
-"Banking"
-],
-"DGZ": [
-"DEUTSCHE BANK AKTIENGESELLSCHAFT",
-"financials",
-"State Commercial Banks",
-"Banking"
-],
-"ADZCF": [
-"DEUTSCHE BANK AKTIENGESELLSCHAFT",
-"financials",
-"State Commercial Banks",
-"Banking"
-],
-"DEENF": [
-"DEUTSCHE BANK AKTIENGESELLSCHAFT",
-"financials",
-"State Commercial Banks",
-"Banking"
-],
-"DZZ": [
-"DEUTSCHE BANK AKTIENGESELLSCHAFT",
-"financials",
-"State Commercial Banks",
-"Banking"
-],
-"OLOXF": [
-"DEUTSCHE BANK AKTIENGESELLSCHAFT",
-"financials",
-"State Commercial Banks",
-"Banking"
-],
-"BACRP": [
-"BANK OF AMERICA CORP /DE/",
-"financials",
-"National Commercial Banks",
-"Banking"
-],
-"CMSC": [
-"CMS ENERGY CORP",
-"utilities",
-"Electric & Other Services Combined",
-"Utilities"
-],
-"CMSD": [
-"CMS ENERGY CORP",
-"utilities",
-"Electric & Other Services Combined",
-"Utilities"
-],
-"HXSCL": [
-"SK hynix Inc.",
-"technology",
-"Semiconductors & Related Devices",
-"Electronic Equipment"
-],
-"STRF": [
-"Strategy Inc",
-"financials",
-"Finance Services",
-"Banking"
-],
-"STRK": [
-"Strategy Inc",
-"financials",
-"Finance Services",
-"Banking"
-],
-"STRD": [
-"Strategy Inc",
-"financials",
-"Finance Services",
-"Banking"
-],
-"FNGO": [
-"BANK OF MONTREAL /CAN/",
-"financials",
-"Commercial Banks, NEC",
-"Banking"
-],
-"FNGS": [
-"BANK OF MONTREAL /CAN/",
-"financials",
-"Commercial Banks, NEC",
-"Banking"
-],
-"FNGU": [
-"BANK OF MONTREAL /CAN/",
-"financials",
-"Commercial Banks, NEC",
-"Banking"
-],
-"DULL": [
-"BANK OF MONTREAL /CAN/",
-"financials",
-"Commercial Banks, NEC",
-"Banking"
-],
-"FLYD": [
-"BANK OF MONTREAL /CAN/",
-"financials",
-"Commercial Banks, NEC",
-"Banking"
-],
-"BERZ": [
-"BANK OF MONTREAL /CAN/",
-"financials",
-"Commercial Banks, NEC",
-"Banking"
-],
-"BNKD": [
-"BANK OF MONTREAL /CAN/",
-"financials",
-"Commercial Banks, NEC",
-"Banking"
-],
-"BNKU": [
-"BANK OF MONTREAL /CAN/",
-"financials",
-"Commercial Banks, NEC",
-"Banking"
 ],
 "BULZ": [
 "BANK OF MONTREAL /CAN/",
@@ -5500,17 +5102,229 @@
 "Commercial Banks, NEC",
 "Banking"
 ],
-"ACGLN": [
-"ARCH CAPITAL GROUP LTD.",
+"FNGO": [
+"BANK OF MONTREAL /CAN/",
 "financials",
-"Fire, Marine & Casualty Insurance",
+"Commercial Banks, NEC",
+"Banking"
+],
+"FNGS": [
+"BANK OF MONTREAL /CAN/",
+"financials",
+"Commercial Banks, NEC",
+"Banking"
+],
+"FNGU": [
+"BANK OF MONTREAL /CAN/",
+"financials",
+"Commercial Banks, NEC",
+"Banking"
+],
+"DULL": [
+"BANK OF MONTREAL /CAN/",
+"financials",
+"Commercial Banks, NEC",
+"Banking"
+],
+"FLYD": [
+"BANK OF MONTREAL /CAN/",
+"financials",
+"Commercial Banks, NEC",
+"Banking"
+],
+"BERZ": [
+"BANK OF MONTREAL /CAN/",
+"financials",
+"Commercial Banks, NEC",
+"Banking"
+],
+"BNKD": [
+"BANK OF MONTREAL /CAN/",
+"financials",
+"Commercial Banks, NEC",
+"Banking"
+],
+"BNKU": [
+"BANK OF MONTREAL /CAN/",
+"financials",
+"Commercial Banks, NEC",
+"Banking"
+],
+"RVMDW": [
+"Revolution Medicines, Inc.",
+"health_care",
+"Biological Products, (No Diagnostic Substances)",
+"Pharmaceutical Products"
+],
+"GENVR": [
+"Gen Digital Inc.",
+"technology",
+"Services-Prepackaged Software",
+"Computer Software"
+],
+"WFCNP": [
+"WELLS FARGO & COMPANY/MN",
+"financials",
+"National Commercial Banks",
+"Banking"
+],
+"NEMCL": [
+"NEWMONT Corp /DE/",
+"materials",
+"Gold and Silver Ores",
+"Precious Metals",
+"i"
+],
+"MNUPF": [
+"MANULIFE FINANCIAL CORP",
+"financials",
+"Life Insurance",
 "Insurance"
 ],
-"ACGLO": [
-"ARCH CAPITAL GROUP LTD.",
+"MNUFF": [
+"MANULIFE FINANCIAL CORP",
 "financials",
-"Fire, Marine & Casualty Insurance",
+"Life Insurance",
 "Insurance"
+],
+"MNLCF": [
+"MANULIFE FINANCIAL CORP",
+"financials",
+"Life Insurance",
+"Insurance"
+],
+"MNQFF": [
+"MANULIFE FINANCIAL CORP",
+"financials",
+"Life Insurance",
+"Insurance"
+],
+"SWZCF": [
+"SWISSCOM AG",
+"communication",
+"Telephone Communications (No Radiotelephone)",
+"Communication"
+],
+"LLOBF": [
+"Lloyds Banking Group plc",
+"financials",
+"Commercial Banks, NEC",
+"Banking"
+],
+"GOOGN": [
+"Alphabet Inc.",
+"technology",
+"Services-Computer Programming, Data Processing, Etc.",
+"Computer Software"
+],
+"GOOGM": [
+"Alphabet Inc.",
+"technology",
+"Services-Computer Programming, Data Processing, Etc.",
+"Computer Software"
+],
+"CNDIF": [
+"CANADIAN IMPERIAL BANK OF COMMERCE /CAN/",
+"financials",
+"Commercial Banks, NEC",
+"Banking"
+],
+"NTRSO": [
+"NORTHERN TRUST CORP",
+"financials",
+"State Commercial Banks",
+"Banking"
+],
+"GSCE": [
+"GOLDMAN SACHS GROUP INC",
+"financials",
+"Security Brokers, Dealers & Flotation Companies",
+"Trading"
+],
+"MCHPP": [
+"MICROCHIP TECHNOLOGY INC",
+"technology",
+"Semiconductors & Related Devices",
+"Electronic Equipment"
+],
+"EPDU": [
+"ENTERPRISE PRODUCTS PARTNERS L.P.",
+"utilities",
+"Natural Gas Transmission",
+"Utilities"
+],
+"METAM": [
+"Meta Platforms, Inc.",
+"technology",
+"Services-Computer Programming, Data Processing, Etc.",
+"Computer Software"
+],
+"CKHGY": [
+"Capitec Limited/ADR",
+"",
+"",
+""
+],
+"NMPWP": [
+"NATIONAL GRID PLC",
+"utilities",
+"Natural Gas Transmission",
+"Utilities"
+],
+"NMKCP": [
+"NATIONAL GRID PLC",
+"utilities",
+"Natural Gas Transmission",
+"Utilities"
+],
+"NMKBP": [
+"NATIONAL GRID PLC",
+"utilities",
+"Natural Gas Transmission",
+"Utilities"
+],
+"NEWEN": [
+"NATIONAL GRID PLC",
+"utilities",
+"Natural Gas Transmission",
+"Utilities"
+],
+"VYLD": [
+"JPMORGAN CHASE & CO",
+"financials",
+"National Commercial Banks",
+"Banking"
+],
+"AMJB": [
+"JPMORGAN CHASE & CO",
+"financials",
+"National Commercial Banks",
+"Banking"
+],
+"RSNHF": [
+"RESONA HOLDINGS INC",
+"",
+"",
+""
+],
+"NSKFF": [
+"Kongsberg Gruppen ASA/ADR",
+"industrials",
+"American Depositary Receipts",
+"Personal Services",
+"c"
+],
+"KKRT": [
+"KKR & Co. Inc.",
+"financials",
+"Investment Advice",
+"Trading"
+],
+"KKRS": [
+"KKR & Co. Inc.",
+"financials",
+"Investment Advice",
+"Trading"
 ],
 "SOJD": [
 "SOUTHERN CO",
@@ -5536,11 +5350,17 @@
 "Electric Services",
 "Utilities"
 ],
-"LLOBF": [
-"Lloyds Banking Group plc",
+"ACGLN": [
+"ARCH CAPITAL GROUP LTD.",
 "financials",
-"Commercial Banks, NEC",
-"Banking"
+"Fire, Marine & Casualty Insurance",
+"Insurance"
+],
+"ACGLO": [
+"ARCH CAPITAL GROUP LTD.",
+"financials",
+"Fire, Marine & Casualty Insurance",
+"Insurance"
 ],
 "DUKB": [
 "Duke Energy CORP",
@@ -5554,6 +5374,78 @@
 "Electric & Other Services Combined",
 "Utilities"
 ],
+"FCNCO": [
+"FIRST CITIZENS BANCSHARES INC /DE/",
+"financials",
+"State Commercial Banks",
+"Banking"
+],
+"FCNCP": [
+"FIRST CITIZENS BANCSHARES INC /DE/",
+"financials",
+"State Commercial Banks",
+"Banking"
+],
+"FCNCN": [
+"FIRST CITIZENS BANCSHARES INC /DE/",
+"financials",
+"State Commercial Banks",
+"Banking"
+],
+"RYLBF": [
+"ROYAL BANK OF CANADA",
+"financials",
+"Commercial Banks, NEC",
+"Banking"
+],
+"SLFQF": [
+"SUN LIFE FINANCIAL INC",
+"financials",
+"Life Insurance",
+"Insurance"
+],
+"SLFIF": [
+"SUN LIFE FINANCIAL INC",
+"financials",
+"Life Insurance",
+"Insurance"
+],
+"SUNFF": [
+"SUN LIFE FINANCIAL INC",
+"financials",
+"Life Insurance",
+"Insurance"
+],
+"DLMAF": [
+"Dollarama Inc./ADR",
+"",
+"",
+""
+],
+"GRWLF": [
+"GREAT-WEST LIFECO INC.",
+"financials",
+"Life Insurance",
+"Insurance"
+],
+"GRWTF": [
+"GREAT-WEST LIFECO INC.",
+"financials",
+"Life Insurance",
+"Insurance"
+],
+"GWLPF": [
+"GREAT-WEST LIFECO INC.",
+"financials",
+"Life Insurance",
+"Insurance"
+],
+"MGCOF": [
+"Midea Group Co., Ltd./ADR",
+"",
+"",
+""
+],
 "SEMHF": [
 "Siemens Healthineers AG/ADR",
 "",
@@ -5566,168 +5458,65 @@
 "",
 ""
 ],
-"NSKFF": [
-"Kongsberg Gruppen ASA/ADR",
-"industrials",
-"American Depositary Receipts",
-"Personal Services",
-"c"
-],
-"KKRT": [
-"KKR & Co. Inc.",
-"financials",
-"Investment Advice",
-"Trading"
-],
-"KKRS": [
-"KKR & Co. Inc.",
-"financials",
-"Investment Advice",
-"Trading"
-],
-"APOS": [
-"Apollo Global Management, Inc.",
-"financials",
-"Investment Advice",
-"Trading"
-],
-"BAMKF": [
-"BROOKFIELD Corp /ON/",
-"real_estate",
-"Opeators of  Nonresidential Buildings",
-"Real Estate"
-],
-"BKAMF": [
-"BROOKFIELD Corp /ON/",
-"real_estate",
-"Opeators of  Nonresidential Buildings",
-"Real Estate"
-],
-"BKFAF": [
-"BROOKFIELD Corp /ON/",
-"real_estate",
-"Opeators of  Nonresidential Buildings",
-"Real Estate"
-],
-"BKFOF": [
-"BROOKFIELD Corp /ON/",
-"real_estate",
-"Opeators of  Nonresidential Buildings",
-"Real Estate"
-],
-"BRPSF": [
-"BROOKFIELD Corp /ON/",
-"real_estate",
-"Opeators of  Nonresidential Buildings",
-"Real Estate"
-],
-"BRFCF": [
-"BROOKFIELD Corp /ON/",
-"real_estate",
-"Opeators of  Nonresidential Buildings",
-"Real Estate"
-],
-"BRFAF": [
-"BROOKFIELD Corp /ON/",
-"real_estate",
-"Opeators of  Nonresidential Buildings",
-"Real Estate"
-],
-"BRCFF": [
-"BROOKFIELD Corp /ON/",
-"real_estate",
-"Opeators of  Nonresidential Buildings",
-"Real Estate"
-],
-"BKFDF": [
-"BROOKFIELD Corp /ON/",
-"real_estate",
-"Opeators of  Nonresidential Buildings",
-"Real Estate"
-],
-"BNH": [
-"BROOKFIELD Corp /ON/",
-"real_estate",
-"Opeators of  Nonresidential Buildings",
-"Real Estate"
-],
-"BNJ": [
-"BROOKFIELD Corp /ON/",
-"real_estate",
-"Opeators of  Nonresidential Buildings",
-"Real Estate"
-],
-"BROXF": [
-"BROOKFIELD Corp /ON/",
-"real_estate",
-"Opeators of  Nonresidential Buildings",
-"Real Estate"
-],
-"BXDIF": [
-"BROOKFIELD Corp /ON/",
-"real_estate",
-"Opeators of  Nonresidential Buildings",
-"Real Estate"
-],
-"JNGHF": [
-"Jiangsu Hengrui Pharmaceuticals Co., Ltd./ADR",
+"PITAF": [
+"Poste Italiane S.p.A./ADR",
 "",
 "",
 ""
 ],
-"CNDIF": [
-"CANADIAN IMPERIAL BANK OF COMMERCE /CAN/",
-"financials",
-"Commercial Banks, NEC",
-"Banking"
-],
-"RSNHF": [
-"RESONA HOLDINGS INC",
-"",
-"",
-""
-],
-"NTRSO": [
-"NORTHERN TRUST CORP",
+"DGP": [
+"DEUTSCHE BANK AKTIENGESELLSCHAFT",
 "financials",
 "State Commercial Banks",
 "Banking"
 ],
-"DLMAF": [
-"Dollarama Inc./ADR",
-"",
-"",
-""
+"DGZ": [
+"DEUTSCHE BANK AKTIENGESELLSCHAFT",
+"financials",
+"State Commercial Banks",
+"Banking"
 ],
-"UMGNF": [
-"Universal Music Group N.V./ADR",
-"",
-"",
-""
+"ADZCF": [
+"DEUTSCHE BANK AKTIENGESELLSCHAFT",
+"financials",
+"State Commercial Banks",
+"Banking"
 ],
-"SMEGF": [
-"Siemens Energy AG/ADR",
-"",
-"",
-""
+"DEENF": [
+"DEUTSCHE BANK AKTIENGESELLSCHAFT",
+"financials",
+"State Commercial Banks",
+"Banking"
 ],
-"DTK": [
-"DTE ENERGY CO",
-"utilities",
-"Electric Services",
-"Utilities"
+"DZZ": [
+"DEUTSCHE BANK AKTIENGESELLSCHAFT",
+"financials",
+"State Commercial Banks",
+"Banking"
 ],
-"DTG": [
-"DTE ENERGY CO",
-"utilities",
-"Electric Services",
-"Utilities"
+"OLOXF": [
+"DEUTSCHE BANK AKTIENGESELLSCHAFT",
+"financials",
+"State Commercial Banks",
+"Banking"
 ],
-"DTB": [
-"DTE ENERGY CO",
-"utilities",
-"Electric Services",
-"Utilities"
+"BPPFF": [
+"BP PLC",
+"energy",
+"Petroleum Refining",
+"Petroleum and Natural Gas"
+],
+"INPAP": [
+"INTERNATIONAL PAPER CO /NEW/",
+"materials",
+"Paper Mills",
+"Business Supplies"
+],
+"CHTRP": [
+"CHARTER COMMUNICATIONS, INC. /MO/",
+"communication",
+"Cable & Other Pay Television Services",
+"Communication"
 ],
 "EBGEF": [
 "ENBRIDGE INC",
@@ -5742,36 +5531,6 @@
 "Transportation"
 ],
 "EBRZF": [
-"ENBRIDGE INC",
-"industrials",
-"Pipe Lines (No Natural Gas)",
-"Transportation"
-],
-"ENBFF": [
-"ENBRIDGE INC",
-"industrials",
-"Pipe Lines (No Natural Gas)",
-"Transportation"
-],
-"ENBGF": [
-"ENBRIDGE INC",
-"industrials",
-"Pipe Lines (No Natural Gas)",
-"Transportation"
-],
-"ENBRF": [
-"ENBRIDGE INC",
-"industrials",
-"Pipe Lines (No Natural Gas)",
-"Transportation"
-],
-"ENNPF": [
-"ENBRIDGE INC",
-"industrials",
-"Pipe Lines (No Natural Gas)",
-"Transportation"
-],
-"EBBGF": [
 "ENBRIDGE INC",
 "industrials",
 "Pipe Lines (No Natural Gas)",
@@ -5813,6 +5572,36 @@
 "Pipe Lines (No Natural Gas)",
 "Transportation"
 ],
+"ENBFF": [
+"ENBRIDGE INC",
+"industrials",
+"Pipe Lines (No Natural Gas)",
+"Transportation"
+],
+"ENBGF": [
+"ENBRIDGE INC",
+"industrials",
+"Pipe Lines (No Natural Gas)",
+"Transportation"
+],
+"ENBRF": [
+"ENBRIDGE INC",
+"industrials",
+"Pipe Lines (No Natural Gas)",
+"Transportation"
+],
+"ENNPF": [
+"ENBRIDGE INC",
+"industrials",
+"Pipe Lines (No Natural Gas)",
+"Transportation"
+],
+"EBBGF": [
+"ENBRIDGE INC",
+"industrials",
+"Pipe Lines (No Natural Gas)",
+"Transportation"
+],
 "PFH": [
 "PRUDENTIAL FINANCIAL INC",
 "financials",
@@ -5831,11 +5620,144 @@
 "Life Insurance",
 "Insurance"
 ],
+"HXSCL": [
+"SK hynix Inc.",
+"technology",
+"Semiconductors & Related Devices",
+"Electronic Equipment"
+],
 "GDERF": [
 "Galderma Group AG/ADR",
 "",
 "",
 ""
+],
+"PBNAF": [
+"PEMBINA PIPELINE CORP",
+"energy",
+"Oil & Gas Field Exploration Services",
+"Petroleum and Natural Gas"
+],
+"BBAAY": [
+"Alibaba Group Holding Ltd",
+"consumer_discretionary",
+"Services-Business Services, NEC",
+"Business Services",
+"c"
+],
+"PPLOF": [
+"PEMBINA PIPELINE CORP",
+"energy",
+"Oil & Gas Field Exploration Services",
+"Petroleum and Natural Gas"
+],
+"PBPRF": [
+"PEMBINA PIPELINE CORP",
+"energy",
+"Oil & Gas Field Exploration Services",
+"Petroleum and Natural Gas"
+],
+"PMBPF": [
+"PEMBINA PIPELINE CORP",
+"energy",
+"Oil & Gas Field Exploration Services",
+"Petroleum and Natural Gas"
+],
+"PMMBF": [
+"PEMBINA PIPELINE CORP",
+"energy",
+"Oil & Gas Field Exploration Services",
+"Petroleum and Natural Gas"
+],
+"PPLAF": [
+"PEMBINA PIPELINE CORP",
+"energy",
+"Oil & Gas Field Exploration Services",
+"Petroleum and Natural Gas"
+],
+"JNGHF": [
+"Jiangsu Hengrui Pharmaceuticals Co., Ltd./ADR",
+"",
+"",
+""
+],
+"SMEGF": [
+"Siemens Energy AG/ADR",
+"",
+"",
+""
+],
+"STRF": [
+"Strategy Inc",
+"financials",
+"Finance Services",
+"Banking"
+],
+"STRK": [
+"Strategy Inc",
+"financials",
+"Finance Services",
+"Banking"
+],
+"STRD": [
+"Strategy Inc",
+"financials",
+"Finance Services",
+"Banking"
+],
+"DTB": [
+"DTE ENERGY CO",
+"utilities",
+"Electric Services",
+"Utilities"
+],
+"DTK": [
+"DTE ENERGY CO",
+"utilities",
+"Electric Services",
+"Utilities"
+],
+"DTG": [
+"DTE ENERGY CO",
+"utilities",
+"Electric Services",
+"Utilities"
+],
+"TMUSZ": [
+"T-Mobile US, Inc.",
+"communication",
+"Radiotelephone Communications",
+"Communication"
+],
+"TMUSI": [
+"T-Mobile US, Inc.",
+"communication",
+"Radiotelephone Communications",
+"Communication"
+],
+"TMUSL": [
+"T-Mobile US, Inc.",
+"communication",
+"Radiotelephone Communications",
+"Communication"
+],
+"BACRP": [
+"BANK OF AMERICA CORP /DE/",
+"financials",
+"National Commercial Banks",
+"Banking"
+],
+"CMSC": [
+"CMS ENERGY CORP",
+"utilities",
+"Electric & Other Services Combined",
+"Utilities"
+],
+"CMSD": [
+"CMS ENERGY CORP",
+"utilities",
+"Electric & Other Services Combined",
+"Utilities"
 ]
 },
 "top": 500
