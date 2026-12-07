@@ -1,0 +1,35 @@
+AFMX Weekly No. 3: Payrolls fell by 6,000. The Fed decides this week.
+
+AFMX Weekly · No. 3 · December 8, 2026
+Watch · 42
+OFR rank: financial stress higher than on 42% of days since 2000 (data of December 2, 2026)
+Past frequency, not a forecast: 13% of Watch days since 2004 were followed by a fall of more than 10% within three months (any day: 14%). That is no more than on an average day, so this state is not a warning by itself. Since 2020, though, it was a little more often (19% against 16%).
+
+Payrolls fell by 6,000. The Fed decides this week.
+
+All 23 cards are open. None got worse, eased or was resolved since No. 2. Eleven of them are new: cards outside the US, added on November 29 and 30.
+
+GOOD NEWS THAT LEFT THE RISK IN PLACE
+- The jobs report eased the case for a rate rise. Payrolls were flat in November (-6,000) and hourly pay rose 0.2%, half of October's 0.4%. The measure it did not move: the 2-year Treasury yield was 0.79 points above the top of the Fed's range on December 4, the day of the report. It was 0.61 on November 25. Above zero means bond prices show rate rises ahead.
+- Financial stress fell. The OFR rank went from 48 to 42 in a week. The measure it did not move: of the 39 numeric measures that would resolve a card, 0 are met.
+
+NEW FACTS THIS WEEK
+- Three short questions were scored. Before the jobs report we wrote odds on three numbers: unemployment at 4.2% or higher (35%), payrolls up 100,000 or more (55%), hourly pay up 0.4% or more (25%). None happened. We leaned the wrong way on payrolls. The score is 0.16, against 0.25 for someone who always says 50%. Lower is better, and three questions say very little. https://github.com/ksjaj-hub/risk-ledger/blob/main/questions/README.md
+- Eight more are open. Three were written on November 28 and not revised since: the Fed raises its range on December 9 (80%), November consumer prices rise 0.4% or more on the month (40%), core prices rise 0.3% or more (60%). The 80% was written before the jobs report. Five more were added on December 4, on producer prices (December 15), import prices (December 17) and PCE inflation (December 23). https://github.com/ksjaj-hub/risk-ledger/blob/main/questions/README.md
+- Correction to No. 2. No. 2 said official yields appear on the next business day, so the first reading after the jobs report would come on Monday, December 7. That was wrong. The Treasury publishes the same evening, and the December 4 reading was in our record a few hours after the close. https://github.com/ksjaj-hub/risk-ledger/blob/main/market/check.json
+- The first card is scored on Saturday. Government funding runs out on December 11. On November 27 we wrote 70% resolved and 12% worsened by December 12. At the card's last check, on December 4, no funding law had been recorded. https://github.com/ksjaj-hub/risk-ledger/blob/main/events/2026-us-appropriations-lapse.json
+
+DATES AHEAD
+- Tue, Dec 8: Reserve Bank of Australia rate decision
+- Wed, Dec 9 2:00 p.m. ET: Fed decision, with new projections
+- Thu, Dec 10 8:30 a.m. ET: US consumer prices for November
+- Fri, Dec 11: US government funding expires
+- Dec 15 to 18: Six more cards have a date
+- Wed, Dec 23 8:30 a.m. ET: US PCE inflation for November
+
+Read the full note: https://ksjaj-hub.github.io/risk-ledger/weekly/3.html
+
+AFMX describes risk conditions. Nothing here is advice to buy or sell anything.
+You are getting this because you asked for the AFMX weekly note. To stop, reply to this email with the word remove, or use the form on the privacy page.
+https://ksjaj-hub.github.io/risk-ledger/privacy.html
+AFMX.risk@gmail.com
