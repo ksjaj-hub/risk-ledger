@@ -152,7 +152,8 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
       // the signup page and the common frame (stage 4 of the design of 2026-12-02), on a 375 x 812 phone in this language: the email field,
       // the button and the "not built yet, no payment" line on the first screen; two required fields; the page within two screens with its
       // folds closed; no tap target under 44px with every fold open; a ticker from the home page arrives filled in; the six menu items fit
-      // without sideways scrolling; the footer within 140px, its data sources folded except on the Market tab
+      // without sideways scrolling; the footer within 160px (the FRED notice stays unfolded on every tab, as its terms ask), its other
+      // data sources folded except on the Market tab
       if(w===390){const sc=await b.newContext({viewport:{width:375,height:812},locale:loc}),s=await sc.newPage();s.on("pageerror",()=>errs++);
         await s.goto("http://localhost:8791/alerts.html?tk=NVDA");await s.waitForLoadState("networkidle").catch(()=>{});await s.waitForTimeout(400);
         sign.push(...(await s.evaluate(()=>{const bad=[],bot=e=>e?e.getBoundingClientRect().bottom+scrollY:1e9;
@@ -166,7 +167,7 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
           if(sm.length)bad.push(sm.length+" tap targets under 44px with folds open: "+(sm[0].textContent||sm[0].id).trim().slice(0,20));return bad})).map(x=>loc+" signup: "+x));
         for(const h of ["/","/#record"]){await s.goto("http://localhost:8791"+h);await s.reload();await s.waitForTimeout(600);
           sign.push(...(await s.evaluate(rec=>{const bad=[],n=document.querySelector("#tabs .wrap"),f=document.querySelector("footer"),d=document.getElementById("footd");
-            if(n.scrollWidth>n.clientWidth)bad.push("menu scrolls sideways");if(!rec&&f.getBoundingClientRect().height>140)bad.push("footer "+Math.round(f.getBoundingClientRect().height)+"px");
+            if(n.scrollWidth>n.clientWidth)bad.push("menu scrolls sideways");if(!rec&&f.getBoundingClientRect().height>160)bad.push("footer "+Math.round(f.getBoundingClientRect().height)+"px");
             if(!d||d.open!==rec)bad.push("data sources "+(rec?"folded on the Market tab":"open off the Market tab"));return bad},h==="/#record")).map(x=>loc+" "+h+": "+x))}
         await sc.close()}
       await c.close()}
@@ -174,7 +175,7 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
   add("screen","no_script_errors",errs===0,`${errs} errors`,"0");
   add("screen","risk_list",list.length===0,`${list.length} problems${list.length?": "+list.slice(0,3).join("; "):""}`,"0 (Risks list within 4 phone screens, 8 rows first, deadline order, both odds named on every row; home within 2 screens on a notice day)");
   add("screen","open_card",card.length===0,`${card.length} problems${card.length?": "+card.slice(0,3).join("; "):""}`,"0 (every opened card within 2.5 phone screens with folds closed; numbers and alert link on its first screen; six folds at most)");
-  add("screen","signup_and_frame",sign.length===0,`${sign.length} problems${sign.length?": "+sign.slice(0,3).join("; "):""}`,"0 (signup: email field, button and no-payment line on the first 375 x 812 screen, 2 required fields, within 2 screens with folds closed, no tap target under 44px; menu fits; footer within 140px, data sources open only on Market)");
+  add("screen","signup_and_frame",sign.length===0,`${sign.length} problems${sign.length?": "+sign.slice(0,3).join("; "):""}`,"0 (signup: email field, button and no-payment line on the first 375 x 812 screen, 2 required fields, within 2 screens with folds closed, no tap target under 44px; menu fits; footer within 160px with the FRED notice unfolded, data sources open only on Market)");
   add("screen","home_entrance",home.length===0,`${home.length} problems${home.length?": "+home.slice(0,3).join("; "):""}`,"0 (ticker box on the first phone screen, home within 2 screens, one email field, every named ticker gives its cards, the opened filings fold has 44px tap targets)");
   add("screen","no_sideways_scroll",scroll===0,`${scroll} pages scroll sideways`,"0");
   add("screen","internal_links",broken.length===0,`${broken.length} broken${broken.length?": "+[...new Set(broken)].slice(0,3).join(", "):""}`,"0 (links inside the site; outside links are not checked)");

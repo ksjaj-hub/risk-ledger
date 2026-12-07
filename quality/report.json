@@ -1,5 +1,5 @@
 {
- "checked_at_utc": "2026-12-07T18:03Z",
+ "checked_at_utc": "2026-12-07T18:11Z",
  "passed": 26,
  "total": 27,
  "checks": [
@@ -141,7 +141,7 @@
    "id": "signup_and_frame",
    "pass": true,
    "now": "0 problems",
-   "bar": "0 (signup: email field, button and no-payment line on the first 375 x 812 screen, 2 required fields, within 2 screens with folds closed, no tap target under 44px; menu fits; footer within 140px, data sources open only on Market)"
+   "bar": "0 (signup: email field, button and no-payment line on the first 375 x 812 screen, 2 required fields, within 2 screens with folds closed, no tap target under 44px; menu fits; footer within 160px with the FRED notice unfolded, data sources open only on Market)"
   },
   {
    "area": "screen",

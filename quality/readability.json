@@ -1,5 +1,5 @@
 {
- "measured_at_utc": "2026-12-07T18:03Z",
+ "measured_at_utc": "2026-12-07T18:11Z",
  "label": "",
  "viewport": "390x844",
  "tabs": {
@@ -64,7 +64,7 @@
     "title": "섹터 · AFMX"
    },
    "past": {
-    "screens": 2.3,
+    "screens": 2.4,
     "chars": 3126,
     "small_pct": 0,
     "tiny_pct": 0,
@@ -87,7 +87,7 @@
     "title": "사례 · AFMX"
    },
    "record": {
-    "screens": 2.6,
+    "screens": 2.7,
     "chars": 2880,
     "small_pct": 0,
     "tiny_pct": 0,
@@ -224,7 +224,7 @@
     "title": "Cases · AFMX"
    },
    "record": {
-    "screens": 2.9,
+    "screens": 3,
     "chars": 5294,
     "small_pct": 0,
     "tiny_pct": 0,
@@ -244,7 +244,7 @@
     "title": "Market · AFMX"
    },
    "method": {
-    "screens": 3.3,
+    "screens": 3.4,
     "chars": 9679,
     "small_pct": 0,
     "tiny_pct": 0,
