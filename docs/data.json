@@ -1576,6 +1576,7 @@
 },
 "question_score": {
 "settled": 3,
+"releases_settled": 1,
 "brier": 0.1625,
 "always_50pct": 0.25,
 "no_change": 0.6667
