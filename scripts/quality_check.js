@@ -64,7 +64,7 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
 // screen
 (async()=>{
   const srv=spawn("python3",["-m","http.server","8791"],{cwd:path.join(ROOT,"docs"),stdio:"ignore"});await new Promise(r=>setTimeout(r,900));
-  const b=await chromium.launch();let errs=0,scroll=0,missing=[],broken=[],lowc=[],kbd=[],home=["home entrance not checked"],list=[],card=[];
+  const b=await chromium.launch();let errs=0,scroll=0,missing=[],broken=[],lowc=[],kbd=[],home=["home entrance not checked"],list=[],card=[],sign=[];
   try{
     for(const [w,loc] of [[390,"ko-KR"],[390,"en-US"],[1200,"en-US"]]){
       const c=await b.newContext({viewport:{width:w,height:900},locale:loc});const p=await c.newPage();p.on("pageerror",()=>errs++);
@@ -149,11 +149,32 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
       if(w===390&&loc==="ko-KR"){await p.goto("http://localhost:8791/");await p.waitForTimeout(400);
         missing=await p.evaluate(async()=>{await Promise.all([loadT("en"),loadT("ko")]);const f=(o,pre="")=>Object.entries(o).flatMap(([k,v])=>v&&typeof v==="object"&&!Array.isArray(v)?f(v,pre+k+"."):[pre+k]);const a=new Set(f(T.en)),k=new Set(f(T.ko));return [...a].filter(x=>!k.has(x)).map(x=>"ko:"+x).concat([...k].filter(x=>!a.has(x)&&!x.startsWith("comp.")).map(x=>"en:"+x))}).catch(()=>["could not read strings"]);
       }
+      // the signup page and the common frame (stage 4 of the design of 2026-12-02), on a 375 x 812 phone in this language: the email field,
+      // the button and the "not built yet, no payment" line on the first screen; two required fields; the page within two screens with its
+      // folds closed; no tap target under 44px with every fold open; a ticker from the home page arrives filled in; the six menu items fit
+      // without sideways scrolling; the footer within 140px, its data sources folded except on the Market tab
+      if(w===390){const sc=await b.newContext({viewport:{width:375,height:812},locale:loc}),s=await sc.newPage();s.on("pageerror",()=>errs++);
+        await s.goto("http://localhost:8791/alerts.html?tk=NVDA");await s.waitForLoadState("networkidle").catch(()=>{});await s.waitForTimeout(400);
+        sign.push(...(await s.evaluate(()=>{const bad=[],bot=e=>e?e.getBoundingClientRect().bottom+scrollY:1e9;
+          for(const [k,e] of [["email field",document.getElementById("em")],["button",document.querySelector("#wf .btn")],["no-payment line",document.querySelector("#wf .nb")]])if(bot(e)>812)bad.push(k+" below the first screen ("+Math.round(bot(e))+"px)");
+          const rq=document.querySelectorAll("#wf [required]").length;if(rq!==2)bad.push(rq+" required fields, not 2");
+          const sh=document.documentElement.scrollHeight/812;if(sh>2)bad.push("page is "+sh.toFixed(2)+" screens with folds closed");
+          if(document.getElementById("tk").value!=="NVDA"||!document.getElementById("pkn").textContent)bad.push("ticker from the home page not carried over");
+          document.querySelectorAll("main details").forEach(d=>{d.hidden=false;d.open=true});
+          const vis=e=>{const r=e.getBoundingClientRect();return r.height>0&&r.width>0};
+          const sm=[...document.querySelectorAll("main a,main button,main summary,main select,main input")].filter(vis).filter(e=>!(e.tagName==="A"&&getComputedStyle(e).display==="inline")&&!e.closest(".hp")&&!(e.tagName==="INPUT"&&e.closest("label")&&e.closest("label").getBoundingClientRect().height>=44)).filter(e=>e.getBoundingClientRect().height<44);
+          if(sm.length)bad.push(sm.length+" tap targets under 44px with folds open: "+(sm[0].textContent||sm[0].id).trim().slice(0,20));return bad})).map(x=>loc+" signup: "+x));
+        for(const h of ["/","/#record"]){await s.goto("http://localhost:8791"+h);await s.reload();await s.waitForTimeout(600);
+          sign.push(...(await s.evaluate(rec=>{const bad=[],n=document.querySelector("#tabs .wrap"),f=document.querySelector("footer"),d=document.getElementById("footd");
+            if(n.scrollWidth>n.clientWidth)bad.push("menu scrolls sideways");if(!rec&&f.getBoundingClientRect().height>140)bad.push("footer "+Math.round(f.getBoundingClientRect().height)+"px");
+            if(!d||d.open!==rec)bad.push("data sources "+(rec?"folded on the Market tab":"open off the Market tab"));return bad},h==="/#record")).map(x=>loc+" "+h+": "+x))}
+        await sc.close()}
       await c.close()}
   }finally{await b.close();srv.kill()}
   add("screen","no_script_errors",errs===0,`${errs} errors`,"0");
   add("screen","risk_list",list.length===0,`${list.length} problems${list.length?": "+list.slice(0,3).join("; "):""}`,"0 (Risks list within 4 phone screens, 8 rows first, deadline order, both odds named on every row; home within 2 screens on a notice day)");
   add("screen","open_card",card.length===0,`${card.length} problems${card.length?": "+card.slice(0,3).join("; "):""}`,"0 (every opened card within 2.5 phone screens with folds closed; numbers and alert link on its first screen; six folds at most)");
+  add("screen","signup_and_frame",sign.length===0,`${sign.length} problems${sign.length?": "+sign.slice(0,3).join("; "):""}`,"0 (signup: email field, button and no-payment line on the first 375 x 812 screen, 2 required fields, within 2 screens with folds closed, no tap target under 44px; menu fits; footer within 140px, data sources open only on Market)");
   add("screen","home_entrance",home.length===0,`${home.length} problems${home.length?": "+home.slice(0,3).join("; "):""}`,"0 (ticker box on the first phone screen, home within 2 screens, one email field, every named ticker gives its cards, the opened filings fold has 44px tap targets)");
   add("screen","no_sideways_scroll",scroll===0,`${scroll} pages scroll sideways`,"0");
   add("screen","internal_links",broken.length===0,`${broken.length} broken${broken.length?": "+[...new Set(broken)].slice(0,3).join(", "):""}`,"0 (links inside the site; outside links are not checked)");
