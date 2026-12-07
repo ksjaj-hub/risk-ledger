@@ -1,11 +1,11 @@
 {
- "generated_at_utc": "2026-12-07T17:56Z",
+ "generated_at_utc": "2026-12-01T23:48Z",
  "warning": "Hindsight on today's OFR vintage. Not part of the ledger. Not a forecast. Plan: preregistration.json.",
  "fixture": false,
  "ofr_file": {
-  "rows": 6816,
+  "rows": 6812,
   "first": "2000-01-03",
-  "last": "2026-12-03"
+  "last": "2026-11-27"
  },
  "judged_sample": {
   "from": "2007-01-03",
@@ -16,11 +16,11 @@
  "criteria": {
   "N1": {
    "v4": 0.677,
-   "v3_long": 0.624,
-   "difference": 0.053,
+   "v3_long": 0.625,
+   "difference": 0.052,
    "interval_95": [
-    -0.014,
-    0.114
+    -0.015,
+    0.112
    ],
    "pass": true
   },
@@ -34,7 +34,7 @@
   },
   "N3": {
    "v4_changes_per_year": 3.289,
-   "v3_long_changes_per_year": 12.641,
+   "v3_long_changes_per_year": 12.538,
    "pass": true
   }
  },
