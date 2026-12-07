@@ -1,12 +1,12 @@
 {
- "measured_at_utc": "2026-12-04T07:58Z",
+ "measured_at_utc": "2026-12-07T18:17Z",
  "label": "",
  "viewport": "390x844",
  "tabs": {
   "ko": {
    "home": {
-    "screens": 1.8,
-    "chars": 549,
+    "screens": 1.7,
+    "chars": 556,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
@@ -24,7 +24,7 @@
     "title": "AFMX: 내 종목에 걸린 리스크 보기"
    },
    "risks": {
-    "screens": 2.1,
+    "screens": 2,
     "chars": 1181,
     "small_pct": 0,
     "tiny_pct": 0,
@@ -44,7 +44,7 @@
     "first_card_open_screens": 1.2
    },
    "sectors": {
-    "screens": 2.5,
+    "screens": 2.4,
     "chars": 1338,
     "small_pct": 0,
     "tiny_pct": 0,
@@ -84,11 +84,11 @@
     "first_heading": 1,
     "landmarks": 4,
     "skip_link": true,
-    "title": "과거 · AFMX"
+    "title": "사례 · AFMX"
    },
    "record": {
-    "screens": 2.5,
-    "chars": 2879,
+    "screens": 2.7,
+    "chars": 2880,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
@@ -104,10 +104,10 @@
     "first_heading": 1,
     "landmarks": 4,
     "skip_link": true,
-    "title": "기록 · AFMX"
+    "title": "시장 · AFMX"
    },
    "method": {
-    "screens": 3.4,
+    "screens": 3.3,
     "chars": 5036,
     "small_pct": 0,
     "tiny_pct": 0,
@@ -127,7 +127,7 @@
     "title": "방법 · AFMX"
    },
    "weekly": {
-    "screens": 1.1,
+    "screens": 1,
     "chars": 301,
     "small_pct": 0,
     "tiny_pct": 0,
@@ -146,8 +146,8 @@
   },
   "en": {
    "home": {
-    "screens": 1.9,
-    "chars": 915,
+    "screens": 1.7,
+    "chars": 932,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
@@ -163,7 +163,7 @@
     "title": "AFMX: See which open risks touch your stocks"
    },
    "risks": {
-    "screens": 2.2,
+    "screens": 2.1,
     "chars": 2172,
     "small_pct": 0,
     "tiny_pct": 0,
@@ -182,7 +182,7 @@
     "title": "Risks · AFMX"
    },
    "sectors": {
-    "screens": 2.7,
+    "screens": 2.6,
     "chars": 2780,
     "small_pct": 0,
     "tiny_pct": 0,
@@ -201,8 +201,8 @@
     "title": "Sectors · AFMX"
    },
    "past": {
-    "screens": 2.7,
-    "chars": 5817,
+    "screens": 2.6,
+    "chars": 5818,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
@@ -221,11 +221,11 @@
     "first_heading": 1,
     "landmarks": 4,
     "skip_link": true,
-    "title": "Past · AFMX"
+    "title": "Cases · AFMX"
    },
    "record": {
-    "screens": 2.8,
-    "chars": 5293,
+    "screens": 3,
+    "chars": 5294,
     "small_pct": 0,
     "tiny_pct": 0,
     "min_px": 13,
@@ -241,10 +241,10 @@
     "first_heading": 1,
     "landmarks": 4,
     "skip_link": true,
-    "title": "Record · AFMX"
+    "title": "Market · AFMX"
    },
    "method": {
-    "screens": 3.5,
+    "screens": 3.4,
     "chars": 9679,
     "small_pct": 0,
     "tiny_pct": 0,
@@ -266,7 +266,7 @@
     "title": "Method · AFMX"
    },
    "weekly": {
-    "screens": 1.1,
+    "screens": 1,
     "chars": 473,
     "small_pct": 0,
     "tiny_pct": 0,
