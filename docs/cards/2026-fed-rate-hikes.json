@@ -212,7 +212,7 @@
 "ko": "2년 국채 금리에서 연준 목표 범위 상단을 뺀 값",
 "unit": "pt",
 "value": 0.79,
-"as_of": "2026-12-04",
+"as_of": "2026-12-07",
 "percentile_5y": 84,
 "shows": true,
 "rule": "above_zero"
@@ -221,9 +221,9 @@
 "en": "Inflation priced into 5-year Treasuries",
 "ko": "5년 국채에 반영된 기대 물가",
 "unit": "pct",
-"value": 2.12,
-"as_of": "2026-12-04",
-"percentile_5y": 6,
+"value": 2.11,
+"as_of": "2026-12-07",
+"percentile_5y": 5,
 "shows": false,
 "rule": "high_in_5y"
 }
