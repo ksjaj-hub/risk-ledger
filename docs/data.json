@@ -35,17 +35,13 @@
 "latest": {
 "schema": 1,
 "market": "US",
-"recorded_at_utc": "2026-12-04T21:31:10Z",
+"recorded_at_utc": "2026-12-08T03:03:56Z",
 "rule_version": "v4",
 "rule_sha256": "02cd8acb9402434157b0307f477b6da9b15f50fdf094f9ed200cb2233f0e4581",
-"state": "Watch",
-"score": 42,
+"state": "Calm",
+"score": 33,
 "indicated_state": "Calm",
 "recent_indicated_states": [
-{
-"date": "2026-11-26",
-"indicated": "Watch"
-},
 {
 "date": "2026-11-27",
 "indicated": "Calm"
@@ -61,27 +57,31 @@
 {
 "date": "2026-12-02",
 "indicated": "Calm"
+},
+{
+"date": "2026-12-03",
+"indicated": "Calm"
 }
 ],
 "components": {
 "financial_stress": {
-"observation_date": "2026-12-02",
+"observation_date": "2026-12-03",
 "level": 0,
 "label": "Low",
-"value": 42,
-"index_value": -1.783,
+"value": 33,
+"index_value": -2.227,
 "ranked_against": {
 "from": "2000-01-03",
-"observations": 6815
+"observations": 6816
 }
 }
 },
 "previous_record": {
-"path": "records/us/2026/2026-12-03.json",
-"sha256": "a961eba5f6089786d6bc5f084ecf10609bf5c8ac287fd62faef28efd1ac11efe"
+"path": "records/us/2026/2026-12-04.json",
+"sha256": "60df0bcc9fe37fda56dd871013e114adad43b8e615608b4b2253d082054ba2ae"
 },
 "note": "Risk state only. Not a forecast and not investment advice.",
-"_path": "records/us/2026/2026-12-04.json"
+"_path": "records/us/2026/2026-12-08.json"
 },
 "history": [
 {
@@ -142,6 +142,12 @@
 "date": "2026-12-04",
 "state": "Watch",
 "score": 42,
+"rule": "v4"
+},
+{
+"date": "2026-12-08",
+"state": "Calm",
+"score": 33,
 "rule": "v4"
 }
 ],
@@ -234,6 +240,25 @@
 "record": "records/us/2026/2026-12-02.json",
 "note": "Risk state only. Not a forecast and not investment advice.",
 "_path": "alerts/us/2026/2026-12-02.json"
+},
+{
+"schema": 1,
+"market": "US",
+"issued_at_utc": "2026-12-08T03:03:56Z",
+"type": "change",
+"rule_version": "v4",
+"state": "Calm",
+"score": 33,
+"changes": [
+{
+"what": "state",
+"from": "Watch",
+"to": "Calm"
+}
+],
+"record": "records/us/2026/2026-12-08.json",
+"note": "Risk state only. Not a forecast and not investment advice.",
+"_path": "alerts/us/2026/2026-12-08.json"
 }
 ],
 "events": [

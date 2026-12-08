@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "market": "US",
+  "issued_at_utc": "2026-12-08T03:03:56Z",
+  "type": "change",
+  "rule_version": "v4",
+  "state": "Calm",
+  "score": 33,
+  "changes": [
+    {
+      "what": "state",
+      "from": "Watch",
+      "to": "Calm"
+    }
+  ],
+  "record": "records/us/2026/2026-12-08.json",
+  "note": "Risk state only. Not a forecast and not investment advice."
+}
