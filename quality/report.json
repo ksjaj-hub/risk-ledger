@@ -1,5 +1,5 @@
 {
- "checked_at_utc": "2026-12-07T19:06Z",
+ "checked_at_utc": "2026-12-08T03:09Z",
  "passed": 27,
  "total": 28,
  "checks": [
@@ -56,7 +56,7 @@
    "area": "content",
    "id": "freshness",
    "pass": false,
-   "now": "6/23 open cards reviewed in the last 7 days",
+   "now": "1/23 open cards reviewed in the last 7 days",
    "bar": "all open cards"
   },
   {
@@ -196,7 +196,7 @@
    "area": "screen",
    "id": "page_weight",
    "pass": true,
-   "now": "first screen 204 KB in English, 219 KB in Korean; with every card and tab opened 523 KB and 542 KB",
+   "now": "first screen 205 KB in English, 220 KB in Korean; with every card and tab opened 524 KB and 543 KB",
    "bar": "300 KB or less on the first screen, in both languages"
   }
  ],
