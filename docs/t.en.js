@@ -78,7 +78,7 @@ subw:s=>`This week: “${s}”`,subp:"One short note a week. Free.",
 // Risks list (stage 2): one row shape, caveat tags, filter chips
 tgu:"SEC probe unconfirmed",tgp:"link press-reported",lscond:"Conditions",lsmulti:"2+ regions",tgs:"below our criteria",
 lsum:(n,d,r)=>`${n} open. Record began ${d}; ${r?r+" resolved":"none resolved yet"}.`,
-lsun:(s,d)=>s?`Odds are AFMX's judgment; ${s} scored so far.`:"Odds are AFMX's judgment, not scored yet"+(d?`: first scoring ${d}.`:"."),
+lsq:(n,r,b,h)=>`Short questions on official numbers: ${n} scored, ${r===1?"all from one release":"from "+r+" releases"}. AFMX ${b}, always 50% ${h}. Lower is better; too few to mean much yet.`,lsqk:"See them",lsun:(s,d)=>s?`Card odds are AFMX's judgment; ${s} scored so far.`:"Card odds are AFMX's judgment, not scored yet"+(d?`: first scoring ${d}.`:"."),
 lsl:"Show",lsd:"Soonest",lsm:"My sectors",lspick:"No sectors picked yet.",lsnone:"No open risk here.",lsall:n=>`Show all ${n}`,
 // Opened card (stage 3): number boxes, what it touches, six folds
 c3d:d=>"days to "+d,c3o:["Resolved","Neither","Worsened","Both"],c3s:d=>"settled "+d,c3p:d=>"days past "+d+", not yet settled",c1def:"Resolves: every resolution condition is met by the deadline. Worsens: a worsening condition is reached by then.",

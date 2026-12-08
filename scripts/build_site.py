@@ -57,6 +57,9 @@ for _e in data["events"]:
         _e["selection_mark"] = _sel[_e["id"]]["mark"]
 _fs = json.loads((ROOT / "forecasts" / "scorecard.json").read_text()) if (ROOT / "forecasts" / "scorecard.json").exists() else {}
 data["aids"]["forecast_score"] = {k: _fs.get(k) for k in ("settled", "brier", "yardstick_nothing_happens", "next_deadline")}
+# short questions on official releases, scored in public (questions/scorecard.json, written by scripts/questions.py)
+_qs = json.loads((ROOT / "questions" / "scorecard.json").read_text()) if (ROOT / "questions" / "scorecard.json").exists() else {}
+data["aids"]["question_score"] = {k: _qs.get(k) for k in ("settled", "releases_settled", "brier", "always_50pct", "no_change")}
 # card -> sector links with an evidence level, and a per-sector score. Reading aid, see sensitivity/README.md
 def _j(name, default):
     p = ROOT / "sensitivity" / name
