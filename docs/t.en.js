@@ -59,7 +59,7 @@ tklv:{direct:"about this sector",strong:"past data: strong",moderate:"past data:
 tkmore:(n,s)=>`${n} more: see ${s} in Sectors`,tkcta:"Email me when any of these change",
 tkpick:q=>`Several companies match “${q}”`,tkcards:(q,n)=>`${n===1?"1 open risk matches":n+" open risks match"} “${q}”`,
 tkno:q=>`“${q}” is not in our table yet`,tknop:n=>`The table has the ${n} US-listed companies with the largest public float stated to the SEC, and the first ${n} on the SEC's company list (it includes large foreign companies); also their share classes and the tickers named on cards. Try a risk word such as oil or tariff, or see every open risk.`,
-pres:"Resolves",pwor:"Worsens",met:(m,n)=>`${m} of ${n} met`,by:d=>"by "+d,left:n=>n===0?"due today":n===1?"1 day left":n+" days left",
+wsince:(d,p,w)=>`Recorded as worsened on ${d}. AFMX had put worsening at ${p}% on ${w}. That number stays and is scored.`,pres:"Resolves",pwor:"Worsens",met:(m,n)=>`${m} of ${n} met`,by:d=>"by "+d,left:n=>n===0?"due today":n===1?"1 day left":n+" days left",
 // filings fold in the ticker box (scripts/ticker_filings.py)
 fis:n=>`What its filings first wrote about · ${n||"none"}`,fiwhat:(r,d)=>`From its 10-K and 10-Q filings of the last two years (${r} read). Each line is the first time in 400 days that it wrote about one of 12 themes, quoted in English as filed.`,
 fisec:f=>`${f} on sec.gov`,ficard:"Open card:",fiafmx:"AFMX’s link",
@@ -69,7 +69,7 @@ fichk:d=>`Filings last read ${d}. Read again on US business days.`,fistale:d=>`F
 fino:"It files no 10-K or 10-Q (a fund, or a foreign company that files other forms), so there are no filings to read here.",
 fiout:"No filing sentences for this company yet: the reading check for these companies did not pass.",fiold:"reading stopped",fifail:"Filings could not be loaded.",
 up:"Coming up, next 7 days",upm:n=>`${n} more this week`,upn:"Nothing dated in the next 7 days. The nearest:",upc:s=>"bears on: "+s,ind:n=>n===1?"in 1 day":"in "+n+" days",
-mph:"Open risks by region",mpsum:(n,d)=>`${n} open. Record began ${d}.`,all:n=>"See all ›",tkall:n=>`See all ${n} open risks`,
+mph:"Open risks by region",mpsum:(n,w,d)=>`${n-w} open${w?`, ${w} worsened`:""}. Record began ${d}.`,all:n=>"See all ›",tkall:n=>`See all ${n} open risks`,
 mpt:"Tap a region for its risks.",mpall:"Global",mpallh:"Risks that reach more than one region",mpbs:n=>`Global: ${n} open ${n===1?"risk reaches":"risks reach"} more than one region`,
 mpmore:n=>`See all ${n} in Risks`,
 mpn:"Card counts and next dates, not scores. Few is not safe.",mpne:"Map outline on the home page: Natural Earth (public domain).",
@@ -77,7 +77,7 @@ thh:"Risks that prices already show",thn:n=>"by a fixed rule"+(n?` · ${n} more 
 subw:s=>`This week: “${s}”`,subp:"One short note a week. Free.",
 // Risks list (stage 2): one row shape, caveat tags, filter chips
 tgu:"SEC probe unconfirmed",tgp:"link press-reported",lscond:"Conditions",lsmulti:"2+ regions",tgs:"below our criteria",
-lsum:(n,d,r)=>`${n} open. Record began ${d}; ${r?r+" resolved":"none resolved yet"}.`,
+lsum:(n,w,d,r)=>`${n-w} open${w?`, ${w} already worsened (listed first)`:""}. Record began ${d}; ${r?r+" resolved":"none resolved yet"}.`,
 lsq:(n,r,b,h)=>`Short questions on official numbers: ${n} scored, ${r===1?"all from one release":"from "+r+" releases"}. AFMX ${b}, always 50% ${h}. Lower is better; too few to mean much yet.`,lsqk:"See them",lsun:(s,d)=>s?`Card odds are AFMX's judgment; ${s} scored so far.`:"Card odds are AFMX's judgment, not scored yet"+(d?`: first scoring ${d}.`:"."),
 lsl:"Show",lsd:"Soonest",lsm:"My sectors",lspick:"No sectors picked yet.",lsnone:"No open risk here.",lsall:n=>`Show all ${n}`,
 // Opened card (stage 3): number boxes, what it touches, six folds
