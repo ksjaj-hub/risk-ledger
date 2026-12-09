@@ -1,0 +1,43 @@
+name: read official pages
+# Opens official central bank and government pages that the card-writing container cannot reach, and prints short
+# excerpts to this run's log (scripts/read_official.py). Started by hand or by the weekday check through the API.
+# Writes nothing to the repository, so it needs no push gate and cannot collide with the data bots.
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "Pages to read, separated by spaces (allowed official hosts only)"
+        required: true
+      follow:
+        description: "Optional: on those pages, also read links whose address matches this regular expression"
+        required: false
+        default: ""
+      keywords:
+        description: "Optional: comma-separated words; only paragraphs containing one are printed"
+        required: false
+        default: ""
+  pull_request:             # on a pull request: self-test, then read the example pages below
+    paths: [scripts/read_official.py, .github/workflows/read_official.yml]
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/read_official.py --selftest
+      - name: Read the pages
+        env:   # inputs are passed through the environment, never pasted into the shell line
+          URLS: ${{ github.event_name == 'pull_request' && 'https://www.rba.gov.au/media-releases/ https://www.bankofcanada.ca/2026/12/ https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116' || inputs.urls }}
+          FOLLOW: ${{ github.event_name == 'pull_request' && '(media-releases/2026/mr-26-3[0-9]\.html|bankofcanada\.ca/2026/12/fad-press-release)' || inputs.follow }}
+          KEYWORDS: ${{ inputs.keywords }}
+        run: |
+          set -f
+          args=()
+          [ -n "$FOLLOW" ] && args+=(--follow "$FOLLOW")
+          [ -n "$KEYWORDS" ] && args+=(--keywords "$KEYWORDS")
+          python scripts/read_official.py $URLS "${args[@]}"
