@@ -83,16 +83,23 @@
 "sources": [
 "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116"
 ],
-"criteria_change": [
-{
+"criteria_change": {
 "item": 1,
 "from": "not_reached",
 "to": "reached",
 "doc": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
 "doc_date": "2026-12-04",
 "by": "weekday-check"
+}
 },
 {
+"date": "2026-12-09",
+"status": "worsened",
+"note": "Second condition from the same document: numeric_criteria item 2 (repo rate at 6.00% or higher) goes to reached. Written as its own line because each history line carries one criteria_change; the line above first held both changes in a list, which the guard cannot read, and was corrected to item 1 minutes after it was written (commit 00b0512).",
+"sources": [
+"https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116"
+],
+"criteria_change": {
 "item": 2,
 "from": "not_reached",
 "to": "reached",
@@ -100,7 +107,6 @@
 "doc_date": "2026-12-04",
 "by": "weekday-check"
 }
-]
 }
 ],
 "unconfirmed_facts": [
