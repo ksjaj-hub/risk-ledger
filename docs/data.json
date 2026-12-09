@@ -597,7 +597,7 @@
 },
 {
 "id": "2026-india-rbi-rate-rise",
-"title": "India: Reserve Bank raises its repo rate to 5.50%, then by a reported 0.50 points to 6.00%",
+"title": "India: Reserve Bank raises its repo rate to 5.50%, then by 0.50 points to 6.00%",
 "category": "monetary policy",
 "markets": [
 "IN"
@@ -2795,8 +2795,8 @@
 "cards/2026-fed-rate-hikes.ko.json": "0f0d3d",
 "cards/2026-france-budget-deficit.json": "feba53",
 "cards/2026-france-budget-deficit.ko.json": "59f7a4",
-"cards/2026-india-rbi-rate-rise.json": "637b80",
-"cards/2026-india-rbi-rate-rise.ko.json": "1538dd",
+"cards/2026-india-rbi-rate-rise.json": "e7be7d",
+"cards/2026-india-rbi-rate-rise.ko.json": "c47556",
 "cards/2026-indonesia-rupiah-bi-rate.json": "fec694",
 "cards/2026-indonesia-rupiah-bi-rate.ko.json": "145436",
 "cards/2026-japan-boj-tightening-yen.json": "221937",
@@ -2823,7 +2823,7 @@
 "cards/2026-us-private-credit-defaults.ko.json": "676711",
 "cards/2027-us-debt-limit.json": "9ad20d",
 "cards/2027-us-debt-limit.ko.json": "39505e",
-"ko.json": "396d09",
+"ko.json": "bf4fb9",
 "tabs/map.en.json": "0cd56b",
 "tabs/map.ko.json": "d8a1c9",
 "tabs/method.en.json": "15b21d",

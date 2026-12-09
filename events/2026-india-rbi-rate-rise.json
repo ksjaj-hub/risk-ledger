@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "id": "2026-india-rbi-rate-rise",
- "title": "India: Reserve Bank raises its repo rate to 5.50%, then by a reported 0.50 points to 6.00%",
+ "title": "India: Reserve Bank raises its repo rate to 5.50%, then by 0.50 points to 6.00%",
  "category": "monetary policy",
  "markets": [
   "IN"
@@ -98,6 +98,32 @@
    "sources": [
     "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116"
    ]
+  },
+  {
+   "date": "2026-12-09",
+   "status": "worsened",
+   "note": "Confirmed from the original resolution of the Monetary Policy Committee meeting of December 2 to 4, 2026 (RBI press release 2026-2027/1638): 'the MPC voted to increase the policy repo rate under the liquidity adjustment facility (LAF) by 50 bps to 6.00 per cent'; SDF 5.75%, MSF and Bank Rate 6.25%; five members voted for 50 bp, Dr Nagesh Kumar for 25 bp. Read in GitHub Actions (read_official.yml run 48340849218), since the card container cannot open rbi.org.in. Both worsened conditions are now met in numbers; numeric_criteria items 1 and 2 go to reached. The doc date is the last meeting day; the 'December 18, 2026' on the page is the date the minutes will be published. Item 0 'latest' updated (still 0 of 2, state not_met). Title drops 'reported'. Status stays worsened. Forecasts unchanged.",
+   "sources": [
+    "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116"
+   ],
+   "criteria_change": [
+    {
+     "item": 1,
+     "from": "not_reached",
+     "to": "reached",
+     "doc": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+     "doc_date": "2026-12-04",
+     "by": "weekday-check"
+    },
+    {
+     "item": 2,
+     "from": "not_reached",
+     "to": "reached",
+     "doc": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+     "doc_date": "2026-12-04",
+     "by": "weekday-check"
+    }
+   ]
   }
  ],
  "note": "Not investment advice. Forecasts are AFMX's own judgment, scored in public.",
@@ -121,20 +147,20 @@
    {
     "side": "resolved",
     "measure": "2 scheduled Monetary Policy Committee meetings in a row with no increase in the repo rate",
-    "latest": "0 of 2. Raised to 5.50% on 2026-10-07; next meeting 2026-12-02 to 04",
+    "latest": "0 of 2. Raised again, to 6.00%, at the meeting of 2026-12-02 to 04",
     "state": "not_met"
    },
    {
     "side": "worsened",
     "measure": "Repo rate raised by 0.50 points or more at 1 meeting",
-    "latest": "0. The last rise was 0.25",
-    "state": "not_reached"
+    "latest": "Reached: raised by 0.50 points, from 5.50% to 6.00%, at the meeting of 2026-12-02 to 12-04",
+    "state": "reached"
    },
    {
     "side": "worsened",
     "measure": "Repo rate at 6.00% or higher",
-    "latest": "5.50%",
-    "state": "not_reached"
+    "latest": "Reached: 6.00% from the meeting of 2026-12-02 to 12-04",
+    "state": "reached"
    }
   ]
  },
