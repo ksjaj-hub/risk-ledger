@@ -5,11 +5,12 @@ Why: the cloud container that writes the event cards cannot open most central ba
 proxy refuses them), while GitHub Actions can. The weekday check starts .github/workflows/read_official.yml with
 the pages it needs, then reads the excerpts from the run log and cites the original page.
 
-What it prints, per page: the URL, HTTP status, a SHA-256 of the body, the page title, any date found near the
+What it prints, per page: the URL (and the final address after a redirect), HTTP status, a SHA-256 of the body, the page title, any date found near the
 top, and only the paragraphs that contain a keyword (rates, per cent...), each cut to 400 characters, at most 25.
 Nothing is written to the repository: full texts of other institutions' pages are not republished here.
 
-Only hosts in ALLOWED are opened (official central bank, statistics and government sites). A page can be an
+Only https addresses on hosts in ALLOWED are opened (official central bank, statistics and government sites),
+and a redirect is followed only to another such address. A page can be an
 index: with --follow REGEX, links on it whose address matches REGEX are read too (same allowed hosts, at most 6).
 Standard library only.
 
@@ -21,6 +22,7 @@ import hashlib
 import html
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -50,10 +52,27 @@ def allowed(url):
     return p.scheme == "https" and p.hostname in ALLOWED
 
 
+class GuardedRedirect(urllib.request.HTTPRedirectHandler):
+    """Follow a redirect only to another allowed https address; anything else is refused, never read."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        newurl = urllib.parse.urljoin(req.full_url, newurl)
+        if not allowed(newurl):
+            raise urllib.error.URLError(f"redirect to {newurl} refused: not an allowed https host")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+OPENER = urllib.request.build_opener(GuardedRedirect())
+
+
 def fetch(url):
+    """Return (status, final address, body). The final address is checked again after any redirect."""
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,application/xhtml+xml,*/*"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return r.status, r.read()
+    with OPENER.open(req, timeout=60) as r:
+        final = r.geturl()
+        if not allowed(final):
+            raise urllib.error.URLError(f"ended at {final}: not an allowed https host")
+        return r.status, final, r.read()
 
 
 def text_of(body):
@@ -88,14 +107,17 @@ def links(body, base, pattern):
     return out[:MAX_FOLLOW]
 
 
-def report(url, status, body, keywords):
+def report(url, status, body, keywords, final=None):
     lines = text_of(body)
     head = " ".join(lines[:40])
     d = DATE.search(head)
     print(f"=== {url}")
+    if final and final != url:
+        print(f"redirected to: {final}  (quote this address, not the one above)")
     print(f"status {status}  bytes {len(body)}  sha256 {hashlib.sha256(body).hexdigest()}")
     print(f"title: {title_of(body)}")
-    print(f"first date on the page: {d.group(1) if d else '(none found)'}")
+    print(f"first date-like text near the top (can be a menu or calendar item, NOT proof of the release date; "
+          f"confirm the date in the excerpts): {d.group(1) if d else '(none found)'}")
     for x in excerpt(lines, keywords):
         print(f"  | {x}")
     print()
@@ -115,14 +137,16 @@ def read(urls, follow=None, keywords=KEYWORDS):
             bad += 1
             continue
         try:
-            status, body = fetch(u)
+            status, final, body = fetch(u)
         except Exception as e:  # report and go on: one closed site must not hide the others
             print(f"=== {u}\nfailed: {type(e).__name__}: {e}\n")
             bad += 1
             continue
-        report(u, status, body, keywords)
+        report(u, status, body, keywords, final)
         if follow and u in urls:
-            queue += [x for x in links(body, u, follow) if x not in done]
+            found = [x for x in links(body, final, follow) if x not in done]
+            print(f"follow from {u}: {len(found)} matching links" + "".join(f"\n  -> {x}" for x in found) + "\n")
+            queue += found
     return bad
 
 
@@ -146,6 +170,17 @@ def selftest():
     assert not allowed("https://en.wikipedia.org/wiki/Bank_of_Canada") and not allowed("https://www.rba.gov.au.evil.example/")
     long = excerpt(["rate " + "x" * 600], KEYWORDS)[0]
     assert len(long) == MAX_CHARS + len(" [...]"), len(long)
+    # redirects: only to allowed https hosts (no other host, no https -> http downgrade)
+    h = GuardedRedirect()
+    req = urllib.request.Request("https://www.rba.gov.au/media-releases/", headers={"User-Agent": UA})
+    for bad_to in ("https://evil.example/mr.html", "http://www.rba.gov.au/media-releases/", "http://127.0.0.1:8000/"):
+        try:
+            h.redirect_request(req, None, 302, "Found", {}, bad_to)
+            raise AssertionError(f"redirect to {bad_to} was followed")
+        except urllib.error.URLError:
+            pass
+    ok = h.redirect_request(req, None, 302, "Found", {}, "/media-releases/2026/mr-26-33.html")
+    assert ok.full_url == "https://www.rba.gov.au/media-releases/2026/mr-26-33.html", ok.full_url
     print("read_official selftest passed")
     return 0
 

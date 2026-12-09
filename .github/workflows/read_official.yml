@@ -33,7 +33,7 @@ jobs:
       - name: Read the pages
         env:   # inputs are passed through the environment, never pasted into the shell line
           URLS: ${{ github.event_name == 'pull_request' && 'https://www.rba.gov.au/media-releases/ https://www.bankofcanada.ca/2026/12/ https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116' || inputs.urls }}
-          FOLLOW: ${{ github.event_name == 'pull_request' && '(media-releases/2026/mr-26-3[0-9]\.html|bankofcanada\.ca/2026/12/fad-press-release)' || inputs.follow }}
+          FOLLOW: ${{ github.event_name == 'pull_request' && '(media-releases/2026/mr-26-3[0-9]\.html|bankofcanada\.ca/2026/12/[a-z0-9-]+/?$)' || inputs.follow }}
           KEYWORDS: ${{ inputs.keywords }}
         run: |
           set -f
