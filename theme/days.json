@@ -22,6 +22,17 @@
    "ko": "호주 중앙은행 금리 결정",
    "source": "https://www.rba.gov.au/schedules-events/board-meeting-schedules.html",
    "from": "aids/reading.json"
+  },
+  {
+   "date": "2026-12-09",
+   "commit": "46cf97d1b7cba70c6d1c5fca14a8ffc0e3df5f85",
+   "card": "2026-india-rbi-rate-rise",
+   "tier": 1,
+   "label": "main",
+   "changes": 2,
+   "worse": 2,
+   "doc": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+   "doc_date": "2026-12-04"
   }
  ]
 }
