@@ -438,7 +438,7 @@
 "One announcement with no change in the policy rate",
 "A fall in gasoline prices alone: the Bank expects inflation to average 3% in 2027"
 ],
-"last_date": "2026-11-29",
+"last_date": "2026-12-09",
 "checked": "2026-12-09",
 "resolution_conditions": {
 "written_on": "2026-11-29",
@@ -2785,7 +2785,7 @@
 "cards/2026-australia-rba-rate-rise-housing.ko.json": "41e1b9",
 "cards/2026-brazil-copom-inflation-pause.json": "48f616",
 "cards/2026-brazil-copom-inflation-pause.ko.json": "abbb12",
-"cards/2026-canada-boc-rate-rise.json": "5f6cb1",
+"cards/2026-canada-boc-rate-rise.json": "e69816",
 "cards/2026-canada-boc-rate-rise.ko.json": "5fd09f",
 "cards/2026-china-domestic-demand-property.json": "834ed5",
 "cards/2026-china-domestic-demand-property.ko.json": "f3af84",

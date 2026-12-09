@@ -59,13 +59,22 @@
  ],
  "sources": [
   "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/",
-  "https://www.bankofcanada.ca/2026/11/summary-of-governing-council-deliberations-fixed-announcement-date-of-october-28-2026/"
+  "https://www.bankofcanada.ca/2026/11/summary-of-governing-council-deliberations-fixed-announcement-date-of-october-28-2026/",
+  "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/"
  ],
  "history": [
   {
    "date": "2026-11-29",
    "status": "open",
    "note": "Card opened under selection criteria version 2, with numeric_criteria, counter_view and forecast 1 (by 2027-04-30: 55% resolved, 8% worsened)."
+  },
+  {
+   "date": "2026-12-09",
+   "status": "open",
+   "note": "Announcement of 2026-12-09: 'The Bank of Canada today increased its target for the overnight rate by 25 basis points to 2.75%, with the Bank Rate at 3% and the deposit rate at 2.70%.' Next scheduled announcement 2027-01-27. Read in GitHub Actions (read_official.yml on PR 86, commit 676e708), since the card container cannot open bankofcanada.ca. The resolved count restarts at 0 of 2; neither worsened condition is reached (rise of 0.25, not 0.50; rate 2.75%, below 3.0%). numeric_criteria 'latest' values updated, states unchanged. Forecasts unchanged.",
+   "sources": [
+    "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/"
+   ]
   }
  ],
  "note": "Not investment advice. Forecasts are AFMX's own judgment, scored in public.",
@@ -88,19 +97,19 @@
    {
     "side": "resolved",
     "measure": "2 scheduled announcements in a row with no increase in the policy rate",
-    "latest": "0 of 2. Raised to 2.5% on 2026-10-28; next announcement 2026-12-09",
+    "latest": "0 of 2. Raised again to 2.75% on 2026-12-09; next announcement 2027-01-27",
     "state": "not_met"
    },
    {
     "side": "worsened",
     "measure": "Policy rate raised by 0.50 points or more at 1 announcement",
-    "latest": "0. The last rise was 0.25",
+    "latest": "0. The last rise, on 2026-12-09, was 0.25",
     "state": "not_reached"
    },
    {
     "side": "worsened",
     "measure": "Policy rate at 3.0% or higher",
-    "latest": "2.5%",
+    "latest": "2.75% (from 2026-12-09)",
     "state": "not_reached"
    }
   ]
