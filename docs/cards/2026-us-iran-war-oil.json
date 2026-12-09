@@ -987,9 +987,9 @@
 "en": "Brent crude, spot",
 "ko": "브렌트유 현물",
 "unit": "usd",
-"value": 98.28,
-"as_of": "2026-12-01",
-"percentile_5y": 82,
+"value": 101.36,
+"as_of": "2026-12-08",
+"percentile_5y": 84,
 "shows": true,
 "rule": "high_in_5y"
 },
