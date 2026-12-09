@@ -59,7 +59,7 @@ tklv:{direct:"about this sector",strong:"past data: strong",moderate:"past data:
 tkmore:(n,s)=>`${n} more: see ${s} in Sectors`,tkcta:"Email me when any of these change",
 tkpick:q=>`Several companies match “${q}”`,tkcards:(q,n)=>`${n===1?"1 open risk matches":n+" open risks match"} “${q}”`,
 tkno:q=>`“${q}” is not in our table yet`,tknop:n=>`The table has the ${n} US-listed companies with the largest public float stated to the SEC, and the first ${n} on the SEC's company list (it includes large foreign companies); also their share classes and the tickers named on cards. Try a risk word such as oil or tariff, or see every open risk.`,
-wsince:(d,p,w)=>`Recorded as worsened on ${d}. AFMX had put worsening at ${p}% on ${w}. That number stays and is scored.`,pres:"Resolves",pwor:"Worsens",met:(m,n)=>`${m} of ${n} met`,by:d=>"by "+d,left:n=>n===0?"due today":n===1?"1 day left":n+" days left",
+wsince:(d,p,w,x)=>`Recorded as worsened on ${d}. AFMX had put worsening at ${p}% on ${w}. That number stays as written and is scored by the deadline (${x}).`,pres:"Resolves",pwor:"Worsens",met:(m,n)=>`${m} of ${n} met`,by:d=>"by "+d,left:n=>n===0?"due today":n===1?"1 day left":n+" days left",
 // filings fold in the ticker box (scripts/ticker_filings.py)
 fis:n=>`What its filings first wrote about · ${n||"none"}`,fiwhat:(r,d)=>`From its 10-K and 10-Q filings of the last two years (${r} read). Each line is the first time in 400 days that it wrote about one of 12 themes, quoted in English as filed.`,
 fisec:f=>`${f} on sec.gov`,ficard:"Open card:",fiafmx:"AFMX’s link",
@@ -69,7 +69,7 @@ fichk:d=>`Filings last read ${d}. Read again on US business days.`,fistale:d=>`F
 fino:"It files no 10-K or 10-Q (a fund, or a foreign company that files other forms), so there are no filings to read here.",
 fiout:"No filing sentences for this company yet: the reading check for these companies did not pass.",fiold:"reading stopped",fifail:"Filings could not be loaded.",
 up:"Coming up, next 7 days",upm:n=>`${n} more this week`,upn:"Nothing dated in the next 7 days. The nearest:",upc:s=>"bears on: "+s,ind:n=>n===1?"in 1 day":"in "+n+" days",
-mph:"Open risks by region",mpsum:(n,w,d)=>`${n-w} open${w?`, ${w} worsened`:""}. Record began ${d}.`,all:n=>"See all ›",tkall:n=>`See all ${n} open risks`,
+mph:"Open risks by region",mpsum:(n,w,d)=>`${n-w} open${w?`, ${w} worsened`:""}. Record began ${d}.`,all:n=>"See all ›",tkall:(n,w)=>`See all ${n-w} open${w?` and ${w} worsened`:""} risks`,
 mpt:"Tap a region for its risks.",mpall:"Global",mpallh:"Risks that reach more than one region",mpbs:n=>`Global: ${n} open ${n===1?"risk reaches":"risks reach"} more than one region`,
 mpmore:n=>`See all ${n} in Risks`,
 mpn:"Card counts and next dates, not scores. Few is not safe.",mpne:"Map outline on the home page: Natural Earth (public domain).",
