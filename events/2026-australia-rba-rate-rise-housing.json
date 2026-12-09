@@ -66,6 +66,14 @@
    "date": "2026-11-29",
    "status": "open",
    "note": "Card opened under selection criteria version 2, with numeric_criteria, counter_view and forecast 1 (by 2027-05-31: 50% resolved, 8% worsened)."
+  },
+  {
+   "date": "2026-12-09",
+   "status": "open",
+   "note": "Board decision of 2026-12-08: 'the Board decided to leave the cash rate target unchanged at 4.85 per cent' (RBA media release 2026-33). Read in GitHub Actions run 48337932087 (read_official.yml, PR 86), since the card container cannot open rba.gov.au. One of the two holds the resolved condition needs; neither worsened condition is reached. numeric_criteria item 0 'latest' updated, its state stays not_met. Forecasts unchanged.",
+   "sources": [
+    "https://www.rba.gov.au/media-releases/2026/mr-26-33.html"
+   ]
   }
  ],
  "note": "Not investment advice. Forecasts are AFMX's own judgment, scored in public.",
@@ -90,7 +98,7 @@
    {
     "side": "resolved",
     "measure": "2 scheduled Board meetings in a row with no increase in the cash rate target",
-    "latest": "0 of 2. Raised to 4.85% on 2026-11-03",
+    "latest": "1 of 2. Held at 4.85% on 2026-12-08 (RBA media release 2026-33); the next scheduled meeting must also hold",
     "state": "not_met"
    },
    {
