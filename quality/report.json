@@ -1,5 +1,5 @@
 {
- "checked_at_utc": "2026-12-09T00:04Z",
+ "checked_at_utc": "2026-12-09T03:09Z",
  "passed": 27,
  "total": 28,
  "checks": [
@@ -127,7 +127,7 @@
    "id": "risk_list",
    "pass": true,
    "now": "0 problems",
-   "bar": "0 (Risks list within 4 phone screens, 8 rows first, deadline order, both odds named on every row; home within 2 screens on a notice day)"
+   "bar": "0 (Risks list within 4 phone screens, 8 rows first, worsened cards then deadline order, both odds named on every row; home within 2 screens on a notice day)"
   },
   {
    "area": "screen",
@@ -196,7 +196,7 @@
    "area": "screen",
    "id": "page_weight",
    "pass": true,
-   "now": "first screen 205 KB in English, 220 KB in Korean; with every card and tab opened 524 KB and 544 KB",
+   "now": "first screen 206 KB in English, 221 KB in Korean; with every card and tab opened 525 KB and 545 KB",
    "bar": "300 KB or less on the first screen, in both languages"
   }
  ],
