@@ -8,7 +8,7 @@
 An outcome is filled in by hand from the release:
   {"value": 4.2, "answer": 1, "settled_on": "YYYY-MM-DD", "source": "https://..."}   or   {"void": "reason", "settled_on": "..."}
 """
-import datetime as dt, html, json, math, pathlib, random, subprocess, sys
+import datetime as dt, html, json, math, pathlib, random, subprocess, sys, zoneinfo
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from forecast_math import PAGE, murphy
@@ -142,6 +142,19 @@ def auto_note(o):
                f"FOMC 성명을 {when}(UTC)에 읽어 자동으로 채점했습니다: 직전 회의 대비 목표 범위 위쪽 끝의 변화.", cls="su")
 
 
+def release_utc(r):
+    """The release time as an ISO UTC string (r["date"] and r["time_et"] are Eastern; daylight saving follows the US rule)."""
+    t = dt.datetime.fromisoformat(f'{r["date"]}T{r["time_et"]}').replace(tzinfo=zoneinfo.ZoneInfo("America/New_York"))
+    return t.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+
+
+# A question whose release time has passed but whose outcome is not written in yet: the page is static, so the line is
+# written hidden and the page's own script shows it once the reader's clock is past the release.
+PENDING = ("The number is out and the result is not written in yet. It will be scored on the number as first printed, right or wrong.",
+           "수치는 이미 나왔고, 결과는 아직 적지 않았습니다. 처음 발표된 수치로, 맞든 틀리든 그대로 채점합니다.")
+PENDING_JS = '<script>document.querySelectorAll(".pend[data-at]").forEach(p=>{if(Date.now()>=Date.parse(p.dataset.at))p.hidden=false})</script>'
+
+
 def qcard(q):
     o, r, pv = q.get("outcome"), q["release"], num(q["previous"]["value"], q["unit"])
     b = ['<section class="card">' + two(e(q["question"]["en"]), e(q["question"]["ko"]), "h3")]
@@ -150,7 +163,9 @@ def qcard(q):
     b.append(two(f'Last time: {pv[0]}. If it repeats, the answer is {nc[0]}.', f'지난번: {pv[1]}. 그대로 나오면 답은 "{nc[1]}"입니다.'))
     if o and "void" in o:
         b.append(two("Void, not scored: " + e(o["void"]), "무효, 채점하지 않음: " + e(o.get("void_ko", o["void"])), cls="big2"))
-    elif o:
+    elif not o:
+        b.append(f'<div class="pend" data-at="{release_utc(r)}" hidden>{two(*PENDING, cls="big2")}</div>')
+    else:
         v, a = num(o["value"], q["unit"]), (("Yes", "그렇다") if o["answer"] else ("No", "아니다"))
         b.append(two(f'Result: {v[0]}. {a[0]}. Brier {(q["p"] - o["answer"]) ** 2:.3f}.', f'결과: {v[1]}. {a[1]}. 브라이어 점수 {(q["p"] - o["answer"]) ** 2:.3f}.', cls="big2"))
         if o.get("how"):
@@ -204,7 +219,7 @@ def page(qs, s, asof):
     b.append(f'<p class="su">{two("Computed for " + asof.isoformat() + ".", asof.isoformat() + " 기준 계산.", "span")} <a href="https://github.com/ksjaj-hub/risk-ledger/blob/main/questions/README.md" rel="noopener">{two("Rules", "규칙", "span")}</a> · <a href="https://github.com/ksjaj-hub/risk-ledger/blob/main/questions/questions.json" rel="noopener">{two("Every question with its reasoning", "모든 질문과 근거", "span")}</a> · <a href="odds.html">{two("Odds on event cards", "사건 카드의 확률", "span")}</a></p>')
     return (PAGE.replace("AFMX: the arithmetic behind the odds", "AFMX: short questions, scored")
             .replace("How the odds on AFMX event cards are scored, and what past events of the same kind say.", "Probabilities on official releases, fixed in advance and scored in public.")
-            .replace("__BODY__", "\n".join(b)))
+            .replace("__BODY__", "\n".join(b) + "\n" + PENDING_JS))
 
 
 # ---------- commands ----------
@@ -257,6 +272,11 @@ def selftest():
     wrong["outcome"]["answer"] = 0
     assert any("answer" in m for m in check([wrong], D("2026-01-09")))
     assert any("void" in m for m in check([mk("g", "r3", 0.5, 0, None)], D("2026-03-01")))
+    assert release_utc({"date": "2026-12-09", "time_et": "14:00"}) == "2026-12-09T19:00Z"   # winter: ET = UTC-5
+    assert release_utc({"date": "2026-07-02", "time_et": "08:30"}) == "2026-07-02T12:30Z"   # summer: ET = UTC-4
+    assert release_utc({"date": "2026-03-09", "time_et": "08:30"}) == "2026-03-09T12:30Z"   # day after the March change
+    pg = page([mk("d", "r2", 0.5, 0, None), mk("a", "r1", 0.8, 1, 1)], score([mk("a", "r1", 0.8, 1, 1)]), D("2026-01-09"))
+    assert pg.count('class="pend"') == 1 and 'data-at="2026-01-08T13:30Z" hidden' in pg and PENDING_JS in pg
     lo, hi = release_bootstrap([{"release": "r1", "p": 0.8, "no_change": 0, "outcome": 1}, {"release": "r2", "p": 0.7, "no_change": 0, "outcome": 1}])
     assert lo <= hi < 0
     print("selftest ok")
