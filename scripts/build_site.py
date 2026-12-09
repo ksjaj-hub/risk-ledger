@@ -370,6 +370,13 @@ def split(data):
         rc = e["resolution_conditions"]
         s = {k: e[k] for k in SUMMARY if k in e}
         s["last_date"] = e["history"][-1]["date"]
+        # the date the card reached its present status: the first history line of the run that ends in it (later notes keep last_date moving)
+        if e["status"] != "open":
+            for h in reversed(e["history"]):
+                if h.get("status") not in (None, e["status"]):
+                    break
+                if h.get("status") == e["status"]:
+                    s["status_since"] = h["date"]
         # last check, including checks that recorded nothing (checks/cards.json, scripts/card_age.py)
         s["checked"] = max(s["last_date"], (CHECKS.get("cards") or {}).get(cid, "")[:10])
         s["resolution_conditions"] = {k: v for k, v in rc.items() if k != "worsened_when_any"}
