@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "id": "2026-india-rbi-rate-rise",
- "title": "India: Reserve Bank raises its repo rate to 5.50% and moves to 'calibrated tightening'",
+ "title": "India: Reserve Bank raises its repo rate to 5.50%, then by a reported 0.50 points to 6.00%",
  "category": "monetary policy",
  "markets": [
   "IN"
@@ -89,6 +89,14 @@
     "https://www.theweek.in/news/biz-tech/2026/12/04/rbi-raises-repo-rate-to-6-percent-dec.amp.html",
     "https://www.businesstoday.in/india/story/rbi-mpc-10-key-takeaways-as-inflation-triggers-a-50-bps-repo-rate-hike-to-6-571200-2026-12-04",
     "https://www.deccanherald.com/business/rbi-mpc-meeting-live-updtaes-repo-rate-hiked-by-50-bps-to-6-4241534"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "status": "worsened",
+   "note": "Title was 'India: Reserve Bank raises its repo rate to 5.50% and moves to 'calibrated tightening''. Changed so the card no longer shows 5.50% as the current rate after the 2026-12-04 rise; the word 'reported' stays because the RBI's own statement (prid=64116) still could not be opened from this run (proxy refused rbi.org.in on 2026-12-06 and 2026-12-09): not confirmable yet. Conditions, numeric_criteria and forecasts unchanged.",
+   "sources": [
+    "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116"
    ]
   }
  ],
