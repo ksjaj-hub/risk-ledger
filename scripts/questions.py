@@ -148,10 +148,10 @@ def release_utc(r):
     return t.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
 
 
-# A question whose release time has passed but whose outcome is not written in yet: the page is static, so the line is
+# A question whose scheduled release time has passed but whose outcome is not written in yet: the page is static, so the line is
 # written hidden and the page's own script shows it once the reader's clock is past the release.
-PENDING = ("The number is out and the result is not written in yet. It will be scored on the number as first printed, right or wrong.",
-           "수치는 이미 나왔고, 결과는 아직 적지 않았습니다. 처음 발표된 수치로, 맞든 틀리든 그대로 채점합니다.")
+PENDING = ("The scheduled release time has passed and the result is not written in yet. It will be scored on what was first published, right or wrong. If the release is delayed, we wait for it.",
+           "발표 예정 시각이 지났고, 결과는 아직 적지 않았습니다. 처음 발표된 그대로, 맞든 틀리든 채점합니다. 발표가 미뤄지면 기다립니다.")
 PENDING_JS = '<script>document.querySelectorAll(".pend[data-at]").forEach(p=>{if(Date.now()>=Date.parse(p.dataset.at))p.hidden=false})</script>'
 
 
