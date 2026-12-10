@@ -190,7 +190,7 @@
 "ko": "1개월 국채 금리에서 3개월 금리를 뺀 값",
 "unit": "pt",
 "value": -0.08,
-"as_of": "2026-12-08",
+"as_of": "2026-12-09",
 "percentile_5y": 39,
 "shows": false,
 "rule": "high_in_5y"
