@@ -228,8 +228,10 @@ def page(m):
             said += [(f'{pc(c["p_worsened"])} worsened', f'악화 {pc(c["p_worsened"])}')] if c["worsened"] is not None else []
             got = [("resolved" if c["resolved"] else "not resolved", "해소됨" if c["resolved"] else "해소 안 됨")] if c["resolved"] is not None else []
             got += [("worsened" if c["worsened"] else "did not worsen", "악화됨" if c["worsened"] else "악화 안 됨")] if c["worsened"] is not None else []
-            b.append(two(f'{e(c["title"])} (deadline {c["deadline"]}): {", ".join(g[0] for g in got)}. We said {" and ".join(x[0] for x in said)}. AFMX {c["afmx"]:.3f}, "nothing happens" {c["nothing_happens"]:.3f}.',
-                         f'{e(c["title_ko"])}(기한 {c["deadline"]}): {", ".join(g[1] for g in got)}. 저희는 {", ".join(x[1] for x in said)}라고 적었습니다. AFMX {c["afmx"]:.3f}, "아무 일도 없다" {c["nothing_happens"]:.3f}.', cls="su"))
+            left = [("The resolved question stays open until the deadline.", "해소 질문은 기한까지 열려 있습니다.")] if c["resolved"] is None else []
+            left += [("The worsened question stays open until the deadline.", "악화 질문은 기한까지 열려 있습니다.")] if c["worsened"] is None else []
+            b.append(two(f'{e(c["title"])} (deadline {c["deadline"]}): {", ".join(g[0] for g in got)}. We said {" and ".join(x[0] for x in said)}. AFMX {c["afmx"]:.3f}, always 50% 0.250, "nothing happens" {c["nothing_happens"]:.3f}.' + "".join(" " + x[0] for x in left),
+                         f'{e(c["title_ko"])}(기한 {c["deadline"]}): {", ".join(g[1] for g in got)}. 저희는 {", ".join(x[1] for x in said)}라고 적었습니다. AFMX {c["afmx"]:.3f}, 항상 50% 0.250, "아무 일도 없다" {c["nothing_happens"]:.3f}.' + "".join(" " + x[1] for x in left), cls="su"))
         if s["settled"] < MIN_SETTLED:
             b.append(two(f"With fewer than {MIN_SETTLED} settled questions this difference can be luck. We make no claim of skill yet.", f"결과가 나온 질문이 {MIN_SETTLED}개보다 적으면 이 차이는 운일 수 있습니다. 아직 실력이라고 말하지 않습니다."))
     else:
