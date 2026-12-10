@@ -197,6 +197,8 @@ def selftest():
     pages = {i: qmod.auto_note(got[i]) for i in ("2026-12-04-jobs-earnings", "2026-12-04-jobs-unemployment", "2026-12-09-fomc-hike")}
     assert qmod.BLS_CITE in pages["2026-12-04-jobs-earnings"] and "computed from the printed levels" in pages["2026-12-04-jobs-earnings"]
     assert qmod.BLS_CITE in pages["2026-12-04-jobs-unemployment"] and "computed" not in pages["2026-12-04-jobs-unemployment"]
+    hand = qmod.auto_note({"settled_on": "2026-12-10", "how": "by hand from the release text: 'rose 0.2 percent'. The automatic reading stopped"})
+    assert "by hand" in hand and "automatically" not in hand and "rose 0.2 percent" in hand, hand
     assert "FOMC statement" in pages["2026-12-09-fomc-hike"] and "2026-12-10" in pages["2026-12-09-fomc-hike"]
     print("settle questions selftest passed")
 

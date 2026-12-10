@@ -1608,11 +1608,11 @@
 "next_deadline": "2026-12-12"
 },
 "question_score": {
-"settled": 5,
+"settled": 6,
 "releases_settled": 3,
-"brier": 0.1375,
+"brier": 0.1746,
 "always_50pct": 0.25,
-"no_change": 0.8
+"no_change": 0.8333
 },
 "state_ranges": {
 "first": "2003-12-29",
