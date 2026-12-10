@@ -52,7 +52,7 @@
    "no_change_answer": 0,
    "p": 0.8,
    "basis": "Two members already voted to raise in October, PCE inflation went from 3.6% to 3.8%, and the minutes say futures gave high odds to a rise by year-end. This number mostly follows what markets already price; AFMX has not read the futures itself.",
-   "outcome": null
+   "outcome": {"value": 0.25, "answer": 1, "settled_on": "2026-12-10", "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm", "retrieved": "2026-12-10T16:07Z", "how": "FOMC statement: change in the upper bound of the target range from the meeting before; settled by scripts/settle_questions.py"}
   },
   {
    "id": "2026-12-10-cpi-all-items",
@@ -65,7 +65,7 @@
    "no_change_answer": 1,
    "p": 0.4,
    "basis": "Four of the last seven months were 0.4% or more, mostly when energy jumped. Gasoline fell 0.7% before seasonal adjustment in October. AFMX has not read November fuel prices, so this is the recent rate shaded down a little.",
-   "outcome": null
+   "outcome": {"value": -0.1, "answer": 0, "settled_on": "2026-12-10", "source": "https://www.bls.gov/news.release/cpi.nr0.htm", "retrieved": "2026-12-10T16:07Z", "how": "BLS public data API, series CUSR0000SA0, 2026-M11 (pct); settled by scripts/settle_questions.py"}
   },
   {
    "id": "2026-12-10-cpi-core",

@@ -1,13 +1,13 @@
 {
  "note": "Brier score, lower is better. One probability per question, never revised. Fewer than about 30 settled questions say very little.",
  "questions": 11,
- "settled": 3,
+ "settled": 5,
  "void": 0,
- "releases_settled": 1,
- "next_release": "2026-12-09",
- "brier": 0.1625,
+ "releases_settled": 3,
+ "next_release": "2026-12-10",
+ "brier": 0.1375,
  "always_50pct": 0.25,
- "no_change": 0.6667,
+ "no_change": 0.8,
  "if_exactly_right_all": {
   "questions": 11,
   "expected_brier": 0.2305,
@@ -57,7 +57,8 @@
    "p": 0.8,
    "no_change": 0,
    "void": false,
-   "outcome": null
+   "outcome": 1,
+   "brier": 0.04
   },
   {
    "id": "2026-12-10-cpi-all-items",
@@ -67,7 +68,8 @@
    "p": 0.4,
    "no_change": 1,
    "void": false,
-   "outcome": null
+   "outcome": 0,
+   "brier": 0.16
   },
   {
    "id": "2026-12-10-cpi-core",
