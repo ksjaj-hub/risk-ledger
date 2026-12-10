@@ -78,7 +78,8 @@ def _num(s):
 def fomc_decision(page):
     """(action, lower, upper) from an FOMC statement: action is raise, lower or maintain."""
     text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", page)))
-    m = re.search(r"The Committee decided to (raise|lower|maintain) the target range for the federal funds rate (?:to|at) "
+    m = re.search(r"The Committee decided to (raise|lower|maintain) the target range for the federal funds rate "
+                  r"(?:by [\d/-]+ percentage points? )?(?:to|at) "
                   r"([\d/-]+) to ([\d/-]+) percent", text)
     if not m:
         raise ValueError("no decision sentence found in the statement")

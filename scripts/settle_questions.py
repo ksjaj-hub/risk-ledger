@@ -76,8 +76,12 @@ def fomc_value(spec, meetings, get):
     except Exception as e:  # not out yet, or a page we cannot read
         if "HTTP Error 404" in str(e):
             return None, url
-        raise
-    before = off.fomc_decision(get(past[-1][1]))
+        # a statement worded in a way the reader does not know must not stop the other questions from settling
+        raise NeedsPerson(f"statement {url} could not be read: {e}")
+    try:
+        before = off.fomc_decision(get(past[-1][1]))
+    except Exception as e:
+        raise NeedsPerson(f"previous statement {past[-1][1]} could not be read: {e}")
     return round(now[2] - before[2], 2), url
 
 
@@ -137,6 +141,14 @@ def selftest():
     assert off.fomc_decision((t / "stmt_maintain.html").read_text()) == ("maintain", 3.75, 4.0)
     raise_ = "<p>The Committee decided to raise the target range for the federal funds rate to 4 to 4-1/4 percent.</p>"
     assert off.fomc_decision(raise_) == ("raise", 4.0, 4.25)
+    # the Fed's usual wording for a change names its size first (statement of 2026-12-09)
+    assert off.fomc_decision("The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of") == ("raise", 4.0, 4.25)
+    assert off.fomc_decision("The Committee decided to lower the target range for the federal funds rate by 1/2 percentage point to 3-1/2 to 3-3/4 percent") == ("lower", 3.5, 3.75)
+    # an unreadable statement is a problem for a person, not a crash that stops every other question
+    _, _, bad = settle([dict(q, outcome=None) for q in json.loads(QS.read_text())["questions"] if q["id"] == "2026-12-09-fomc-hike"],
+                       {"2026-12-09-fomc-hike": {"source": "fomc", "meeting": "2026-12-09"}}, dt.datetime(2026, 12, 10, 9, 0, tzinfo=ET), {},
+                       off.fomc_meetings((t / "fomc.html").read_text()), lambda u: "<p>nothing here</p>")
+    assert bad and "could not be read" in bad[0], bad
     meetings = off.fomc_meetings((t / "fomc.html").read_text())
     pages = {meetings[0][1]: (t / "stmt_maintain.html").read_text(),
              f"{off.FED}/newsevents/pressreleases/monetary20261209a.htm": raise_}
