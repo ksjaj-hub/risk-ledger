@@ -133,6 +133,9 @@ BLS_CITE = "BLS.gov cannot vouch for the data or analyses derived from these dat
 def auto_note(o):
     """Settled by scripts/settle_questions.py: say so, with the retrieval date and, for BLS, the wording BLS's API terms require."""
     when, how = o.get("retrieved", o["settled_on"])[:10], o["how"]
+    if how.startswith("by hand"):
+        return two("Settled by hand from the release text, because the automatic reading could not be sure of the rounding. " + html.escape(how[len("by hand from the release text: "):].split(". The automatic")[0]) + ".",
+                   "자동 판정이 반올림을 확신하지 못해 보도자료 문장을 읽고 손으로 판정했습니다. 원문: " + html.escape(how[len("by hand from the release text: "):].split(". The automatic")[0]) + ".", cls="su")
     calc = ("computed from the printed levels and rounded as the release rounds it. ", "공표된 수준값으로 계산해 보도자료처럼 반올림한 값입니다. ") if "(pct)" in how else ("", "")
     if "BLS" in how:
         return two(f"Settled automatically from the BLS public data API, retrieved {when} (UTC); {calc[0] or 'the value as printed. '}{BLS_CITE}",
