@@ -43,6 +43,14 @@
 "date": "2026-11-29",
 "status": "open",
 "note": "Card opened under selection criteria version 2, with numeric_criteria, counter_view and forecast 1 (by 2027-06-30: 40% resolved, 12% worsened)."
+},
+{
+"date": "2026-12-10",
+"status": "open",
+"note": "Meeting 283 on 2026-12-09: the Banco Central do Brasil's statement list reads '283ª reunião - Copom mantém a taxa Selic em 13,75% a.a.' (Copom keeps the Selic rate at 13.75% a year). Read in GitHub Actions (read_official.yml run 48461996938), since the card container cannot open bcb.gov.br. No cut and no rise, so neither condition is met; numeric_criteria item 0 'latest' updated, states unchanged. Forecasts unchanged.",
+"sources": [
+"https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados?quantidade=3"
+]
 }
 ],
 "unconfirmed_facts": [
@@ -64,7 +72,7 @@
 {
 "side": "resolved",
 "measure": "1 Copom meeting that lowers the Selic rate",
-"latest": "0. Held at 13.75% on 2026-11-04 after cuts in June, August and September",
+"latest": "0. Held at 13.75% on 2026-11-04 and again on 2026-12-09 after cuts in June, August and September",
 "state": "not_met"
 },
 {

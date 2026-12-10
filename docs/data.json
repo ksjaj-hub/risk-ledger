@@ -403,8 +403,8 @@
 "One lower monthly inflation reading without a rate cut",
 "Market forecasts of cuts: the condition is a decision by the Committee"
 ],
-"last_date": "2026-11-29",
-"checked": "2026-12-08",
+"last_date": "2026-12-10",
+"checked": "2026-12-10",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -473,7 +473,7 @@
 "Announcements of stimulus without subsequent improvement in the monthly data"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-08",
+"checked": "2026-12-10",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -582,7 +582,7 @@
 "The yield gap to Germany narrowing for a few days"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-08",
+"checked": "2026-12-10",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -654,7 +654,7 @@
 "Net capital inflows that come from government bond sales abroad while foreigners sell shares"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-08",
+"checked": "2026-12-10",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -726,7 +726,7 @@
 "Strong export or growth figures: they do not lower borrowing costs"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-08",
+"checked": "2026-12-10",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -800,7 +800,7 @@
 "A few weeks of lower oil prices: the bank noted that oil had eased and still judged inflation risks to the upside"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-08",
+"checked": "2026-12-10",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -873,7 +873,7 @@
 "A fall in oil prices that has not yet shown in the CPI"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-08",
+"checked": "2026-12-10",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -946,7 +946,7 @@
 "A short stopgap of under 30 days (the deadline moves, the risk stays open; record the new date in history)"
 ],
 "last_date": "2026-11-27",
-"checked": "2026-12-09",
+"checked": "2026-12-10",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1113,7 +1113,7 @@
 "Treasury starting extraordinary measures (this postpones the X-date, it does not remove it)"
 ],
 "last_date": "2026-11-27",
-"checked": "2026-12-08",
+"checked": "2026-12-10",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -2777,7 +2777,7 @@
 "cards/2026-ai-buildout-financing.ko.json": "9f0325",
 "cards/2026-australia-rba-rate-rise-housing.json": "23b1aa",
 "cards/2026-australia-rba-rate-rise-housing.ko.json": "41e1b9",
-"cards/2026-brazil-copom-inflation-pause.json": "48f616",
+"cards/2026-brazil-copom-inflation-pause.json": "da1e42",
 "cards/2026-brazil-copom-inflation-pause.ko.json": "abbb12",
 "cards/2026-canada-boc-rate-rise.json": "e69816",
 "cards/2026-canada-boc-rate-rise.ko.json": "5fd09f",
