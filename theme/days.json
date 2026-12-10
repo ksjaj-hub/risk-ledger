@@ -33,6 +33,17 @@
    "worse": 2,
    "doc": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
    "doc_date": "2026-12-04"
+  },
+  {
+   "date": "2026-12-10",
+   "commit": "f097faf33c182de10987b46611e1cae52d57ea59",
+   "card": "2026-india-rbi-rate-rise",
+   "tier": 1,
+   "label": "main",
+   "changes": 2,
+   "worse": 2,
+   "doc": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+   "doc_date": "2026-12-04"
   }
  ]
 }
