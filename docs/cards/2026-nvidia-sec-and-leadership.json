@@ -1,6 +1,6 @@
 {
 "event": {
-"what_happened": "Nvidia announced on 2026-11-12 that Jensen Huang had resigned as CEO, and on 2026-11-23 that the board had reinstated him. The company refers to ongoing government investigations and inquiries without naming an agency. Press reports of an SEC probe have not been confirmed by the company or the SEC.",
+"what_happened": "Nvidia announced on 2026-11-12 that Jensen Huang had resigned as CEO, and on 2026-11-23 that the board had reinstated him. The company refers to ongoing government investigations and inquiries without naming an agency. Press reports of an SEC probe have not been confirmed by the company or the SEC. Update 2026-12-10: on 2026-12-04 Nvidia filed a late-filing notice for its quarterly report, citing material weaknesses in internal control found in the board's investigation of Mr. Huang, and said its earlier conclusions on internal control should no longer be relied upon; it filed the report on 2026-12-09, and that report confirms that government entities including the SEC are investigating.",
 "how_it_reaches_markets": "Nvidia's index weight and its role as a bellwether for AI demand; uncertainty about reported results; possible chip-export restrictions.",
 "sourced_facts": [
 {
@@ -31,7 +31,10 @@
 "sources": [
 "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvidiaannouncesceotransiti.htm",
 "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm",
-"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/nvda-20261117.htm"
+"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/nvda-20261117.htm",
+"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
+"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm"
 ],
 "history": [
 {
@@ -68,6 +71,40 @@
 "date": "2026-11-27",
 "status": "open",
 "note": "Added forecast 1: by 2027-04-30, 2% resolved, 4% worsened. Scored in public (forecasts/README.md). Conditions unchanged."
+},
+{
+"date": "2026-12-10",
+"status": "worsened",
+"note": "Worsened. On 2026-12-04 Nvidia filed Form 12b-25 (NT 10-Q) for the quarter ended 2026-10-25: it could not file on time because of the board's independent investigation of Mr. Huang (begun 2026-11-08) and material weaknesses in internal control over financial reporting; on 2026-12-03 it determined that management's ICFR conclusion and PwC's ICFR report in the fiscal 2026 10-K, and the disclosure-controls conclusions in the 10-K and the first two 2026 10-Qs, should no longer be relied upon. It says these weaknesses did not result in a misstatement of previously issued financial statements, and that it is re-evaluating certain shipments of controlled products in Taiwan. This meets the worsened condition 'delays a periodic filing' (numeric_criteria item 2). The 10-Q followed on 2026-12-09, within the extension, with no restatement. Read directly from SEC EDGAR. This run found it 6 days after filing: the weekday checks since 2026-12-04 searched news and did not read the EDGAR filing index. Title and summary updated to match; counter_view is left as written on 2026-11-27 and is now contradicted by the filings. Forecasts unchanged.",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
+"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
+],
+"criteria_change": {
+"item": 2,
+"from": "not_reached",
+"to": "reached",
+"doc": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
+"doc_date": "2026-12-04",
+"by": "weekday-check"
+}
+},
+{
+"date": "2026-12-10",
+"status": "worsened",
+"note": "The SEC inquiry is now confirmed by the company: the Form 10-Q filed 2026-12-09 says 'Government entities, including the SEC, the U.S. Departments of Justice and Commerce, and multiple state authorities, are investigating' matters including Megaspeed, export control compliance, Mr. Huang's relationships, internal controls, the board's decisions and the company's public disclosures. The 10-Q also discloses a December 2025 grand jury subpoena from the U.S. Attorney's Office for the Northern District of California about Megaspeed. numeric_criteria item 0 becomes measurable and is not met (open, not closed or settled). No formal charges announced (item 3 unchanged). The 8-K of 2026-12-09 (Item 5.02) sets Mr. Huang's salary at $1 through fiscal 2028.",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm"
+],
+"criteria_change": {
+"item": 0,
+"from": "not_measurable_yet",
+"to": "not_met",
+"doc": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+"doc_date": "2026-12-09",
+"by": "weekday-check"
+}
 }
 ],
 "unconfirmed_facts": [
@@ -87,20 +124,20 @@
 {
 "side": "resolved",
 "measure": "An SEC inquiry confirmed by the company or the SEC is closed without action, or settled with terms disclosed",
-"latest": "Confirmed inquiries: 0. This cannot be counted until one is confirmed",
-"state": "not_measurable_yet"
+"latest": "1 confirmed, open. The Form 10-Q filed 2026-12-09 says government entities, including the SEC, are investigating matters related to Megaspeed, export control compliance, Mr. Huang's relationships, internal controls, the board's decisions and the company's disclosures. Not closed or settled",
+"state": "not_met"
 },
 {
 "side": "resolved",
 "measure": "The next annual or quarterly report is filed by its SEC deadline, with 0 late-filing notices (Form 12b-25) and 0 notices that earlier statements cannot be relied on (Form 8-K, Item 4.02)",
-"latest": "No report filed since the card opened. No such notice in the filings read for this card",
+"latest": "Not met for the quarter ended 2026-10-25: a late-filing notice (Form 12b-25) on 2026-12-04, then the Form 10-Q on 2026-12-09, within the 5-day extension. No 8-K Item 4.02 notice; the company says the material weaknesses did not result in a misstatement of previously issued statements",
 "state": "not_met"
 },
 {
 "side": "worsened",
 "measure": "1 late-filing notice (Form 12b-25) or 1 non-reliance notice (Form 8-K, Item 4.02)",
-"latest": "None in the filings read",
-"state": "not_reached"
+"latest": "Reached: Form 12b-25 (NT 10-Q) filed 2026-12-04 for the quarter ended 2026-10-25. No Form 8-K Item 4.02 notice in the filings read",
+"state": "reached"
 },
 {
 "side": "worsened",

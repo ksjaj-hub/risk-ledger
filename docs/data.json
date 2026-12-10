@@ -746,13 +746,13 @@
 },
 {
 "id": "2026-nvidia-sec-and-leadership",
-"title": "Nvidia: CEO turmoil and government inquiries (SEC probe reported, not confirmed)",
+"title": "Nvidia: CEO turmoil, a late quarterly filing and government inquiries including the SEC",
 "category": "company",
 "markets": [
 "US"
 ],
 "event_started": "2026-11-20",
-"status": "open",
+"status": "worsened",
 "forecasts": [
 {
 "n": 1,
@@ -769,8 +769,9 @@
 "relief_headlines_that_do_not_resolve_it": [
 "The CEO's return: the reported accounting inquiry is unchanged by it (press described the return as a temporary reprieve)"
 ],
-"last_date": "2026-11-27",
-"checked": "2026-12-09",
+"last_date": "2026-12-10",
+"status_since": "2026-12-10",
+"checked": "2026-12-10",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -842,7 +843,7 @@
 "A statement that the banks are resilient: IMF staff said so in the same document that reports the fall in reserves"
 ],
 "last_date": "2026-11-30",
-"checked": "2026-12-09",
+"checked": "2026-12-10",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -2803,8 +2804,8 @@
 "cards/2026-japan-boj-tightening-yen.ko.json": "189973",
 "cards/2026-korea-bok-rate-rise.json": "2ab319",
 "cards/2026-korea-bok-rate-rise.ko.json": "a49d39",
-"cards/2026-nvidia-sec-and-leadership.json": "c127d4",
-"cards/2026-nvidia-sec-and-leadership.ko.json": "9eabca",
+"cards/2026-nvidia-sec-and-leadership.json": "fc61c9",
+"cards/2026-nvidia-sec-and-leadership.ko.json": "3dfd05",
 "cards/2026-south-africa-inflation-sarb.json": "e8eaad",
 "cards/2026-south-africa-inflation-sarb.ko.json": "3fab6a",
 "cards/2026-turkiye-reserves-fund-stress.json": "d00793",
@@ -2823,7 +2824,7 @@
 "cards/2026-us-private-credit-defaults.ko.json": "676711",
 "cards/2027-us-debt-limit.json": "954d34",
 "cards/2027-us-debt-limit.ko.json": "39505e",
-"ko.json": "bf4fb9",
+"ko.json": "f663f3",
 "tabs/map.en.json": "0cd56b",
 "tabs/map.ko.json": "d8a1c9",
 "tabs/method.en.json": "15b21d",
