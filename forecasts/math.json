@@ -1,6 +1,6 @@
 {
  "note": "Arithmetic on the card forecasts. Part A scores them; part B reads past events as a second opinion. Thin evidence: see the limits on docs/odds.html.",
- "as_of": "2026-12-10",
+ "as_of": "2026-12-11",
  "cards_open": 21,
  "scoring": {
   "settled": 0,
@@ -126,7 +126,7 @@
   },
   {
    "card": "2026-fed-rate-hikes",
-   "title": "Fed expected to raise rates as inflation re-accelerates",
+   "title": "Fed raises rates as inflation re-accelerates",
    "class": "fed-hike-cycles",
    "class_en": "Federal Reserve rate-rise cycles since 1990",
    "class_ko": "1990년 이후 연준 금리 인상기",
@@ -155,15 +155,15 @@
     1099
    ],
    "started": "2026-09-17",
-   "running_days": 84,
+   "running_days": 85,
    "deadline_day": 195,
    "past_cases_that_ran_this_long": 5,
    "of_those_ended_by_deadline_day": 0,
    "km_ends_by_deadline": 0.0,
-   "constant_rate_ends_by_deadline": 0.191,
+   "constant_rate_ends_by_deadline": 0.189,
    "range90": [
-    0.09,
-    0.314
+    0.089,
+    0.312
    ]
   },
   {
@@ -194,15 +194,15 @@
     946
    ],
    "started": "2026-06-17",
-   "running_days": 176,
+   "running_days": 177,
    "deadline_day": 287,
    "past_cases_that_ran_this_long": 3,
    "of_those_ended_by_deadline_day": 0,
    "km_ends_by_deadline": 0.0,
-   "constant_rate_ends_by_deadline": 0.197,
+   "constant_rate_ends_by_deadline": 0.195,
    "range90": [
-    0.074,
-    0.354
+    0.073,
+    0.351
    ]
   },
   {
@@ -236,7 +236,7 @@
  "own_cards": {
   "cards": 23,
   "resolved": 0,
-  "card_days": 289,
+  "card_days": 312,
   "curve": null,
   "note": "A curve is drawn from 10 resolved cards on."
  }
