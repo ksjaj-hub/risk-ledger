@@ -94,6 +94,25 @@ def what_if(pr, pw):
     return rows
 
 
+def settled_cards(done, cards, titles_ko, cap=5):
+    """Settled card questions grouped by card, newest settlement first: what we said, what happened, and the Brier score of
+    those questions next to 'nothing happens' (which says 0 to every question, so it scores the share that came true)."""
+    by = {}
+    for r in done:
+        by.setdefault((r["card"], r["n"]), []).append(r)
+    out = []
+    for (cid, n), rs in by.items():
+        c = cards.get(cid, {})
+        f = next((x for x in c.get("forecasts", []) if x["n"] == n), {})
+        o = {r["question"]: r["outcome"] for r in rs}
+        out.append({"card": cid, "title": c.get("title", cid), "title_ko": titles_ko.get(cid, c.get("title", cid)), "deadline": rs[0]["deadline"],
+                    "settled_on": (f.get("outcome") or {}).get("settled_on", rs[0]["deadline"]),
+                    "p_resolved": f.get("p_resolved"), "p_worsened": f.get("p_worsened"), "resolved": o.get("resolved"), "worsened": o.get("worsened"),
+                    "afmx": round(sum((r["p"] - r["outcome"]) ** 2 for r in rs) / len(rs), 4), "nothing_happens": round(sum(r["outcome"] for r in rs) / len(rs), 4)})
+    out.sort(key=lambda x: (x["settled_on"], x["card"]), reverse=True)
+    return out[:cap]
+
+
 # ---------- Part B: survival ----------
 def kaplan_meier(obs):
     """obs: (days, ended). Returns [(day, share still running after that day)]. Events still running are censored, not dropped."""
@@ -204,6 +223,15 @@ def page(m):
     if s["settled"]:
         b.append(two(f'Settled questions: {s["settled"]}. AFMX {s["brier"]}, always 50%: 0.25, always "nothing happens": {s["nothing_happens"]}. Lower is better.',
                      f'결과가 나온 질문 {s["settled"]}개. AFMX {s["brier"]}, 항상 50%라고 말하면 0.25, 항상 "아무 일도 없다"고 말하면 {s["nothing_happens"]}. 낮을수록 좋습니다.', cls="big"))
+        for c in s.get("settled_cards", []):
+            said = [(f'{pc(c["p_resolved"])} resolved', f'해소 {pc(c["p_resolved"])}')] if c["resolved"] is not None else []
+            said += [(f'{pc(c["p_worsened"])} worsened', f'악화 {pc(c["p_worsened"])}')] if c["worsened"] is not None else []
+            got = [("resolved" if c["resolved"] else "not resolved", "해소됨" if c["resolved"] else "해소 안 됨")] if c["resolved"] is not None else []
+            got += [("worsened" if c["worsened"] else "did not worsen", "악화됨" if c["worsened"] else "악화 안 됨")] if c["worsened"] is not None else []
+            left = [("The resolved question stays open until the deadline.", "해소 질문은 기한까지 열려 있습니다.")] if c["resolved"] is None else []
+            left += [("The worsened question stays open until the deadline.", "악화 질문은 기한까지 열려 있습니다.")] if c["worsened"] is None else []
+            b.append(two(f'{e(c["title"])} (deadline {c["deadline"]}): {", ".join(g[0] for g in got)}. We said {" and ".join(x[0] for x in said)}. AFMX {c["afmx"]:.3f}, always 50% 0.250, "nothing happens" {c["nothing_happens"]:.3f}.' + "".join(" " + x[0] for x in left),
+                         f'{e(c["title_ko"])}(기한 {c["deadline"]}): {", ".join(g[1] for g in got)}. 저희는 {", ".join(x[1] for x in said)}라고 적었습니다. AFMX {c["afmx"]:.3f}, 항상 50% 0.250, "아무 일도 없다" {c["nothing_happens"]:.3f}.' + "".join(" " + x[1] for x in left), cls="su"))
         if s["settled"] < MIN_SETTLED:
             b.append(two(f"With fewer than {MIN_SETTLED} settled questions this difference can be luck. We make no claim of skill yet.", f"결과가 나온 질문이 {MIN_SETTLED}개보다 적으면 이 차이는 운일 수 있습니다. 아직 실력이라고 말하지 않습니다."))
     else:
@@ -218,7 +246,7 @@ def page(m):
                  "카드끼리 독립도 아닙니다. 여러 장이 같은 유가와 같은 중앙은행에 달려 있습니다. 위 계산은 카드가 서로 독립이라고 보았으므로 실제 증거는 그보다 적습니다."))
     if nd:
         lab = {"resolved": ("Resolved", "해소"), "neither": ("Neither", "둘 다 아님"), "worsened": ("Worsened", "악화")}
-        b.append(two(f'First settlement: {e(nd["title"])}, {nd["deadline"]}', f'첫 채점: {e(nd["title_ko"])}, {nd["deadline"]}', "h3"))
+        b.append(two(f'{"Next" if s["settled"] else "First"} settlement: {e(nd["title"])}, {nd["deadline"]}', f'{"다음" if s["settled"] else "첫"} 채점: {e(nd["title_ko"])}, {nd["deadline"]}', "h3"))
         if nd.get("overdue_days"):
             d, n = nd["overdue_days"], nd.get("overdue_cards", 1)
             b.append(two(f'The deadline passed {d} day{"s" if d > 1 else ""} ago and the result is not written in yet. It is scored as soon as it is.',
@@ -347,6 +375,7 @@ def build(asof):
         scoring.update({"brier": round(bs, 4), "nothing_happens": round(ref, 4),
                         "skill_vs_nothing_happens": round(1 - bs / ref, 3) if ref else None, "skill_vs_50pct": round(1 - bs / 0.25, 3),
                         "base_rate_in_hindsight": round(base, 3), "skill_vs_base_rate_in_hindsight": round(1 - bs / (base * (1 - base)), 3) if 0 < base < 1 else None})
+        scoring["settled_cards"] = settled_cards(done, cards, titles_ko)
         if len({r["card"] for r in done}) >= MIN_CARDS:
             scoring["difference_range90_by_card"] = card_bootstrap(done)
         if len(done) >= MIN_SETTLED:
@@ -407,6 +436,15 @@ def selftest():
     x = expectation([(0.5, 0.0)], draws=20000)
     assert abs(x["expected_brier"] - 0.125) < 1e-9 and abs(x["expected_edge"] - 0.125) < 1e-9 and abs(x["chance_no_better_than_nothing_happens"] - 0.5) < 0.02
     assert overdue_days("2026-12-12", D("2026-12-12")) == 0 and overdue_days("2026-12-12", D("2026-12-14")) == 2 and overdue_days("2026-12-12", D("2026-12-01")) == 0
+    cs = {"f": {"title": "Funding", "forecasts": [{"n": 1, "p_resolved": 0.7, "p_worsened": 0.12, "outcome": {"resolved": 1, "worsened": 0, "settled_on": "2026-12-12"}}]},
+          "g": {"title": "Rates", "forecasts": [{"n": 1, "p_resolved": 0.4, "p_worsened": 0.12, "outcome": {"worsened": 1, "settled_on": "2026-12-14"}}]}}
+    dn = [{"card": "f", "n": 1, "question": "resolved", "p": 0.7, "outcome": 1, "deadline": "2026-12-12"},
+          {"card": "f", "n": 1, "question": "worsened", "p": 0.12, "outcome": 0, "deadline": "2026-12-12"},
+          {"card": "g", "n": 1, "question": "worsened", "p": 0.12, "outcome": 1, "deadline": "2027-04-30"}]
+    sc = settled_cards(dn, cs, {"f": "예산"})
+    assert [x["card"] for x in sc] == ["g", "f"] and sc[1]["title_ko"] == "예산" and sc[0]["title_ko"] == "Rates", sc
+    assert sc[1]["afmx"] == round((0.09 + 0.0144) / 2, 4) == what_if(0.7, 0.12)[0]["afmx"] and sc[1]["nothing_happens"] == 0.5
+    assert sc[0]["resolved"] is None and sc[0]["worsened"] == 1 and sc[0]["afmx"] == round(0.88 ** 2, 4) and sc[0]["nothing_happens"] == 1.0
     w = what_if(0.7, 0.12)
     assert w[0]["afmx"] == round((0.09 + 0.0144) / 2, 4) and w[0]["nothing_happens"] == 0.5
     print("selftest ok")
