@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "id": "2026-fed-rate-hikes",
- "title": "Fed expected to raise rates as inflation re-accelerates",
+ "title": "Fed raises rates as inflation re-accelerates",
  "category": "monetary policy",
  "markets": [
   "US"
@@ -55,7 +55,9 @@
   "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
   "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261028.htm",
   "https://www.bls.gov/news.release/cpi.nr0.htm",
-  "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026"
+  "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
+  "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+  "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"
  ],
  "history": [
   {
@@ -97,6 +99,23 @@
    "date": "2026-11-30",
    "status": "open",
    "note": "The latest NFCI reading now gives the step only; the value is not republished (rights/withhold.json, owner's decision). Conditions and forecasts unchanged."
+  },
+  {
+   "date": "2026-12-11",
+   "status": "open",
+   "note": "FOMC statement of 2026-12-09 (meeting of December 8-9): 'The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent', approved 12-0. The full statement has three paragraphs and no reference to possible further increases ('Today's policy action will help support a timely return of inflation to the Committee's 2 percent goal. The Committee will deliver price stability.'). numeric_criteria item 0 is therefore met. The resolved condition also needs two falling 12-month CPI readings (item 1), so the card stays open. The rise was 0.25, so the worsened condition on size is not reached. November CPI: 3.7% over 12 months (BLS, 2026-12-10). The median rate projections were not read in this check. Read in GitHub Actions (read_official.yml runs 48703572283, 48703680157, 48703736637). Recorded two days after the decision: earlier checks had the meeting as 2026-12-10. Title changed from 'Fed expected to raise rates as inflation re-accelerates'. Forecasts unchanged.",
+   "sources": [
+    "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+    "https://www.bls.gov/news.release/cpi.nr0.htm"
+   ],
+   "criteria_change": {
+    "item": 0,
+    "from": "not_met",
+    "to": "met",
+    "doc": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+    "doc_date": "2026-12-09",
+    "by": "weekday-check"
+   }
   }
  ],
  "note": "Not investment advice. Forecasts are AFMX's own judgment, scored in public.",
@@ -133,20 +152,20 @@
    {
     "side": "resolved",
     "measure": "One FOMC statement without a reference to possible further increases, or a median projection showing no higher rate at the end of the following year than the current range",
-    "latest": "0 of 1. On 2026-10-28 the range was held at 3.75% to 4.00% with 2 of 12 votes for an increase",
-    "state": "not_met"
+    "latest": "1 of 1. The statement of 2026-12-09 raised the range to 4.00% to 4.25% by a 12-0 vote and contains no reference to possible further increases",
+    "state": "met"
    },
    {
     "side": "resolved",
     "measure": "12-month CPI inflation lower than the month before, in the 2 most recent months that have a published figure",
-    "latest": "0 of 2. No 12-month figure was published for October 2026",
+    "latest": "0 of 2. November 2026: 3.7% over 12 months (BLS, released 2026-12-10). The October 12-month figure was not read in this check, so the two-month test is not yet counted",
     "state": "not_measurable_yet",
     "series": "CPIAUCSL"
    },
    {
     "side": "worsened",
     "measure": "A rise of more than 0.25 percentage points at one meeting",
-    "latest": "Last decision: no change",
+    "latest": "Last decision: a rise of 0.25 on 2026-12-09, not more than 0.25",
     "state": "not_reached"
    },
    {
