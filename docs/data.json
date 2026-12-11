@@ -2289,7 +2289,7 @@
 },
 "market": {
 "as_of": "2026-12-11",
-"at": "07:35",
+"at": "19:19",
 "cards": {
 "2026-us-iran-war-oil": {
 "verdict": "shows",
@@ -2314,9 +2314,9 @@
 "en": "2-year Treasury yield minus the top of the Fed's target range",
 "ko": "2년 국채 금리에서 연준 목표 범위 상단을 뺀 값",
 "unit": "pt",
-"value": 0.78,
+"value": 0.53,
 "as_of": "2026-12-10",
-"percentile_5y": 83,
+"percentile_5y": 78,
 "shows": true,
 "rule": "above_zero"
 },
@@ -2798,7 +2798,7 @@
 "cards/2026-china-domestic-demand-property.ko.json": "f3af84",
 "cards/2026-eurozone-inflation-ecb.json": "07a5cc",
 "cards/2026-eurozone-inflation-ecb.ko.json": "4b06c9",
-"cards/2026-fed-rate-hikes.json": "50b501",
+"cards/2026-fed-rate-hikes.json": "0f7163",
 "cards/2026-fed-rate-hikes.ko.json": "1951d9",
 "cards/2026-france-budget-deficit.json": "feba53",
 "cards/2026-france-budget-deficit.ko.json": "59f7a4",

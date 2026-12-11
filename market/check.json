@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at_utc": "2026-12-11T07:35:26Z",
+  "generated_at_utc": "2026-12-11T19:19:41Z",
   "config_version": 1,
   "rules": {
    "high_in_5y": "The latest value is in the top fifth of its own last 1,260 observations (about five years).",
@@ -66,9 +66,9 @@
      "ko": "2년 국채 금리에서 연준 목표 범위 상단을 뺀 값",
      "unit": "pt",
      "owner": "U.S. Treasury (yield) and Federal Reserve Bank of New York (target range)",
-     "value": 0.78,
+     "value": 0.53,
      "as_of": "2026-12-10",
-     "percentile_5y": 83,
+     "percentile_5y": 78,
      "observations": 1260,
      "series": [
       "DGS2",
