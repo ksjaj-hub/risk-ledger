@@ -1278,12 +1278,6 @@
 "date": "2027-01-27",
 "en": "Bank of Canada rate announcement",
 "ko": "캐나다 중앙은행 금리 발표"
-},
-{
-"event": "2026-fed-rate-hikes",
-"date": "2026-12-10",
-"en": "US consumer prices (BLS)",
-"ko": "미국 소비자물가 발표 (BLS)"
 }
 ],
 "exposure": {},

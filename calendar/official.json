@@ -1,16 +1,5 @@
 {
  "note": "Written by scripts/official_calendar.py from the agencies' own calendars (calendar/sources.json). Do not edit by hand.",
- "generated_at_utc": "2026-12-10T00:22Z",
- "items": [
-  {
-   "date": "2026-12-10",
-   "event": "2026-fed-rate-hikes",
-   "en": "US consumer prices (BLS)",
-   "ko": "미국 소비자물가 발표 (BLS)",
-   "source": "https://www.bls.gov/schedule/news_release/bls.ics",
-   "decides": [
-    1
-   ]
-  }
- ]
+ "generated_at_utc": "2026-12-11T00:42Z",
+ "items": []
 }
