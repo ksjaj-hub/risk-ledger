@@ -44,6 +44,17 @@
    "worse": 2,
    "doc": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
    "doc_date": "2026-12-04"
+  },
+  {
+   "date": "2026-12-11",
+   "commit": "441edb5374645526d3e9c1e29bf50ae10b346d8a",
+   "card": "2026-nvidia-sec-and-leadership",
+   "tier": 1,
+   "label": "main",
+   "changes": 1,
+   "worse": 0,
+   "doc": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+   "doc_date": "2026-12-09"
   }
  ]
 }
