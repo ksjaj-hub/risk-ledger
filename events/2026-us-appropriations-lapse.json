@@ -8,7 +8,7 @@
  ],
  "first_recorded": "2026-11-26",
  "event_started": "2026-11",
- "status": "open",
+ "status": "resolved",
  "what_happened": "Current federal appropriations run out on 2026-12-11 under Public Law 119-103, during the lame-duck session before the new Congress convenes in January 2027.",
  "how_it_reaches_markets": "A lapse in funding would shut parts of the federal government, delay official economic data used by the Fed and markets, and weigh on confidence.",
  "sourced_facts": [
@@ -40,7 +40,8 @@
  ],
  "sources": [
   "https://www.govinfo.gov/content/pkg/PLAW-119publ103/html/PLAW-119publ103.htm",
-  "https://www.whitehouse.gov/briefings-statements/2026/09/congressional-bill-h-r-6500-signed-into-law/"
+  "https://www.whitehouse.gov/briefings-statements/2026/09/congressional-bill-h-r-6500-signed-into-law/",
+  "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/"
  ],
  "history": [
   {
@@ -67,6 +68,39 @@
    "date": "2026-11-27",
    "status": "open",
    "note": "Added forecast 1: by 2026-12-12, 70% resolved, 12% worsened. Scored in public (forecasts/README.md). Conditions unchanged."
+  },
+  {
+   "date": "2026-12-12",
+   "status": "worsened",
+   "note": "Worsened. Funding under Public Law 119-103 ran through 2026-12-11. The White House says the President signed H.R. 1520 on Saturday, 2026-12-12, so for part of 2026-12-12 no funding law was in force. This meets numeric_criteria item 1 ('no law in force at 00:00 on 2026-12-12'). The original wording reads 'Funding lapses and a shutdown begins'. No primary document read here says whether agencies began shutdown procedures in those hours; the lapse in appropriations is counted as the shutdown, the reading that scores worse for AFMX's own forecast. The card does not name a time zone for 00:00; US Eastern time is used. The signing time of day is not stated by the White House. Recorded by the thread that took this card over from the weekday check (owner's decision, 2026-12-12).",
+   "sources": [
+    "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/",
+    "https://www.govinfo.gov/content/pkg/PLAW-119publ103/html/PLAW-119publ103.htm"
+   ],
+   "criteria_change": {
+    "item": 1,
+    "from": "not_reached",
+    "to": "reached",
+    "doc": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/",
+    "doc_date": "2026-12-12",
+    "by": "weekday-check"
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "status": "resolved",
+   "note": "Resolved. H.R. 1520, the Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027, signed 2026-12-12, gives full-year fiscal 2027 funding to the legislative branch, military construction and veterans affairs, and continuing funding to other agencies through 2027-03-19. That is at least 30 days beyond 2026-12-11 (numeric_criteria item 0). The lapse lasted part of one day, so the second worsening condition (more than 14 days) was not reached. Forecast 1 settled: resolved 1, worsened 1. A new deadline of 2027-03-19 now exists; whether it gets a card is a separate decision under selection/criteria.json.",
+   "sources": [
+    "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/"
+   ],
+   "criteria_change": {
+    "item": 0,
+    "from": "not_met",
+    "to": "met",
+    "doc": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/",
+    "doc_date": "2026-12-12",
+    "by": "weekday-check"
+   }
   }
  ],
  "note": "Not investment advice. Forecasts are AFMX's own judgment, scored in public.",
@@ -100,19 +134,19 @@
    {
     "side": "resolved",
     "measure": "1 signed law that funds the government for at least 30 days beyond 2026-12-11",
-    "latest": "0 of 1. 14 days to the deadline on 2026-11-27",
-    "state": "not_met"
+    "latest": "1 of 1. H.R. 1520, signed 2026-12-12, funds most agencies through 2027-03-19 (98 days beyond 2026-12-11)",
+    "state": "met"
    },
    {
     "side": "worsened",
     "measure": "Funding lapses: no law in force at 00:00 on 2026-12-12",
-    "latest": "Not reached. Funds run through 2026-12-11",
-    "state": "not_reached"
+    "latest": "Reached. Public Law 119-103 funded agencies through 2026-12-11; H.R. 1520 was signed on Saturday 2026-12-12, so no funding law was in force at 00:00 on 2026-12-12 (read as US Eastern time)",
+    "state": "reached"
    },
    {
     "side": "worsened",
     "measure": "A shutdown lasts more than 14 days",
-    "latest": "0 days",
+    "latest": "Ended on the day it began: H.R. 1520 was signed on 2026-12-12",
     "state": "not_reached"
    }
   ]
@@ -130,7 +164,11 @@
    "p_resolved": 0.7,
    "p_worsened": 0.12,
    "basis": "Congress passed the September stopgap without a lapse and the date is known. The resolved side needs a law of at least 30 days; a shorter stopgap, the usual lame-duck outcome when talks run late, counts for neither side.",
-   "outcome": null
+   "outcome": {
+    "resolved": 1,
+    "worsened": 1,
+    "settled_on": "2026-12-12"
+   }
   }
  ]
 }

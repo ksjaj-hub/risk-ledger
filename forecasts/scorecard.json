@@ -1,11 +1,11 @@
 {
  "note": "Brier score, lower is better. Headline uses forecast 1 of each deadline only. Fewer than about 30 settled questions say very little.",
  "questions": 48,
- "settled": 0,
- "next_deadline": "2026-12-12",
- "brier": null,
- "yardstick_always_50pct": null,
- "yardstick_nothing_happens": null,
+ "settled": 2,
+ "next_deadline": "2027-03-31",
+ "brier": 0.4322,
+ "yardstick_always_50pct": 0.25,
+ "yardstick_nothing_happens": 1.0,
  "problems": [],
  "rows": [
   {
@@ -411,9 +411,9 @@
    "written_on": "2026-11-27",
    "deadline": "2026-12-12",
    "p": 0.7,
-   "outcome": null,
+   "outcome": 1,
    "first_for_deadline": true,
-   "brier": null
+   "brier": 0.09
   },
   {
    "card": "2026-us-appropriations-lapse",
@@ -422,9 +422,9 @@
    "written_on": "2026-11-27",
    "deadline": "2026-12-12",
    "p": 0.12,
-   "outcome": null,
+   "outcome": 1,
    "first_for_deadline": true,
-   "brier": null
+   "brier": 0.7744
   },
   {
    "card": "2026-us-excess-capacity-tariffs",

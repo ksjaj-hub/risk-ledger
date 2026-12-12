@@ -75,9 +75,11 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
             for(let i=0;i<30&&!document.querySelector("#wmap svg path");i++)await new Promise(r=>setTimeout(r,100));if(document.querySelectorAll("#wmap svg path").length!==7)bad.push("world map outline did not draw 7 regions");
             const col=x=>R.includes(x)?x:(D.aids.map.g[x]||"XX"),live=D.events.filter(e=>e.status!=="resolved"&&e.category),rs=e=>new Set(e.markets.map(col)),n={ALL:live.filter(e=>rs(e).size>1).length};
             live.forEach(e=>rs(e).forEach(c=>{n[c]=(n[c]||0)+1}));
+            // resolved cards are listed after the open ones, in full (one more row each)
+            const gone=D.events.filter(e=>e.status==="resolved"&&e.category),gn={ALL:gone.filter(e=>rs(e).size>1).length};gone.forEach(e=>rs(e).forEach(c=>{gn[c]=(gn[c]||0)+1}));
             g.forEach(b=>{const k=b.dataset.k,v=+b.querySelector("b").textContent;if(v!==(n[k]||0))bad.push("map region "+k+" shows "+v+", cards "+(n[k]||0));
               const w=document.querySelector('#wmap .wb[data-k="'+k+'"]');if(k!=="ALL"&&w&&+w.textContent!==v)bad.push("map badge "+k+" shows "+w.textContent+", button "+v)});
-            for(const b of g){b.click();const k=b.dataset.k,rows=document.querySelectorAll("#mlist .mit,#mlist .hr").length;if(rows!==Math.min(n[k]||0,5))bad.push("map region "+k+" lists "+rows+" cards, not "+Math.min(n[k]||0,5))}
+            for(const b of g){b.click();const k=b.dataset.k,rows=document.querySelectorAll("#mlist .mit,#mlist .hr").length;const want=Math.min(n[k]||0,5)+(gn[k]||0);if(rows!==want)bad.push("map region "+k+" lists "+rows+" cards, not "+want)}
             const c=[...g].find(b=>b.dataset.k!=="ALL"&&Object.keys(D.aids.map.k).some(x=>x.endsWith("|"+b.dataset.k)));if(c){c.click();const d=document.querySelector("#mlist details.mcov");if(!d)bad.push("map region without its reading fold");else{d.open=true;d.dispatchEvent(new Event("toggle"));
               for(let i=0;i<20&&!d.querySelector(".md a");i++)await new Promise(r=>setTimeout(r,100));if(!d.querySelector(".md a"))bad.push("map note did not open with its source")}}
             document.querySelector('#mreg button[data-k="ALL"]').click();

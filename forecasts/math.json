@@ -1,44 +1,63 @@
 {
  "note": "Arithmetic on the card forecasts. Part A scores them; part B reads past events as a second opinion. Thin evidence: see the limits on docs/odds.html.",
  "as_of": "2026-12-12",
- "cards_open": 21,
+ "cards_open": 20,
  "scoring": {
-  "settled": 0,
+  "settled": 2,
   "min_settled_for_any_claim": 30,
-  "brier": null,
-  "nothing_happens": null,
+  "brier": 0.4322,
+  "nothing_happens": 1.0,
   "always_50pct": 0.25,
+  "skill_vs_nothing_happens": 0.568,
+  "skill_vs_50pct": -0.729,
+  "base_rate_in_hindsight": 1.0,
+  "skill_vs_base_rate_in_hindsight": null,
+  "settled_cards": [
+   {
+    "card": "2026-us-appropriations-lapse",
+    "title": "US government funding expires on 11 December 2026",
+    "title_ko": "미국 정부 예산 2026년 12월 11일 만료",
+    "deadline": "2026-12-12",
+    "settled_on": "2026-12-12",
+    "p_resolved": 0.7,
+    "p_worsened": 0.12,
+    "resolved": 1,
+    "worsened": 1,
+    "afmx": 0.4322,
+    "nothing_happens": 1.0
+   }
+  ],
   "if_exactly_right": {
-   "questions": 42,
-   "expected_brier": 0.1404,
-   "expected_nothing_happens": 0.2224,
-   "expected_edge": 0.082,
-   "edge_sd": 0.0395,
-   "edge_share_of_top_4_cards": 0.42,
-   "chance_no_better_than_nothing_happens": 0.02,
+   "questions": 40,
+   "expected_brier": 0.1395,
+   "expected_nothing_happens": 0.213,
+   "expected_edge": 0.0735,
+   "edge_sd": 0.0386,
+   "edge_share_of_top_4_cards": 0.41,
+   "chance_no_better_than_nothing_happens": 0.027,
    "rounds_for_95pct": 1
   },
   "next_deadline": {
-   "card": "2026-us-appropriations-lapse",
-   "title": "US government funding expires on 11 December 2026",
-   "title_ko": "미국 정부 예산 2026년 12월 11일 만료",
-   "deadline": "2026-12-12",
-   "p_resolved": 0.7,
-   "p_worsened": 0.12,
+   "card": "2026-ai-buildout-financing",
+   "title": "Debt-funded AI buildout and the November sell-off (the link is press-reported)",
+   "title_ko": "빚으로 늘어나는 AI 설비 투자와 11월 주가 급락 (둘의 연결은 보도 기준)",
+   "deadline": "2027-03-31",
+   "p_resolved": 0.2,
+   "p_worsened": 0.15,
    "what_if": [
     {
      "outcome": "resolved",
-     "afmx": 0.0522,
+     "afmx": 0.3313,
      "nothing_happens": 0.5
     },
     {
      "outcome": "neither",
-     "afmx": 0.2522,
+     "afmx": 0.0312,
      "nothing_happens": 0.0
     },
     {
      "outcome": "worsened",
-     "afmx": 0.6322,
+     "afmx": 0.3812,
      "nothing_happens": 0.5
     }
    ],
@@ -47,83 +66,6 @@
   }
  },
  "history": [
-  {
-   "card": "2026-us-appropriations-lapse",
-   "title": "US government funding expires on 11 December 2026",
-   "class": "us-funding-gaps",
-   "class_en": "US federal funding gaps since 1976",
-   "class_ko": "1976년 이후 미국 연방 예산 공백",
-   "cases": 20,
-   "sources": [
-    "https://history.house.gov/Institution/Shutdown/Government-Shutdowns/"
-   ],
-   "unchecked": false,
-   "use": "exceed",
-   "question_en": "If funding lapses, how often did the gap last more than 14 days?",
-   "question_ko": "예산이 끊기면, 공백이 14일 넘게 이어진 적은 얼마나 되나?",
-   "fit_en": "Answers only the second worsening condition, and only if a lapse happens. It says nothing about whether a law is signed in time: that would need a count of every funding deadline, which we have not read.",
-   "fit_ko": "두 번째 악화 조건에만, 그리고 예산이 실제로 끊겼을 때에만 해당합니다. 기한 안에 법이 서명될지는 말해 주지 않습니다. 그러려면 모든 예산 기한을 세어야 하는데 아직 읽지 못했습니다.",
-   "deadline": "2026-12-12",
-   "judgment": {
-    "p_resolved": 0.7,
-    "p_worsened": 0.12
-   },
-   "threshold_days": 14,
-   "cuts": [
-    {
-     "cut": "all",
-     "over": 4,
-     "of": 20,
-     "share": 0.2,
-     "range90": [
-      0.093,
-      0.378
-     ]
-    },
-    {
-     "cut": "shutdown",
-     "over": 3,
-     "of": 10,
-     "share": 0.3,
-     "range90": [
-      0.127,
-      0.558
-     ]
-    },
-    {
-     "cut": "since_1990",
-     "over": 3,
-     "of": 6,
-     "share": 0.5,
-     "range90": [
-      0.221,
-      0.779
-     ]
-    }
-   ],
-   "lengths": [
-    1,
-    1,
-    1,
-    1,
-    2,
-    2,
-    2,
-    3,
-    3,
-    3,
-    5,
-    8,
-    8,
-    10,
-    11,
-    12,
-    16,
-    17,
-    21,
-    34
-   ]
-  },
   {
    "card": "2026-fed-rate-hikes",
    "title": "Fed raises rates as inflation re-accelerates",
@@ -235,7 +177,7 @@
  ],
  "own_cards": {
   "cards": 23,
-  "resolved": 0,
+  "resolved": 1,
   "card_days": 335,
   "curve": null,
   "note": "A curve is drawn from 10 resolved cards on."
