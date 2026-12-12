@@ -42,7 +42,8 @@ Writing questions and probabilities stays a person's job; only settling is autom
 - A percent change is computed from printed levels. When it falls within `band` of a rounding edge it is not settled:
   the run opens one `[waiting]` issue for it (one email to the owner, not one per run) and a person settles it from
   the release text. The run stays green for 3 days after the release date, then turns red until it is settled
-  (`scripts/waiting.py`). A reader error or an unexpected page still fails the run at once.
+  (`scripts/waiting.py`). A statement or calendar page that cannot be read, or any other reader error, still
+  fails the run at once.
 - Each outcome records `how` it was settled and when the figure was `retrieved`. The questions page shows both, and for a BLS figure the statement BLS's API terms require: "BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov." A percent change is marked as computed from printed levels.
 - A question without an entry in `auto.json` is settled by hand as before.
 - Cross-check: if a person reads the release and the figure differs, the recorded outcome is not changed (rule 2);
