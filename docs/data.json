@@ -951,21 +951,27 @@
 "US"
 ],
 "event_started": "2026-11",
-"status": "open",
+"status": "resolved",
 "forecasts": [
 {
 "n": 1,
 "written_on": "2026-11-27",
 "deadline": "2026-12-12",
 "p_resolved": 0.7,
-"p_worsened": 0.12
+"p_worsened": 0.12,
+"outcome": {
+"resolved": 1,
+"worsened": 1,
+"settled_on": "2026-12-12"
+}
 }
 ],
 "relief_headlines_that_do_not_resolve_it": [
 "A short stopgap of under 30 days (the deadline moves, the risk stays open; record the new date in history)"
 ],
-"last_date": "2026-11-27",
-"checked": "2026-12-11",
+"last_date": "2026-12-12",
+"status_since": "2026-12-12",
+"checked": "2026-12-12",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -973,7 +979,7 @@
 ]
 },
 "nres": [
-0,
+1,
 1
 ]
 },
@@ -1608,11 +1614,11 @@
 }
 },
 "forecast_score": {
-"settled": 0,
-"brier": null,
-"yardstick_nothing_happens": null,
-"next_deadline": "2026-12-12",
-"cards_settled": 0
+"settled": 2,
+"brier": 0.4322,
+"yardstick_nothing_happens": 1.0,
+"next_deadline": "2027-03-31",
+"cards_settled": 1
 },
 "question_score": {
 "settled": 6,
@@ -2042,11 +2048,11 @@
 "band": "high",
 "reasons": [
 "2026-ai-buildout-financing",
-"2026-us-appropriations-lapse"
+"2026-us-private-credit-defaults"
 ],
 "points": 11,
 "max_points": 15,
-"open_cards": 8,
+"open_cards": 7,
 "groups": 6,
 "counted": {
 "direct": 1,
@@ -2128,7 +2134,7 @@
 ],
 "points": 14,
 "max_points": 15,
-"open_cards": 8,
+"open_cards": 7,
 "groups": 7,
 "counted": {
 "direct": 1,
@@ -2533,31 +2539,31 @@
 "checked": "2026-11-29"
 },
 "residual": {
-"date": "2026-11-29",
-"index": 6.47,
-"open_cards": 23,
-"equal_reach": 22.92,
-"max": 13.09,
+"date": "2026-12-12",
+"index": 6.25,
+"open_cards": 22,
+"equal_reach": 24.76,
+"max": 11.09,
 "cards": [
 [
 "2026-japan-boj-tightening-yen",
-0.193
+0.2
 ],
 [
 "2026-fed-rate-hikes",
-0.162
+0.168
 ],
 [
 "2027-us-debt-limit",
-0.147
+0.152
 ],
 [
 "2026-china-domestic-demand-property",
-0.088
+0.091
 ],
 [
 "2026-us-excess-capacity-tariffs",
-0.07
+0.073
 ]
 ],
 "history": [
@@ -2576,11 +2582,23 @@
 [
 "2026-11-29",
 6.47
+],
+[
+"2026-12-06",
+6.58
+],
+[
+"2026-12-10",
+6.67
+],
+[
+"2026-12-12",
+6.25
 ]
 ],
 "v2": {
-"index": 5.8,
-"causes": 15,
+"index": 5.47,
+"causes": 14,
 "dropped": 8
 }
 },
@@ -2599,12 +2617,12 @@
 "url": "https://www.federalreserve.gov/newsevents/speech/barr20261116a.htm"
 }
 },
-"2026-us-appropriations-lapse": {
+"2026-us-private-credit-defaults": {
 "level": "strong",
 "direction": "lagged",
-"factor": "volatility_spike",
-"mean_excess_pct": -0.37,
-"n": 463,
+"factor": "credit_widening",
+"mean_excess_pct": -0.16,
+"n": 734,
 "since": "1990"
 }
 },
@@ -2821,8 +2839,8 @@
 "cards/2026-uk-inflation-bank-rate.ko.json": "d383af",
 "cards/2026-us-ai-chip-export-rules.json": "41601c",
 "cards/2026-us-ai-chip-export-rules.ko.json": "9a56d3",
-"cards/2026-us-appropriations-lapse.json": "85bed2",
-"cards/2026-us-appropriations-lapse.ko.json": "2f4401",
+"cards/2026-us-appropriations-lapse.json": "dba2dd",
+"cards/2026-us-appropriations-lapse.ko.json": "d2cf55",
 "cards/2026-us-excess-capacity-tariffs.json": "c9f12a",
 "cards/2026-us-excess-capacity-tariffs.ko.json": "ff1b60",
 "cards/2026-us-iran-war-oil.json": "ba6441",
