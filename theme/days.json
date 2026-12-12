@@ -55,6 +55,17 @@
    "worse": 0,
    "doc": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
    "doc_date": "2026-12-09"
+  },
+  {
+   "date": "2026-12-12",
+   "commit": "bca95788b0b7291df4102c6edbae9488fd02116a",
+   "card": "2026-fed-rate-hikes",
+   "tier": 1,
+   "label": "main",
+   "changes": 1,
+   "worse": 0,
+   "doc": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+   "doc_date": "2026-12-09"
   }
  ]
 }
