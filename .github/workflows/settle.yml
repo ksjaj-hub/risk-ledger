@@ -1,6 +1,7 @@
 name: settle questions
 # Short questions settled from the agency's own numbers (questions/auto.json, scripts/settle_questions.py).
-# A question the script cannot settle safely makes the run fail; a failed scheduled run emails the owner.
+# A question the script cannot settle safely gets one open issue (scripts/waiting.py), so the owner gets one mail,
+# not one per run; the run turns red only if it waits more than 3 days. A script error still fails the run at once.
 on:
   schedule:
     - cron: "47 13 * * 1-5"   # BLS releases at 08:30 Eastern (13:30 UTC in winter, 12:30 in summer)
@@ -12,6 +13,7 @@ on:
     paths: [scripts/official.py, scripts/settle_questions.py, questions/auto.json, .github/workflows/settle.yml]
 permissions:
   contents: write
+  issues: write
 concurrency: settle
 jobs:
   settle:
@@ -23,7 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python scripts/settle_questions.py --selftest
+      - run: python scripts/settle_questions.py --selftest && python scripts/waiting.py --selftest
       - name: Dry run against the live sources
         if: github.event_name == 'pull_request'
         run: |
@@ -39,8 +41,9 @@ jobs:
           print("last statement", last, off.fomc_decision(off.fetch(last[1])))
           PY
       - name: Settle what is due
+        id: settle
         if: github.event_name != 'pull_request'
-        run: python scripts/settle_questions.py
+        run: python scripts/settle_questions.py --waiting "$RUNNER_TEMP/waiting.json"
       - name: Rebuild and commit
         if: always() && github.event_name != 'pull_request'
         run: |
@@ -53,3 +56,8 @@ jobs:
           git pull --rebase origin "${{ github.ref_name }}"
           bash scripts/guard.sh FETCH_HEAD
           git push origin "HEAD:${{ github.ref_name }}"
+      - name: One open issue per question that waits for a person
+        if: always() && steps.settle.outcome == 'success'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/waiting.py settle "$RUNNER_TEMP/waiting.json"

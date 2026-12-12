@@ -37,6 +37,16 @@ class NeedsPerson(Exception):
     pass
 
 
+class ReadFault(NeedsPerson):
+    """A page or calendar the reader could not read: a fault in the reader or the source, not a question that is
+    hard to settle. It still lets the other questions settle, but it fails the run at once, never waits quietly."""
+
+
+class Problem(str):
+    """A problem line for a person; .fault is True when it came from a ReadFault."""
+    fault = False
+
+
 def prev_period(p):
     y, m = int(p[:4]), int(p[-2:])
     return f"{y - 1}-M12" if m == 1 else f"{y}-M{m - 1:02d}"
@@ -69,7 +79,7 @@ def fomc_value(spec, meetings, get):
     day = dt.date.fromisoformat(spec["meeting"])
     past = [m for m in meetings if m[0] < day and m[1]]
     if not past:
-        raise NeedsPerson("no earlier statement on the Fed's calendar to compare with")
+        raise ReadFault("no earlier statement on the Fed's calendar to compare with")
     url = f"{off.FED}/newsevents/pressreleases/monetary{day:%Y%m%d}a.htm"
     try:
         now = off.fomc_decision(get(url))
@@ -77,11 +87,11 @@ def fomc_value(spec, meetings, get):
         if "HTTP Error 404" in str(e):
             return None, url
         # a statement worded in a way the reader does not know must not stop the other questions from settling
-        raise NeedsPerson(f"statement {url} could not be read: {e}")
+        raise ReadFault(f"statement {url} could not be read: {e}")
     try:
         before = off.fomc_decision(get(past[-1][1]))
     except Exception as e:
-        raise NeedsPerson(f"previous statement {past[-1][1]} could not be read: {e}")
+        raise ReadFault(f"previous statement {past[-1][1]} could not be read: {e}")
     return round(now[2] - before[2], 2), url
 
 
@@ -107,7 +117,9 @@ def settle(qs, auto, now, series, meetings, get):
                 v, src = fomc_value(spec, meetings, get)
                 how = "FOMC statement: change in the upper bound of the target range from the meeting before"
         except NeedsPerson as e:
-            problems.append(f"{q['id']}: {e}")
+            line = Problem(f"{q['id']}: {e}")
+            line.fault = isinstance(e, ReadFault)
+            problems.append(line)
             continue
         if v is None:
             waiting.append(q["id"])
@@ -132,6 +144,15 @@ def fill(text, outcomes):
     return text
 
 
+def waiting_items(problems, qs):
+    """Problems for a person, as items for scripts/waiting.py; each waits from its question's release date."""
+    release = {q["id"]: q["release"]["date"] for q in qs}
+    return [{"id": p.split(": ", 1)[0], "since": release[p.split(": ", 1)[0]], "what": p,
+             "fix": "Settle it by hand from the release text in questions/questions.json, the way 3ffe54d did "
+                    "(outcome.how starts 'by hand from the release text: ...'), or fix the reader if a page changed."}
+            for p in problems]
+
+
 def selftest():
     t = ROOT / "tests" / "official"
     series = off.parse_bls_api((t / "bls_api.json").read_text())
@@ -149,6 +170,7 @@ def selftest():
                        {"2026-12-09-fomc-hike": {"source": "fomc", "meeting": "2026-12-09"}}, dt.datetime(2026, 12, 10, 9, 0, tzinfo=ET), {},
                        off.fomc_meetings((t / "fomc.html").read_text()), lambda u: "<p>nothing here</p>")
     assert bad and "could not be read" in bad[0], bad
+    assert bad[0].fault, bad  # a reader fault fails the run at once; it never goes to the 3-day [waiting] issue
     meetings = off.fomc_meetings((t / "fomc.html").read_text())
     pages = {meetings[0][1]: (t / "stmt_maintain.html").read_text(),
              f"{off.FED}/newsevents/pressreleases/monetary20261209a.htm": raise_}
@@ -173,6 +195,7 @@ def selftest():
     assert got["2026-12-04-jobs-earnings"]["value"] == 0.4 and got["2026-12-04-jobs-earnings"]["answer"] == 1
     assert got["2026-12-09-fomc-hike"]["value"] == 0.25 and got["2026-12-09-fomc-hike"]["answer"] == 1
     assert any("cpi-all-items" in x and "rounding edge" in x for x in p), p
+    assert not any(x.fault for x in p), p  # a rounding edge only waits for a person
     assert any("cpi-core" in x for x in w), w  # core not printed yet in the fake data
     # a month that is no longer the newest is never settled automatically
     old = {"LNS14000000": {"2026-M11": (4.2, False), "2026-M12": (4.3, True)}}
@@ -200,6 +223,9 @@ def selftest():
     hand = qmod.auto_note({"settled_on": "2026-12-10", "how": "by hand from the release text: 'rose 0.2 percent'. The automatic reading stopped"})
     assert "by hand" in hand and "automatically" not in hand and "rose 0.2 percent" in hand, hand
     assert "FOMC statement" in pages["2026-12-09-fomc-hike"] and "2026-12-10" in pages["2026-12-09-fomc-hike"]
+    w = waiting_items(["2026-12-10-cpi-core: CUSR0000SA0L1E: 0.2448% is within 0.01 of a rounding edge; read the release text"],
+                      [{"id": "2026-12-10-cpi-core", "release": {"date": "2026-12-10"}}])
+    assert w[0]["id"] == "2026-12-10-cpi-core" and w[0]["since"] == "2026-12-10" and "rounding edge" in w[0]["what"], w
     print("settle questions selftest passed")
 
 
@@ -209,6 +235,8 @@ def main():
     data = json.loads(QS.read_text())
     auto = json.loads(AUTO.read_text())["questions"]
     now = dt.datetime.now(dt.timezone.utc)
+    if "--waiting" in sys.argv:  # nothing waits unless a problem below says so
+        pathlib.Path(sys.argv[sys.argv.index("--waiting") + 1]).write_text("[]\n")
     due = [q for q in data["questions"] if q["id"] in auto and not q.get("outcome") and released(q, now)]
     if not due:
         print("no question is due")
@@ -227,7 +255,15 @@ def main():
         subprocess.run([sys.executable, str(ROOT / "scripts" / "questions.py")], check=True)
     if problems:
         print("\nNeeds a person:\n" + "\n".join(problems))
-        sys.exit(1)
+        faults = [x for x in problems if x.fault]
+        if "--waiting" not in sys.argv or faults:
+            if faults:
+                print("\nA page could not be read (a reader or source fault, so the run fails now):\n" + "\n".join(faults))
+            sys.exit(1)
+        # Only a person can finish these (rounding edge, revised or missing month): written for scripts/waiting.py
+        # (one issue each), and the run stays green until it has waited too long. A reader fault never comes here.
+        items = waiting_items(problems, data["questions"])
+        pathlib.Path(sys.argv[sys.argv.index("--waiting") + 1]).write_text(json.dumps(items, indent=1) + "\n")
 
 
 if __name__ == "__main__":

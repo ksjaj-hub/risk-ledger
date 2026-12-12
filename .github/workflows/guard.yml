@@ -33,7 +33,7 @@ jobs:
       - name: Every workflow that commits back on a claude/** push waits for the push gate
         run: python scripts/push_gate.py --selftest && python scripts/push_gate.py --check
       - name: The official calendar and question settling read the saved agency pages correctly
-        run: python scripts/official_calendar.py --selftest && python scripts/settle_questions.py --selftest
+        run: python scripts/official_calendar.py --selftest && python scripts/settle_questions.py --selftest && python scripts/waiting.py --selftest && python scripts/schedule_delay.py --selftest
       - name: The main theme rule picks as its preregistration says, and its record only grows
         run: python scripts/theme_rule.py --selftest
       - name: Main theme test 1b's cards and truth match the saved Fed reports and EMV file

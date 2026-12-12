@@ -180,7 +180,14 @@ def guard_problems(old_days, new_days, old_cards, new_cards):
             continue
         before = [x.get("state") for x in (old.get("numeric_criteria") or {}).get("items", [])]
         after = [x.get("state") for x in (new.get("numeric_criteria") or {}).get("items", [])]
-        added = [h.get("criteria_change") or {} for h in added_lines]
+        added = []
+        for h in added_lines:
+            c = h.get("criteria_change")
+            if c is not None and not isinstance(c, dict):  # e.g. a list of two changes (RBI card, 2026-12-09)
+                out.append(f"{cid}: history line {h.get('date')} has a criteria_change that is not one object; "
+                           "write one change per history line (events/README.md)")
+                continue
+            added.append(c or {})
         for i, (a, b) in enumerate(zip(before, after)):
             if a != b and not any(c.get("item") == i and c.get("from") == a and c.get("to") == b for c in added):
                 out.append(f"{cid}: numeric_criteria item {i} went from {a} to {b} with no criteria_change line for it")
@@ -262,6 +269,11 @@ def selftest():
     logged = card("k", [("resolved", "met")], [cc("2026-12-09", 0, "not_met", "met", "2026-12-09")])
     assert guard_problems(None, None, {"k": old}, {"k": silent})
     assert guard_problems(None, None, {"k": old}, {"k": logged}) == []
+    # two changes written as a list in one line: a clear problem, not a crash
+    listed = card("k", [("resolved", "met")], [])
+    listed["history"] = old["history"] + [{"date": "2026-12-09", "criteria_change": [logged["history"][-1]["criteria_change"]] * 2}]
+    probs = guard_problems(None, None, {"k": old}, {"k": listed})
+    assert any("not one object" in x for x in probs), probs
     # a new numeric_criteria version may add or reorder items; it needs a history line, not a state-by-state match
     v1 = dict(card("v", [("resolved", "not_met"), ("worsened", "not_reached")], []), numeric_criteria={"version": 1, "items": [
         {"side": "resolved", "state": "not_met"}, {"side": "worsened", "state": "not_reached"}]})

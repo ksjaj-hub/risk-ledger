@@ -4,6 +4,10 @@ Then scores the short questions on scheduled releases the same way (questions/RE
 
 A forecast's `outcome` is filled in by hand when a question is settled:
   {"resolved": 0 or 1, "worsened": 0 or 1, "settled_on": "YYYY-MM-DD"}   (a key may be missing while still open)
+
+  python scripts/forecast_score.py                  exit 1 on any problem, a passed deadline included
+  python scripts/forecast_score.py --waiting FILE   a passed deadline only waits for a person: it is written to
+                                                    FILE for scripts/waiting.py and does not fail the run
 """
 import datetime as dt, glob, json, pathlib, sys
 
@@ -12,7 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 def main():
     today = dt.date.today().isoformat()
-    rows, problems = [], []
+    rows, problems, waiting = [], [], []
     for f in sorted(glob.glob(str(ROOT / "events" / "*.json"))):
         c = json.loads(pathlib.Path(f).read_text())
         seen = set()
@@ -26,6 +30,7 @@ def main():
                     problems.append(f"{c['id']} forecast {fc['n']}: p_{q} out of range")
                 if o is None and fc["deadline"] < today:
                     problems.append(f"{c['id']} forecast {fc['n']}: deadline {fc['deadline']} has passed, '{q}' not settled")
+                    waiting.append((c["id"], fc["n"], fc["deadline"], q))
                 rows.append({"card": c["id"], "n": fc["n"], "question": q, "written_on": fc["written_on"], "deadline": fc["deadline"],
                              "p": p, "outcome": o, "first_for_deadline": first,
                              "brier": None if o is None else round((p - o) ** 2, 4)})
@@ -42,7 +47,19 @@ def main():
     print(f"{len(rows)} questions, {len(done)} settled, Brier {card['brier']}, next deadline {nxt}; {len(problems)} problems")
     sys.path.insert(0, str(ROOT / "scripts"))
     import questions
-    return 1 if questions.build() or problems else 0
+    bad = len(problems)
+    if "--waiting" in sys.argv:
+        items = {}
+        for cid, n, deadline, q in waiting:
+            x = items.setdefault((cid, n), {"id": f"{cid} forecast {n}", "since": deadline, "qs": []})
+            x["qs"].append(q)
+        out = [{"id": x["id"], "since": x["since"],
+                "what": f"Card {x['id']}: deadline {x['since']} has passed and the outcome ({', '.join(x['qs'])}) is not filled in.",
+                "fix": f"Fill in the outcome in events/{x['id'].split(' forecast ')[0]}.json from a primary source "
+                       "(forecasts/README.md); the next odds run redraws the pages."} for x in items.values()]
+        pathlib.Path(sys.argv[sys.argv.index("--waiting") + 1]).write_text(json.dumps(out, indent=1) + "\n")
+        bad -= len(waiting)
+    return 1 if questions.build() or bad else 0
 
 
 if __name__ == "__main__":
