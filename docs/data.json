@@ -1611,7 +1611,8 @@
 "settled": 0,
 "brier": null,
 "yardstick_nothing_happens": null,
-"next_deadline": "2026-12-12"
+"next_deadline": "2026-12-12",
+"cards_settled": 0
 },
 "question_score": {
 "settled": 6,

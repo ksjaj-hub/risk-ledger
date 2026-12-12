@@ -78,11 +78,11 @@ subw:s=>`This week: “${s}”`,subp:"One short note a week. Free.",
 // Risks list (stage 2): one row shape, caveat tags, filter chips
 tgu:"SEC probe unconfirmed",tgp:"link press-reported",lscond:"Conditions",lsmulti:"2+ regions",tgs:"below our criteria",
 lsum:(n,w,d,r)=>`${n-w} open${w?`, ${w} already worsened (listed first)`:""}. Record began ${d}; ${r?r+" resolved":"none resolved yet"}.`,
-lsq:(n,r,b,h)=>`Short questions on official numbers: ${n} scored, ${r===1?"all from one release":"from "+r+" releases"}. AFMX ${b}, always 50% ${h}. Lower is better; too few to mean much yet.`,lsqk:"See them",lsun:(s,d)=>s?`Card odds are AFMX's judgment; ${s} scored so far.`:"Card odds are AFMX's judgment, not scored yet"+(d?`: first scoring ${d}.`:"."),
+lsq:(n,r,b,h)=>`Short questions on official numbers: ${n} scored, ${r===1?"all from one release":"from "+r+" releases"}. AFMX ${b}, always 50% ${h}. Lower is better; too few to mean much yet.`,lsqk:"See them",lsun:(s,d,p)=>s?"Card odds are AFMX's judgment.":"Card odds are AFMX's judgment, not scored yet"+(d?(p?`: the first deadline, ${d}, has passed and the result is not written in yet.`:`: first scoring ${d}.`):"."),lcs:(n,c,b,z)=>`Card odds: ${n} question${n===1?"":"s"} scored, from ${c===1?"one card":c+" cards"}. AFMX ${b}, always 50% 0.250, "nothing happens" ${z}. Lower is better; too few to mean much yet.`,
 lsl:"Show",lsd:"Soonest",lsm:"My sectors",lspick:"No sectors picked yet.",lsnone:"No open risk here.",lsall:n=>`Show all ${n}`,
 // Opened card (stage 3): number boxes, what it touches, six folds
 c3d:d=>"days to "+d,c3o:["Resolved","Neither","Worsened","Both"],c3s:d=>"settled "+d,c3p:d=>"days past "+d+", not yet settled",c1def:"Resolves: every resolution condition is met by the deadline. Worsens: a worsening condition is reached by then.",
-c1n:(w,s,n)=>`AFMX's judgment, fixed on ${w}, scored in public. `+(s?`Scored so far: ${s}.`:n?`Not scored yet: first scoring ${n}.`:"Not scored yet."),
+c1n:(w,s,n,p)=>`AFMX's judgment, fixed on ${w}, scored in public. `+(s?`Scored so far, across all cards: ${s} question${s===1?"":"s"}.`:n?(p?`Not scored yet: the first card deadline, ${n}, has passed and the result is not written in yet.`:`Not scored yet: first scoring ${n}.`):"Not scored yet."),
 c2h:"Touches (AFMX's link, not a recommendation)",c2a:x=>`See every open risk that touches ${x}`,
 f3:"Similar past events",f4:"Sectors it reaches",f5:"What was checked: numbers, prices, facts, sources",f6:n=>`Change log · ${n}`,
 cpy:"Copy link",cpd:"Copied",cpf:"Link is in the address bar"};
