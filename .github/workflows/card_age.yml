@@ -4,12 +4,15 @@ name: card check age
 # Fails when an open card has not been checked for more than max_days, or the home page's main
 # theme pick has not been reviewed for more than theme_max_days. A failed scheduled run emails the
 # repository owner. The page shows the same warning on its own; nothing here writes to the repository.
+# It also reports how late GitHub started every scheduled workflow over the last 14 days (run summary);
+# that report never fails the run.
 on:
   schedule:
     - cron: "17 6 * * *"   # 15:17 in Korea, every day, after the 12:00 weekday check
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -18,6 +21,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python scripts/card_age.py --selftest
+      - run: python scripts/card_age.py --selftest && python scripts/schedule_delay.py --selftest
+      - name: How late scheduled runs started (report only)
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/schedule_delay.py
       - name: Every open card was checked within the limit
         run: python scripts/card_age.py --check

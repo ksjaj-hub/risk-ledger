@@ -132,6 +132,15 @@ def fill(text, outcomes):
     return text
 
 
+def waiting_items(problems, qs):
+    """Problems for a person, as items for scripts/waiting.py; each waits from its question's release date."""
+    release = {q["id"]: q["release"]["date"] for q in qs}
+    return [{"id": p.split(": ", 1)[0], "since": release[p.split(": ", 1)[0]], "what": p,
+             "fix": "Settle it by hand from the release text in questions/questions.json, the way 3ffe54d did "
+                    "(outcome.how starts 'by hand from the release text: ...'), or fix the reader if a page changed."}
+            for p in problems]
+
+
 def selftest():
     t = ROOT / "tests" / "official"
     series = off.parse_bls_api((t / "bls_api.json").read_text())
@@ -200,6 +209,9 @@ def selftest():
     hand = qmod.auto_note({"settled_on": "2026-12-10", "how": "by hand from the release text: 'rose 0.2 percent'. The automatic reading stopped"})
     assert "by hand" in hand and "automatically" not in hand and "rose 0.2 percent" in hand, hand
     assert "FOMC statement" in pages["2026-12-09-fomc-hike"] and "2026-12-10" in pages["2026-12-09-fomc-hike"]
+    w = waiting_items(["2026-12-10-cpi-core: CUSR0000SA0L1E: 0.2448% is within 0.01 of a rounding edge; read the release text"],
+                      [{"id": "2026-12-10-cpi-core", "release": {"date": "2026-12-10"}}])
+    assert w[0]["id"] == "2026-12-10-cpi-core" and w[0]["since"] == "2026-12-10" and "rounding edge" in w[0]["what"], w
     print("settle questions selftest passed")
 
 
@@ -209,6 +221,8 @@ def main():
     data = json.loads(QS.read_text())
     auto = json.loads(AUTO.read_text())["questions"]
     now = dt.datetime.now(dt.timezone.utc)
+    if "--waiting" in sys.argv:  # nothing waits unless a problem below says so
+        pathlib.Path(sys.argv[sys.argv.index("--waiting") + 1]).write_text("[]\n")
     due = [q for q in data["questions"] if q["id"] in auto and not q.get("outcome") and released(q, now)]
     if not due:
         print("no question is due")
@@ -227,7 +241,12 @@ def main():
         subprocess.run([sys.executable, str(ROOT / "scripts" / "questions.py")], check=True)
     if problems:
         print("\nNeeds a person:\n" + "\n".join(problems))
-        sys.exit(1)
+        if "--waiting" not in sys.argv:
+            sys.exit(1)
+        # Only a person can finish these: written for scripts/waiting.py (one issue each), and the run stays green
+        # until it has waited too long. Anything else that goes wrong raises and fails the run as before.
+        items = waiting_items(problems, data["questions"])
+        pathlib.Path(sys.argv[sys.argv.index("--waiting") + 1]).write_text(json.dumps(items, indent=1) + "\n")
 
 
 if __name__ == "__main__":
