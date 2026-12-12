@@ -59,6 +59,12 @@ _fs = json.loads((ROOT / "forecasts" / "scorecard.json").read_text()) if (ROOT /
 data["aids"]["forecast_score"] = {k: _fs.get(k) for k in ("settled", "brier", "yardstick_nothing_happens", "next_deadline")}
 # how many cards those scored questions come from (a card has a resolved and a worsened question; the headline counts forecast 1 of each deadline)
 data["aids"]["forecast_score"]["cards_settled"] = len({r["card"] for r in _fs.get("rows", []) if r.get("outcome") is not None and r.get("first_for_deadline")})
+# each scored card's own score, for its opened card: the same arithmetic as the headline (and as settled_cards on the odds page), per card
+_by = {}
+for _r in _fs.get("rows", []):
+    if _r.get("outcome") is not None and _r.get("first_for_deadline"):
+        _by.setdefault(_r["card"], []).append(_r)
+data["aids"]["forecast_score"]["cards"] = {c: {"afmx": round(sum(r["brier"] for r in rs) / len(rs), 4), "nothing_happens": round(sum(float(r["outcome"]) for r in rs) / len(rs), 4), "questions": len(rs)} for c, rs in sorted(_by.items())}
 # short questions on official releases, scored in public (questions/scorecard.json, written by scripts/questions.py)
 _qs = json.loads((ROOT / "questions" / "scorecard.json").read_text()) if (ROOT / "questions" / "scorecard.json").exists() else {}
 data["aids"]["question_score"] = {k: _qs.get(k) for k in ("settled", "releases_settled", "brier", "always_50pct", "no_change")}
