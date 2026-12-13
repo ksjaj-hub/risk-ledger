@@ -1,0 +1,428 @@
+{
+ "n": 4,
+ "date": "2026-12-14",
+ "snapshot": {
+  "rule": "v4",
+  "record": "records/us/2026/2026-12-11T1549Z.json",
+  "state": "Calm",
+  "state_index": 0,
+  "score": 43,
+  "ofr_date": "2026-12-09",
+  "since": "2026-12-08",
+  "typical_days": 59,
+  "past": {
+   "first_year": 2004,
+   "share": 10,
+   "any": 14,
+   "recent": {
+    "first_year": 2020,
+    "share": 14,
+    "any": 16
+   }
+  },
+  "checks": {
+   "as_of": "2026-12-11",
+   "measures": 38,
+   "met": 1,
+   "checked": 5,
+   "shows": [
+    {
+     "en": "Fed raises rates as inflation re-accelerates",
+     "ko": "물가 재상승 속 연준의 금리 인상"
+    },
+    {
+     "en": "Japan: Bank of Japan rate rises and weak yen",
+     "ko": "일본: 일본은행 금리 인상과 엔화 약세"
+    },
+    {
+     "en": "US-Iran conflict and disrupted oil shipments through the Strait of Hormuz",
+     "ko": "미국·이란 분쟁과 호르무즈 해협 원유 수송 차질"
+    }
+   ]
+  },
+  "cards": {
+   "open": 20,
+   "worse": 2,
+   "eased": 0,
+   "resolved": 1
+  },
+  "sectors": {
+   "changed": [],
+   "strained": [
+    "financials",
+    "energy",
+    "materials",
+    "industrials",
+    "technology"
+   ],
+   "quiet": [
+    "utilities"
+   ],
+   "normal": [
+    "real_estate",
+    "consumer_discretionary",
+    "health_care",
+    "communication",
+    "consumer_staples"
+   ]
+  }
+ },
+ "en": {
+  "title": "Funding lapsed for a day, then passed. Our first scored card.",
+  "desc": "AFMX Weekly No. 4: Calm with the OFR rank at 43, the first card scored in public, a Fed rise without talk of more, two cards worse, and the dates ahead.",
+  "lead": "AFMX tracks what is still unresolved after the headlines move on.",
+  "score_p": "The state moved from Watch to Calm on December 8. These are the shares of past days in that state that were followed by a fall of more than 10% in the US stock market within three months.",
+  "score_note": "These are counts from the past, not a forecast.",
+  "score_more": "The OFR rank was below 50 for a fifth data day in a row on December 3, which moves the state down under rule v4. It read 33 on the data of December 3 and 43 on December 9. Calm says financial stress is below the middle of its own past. It says nothing about the event cards below, two of which got worse this week.",
+  "cards_p": "Of 23 cards, 20 are open, 2 got worse and 1 was resolved. This is the first week any card changed state.",
+  "relief": [
+   {
+    "h": "The Fed raised and dropped its talk of more.",
+    "p": "On December 9 the Fed raised its range by a quarter point to 4.00% to 4.25%, by 12 votes to 0, and the statement no longer refers to further increases. That meets 1 of the 2 measures the Fed card needs to be resolved. The measure it did not move: 12-month consumer price inflation falling two months in a row. That stands at 0 of 2.",
+    "more": [
+     "The officials' median projection puts the rate at 4.6% at the end of 2027, above the 4.1% for the end of 2026. The card needs either a statement without further increases or a projection with no higher rate, so the statement alone counts.",
+     "The 2-year Treasury yield was 0.49 points above the top of the Fed's range on December 11, down from 0.79 on December 4, partly because the top itself rose by 0.25. Above zero still means bond prices show rate rises ahead.",
+     "Our short question gave a rise 80%. It happened."
+    ],
+    "src": [
+     [
+      "Fed statement, December 9",
+      "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+     ],
+     [
+      "Fed projections, December 9",
+      "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"
+     ]
+    ]
+   },
+   {
+    "h": "Consumer prices fell on the month.",
+    "p": "Prices fell 0.1% in November and core prices rose 0.2%, with gasoline down 8.6%. The measure it did not move: the card counts the 12-month rate, which was 3.7%, and needs it to fall in two months running. BLS published no 12-month figure for October, so the count stays at 0 of 2.",
+    "more": [
+     "A single softer reading is on the card's list of good news that does not resolve it.",
+     "Over 12 months energy prices were still up 13.9% and gasoline 22.2%.",
+     "Brent crude was $101.36 on December 8, back above $100 and higher than about four-fifths of its readings over the last five years. The US-Iran oil card still shows in prices."
+    ],
+    "src": [
+     [
+      "BLS consumer prices, December 10",
+      "https://www.bls.gov/news.release/cpi.nr0.htm"
+     ]
+    ]
+   }
+  ],
+  "counter": {
+   "h": "Japan: Bank of Japan rate rises and weak yen",
+   "p": "The Bank of Japan has moved in small steps and said in advance that it would keep raising. A weak yen also lifts exporters' earnings. Sharp spillovers from Japan to the US market have been rare, so this may remain a local story."
+  },
+  "new": [
+   {
+    "h": "Our first scored card got one side wrong.",
+    "p": "Government funding ran out on December 11. The President signed a new law on Saturday, December 12, funding most agencies through March 19, 2027. On November 27 we gave resolved 70% and worsened 12%. Both happened: the law resolves the card, and for part of December 12 no funding law was in force, which the card counts as worse. On these two questions we scored 0.43, against 0.25 for someone who always says 50%. Lower is better.",
+    "more": [
+     "No primary document we read says agencies began shutting down in those hours. We counted the lapse as worse, the reading that scores worse for us.",
+     "Two questions say very little. The next card deadline is March 31, 2027.",
+     "March 19 is a new funding deadline. Whether it gets its own card is decided under the published selection rules."
+    ],
+    "src": [
+     "White House, December 12",
+     "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/"
+    ]
+   },
+   {
+    "h": "Two cards got worse.",
+    "p": "India's central bank raised its rate by half a point to 6.00% on December 4, which meets both of that card's worse conditions. Nvidia filed a late-filing notice for its quarterly report on December 4 and filed the report on December 9. The report names the SEC among the government bodies investigating. We had said no one had confirmed an SEC inquiry.",
+    "more": [
+     "We found the Nvidia notice six days after it was filed: the weekday check read the news, not the SEC filing list. The card now says so in its history.",
+     "Nvidia says it found material weaknesses in its controls over financial reporting and no misstatement of past financial statements.",
+     "The Nvidia card's case against our reading, written on November 27, is now contradicted by the filings. It stays on the card as written."
+    ],
+    "src": [
+     "Nvidia late-filing notice, December 4 (SEC)",
+     "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm"
+    ]
+   },
+   {
+    "h": "Six short questions scored, five open.",
+    "p": "This week: a Fed rise (we said 80%, yes), November prices up 0.4% or more (40%, no), core up 0.3% or more (60%, no). Over six questions our score is 0.17, against 0.25 for always saying 50%. Open: producer prices on December 15, import prices on December 17, PCE inflation on December 23.",
+    "src": [
+     "Questions and scores",
+     "https://github.com/ksjaj-hub/risk-ledger/blob/main/questions/README.md"
+    ]
+   },
+   {
+    "h": "Three more central banks decided.",
+    "p": "Canada raised by a quarter point to 2.75% on December 9. Australia held at 4.85% on December 8 and Brazil held at 13.75% on December 9. None of the three cards changed state.",
+    "src": [
+     "The cards",
+     "https://github.com/ksjaj-hub/risk-ledger/blob/main/events"
+    ]
+   }
+  ],
+  "sectors_p": "No sector changed step since No. 3.",
+  "sectors_more": "The step counts how many open cards reach a sector and how strong the link has been in past data. It says nothing about which way prices will go.",
+  "dates_p": "This is a sample of the briefing planned for members before each scheduled event. This one is free.",
+  "dates": [
+   {
+    "d": "Tue, Dec 15",
+    "t": "8:30 a.m. ET",
+    "h": "US producer prices for November",
+    "more": [
+     "Two short questions: prices up 0.5% or more on the month (we said 40%) and core up 0.4% or more (50%).",
+     "South Africa's inflation and China's retail sales and property investment for November come out the same day, each on its own card."
+    ]
+   },
+   {
+    "d": "Thu, Dec 17",
+    "t": "8:30 a.m. ET",
+    "h": "US import prices, then the Bank of England and the ECB",
+    "more": [
+     "Short question: import prices up 0.5% or more on the month (55%).",
+     "The Bank of England and the European Central Bank decide the same day. UK inflation for November comes a day earlier."
+    ]
+   },
+   {
+    "d": "Fri, Dec 18",
+    "t": "",
+    "h": "Bank of Japan decision",
+    "more": [
+     "On the Japan card. Would count toward resolved: a decision that matches the median of the Reuters poll, with the Nikkei 225 down no more than 3% that day and the next. That is 1 of the card's 2 measures. The other needs the yen below 155 per dollar for 20 trading days, and it was 160.55 on December 4.",
+     "Would make it worse: currency intervention confirmed by Japan's Ministry of Finance, the Nikkei down more than 5% in a day, or Japan's 10-year yield closing above 3.00%. It was 2.704% on November 26.",
+     "Prices show this risk: the yen is weaker than on about 97% of days in the last five years.",
+     "The date is the one on the card. We did not read it again at the Bank of Japan this week."
+    ]
+   },
+   {
+    "d": "Wed, Dec 23",
+    "t": "8:30 a.m. ET",
+    "h": "US PCE inflation for November",
+    "more": [
+     "Two short questions: PCE prices up 0.3% or more on the month (45%) and core up 0.3% or more (45%).",
+     "The card counts consumer prices (CPI), so PCE is added as a fact and does not change its count."
+    ]
+   },
+   {
+    "d": "Wed, Dec 30",
+    "t": "2:00 p.m. ET",
+    "h": "Minutes of the Fed's December meeting",
+    "more": [
+     "No card condition is counted from the minutes."
+    ]
+   },
+   {
+    "d": "Wed, Jan 13",
+    "t": "8:30 a.m. ET",
+    "h": "US consumer prices for December",
+    "more": [
+     "The next number the Fed card counts. It needs the 12-month rate to fall in two months running; with no October figure, December is the first month that can start that count."
+    ]
+   }
+  ],
+  "dates_src": [
+   [
+    "BLS release schedule, December",
+    "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+   ],
+   [
+    "BLS release schedule, January",
+    "https://www.bls.gov/schedule/2027/01_sched_list.htm"
+   ],
+   [
+    "BEA release schedule",
+    "https://www.bea.gov/news/schedule"
+   ],
+   [
+    "Fed calendar",
+    "https://www.federalreserve.gov/newsevents/2026-december.htm"
+   ],
+   [
+    "Dates read from official calendars",
+    "https://github.com/ksjaj-hub/risk-ledger/blob/main/calendar/official.json"
+   ],
+   [
+    "The Japan card",
+    "https://github.com/ksjaj-hub/risk-ledger/blob/main/events/2026-japan-boj-tightening-yen.json"
+   ]
+  ],
+  "about": "AFMX describes risk conditions using a published rule, now at <a href=\"https://github.com/ksjaj-hub/risk-ledger/blob/main/rules/v4.md\">version 4</a> with three states. The number at the top is where one official index stands against its own past. It is not a forecast. The conditions on each card were written before the outcomes were known, and the record cannot be edited afterwards. Each card also shows how its conditions are counted in numbers, the case against our reading, similar past events, whether market prices show the risk, and odds with a deadline that are scored in public. Nothing here is advice to buy or sell anything."
+ },
+ "ko": {
+  "title": "예산은 하루 끊겼다가 통과. 처음 채점한 카드입니다.",
+  "desc": "AFMX 주간 글 4호: 평온, OFR 순위 43, 처음으로 공개 채점한 카드, 추가 인상 언급을 뺀 연준, 나빠진 카드 2건, 다가오는 날짜.",
+  "lead": "AFMX는 뉴스가 지나간 뒤에도 해결되지 않고 남아 있는 것을 추적합니다.",
+  "score_p": "12월 8일 상태가 주의에서 평온으로 내려왔습니다. 아래는 과거에 그런 날 뒤 석 달 안에 미국 주식시장이 10% 넘게 내린 비율입니다.",
+  "score_note": "과거에 센 것이고 예측이 아닙니다.",
+  "score_more": "OFR 순위가 12월 3일 자료로 닷새 연속 50 아래였고, 규칙 4판에서는 이때 상태가 내려갑니다. 12월 3일 자료에서 33, 12월 9일 자료에서 43이었습니다. 평온은 금융 스트레스가 자기 과거의 중간보다 낮다는 뜻입니다. 아래 사건 카드에 대해서는 아무것도 말하지 않으며, 이번 주에 그중 2건이 나빠졌습니다.",
+  "cards_p": "카드 23건 가운데 20건이 열려 있고, 2건은 나빠졌고, 1건은 해소됐습니다. 카드의 상태가 바뀐 것은 이번 주가 처음입니다.",
+  "relief": [
+   {
+    "h": "연준이 금리를 올리고 추가 인상 언급을 뺐습니다.",
+    "p": "연준은 12월 9일 목표 범위를 0.25%포인트 올려 4.00~4.25%로 했고, 표결은 12 대 0이었으며, 성명에서 추가 인상 언급이 빠졌습니다. 연준 카드가 해소되려면 필요한 기준 2개 중 1개가 채워졌습니다. 움직이지 않은 기준: 1년 전 대비 소비자물가 상승률이 두 달 연속 내려가는 것. 지금은 2개월 중 0개월입니다.",
+    "more": [
+     "위원 전망 중간값은 2027년 말 금리를 4.6%로, 2026년 말 4.1%보다 높게 봅니다. 카드는 추가 인상 언급이 없는 성명이나, 금리를 더 높게 보지 않는 전망 중 하나만 요구하므로 성명만으로 셉니다.",
+     "12월 11일 2년 국채 금리는 연준 범위 상단보다 0.49%포인트 높았습니다. 12월 4일 0.79에서 내려온 것은 상단 자체가 0.25 올라간 탓도 있습니다. 0보다 크면 채권 가격에 금리 인상이 아직 보인다는 뜻입니다.",
+     "짧은 질문에서 인상을 80%로 적었고, 실제로 올렸습니다."
+    ],
+    "src": [
+     [
+      "연준 12월 9일 성명",
+      "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+     ],
+     [
+      "연준 12월 9일 경제 전망",
+      "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"
+     ]
+    ]
+   },
+   {
+    "h": "소비자물가가 전월보다 내렸습니다.",
+    "p": "11월 물가는 0.1% 내렸고 근원 물가는 0.2% 올랐으며, 휘발유가 8.6% 내렸습니다. 움직이지 않은 기준: 카드는 1년 전 대비 상승률을 세는데, 그 값은 3.7%였고 두 달 연속 내려가야 합니다. 노동통계국이 10월의 1년 전 대비 수치를 발표하지 않아 2개월 중 0개월 그대로입니다.",
+    "more": [
+     "한 번 낮게 나온 수치는 카드에 '해소가 아닌 호재'로 적혀 있습니다.",
+     "1년 전과 비교하면 에너지 가격은 여전히 13.9%, 휘발유는 22.2% 높습니다.",
+     "브렌트유는 12월 8일 101.36달러로 다시 100달러를 넘었고, 지난 5년 값의 약 5분의 4보다 높습니다. 미국·이란 원유 카드의 리스크는 여전히 가격에 보입니다."
+    ],
+    "src": [
+     [
+      "노동통계국 12월 10일 소비자물가",
+      "https://www.bls.gov/news.release/cpi.nr0.htm"
+     ]
+    ]
+   }
+  ],
+  "counter": {
+   "h": "일본: 일본은행 금리 인상과 엔화 약세",
+   "p": "일본은행은 조금씩 올려 왔고 계속 올리겠다고 미리 밝혔습니다. 엔화 약세는 수출 기업의 이익을 늘리기도 합니다. 일본발 충격이 미국 시장으로 크게 번진 일은 드물었으므로, 일본 안의 일로 남을 수 있습니다."
+  },
+  "new": [
+   {
+    "h": "처음 채점한 카드에서 한쪽은 틀렸습니다.",
+    "p": "정부 예산은 12월 11일에 끝났습니다. 대통령은 12월 12일 토요일 새 법에 서명했고, 대부분의 기관에 2027년 3월 19일까지 예산을 댑니다. 11월 27일에 해소 70%, 악화 12%로 적었는데 둘 다 일어났습니다. 이 법으로 카드는 해소됐고, 12월 12일 한동안 효력 있는 예산법이 없었으므로 카드는 이것을 악화로도 셉니다. 이 두 문항의 점수는 0.43이고, 늘 50%라고 답하는 사람은 0.25입니다. 낮을수록 좋습니다.",
+    "more": [
+     "그 몇 시간 동안 기관들이 문을 닫기 시작했다고 적은 1차 문서는 읽지 못했습니다. 저희에게 더 불리하게 채점되는 쪽인 '악화'로 셌습니다.",
+     "두 문항으로는 알 수 있는 것이 거의 없습니다. 다음 카드 기한은 2027년 3월 31일입니다.",
+     "3월 19일은 새 예산 기한입니다. 이것을 따로 카드로 만들지는 공개된 선정 기준에 따라 정합니다."
+    ],
+    "src": [
+     "백악관 12월 12일 발표",
+     "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/"
+    ]
+   },
+   {
+    "h": "카드 2건이 나빠졌습니다.",
+    "p": "인도 중앙은행은 12월 4일 금리를 0.5%포인트 올려 6.00%로 했고, 이 카드의 악화 조건 두 개가 모두 채워졌습니다. 엔비디아는 12월 4일 분기 보고서 지연 제출 통지를 냈고 12월 9일 보고서를 냈습니다. 보고서는 조사 중인 정부 기관에 SEC를 적었습니다. 저희는 SEC 조사를 확인한 곳이 없다고 적어 왔습니다.",
+    "more": [
+     "엔비디아의 통지는 제출 6일 뒤에야 찾았습니다. 평일 점검이 SEC 공시 목록이 아니라 뉴스를 읽었기 때문이며, 카드 기록에 그대로 적었습니다.",
+     "엔비디아는 재무 보고 내부통제에 중대한 약점이 있었지만 과거 재무제표에 잘못된 기재는 없었다고 밝혔습니다.",
+     "11월 27일에 적은 엔비디아 카드의 반론은 이제 공시와 맞지 않습니다. 적은 그대로 카드에 남겨 둡니다."
+    ],
+    "src": [
+     "엔비디아 12월 4일 지연 제출 통지 (SEC)",
+     "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm"
+    ]
+   },
+   {
+    "h": "짧은 질문 6개 채점, 5개 남음.",
+    "p": "이번 주: 연준 인상(80%, 일어남), 11월 물가 0.4% 이상 상승(40%, 아님), 근원 0.3% 이상 상승(60%, 아님). 6문항 점수는 0.17이고, 늘 50%라고 답하면 0.25입니다. 남은 것은 12월 15일 생산자물가, 12월 17일 수입물가, 12월 23일 PCE 물가입니다.",
+    "src": [
+     "질문과 채점",
+     "https://github.com/ksjaj-hub/risk-ledger/blob/main/questions/README.md"
+    ]
+   },
+   {
+    "h": "중앙은행 세 곳이 더 결정했습니다.",
+    "p": "캐나다는 12월 9일 0.25%포인트 올려 2.75%로 했습니다. 호주는 12월 8일 4.85%, 브라질은 12월 9일 13.75%로 유지했습니다. 세 카드 모두 상태는 바뀌지 않았습니다.",
+    "src": [
+     "카드",
+     "https://github.com/ksjaj-hub/risk-ledger/blob/main/events"
+    ]
+   }
+  ],
+  "sectors_p": "3호 뒤로 단계가 바뀐 섹터는 없습니다.",
+  "sectors_more": "단계는 열린 카드가 그 섹터에 몇 건 닿는지, 과거 자료에서 그 연결이 얼마나 뚜렷했는지를 셉니다. 주가가 어느 쪽으로 갈지는 말하지 않습니다.",
+  "dates_p": "앞으로 회원에게 사건 전에 보낼 브리핑의 견본입니다. 이번 것은 무료입니다.",
+  "dates": [
+   {
+    "d": "12월 15일 (화)",
+    "t": "한국 밤 10:30",
+    "h": "미국 11월 생산자물가",
+    "more": [
+     "짧은 질문 두 개: 전월보다 0.5% 이상 상승(40%), 근원 0.4% 이상 상승(50%).",
+     "같은 날 남아공 11월 물가, 중국 11월 소매판매와 부동산 투자가 나오며, 각각 카드가 있습니다."
+    ]
+   },
+   {
+    "d": "12월 17일 (목)",
+    "t": "한국 밤 10:30",
+    "h": "미국 수입물가, 이어서 영국 중앙은행과 유럽중앙은행",
+    "more": [
+     "짧은 질문: 수입물가가 전월보다 0.5% 이상 상승(55%).",
+     "영국 중앙은행과 유럽중앙은행이 같은 날 결정합니다. 영국 11월 물가는 하루 전에 나옵니다."
+    ]
+   },
+   {
+    "d": "12월 18일 (금)",
+    "t": "",
+    "h": "일본은행 금리 결정",
+    "more": [
+     "일본 카드에 걸린 날짜입니다. 해소에 가까워지는 경우: 결정이 로이터 설문 중간값과 같고, 당일과 다음 날 닛케이 225 하락이 3% 이내인 것. 카드의 기준 2개 중 1개입니다. 나머지 하나는 달러당 엔화가 155 아래인 날이 20거래일 연속이어야 하며, 12월 4일 값은 160.55였습니다.",
+     "나빠지는 경우: 일본 재무성이 확인한 외환 개입, 닛케이가 하루에 5% 넘게 하락, 일본 10년 국채 금리가 3.00% 위에서 마감. 11월 26일 값은 2.704%였습니다.",
+     "이 리스크는 가격에 보입니다. 엔화는 지난 5년 가운데 약 97%의 날보다 약합니다.",
+     "날짜는 카드에 적힌 것이며, 이번 주에 일본은행에서 다시 읽지는 못했습니다."
+    ]
+   },
+   {
+    "d": "12월 23일 (수)",
+    "t": "한국 밤 10:30",
+    "h": "미국 11월 PCE 물가",
+    "more": [
+     "짧은 질문 두 개: PCE 물가 전월보다 0.3% 이상 상승(45%), 근원 0.3% 이상 상승(45%).",
+     "카드는 CPI로 세기 때문에 PCE는 사실로만 더하고 조건 충족 수는 바뀌지 않습니다."
+    ]
+   },
+   {
+    "d": "12월 31일 (목)",
+    "t": "한국 새벽 4:00",
+    "h": "연준 12월 회의 의사록",
+    "more": [
+     "의사록으로 세는 카드 조건은 없습니다. 미국 현지로는 12월 30일 오후 2시입니다."
+    ]
+   },
+   {
+    "d": "1월 13일 (수)",
+    "t": "한국 밤 10:30",
+    "h": "미국 12월 소비자물가",
+    "more": [
+     "연준 카드가 세는 다음 숫자입니다. 1년 전 대비 상승률이 두 달 연속 내려가야 하는데, 10월 수치가 없어 12월이 그 셈을 시작할 수 있는 첫 달입니다."
+    ]
+   }
+  ],
+  "dates_src": [
+   [
+    "노동통계국 12월 발표 일정",
+    "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+   ],
+   [
+    "노동통계국 1월 발표 일정",
+    "https://www.bls.gov/schedule/2027/01_sched_list.htm"
+   ],
+   [
+    "경제분석국 발표 일정",
+    "https://www.bea.gov/news/schedule"
+   ],
+   [
+    "연준 일정",
+    "https://www.federalreserve.gov/newsevents/2026-december.htm"
+   ],
+   [
+    "공식 일정표에서 읽은 날짜",
+    "https://github.com/ksjaj-hub/risk-ledger/blob/main/calendar/official.json"
+   ],
+   [
+    "일본 카드",
+    "https://github.com/ksjaj-hub/risk-ledger/blob/main/events/2026-japan-boj-tightening-yen.json"
+   ]
+  ],
+  "about": "AFMX는 공개된 규칙으로 리스크 상태를 설명합니다. 규칙은 지금 3단계인 <a href=\"https://github.com/ksjaj-hub/risk-ledger/blob/main/rules/v4.ko.md\">4판</a>입니다. 맨 위 숫자는 공인 지수 하나가 자기 과거 기록 가운데 어디쯤인지를 나타내며, 예측이 아닙니다. 카드의 조건은 결과를 알기 전에 적었고, 기록은 나중에 고칠 수 없습니다. 카드마다 조건을 숫자로 세는 방법, 저희 해석에 대한 반론, 과거 비슷한 사건, 리스크가 시장 가격에 보이는지, 공개 채점하는 확률과 기한도 함께 보여 줍니다. 무엇을 사거나 팔라는 조언이 아닙니다."
+ }
+}
