@@ -1624,7 +1624,14 @@
 "brier": 0.4322,
 "yardstick_nothing_happens": 1.0,
 "next_deadline": "2027-03-31",
-"cards_settled": 1
+"cards_settled": 1,
+"cards": {
+"2026-us-appropriations-lapse": {
+"afmx": 0.4322,
+"nothing_happens": 1.0,
+"questions": 2
+}
+}
 },
 "question_score": {
 "settled": 6,
