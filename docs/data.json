@@ -1296,6 +1296,12 @@
 "date": "2027-01-27",
 "en": "Bank of Canada rate announcement",
 "ko": "캐나다 중앙은행 금리 발표"
+},
+{
+"event": "2026-fed-rate-hikes",
+"date": "2027-01-27",
+"en": "Fed rate decision (FOMC)",
+"ko": "미국 연준 금리 결정 (FOMC)"
 }
 ],
 "exposure": {},
