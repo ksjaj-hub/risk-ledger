@@ -66,6 +66,17 @@
    "worse": 0,
    "doc": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
    "doc_date": "2026-12-09"
+  },
+  {
+   "date": "2026-12-13",
+   "commit": "8002d8c991a39086e7a355d899e55c793ae155ef",
+   "card": "2026-us-appropriations-lapse",
+   "tier": 1,
+   "label": "main",
+   "changes": 2,
+   "worse": 1,
+   "doc": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/",
+   "doc_date": "2026-12-12"
   }
  ]
 }
