@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at_utc": "2026-12-11T21:22:32Z",
+  "generated_at_utc": "2026-12-14T21:32:15Z",
   "config_version": 1,
   "rules": {
    "high_in_5y": "The latest value is in the top fifth of its own last 1,260 observations (about five years).",
@@ -45,8 +45,8 @@
      "ko": "5년 국채에 반영된 기대 물가",
      "unit": "pct",
      "owner": "Computed by AFMX from U.S. Treasury nominal and real yields",
-     "value": 2.09,
-     "as_of": "2026-12-11",
+     "value": 2.07,
+     "as_of": "2026-12-14",
      "percentile_5y": 4,
      "observations": 1260,
      "series": [
@@ -66,9 +66,9 @@
      "ko": "2년 국채 금리에서 연준 목표 범위 상단을 뺀 값",
      "unit": "pt",
      "owner": "U.S. Treasury (yield) and Federal Reserve Bank of New York (target range)",
-     "value": 0.49,
-     "as_of": "2026-12-11",
-     "percentile_5y": 77,
+     "value": 0.47,
+     "as_of": "2026-12-14",
+     "percentile_5y": 76,
      "observations": 1260,
      "series": [
       "DGS2",
@@ -83,8 +83,8 @@
      "ko": "5년 국채에 반영된 기대 물가",
      "unit": "pct",
      "owner": "Computed by AFMX from U.S. Treasury nominal and real yields",
-     "value": 2.09,
-     "as_of": "2026-12-11",
+     "value": 2.07,
+     "as_of": "2026-12-14",
      "percentile_5y": 4,
      "observations": 1260,
      "series": [
@@ -104,8 +104,8 @@
      "ko": "달러당 엔화",
      "unit": "yen",
      "owner": "Board of Governors of the Federal Reserve System (H.10)",
-     "value": 160.55,
-     "as_of": "2026-12-04",
+     "value": 161.33,
+     "as_of": "2026-12-11",
      "percentile_5y": 97,
      "observations": 1260,
      "series": [
@@ -125,9 +125,9 @@
      "ko": "달러당 위안화",
      "unit": "yuan",
      "owner": "Board of Governors of the Federal Reserve System (H.10)",
-     "value": 6.67,
-     "as_of": "2026-12-04",
-     "percentile_5y": 11,
+     "value": 6.68,
+     "as_of": "2026-12-11",
+     "percentile_5y": 12,
      "observations": 1260,
      "series": [
       "DEXCHUS"
@@ -146,9 +146,9 @@
      "ko": "1개월 국채 금리에서 3개월 금리를 뺀 값",
      "unit": "pt",
      "owner": "U.S. Department of the Treasury",
-     "value": -0.08,
-     "as_of": "2026-12-11",
-     "percentile_5y": 39,
+     "value": -0.1,
+     "as_of": "2026-12-14",
+     "percentile_5y": 37,
      "observations": 1260,
      "series": [
       "DGS1MO",
