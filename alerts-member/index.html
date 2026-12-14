@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Member alerts · AFMX</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="alerts.js"></script>
+  <script defer src="view.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <strong class="brand"><svg aria-hidden="true" width="28" height="26" viewBox="0 0 28 26">
+      <path fill="#9de8c4" d="M0 23 11 3h6L6 23zm10 0L19 7l3 6-6 10zm10 0 4-7 4 7z"/>
+    </svg>AFMX</strong>
+    <span>Member alerts</span><small>Preview only</small>
+  </div></header>
+  <main class="wrap">
+    <h1>Risk alerts</h1>
+    <p id="intro">Run <code>node alerts-member/build.js</code> and reload to read the ledger.</p>
+    <div class="layout" hidden id="workspace">
+      <section aria-label="Alert settings">
+        <form id="filters">
+          <label for="symbols">Watchlist</label>
+          <input id="symbols" value="NVDA, SPY" placeholder="Ticker symbols" autocomplete="off" required>
+          <details><summary id="coverage"></summary><div id="supported"></div></details>
+          <label for="date">Changes after</label>
+          <input id="date" type="date" required>
+          <button class="run">Preview emails <span aria-hidden="true">→</span></button>
+        </form>
+        <p id="warning" role="status" hidden></p>
+        <h2 id="count" aria-live="polite"></h2>
+        <div id="inbox"></div>
+      </section>
+      <section aria-label="Email preview" class="stage">
+        <div class="tools"><span>Email preview</span>
+          <button type="button" id="copy">Copy text</button>
+        </div>
+        <p id="review" hidden>Official source missing for a change. Review before use.</p>
+        <article id="mail"></article>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
