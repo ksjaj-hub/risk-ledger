@@ -422,7 +422,7 @@
 "Market forecasts of cuts: the condition is a decision by the Committee"
 ],
 "last_date": "2026-12-10",
-"checked": "2026-12-10",
+"checked": "2026-12-14",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -491,7 +491,7 @@
 "Announcements of stimulus without subsequent improvement in the monthly data"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-10",
+"checked": "2026-12-14",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -563,7 +563,7 @@
 "A hike that was fully priced in being delivered as expected"
 ],
 "last_date": "2026-12-11",
-"checked": "2026-12-11",
+"checked": "2026-12-14",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -600,7 +600,7 @@
 "The yield gap to Germany narrowing for a few days"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-10",
+"checked": "2026-12-14",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -672,7 +672,7 @@
 "Net capital inflows that come from government bond sales abroad while foreigners sell shares"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-10",
+"checked": "2026-12-14",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -707,8 +707,8 @@
 "Single-day rebounds (the Nikkei rose 3.91% on 2026-11-24 and fell 2.78% on 2026-11-25)",
 "Verbal warnings by officials against excessive currency moves"
 ],
-"last_date": "2026-11-30",
-"checked": "2026-12-11",
+"last_date": "2026-12-14",
+"checked": "2026-12-14",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -744,7 +744,7 @@
 "Strong export or growth figures: they do not lower borrowing costs"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-10",
+"checked": "2026-12-14",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -819,7 +819,7 @@
 "A few weeks of lower oil prices: the bank noted that oil had eased and still judged inflation risks to the upside"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-10",
+"checked": "2026-12-14",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -854,8 +854,8 @@
 "One week of rising reserves",
 "A statement that the banks are resilient: IMF staff said so in the same document that reports the fall in reserves"
 ],
-"last_date": "2026-11-30",
-"checked": "2026-12-10",
+"last_date": "2026-12-14",
+"checked": "2026-12-14",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -892,7 +892,7 @@
 "A fall in oil prices that has not yet shown in the CPI"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-10",
+"checked": "2026-12-14",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -1138,7 +1138,7 @@
 "Treasury starting extraordinary measures (this postpones the X-date, it does not remove it)"
 ],
 "last_date": "2026-11-27",
-"checked": "2026-12-10",
+"checked": "2026-12-14",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1521,9 +1521,9 @@
 }
 },
 "theme": {
-"main": "2026-ai-buildout-financing",
-"since": "2026-11-29",
-"reviewed": "2026-12-06"
+"main": "2026-fed-rate-hikes",
+"since": "2026-12-14",
+"reviewed": "2026-12-14"
 },
 "short": {
 "2026-ai-buildout-financing": {
@@ -2838,16 +2838,16 @@
 "cards/2026-india-rbi-rate-rise.ko.json": "c47556",
 "cards/2026-indonesia-rupiah-bi-rate.json": "fec694",
 "cards/2026-indonesia-rupiah-bi-rate.ko.json": "145436",
-"cards/2026-japan-boj-tightening-yen.json": "221937",
-"cards/2026-japan-boj-tightening-yen.ko.json": "189973",
+"cards/2026-japan-boj-tightening-yen.json": "9df33b",
+"cards/2026-japan-boj-tightening-yen.ko.json": "7e59d9",
 "cards/2026-korea-bok-rate-rise.json": "2ab319",
 "cards/2026-korea-bok-rate-rise.ko.json": "a49d39",
 "cards/2026-nvidia-sec-and-leadership.json": "fc61c9",
 "cards/2026-nvidia-sec-and-leadership.ko.json": "3dfd05",
 "cards/2026-south-africa-inflation-sarb.json": "e8eaad",
 "cards/2026-south-africa-inflation-sarb.ko.json": "3fab6a",
-"cards/2026-turkiye-reserves-fund-stress.json": "d00793",
-"cards/2026-turkiye-reserves-fund-stress.ko.json": "3f49f0",
+"cards/2026-turkiye-reserves-fund-stress.json": "0aa4cb",
+"cards/2026-turkiye-reserves-fund-stress.ko.json": "fdce24",
 "cards/2026-uk-inflation-bank-rate.json": "d284d6",
 "cards/2026-uk-inflation-bank-rate.ko.json": "d383af",
 "cards/2026-us-ai-chip-export-rules.json": "41601c",

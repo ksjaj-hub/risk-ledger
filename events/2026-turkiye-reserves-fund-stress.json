@@ -108,7 +108,8 @@
   "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Press+Releases/2026/ANO2026-51",
   "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Press+Releases/2026/ANO2026-52",
   "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Press+Releases/2026/ANO2026-49",
-  "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Press+Releases/2026/ANO2026-47"
+  "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Press+Releases/2026/ANO2026-47",
+  "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Press+Releases/2026/ANO2026-53"
  ],
  "history": [
   {
@@ -125,6 +126,14 @@
    "date": "2026-11-30",
    "status": "open",
    "note": "The central bank's own reserves figure added (USD 169.1 billion on 2026-10-16, release 2026-47). The later figure is still IMF staff's. Conditions and forecasts unchanged."
+  },
+  {
+   "date": "2026-12-14",
+   "status": "open",
+   "note": "Central bank press release 2026-53: 'The Monetary Policy Committee (the Committee) has decided to keep the policy rate (the one-week repo auction rate) at 36 percent', with the overnight lending and borrowing rates kept at 39 and 34.5 percent. The page shows December 10, 2026 near its top; the excerpt itself carries no date. None of the paragraphs that mention repo or auctions announces that one-week repo auctions resume. Read in GitHub Actions read_official.yml, run 49203224185. Conditions and forecast unchanged.",
+   "sources": [
+    "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Press+Releases/2026/ANO2026-53"
+   ]
   }
  ],
  "note": "Not investment advice. Forecasts are AFMX's own judgment, scored in public.",
@@ -156,13 +165,13 @@
    {
     "side": "resolved",
     "measure": "2 scheduled Monetary Policy Committee meetings after that announcement with no increase in the policy rate",
-    "latest": "0 of 2. The auctions have not resumed",
+    "latest": "0 of 2. The auctions have not resumed, so the hold in release 2026-53 does not count",
     "state": "not_met"
    },
    {
     "side": "worsened",
     "measure": "1 increase in the policy rate (one-week repo auction rate)",
-    "latest": "0. Last change: cut from 37% to 36% on 2026-10-22",
+    "latest": "0. Held at 36% in release 2026-53 (December 2026). Last change: cut from 37% to 36% on 2026-10-22",
     "state": "not_reached"
    },
    {

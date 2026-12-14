@@ -98,6 +98,14 @@
 "date": "2026-11-30",
 "status": "open",
 "note": "Pre-merge review. Q3 GDP read in the Cabinet Office's own data file: -0.0% on the quarter, -0.1% annualized. It moves from unconfirmed to a sourced fact. Conditions and forecasts unchanged."
+},
+{
+"date": "2026-12-14",
+"status": "open",
+"note": "Ministry of Finance JGB interest rate file for December: the 10-year yield closed between 2.586% (2026-12-11) and 2.810% (2026-12-03) from December 1 to 11, below the 3.00% line. Read in GitHub Actions read_official.yml, run 49203329802. Conditions and forecast unchanged.",
+"sources": [
+"https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv"
+]
 }
 ],
 "unconfirmed_facts": [
@@ -144,7 +152,7 @@
 {
 "side": "worsened",
 "measure": "Japan's 10-year government bond yield closes above 3.00%",
-"latest": "2.704% on 2026-11-26 (Ministry of Finance). No close above 3.00% in November",
+"latest": "2.586% on 2026-12-11 (Ministry of Finance). December high so far 2.810% on 2026-12-03. No close above 3.00% in December so far",
 "state": "not_reached"
 }
 ]
