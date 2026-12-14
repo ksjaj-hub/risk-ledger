@@ -116,7 +116,7 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
             if(document.getElementById("lsc").getBoundingClientRect().height>60)bad.push("chips wrap to a second row");document.querySelectorAll("#lsc button")[1].click();if(rows().some(x=>!ev(x).markets.includes("US")))bad.push("US chip lists a card outside the US");return bad})).map(x=>loc+" "+x));
           // the opened card (stage 3 of the design): every card, folds closed, within 2.5 phone screens; the three numbers and, where a card
           // has one, the alert link within one screen of the row; no more than six folds; ticker chips lead to that ticker on the home page
-          // a settled card, resolved or not, keeps its result, what AFMX said and its own score
+          // a settled card, resolved or not, keeps its result, what AFMX said and its own score; its row says what was written; a worsened card's worsening odds are labeled as what AFMX said
           await h.goto("http://localhost:8791/#risks");await h.reload();await h.waitForTimeout(600);
           await h.evaluate(()=>{document.querySelector("#events .morebtn")?.click();document.querySelector("#lsc button").click();document.querySelector("#events .morebtn")?.click();document.querySelectorAll("#events>button.hr").forEach(r=>r.click())});
           await h.waitForLoadState("networkidle").catch(()=>{});await h.waitForTimeout(500);
@@ -125,7 +125,9 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
               if(!d.querySelector(":scope>.closebtn")){bad.push("did not open: "+id);return}if(sc>2.5)bad.push(id+" is "+sc.toFixed(2)+" screens");
               const g=d.querySelector(":scope>.c3"),c=d.querySelector(":scope>.cta2"),f=d.querySelectorAll(":scope>details").length;
               if(e.status!=="resolved"&&(e.forecasts||[]).length&&(!g||g.querySelectorAll("b").length!==3||g.getBoundingClientRect().bottom-top>812))bad.push(id+" lacks the three numbers on its first screen");
-              {const oc=((e.forecasts||[]).slice(-1)[0]||{}).outcome||{},CS=(((D.aids||{}).forecast_score||{}).cards||{})[id];if(oc.resolved!=null&&oc.worsened!=null){if(!g||!g.querySelector(".c3set"))bad.push(id+" is settled but its opened card lacks the result");if(CS&&!(d.querySelector(".c1n")||{}).textContent?.includes(CS.afmx.toFixed(3)))bad.push(id+" is scored but its opened card lacks its own score")}}
+              {const oc=((e.forecasts||[]).slice(-1)[0]||{}).outcome||{},CS=(((D.aids||{}).forecast_score||{}).cards||{})[id];if(oc.resolved!=null&&oc.worsened!=null){if(!g||!g.querySelector(".c3set"))bad.push(id+" is settled but its opened card lacks the result");if(CS&&!(d.querySelector(".c1n")||{}).textContent?.includes(CS.afmx.toFixed(3)))bad.push(id+" is scored but its opened card lacks its own score");
+                if(e.status==="resolved"&&!(r.querySelector(".hw")||{}).textContent?.includes(Math.round(e.forecasts.slice(-1)[0].p_resolved*100)+"%"))bad.push(id+" is settled but its row does not say what AFMX had written")}
+                const T0=T[document.documentElement.lang]||T.en;if((e.status==="worsened"||oc.worsened!=null)&&g&&g.querySelector(":scope>div:last-child span")?.textContent!==T0.c3w[1])bad.push(id+" has worsened but its worsening odds read as live")}
               if(c&&c.getBoundingClientRect().bottom-top>812)bad.push(id+" alert link is below the first screen");if(f>6||f<4)bad.push(id+" has "+f+" folds");
               if(d.querySelectorAll(":scope>details[open]").length)bad.push(id+" opens with a fold open");
               const sm=[...d.querySelectorAll("a,button,summary")].filter(vis).filter(x=>!(x.tagName==="A"&&getComputedStyle(x).display==="inline")&&x.getBoundingClientRect().height<44);if(sm.length)bad.push(id+": "+sm.length+" tap targets under 44px: "+sm[0].textContent.slice(0,20))});

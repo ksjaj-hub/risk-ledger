@@ -59,7 +59,7 @@ tklv:{direct:"about this sector",strong:"past data: strong",moderate:"past data:
 tkmore:(n,s)=>`${n} more: see ${s} in Sectors`,tkcta:"Email me when any of these change",
 tkpick:q=>`Several companies match “${q}”`,tkcards:(q,n)=>`${n===1?"1 open risk matches":n+" open risks match"} “${q}”`,
 tkno:q=>`“${q}” is not in our table yet`,tknop:n=>`The table has the ${n} US-listed companies with the largest public float stated to the SEC, and the first ${n} on the SEC's company list (it includes large foreign companies); also their share classes and the tickers named on cards. Try a risk word such as oil or tariff, or see every open risk.`,
-wsince:(d,p,w,x)=>`Recorded as worsened on ${d}. AFMX had put worsening at ${p}% on ${w}. That number stays as written and is scored by the deadline (${x}).`,pres:"Resolves",pwor:"Worsens",met:(m,n)=>`${m} of ${n} met`,by:d=>"by "+d,left:n=>n===0?"due today":n===1?"1 day left":n+" days left",
+rsett:(d,o,r,p,s)=>`Settled ${d}: ${o} AFMX had put resolving at ${r}% and worsening at ${p}%.`+(s?` This card scored ${s} (always 50%: 0.250).`:""),wsince:(d,p,w,x)=>`Recorded as worsened on ${d}. AFMX had put worsening at ${p}% on ${w}. That number stays as written and is scored by the deadline (${x}).`,pres:"Resolves",pwor:"Worsens",met:(m,n)=>`${m} of ${n} met`,by:d=>"by "+d,left:n=>n===0?"due today":n===1?"1 day left":n+" days left",
 // filings fold in the ticker box (scripts/ticker_filings.py)
 fis:n=>`What its filings first wrote about · ${n||"none"}`,fiwhat:(r,d)=>`From its 10-K and 10-Q filings of the last two years (${r} read). Each line is the first time in 400 days that it wrote about one of 12 themes, quoted in English as filed.`,
 fisec:f=>`${f} on sec.gov`,ficard:"Open card:",fiafmx:"AFMX’s link",
