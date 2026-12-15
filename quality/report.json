@@ -1,6 +1,6 @@
 {
- "checked_at_utc": "2026-12-15T21:09Z",
- "passed": 25,
+ "checked_at_utc": "2026-12-15T21:11Z",
+ "passed": 26,
  "total": 28,
  "checks": [
   {
@@ -41,8 +41,8 @@
   {
    "area": "content",
    "id": "no_weak_sources",
-   "pass": false,
-   "now": "2 links from sources below the bar (swissinfo.ch, boereport.com)",
+   "pass": true,
+   "now": "0 links from sources below the bar ()",
    "bar": "0 (no Wikipedia, blogs, newsletters or fund commentary)"
   },
   {
