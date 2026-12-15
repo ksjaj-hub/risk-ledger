@@ -1640,11 +1640,11 @@
 }
 },
 "question_score": {
-"settled": 6,
-"releases_settled": 3,
-"brier": 0.1746,
+"settled": 7,
+"releases_settled": 4,
+"brier": 0.1725,
 "always_50pct": 0.25,
-"no_change": 0.8333
+"no_change": 0.7143
 },
 "state_ranges": {
 "first": "2003-12-29",
