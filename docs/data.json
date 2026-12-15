@@ -385,8 +385,8 @@
 "Single-day rebounds in AI shares",
 "One company's strong results"
 ],
-"last_date": "2026-11-30",
-"checked": "2026-12-13",
+"last_date": "2026-12-15",
+"checked": "2026-12-15",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1092,8 +1092,8 @@
 "Announcements of talks without a ceasefire",
 "Single-day falls in oil prices"
 ],
-"last_date": "2026-11-29",
-"checked": "2026-12-13",
+"last_date": "2026-12-15",
+"checked": "2026-12-15",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -2854,7 +2854,7 @@
 "v": {
 "cards/2022-russia-ukraine-war-oil-sanctions.json": "e94c1e",
 "cards/2022-russia-ukraine-war-oil-sanctions.ko.json": "773b4d",
-"cards/2026-ai-buildout-financing.json": "734abf",
+"cards/2026-ai-buildout-financing.json": "77d69a",
 "cards/2026-ai-buildout-financing.ko.json": "9f0325",
 "cards/2026-australia-rba-rate-rise-housing.json": "23b1aa",
 "cards/2026-australia-rba-rate-rise-housing.ko.json": "41e1b9",
@@ -2892,8 +2892,8 @@
 "cards/2026-us-appropriations-lapse.ko.json": "d2cf55",
 "cards/2026-us-excess-capacity-tariffs.json": "c9f12a",
 "cards/2026-us-excess-capacity-tariffs.ko.json": "ff1b60",
-"cards/2026-us-iran-war-oil.json": "a11587",
-"cards/2026-us-iran-war-oil.ko.json": "7cc8e7",
+"cards/2026-us-iran-war-oil.json": "d2eae9",
+"cards/2026-us-iran-war-oil.ko.json": "c4f4a4",
 "cards/2026-us-private-credit-defaults.json": "a15516",
 "cards/2026-us-private-credit-defaults.ko.json": "676711",
 "cards/2027-us-debt-limit.json": "98b1c6",

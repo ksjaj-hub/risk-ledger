@@ -1,6 +1,6 @@
 {
- "checked_at_utc": "2026-12-15T15:09Z",
- "passed": 27,
+ "checked_at_utc": "2026-12-15T21:09Z",
+ "passed": 25,
  "total": 28,
  "checks": [
   {
@@ -41,8 +41,8 @@
   {
    "area": "content",
    "id": "no_weak_sources",
-   "pass": true,
-   "now": "0 links from sources below the bar ()",
+   "pass": false,
+   "now": "2 links from sources below the bar (swissinfo.ch, boereport.com)",
    "bar": "0 (no Wikipedia, blogs, newsletters or fund commentary)"
   },
   {
@@ -56,7 +56,7 @@
    "area": "content",
    "id": "freshness",
    "pass": false,
-   "now": "9/22 open cards reviewed in the last 7 days",
+   "now": "11/22 open cards reviewed in the last 7 days",
    "bar": "all open cards"
   },
   {
@@ -139,8 +139,8 @@
   {
    "area": "screen",
    "id": "other_tabs",
-   "pass": true,
-   "now": "0 problems",
+   "pass": false,
+   "now": "2 problems: ko-KR #record: 41% grey text; en-US #record: 2.62 screens",
    "bar": "0 (Risks, Sectors, Cases, Market and Method: grey text 40% or less of what shows; each tab but Method within 2.5 phone screens above the footer, 375 x 812)"
   },
   {
@@ -196,7 +196,7 @@
    "area": "screen",
    "id": "page_weight",
    "pass": true,
-   "now": "first screen 209 KB in English, 224 KB in Korean; with every card and tab opened 542 KB and 563 KB",
+   "now": "first screen 209 KB in English, 224 KB in Korean; with every card and tab opened 545 KB and 565 KB",
    "bar": "300 KB or less on the first screen, in both languages"
   }
  ],

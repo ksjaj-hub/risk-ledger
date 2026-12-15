@@ -58,7 +58,8 @@
 "https://www.eia.gov/todayinenergy/detail.php?id=68485",
 "https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026",
 "https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy-summary-and-minutes/2026/monetary-policy-summary-and-minutes-november-2026.pdf",
-"https://mof.gov.sa/en/w/saudi-ministry-of-finance-announces-pre-budget-statement-for-fy2027-expenditures-estimated-at-sar-1-392-bn-and-revenues-at-sar-1-202-bn"
+"https://mof.gov.sa/en/w/saudi-ministry-of-finance-announces-pre-budget-statement-for-fy2027-expenditures-estimated-at-sar-1-392-bn-and-revenues-at-sar-1-202-bn",
+"https://boereport.com/2026/12/14/four-tankers-ablaze-in-strait-of-hormuz-iran-says-blaming-mines/"
 ],
 "history": [
 {
@@ -110,6 +111,14 @@
 "date": "2026-11-29",
 "status": "open",
 "note": "Saudi Arabia added to markets with one fact from its Ministry of Finance (oil activities down about 21.8% in 2026). Conditions and forecasts unchanged."
+},
+{
+"date": "2026-12-15",
+"status": "open",
+"note": "Reuters, 2026-12-14 (Dubai newsroom, read as republished by BOE Report): 'Four tankers caught fire in the eastern Strait of Hormuz on Monday, Iran's navy said in a statement cited by the semi-official Tasnim news agency', blaming mines. The navy said the strait 'remained mined and closed to vessels it considers to be violating its restrictions, despite a statement by the US Central Command to the contrary.' The 60-day count of days without a reported attack restarts at 0. Not counted as a closure: the statement covers only vessels Iran says break its rules. Recorded late: earlier checks searched for attacks but did not pick up December incidents. Conditions and forecast unchanged.",
+"sources": [
+"https://boereport.com/2026/12/14/four-tankers-ablaze-in-strait-of-hormuz-iran-says-blaming-mines/"
+]
 }
 ],
 "unconfirmed_facts": [
@@ -137,7 +146,7 @@
 {
 "side": "resolved",
 "measure": "60 days in a row with no reported attack on commercial shipping in or around the Strait of Hormuz",
-"latest": "At most 5 of 60 on 2026-11-28. Last counted attack: 2026-11-23 (Reuters)",
+"latest": "0 of 60. Last reported incident: 2026-12-14, four tankers on fire in the eastern Strait of Hormuz, which Iran's navy blames on mines (Reuters)",
 "state": "not_met"
 },
 {
@@ -150,7 +159,7 @@
 {
 "side": "worsened",
 "measure": "The Strait of Hormuz is closed to commercial traffic",
-"latest": "Not closed. EIA reports flows rising since the second quarter",
+"latest": "Not closed to all traffic. On 2026-12-14 Iran's navy said the strait stays mined and closed to vessels it considers to violate its restrictions; US Central Command disputes this (Reuters)",
 "state": "not_reached"
 },
 {
