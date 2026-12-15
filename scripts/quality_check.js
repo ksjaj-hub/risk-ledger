@@ -137,6 +137,14 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
             if(document.querySelector(".stale+.mbtn"))bad.push("update notice is cut short");
             const sm=[...document.querySelectorAll("a,button,input,summary")].filter(vis).filter(e=>e.getBoundingClientRect().height<44);if(sm.length)bad.push(sm.length+" tap targets under 44px on a notice day: "+sm[0].textContent.slice(0,20));
             const x=document.querySelector(".upx");if(x){const n=document.querySelectorAll("#upcoming a").length;x.click();if(document.querySelectorAll("#upcoming a").length<=n)bad.push("the more-dates button shows no more dates")}return bad})).map(x=>loc+" "+x));await q.close()}
+        // day counts follow the reader's own calendar: for a date with no date the day before, half an hour past midnight in Seoul it
+        // reads "today", and at 8 pm in New York the evening before it reads "in 1 day"
+        if(u==="/"&&w===390)for(const [tz,off,back,want] of [["Asia/Seoul","+09:00",0,"today"],["America/New_York","-05:00",1,"in1"]]){const q=await b.newContext({viewport:{width:390,height:844},locale:loc,timezoneId:tz}),h=await q.newPage();
+          const ds=[...new Set((D.aids.dates||[]).map(x=>x.date))].filter(d=>d>new Date(Date.now()+2*864e5).toISOString().slice(0,10)).sort(),prev=d=>new Date(Date.parse(d+"T12:00:00Z")-864e5).toISOString().slice(0,10),every=(D.aids.dates||[]).map(x=>x.date),first=ds.find(d=>!every.includes(prev(d)));
+          if(!first){await q.close();continue}const at=new Date(first+(back?"T20:00:00":"T00:30:00")+off);if(back)at.setUTCDate(at.getUTCDate()-1);
+          await h.clock.install({time:at});await h.goto("http://localhost:8791/");await h.waitForTimeout(600);
+          list.push(...(await h.evaluate(([first,want])=>{const T0=T[document.documentElement.lang]||T.en,lab=want==="today"?T0.today:T0.ind(1);
+            const all=[...document.querySelectorAll("#upcoming a.cd .w")].map(x=>x.textContent);return all.length&&all[0].endsWith(lab)?[]:["first date "+first+" does not read '"+lab+"' on the reader's clock: "+(all[0]||"none")]},[first,want])).map(x=>loc+" "+tz+" "+x));await q.close()}
         if(u==="/#risks"&&w===390){await p.evaluate(()=>{document.querySelector("#events .morebtn")?.click();document.querySelectorAll("#events button.hr").forEach(r=>r.click())});await p.waitForLoadState("networkidle").catch(()=>{});await p.waitForTimeout(300);  // card details arrive when opened
           const empty=await p.evaluate(()=>[...document.querySelectorAll("#events .det")].filter(d=>!d.querySelector(".closebtn")).length);if(empty)kbd.push(empty+" cards did not open");
           }
