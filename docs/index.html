@@ -331,7 +331,7 @@ const COLORS=["#79a596","#b9c06a","#e2a43a","#f0594b"], SCOL=["#79a596","#a3bd7c
 const REPO="https://github.com/ksjaj-hub/risk-ledger";
 // OPEN=false when the repository is private: hides repository links and explains how the record can be proven later.
 const OPEN=true;
-const T={},TV="7dcf6443";  // screen text lives in t.en.js and t.ko.js; TV is their mark, written by scripts/build_site.py
+const T={},TV="f8a1a106";  // screen text lives in t.en.js and t.ko.js; TV is their mark, written by scripts/build_site.py
 let lang="en";try{lang=localStorage.getItem("lang")||((navigator.language||"").startsWith("ko")?"ko":"en")}catch(e){if((navigator.language||"").startsWith("ko"))lang="ko"}{const q=new URLSearchParams(location.search).get("lang");if(q==="ko"||q==="en")lang=q}
 let D=null,tab="home";const open=new Set(),openC=new Set(),openG=new Set(),openK=new Set(),openS=new Set();
 // Fetched only when needed: the screen text of one language, a card's detail when it is opened, the Past and Method tabs' text when shown.
@@ -667,7 +667,7 @@ r.append(b)}if(link)return [r];
     // a resolved card keeps its numbers once its questions are settled: what AFMX said, what happened and this card's own score
     const oc=(fc||{}).outcome||{},st=oc.resolved!=null&&oc.worsened!=null,CS=(FS.cards||{})[e.id];
     if(fc&&(e.status!=="resolved"||st)){const P=x=>Math.round(x*100),dd=Math.round((new Date(fc.deadline+"T00:00:00Z")-new Date(LD()+"T00:00:00Z"))/864e5),g=$("div","c3"),bx=(v,l,c)=>{const x=$("div",c||"");x.append($("b",null,v),$("span",null,l));return x};
-      g.append(st?bx(t.c3o[oc.resolved&&oc.worsened?3:oc.resolved?0:oc.worsened?2:1],t.c3s(fmt(oc.settled_on||fc.deadline)),"c3set"):bx(String(Math.abs(dd)),dd>=0?t.c3d(fmt(fc.deadline)):t.c3p(fmt(fc.deadline)),dd>=0&&dd<=DUE?"due":""),bx(P(fc.p_resolved)+"%",st?t.c3w[0]:t.pres),bx(P(fc.p_worsened)+"%",st||e.status==="worsened"?t.c3w[1]:t.pwor));
+      g.append(st?bx(t.c3o[oc.resolved&&oc.worsened?3:oc.resolved?0:oc.worsened?2:1],t.c3s(fmt(oc.settled_on||fc.deadline)),"c3set"):bx(String(Math.abs(dd)),dd>=0?t.c3d(fmt(fc.deadline),dd):t.c3p(fmt(fc.deadline),-dd),dd>=0&&dd<=DUE?"due":""),bx(P(fc.p_resolved)+"%",st?t.c3w[0]:t.pres),bx(P(fc.p_worsened)+"%",st||e.status==="worsened"?t.c3w[1]:t.pwor));
       const n=$("p","su c1n",(CS&&st?t.c1s(t.c1o[oc.resolved&&oc.worsened?3:oc.resolved?0:oc.worsened?2:1],CS.afmx.toFixed(3),CS.nothing_happens.toFixed(3))+" ":"")+t.c1def+" "+t.c1n(fmt(fc.written_on),FS.settled||0,FS.next_deadline?fmt(FS.next_deadline):"",FS.next_deadline<LD())+" "),a=$("a",null,t.fck);a.href="odds.html";n.append(a);d.append(g,n)}
     {const xs=A.exposure[e.id]||[];if(xs.length){d.append($("h3","lbl",t.c2h));const c=$("div","tk tkl");xs.forEach(x=>{const a=$("a",null,x);a.href="./";a.setAttribute("aria-label",t.c2a(x));a.addEventListener("click",ev=>{ev.preventDefault();tkGo(x);location.hash="";window.scrollTo(0,0)});c.append(a)});d.append(c)}}
     // the alert, offered once and high enough to show without scrolling; only on cards a membership could follow (tied to a sector, or market-wide)
