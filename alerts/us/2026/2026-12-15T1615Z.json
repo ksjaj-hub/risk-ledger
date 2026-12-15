@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "market": "US",
+  "issued_at_utc": "2026-12-15T16:15:17Z",
+  "type": "change",
+  "rule_version": "v4",
+  "state": "Watch",
+  "score": 50,
+  "changes": [
+    {
+      "what": "state",
+      "from": "Calm",
+      "to": "Watch"
+    },
+    {
+      "what": "financial_stress",
+      "from": "Low",
+      "to": "Moderate"
+    }
+  ],
+  "record": "records/us/2026/2026-12-15T1615Z.json",
+  "note": "Risk state only. Not a forecast and not investment advice."
+}
