@@ -89,7 +89,9 @@
   "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026111315073060062/index.html",
   "https://www.nfra.gov.cn/en/view/pages/ItemDetail.html?docId=1280114&itemId=983",
   "https://www.mof.gov.cn/zhengwuxinxi/caizhengxinwen/202610/t20261023_4003429.htm",
-  "https://zwgls.mof.gov.cn/tjsj/202610/t20261027_4003589.htm"
+  "https://zwgls.mof.gov.cn/tjsj/202610/t20261027_4003589.htm",
+  "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966080.html",
+  "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966081.html"
  ],
  "history": [
   {
@@ -126,6 +128,15 @@
    "date": "2026-11-29",
    "status": "open",
    "note": "Four facts added from a second pass: household loans falling (central bank, October), banks' bad loans (regulator, third quarter), land sale revenue and local government debt (Ministry of Finance). Conditions and forecasts unchanged."
+  },
+  {
+   "date": "2026-12-15",
+   "status": "open",
+   "note": "November data from the statistics bureau (releases dated 2026-12-15 in their addresses): total retail sales of consumer goods 4,409.6 billion yuan in November, up 0.5% year on year, and up 1.0% for January to November; property development investment for January to November 6,076.1 billion yuan, down 22.1% on a comparable basis. Read in GitHub Actions read_official.yml, run 49452531183. Conditions and forecast unchanged.",
+   "sources": [
+    "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966080.html",
+    "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966081.html"
+   ]
   }
  ],
  "note": "Not investment advice. Forecasts are AFMX's own judgment, scored in public.",
@@ -159,19 +170,19 @@
    {
     "side": "resolved",
     "measure": "Retail sales growth above 3.0% year over year in 3 monthly releases in a row",
-    "latest": "0 of 3. October +0.4% (released 2026-11-16)",
+    "latest": "0 of 3. November +0.5% (released 2026-12-15)",
     "state": "not_met"
    },
    {
     "side": "resolved",
     "measure": "Year-to-date property development investment down by less than 10.0%",
-    "latest": "January to October -21.6%: 11.6 points short",
+    "latest": "January to November -22.1%: 12.1 points short",
     "state": "not_met"
    },
    {
     "side": "worsened",
     "measure": "Retail sales growth below 0.0% year over year in any monthly release",
-    "latest": "October +0.4%: 0.4 points above the line",
+    "latest": "November +0.5%: 0.5 points above the line",
     "state": "not_reached"
    },
    {
