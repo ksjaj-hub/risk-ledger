@@ -60,6 +60,10 @@ texts.push(fs.readFileSync(path.join(ROOT,"docs/odds.html"),"utf8").replace(/<sc
 for(const f of ["selection.html","alerts.html","privacy.html"])texts.push(fs.readFileSync(path.join(ROOT,"docs",f),"utf8").replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g," "));
 for(const f of fs.readdirSync(path.join(ROOT,"docs/weekly")))texts.push(fs.readFileSync(path.join(ROOT,"docs/weekly",f),"utf8").replace(/<[^>]+>/g," "));
 const hits=texts.flatMap(t=>t.split(/(?<=[.!?。])\s+/)).filter(s=>BAD.some(r=>r.test(s))&&!/\b(not|no|never)\b|아닙니다|않습니다|금지/.test(s));
+// the odds page reads like the main site (2026-12-17): scores to 3 decimals (0.432, 0.250, 1.000), dates as "Dec 12, 2026" / "2026.12.12"
+{const o=fs.readFileSync(path.join(ROOT,"docs/odds.html"),"utf8").replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g," ");
+ const bad=[...(o.match(/\b20\d\d-\d\d-\d\d\b/g)||[]).map(x=>"date "+x),...(o.match(/(?<![\d.])[01]\.(\d{1,2}|\d{4,})(?![\d%])/g)||[]).map(x=>"score "+x)];
+ add("content","odds_formats",bad.length===0,`${bad.length} odd formats${bad.length?": "+[...new Set(bad)].slice(0,4).join(", "):""}`,"0 (odds page: scores to 3 decimals, no ISO dates in the text)")}
 add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged${hits.length?": "+hits.slice(0,3).join(" | ").slice(0,300):""}`,"0 sentences");
 // screen
 (async()=>{
