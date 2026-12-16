@@ -988,26 +988,26 @@
 "oil_spike"
 ],
 "market": {
-"verdict": "shows",
+"verdict": "does_not_show",
 "none": null,
 "readings": [
 {
 "en": "Brent crude, spot",
 "ko": "브렌트유 현물",
 "unit": "usd",
-"value": 101.36,
-"as_of": "2026-12-08",
-"percentile_5y": 84,
-"shows": true,
+"value": 83.33,
+"as_of": "2026-12-15",
+"percentile_5y": 52,
+"shows": false,
 "rule": "high_in_5y"
 },
 {
 "en": "Inflation priced into 5-year Treasuries",
 "ko": "5년 국채에 반영된 기대 물가",
 "unit": "pct",
-"value": 2.03,
-"as_of": "2026-12-15",
-"percentile_5y": 3,
+"value": 2.07,
+"as_of": "2026-12-16",
+"percentile_5y": 4,
 "shows": false,
 "rule": "high_in_5y"
 }

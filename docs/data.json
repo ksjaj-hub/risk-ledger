@@ -2395,25 +2395,11 @@
 "theme": 7
 },
 "market": {
-"as_of": "2026-12-15",
-"at": "22:54",
+"as_of": "2026-12-16",
+"at": "22:36",
 "cards": {
 "2026-us-iran-war-oil": {
-"verdict": "shows",
-"top": {
-"en": "Brent crude, spot",
-"ko": "브렌트유 현물",
-"unit": "usd",
-"value": 101.36,
-"as_of": "2026-12-08",
-"percentile_5y": 84,
-"shows": true,
-"rule": "high_in_5y"
-},
-"k": [
-1,
-2
-]
+"verdict": "does_not_show"
 },
 "2026-fed-rate-hikes": {
 "verdict": "shows",
@@ -2421,9 +2407,9 @@
 "en": "2-year Treasury yield minus the top of the Fed's target range",
 "ko": "2년 국채 금리에서 연준 목표 범위 상단을 뺀 값",
 "unit": "pt",
-"value": 0.42,
-"as_of": "2026-12-15",
-"percentile_5y": 73,
+"value": 0.46,
+"as_of": "2026-12-16",
+"percentile_5y": 75,
 "shows": true,
 "rule": "above_zero"
 },
@@ -2917,7 +2903,7 @@
 "cards/2026-china-domestic-demand-property.ko.json": "c2a2d1",
 "cards/2026-eurozone-inflation-ecb.json": "07a5cc",
 "cards/2026-eurozone-inflation-ecb.ko.json": "4b06c9",
-"cards/2026-fed-rate-hikes.json": "181c4c",
+"cards/2026-fed-rate-hikes.json": "90718e",
 "cards/2026-fed-rate-hikes.ko.json": "1951d9",
 "cards/2026-france-budget-deficit.json": "feba53",
 "cards/2026-france-budget-deficit.ko.json": "59f7a4",
@@ -2943,11 +2929,11 @@
 "cards/2026-us-appropriations-lapse.ko.json": "d2cf55",
 "cards/2026-us-excess-capacity-tariffs.json": "c9f12a",
 "cards/2026-us-excess-capacity-tariffs.ko.json": "ff1b60",
-"cards/2026-us-iran-war-oil.json": "33517c",
+"cards/2026-us-iran-war-oil.json": "6f03fd",
 "cards/2026-us-iran-war-oil.ko.json": "c4f4a4",
 "cards/2026-us-private-credit-defaults.json": "a15516",
 "cards/2026-us-private-credit-defaults.ko.json": "676711",
-"cards/2027-us-debt-limit.json": "01b625",
+"cards/2027-us-debt-limit.json": "c7f023",
 "cards/2027-us-debt-limit.ko.json": "39505e",
 "ko.json": "8ce445",
 "tabs/map.en.json": "0cd56b",
