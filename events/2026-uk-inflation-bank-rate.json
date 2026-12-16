@@ -63,13 +63,22 @@
  "sources": [
   "https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy-summary-and-minutes/2026/monetary-policy-summary-and-minutes-november-2026.pdf",
   "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/october2026",
-  "https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026"
+  "https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026",
+  "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/november2026"
  ],
  "history": [
   {
    "date": "2026-11-29",
    "status": "open",
    "note": "Card opened with numeric_criteria, counter_view and forecast 1 (by 2027-06-30: 2% resolved, 40% worsened). Opened late: the rate decision is from 2026-11-04."
+  },
+  {
+   "date": "2026-12-16",
+   "status": "open",
+   "note": "ONS bulletin for November 2026 (page dated 16 December 2026): 'The Consumer Prices Index (CPI) rose by 3.6% in the 12 months to November 2026, unchanged from the previous month.' Core CPI 2.8%, unchanged. An unchanged rate does not count as lower, so the count of lower months stays at 0. Read in GitHub Actions read_official.yml, run 49828551545. Conditions and forecast unchanged.",
+   "sources": [
+    "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/november2026"
+   ]
   }
  ],
  "note": "Not investment advice. Forecasts are AFMX's own judgment, scored in public.",
@@ -94,7 +103,7 @@
    {
     "side": "resolved",
     "measure": "UK CPI 12-month rate lower than the month before, 3 monthly bulletins in a row",
-    "latest": "0 of 3. 3.6% in October, up from 3.5% in September",
+    "latest": "0 of 3. November 3.6%, unchanged from October",
     "state": "not_met"
    },
    {
@@ -106,7 +115,7 @@
    {
     "side": "worsened",
     "measure": "UK CPI 12-month rate at 5.0% or higher in any monthly bulletin",
-    "latest": "3.6% in October. The Bank expects around 5% by mid-2027",
+    "latest": "3.6% in November. The Bank expects around 5% by mid-2027",
     "state": "not_reached"
    },
    {

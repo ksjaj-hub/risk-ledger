@@ -42,13 +42,22 @@
 ],
 "sources": [
 "https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2825426.aspx",
-"https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2811926.aspx"
+"https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2811926.aspx",
+"https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2827126.aspx"
 ],
 "history": [
 {
 "date": "2026-11-29",
 "status": "open",
 "note": "Card opened under selection criteria version 2, with numeric_criteria, counter_view and forecast 1 (by 2027-03-31: 50% resolved, 12% worsened)."
+},
+{
+"date": "2026-12-16",
+"status": "open",
+"note": "Bank Indonesia release: 'The Bank Indonesia Board of Governors Meeting on 15-16th December 2026 decided to raise the BI-Rate by 25 bps to 6.25%', as 'a follow-up measure to further strengthen efforts to stabilise the Rupiah exchange rate'. The same release gives the Rupiah at Rp18,415 per US dollar on 15 December 2026 and November CPI inflation at 3.01%. A second rise in a row restarts the count of meetings without a rise; the rise was 0.25 at a scheduled meeting, below the 0.50 worsening line. Read in GitHub Actions read_official.yml, run 49828551545. Conditions and forecast unchanged.",
+"sources": [
+"https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2827126.aspx"
+]
 }
 ],
 "unconfirmed_facts": [
@@ -68,19 +77,19 @@
 {
 "side": "resolved",
 "measure": "2 monthly Board of Governors meetings in a row with no increase in the BI-Rate",
-"latest": "0 of 2. Raised to 6.00% on 2026-11-18",
+"latest": "0 of 2. Raised again to 6.25% at the meeting of 2026-12-15 and 16",
 "state": "not_met"
 },
 {
 "side": "worsened",
 "measure": "BI-Rate raised by 0.50 points or more at 1 meeting, or raised at an unscheduled meeting",
-"latest": "0. The last rise was 0.25 at a scheduled meeting",
+"latest": "0. The last rise was 0.25 at the scheduled meeting of 2026-12-15 and 16",
 "state": "not_reached"
 },
 {
 "side": "worsened",
 "measure": "Rupiah above Rp19,000 per US dollar in Bank Indonesia's monthly release",
-"latest": "Rp18,245 on 2026-11-17",
+"latest": "Rp18,415 on 2026-12-15",
 "state": "not_reached"
 }
 ]

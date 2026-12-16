@@ -733,7 +733,7 @@
 "One meeting with no change in the BI-Rate",
 "Net capital inflows that come from government bond sales abroad while foreigners sell shares"
 ],
-"last_date": "2026-11-29",
+"last_date": "2026-12-16",
 "checked": "2026-12-16",
 "resolution_conditions": {
 "written_on": "2026-11-29",
@@ -953,7 +953,7 @@
 "A single monthly inflation reading below forecasts",
 "A fall in oil prices that has not yet shown in the CPI"
 ],
-"last_date": "2026-11-29",
+"last_date": "2026-12-16",
 "checked": "2026-12-16",
 "resolution_conditions": {
 "written_on": "2026-11-29",
@@ -2898,8 +2898,8 @@
 "cards/2026-france-budget-deficit.ko.json": "59f7a4",
 "cards/2026-india-rbi-rate-rise.json": "dabb00",
 "cards/2026-india-rbi-rate-rise.ko.json": "c47556",
-"cards/2026-indonesia-rupiah-bi-rate.json": "fec694",
-"cards/2026-indonesia-rupiah-bi-rate.ko.json": "145436",
+"cards/2026-indonesia-rupiah-bi-rate.json": "e32721",
+"cards/2026-indonesia-rupiah-bi-rate.ko.json": "348bf8",
 "cards/2026-japan-boj-tightening-yen.json": "3110dc",
 "cards/2026-japan-boj-tightening-yen.ko.json": "7e59d9",
 "cards/2026-korea-bok-rate-rise.json": "2ab319",
@@ -2910,8 +2910,8 @@
 "cards/2026-south-africa-inflation-sarb.ko.json": "3fab6a",
 "cards/2026-turkiye-reserves-fund-stress.json": "0aa4cb",
 "cards/2026-turkiye-reserves-fund-stress.ko.json": "fdce24",
-"cards/2026-uk-inflation-bank-rate.json": "d284d6",
-"cards/2026-uk-inflation-bank-rate.ko.json": "d383af",
+"cards/2026-uk-inflation-bank-rate.json": "6be79e",
+"cards/2026-uk-inflation-bank-rate.ko.json": "a400a3",
 "cards/2026-us-ai-chip-export-rules.json": "41601c",
 "cards/2026-us-ai-chip-export-rules.ko.json": "9a56d3",
 "cards/2026-us-appropriations-lapse.json": "dba2dd",
