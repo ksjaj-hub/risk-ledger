@@ -1,7 +1,7 @@
 {
- "checked_at_utc": "2026-12-16T15:10Z",
- "passed": 28,
- "total": 29,
+ "checked_at_utc": "2026-12-16T23:48Z",
+ "passed": 29,
+ "total": 30,
  "checks": [
   {
    "area": "content",
@@ -110,6 +110,13 @@
   },
   {
    "area": "content",
+   "id": "odds_formats",
+   "pass": true,
+   "now": "0 odd formats",
+   "bar": "0 (odds page: scores to 3 decimals, no ISO dates in the text)"
+  },
+  {
+   "area": "content",
    "id": "advice_wording",
    "pass": true,
    "now": "0 sentences flagged",
@@ -203,7 +210,7 @@
    "area": "screen",
    "id": "page_weight",
    "pass": true,
-   "now": "first screen 211 KB in English, 226 KB in Korean; with every card and tab opened 548 KB and 569 KB",
+   "now": "first screen 211 KB in English, 227 KB in Korean; with every card and tab opened 548 KB and 569 KB",
    "bar": "300 KB or less on the first screen, in both languages"
   }
  ],
