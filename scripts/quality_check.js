@@ -197,11 +197,12 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
           // score pointed lower says why
           if(h==="record")hist.push(...(await s.evaluate(([A,R,lg])=>{const bad=[],t=T[lg],L=["Low","Moderate","High","Extreme"],rows=[...document.querySelectorAll("#alerts .row")];
             if(rows.length!==A.length)bad.push(rows.length+" rows for "+A.length+" records");
+            if(!R.cells||A.some(a=>!R.cells[a.rule_version]))bad.push("a record's rule has no cell counts");if(R.cells&&R.cells[R.version]&&Object.keys(R.cuts).some(k=>R.cells[R.version][k]!==R.cuts[k].length))bad.push("cell counts of rule "+R.version+" differ from its cuts");
             const su=rows.map(r=>[...r.querySelectorAll(".su")].map(e=>e.textContent));const ti=rows.map(r=>(r.querySelector(".ti")||{}).textContent||"");let held=0;
             A.forEach(a=>{const cur=a.rule_version===R.version,line=t.hsc(a.score,a.rule_version);
               if(!ti.some(x=>x.endsWith(line)))bad.push("no score with its rule for the record of "+a.issued_at_utc.slice(0,10));
               if(cur){let k=-1;R.states.forEach((x,i)=>{if(a.score>=x.min_score)k=i});if(k>=0&&k<R.states.findIndex(x=>x.name===a.state))held++;
-                a.changes.filter(c=>R.cuts[c.what]).forEach(c=>{const n=R.cuts[c.what].length,w=t.stepn(L.indexOf(c.from),n)+" → "+t.stepn(L.indexOf(c.to),n);if(!su.some(x=>x.some(y=>y.includes(w))))bad.push("level change of "+a.issued_at_utc.slice(0,10)+" not read as "+w)})}});
+                a.changes.filter(c=>R.cuts[c.what]).forEach(c=>{const n=R.cells[a.rule_version][c.what],w=t.stepn(L.indexOf(c.from),n)+" → "+t.stepn(L.indexOf(c.to),n);if(!su.some(x=>x.some(y=>y.includes(w))))bad.push("level change of "+a.issued_at_utc.slice(0,10)+" not read as "+w)})}});
             const hl=document.querySelectorAll("#alerts .hsc").length;if(hl!==held)bad.push(hl+" step-down lines, expected "+held);return bad},[D.alerts,D.rule,loc.slice(0,2)])).map(x=>loc+" #record history: "+x))}
         await sc.close()}
       await c.close()}
