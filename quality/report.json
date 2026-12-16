@@ -1,7 +1,7 @@
 {
- "checked_at_utc": "2026-12-15T21:11Z",
- "passed": 26,
- "total": 28,
+ "checked_at_utc": "2026-12-16T00:07Z",
+ "passed": 28,
+ "total": 29,
  "checks": [
   {
    "area": "content",
@@ -139,9 +139,16 @@
   {
    "area": "screen",
    "id": "other_tabs",
-   "pass": false,
-   "now": "2 problems: ko-KR #record: 41% grey text; en-US #record: 2.62 screens",
+   "pass": true,
+   "now": "0 problems",
    "bar": "0 (Risks, Sectors, Cases, Market and Method: grey text 40% or less of what shows; each tab but Method within 2.5 phone screens above the footer, 375 x 812)"
+  },
+  {
+   "area": "screen",
+   "id": "market_history",
+   "pass": true,
+   "now": "0 problems",
+   "bar": "0 (each Market history record: levels read against the cells of the rule it was made under, its score named with its rule, and why the state stayed up when that day's score pointed lower)"
   },
   {
    "area": "screen",
@@ -196,7 +203,7 @@
    "area": "screen",
    "id": "page_weight",
    "pass": true,
-   "now": "first screen 209 KB in English, 224 KB in Korean; with every card and tab opened 545 KB and 565 KB",
+   "now": "first screen 211 KB in English, 226 KB in Korean; with every card and tab opened 546 KB and 567 KB",
    "bar": "300 KB or less on the first screen, in both languages"
   }
  ],

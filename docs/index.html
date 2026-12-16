@@ -157,6 +157,7 @@ a.morebtn{display:flex;align-items:center}a.morebtn:hover{text-decoration:none}
 h2{font-size:18px;line-height:1.3;font-weight:600;margin:0}
 .sec{padding:22px 0 6px}
 .sec p{color:var(--muted);margin:4px 0 12px;max-width:64ch;font-size:14px}
+.sec .hdef,.row .su.hsc{color:var(--fg)}
 .row{display:grid;grid-template-columns:96px 92px minmax(0,1fr);gap:0 12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
 button.row:hover{background:var(--hover)}
 .row .d{color:var(--muted);font-size:13.5px;padding-top:2px}
@@ -313,7 +314,7 @@ a.row.th{display:block;padding:10px 0}.row.th .ti{font-weight:600}.row.th .one{w
     <details class="fold" id="breadth" hidden><summary id="brsum"></summary><p data-t="brp"></p><div id="brd"></div></details>
     <details class="fold" id="residual" hidden><summary id="rsm"></summary><p id="rsp"></p><div id="rsd" class="pt"></div></details>
   </section>
-  <section class="sec" data-v="record"><h2 data-t="chg"></h2><p data-t="chgp"></p><div id="alerts"></div></section>
+  <section class="sec" data-v="record"><h2 data-t="chg"></h2><p><span data-t="chgp"></span> <span class="hdef" data-t="chgs"></span></p><div id="alerts"></div></section>
   <section class="sec" data-v="method"><h2 id="verh"></h2><p class="sum" data-t="verl"></p><ol id="verify" class="verify"></ol></section>
   <section class="sec" data-v="method"><details class="fold" id="mmem"><summary data-t="mpm"></summary><ul id="mmeml" class="mml"></ul></details><p class="mhint" data-t="mpne"></p></section>
   <section class="sec" data-v="method"><h2 data-t="crh"></h2><p data-t="crp"></p><ol id="cread" class="verify"></ol><p class="mlk"><a href="selection.html" data-t="selk"></a></p><p class="mlk"><a href="questions.html" data-t="qsk"></a></p></section>
@@ -331,7 +332,7 @@ const COLORS=["#79a596","#b9c06a","#e2a43a","#f0594b"], SCOL=["#79a596","#a3bd7c
 const REPO="https://github.com/ksjaj-hub/risk-ledger";
 // OPEN=false when the repository is private: hides repository links and explains how the record can be proven later.
 const OPEN=true;
-const T={},TV="f8a1a106";  // screen text lives in t.en.js and t.ko.js; TV is their mark, written by scripts/build_site.py
+const T={},TV="a8ae208b";  // screen text lives in t.en.js and t.ko.js; TV is their mark, written by scripts/build_site.py
 let lang="en";try{lang=localStorage.getItem("lang")||((navigator.language||"").startsWith("ko")?"ko":"en")}catch(e){if((navigator.language||"").startsWith("ko"))lang="ko"}{const q=new URLSearchParams(location.search).get("lang");if(q==="ko"||q==="en")lang=q}
 let D=null,tab="home";const open=new Set(),openC=new Set(),openG=new Set(),openK=new Set(),openS=new Set();
 // Fetched only when needed: the screen text of one language, a card's detail when it is opened, the Past and Method tabs' text when shown.
@@ -605,16 +606,22 @@ function render(){
         d.append(tb,$("div","ds",(t.kx[id]?t.kx[id]+" ":"")+t.knote(K.first.slice(0,4),Math.round(100*CS.all))))}
       cs.append(d)});
   }else st.textContent=t.none;
-  const lab=x=>{const i=["Low","Moderate","High","Extreme"].indexOf(x);return i>=0?t.stepn(i):stName(x)};
+  // history rows: a level reads against the cells of the rule the record was made under (D.rule.cells, from rules/v*.json), the
+  // score is named with its rule (the paragraph above says what a v4 score means), and a record whose state did not step down although that day's score pointed lower says why
+  const cur=a=>a.rule_version===D.rule.version,lab=(x,id,a)=>{const i=["Low","Moderate","High","Extreme"].indexOf(x);return i>=0?t.stepn(i,((D.rule.cells||{})[a.rule_version]||{})[id]||(cur(a)&&(D.rule.cuts||{})[id]?nSteps(id):3)):stName(x)};
+  const HSN=(D.rule.states||[]).map(s=>s.name),ind=a=>{let k=-1;(D.rule.states||[]).forEach((s,i)=>{if(a.score>=s.min_score)k=i});return k};
   const al=document.getElementById("alerts");al.replaceChildren();
-  const rl=$("details","fold"),ro=a=>a.type!=="baseline"&&a.changes.length&&a.changes.every(c=>c.what==="rule_version");
+  // the latest HSHOW changes stay open; older ones fold so the tab does not grow with every record (2026-12-16)
+  const HSHOW=1,rl=$("details","fold"),ol=$("details","fold"),ro=a=>a.type!=="baseline"&&a.changes.length&&a.changes.every(c=>c.what==="rule_version");let hn=0;
   D.alerts.slice().reverse().forEach(a=>{
     const r=$("div","row");r.append($("div","d",fmt(a.issued_at_utc.slice(0,10))));
     r.append($("span","tag "+a.type,a.type==="baseline"?t.start:t.change));
     const b=$("div","body");
-    b.append($("div","ti",(a.type==="baseline"?t.first:t.state+" ")+stName(a.state)+" ("+a.score+")"));
-    if(a.changes.length)b.append($("div","su",a.changes.map(c=>c.what==="rule_version"?t.rulev+": "+c.from+" → "+c.to:(c.what==="state"?t.state:cn(c.what))+": "+lab(c.from)+" → "+lab(c.to)).join("; ")));
-    r.append(b);(ro(a)?rl:al).append(r)});
+    b.append($("div","ti",(a.type==="baseline"?t.first:t.state+" ")+stName(a.state)+t.hsc(a.score,a.rule_version)));
+    if(a.changes.length)b.append($("div","su",a.changes.map(c=>c.what==="rule_version"?t.rulev+": "+c.from+" → "+c.to:(c.what==="state"?t.state:cn(c.what))+": "+lab(c.from,c.what,a)+" → "+lab(c.to,c.what,a)).join("; ")));
+    if(cur(a)){const k=ind(a);if(k>=0&&k<HSN.indexOf(a.state))b.append($("div","su hsc",t.hheld(stName(HSN[k]))))}
+    r.append(b);(ro(a)?rl:hn++<HSHOW?al:ol).append(r)});
+  if(ol.childNodes.length){ol.prepend($("summary","",t.oldlog(ol.childNodes.length)));al.append(ol)}
   if(rl.childNodes.length){rl.prepend($("summary","",t.rulelog(rl.childNodes.length)));al.append(rl)}
   const A=D.aids||{featured:[],dates:[],exposure:{}}, now=new Date(), day=864e5;
   const ago=d=>(now-new Date(d+"T00:00:00Z"))/day;

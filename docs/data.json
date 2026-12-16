@@ -15,6 +15,32 @@
 90
 ]
 },
+"cells": {
+"v1": {
+"equity_volatility": 3,
+"credit_stress": 3,
+"yield_curve": 3,
+"financial_conditions": 3,
+"equity_drawdown": 3
+},
+"v2": {
+"equity_volatility": 3,
+"credit_stress": 3,
+"yield_curve": 3,
+"financial_conditions": 3,
+"equity_drawdown": 3
+},
+"v3": {
+"equity_volatility": 3,
+"credit_stress": 3,
+"yield_curve": 3,
+"financial_conditions": 3,
+"equity_drawdown": 3
+},
+"v4": {
+"financial_stress": 2
+}
+},
 "states": [
 {
 "name": "Calm",

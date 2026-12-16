@@ -64,7 +64,7 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
 // screen
 (async()=>{
   const srv=spawn("python3",["-m","http.server","8791"],{cwd:path.join(ROOT,"docs"),stdio:"ignore"});await new Promise(r=>setTimeout(r,900));
-  const b=await chromium.launch();let errs=0,scroll=0,missing=[],broken=[],lowc=[],kbd=[],home=["home entrance not checked"],list=[],card=[],sign=[],tabs5=[];
+  const b=await chromium.launch();let errs=0,scroll=0,missing=[],broken=[],lowc=[],kbd=[],home=["home entrance not checked"],list=[],card=[],sign=[],tabs5=[],hist=[];
   try{
     for(const [w,loc] of [[390,"ko-KR"],[390,"en-US"],[1200,"en-US"]]){
       const c=await b.newContext({viewport:{width:w,height:900},locale:loc});const p=await c.newPage();p.on("pageerror",()=>errs++);
@@ -191,7 +191,19 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
         for(const h of ["risks","sectors","past","record","method"]){await s.goto("http://localhost:8791/#"+h);await s.reload();await s.waitForLoadState("networkidle").catch(()=>{});await s.waitForTimeout(500);
           tabs5.push(...(await s.evaluate(h=>{const bad=[],main=document.querySelector("main"),fg=getComputedStyle(document.body).color;let all=0,grey=0;const w=document.createTreeWalker(main,NodeFilter.SHOW_TEXT);let n;
             while(n=w.nextNode()){const x=n.textContent.trim(),el=n.parentElement;if(!x||!el.offsetParent||!el.getBoundingClientRect().height)continue;all+=x.length;if(getComputedStyle(el).color!==fg&&!el.closest("a"))grey+=x.length}
-            const g=Math.round(100*grey/Math.max(1,all)),sc=(main.getBoundingClientRect().bottom+scrollY)/812;if(g>40)bad.push(g+"% grey text");if(h!=="method"&&sc>2.5)bad.push(sc.toFixed(2)+" screens");return bad},h)).map(x=>loc+" #"+h+": "+x))}
+            const g=Math.round(100*grey/Math.max(1,all)),sc=(main.getBoundingClientRect().bottom+scrollY)/812;if(g>40)bad.push(g+"% grey text");if(h!=="method"&&sc>2.5)bad.push(sc.toFixed(2)+" screens");return bad},h)).map(x=>loc+" #"+h+": "+x))
+          // the Market tab's history (2026-12-16): a level reads against the cells of the rule the record was made under, as the live
+          // card does (v4: 2, not 3); every record names its score with its rule; a record whose state stayed up although that day's
+          // score pointed lower says why
+          if(h==="record")hist.push(...(await s.evaluate(([A,R,lg])=>{const bad=[],t=T[lg],L=["Low","Moderate","High","Extreme"],rows=[...document.querySelectorAll("#alerts .row")];
+            if(rows.length!==A.length)bad.push(rows.length+" rows for "+A.length+" records");
+            if(!R.cells||A.some(a=>!R.cells[a.rule_version]))bad.push("a record's rule has no cell counts");if(R.cells&&R.cells[R.version]&&Object.keys(R.cuts).some(k=>R.cells[R.version][k]!==R.cuts[k].length))bad.push("cell counts of rule "+R.version+" differ from its cuts");
+            const su=rows.map(r=>[...r.querySelectorAll(".su")].map(e=>e.textContent));const ti=rows.map(r=>(r.querySelector(".ti")||{}).textContent||"");let held=0;
+            A.forEach(a=>{const cur=a.rule_version===R.version,line=t.hsc(a.score,a.rule_version);
+              if(!ti.some(x=>x.endsWith(line)))bad.push("no score with its rule for the record of "+a.issued_at_utc.slice(0,10));
+              if(cur){let k=-1;R.states.forEach((x,i)=>{if(a.score>=x.min_score)k=i});if(k>=0&&k<R.states.findIndex(x=>x.name===a.state))held++;
+                a.changes.filter(c=>R.cuts[c.what]).forEach(c=>{const n=R.cells[a.rule_version][c.what],w=t.stepn(L.indexOf(c.from),n)+" → "+t.stepn(L.indexOf(c.to),n);if(!su.some(x=>x.some(y=>y.includes(w))))bad.push("level change of "+a.issued_at_utc.slice(0,10)+" not read as "+w)})}});
+            const hl=document.querySelectorAll("#alerts .hsc").length;if(hl!==held)bad.push(hl+" step-down lines, expected "+held);return bad},[D.alerts,D.rule,loc.slice(0,2)])).map(x=>loc+" #record history: "+x))}
         await sc.close()}
       await c.close()}
   }finally{await b.close();srv.kill()}
@@ -199,6 +211,7 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
   add("screen","risk_list",list.length===0,`${list.length} problems${list.length?": "+list.slice(0,3).join("; "):""}`,"0 (Risks list within 4 phone screens, 8 rows first, worsened cards then deadline order, both odds named on every row; home within 2 screens on a notice day)");
   add("screen","open_card",card.length===0,`${card.length} problems${card.length?": "+card.slice(0,3).join("; "):""}`,"0 (every opened card within 2.5 phone screens with folds closed; numbers and alert link on its first screen; six folds at most)");
   add("screen","other_tabs",tabs5.length===0,`${tabs5.length} problems${tabs5.length?": "+tabs5.slice(0,3).join("; "):""}`,"0 (Risks, Sectors, Cases, Market and Method: grey text 40% or less of what shows; each tab but Method within 2.5 phone screens above the footer, 375 x 812)");
+  add("screen","market_history",hist.length===0,`${hist.length} problems${hist.length?": "+hist.slice(0,3).join("; "):""}`,"0 (each Market history record: levels read against the cells of the rule it was made under, its score named with its rule, and why the state stayed up when that day's score pointed lower)");
   add("screen","signup_and_frame",sign.length===0,`${sign.length} problems${sign.length?": "+sign.slice(0,3).join("; "):""}`,"0 (signup: email field, button and no-payment line on the first 375 x 812 screen, 2 required fields, within 2 screens with folds closed, no tap target under 44px; menu fits; footer within 160px with the FRED notice unfolded, data sources open only on Market)");
   add("screen","home_entrance",home.length===0,`${home.length} problems${home.length?": "+home.slice(0,3).join("; "):""}`,"0 (ticker box on the first phone screen, home within 2 screens, one email field, every named ticker gives its cards, the opened filings fold has 44px tap targets)");
   add("screen","no_sideways_scroll",scroll===0,`${scroll} pages scroll sideways`,"0");

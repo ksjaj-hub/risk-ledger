@@ -34,6 +34,9 @@ data = {
     "rule": {"version": rule["version"], "components": {c["id"]: c["name"] for c in rule["components"]},
              "labels": rule["level_labels"],
              "cuts": {c["id"]: c["thresholds"] for c in rule["components"]},
+             # cells per component under every published rule version, so a history record reads against its own rule
+             "cells": {r["version"]: {c["id"]: len(c["thresholds"]) for c in r["components"]}
+                       for r in (json.loads(f.read_text()) for f in sorted((ROOT / "rules").glob("v*.json"), key=lambda p: int(p.stem[1:])))},
              "states": [{"name": x["name"], "min_score": x["min_score"]} for x in rule.get("states", [])],
              **({"score_from": rule["score_from"], "first_record": next(r["recorded_at_utc"][:10] for r in records if r["rule_version"] == rule["version"])}
                 if V4 else {})},
