@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "market": "US",
+  "recorded_at_utc": "2026-12-16T21:50:33Z",
+  "rule_version": "v4",
+  "rule_sha256": "02cd8acb9402434157b0307f477b6da9b15f50fdf094f9ed200cb2233f0e4581",
+  "state": "Watch",
+  "score": 48,
+  "indicated_state": "Calm",
+  "recent_indicated_states": [
+    {
+      "date": "2026-12-08",
+      "indicated": "Calm"
+    },
+    {
+      "date": "2026-12-09",
+      "indicated": "Calm"
+    },
+    {
+      "date": "2026-12-10",
+      "indicated": "Calm"
+    },
+    {
+      "date": "2026-12-11",
+      "indicated": "Watch"
+    },
+    {
+      "date": "2026-12-14",
+      "indicated": "Calm"
+    }
+  ],
+  "components": {
+    "financial_stress": {
+      "observation_date": "2026-12-14",
+      "level": 0,
+      "label": "Low",
+      "value": 48,
+      "index_value": -1.411,
+      "ranked_against": {
+        "from": "2000-01-03",
+        "observations": 6823
+      }
+    }
+  },
+  "previous_record": {
+    "path": "records/us/2026/2026-12-15T1615Z.json",
+    "sha256": "5bfcf5c257dd2a506fbb4f602b10e0b84c57246f05ddffb3f06bbde5f9a7cc11"
+  },
+  "note": "Risk state only. Not a forecast and not investment advice."
+}
