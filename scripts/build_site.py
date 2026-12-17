@@ -369,6 +369,42 @@ SUMMARY = ("id", "title", "category", "markets", "event_started", "status", "for
 KO_SUMMARY = ("title", "relief", "resolved")
 
 
+def first_sentence(text, cap=240):
+    """The opening sentence of a history note, cut at a word near cap characters (the full note is on the card)."""
+    m = re.search(r"\.\s+(?=[A-Z])", text[40:])
+    t = text[:40 + m.start() + 1] if m else text
+    return t if len(t) <= cap else t[:cap].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
+def mail_changes(history):
+    """What a member following a card would have been emailed about (scripts/build_site.py chg, home ticker box)."""
+    # what a member following this card would have been emailed about (home ticker box, "emails you would have had"):
+    # a change of status, or a measure whose state changed. The first line is the starting point; notes that change
+    # neither stay quiet. [date, status before, status after, measure index or -1, state before, state after, source]
+    chg = []
+    for b, h in zip(history, history[1:]):
+        c = h.get("criteria_change") or {}
+        # a first reading that only confirms nothing happened yet (no figure -> not met) is not news
+        moved = (isinstance(c.get("item"), int) and c.get("from") != c.get("to")
+                 and not (c.get("from") == "not_measurable_yet" and c.get("to") in ("not_met", "not_reached")))
+        if b.get("status") != h.get("status") or moved:
+            chg.append([h["date"], b.get("status", ""), h.get("status", ""), c["item"] if moved else -1,
+                        c.get("from", "") if moved else "", c.get("to", "") if moved else "",
+                        c.get("doc") or (h.get("sources") or [""])[0]])
+    # a new fact with its own source (a central bank decision, a filing, a statistics release) is news even when no
+    # condition moves: one email per card and day, [date, status, status, -2, "", "", source, the note's first sentence].
+    # A day that already has a change above keeps that one; a line that only renames the card is housekeeping.
+    done = {c[0] for c in chg}
+    for h in history[1:]:
+        src = [u for u in (h.get("sources") or []) if isinstance(u, str) and u.startswith("https://")]
+        if not src or h["date"] in done or (h.get("note") or "").startswith("Title was"):
+            continue
+        done.add(h["date"])
+        chg.append([h["date"], h.get("status", ""), h.get("status", ""), -2, "", "", src[0], first_sentence(h.get("note") or "")])
+    chg.sort(key=lambda c: c[0])
+    return chg
+
+
 def split(data):
     """Returns {relative path: object} for every file the page reads."""
     files, aids, ko = {}, dict(data["aids"]), data["ko"]
@@ -392,19 +428,7 @@ def split(data):
         s["checked"] = max(s["last_date"], (CHECKS.get("cards") or {}).get(cid, "")[:10])
         s["resolution_conditions"] = {k: v for k, v in rc.items() if k != "worsened_when_any"}
         s["nres"] = [sum(x["state"] == "met" for x in its), len(its)]
-        # what a member following this card would have been emailed about (home ticker box, "emails you would have had"):
-        # a change of status, or a measure whose state changed. The first line is the starting point; notes that change
-        # neither stay quiet. [date, status before, status after, measure index or -1, state before, state after, source]
-        chg = []
-        for b, h in zip(e["history"], e["history"][1:]):
-            c = h.get("criteria_change") or {}
-            # a first reading that only confirms nothing happened yet (no figure -> not met) is not news
-            moved = (isinstance(c.get("item"), int) and c.get("from") != c.get("to")
-                     and not (c.get("from") == "not_measurable_yet" and c.get("to") in ("not_met", "not_reached")))
-            if b.get("status") != h.get("status") or moved:
-                chg.append([h["date"], b.get("status", ""), h.get("status", ""), c["item"] if moved else -1,
-                            c.get("from", "") if moved else "", c.get("to", "") if moved else "",
-                            c.get("doc") or (h.get("sources") or [""])[0]])
+        chg = mail_changes(e["history"])
         if chg:
             s["chg"] = chg
         events.append(s)
@@ -466,7 +490,11 @@ def split(data):
             _x.setdefault(tk, []).append(c)
     # ordinary shares only: a ticker with a longer suffix (JPM-PC, a preferred; -WT, a warrant) stays out unless a card names it
     _plain = lambda k: bool(re.fullmatch(r"[A-Z]+(-[A-Z])?", k)) or k in _x
-    files["tabs/tickers.json"] = {"asof": _tk.get("read_on"), "x": _x, "c": {k: [v["name"], v["sector"] or (v.get("afmx") or {}).get("sector") or "", v["sic_name"], (_tk.get("french_names") or {}).get(v["ind"], v["ind"] or "")]
+    # "y": foreign companies tied to their head-office country's cards (aids/ticker_countries.json, scripts/ticker_countries.py):
+    # [country as the SEC writes it, [card ids]]. Kept apart from "x" so the page can say why the card is there.
+    _cp = ROOT / "aids" / "ticker_countries.json"
+    _y = {k: [v["country"], v["cards"]] for k, v in (json.loads(_cp.read_text(encoding="utf-8"))["links"] if _cp.exists() else {}).items()}
+    files["tabs/tickers.json"] = {"asof": _tk.get("read_on"), "x": _x, "y": _y, "c": {k: [v["name"], v["sector"] or (v.get("afmx") or {}).get("sector") or "", v["sic_name"], (_tk.get("french_names") or {}).get(v["ind"], v["ind"] or "")]
                                          + ([v["afmx"]["by"][0]] if v.get("afmx") else []) for k, v in _tk["companies"].items() if _plain(k)},
                                    "top": 500}
     aids.pop("glossary", None); aids.pop("history", None)
@@ -523,8 +551,26 @@ def stamp_strings(check=False):
         page.write_text(new, encoding="utf-8")
 
 
+def selftest():
+    h = [{"date": "2026-12-01", "status": "open", "note": "Card opened."},
+         {"date": "2026-12-02", "status": "open", "note": "Title was 'X'. Changed.", "sources": ["https://a.gov/1"]},
+         {"date": "2026-12-03", "status": "open", "note": "Press release of 2026-12-03: the bank raised its rate by 0.25. More text here.", "sources": ["https://a.gov/2"]},
+         {"date": "2026-12-03", "status": "open", "note": "Second fact the same day.", "sources": ["https://a.gov/3"]},
+         {"date": "2026-12-04", "status": "open", "note": "First reading.", "criteria_change": {"item": 0, "from": "not_measurable_yet", "to": "not_met"}},
+         {"date": "2026-12-05", "status": "worsened", "note": "Worsened.", "sources": ["https://a.gov/4"]},
+         {"date": "2026-12-06", "status": "worsened", "note": "No source, a plain note."}]
+    c = mail_changes(h)
+    assert [x[0] for x in c] == ["2026-12-03", "2026-12-05"], c                     # renames, first readings and plain notes stay quiet
+    assert c[0][3] == -2 and c[0][6] == "https://a.gov/2" and c[0][7].endswith("by 0.25."), c[0]   # one email for the day, first sentence
+    assert c[1][1:3] == ["open", "worsened"] and c[1][3] == -1, c[1]                # a status change is not counted twice as a fact
+    assert len(first_sentence("word " * 100)) <= 241
+    print("selftest passed")
+
+
 if __name__ == "__main__":
     import sys
+    if "--selftest" in sys.argv:
+        selftest(); raise SystemExit
     if "--check-strings" in sys.argv:
         stamp_strings(check=True); print("screen text mark matches"); raise SystemExit
     if "--full" in sys.argv:  # the files already in docs/, put back together, for scripts that check whole cards
