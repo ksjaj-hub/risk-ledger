@@ -4,7 +4,7 @@ The home ticker box shows, for a ticker, the open cards that name it (aids/readi
 country's central bank or economy name that country's ETF but no company, so a Canadian bank or a Japanese carmaker
 listed in New York got no card at all. This file adds one plain rule:
 
-  a company that files with the SEC as a foreign issuer (a 20-F, 40-F or 6-K among its filings) is tied to the cards
+  a company that files with the SEC as a foreign issuer (its latest periodic report is a 20-F or 40-F) is tied to the cards
   that aids/country_cards.json lists for the country of its business address at the SEC.
 
 What it reads: data.sec.gov/submissions for every company in aids/tickers.json (the business address and the forms
@@ -50,8 +50,16 @@ def country_of(sub):
 
 
 def is_foreign_issuer(sub):
-    forms = (sub.get("filings") or {}).get("recent", {}).get("form") or []
-    return any(f.split("/")[0] in FOREIGN_FORMS for f in forms)
+    """True where the company's latest periodic report is a 20-F or 40-F (a foreign private issuer today).
+    A company that once filed 6-Ks but now files 10-K and 10-Q (CRH, Shopify, Enbridge) is not. Where the recent list
+    holds no periodic report at all (Royal Bank of Canada's is crowded out by note prospectuses), 6-Ks decide."""
+    forms = [f.split("/")[0] for f in ((sub.get("filings") or {}).get("recent", {}).get("form") or [])]
+    for f in forms:  # newest first, as the SEC lists them
+        if f in ("10-K", "10-Q"):
+            return False
+        if f in ("20-F", "40-F"):
+            return True
+    return "6-K" in forms
 
 
 def link(companies, table):
@@ -84,6 +92,8 @@ def selftest():
     assert country_of({"addresses": {"business": {"stateOrCountry": "MA", "stateOrCountryDescription": "MA"}}}) == ""
     assert is_foreign_issuer(sub("Japan", ["6-K", "424B2"])) and is_foreign_issuer(sub("Japan", ["40-F/A"]))
     assert not is_foreign_issuer(sub("Ireland", ["10-K", "10-Q", "8-K"]))
+    assert not is_foreign_issuer(sub("Ireland", ["8-K", "10-Q", "6-K", "20-F"]))      # moved to US forms: the newest report wins
+    assert is_foreign_issuer(sub("Canada", ["6-K", "40-F", "10-K"]))
     cos = {"RY": {"cik": 1, "country": "Canada", "foreign": True}, "ACN": {"cik": 2, "country": "Ireland", "foreign": False},
            "TM": {"cik": 3, "country": "japan", "foreign": True}, "SAP": {"cik": 4, "country": "Germany", "foreign": True},
            "X": {"cik": 5, "country": "Canada", "foreign": False}, "RYETN": {"cik": 1, "country": "Canada", "foreign": True},
@@ -120,7 +130,7 @@ def main():
         if seen[cik]["country"]:
             cos[t] = dict(seen[cik])
     out = {"note": "Written by scripts/ticker_countries.py; do not edit by hand. country is the business address the SEC lists; "
-                   "foreign is true where the company files 20-F, 40-F or 6-K. links follows aids/country_cards.json.",
+                   "foreign is true where its latest periodic report is a 20-F or 40-F (6-Ks where the recent list has none). links follows aids/country_cards.json.",
            "read_on": time.strftime("%Y-%m-%d", time.gmtime()),
            "sources": ["https://data.sec.gov/submissions/"],
            "companies": cos, "links": link(cos, table)}

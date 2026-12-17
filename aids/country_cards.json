@@ -1,5 +1,5 @@
 {
- "note": "AFMX's own table for scripts/ticker_countries.py: for each country (as the SEC writes the country of a business address), the open cards about that country's own central bank or economy. Cards spread over many markets (oil, tariffs, chips, war) are not listed: a head office there says little about them. Euro-area members get the euro-area card; France also gets the French budget card. Hong Kong is listed with China because the China card is about mainland demand, which Hong Kong-based companies (Alibaba's SEC address is Hong Kong) mostly sell to. Adding a country here says nothing about any company's risk.",
+ "note": "AFMX's own table for scripts/ticker_countries.py: for each country (as the SEC writes the country of a business address), the open cards about that country's own central bank or economy. Cards spread over many markets (oil, tariffs, chips, war) are not listed: a head office there says little about them. Euro-area members get the euro-area card; France also gets the French budget card. Hong Kong is listed with China because the China card is about mainland demand, which Hong Kong-based companies (Alibaba's SEC address is Hong Kong) mostly sell to. Adding a country here says nothing about any company's risk. A company goes under except when its SEC business address is a legal home only and its head office in practice or most of its business is in another country.",
  "countries": {
   "Canada": [
    "2026-canada-boc-rate-rise"
@@ -105,6 +105,7 @@
  "except": {
   "PDD": "SEC address is Dublin, but its shops are in China (Pinduoduo) and abroad (Temu); not a euro-area business.",
   "TS": "SEC address is Luxembourg, but its pipe plants and customers are mainly in the Americas.",
-  "AU": "SEC address is the UK since 2023, but its mines are in Africa, Australia and the Americas."
+  "AU": "SEC address is the UK since 2023, but its mines are in Africa, Australia and the Americas.",
+  "SPOT": "SEC address is Luxembourg (legal home), but its head office in practice is Stockholm, outside the euro area."
  }
 }

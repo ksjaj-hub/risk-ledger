@@ -1,5 +1,5 @@
 {
-"note": "Written by scripts/ticker_countries.py; do not edit by hand. country is the business address the SEC lists; foreign is true where the company files 20-F, 40-F or 6-K. links follows aids/country_cards.json.",
+"note": "Written by scripts/ticker_countries.py; do not edit by hand. country is the business address the SEC lists; foreign is true where its latest periodic report is a 20-F or 40-F (6-Ks where the recent list has none). links follows aids/country_cards.json.",
 "read_on": "2026-12-17",
 "sources": [
 "https://data.sec.gov/submissions/"
@@ -98,7 +98,7 @@
 "SHOP": {
 "cik": 1594805,
 "country": "Canada",
-"foreign": true
+"foreign": false
 },
 "SAN": {
 "cik": 891478,
@@ -238,7 +238,7 @@
 "ENB": {
 "cik": 895728,
 "country": "Canada",
-"foreign": true
+"foreign": false
 },
 "PBR": {
 "cik": 1119639,
@@ -303,7 +303,7 @@
 "CP": {
 "cik": 16875,
 "country": "Canada",
-"foreign": true
+"foreign": false
 },
 "NGG": {
 "cik": 1004315,
@@ -408,7 +408,7 @@
 "CRH": {
 "cik": 849395,
 "country": "Ireland",
-"foreign": true
+"foreign": false
 },
 "TEL": {
 "cik": 1385157,
@@ -703,7 +703,7 @@
 "CLS": {
 "cik": 1030894,
 "country": "Canada",
-"foreign": true
+"foreign": false
 },
 "TS": {
 "cik": 1190723,
@@ -903,7 +903,7 @@
 "EBBNF": {
 "cik": 895728,
 "country": "Canada",
-"foreign": true
+"foreign": false
 },
 "BAESF": {
 "cik": 895564,
@@ -1488,72 +1488,72 @@
 "EBGEF": {
 "cik": 895728,
 "country": "Canada",
-"foreign": true
+"foreign": false
 },
 "EBRGF": {
 "cik": 895728,
 "country": "Canada",
-"foreign": true
+"foreign": false
 },
 "EBRZF": {
 "cik": 895728,
 "country": "Canada",
-"foreign": true
+"foreign": false
 },
 "ENFFF": {
 "cik": 895728,
 "country": "Canada",
-"foreign": true
+"foreign": false
 },
 "ENBHF": {
 "cik": 895728,
 "country": "Canada",
-"foreign": true
+"foreign": false
 },
 "ENBMF": {
 "cik": 895728,
 "country": "Canada",
-"foreign": true
+"foreign": false
 },
 "ENBOF": {
 "cik": 895728,
 "country": "Canada",
-"foreign": true
+"foreign": false
 },
 "ENBSF": {
 "cik": 895728,
 "country": "Canada",
-"foreign": true
+"foreign": false
 },
 "ENBNF": {
 "cik": 895728,
 "country": "Canada",
-"foreign": true
+"foreign": false
 },
 "ENBFF": {
 "cik": 895728,
 "country": "Canada",
-"foreign": true
+"foreign": false
 },
 "ENBGF": {
 "cik": 895728,
 "country": "Canada",
-"foreign": true
+"foreign": false
 },
 "ENBRF": {
 "cik": 895728,
 "country": "Canada",
-"foreign": true
+"foreign": false
 },
 "ENNPF": {
 "cik": 895728,
 "country": "Canada",
-"foreign": true
+"foreign": false
 },
 "EBBGF": {
 "cik": 895728,
 "country": "Canada",
-"foreign": true
+"foreign": false
 },
 "HXSCL": {
 "cik": 2120882,
@@ -1733,12 +1733,6 @@
 "2026-canada-boc-rate-rise"
 ]
 },
-"CLS": {
-"country": "Canada",
-"cards": [
-"2026-canada-boc-rate-rise"
-]
-},
 "CM": {
 "country": "Canada",
 "cards": [
@@ -1755,18 +1749,6 @@
 "country": "Canada",
 "cards": [
 "2026-canada-boc-rate-rise"
-]
-},
-"CP": {
-"country": "Canada",
-"cards": [
-"2026-canada-boc-rate-rise"
-]
-},
-"CRH": {
-"country": "Ireland",
-"cards": [
-"2026-eurozone-inflation-ecb"
 ]
 },
 "CVE": {
@@ -1791,12 +1773,6 @@
 "country": "Italy",
 "cards": [
 "2026-eurozone-inflation-ecb"
-]
-},
-"ENB": {
-"country": "Canada",
-"cards": [
-"2026-canada-boc-rate-rise"
 ]
 },
 "EONGY": {
@@ -2081,12 +2057,6 @@
 "2026-korea-bok-rate-rise"
 ]
 },
-"SHOP": {
-"country": "Canada",
-"cards": [
-"2026-canada-boc-rate-rise"
-]
-},
 "SKHY": {
 "country": "Korea",
 "cards": [
@@ -2116,12 +2086,6 @@
 "country": "Japan",
 "cards": [
 "2026-japan-boj-tightening-yen"
-]
-},
-"SPOT": {
-"country": "Luxembourg",
-"cards": [
-"2026-eurozone-inflation-ecb"
 ]
 },
 "STM": {

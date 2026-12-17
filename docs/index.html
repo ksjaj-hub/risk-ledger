@@ -333,7 +333,7 @@ const COLORS=["#79a596","#b9c06a","#e2a43a","#f0594b"], SCOL=["#79a596","#a3bd7c
 const REPO="https://github.com/ksjaj-hub/risk-ledger";
 // OPEN=false when the repository is private: hides repository links and explains how the record can be proven later.
 const OPEN=true;
-const T={},TV="5727ec77";  // screen text lives in t.en.js and t.ko.js; TV is their mark, written by scripts/build_site.py
+const T={},TV="bd1242a9";  // screen text lives in t.en.js and t.ko.js; TV is their mark, written by scripts/build_site.py
 let lang="en";try{lang=localStorage.getItem("lang")||((navigator.language||"").startsWith("ko")?"ko":"en")}catch(e){if((navigator.language||"").startsWith("ko"))lang="ko"}{const q=new URLSearchParams(location.search).get("lang");if(q==="ko"||q==="en")lang=q}
 let D=null,tab="home";const open=new Set(),openC=new Set(),openG=new Set(),openK=new Set(),openS=new Set();
 // Fetched only when needed: the screen text of one language, a card's detail when it is opened, the Past and Method tabs' text when shown.
@@ -482,7 +482,8 @@ function rTk(){const t=T[lang],box=document.getElementById("tkr"),inp=document.g
 // card, a resolved card included (its last email is the good news). Cards that reach only the sector are left out, so a broad card does not mail every holder. The measure's wording comes from
 // the card file, read only when the fold is opened. No score and no new judgment: the record as written, with its source link.
 function rMl(box,key,dir,wide){const t=T[lang],from=new Date(Date.parse(LD()+"T00:00:00Z")-30*864e5).toISOString().slice(0,10),fk=(wide?"mw:":"ml:")+key;
-  const ms=dir.map(e=>({e,c:(e.chg||[]).filter(c=>c[0]>from)})).filter(m=>m.c.length).sort((a,b)=>b.c.at(-1)[0].localeCompare(a.c.at(-1)[0]));
+  // the whole-market fold carries only status and measure changes: a new fact there (a yield file reading) would reach every holder with no change behind it
+  const ms=dir.map(e=>({e,c:(e.chg||[]).filter(c=>c[0]>from&&!(wide&&c[3]===-2))})).filter(m=>m.c.length).sort((a,b)=>b.c.at(-1)[0].localeCompare(a.c.at(-1)[0]));
   // one email per card and day: two status changes recorded the same day (worsened, then resolved) go out together
   const nm0=ms.reduce((s,m)=>s+new Set(m.c.map(c=>c[0])).size,0);
   if(!ms.length){if(wide)return;const last=dir.flatMap(e=>(e.chg||[]).map(c=>c[0])).sort().pop();box.append($("p","say",t.ml0(last?fmt(last):"")));return}
