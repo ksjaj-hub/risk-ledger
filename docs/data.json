@@ -593,7 +593,7 @@
 },
 {
 "id": "2026-eurozone-inflation-ecb",
-"title": "Eurozone inflation up to 3.8% with the ECB on hold",
+"title": "Eurozone inflation at 3.7% after the ECB raises rates to 2.75%",
 "category": "monetary policy",
 "markets": [
 "EU"
@@ -613,7 +613,7 @@
 "A hike that was fully expected being delivered",
 "A single lower inflation reading"
 ],
-"last_date": "2026-11-27",
+"last_date": "2026-12-17",
 "checked": "2026-12-17",
 "resolution_conditions": {
 "written_on": "2026-11-26",
@@ -1008,7 +1008,7 @@
 },
 {
 "id": "2026-uk-inflation-bank-rate",
-"title": "UK: Bank Rate raised to 4% with inflation expected near 5% by mid-2027",
+"title": "UK: Bank Rate held at 4% by a 5-4 vote, inflation peak now expected near 4%",
 "category": "monetary policy",
 "markets": [
 "GB"
@@ -1029,8 +1029,8 @@
 "A single monthly inflation reading below forecasts",
 "A fall in oil prices that has not yet shown in the CPI"
 ],
-"last_date": "2026-12-16",
-"checked": "2026-12-16",
+"last_date": "2026-12-17",
+"checked": "2026-12-17",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -2972,8 +2972,8 @@
 "cards/2026-canada-boc-rate-rise.ko.json": "5fd09f",
 "cards/2026-china-domestic-demand-property.json": "2e2280",
 "cards/2026-china-domestic-demand-property.ko.json": "c2a2d1",
-"cards/2026-eurozone-inflation-ecb.json": "07a5cc",
-"cards/2026-eurozone-inflation-ecb.ko.json": "4b06c9",
+"cards/2026-eurozone-inflation-ecb.json": "d282a4",
+"cards/2026-eurozone-inflation-ecb.ko.json": "2a764e",
 "cards/2026-fed-rate-hikes.json": "90718e",
 "cards/2026-fed-rate-hikes.ko.json": "1951d9",
 "cards/2026-france-budget-deficit.json": "feba53",
@@ -2992,8 +2992,8 @@
 "cards/2026-south-africa-inflation-sarb.ko.json": "3fab6a",
 "cards/2026-turkiye-reserves-fund-stress.json": "0aa4cb",
 "cards/2026-turkiye-reserves-fund-stress.ko.json": "fdce24",
-"cards/2026-uk-inflation-bank-rate.json": "6be79e",
-"cards/2026-uk-inflation-bank-rate.ko.json": "a400a3",
+"cards/2026-uk-inflation-bank-rate.json": "9d4000",
+"cards/2026-uk-inflation-bank-rate.ko.json": "6d3d7a",
 "cards/2026-us-ai-chip-export-rules.json": "41601c",
 "cards/2026-us-ai-chip-export-rules.ko.json": "9a56d3",
 "cards/2026-us-appropriations-lapse.json": "dba2dd",
@@ -3006,7 +3006,7 @@
 "cards/2026-us-private-credit-defaults.ko.json": "676711",
 "cards/2027-us-debt-limit.json": "c7f023",
 "cards/2027-us-debt-limit.ko.json": "39505e",
-"ko.json": "8ce445",
+"ko.json": "dcd5a7",
 "tabs/map.en.json": "0cd56b",
 "tabs/map.ko.json": "d8a1c9",
 "tabs/method.en.json": "15b21d",

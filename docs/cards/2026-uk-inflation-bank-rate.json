@@ -1,6 +1,6 @@
 {
 "event": {
-"what_happened": "The Bank of England raised Bank Rate by 0.25 points to 4% on 2026-11-04 by 8 votes to 1 and said inflation is expected to rise to around 5% by the middle of 2027 as energy prices rise. Consumer prices rose 3.6% in the year to October. The Bank's stability report of 2026-11-26 says a typical borrower who refinances will pay around 100 pounds more a month, twice what it projected in July.",
+"what_happened": "The Bank of England raised Bank Rate by 0.25 points to 4% on 2026-11-04 by 8 votes to 1 and said inflation is expected to rise to around 5% by the middle of 2027 as energy prices rise. Consumer prices rose 3.6% in the year to October. The Bank's stability report of 2026-11-26 says a typical borrower who refinances will pay around 100 pounds more a month, twice what it projected in July. On 2026-12-17 the Bank held Bank Rate at 4% by 5 votes to 4, with four members voting for 4.25%, and said CPI inflation is expected to rise to around 4% by the middle of 2027, a lower peak than it expected in November.",
 "how_it_reaches_markets": "Higher UK rates and gilt yields raise mortgage and company borrowing costs; pressure on UK banks, housebuilders and consumer shares; sharp moves in sterling and gilts can spill into other government bond markets.",
 "sourced_facts": [
 {
@@ -32,13 +32,20 @@
 "url": "https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026",
 "tier": "primary",
 "checked": "2026-11-29"
+},
+{
+"text": "Bank of England, meeting ending 2026-12-16: the committee 'voted by a majority of 5-4 to maintain Bank Rate at 4%. Four members voted to increase Bank Rate by 0.25 percentage points, to 4.25%.' 'CPI inflation is expected to rise to around 4% by the middle of next year ... This is a lower peak than expected in November.' 'A further increase as soon as February is possible'",
+"url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
+"tier": "primary",
+"checked": "2026-12-17"
 }
 ],
 "sources": [
 "https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy-summary-and-minutes/2026/monetary-policy-summary-and-minutes-november-2026.pdf",
 "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/october2026",
 "https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026",
-"https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/november2026"
+"https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/november2026",
+"https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026"
 ],
 "history": [
 {
@@ -52,6 +59,14 @@
 "note": "ONS bulletin for November 2026 (page dated 16 December 2026): 'The Consumer Prices Index (CPI) rose by 3.6% in the 12 months to November 2026, unchanged from the previous month.' Core CPI 2.8%, unchanged. An unchanged rate does not count as lower, so the count of lower months stays at 0. Read in GitHub Actions read_official.yml, run 49828551545. Conditions and forecast unchanged.",
 "sources": [
 "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/november2026"
+]
+},
+{
+"date": "2026-12-17",
+"status": "open",
+"note": "Bank of England December 2026 summary and minutes (published 2026-12-17): at the meeting ending 16 December 2026 the committee 'voted by a majority of 5-4 to maintain Bank Rate at 4%', four members voting for 4.25%. This is the first of the two meetings in a row without a rise that the resolution condition needs; the Bank says 'a further increase as soon as February is possible'. Expected inflation peak lowered from around 5% to around 4% in mid-2027. Title and summary updated. Read in GitHub Actions read_official.yml, run 50084447941. Status and forecast unchanged.",
+"sources": [
+"https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026"
 ]
 }
 ],
@@ -80,19 +95,19 @@
 {
 "side": "resolved",
 "measure": "2 scheduled Monetary Policy Committee meetings in a row with no increase in Bank Rate",
-"latest": "0 of 2. Raised to 4% on 2026-11-04",
+"latest": "1 of 2. Raised to 4% on 2026-11-04; held at 4% at the meeting ending 2026-12-16 (5-4 vote)",
 "state": "not_met"
 },
 {
 "side": "worsened",
 "measure": "UK CPI 12-month rate at 5.0% or higher in any monthly bulletin",
-"latest": "3.6% in November. The Bank expects around 5% by mid-2027",
+"latest": "3.6% in November. The Bank now expects a peak around 4% in mid-2027 (around 5% in November)",
 "state": "not_reached"
 },
 {
 "side": "worsened",
 "measure": "Bank Rate raised by 0.50 points or more at 1 meeting",
-"latest": "0. The last rise was 0.25; 1 of 9 members voted for 0.50",
+"latest": "0. Held at 4% in December; the four members in the minority voted for 0.25",
 "state": "not_reached"
 },
 {
