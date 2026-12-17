@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "as_of": "2026-12-15",
+  "ledger_commit": "8efc4fcdc9b98603218e4ad9b0f4ac4be2c3ed0e",
+  "companies": [
+    {
+      "symbol": "NVDA",
+      "cik": "0001045810",
+      "issuer": "NVIDIA CORP"
+    },
+    {
+      "symbol": "AMD",
+      "cik": "0000002488",
+      "issuer": "ADVANCED MICRO DEVICES INC"
+    },
+    {
+      "symbol": "DELL",
+      "cik": "0001571996",
+      "issuer": "Dell Technologies Inc."
+    },
+    {
+      "symbol": "AAPL",
+      "cik": "0000320193",
+      "issuer": "Apple Inc."
+    },
+    {
+      "symbol": "MSFT",
+      "cik": "0000789019",
+      "issuer": "MICROSOFT CORP"
+    },
+    {
+      "symbol": "GOOGL",
+      "cik": "0001652044",
+      "issuer": "Alphabet Inc."
+    },
+    {
+      "symbol": "AMZN",
+      "cik": "0001018724",
+      "issuer": "AMAZON COM INC"
+    },
+    {
+      "symbol": "META",
+      "cik": "0001326801",
+      "issuer": "Meta Platforms, Inc."
+    },
+    {
+      "symbol": "TSLA",
+      "cik": "0001318605",
+      "issuer": "Tesla, Inc."
+    },
+    {
+      "symbol": "JPM",
+      "cik": "0000019617",
+      "issuer": "JPMORGAN CHASE & CO"
+    }
+  ],
+  "events": [
+    "2026-us-ai-chip-export-rules",
+    "2026-ai-buildout-financing",
+    "2026-us-excess-capacity-tariffs",
+    "2026-nvidia-sec-and-leadership"
+  ],
+  "reserved": [
+    "AVGO",
+    "MU",
+    "INTC",
+    "QCOM",
+    "ORCL",
+    "AMAT",
+    "LRCX",
+    "WMT",
+    "COST",
+    "BAC"
+  ]
+}

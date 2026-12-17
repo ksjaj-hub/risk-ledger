@@ -1,0 +1,604 @@
+[
+  {
+    "symbol": "NVDA",
+    "event": "2026-us-ai-chip-export-rules",
+    "grade": "A",
+    "previously_named": true,
+    "sources": [
+      "bis",
+      "NVDA"
+    ],
+    "reason": "NVIDIA identifies the November 19 controls as restricting covered sales and deployments.",
+    "limitation": "The separate H200 tariff and earlier licensing program do not identify a loss under this rule.",
+    "recheck": "New BIS scope, license decision or issuer disclosure of a covered transaction",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "NVDA",
+    "event": "2026-ai-buildout-financing",
+    "grade": "B",
+    "previously_named": true,
+    "sources": [
+      "fed",
+      "NVDA"
+    ],
+    "reason": "NVIDIA supports customer data center financing through guarantees.",
+    "limitation": "A contingent obligation is not a realized loss.",
+    "recheck": "Next filing or amendment on financing, guarantees, credit exposure or leases",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "NVDA",
+    "event": "2026-us-excess-capacity-tariffs",
+    "grade": "D",
+    "previously_named": false,
+    "sources": [
+      "ustr",
+      "NVDA"
+    ],
+    "reason": "The H200 tariff discussed in the filing concerns a different arrangement.",
+    "limitation": "No match to an import line in this proposal was established.",
+    "recheck": "Revised USTR annex, final action or issuer disclosure of product origin",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "NVDA",
+    "event": "2026-nvidia-sec-and-leadership",
+    "grade": "A",
+    "previously_named": true,
+    "sources": [
+      "NVDA"
+    ],
+    "reason": "The company confirms the SEC is among authorities investigating its disclosures and other matters.",
+    "limitation": "An inquiry does not establish wrongdoing or predict an outcome.",
+    "recheck": "New SEC action or issuer filing identifying parties or changing inquiry status",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "AMD",
+    "event": "2026-us-ai-chip-export-rules",
+    "grade": "C",
+    "previously_named": true,
+    "sources": [
+      "bis",
+      "AMD"
+    ],
+    "reason": "Data center GPUs create a semiconductor licensing channel.",
+    "limitation": "The filing predates November 19. Older MI308 restrictions do not establish a covered transaction.",
+    "recheck": "New BIS scope, license decision or issuer disclosure of a covered transaction",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "AMD",
+    "event": "2026-ai-buildout-financing",
+    "grade": "B",
+    "previously_named": false,
+    "sources": [
+      "fed",
+      "AMD"
+    ],
+    "reason": "AMD guarantees partner debt and leases for data center infrastructure.",
+    "limitation": "Default is contingent. The commitments are not all identified as AI-only.",
+    "recheck": "Next filing or amendment on financing, guarantees, credit exposure or leases",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "AMD",
+    "event": "2026-us-excess-capacity-tariffs",
+    "grade": "D",
+    "previously_named": false,
+    "sources": [
+      "ustr",
+      "AMD"
+    ],
+    "reason": "General trade restrictions appear among risk factors.",
+    "limitation": "No specific covered import was identified.",
+    "recheck": "Revised USTR annex, final action or issuer disclosure of product origin",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "AMD",
+    "event": "2026-nvidia-sec-and-leadership",
+    "grade": "D",
+    "previously_named": false,
+    "sources": [
+      "NVDA",
+      "AMD"
+    ],
+    "reason": "The reviewed NVIDIA disclosure identifies NVIDIA's own inquiry.",
+    "limitation": "The cited material does not identify AMD as a party. A business relationship would not suffice.",
+    "recheck": "New SEC action or issuer filing identifying parties or changing inquiry status",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "DELL",
+    "event": "2026-us-ai-chip-export-rules",
+    "grade": "C",
+    "previously_named": false,
+    "sources": [
+      "bis",
+      "DELL"
+    ],
+    "reason": "AI server supply provides an equipment channel.",
+    "limitation": "The server description does not identify a covered transfer or destination.",
+    "recheck": "New BIS scope, license decision or issuer disclosure of a covered transaction",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "DELL",
+    "event": "2026-ai-buildout-financing",
+    "grade": "B",
+    "previously_named": true,
+    "sources": [
+      "fed",
+      "DELL"
+    ],
+    "reason": "Dell ties large AI server orders to credit exposure in trade and financing receivables.",
+    "limitation": "Customer concentration does not show a default or quantify financing losses.",
+    "recheck": "Next filing or amendment on financing, guarantees, credit exposure or leases",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "DELL",
+    "event": "2026-us-excess-capacity-tariffs",
+    "grade": "D",
+    "previously_named": false,
+    "sources": [
+      "ustr",
+      "DELL"
+    ],
+    "reason": "The available product mix identifies server sales.",
+    "limitation": "The mix does not establish customs origin and a nonexempt import.",
+    "recheck": "Revised USTR annex, final action or issuer disclosure of product origin",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "DELL",
+    "event": "2026-nvidia-sec-and-leadership",
+    "grade": "D",
+    "previously_named": false,
+    "sources": [
+      "NVDA",
+      "DELL"
+    ],
+    "reason": "The reviewed NVIDIA disclosure identifies NVIDIA's own inquiry.",
+    "limitation": "The cited material does not identify DELL as a party. A business relationship would not suffice.",
+    "recheck": "New SEC action or issuer filing identifying parties or changing inquiry status",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "AAPL",
+    "event": "2026-us-ai-chip-export-rules",
+    "grade": "D",
+    "previously_named": false,
+    "sources": [
+      "bis",
+      "AAPL",
+      "apple25"
+    ],
+    "reason": "The older export language reviewed concerns recruiting staff.",
+    "limitation": "It cannot identify an advanced chip transaction under this rule.",
+    "recheck": "New BIS scope, license decision or issuer disclosure of a covered transaction",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "AAPL",
+    "event": "2026-ai-buildout-financing",
+    "grade": "D",
+    "previously_named": false,
+    "sources": [
+      "fed",
+      "AAPL"
+    ],
+    "reason": "Manufacturing commitments reviewed here relate to hardware supply.",
+    "limitation": "No financing commitment tied to AI infrastructure was established.",
+    "recheck": "Next filing or amendment on financing, guarantees, credit exposure or leases",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "AAPL",
+    "event": "2026-us-excess-capacity-tariffs",
+    "grade": "C",
+    "previously_named": false,
+    "sources": [
+      "ustr",
+      "AAPL"
+    ],
+    "reason": "Hardware manufacturing locations overlap with economies in the proposal.",
+    "limitation": "Supplier location alone cannot establish customs origin, US destination or exemption status.",
+    "recheck": "Revised USTR annex, final action or issuer disclosure of product origin",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "AAPL",
+    "event": "2026-nvidia-sec-and-leadership",
+    "grade": "D",
+    "previously_named": false,
+    "sources": [
+      "NVDA",
+      "AAPL"
+    ],
+    "reason": "The reviewed NVIDIA disclosure identifies NVIDIA's own inquiry.",
+    "limitation": "The cited material does not identify AAPL as a party. A business relationship would not suffice.",
+    "recheck": "New SEC action or issuer filing identifying parties or changing inquiry status",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "MSFT",
+    "event": "2026-us-ai-chip-export-rules",
+    "grade": "C",
+    "previously_named": false,
+    "sources": [
+      "bis",
+      "MSFT"
+    ],
+    "reason": "Cloud data centers use advanced computing products.",
+    "limitation": "No specific covered foreign deployment or end user was established.",
+    "recheck": "New BIS scope, license decision or issuer disclosure of a covered transaction",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "MSFT",
+    "event": "2026-ai-buildout-financing",
+    "grade": "B",
+    "previously_named": false,
+    "sources": [
+      "fed",
+      "MSFT"
+    ],
+    "reason": "Microsoft identifies future data center leases and plans to fund AI training infrastructure.",
+    "limitation": "Some leases are conditional. The filing does not allocate all lease costs to AI.",
+    "recheck": "Next filing or amendment on financing, guarantees, credit exposure or leases",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "MSFT",
+    "event": "2026-us-excess-capacity-tariffs",
+    "grade": "D",
+    "previously_named": false,
+    "sources": [
+      "ustr",
+      "MSFT"
+    ],
+    "reason": "Device outsourcing is a possible trade channel.",
+    "limitation": "No covered import and origin were matched to the proposed annexes.",
+    "recheck": "Revised USTR annex, final action or issuer disclosure of product origin",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "MSFT",
+    "event": "2026-nvidia-sec-and-leadership",
+    "grade": "D",
+    "previously_named": false,
+    "sources": [
+      "NVDA",
+      "MSFT"
+    ],
+    "reason": "The reviewed NVIDIA disclosure identifies NVIDIA's own inquiry.",
+    "limitation": "The cited material does not identify MSFT as a party. A business relationship would not suffice.",
+    "recheck": "New SEC action or issuer filing identifying parties or changing inquiry status",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "GOOGL",
+    "event": "2026-us-ai-chip-export-rules",
+    "grade": "C",
+    "previously_named": false,
+    "sources": [
+      "bis",
+      "GOOGL"
+    ],
+    "reason": "Google Cloud supplies compute infrastructure for AI.",
+    "limitation": "AI service availability does not identify a covered export or customer.",
+    "recheck": "New BIS scope, license decision or issuer disclosure of a covered transaction",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "GOOGL",
+    "event": "2026-ai-buildout-financing",
+    "grade": "B",
+    "previously_named": false,
+    "sources": [
+      "fed",
+      "GOOGL"
+    ],
+    "reason": "Alphabet discloses data center payment backstops and includes AI infrastructure in funding plans.",
+    "limitation": "Backstops are contingent. Proceeds also have other corporate uses.",
+    "recheck": "Next filing or amendment on financing, guarantees, credit exposure or leases",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "GOOGL",
+    "event": "2026-us-excess-capacity-tariffs",
+    "grade": "D",
+    "previously_named": false,
+    "sources": [
+      "ustr",
+      "GOOGL"
+    ],
+    "reason": "The data center arrangements establish infrastructure use.",
+    "limitation": "No specific covered goods and origin are evidenced by those arrangements.",
+    "recheck": "Revised USTR annex, final action or issuer disclosure of product origin",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "GOOGL",
+    "event": "2026-nvidia-sec-and-leadership",
+    "grade": "D",
+    "previously_named": false,
+    "sources": [
+      "NVDA",
+      "GOOGL"
+    ],
+    "reason": "The reviewed NVIDIA disclosure identifies NVIDIA's own inquiry.",
+    "limitation": "The cited material does not identify GOOGL as a party. A business relationship would not suffice.",
+    "recheck": "New SEC action or issuer filing identifying parties or changing inquiry status",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "AMZN",
+    "event": "2026-us-ai-chip-export-rules",
+    "grade": "C",
+    "previously_named": false,
+    "sources": [
+      "bis",
+      "AMZN",
+      "aws"
+    ],
+    "reason": "AWS supplies computing capacity for model training.",
+    "limitation": "The capacity agreement does not establish the regulated user, destination and classification.",
+    "recheck": "New BIS scope, license decision or issuer disclosure of a covered transaction",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "AMZN",
+    "event": "2026-ai-buildout-financing",
+    "grade": "B",
+    "previously_named": false,
+    "sources": [
+      "fed",
+      "AMZN",
+      "aws"
+    ],
+    "reason": "AWS capacity commitments and financing for the same AI customer create a counterparty channel.",
+    "limitation": "The facility is not evidence that funds were drawn or earmarked for a particular data center.",
+    "recheck": "Next filing or amendment on financing, guarantees, credit exposure or leases",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "AMZN",
+    "event": "2026-us-excess-capacity-tariffs",
+    "grade": "D",
+    "previously_named": false,
+    "sources": [
+      "ustr",
+      "AMZN"
+    ],
+    "reason": "Retail and cloud operations span multiple markets.",
+    "limitation": "No evidence here links a particular import to the proposal's product and origin scope.",
+    "recheck": "Revised USTR annex, final action or issuer disclosure of product origin",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "AMZN",
+    "event": "2026-nvidia-sec-and-leadership",
+    "grade": "D",
+    "previously_named": false,
+    "sources": [
+      "NVDA",
+      "AMZN"
+    ],
+    "reason": "The reviewed NVIDIA disclosure identifies NVIDIA's own inquiry.",
+    "limitation": "The cited material does not identify AMZN as a party. A business relationship would not suffice.",
+    "recheck": "New SEC action or issuer filing identifying parties or changing inquiry status",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "META",
+    "event": "2026-us-ai-chip-export-rules",
+    "grade": "C",
+    "previously_named": false,
+    "sources": [
+      "bis",
+      "META"
+    ],
+    "reason": "Data center ventures establish a compute infrastructure channel.",
+    "limitation": "The identified domestic campuses alone do not establish a covered foreign transaction.",
+    "recheck": "New BIS scope, license decision or issuer disclosure of a covered transaction",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "META",
+    "event": "2026-ai-buildout-financing",
+    "grade": "B",
+    "previously_named": false,
+    "sources": [
+      "fed",
+      "META"
+    ],
+    "reason": "Meta documents campus leases and residual value guarantees while expanding AI capacity.",
+    "limitation": "There is no basis to assign every venture obligation to AI or assume a payout.",
+    "recheck": "Next filing or amendment on financing, guarantees, credit exposure or leases",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "META",
+    "event": "2026-us-excess-capacity-tariffs",
+    "grade": "D",
+    "previously_named": false,
+    "sources": [
+      "ustr",
+      "META"
+    ],
+    "reason": "Equipment spending is part of infrastructure expansion.",
+    "limitation": "No covered item and import origin were established.",
+    "recheck": "Revised USTR annex, final action or issuer disclosure of product origin",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "META",
+    "event": "2026-nvidia-sec-and-leadership",
+    "grade": "D",
+    "previously_named": false,
+    "sources": [
+      "NVDA",
+      "META"
+    ],
+    "reason": "The reviewed NVIDIA disclosure identifies NVIDIA's own inquiry.",
+    "limitation": "The cited material does not identify META as a party. A business relationship would not suffice.",
+    "recheck": "New SEC action or issuer filing identifying parties or changing inquiry status",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "TSLA",
+    "event": "2026-us-ai-chip-export-rules",
+    "grade": "D",
+    "previously_named": false,
+    "sources": [
+      "bis",
+      "TSLA"
+    ],
+    "reason": "The investment plan includes compute infrastructure.",
+    "limitation": "Internal computing demand cannot establish a regulated transaction.",
+    "recheck": "New BIS scope, license decision or issuer disclosure of a covered transaction",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "TSLA",
+    "event": "2026-ai-buildout-financing",
+    "grade": "C",
+    "previously_named": false,
+    "sources": [
+      "fed",
+      "TSLA"
+    ],
+    "reason": "Data center construction is a potential demand channel.",
+    "limitation": "The mixed capital plan does not identify financing specific to this buildout.",
+    "recheck": "Next filing or amendment on financing, guarantees, credit exposure or leases",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "TSLA",
+    "event": "2026-us-excess-capacity-tariffs",
+    "grade": "C",
+    "previously_named": false,
+    "sources": [
+      "ustr",
+      "TSLA"
+    ],
+    "reason": "The vehicle and energy supply chains face tariff uncertainty.",
+    "limitation": "Refunds under an earlier tariff regime say nothing about these proposed duties.",
+    "recheck": "Revised USTR annex, final action or issuer disclosure of product origin",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "TSLA",
+    "event": "2026-nvidia-sec-and-leadership",
+    "grade": "D",
+    "previously_named": false,
+    "sources": [
+      "NVDA",
+      "TSLA"
+    ],
+    "reason": "The reviewed NVIDIA disclosure identifies NVIDIA's own inquiry.",
+    "limitation": "The cited material does not identify TSLA as a party. A business relationship would not suffice.",
+    "recheck": "New SEC action or issuer filing identifying parties or changing inquiry status",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "JPM",
+    "event": "2026-us-ai-chip-export-rules",
+    "grade": "D",
+    "previously_named": false,
+    "sources": [
+      "bis",
+      "JPM"
+    ],
+    "reason": "The real estate portfolio mentions data centers.",
+    "limitation": "A credit exposure is not evidence of a regulated chip transfer.",
+    "recheck": "New BIS scope, license decision or issuer disclosure of a covered transaction",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "JPM",
+    "event": "2026-ai-buildout-financing",
+    "grade": "C",
+    "previously_named": false,
+    "sources": [
+      "fed",
+      "JPM"
+    ],
+    "reason": "The bank's real estate portfolio includes data center clients.",
+    "limitation": "The grouped disclosure cannot identify financing specific to AI projects.",
+    "recheck": "Next filing or amendment on financing, guarantees, credit exposure or leases",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "JPM",
+    "event": "2026-us-excess-capacity-tariffs",
+    "grade": "D",
+    "previously_named": false,
+    "sources": [
+      "ustr",
+      "JPM"
+    ],
+    "reason": "The bank discloses trade finance commitments.",
+    "limitation": "No borrower or goods exposure specific to these measures was established.",
+    "recheck": "Revised USTR annex, final action or issuer disclosure of product origin",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  },
+  {
+    "symbol": "JPM",
+    "event": "2026-nvidia-sec-and-leadership",
+    "grade": "D",
+    "previously_named": false,
+    "sources": [
+      "NVDA",
+      "JPM"
+    ],
+    "reason": "The reviewed NVIDIA disclosure identifies NVIDIA's own inquiry.",
+    "limitation": "The cited material does not identify JPM as a party. A business relationship would not suffice.",
+    "recheck": "New SEC action or issuer filing identifying parties or changing inquiry status",
+    "reviewed": "2026-12-15",
+    "status": "pending"
+  }
+]
