@@ -398,7 +398,9 @@ def split(data):
         chg = []
         for b, h in zip(e["history"], e["history"][1:]):
             c = h.get("criteria_change") or {}
-            moved = isinstance(c.get("item"), int) and c.get("from") != c.get("to")
+            # a first reading that only confirms nothing happened yet (no figure -> not met) is not news
+            moved = (isinstance(c.get("item"), int) and c.get("from") != c.get("to")
+                     and not (c.get("from") == "not_measurable_yet" and c.get("to") in ("not_met", "not_reached")))
             if b.get("status") != h.get("status") or moved:
                 chg.append([h["date"], b.get("status", ""), h.get("status", ""), c["item"] if moved else -1,
                             c.get("from", "") if moved else "", c.get("to", "") if moved else "",
