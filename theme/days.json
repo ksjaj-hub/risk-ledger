@@ -110,6 +110,17 @@
    "worse": 1,
    "doc": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/",
    "doc_date": "2026-12-12"
+  },
+  {
+   "date": "2026-12-17",
+   "commit": "dc99fc0ef1d3694184dfbda79f0793ea59bf0620",
+   "card": "2026-us-appropriations-lapse",
+   "tier": 1,
+   "label": "main",
+   "changes": 2,
+   "worse": 1,
+   "doc": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/",
+   "doc_date": "2026-12-12"
   }
  ]
 }
