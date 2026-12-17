@@ -24,6 +24,17 @@ class ExposureTests(unittest.TestCase):
                        primary_support=False, material_error=False,
                        adjudication="D", rationale="fixture")
 
+    def test_grades_stay_offline(self):
+        # Unreviewed grades must not feed the site, alerts or any script outside this folder.
+        repo = ROOT.parents[1]
+        users = []
+        for path in repo.rglob("*"):
+            if (path.suffix in (".py", ".js", ".html", ".yml", ".json") and ".git" not in path.parts
+                    and "node_modules" not in path.parts and ROOT not in path.parents
+                    and path.is_file() and "candidates.json" in path.read_text(errors="ignore")):
+                users.append(str(path.relative_to(repo)))
+        self.assertEqual(users, [])
+
     def test_unreviewed(self):
         self.assertEqual(len(self.rows), 40)
         self.assertIsNone(evaluate(self.u, self.rows)["scores"])

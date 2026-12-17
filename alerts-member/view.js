@@ -62,6 +62,9 @@ function show(message, selected) {
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
   });
+  append(mail, 'p', 'Not investment advice. AFMX reports recorded event conditions; it does not ' +
+    'recommend buying or selling any security.', 'foot');
+  append(mail, 'p', 'Unsubscribe or change tickers: link added before any email is sent.', 'foot');
 }
 
 function update() {

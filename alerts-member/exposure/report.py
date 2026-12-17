@@ -15,7 +15,7 @@ LABELS = {"A": "Company event", "B": "Business exposure", "C": "Context", "D": "
 
 def comparison(row):
     if row["grade"] in POSITIVE:
-        return "Retained" if row["previously_named"] else "New candidate"
+        return "Already named" if row["previously_named"] else "New candidate"
     return "Recheck" if row["previously_named"] else "Outside scope"
 
 
@@ -55,9 +55,9 @@ def render():
         matrix.append(f'<tr><th scope="row">{esc(symbol)}</th>{"".join(cells)}</tr>')
     headings = "".join(f'<th scope="col">{TITLES[event]}</th>' for event in universe["events"])
     counts = {status: sum(comparison(r) == status for r in rows.values())
-              for status in ("Retained", "New candidate", "Recheck")}
+              for status in ("Already named", "New candidate", "Recheck")}
     return (page.replace("<!--date-->", esc(universe["as_of"]))
-            .replace("<!--counts-->", f'{counts["Retained"]} retained · {counts["New candidate"]} new '
+            .replace("<!--counts-->", f'{counts["Already named"]} already named (unreviewed) · {counts["New candidate"]} new '
                     f'· {counts["Recheck"]} to recheck')
             .replace("<!--headings-->", headings)
             .replace("<!--matrix-->", "".join(matrix))

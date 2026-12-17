@@ -56,3 +56,5 @@ a { color: #10654f; text-underline-offset: 3px; font-size: 14px; display: block;
 }
 ol { padding-left: 22px; margin: 0 }
 li + li { margin-top: 8px }
+.foot { margin-top: 20px; padding-top: 12px; border-top: 1px solid #dee8e3; color: #577169; font-size: 13px }
+.foot + .foot { margin-top: 4px; padding-top: 0; border-top: 0 }
