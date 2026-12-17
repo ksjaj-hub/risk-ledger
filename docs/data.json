@@ -660,6 +660,17 @@
 "nres": [
 1,
 2
+],
+"chg": [
+[
+"2026-12-11",
+"open",
+"open",
+0,
+"not_met",
+"met",
+"https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+]
 ]
 },
 {
@@ -734,6 +745,35 @@
 "nres": [
 0,
 1
+],
+"chg": [
+[
+"2026-12-06",
+"open",
+"worsened",
+-1,
+"",
+"",
+"https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116"
+],
+[
+"2026-12-09",
+"worsened",
+"worsened",
+1,
+"not_reached",
+"reached",
+"https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116"
+],
+[
+"2026-12-09",
+"worsened",
+"worsened",
+2,
+"not_reached",
+"reached",
+"https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116"
+]
 ]
 },
 {
@@ -881,6 +921,26 @@
 "nres": [
 0,
 2
+],
+"chg": [
+[
+"2026-12-10",
+"open",
+"worsened",
+2,
+"not_reached",
+"reached",
+"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm"
+],
+[
+"2026-12-10",
+"worsened",
+"worsened",
+0,
+"not_measurable_yet",
+"not_met",
+"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
+]
 ]
 },
 {
@@ -1068,6 +1128,26 @@
 "nres": [
 1,
 1
+],
+"chg": [
+[
+"2026-12-12",
+"open",
+"worsened",
+1,
+"not_reached",
+"reached",
+"https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/"
+],
+[
+"2026-12-12",
+"worsened",
+"resolved",
+0,
+"not_met",
+"met",
+"https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/"
+]
 ]
 },
 {

@@ -392,6 +392,19 @@ def split(data):
         s["checked"] = max(s["last_date"], (CHECKS.get("cards") or {}).get(cid, "")[:10])
         s["resolution_conditions"] = {k: v for k, v in rc.items() if k != "worsened_when_any"}
         s["nres"] = [sum(x["state"] == "met" for x in its), len(its)]
+        # what a member following this card would have been emailed about (home ticker box, "emails you would have had"):
+        # a change of status, or a measure whose state changed. The first line is the starting point; notes that change
+        # neither stay quiet. [date, status before, status after, measure index or -1, state before, state after, source]
+        chg = []
+        for b, h in zip(e["history"], e["history"][1:]):
+            c = h.get("criteria_change") or {}
+            moved = isinstance(c.get("item"), int) and c.get("from") != c.get("to")
+            if b.get("status") != h.get("status") or moved:
+                chg.append([h["date"], b.get("status", ""), h.get("status", ""), c["item"] if moved else -1,
+                            c.get("from", "") if moved else "", c.get("to", "") if moved else "",
+                            c.get("doc") or (h.get("sources") or [""])[0]])
+        if chg:
+            s["chg"] = chg
         events.append(s)
         det = {k: v for k, v in e.items() if k not in SUMMARY and k != "resolution_conditions"}
         det["worsened_when_any"] = rc.get("worsened_when_any", [])
