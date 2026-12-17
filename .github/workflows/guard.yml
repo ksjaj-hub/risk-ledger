@@ -50,6 +50,10 @@ jobs:
         run: python scripts/selection_check.py --check
       - name: Government source readers
         run: python scripts/gov_sources.py --selftest && python scripts/market_check.py --selftest
+      - name: Member alert preview and company exposure pilot stay offline and consistent
+        run: |
+          node --test alerts-member/alerts.test.js
+          cd alerts-member/exposure && python -B validate.py && python -B test_exposure.py
       - name: Published records, alerts, rule versions and forecasts may be added but never changed or removed
         run: |
           base="${{ github.event.before }}"
