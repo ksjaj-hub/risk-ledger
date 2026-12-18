@@ -10,7 +10,7 @@
  "first_recorded": "2026-11-26",
  "event_started": "2026-11",
  "status": "open",
- "what_happened": "The Bank of Japan set its policy rate at around 1.25% in September 2026 and said it would continue to raise it. The yen traded near 159 to 160 per dollar in mid-November. A fall of about 5% in the Nikkei 225 on 2026-11-20 was widely reported but is not yet confirmed here.",
+ "what_happened": "The Bank of Japan set its policy rate at around 1.25% in September 2026 and raised it to around 1.5% at its December 2026 meeting, saying it 'will continue to raise the policy interest rate'. The yen traded near 159 to 160 per dollar in mid-November. A fall of about 5% in the Nikkei 225 on 2026-11-20 was widely reported but is not yet confirmed here.",
  "how_it_reaches_markets": "Higher Japanese yields can pull Japanese capital home from US and other foreign bonds; sharp yen moves can force unwinding of yen-funded positions; possible currency intervention.",
  "sourced_facts": [
   {
@@ -48,6 +48,12 @@
    "url": "https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2026/qe263/tables/ritu-jk2631.csv",
    "tier": "primary",
    "checked": "2026-11-30"
+  },
+  {
+   "text": "Bank of Japan, December 2026 meeting: the uncollateralized overnight call rate is 'raised to \"around 1.5%\"' (previously 'around 1.25%'). 'The Bank will continue to raise the policy interest rate and adjust the degree of monetary accommodation, in response to developments in economic activity and prices as well as financial conditions.'",
+   "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218b.pdf",
+   "tier": "primary",
+   "checked": "2026-12-18"
   }
  ],
  "resolution_conditions": {
@@ -72,7 +78,8 @@
   "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
   "https://www.boj.or.jp/en/mopo/outlook/gor2610a.pdf",
   "https://www.boj.or.jp/en/research/brp/fsr/fsr261023.htm",
-  "https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2026/qe263/tables/ritu-jk2631.csv"
+  "https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2026/qe263/tables/ritu-jk2631.csv",
+  "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218b.pdf"
  ],
  "history": [
   {
@@ -132,6 +139,16 @@
    "sources": [
     "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv"
    ]
+  },
+  {
+   "date": "2026-12-18",
+   "status": "open",
+   "note": "Bank of Japan summary of the December 2026 meeting: the short-term policy rate is 'raised to \"around 1.5%\"' from 'around 1.25%'; 'The Bank will continue to raise the policy interest rate'. The full statement PDF (k261218a.pdf) has no machine-readable text, so the vote is not recorded here. A Reuters poll of 1 to 9 December, as reported by FXStreet on 2026-12-09, found that 'all 70 economists expected' a 25 basis point rise to 1.5%, so the decision equals the poll. The resolution item also needs the Nikkei 225 to fall no more than 3.0% on the decision day and the next trading day (2026-12-21); it stays not met until both closes are read. Ministry of Finance JGB file: the 10-year yield was 2.701% on 2026-12-17, below 3.00%. Read in GitHub Actions read_official.yml, runs 50214852642 and 50214846078. Status and forecast unchanged.",
+   "sources": [
+    "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218b.pdf",
+    "https://www.fxstreet.com/news/boj-to-raise-rates-by-a-quarter-point-in-december-reuters-poll-202612092334",
+    "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv"
+   ]
   }
  ],
  "note": "Not investment advice. Forecasts are AFMX's own judgment, scored in public.",
@@ -179,7 +196,7 @@
    {
     "side": "resolved",
     "measure": "One Bank of Japan meeting whose decision equals the median of the Reuters poll, with the Nikkei 225 down no more than 3.0% on that day and the next",
-    "latest": "0 of 1. No meeting since the card opened",
+    "latest": "0 of 1, not yet decided. The December 2026 decision (around 1.5%) matches the Reuters poll before the meeting; the Nikkei test needs the closes of 2026-12-18 and 2026-12-21",
     "state": "not_met"
    },
    {
@@ -198,7 +215,7 @@
    {
     "side": "worsened",
     "measure": "Japan's 10-year government bond yield closes above 3.00%",
-    "latest": "2.586% on 2026-12-11 (Ministry of Finance). December high so far 2.810% on 2026-12-03. No close above 3.00% in December so far",
+    "latest": "2.701% on 2026-12-17 (Ministry of Finance). December high so far 2.810% on 2026-12-03. No close above 3.00% in December so far",
     "state": "not_reached"
    }
   ]

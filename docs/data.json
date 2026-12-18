@@ -405,7 +405,7 @@
 "A ceasefire with every sanction still in place: the limits on Russian oil, tankers and banks are what reach prices"
 ],
 "last_date": "2026-11-30",
-"checked": "2026-12-16",
+"checked": "2026-12-18",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -515,7 +515,7 @@
 "Market forecasts of cuts: the condition is a decision by the Committee"
 ],
 "last_date": "2026-12-10",
-"checked": "2026-12-16",
+"checked": "2026-12-18",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -656,7 +656,7 @@
 "A hike that was fully priced in being delivered as expected"
 ],
 "last_date": "2026-12-11",
-"checked": "2026-12-16",
+"checked": "2026-12-18",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -704,7 +704,7 @@
 "The yield gap to Germany narrowing for a few days"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-16",
+"checked": "2026-12-18",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -805,7 +805,7 @@
 "Net capital inflows that come from government bond sales abroad while foreigners sell shares"
 ],
 "last_date": "2026-12-16",
-"checked": "2026-12-16",
+"checked": "2026-12-18",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -840,8 +840,8 @@
 "Single-day rebounds (the Nikkei rose 3.91% on 2026-11-24 and fell 2.78% on 2026-11-25)",
 "Verbal warnings by officials against excessive currency moves"
 ],
-"last_date": "2026-12-14",
-"checked": "2026-12-16",
+"last_date": "2026-12-18",
+"checked": "2026-12-18",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -877,7 +877,7 @@
 "Strong export or growth figures: they do not lower borrowing costs"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-16",
+"checked": "2026-12-18",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -916,7 +916,7 @@
 ],
 "last_date": "2026-12-10",
 "status_since": "2026-12-10",
-"checked": "2026-12-17",
+"checked": "2026-12-18",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -963,7 +963,7 @@
 "A few weeks of lower oil prices: the bank noted that oil had eased and still judged inflation risks to the upside"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-16",
+"checked": "2026-12-18",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -999,7 +999,7 @@
 "A statement that the banks are resilient: IMF staff said so in the same document that reports the fall in reserves"
 ],
 "last_date": "2026-12-14",
-"checked": "2026-12-16",
+"checked": "2026-12-18",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -1075,7 +1075,7 @@
 "Reports that licenses 'will be granted' without confirmed resumed shipments"
 ],
 "last_date": "2026-11-27",
-"checked": "2026-12-16",
+"checked": "2026-12-18",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1183,7 +1183,7 @@
 "Reports of talks or delays without a published change to the proposed rates"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-16",
+"checked": "2026-12-18",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1265,7 +1265,7 @@
 "A one-quarter dip in non-accrual loans at one lender"
 ],
 "last_date": "2026-11-28",
-"checked": "2026-12-16",
+"checked": "2026-12-18",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1302,7 +1302,7 @@
 "Treasury starting extraordinary measures (this postpones the X-date, it does not remove it)"
 ],
 "last_date": "2026-11-27",
-"checked": "2026-12-16",
+"checked": "2026-12-18",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1687,7 +1687,7 @@
 "theme": {
 "main": "2026-fed-rate-hikes",
 "since": "2026-12-14",
-"reviewed": "2026-12-16"
+"reviewed": "2026-12-18"
 },
 "short": {
 "2026-ai-buildout-financing": {
@@ -2988,8 +2988,8 @@
 "cards/2026-india-rbi-rate-rise.ko.json": "c47556",
 "cards/2026-indonesia-rupiah-bi-rate.json": "e32721",
 "cards/2026-indonesia-rupiah-bi-rate.ko.json": "348bf8",
-"cards/2026-japan-boj-tightening-yen.json": "3110dc",
-"cards/2026-japan-boj-tightening-yen.ko.json": "7e59d9",
+"cards/2026-japan-boj-tightening-yen.json": "792e0f",
+"cards/2026-japan-boj-tightening-yen.ko.json": "3a5145",
 "cards/2026-korea-bok-rate-rise.json": "2ab319",
 "cards/2026-korea-bok-rate-rise.ko.json": "a49d39",
 "cards/2026-nvidia-sec-and-leadership.json": "fc61c9",
