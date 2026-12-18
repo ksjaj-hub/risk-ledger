@@ -493,8 +493,12 @@ def split(data):
     # "y": foreign companies tied to their head-office country's cards (aids/ticker_countries.json, scripts/ticker_countries.py):
     # [country as the SEC writes it, [card ids]]. Kept apart from "x" so the page can say why the card is there.
     _cp = ROOT / "aids" / "ticker_countries.json"
-    _y = {k: [v["country"], v["cards"]] for k, v in (json.loads(_cp.read_text(encoding="utf-8"))["links"] if _cp.exists() else {}).items()}
-    files["tabs/tickers.json"] = {"asof": _tk.get("read_on"), "x": _x, "y": _y, "c": {k: [v["name"], v["sector"] or (v.get("afmx") or {}).get("sector") or "", v["sic_name"], (_tk.get("french_names") or {}).get(v["ind"], v["ind"] or "")]
+    # "f": every ticker of a foreign private issuer (latest periodic report a 20-F or 40-F), with or without a country card,
+    # so the whole-US-market fold is kept for US companies only
+    _cd = json.loads(_cp.read_text(encoding="utf-8")) if _cp.exists() else {"links": {}, "companies": {}}
+    _y = {k: [v["country"], v["cards"]] for k, v in _cd["links"].items()}
+    _f = sorted(k for k, v in _cd["companies"].items() if v.get("foreign"))
+    files["tabs/tickers.json"] = {"asof": _tk.get("read_on"), "x": _x, "y": _y, "f": _f, "c": {k: [v["name"], v["sector"] or (v.get("afmx") or {}).get("sector") or "", v["sic_name"], (_tk.get("french_names") or {}).get(v["ind"], v["ind"] or "")]
                                          + ([v["afmx"]["by"][0]] if v.get("afmx") else []) for k, v in _tk["companies"].items() if _plain(k)},
                                    "top": 500}
     aids.pop("glossary", None); aids.pop("history", None)

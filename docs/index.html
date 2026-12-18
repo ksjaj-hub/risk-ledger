@@ -471,10 +471,10 @@ function rTk(){const t=T[lang],box=document.getElementById("tkr"),inp=document.g
   if(n)box.append($("p",null,FS.settled?t.tksub:t.tksub0(FS.next_deadline?fmt(FS.next_deadline):"")));else box.append($("p",null,t.tkz));
   if(n){const c=$("a","tkcta",t.tkcta);c.href="alerts.html?tk="+encodeURIComponent(key);box.append(c)}else box.append(all());
   // replayed emails: the cards tied to this ticker (named, or by head office), then, apart, the cards on the whole US market,
-  // which every holder of a US company's share would get (companies with an SEC industry and no foreign head office; not funds);
+  // which every holder of a US company's share would get (companies with an SEC industry that are not foreign issuers; not funds);
   // they are counted and folded separately so they are not taken for news about this company
   {const own=(TK.x[key]||[]).concat(Y?Y[1]:[]),mc=D.events.filter(e=>own.includes(e.id));if(mc.length)rMl(box,key,mc);
-   const SC=A.sectors||{},mw=co&&co[2]&&!Y?D.events.filter(e=>!own.includes(e.id)&&(SC[e.id]||{}).market_wide&&e.markets.includes("US")):[];if(mw.length)rMl(box,key,mw,1)}
+   const SC=A.sectors||{},mw=co&&co[2]&&!Y&&!(TK.f||[]).includes(key)?D.events.filter(e=>!own.includes(e.id)&&(SC[e.id]||{}).market_wide&&e.markets.includes("US")):[];if(mw.length)rMl(box,key,mw,1)}
   const fw=$("div","tkfw");box.append(fw);rFil(fw,key,live);
   extra=extra.filter(e=>!dir.includes(e));if(extra.length){box.append($("h3","lbl",t.tkcards(q,extra.length)));extra.slice(0,TKMAX).forEach(e=>box.append(hrow(e)))}}
 // Emails you would have had: the changes of the last 30 days (by the reader's date) on the cards that name the ticker, from each
