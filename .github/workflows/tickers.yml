@@ -18,13 +18,15 @@ jobs:
           python-version: "3.12"
       - name: Read SEC industry codes and French's industry ranges
         run: python scripts/ticker_sectors.py && python scripts/ticker_sectors.py --check
+      - name: Read each company's head-office country at the SEC (country cards)
+        run: python scripts/ticker_countries.py && python scripts/ticker_countries.py --check
       - name: Rebuild the public page data
         run: python scripts/build_site.py
       - name: Commit
         run: |
           git config user.name "risk-ledger-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add aids/tickers.json docs
+          git add aids/tickers.json aids/ticker_countries.json docs
           git diff --cached --quiet && { echo "nothing new"; exit 0; }
           git commit -m "ticker sectors: $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase origin "${GITHUB_REF_NAME}"
