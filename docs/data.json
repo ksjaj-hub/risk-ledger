@@ -61,17 +61,13 @@
 "latest": {
 "schema": 1,
 "market": "US",
-"recorded_at_utc": "2026-12-17T18:31:40Z",
+"recorded_at_utc": "2026-12-18T18:13:11Z",
 "rule_version": "v4",
 "rule_sha256": "02cd8acb9402434157b0307f477b6da9b15f50fdf094f9ed200cb2233f0e4581",
 "state": "Watch",
-"score": 49,
-"indicated_state": "Calm",
+"score": 50,
+"indicated_state": "Watch",
 "recent_indicated_states": [
-{
-"date": "2026-12-09",
-"indicated": "Calm"
-},
 {
 "date": "2026-12-10",
 "indicated": "Calm"
@@ -87,27 +83,31 @@
 {
 "date": "2026-12-15",
 "indicated": "Calm"
+},
+{
+"date": "2026-12-16",
+"indicated": "Watch"
 }
 ],
 "components": {
 "financial_stress": {
-"observation_date": "2026-12-15",
-"level": 0,
-"label": "Low",
-"value": 49,
-"index_value": -1.317,
+"observation_date": "2026-12-16",
+"level": 1,
+"label": "Moderate",
+"value": 50,
+"index_value": -1.294,
 "ranked_against": {
 "from": "2000-01-03",
-"observations": 6824
+"observations": 6825
 }
 }
 },
 "previous_record": {
-"path": "records/us/2026/2026-12-16.json",
-"sha256": "5f477684fa529a737e236a7f39db465879fd27e365fa8a6f275457d61786fa75"
+"path": "records/us/2026/2026-12-17.json",
+"sha256": "fc2cbefaaf2c252acce22a25611cf942cf820b9fdd9149a2cac8687305ec89f0"
 },
 "note": "Risk state only. Not a forecast and not investment advice.",
-"_path": "records/us/2026/2026-12-17.json"
+"_path": "records/us/2026/2026-12-18.json"
 },
 "history": [
 {
@@ -222,6 +222,12 @@
 "date": "2026-12-17",
 "state": "Watch",
 "score": 49,
+"rule": "v4"
+},
+{
+"date": "2026-12-18",
+"state": "Watch",
+"score": 50,
 "rule": "v4"
 }
 ],
@@ -376,6 +382,25 @@
 "record": "records/us/2026/2026-12-16.json",
 "note": "Risk state only. Not a forecast and not investment advice.",
 "_path": "alerts/us/2026/2026-12-16.json"
+},
+{
+"schema": 1,
+"market": "US",
+"issued_at_utc": "2026-12-18T18:13:11Z",
+"type": "change",
+"rule_version": "v4",
+"state": "Watch",
+"score": 50,
+"changes": [
+{
+"what": "financial_stress",
+"from": "Low",
+"to": "Moderate"
+}
+],
+"record": "records/us/2026/2026-12-18.json",
+"note": "Risk state only. Not a forecast and not investment advice.",
+"_path": "alerts/us/2026/2026-12-18.json"
 }
 ],
 "events": [
