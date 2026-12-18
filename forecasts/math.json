@@ -1,6 +1,6 @@
 {
  "note": "Arithmetic on the card forecasts. Part A scores them; part B reads past events as a second opinion. Thin evidence: see the limits on docs/odds.html.",
- "as_of": "2026-12-17",
+ "as_of": "2026-12-18",
  "cards_open": 20,
  "scoring": {
   "settled": 2,
@@ -97,20 +97,20 @@
     1099
    ],
    "started": "2026-09-17",
-   "running_days": 91,
+   "running_days": 92,
    "deadline_day": 195,
    "past_cases_that_ran_this_long": 5,
    "of_those_ended_by_deadline_day": 0,
    "km_ends_by_deadline": 0.0,
-   "constant_rate_ends_by_deadline": 0.18,
+   "constant_rate_ends_by_deadline": 0.178,
    "range90": [
-    0.084,
-    0.297
+    0.083,
+    0.295
    ]
   },
   {
    "card": "2026-eurozone-inflation-ecb",
-   "title": "Eurozone inflation up to 3.8% with the ECB on hold",
+   "title": "Eurozone inflation at 3.7% after the ECB raises rates to 2.75%",
    "class": "ecb-hike-cycles",
    "class_en": "ECB rate-rise cycles since 1999",
    "class_ko": "1999년 이후 ECB 금리 인상기",
@@ -136,15 +136,15 @@
     946
    ],
    "started": "2026-06-17",
-   "running_days": 183,
+   "running_days": 184,
    "deadline_day": 287,
    "past_cases_that_ran_this_long": 3,
    "of_those_ended_by_deadline_day": 0,
    "km_ends_by_deadline": 0.0,
-   "constant_rate_ends_by_deadline": 0.185,
+   "constant_rate_ends_by_deadline": 0.184,
    "range90": [
     0.069,
-    0.335
+    0.332
    ]
   },
   {
@@ -178,7 +178,7 @@
  "own_cards": {
   "cards": 23,
   "resolved": 1,
-  "card_days": 445,
+  "card_days": 467,
   "curve": null,
   "note": "A curve is drawn from 10 resolved cards on."
  }
