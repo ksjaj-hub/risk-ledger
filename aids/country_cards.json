@@ -1,0 +1,111 @@
+{
+ "note": "AFMX's own table for scripts/ticker_countries.py: for each country (as the SEC writes the country of a business address), the open cards about that country's own central bank or economy. Cards spread over many markets (oil, tariffs, chips, war) are not listed: a head office there says little about them. Euro-area members get the euro-area card; France also gets the French budget card. Hong Kong is listed with China because the China card is about mainland demand, which Hong Kong-based companies (Alibaba's SEC address is Hong Kong) mostly sell to. Adding a country here says nothing about any company's risk. A company goes under except when its SEC business address is a legal home only and its head office in practice or most of its business is in another country.",
+ "countries": {
+  "Canada": [
+   "2026-canada-boc-rate-rise"
+  ],
+  "Japan": [
+   "2026-japan-boj-tightening-yen"
+  ],
+  "India": [
+   "2026-india-rbi-rate-rise"
+  ],
+  "United Kingdom": [
+   "2026-uk-inflation-bank-rate"
+  ],
+  "Australia": [
+   "2026-australia-rba-rate-rise-housing"
+  ],
+  "Brazil": [
+   "2026-brazil-copom-inflation-pause"
+  ],
+  "China": [
+   "2026-china-domestic-demand-property"
+  ],
+  "Hong Kong": [
+   "2026-china-domestic-demand-property"
+  ],
+  "Korea": [
+   "2026-korea-bok-rate-rise"
+  ],
+  "South Africa": [
+   "2026-south-africa-inflation-sarb"
+  ],
+  "Turkey": [
+   "2026-turkiye-reserves-fund-stress"
+  ],
+  "Indonesia": [
+   "2026-indonesia-rupiah-bi-rate"
+  ],
+  "France": [
+   "2026-eurozone-inflation-ecb",
+   "2026-france-budget-deficit"
+  ],
+  "Austria": [
+   "2026-eurozone-inflation-ecb"
+  ],
+  "Belgium": [
+   "2026-eurozone-inflation-ecb"
+  ],
+  "Bulgaria": [
+   "2026-eurozone-inflation-ecb"
+  ],
+  "Croatia": [
+   "2026-eurozone-inflation-ecb"
+  ],
+  "Cyprus": [
+   "2026-eurozone-inflation-ecb"
+  ],
+  "Estonia": [
+   "2026-eurozone-inflation-ecb"
+  ],
+  "Finland": [
+   "2026-eurozone-inflation-ecb"
+  ],
+  "Germany": [
+   "2026-eurozone-inflation-ecb"
+  ],
+  "Greece": [
+   "2026-eurozone-inflation-ecb"
+  ],
+  "Ireland": [
+   "2026-eurozone-inflation-ecb"
+  ],
+  "Italy": [
+   "2026-eurozone-inflation-ecb"
+  ],
+  "Latvia": [
+   "2026-eurozone-inflation-ecb"
+  ],
+  "Lithuania": [
+   "2026-eurozone-inflation-ecb"
+  ],
+  "Luxembourg": [
+   "2026-eurozone-inflation-ecb"
+  ],
+  "Malta": [
+   "2026-eurozone-inflation-ecb"
+  ],
+  "Netherlands": [
+   "2026-eurozone-inflation-ecb"
+  ],
+  "Portugal": [
+   "2026-eurozone-inflation-ecb"
+  ],
+  "Slovakia": [
+   "2026-eurozone-inflation-ecb"
+  ],
+  "Slovenia": [
+   "2026-eurozone-inflation-ecb"
+  ],
+  "Spain": [
+   "2026-eurozone-inflation-ecb"
+  ]
+ },
+ "except": {
+  "PDD": "SEC address is Dublin, but its shops are in China (Pinduoduo) and abroad (Temu); not a euro-area business.",
+  "TS": "SEC address is Luxembourg, but its pipe plants and customers are mainly in the Americas.",
+  "AU": "SEC address is the UK since 2023, but its mines are in Africa, Australia and the Americas.",
+  "SPOT": "SEC address is Luxembourg (legal home), but its head office in practice is Stockholm, outside the euro area."
+ }
+}
