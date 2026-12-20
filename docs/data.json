@@ -468,7 +468,7 @@
 "One company's strong results"
 ],
 "last_date": "2026-12-15",
-"checked": "2026-12-17",
+"checked": "2026-12-20",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -517,7 +517,7 @@
 "One monthly rise in house prices: the Board expects falling prices and turnover to weigh on dwelling investment"
 ],
 "last_date": "2026-12-09",
-"checked": "2026-12-17",
+"checked": "2026-12-20",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -611,7 +611,7 @@
 "A fall in gasoline prices alone: the Bank expects inflation to average 3% in 2027"
 ],
 "last_date": "2026-12-09",
-"checked": "2026-12-17",
+"checked": "2026-12-20",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -657,7 +657,7 @@
 "Announcements of stimulus without subsequent improvement in the monthly data"
 ],
 "last_date": "2026-12-15",
-"checked": "2026-12-17",
+"checked": "2026-12-20",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -705,7 +705,7 @@
 "A single lower inflation reading"
 ],
 "last_date": "2026-12-17",
-"checked": "2026-12-17",
+"checked": "2026-12-20",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -838,7 +838,7 @@
 ],
 "last_date": "2026-12-09",
 "status_since": "2026-12-06",
-"checked": "2026-12-17",
+"checked": "2026-12-20",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -1047,7 +1047,7 @@
 ],
 "last_date": "2026-12-10",
 "status_since": "2026-12-10",
-"checked": "2026-12-18",
+"checked": "2026-12-20",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1179,7 +1179,7 @@
 "A fall in oil prices that has not yet shown in the CPI"
 ],
 "last_date": "2026-12-17",
-"checked": "2026-12-17",
+"checked": "2026-12-20",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -1385,8 +1385,8 @@
 "Announcements of talks without a ceasefire",
 "Single-day falls in oil prices"
 ],
-"last_date": "2026-12-15",
-"checked": "2026-12-17",
+"last_date": "2026-12-21",
+"checked": "2026-12-21",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1409,6 +1409,16 @@
 "",
 "https://boereport.com/2026/12/14/four-tankers-ablaze-in-strait-of-hormuz-iran-says-blaming-mines/",
 "Reuters, 2026-12-14 (Dubai newsroom, read as republished by BOE Report): 'Four tankers caught fire in the eastern Strait of Hormuz on Monday, Iran's navy said in a statement cited by the semi-official Tasnim news agency', blaming mines."
+],
+[
+"2026-12-21",
+"open",
+"open",
+-2,
+"",
+"",
+"https://aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war",
+"Reuters reporting of 2026-12-17 (read as published by Al Jazeera, credited 'Al Jazeera Staff and Reuters'): 'Maritime security sources told Reuters that at least eight of the tankers were hit by Iran' over a 24-hour period, near Basra, off…"
 ]
 ]
 },
@@ -3183,8 +3193,8 @@
 "cards/2026-us-appropriations-lapse.ko.json": "d2cf55",
 "cards/2026-us-excess-capacity-tariffs.json": "c9f12a",
 "cards/2026-us-excess-capacity-tariffs.ko.json": "ff1b60",
-"cards/2026-us-iran-war-oil.json": "06de54",
-"cards/2026-us-iran-war-oil.ko.json": "c4f4a4",
+"cards/2026-us-iran-war-oil.json": "48a8c8",
+"cards/2026-us-iran-war-oil.ko.json": "0017e2",
 "cards/2026-us-private-credit-defaults.json": "a15516",
 "cards/2026-us-private-credit-defaults.ko.json": "676711",
 "cards/2027-us-debt-limit.json": "ec086d",
