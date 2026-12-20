@@ -1,0 +1,396 @@
+{
+ "n": 5,
+ "date": "2026-12-21",
+ "snapshot": {
+  "rule": "v4",
+  "record": "records/us/2026/2026-12-18.json",
+  "state": "Watch",
+  "state_index": 1,
+  "score": 50,
+  "ofr_date": "2026-12-16",
+  "since": "2026-12-15",
+  "typical_days": 15,
+  "past": {
+   "first_year": 2004,
+   "share": 13,
+   "any": 14,
+   "recent": {
+    "first_year": 2020,
+    "share": 19,
+    "any": 16
+   }
+  },
+  "checks": {
+   "as_of": "2026-12-19",
+   "measures": 38,
+   "met": 1,
+   "checked": 5,
+   "shows": [
+    {
+     "en": "Fed raises rates as inflation re-accelerates",
+     "ko": "물가 재상승 속 연준의 금리 인상"
+    },
+    {
+     "en": "Japan: Bank of Japan rate rises and weak yen",
+     "ko": "일본: 일본은행 금리 인상과 엔화 약세"
+    }
+   ]
+  },
+  "cards": {
+   "open": 20,
+   "worse": 2,
+   "eased": 0,
+   "resolved": 1
+  },
+  "sectors": {
+   "changed": [],
+   "strained": [
+    "financials",
+    "energy",
+    "materials",
+    "industrials",
+    "technology"
+   ],
+   "quiet": [
+    "utilities"
+   ],
+   "normal": [
+    "real_estate",
+    "consumer_discretionary",
+    "health_care",
+    "communication",
+    "consumer_staples"
+   ]
+  }
+ },
+ "en": {
+  "title": "Back to Watch. Three central banks raised, England held by one vote.",
+  "desc": "AFMX Weekly No. 5: Watch again with the OFR rank at 50, oil down to $83 while tankers burned in the Strait of Hormuz, rate rises in Japan, the euro area and Indonesia, and the dates ahead.",
+  "lead": "AFMX tracks what is still unresolved after the headlines move on.",
+  "score_p": "The state moved back up from Calm to Watch on December 15, one week after it moved down. These are the shares of past Watch days that were followed by a fall of more than 10% in the US stock market within three months.",
+  "score_note": "These are counts from the past, not a forecast.",
+  "score_more": "Under rule v4 the state moves up the same day the OFR rank reaches 50 and moves down only after five data days below it. The rank was 43 on the data of December 9 and 50 on December 16, right on the line between Calm and Watch. A rank this close to 50 can move the state either way within days, and the past share for Watch days is no higher than for any day.",
+  "cards_p": "Of 23 cards, 20 are open, 2 got worse and 1 was resolved. None changed state this week. Eight cards got new facts.",
+  "relief": [
+   {
+    "h": "Oil fell below $85.",
+    "p": "Brent crude was $83.33 on December 15, down from $101.36 a week earlier. Our price check no longer finds this risk in prices: Brent is now near the middle of its last five years. The measure it did not move: 60 days in a row with no reported attack on shipping in the Strait of Hormuz. On December 14 four tankers caught fire there, which Iran's navy blamed on mines, so that count went back to 0 of 60.",
+    "more": [
+     "The card also needs Brent below $80 on 20 trading days in a row. It is $3.33 above that line.",
+     "Iran's navy said the strait stays mined and closed to ships it says break its rules. US Central Command disputes this. The card counts a closure only if the strait is closed to commercial traffic, so this is not counted as worse.",
+     "We found the tanker fires a day late: earlier checks searched for attacks and missed the December reports. The fires and the navy statement are as reported by Reuters; we read them in a republished copy."
+    ],
+    "src": [
+     [
+      "The oil card",
+      "https://github.com/ksjaj-hub/risk-ledger/blob/main/events/2026-us-iran-war-oil.json"
+     ]
+    ]
+   },
+   {
+    "h": "England held its rate.",
+    "p": "The Bank of England kept Bank Rate at 4% on December 16, by 5 votes to 4, and lowered its expected inflation peak from about 5% to about 4%. That is 1 of the 2 meetings in a row without a rise that the UK card needs. The measure it did not move: UK inflation lower three months running. November was 3.6%, the same as October, so the count stays at 0 of 3.",
+    "more": [
+     "The four other members voted for a rise to 4.25%. The Bank says a further increase as soon as February is possible."
+    ],
+    "src": [
+     [
+      "The UK card",
+      "https://github.com/ksjaj-hub/risk-ledger/blob/main/events/2026-uk-inflation-bank-rate.json"
+     ]
+    ]
+   }
+  ],
+  "counter": {
+   "h": "Eurozone inflation at 3.7% after the ECB raises rates to 2.75%",
+   "p": "Energy prices, up 18.9% in September, are a large part of the rise. Brent has since fallen from an October average of $124 to under $100. If that holds, inflation could turn down without further ECB rises, and this card may be the oil card counted twice."
+  },
+  "new": [
+   {
+    "h": "Japan raised to 1.5%.",
+    "p": "The Bank of Japan raised its policy rate from about 1.25% to about 1.5% on December 18, by 7 votes to 2, effective December 21. A poll before the meeting expected exactly that. The Japan card counts the meeting toward resolved only if the Nikkei 225 falls no more than 3% on the day and the next trading day, December 21, so it is not counted yet.",
+    "more": [
+     "The yen was 161.33 per dollar on December 11, weaker than on about 97% of days in the last five years. The card needs it below 155 for 20 trading days."
+    ],
+    "src": [
+     "Bank of Japan statement, December 18",
+     "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf"
+    ]
+   },
+   {
+    "h": "The ECB and Bank Indonesia raised too.",
+    "p": "The ECB raised its deposit rate by a quarter point to 2.75% on December 17, and euro area inflation for November was 3.7%, down from 4.0%. Bank Indonesia raised by a quarter point to 6.25% on December 16, its second rise in a row. Neither rise was large enough to count as worse on its card.",
+    "more": [
+     "These two were read at the ECB, Eurostat and Bank Indonesia by our checks this week. We did not read them again for this note."
+    ],
+    "src": [
+     "The euro area card",
+     "https://github.com/ksjaj-hub/risk-ledger/blob/main/events/2026-eurozone-inflation-ecb.json"
+    ]
+   },
+   {
+    "h": "Three more short questions.",
+    "p": "Producer prices up 0.5% or more (we said 40%): no, they fell 0.1%. Import prices up 0.5% or more (55%): yes, up 0.8%. Core producer prices up 0.4% or more (50%): the release says 0.4%, but our automatic reading has not scored it yet. Over eight scored questions we are at 0.18, against 0.25 for always saying 50%.",
+    "src": [
+     "Questions and scores",
+     "https://github.com/ksjaj-hub/risk-ledger/blob/main/questions/README.md"
+    ]
+   },
+   {
+    "h": "China's November numbers.",
+    "p": "Retail sales rose 0.5% from a year earlier. Property investment for January to November was down 22.1%. The China card's conditions are unchanged.",
+    "src": [
+     "The China card",
+     "https://github.com/ksjaj-hub/risk-ledger/blob/main/events/2026-china-domestic-demand-property.json"
+    ]
+   }
+  ],
+  "sectors_p": "No sector changed step since No. 4.",
+  "sectors_more": "The step counts how many open cards reach a sector and how strong the link has been in past data. It says nothing about which way prices will go.",
+  "dates_p": "This is a sample of the briefing planned for members before each scheduled event. This one is free.",
+  "dates": [
+   {
+    "d": "Mon, Dec 21",
+    "t": "",
+    "h": "The Nikkei close that settles Japan's test",
+    "more": [
+     "If the Nikkei 225 fell no more than 3% on December 18 and on December 21, the Bank of Japan meeting counts as 1 of the card's 2 measures for resolved. The other needs the yen below 155 for 20 trading days, so the card cannot close this week.",
+     "Would make it worse: a fall of more than 5% in a day, confirmed currency intervention, or the 10-year yield above 3.00%. It was 2.701% on December 17."
+    ]
+   },
+   {
+    "d": "Wed, Dec 23",
+    "t": "8:30 a.m. ET",
+    "h": "US PCE inflation for November, and third-quarter GDP",
+    "more": [
+     "Two short questions, written on December 4: PCE prices up 0.3% or more on the month (45%) and core up 0.3% or more (45%). Since then November consumer prices came in at -0.1% and core at +0.2%, which we did not know when we wrote them.",
+     "The Fed card counts consumer prices (CPI), so PCE does not change its count."
+    ]
+   },
+   {
+    "d": "Wed, Dec 30",
+    "t": "2:00 p.m. ET",
+    "h": "Minutes of the Fed's December meeting",
+    "more": [
+     "No card condition is counted from the minutes."
+    ]
+   },
+   {
+    "d": "Wed, Jan 6",
+    "t": "",
+    "h": "Euro area inflation for December, first estimate",
+    "more": [
+     "The euro card counts the final figure, due January 19. It needs inflation lower three months running and stands at 1 of 3."
+    ]
+   },
+   {
+    "d": "Fri, Jan 8",
+    "t": "8:30 a.m. ET",
+    "h": "US jobs report for December",
+    "more": [
+     "No card condition is counted from the jobs report."
+    ]
+   },
+   {
+    "d": "Wed, Jan 13",
+    "t": "8:30 a.m. ET",
+    "h": "US consumer prices for December",
+    "more": [
+     "The next number the Fed card counts. It needs the 12-month rate lower two months running. November was 3.7%."
+    ]
+   }
+  ],
+  "dates_src": [
+   [
+    "BLS release schedule, January",
+    "https://www.bls.gov/schedule/2027/01_sched_list.htm"
+   ],
+   [
+    "BEA release schedule",
+    "https://www.bea.gov/news/schedule"
+   ],
+   [
+    "Fed calendar",
+    "https://www.federalreserve.gov/newsevents/2026-december.htm"
+   ],
+   [
+    "BLS producer prices, December 15",
+    "https://www.bls.gov/news.release/ppi.nr0.htm"
+   ],
+   [
+    "BLS import prices, December 17",
+    "https://www.bls.gov/news.release/ximpim.nr0.htm"
+   ],
+   [
+    "Dates read from official calendars",
+    "https://github.com/ksjaj-hub/risk-ledger/blob/main/calendar/official.json"
+   ]
+  ],
+  "about": "AFMX describes risk conditions using a published rule, now at <a href=\"https://github.com/ksjaj-hub/risk-ledger/blob/main/rules/v4.md\">version 4</a> with three states. The number at the top is where one official index stands against its own past. It is not a forecast. The conditions on each card were written before the outcomes were known, and the record cannot be edited afterwards. Each card also shows how its conditions are counted in numbers, the case against our reading, similar past events, whether market prices show the risk, and odds with a deadline that are scored in public. Nothing here is advice to buy or sell anything."
+ },
+ "ko": {
+  "title": "다시 주의. 중앙은행 세 곳이 올렸고, 영국은 한 표 차로 멈췄습니다.",
+  "desc": "AFMX 주간 글 5호: OFR 순위 50으로 다시 주의, 호르무즈 해협에서 유조선이 불타는 사이 83달러로 내린 유가, 일본·유로 지역·인도네시아의 금리 인상, 다가오는 날짜.",
+  "lead": "AFMX는 뉴스가 지나간 뒤에도 해결되지 않고 남아 있는 것을 추적합니다.",
+  "score_p": "12월 15일 상태가 평온에서 주의로 다시 올라갔습니다. 내려온 지 한 주 만입니다. 아래는 과거 주의였던 날 뒤 석 달 안에 미국 주식시장이 10% 넘게 내린 비율입니다.",
+  "score_note": "과거에 센 것이고 예측이 아닙니다.",
+  "score_more": "규칙 4판에서는 OFR 순위가 50에 닿는 날 바로 올라가고, 내려갈 때는 자료가 있는 날 닷새 연속 50 아래여야 합니다. 순위는 12월 9일 자료에서 43, 12월 16일 자료에서 50으로 평온과 주의의 경계에 있습니다. 50에 이만큼 가까우면 며칠 안에 어느 쪽으로든 바뀔 수 있고, 과거 주의였던 날의 비율도 아무 날보다 높지 않습니다.",
+  "cards_p": "카드 23건 가운데 20건이 열려 있고, 2건은 나빠졌고, 1건은 해소됐습니다. 이번 주에 상태가 바뀐 카드는 없고, 8건에 새 사실이 더해졌습니다.",
+  "relief": [
+   {
+    "h": "유가가 85달러 아래로 내렸습니다.",
+    "p": "브렌트유는 12월 15일 83.33달러로, 한 주 전 101.36달러에서 내렸습니다. 저희 가격 대조에서도 이제 이 리스크가 가격에 보이지 않습니다. 지난 5년 가운데 중간쯤입니다. 움직이지 않은 기준: 호르무즈 해협에서 선박 공격 보도가 없는 날이 60일 연속. 12월 14일 그곳에서 유조선 네 척에 불이 났고 이란 해군은 기뢰 탓이라고 했으므로, 60일 중 0일로 돌아갔습니다.",
+    "more": [
+     "이 카드는 브렌트유가 20거래일 연속 80달러 아래인 것도 요구합니다. 지금은 그 선보다 3.33달러 높습니다.",
+     "이란 해군은 해협에 기뢰가 깔려 있고 자기들 규칙을 어기는 배에는 닫혀 있다고 했고, 미군 중부사령부는 이를 부인합니다. 카드는 상선 전체에 닫혔을 때만 악화로 세므로 이것은 악화로 세지 않았습니다.",
+     "유조선 화재는 하루 늦게 찾았습니다. 이전 점검이 공격 보도를 찾았지만 12월 보도를 놓쳤습니다. 화재와 해군 발표는 로이터 보도이고, 저희는 다른 곳에 옮겨 실린 기사로 읽었습니다."
+    ],
+    "src": [
+     [
+      "원유 카드",
+      "https://github.com/ksjaj-hub/risk-ledger/blob/main/events/2026-us-iran-war-oil.json"
+     ]
+    ]
+   },
+   {
+    "h": "영국은 금리를 동결했습니다.",
+    "p": "영국 중앙은행은 12월 16일 기준금리를 4%로 유지했고 표결은 5 대 4였으며, 물가 정점 전망을 약 5%에서 약 4%로 낮췄습니다. 영국 카드가 요구하는 '인상 없는 회의 두 번 연속' 중 1번입니다. 움직이지 않은 기준: 영국 물가가 석 달 연속 내려가는 것. 11월은 3.6%로 10월과 같아 3개월 중 0개월 그대로입니다.",
+    "more": [
+     "나머지 네 명은 4.25%로 올리자고 했습니다. 영국 중앙은행은 이르면 2월에 더 올릴 수 있다고 했습니다."
+    ],
+    "src": [
+     [
+      "영국 카드",
+      "https://github.com/ksjaj-hub/risk-ledger/blob/main/events/2026-uk-inflation-bank-rate.json"
+     ]
+    ]
+   }
+  ],
+  "counter": {
+   "h": "유로존 물가 3.7%, 유럽중앙은행은 금리를 2.75%로 인상",
+   "p": "물가 상승에서 에너지가 큰 몫을 차지합니다(9월 에너지 18.9% 상승). 그 뒤 브렌트유는 10월 평균 124달러에서 100달러 아래로 내려왔습니다. 이 흐름이 이어지면 ECB가 더 올리지 않아도 물가가 꺾일 수 있고, 이 카드는 유가 카드를 두 번 센 것일 수 있습니다."
+  },
+  "new": [
+   {
+    "h": "일본이 1.5%로 올렸습니다.",
+    "p": "일본은행은 12월 18일 정책금리를 약 1.25%에서 약 1.5%로 올렸고 표결은 7 대 2였으며, 12월 21일부터 적용됩니다. 회의 전 설문의 예상과 같습니다. 일본 카드는 당일과 다음 거래일인 12월 21일 닛케이 225가 3% 넘게 내리지 않아야 이 회의를 해소 쪽으로 세므로, 아직 세지 않았습니다.",
+    "more": [
+     "엔화는 12월 11일 달러당 161.33엔으로, 지난 5년 가운데 약 97%의 날보다 약했습니다. 카드는 20거래일 연속 155 아래를 요구합니다."
+    ],
+    "src": [
+     "일본은행 12월 18일 발표",
+     "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf"
+    ]
+   },
+   {
+    "h": "유럽중앙은행과 인도네시아도 올렸습니다.",
+    "p": "유럽중앙은행은 12월 17일 예금금리를 0.25%포인트 올려 2.75%로 했고, 유로 지역 11월 물가는 3.7%로 4.0%에서 내렸습니다. 인도네시아 중앙은행은 12월 16일 0.25%포인트 올려 6.25%로 했고, 두 번 연속 인상입니다. 두 인상 모두 각 카드에서 악화로 셀 만큼 크지 않았습니다.",
+    "more": [
+     "이 두 건은 이번 주 저희 점검이 유럽중앙은행, 유로스타트, 인도네시아 중앙은행에서 읽은 것이고, 이 글을 쓰며 다시 읽지는 않았습니다."
+    ],
+    "src": [
+     "유로 지역 카드",
+     "https://github.com/ksjaj-hub/risk-ledger/blob/main/events/2026-eurozone-inflation-ecb.json"
+    ]
+   },
+   {
+    "h": "짧은 질문 세 개 더.",
+    "p": "생산자물가 0.5% 이상 상승(40%): 아님, 0.1% 내렸습니다. 수입물가 0.5% 이상 상승(55%): 맞음, 0.8% 올랐습니다. 근원 생산자물가 0.4% 이상 상승(50%): 발표문에는 0.4%로 나와 있지만 저희 자동 판독이 아직 채점하지 않았습니다. 채점한 8문항의 점수는 0.18이고, 늘 50%라고 답하면 0.25입니다.",
+    "src": [
+     "질문과 채점",
+     "https://github.com/ksjaj-hub/risk-ledger/blob/main/questions/README.md"
+    ]
+   },
+   {
+    "h": "중국 11월 숫자.",
+    "p": "소매판매는 1년 전보다 0.5% 늘었습니다. 1~11월 부동산 투자는 22.1% 줄었습니다. 중국 카드의 조건 충족 수는 그대로입니다.",
+    "src": [
+     "중국 카드",
+     "https://github.com/ksjaj-hub/risk-ledger/blob/main/events/2026-china-domestic-demand-property.json"
+    ]
+   }
+  ],
+  "sectors_p": "4호 뒤로 단계가 바뀐 섹터는 없습니다.",
+  "sectors_more": "단계는 열린 카드가 그 섹터에 몇 건 닿는지, 과거 자료에서 그 연결이 얼마나 뚜렷했는지를 셉니다. 주가가 어느 쪽으로 갈지는 말하지 않습니다.",
+  "dates_p": "앞으로 회원에게 사건 전에 보낼 브리핑의 견본입니다. 이번 것은 무료입니다.",
+  "dates": [
+   {
+    "d": "12월 21일 (월)",
+    "t": "",
+    "h": "일본 시험을 가를 닛케이 종가",
+    "more": [
+     "닛케이 225가 12월 18일과 21일 모두 3% 넘게 내리지 않았다면, 일본은행 회의가 카드의 해소 기준 2개 중 1개로 셉니다. 나머지 하나는 엔화가 20거래일 연속 155 아래여야 하므로 이번 주에 카드가 닫히지는 않습니다.",
+     "나빠지는 경우: 하루에 5% 넘게 하락, 확인된 외환 개입, 10년 국채 금리 3.00% 위. 12월 17일 값은 2.701%였습니다."
+    ]
+   },
+   {
+    "d": "12월 23일 (수)",
+    "t": "한국 밤 10:30",
+    "h": "미국 11월 PCE 물가와 3분기 GDP",
+    "more": [
+     "12월 4일에 적은 짧은 질문 두 개: PCE 물가 전월보다 0.3% 이상 상승(45%), 근원 0.3% 이상 상승(45%). 그 뒤 11월 소비자물가가 -0.1%, 근원 +0.2%로 나왔는데, 질문을 쓸 때는 몰랐던 숫자입니다.",
+     "연준 카드는 CPI로 세므로 PCE는 조건 충족 수를 바꾸지 않습니다."
+    ]
+   },
+   {
+    "d": "12월 31일 (목)",
+    "t": "한국 새벽 4:00",
+    "h": "연준 12월 회의 의사록",
+    "more": [
+     "의사록으로 세는 카드 조건은 없습니다. 미국 현지로는 12월 30일 오후 2시입니다."
+    ]
+   },
+   {
+    "d": "1월 6일 (수)",
+    "t": "",
+    "h": "유로 지역 12월 물가 속보치",
+    "more": [
+     "유로 카드는 1월 19일에 나오는 확정치로 셉니다. 석 달 연속 내려가야 하고 지금은 3개월 중 1개월입니다."
+    ]
+   },
+   {
+    "d": "1월 8일 (금)",
+    "t": "한국 밤 10:30",
+    "h": "미국 12월 고용보고서",
+    "more": [
+     "고용보고서로 세는 카드 조건은 없습니다."
+    ]
+   },
+   {
+    "d": "1월 13일 (수)",
+    "t": "한국 밤 10:30",
+    "h": "미국 12월 소비자물가",
+    "more": [
+     "연준 카드가 세는 다음 숫자입니다. 1년 전 대비 상승률이 두 달 연속 내려가야 하며, 11월은 3.7%였습니다."
+    ]
+   }
+  ],
+  "dates_src": [
+   [
+    "노동통계국 1월 발표 일정",
+    "https://www.bls.gov/schedule/2027/01_sched_list.htm"
+   ],
+   [
+    "경제분석국 발표 일정",
+    "https://www.bea.gov/news/schedule"
+   ],
+   [
+    "연준 일정",
+    "https://www.federalreserve.gov/newsevents/2026-december.htm"
+   ],
+   [
+    "노동통계국 12월 15일 생산자물가",
+    "https://www.bls.gov/news.release/ppi.nr0.htm"
+   ],
+   [
+    "노동통계국 12월 17일 수입물가",
+    "https://www.bls.gov/news.release/ximpim.nr0.htm"
+   ],
+   [
+    "공식 일정표에서 읽은 날짜",
+    "https://github.com/ksjaj-hub/risk-ledger/blob/main/calendar/official.json"
+   ]
+  ],
+  "about": "AFMX는 공개된 규칙으로 리스크 상태를 설명합니다. 규칙은 지금 3단계인 <a href=\"https://github.com/ksjaj-hub/risk-ledger/blob/main/rules/v4.ko.md\">4판</a>입니다. 맨 위 숫자는 공인 지수 하나가 자기 과거 기록 가운데 어디쯤인지를 나타내며, 예측이 아닙니다. 카드의 조건은 결과를 알기 전에 적었고, 기록은 나중에 고칠 수 없습니다. 카드마다 조건을 숫자로 세는 방법, 저희 해석에 대한 반론, 과거 비슷한 사건, 리스크가 시장 가격에 보이는지, 공개 채점하는 확률과 기한도 함께 보여 줍니다. 무엇을 사거나 팔라는 조언이 아닙니다."
+ }
+}
