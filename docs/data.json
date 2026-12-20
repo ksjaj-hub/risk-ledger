@@ -972,6 +972,16 @@
 "",
 "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
 "Ministry of Finance JGB interest rate file for December: the 10-year yield closed between 2.586% (2026-12-11) and 2.810% (2026-12-03) from December 1 to 11, below the 3.00% line."
+],
+[
+"2026-12-18",
+"open",
+"open",
+-2,
+"",
+"",
+"https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218b.pdf",
+"Bank of Japan summary of the December 2026 meeting: the short-term policy rate is 'raised to \"around 1.5%\"' from 'around 1.25%'; 'The Bank will continue to raise the policy interest rate'."
 ]
 ]
 },
