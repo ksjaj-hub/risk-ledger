@@ -7,16 +7,17 @@ Past frequency, not a forecast: 13% of Watch days since 2004 were followed by a 
 
 Back to Watch. Three central banks raised, England held by one vote.
 
-Of 23 cards, 20 are open, 2 got worse and 1 was resolved. None changed state this week. Eight cards got new facts.
+Of 23 cards, 20 are open, 2 got worse and 1 was resolved. None changed state this week. Nine cards got new facts.
 
 GOOD NEWS THAT LEFT THE RISK IN PLACE
-- Oil fell below $85. Brent crude was $83.33 on December 15, down from $101.36 a week earlier. Our price check no longer finds this risk in prices: Brent is now near the middle of its last five years. The measure it did not move: 60 days in a row with no reported attack on shipping in the Strait of Hormuz. On December 14 four tankers caught fire there, which Iran's navy blamed on mines, so that count went back to 0 of 60.
+- Oil fell below $85. Brent crude was $83.33 on December 15, down from $101.36 a week earlier. Our price check no longer finds this risk in prices: Brent is now near the middle of its last five years. The measure it did not move: 60 days in a row with no reported attack on shipping in the Strait of Hormuz. On December 14 four tankers caught fire there, which Iran's navy blamed on mines, so that count went back to 0 of 60. On December 17 Reuters reported at least eight tankers hit by Iran in a day, so the count now starts again from December 17.
 - England held its rate. The Bank of England kept Bank Rate at 4% on December 16, by 5 votes to 4, and lowered its expected inflation peak from about 5% to about 4%. That is 1 of the 2 meetings in a row without a rise that the UK card needs. The measure it did not move: UK inflation lower three months running. November was 3.6%, the same as October, so the count stays at 0 of 3.
 
 NEW FACTS THIS WEEK
 - Japan raised to 1.5%. The Bank of Japan raised its policy rate from about 1.25% to about 1.5% on December 18, by 7 votes to 2, effective December 21. A poll before the meeting expected exactly that. The Japan card counts the meeting toward resolved only if the Nikkei 225 falls no more than 3% on the day and the next trading day, December 21, so it is not counted yet. https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf
 - The ECB and Bank Indonesia raised too. The ECB raised its deposit rate by a quarter point to 2.75% on December 17, and euro area inflation for November was 3.7%, down from 4.0%. Bank Indonesia raised by a quarter point to 6.25% on December 16, its second rise in a row. Neither rise was large enough to count as worse on its card. https://github.com/ksjaj-hub/risk-ledger/blob/main/events/2026-eurozone-inflation-ecb.json
 - Three more short questions. Producer prices up 0.5% or more (we said 40%): no, they fell 0.1%. Import prices up 0.5% or more (55%): yes, up 0.8%. Core producer prices up 0.4% or more (50%): the release says 0.4%, but our automatic reading has not scored it yet. Over eight scored questions we are at 0.18, against 0.25 for always saying 50%. https://github.com/ksjaj-hub/risk-ledger/blob/main/questions/README.md
+- France passed its 2027 budget. The government survived four final no-confidence votes on December 18, so all parts of the 2027 budget are approved, passed without a vote under Article 49.3. It aims to cut the deficit from a projected 5.4% of output this year to 5.0% in 2027. The France card is not resolved until the law is published in the official journal. https://github.com/ksjaj-hub/risk-ledger/blob/main/events/2026-france-budget-deficit.json
 - China's November numbers. Retail sales rose 0.5% from a year earlier. Property investment for January to November was down 22.1%. The China card's conditions are unchanged. https://github.com/ksjaj-hub/risk-ledger/blob/main/events/2026-china-domestic-demand-property.json
 
 DATES AHEAD
