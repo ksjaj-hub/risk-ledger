@@ -1014,7 +1014,7 @@
 "ko": "5년 국채에 반영된 기대 물가",
 "unit": "pct",
 "value": 2.13,
-"as_of": "2026-12-18",
+"as_of": "2026-12-21",
 "percentile_5y": 8,
 "shows": false,
 "rule": "high_in_5y"
