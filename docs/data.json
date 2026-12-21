@@ -430,7 +430,7 @@
 "A ceasefire with every sanction still in place: the limits on Russian oil, tankers and banks are what reach prices"
 ],
 "last_date": "2026-11-30",
-"checked": "2026-12-18",
+"checked": "2026-12-21",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -468,7 +468,7 @@
 "One company's strong results"
 ],
 "last_date": "2026-12-15",
-"checked": "2026-12-17",
+"checked": "2026-12-20",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -517,7 +517,7 @@
 "One monthly rise in house prices: the Board expects falling prices and turnover to weigh on dwelling investment"
 ],
 "last_date": "2026-12-09",
-"checked": "2026-12-17",
+"checked": "2026-12-20",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -564,7 +564,7 @@
 "Market forecasts of cuts: the condition is a decision by the Committee"
 ],
 "last_date": "2026-12-10",
-"checked": "2026-12-18",
+"checked": "2026-12-21",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -611,7 +611,7 @@
 "A fall in gasoline prices alone: the Bank expects inflation to average 3% in 2027"
 ],
 "last_date": "2026-12-09",
-"checked": "2026-12-17",
+"checked": "2026-12-20",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -657,7 +657,7 @@
 "Announcements of stimulus without subsequent improvement in the monthly data"
 ],
 "last_date": "2026-12-15",
-"checked": "2026-12-17",
+"checked": "2026-12-20",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -705,7 +705,7 @@
 "A single lower inflation reading"
 ],
 "last_date": "2026-12-17",
-"checked": "2026-12-17",
+"checked": "2026-12-20",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -753,7 +753,7 @@
 "A hike that was fully priced in being delivered as expected"
 ],
 "last_date": "2026-12-11",
-"checked": "2026-12-18",
+"checked": "2026-12-21",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -800,8 +800,8 @@
 "A special law that only carries the previous year's budget into 2027",
 "The yield gap to Germany narrowing for a few days"
 ],
-"last_date": "2026-11-29",
-"checked": "2026-12-18",
+"last_date": "2026-12-21",
+"checked": "2026-12-21",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -812,6 +812,18 @@
 "nres": [
 0,
 2
+],
+"chg": [
+[
+"2026-12-21",
+"open",
+"open",
+-2,
+"",
+"",
+"https://www.thestar.com.my/news/world/2026/12/19/french-government-passes-budget-after-surviving-all-no-confidence-votes",
+"Reuters, Paris, 2026-12-18 (read as republished by The Star): 'France's government finally secured a 2027 budget on Friday'; 'The government survived four final no-confidence measures on Friday, which means all parts of the 2027 budget…"
+]
 ]
 },
 {
@@ -838,7 +850,7 @@
 ],
 "last_date": "2026-12-09",
 "status_since": "2026-12-06",
-"checked": "2026-12-17",
+"checked": "2026-12-20",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -902,7 +914,7 @@
 "Net capital inflows that come from government bond sales abroad while foreigners sell shares"
 ],
 "last_date": "2026-12-16",
-"checked": "2026-12-18",
+"checked": "2026-12-21",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -949,8 +961,8 @@
 "Single-day rebounds (the Nikkei rose 3.91% on 2026-11-24 and fell 2.78% on 2026-11-25)",
 "Verbal warnings by officials against excessive currency moves"
 ],
-"last_date": "2026-12-18",
-"checked": "2026-12-18",
+"last_date": "2026-12-21",
+"checked": "2026-12-21",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -982,6 +994,16 @@
 "",
 "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218b.pdf",
 "Bank of Japan summary of the December 2026 meeting: the short-term policy rate is 'raised to \"around 1.5%\"' from 'around 1.25%'; 'The Bank will continue to raise the policy interest rate'."
+],
+[
+"2026-12-21",
+"open",
+"open",
+-2,
+"",
+"",
+"https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
+"Ministry of Finance JGB file: the 10-year yield closed at 2.733% on 2026-12-18, below the 3.00% line; December high so far 2.810% on 2026-12-03."
 ]
 ]
 },
@@ -1008,7 +1030,7 @@
 "Strong export or growth figures: they do not lower borrowing costs"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-18",
+"checked": "2026-12-21",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -1047,7 +1069,7 @@
 ],
 "last_date": "2026-12-10",
 "status_since": "2026-12-10",
-"checked": "2026-12-18",
+"checked": "2026-12-21",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1094,7 +1116,7 @@
 "A few weeks of lower oil prices: the bank noted that oil had eased and still judged inflation risks to the upside"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-18",
+"checked": "2026-12-21",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -1130,7 +1152,7 @@
 "A statement that the banks are resilient: IMF staff said so in the same document that reports the fall in reserves"
 ],
 "last_date": "2026-12-14",
-"checked": "2026-12-18",
+"checked": "2026-12-21",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -1179,7 +1201,7 @@
 "A fall in oil prices that has not yet shown in the CPI"
 ],
 "last_date": "2026-12-17",
-"checked": "2026-12-17",
+"checked": "2026-12-20",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -1240,7 +1262,7 @@
 "Reports that licenses 'will be granted' without confirmed resumed shipments"
 ],
 "last_date": "2026-11-27",
-"checked": "2026-12-18",
+"checked": "2026-12-21",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1348,7 +1370,7 @@
 "Reports of talks or delays without a published change to the proposed rates"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-18",
+"checked": "2026-12-21",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1385,8 +1407,8 @@
 "Announcements of talks without a ceasefire",
 "Single-day falls in oil prices"
 ],
-"last_date": "2026-12-15",
-"checked": "2026-12-17",
+"last_date": "2026-12-21",
+"checked": "2026-12-21",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1409,6 +1431,16 @@
 "",
 "https://boereport.com/2026/12/14/four-tankers-ablaze-in-strait-of-hormuz-iran-says-blaming-mines/",
 "Reuters, 2026-12-14 (Dubai newsroom, read as republished by BOE Report): 'Four tankers caught fire in the eastern Strait of Hormuz on Monday, Iran's navy said in a statement cited by the semi-official Tasnim news agency', blaming mines."
+],
+[
+"2026-12-21",
+"open",
+"open",
+-2,
+"",
+"",
+"https://aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war",
+"Reuters reporting of 2026-12-17 (read as published by Al Jazeera, credited 'Al Jazeera Staff and Reuters'): 'Maritime security sources told Reuters that at least eight of the tankers were hit by Iran' over a 24-hour period, near Basra, off…"
 ]
 ]
 },
@@ -1442,7 +1474,7 @@
 "A one-quarter dip in non-accrual loans at one lender"
 ],
 "last_date": "2026-11-28",
-"checked": "2026-12-18",
+"checked": "2026-12-21",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1479,7 +1511,7 @@
 "Treasury starting extraordinary measures (this postpones the X-date, it does not remove it)"
 ],
 "last_date": "2026-11-27",
-"checked": "2026-12-18",
+"checked": "2026-12-21",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1864,7 +1896,7 @@
 "theme": {
 "main": "2026-fed-rate-hikes",
 "since": "2026-12-14",
-"reviewed": "2026-12-18"
+"reviewed": "2026-12-21"
 },
 "short": {
 "2026-ai-buildout-financing": {
@@ -3159,14 +3191,14 @@
 "cards/2026-eurozone-inflation-ecb.ko.json": "2a764e",
 "cards/2026-fed-rate-hikes.json": "6a1fd2",
 "cards/2026-fed-rate-hikes.ko.json": "1951d9",
-"cards/2026-france-budget-deficit.json": "feba53",
-"cards/2026-france-budget-deficit.ko.json": "59f7a4",
+"cards/2026-france-budget-deficit.json": "fe31a6",
+"cards/2026-france-budget-deficit.ko.json": "3912b9",
 "cards/2026-india-rbi-rate-rise.json": "dabb00",
 "cards/2026-india-rbi-rate-rise.ko.json": "c47556",
 "cards/2026-indonesia-rupiah-bi-rate.json": "e32721",
 "cards/2026-indonesia-rupiah-bi-rate.ko.json": "348bf8",
-"cards/2026-japan-boj-tightening-yen.json": "792e0f",
-"cards/2026-japan-boj-tightening-yen.ko.json": "3a5145",
+"cards/2026-japan-boj-tightening-yen.json": "ef7d47",
+"cards/2026-japan-boj-tightening-yen.ko.json": "b09a8b",
 "cards/2026-korea-bok-rate-rise.json": "2ab319",
 "cards/2026-korea-bok-rate-rise.ko.json": "a49d39",
 "cards/2026-nvidia-sec-and-leadership.json": "fc61c9",
@@ -3183,8 +3215,8 @@
 "cards/2026-us-appropriations-lapse.ko.json": "d2cf55",
 "cards/2026-us-excess-capacity-tariffs.json": "c9f12a",
 "cards/2026-us-excess-capacity-tariffs.ko.json": "ff1b60",
-"cards/2026-us-iran-war-oil.json": "06de54",
-"cards/2026-us-iran-war-oil.ko.json": "c4f4a4",
+"cards/2026-us-iran-war-oil.json": "48a8c8",
+"cards/2026-us-iran-war-oil.ko.json": "0017e2",
 "cards/2026-us-private-credit-defaults.json": "a15516",
 "cards/2026-us-private-credit-defaults.ko.json": "676711",
 "cards/2027-us-debt-limit.json": "ec086d",

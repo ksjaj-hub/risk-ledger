@@ -146,6 +146,14 @@
    "sources": [
     "https://boereport.com/2026/12/14/four-tankers-ablaze-in-strait-of-hormuz-iran-says-blaming-mines/"
    ]
+  },
+  {
+   "date": "2026-12-21",
+   "status": "open",
+   "note": "Reuters reporting of 2026-12-17 (read as published by Al Jazeera, credited 'Al Jazeera Staff and Reuters'): 'Maritime security sources told Reuters that at least eight of the tankers were hit by Iran' over a 24-hour period, near Basra, off Ras al-Khafji, off Fujairah and in the Strait of Hormuz, where 'a tanker was also struck by an unknown projectile early on Thursday while trying to cross the Strait of Hormuz'. Iran did not immediately respond. The 60-day count of days without a reported attack restarts at 0 from 2026-12-17. The article does not say the strait is closed to commercial traffic, so the worsening condition is not counted. Conditions and forecast unchanged.",
+   "sources": [
+    "https://aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war"
+   ]
   }
  ],
  "note": "Not investment advice. Forecasts are AFMX's own judgment, scored in public.",
@@ -190,7 +198,7 @@
    {
     "side": "resolved",
     "measure": "60 days in a row with no reported attack on commercial shipping in or around the Strait of Hormuz",
-    "latest": "0 of 60. Last reported incident: 2026-12-14, four tankers on fire in the eastern Strait of Hormuz, which Iran's navy blames on mines (Reuters)",
+    "latest": "0 of 60. Last reported incident: 2026-12-17, a tanker struck by an unknown projectile while trying to cross the Strait of Hormuz; maritime security sources told Reuters at least eight tankers were hit by Iran over 24 hours",
     "state": "not_met"
    },
    {
