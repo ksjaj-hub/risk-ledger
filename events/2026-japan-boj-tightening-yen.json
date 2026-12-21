@@ -149,6 +149,14 @@
     "https://www.fxstreet.com/news/boj-to-raise-rates-by-a-quarter-point-in-december-reuters-poll-202612092334",
     "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv"
    ]
+  },
+  {
+   "date": "2026-12-21",
+   "status": "open",
+   "note": "Ministry of Finance JGB file: the 10-year yield closed at 2.733% on 2026-12-18, below the 3.00% line; December high so far 2.810% on 2026-12-03. Read in GitHub Actions read_official.yml, run 50719045373. The Nikkei part of resolution item 1 still waits for the close of 2026-12-21. Conditions and forecast unchanged.",
+   "sources": [
+    "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv"
+   ]
   }
  ],
  "note": "Not investment advice. Forecasts are AFMX's own judgment, scored in public.",
@@ -215,7 +223,7 @@
    {
     "side": "worsened",
     "measure": "Japan's 10-year government bond yield closes above 3.00%",
-    "latest": "2.701% on 2026-12-17 (Ministry of Finance). December high so far 2.810% on 2026-12-03. No close above 3.00% in December so far",
+    "latest": "2.733% on 2026-12-18 (Ministry of Finance). December high so far 2.810% on 2026-12-03. No close above 3.00% in December so far",
     "state": "not_reached"
    }
   ]
