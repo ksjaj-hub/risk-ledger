@@ -213,6 +213,11 @@ def own_cards(cards, asof):
 # ---------- page ----------
 def page(m):
     e, pc = html.escape, lambda x: f"{round(x * 100)}%"
+    # one look for every number and date on the page, as on the main site: scores to 3 decimals, dates as "Dec 12, 2026" / "2026.12.12"
+    n3 = lambda v: f"{v:.3f}"
+    MON = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+    den = lambda d: f"{MON[int(d[5:7]) - 1]} {int(d[8:10])}, {d[:4]}"
+    dko = lambda d: d[:10].replace("-", ".")
     two = lambda en, ko, tag="p", cls="": f'<{tag}{" class=" + chr(34) + cls + chr(34) if cls else ""}><span lang="en">{en}</span><span lang="ko">{ko}</span></{tag}>'
     s, x, nd = m["scoring"], m["scoring"]["if_exactly_right"], m["scoring"]["next_deadline"]
     b = []
@@ -221,8 +226,8 @@ def page(m):
                  "AFMX 카드의 확률은 저희 판단입니다. 이 페이지는 그 판단을 계산으로 점검합니다. 어떻게 채점하는지, 같은 종류의 과거 사건은 무엇을 말하는지 적습니다. 아직은 근거가 얇고, 어디가 얇은지도 함께 적습니다.", cls="lead"))
     b.append(two("1. The score", "1. 채점", "h2"))
     if s["settled"]:
-        b.append(two(f'Settled questions: {s["settled"]}. AFMX {s["brier"]}, always 50%: 0.25, always "nothing happens": {s["nothing_happens"]}. Lower is better.',
-                     f'결과가 나온 질문 {s["settled"]}개. AFMX {s["brier"]}, 항상 50%라고 말하면 0.25, 항상 "아무 일도 없다"고 말하면 {s["nothing_happens"]}. 낮을수록 좋습니다.', cls="big"))
+        b.append(two(f'Settled questions: {s["settled"]}. AFMX {n3(s["brier"])}, always 50%: 0.250, always "nothing happens": {n3(s["nothing_happens"])}. Lower is better.',
+                     f'결과가 나온 질문 {s["settled"]}개. AFMX {n3(s["brier"])}, 항상 50%라고 말하면 0.250, 항상 "아무 일도 없다"고 말하면 {n3(s["nothing_happens"])}. 낮을수록 좋습니다.', cls="big"))
         for c in s.get("settled_cards", []):
             said = [(f'{pc(c["p_resolved"])} resolved', f'해소 {pc(c["p_resolved"])}')] if c["resolved"] is not None else []
             said += [(f'{pc(c["p_worsened"])} worsened', f'악화 {pc(c["p_worsened"])}')] if c["worsened"] is not None else []
@@ -230,8 +235,8 @@ def page(m):
             got += [("worsened" if c["worsened"] else "did not worsen", "악화됨" if c["worsened"] else "악화 안 됨")] if c["worsened"] is not None else []
             left = [("The resolved question stays open until the deadline.", "해소 질문은 기한까지 열려 있습니다.")] if c["resolved"] is None else []
             left += [("The worsened question stays open until the deadline.", "악화 질문은 기한까지 열려 있습니다.")] if c["worsened"] is None else []
-            b.append(two(f'{e(c["title"])} (deadline {c["deadline"]}): {", ".join(g[0] for g in got)}. We said {" and ".join(x[0] for x in said)}. AFMX {c["afmx"]:.3f}, always 50% 0.250, "nothing happens" {c["nothing_happens"]:.3f}.' + "".join(" " + x[0] for x in left),
-                         f'{e(c["title_ko"])}(기한 {c["deadline"]}): {", ".join(g[1] for g in got)}. 저희는 {", ".join(x[1] for x in said)}라고 적었습니다. AFMX {c["afmx"]:.3f}, 항상 50% 0.250, "아무 일도 없다" {c["nothing_happens"]:.3f}.' + "".join(" " + x[1] for x in left), cls="su"))
+            b.append(two(f'{e(c["title"])} (deadline {den(c["deadline"])}): {", ".join(g[0] for g in got)}. We said {" and ".join(x[0] for x in said)}. AFMX {c["afmx"]:.3f}, always 50% 0.250, "nothing happens" {c["nothing_happens"]:.3f}.' + "".join(" " + x[0] for x in left),
+                         f'{e(c["title_ko"])}(기한 {dko(c["deadline"])}): {", ".join(g[1] for g in got)}. 저희는 {", ".join(x[1] for x in said)}라고 적었습니다. AFMX {c["afmx"]:.3f}, 항상 50% 0.250, "아무 일도 없다" {c["nothing_happens"]:.3f}.' + "".join(" " + x[1] for x in left), cls="su"))
         if s["settled"] < MIN_SETTLED:
             b.append(two(f"With fewer than {MIN_SETTLED} settled questions this difference can be luck. We make no claim of skill yet.", f"결과가 나온 질문이 {MIN_SETTLED}개보다 적으면 이 차이는 운일 수 있습니다. 아직 실력이라고 말하지 않습니다."))
     else:
@@ -240,13 +245,13 @@ def page(m):
                  f'카드마다 질문이 둘입니다. 기한까지 해소되는가, 기한까지 악화되는가. 점수는 브라이어 점수로, 말한 확률과 실제 결과의 차이를 제곱한 값입니다. 기준 두 가지와 비교합니다. 항상 50%라고 말하기, 그리고 항상 "아무 일도 없다"고 말하기. 어려운 쪽은 뒤의 것입니다. 리스크는 대부분 그대로 남기 때문입니다.'))
     b.append(two("How much can this round prove?", "이번 묶음으로 얼마나 증명할 수 있나", "h3"))
     top = round(x["edge_share_of_top_4_cards"] * 100)
-    b.append(two(f'We can work this out before any result is in. Suppose every probability on the {x["questions"] // 2} open cards were exactly right. We would expect {x["expected_brier"]} against {x["expected_nothing_happens"]} for "nothing happens", and we would still fail to beat that yardstick in about {round(x["chance_no_better_than_nothing_happens"] * 100)} of 100 such rounds by chance alone. So this round is a real test: if we do not beat "nothing happens", that counts against us and we will say so. A win counts for less than it looks, because {top}% of the expected margin comes from four cards where we gave high odds.',
-                 f'결과가 나오기 전에도 계산할 수 있습니다. 열린 카드 {x["questions"] // 2}장의 확률이 모두 정확하다고 가정하면 저희 점수는 {x["expected_brier"]}, "아무 일도 없다"는 {x["expected_nothing_happens"]}로 기대됩니다. 그래도 이런 묶음 100번 가운데 약 {round(x["chance_no_better_than_nothing_happens"] * 100)}번은 운만으로 그 기준을 이기지 못합니다. 그러니 이번 묶음은 실제 시험입니다. "아무 일도 없다"를 이기지 못하면 저희에게 불리한 증거이고, 그대로 적겠습니다. 이기더라도 보이는 것만큼의 증거는 아닙니다. 기대되는 차이의 {top}%가 높은 확률을 적은 카드 네 장에서 나오기 때문입니다.'))
+    b.append(two(f'We can work this out before any result is in. Suppose every probability on the {x["questions"] // 2} open cards were exactly right. We would expect {n3(x["expected_brier"])} against {n3(x["expected_nothing_happens"])} for "nothing happens", and we would still fail to beat that yardstick in about {round(x["chance_no_better_than_nothing_happens"] * 100)} of 100 such rounds by chance alone. So this round is a real test: if we do not beat "nothing happens", that counts against us and we will say so. A win counts for less than it looks, because {top}% of the expected margin comes from four cards where we gave high odds.',
+                 f'결과가 나오기 전에도 계산할 수 있습니다. 열린 카드 {x["questions"] // 2}장의 확률이 모두 정확하다고 가정하면 기대 점수는 저희 {n3(x["expected_brier"])}, "아무 일도 없다" {n3(x["expected_nothing_happens"])}입니다. 그래도 이런 묶음 100번 가운데 약 {round(x["chance_no_better_than_nothing_happens"] * 100)}번은 운만으로 그 기준을 이기지 못합니다. 그러니 이번 묶음은 실제 시험입니다. "아무 일도 없다"를 이기지 못하면 저희에게 불리한 증거이고, 그대로 적겠습니다. 이기더라도 보이는 것만큼의 증거는 아닙니다. 기대되는 차이의 {top}%가 높은 확률을 적은 카드 네 장에서 나오기 때문입니다.'))
     b.append(two("Cards are also not independent: several depend on the same oil price and the same central banks. The calculation above treats them as independent, so the real amount of evidence is smaller than it suggests.",
                  "카드끼리 독립도 아닙니다. 여러 장이 같은 유가와 같은 중앙은행에 달려 있습니다. 위 계산은 카드가 서로 독립이라고 보았으므로 실제 증거는 그보다 적습니다."))
     if nd:
         lab = {"resolved": ("Resolved", "해소"), "neither": ("Neither", "둘 다 아님"), "worsened": ("Worsened", "악화")}
-        b.append(two(f'{"Next" if s["settled"] else "First"} settlement: {e(nd["title"])}, {nd["deadline"]}', f'{"다음" if s["settled"] else "첫"} 채점: {e(nd["title_ko"])}, {nd["deadline"]}', "h3"))
+        b.append(two(f'{"Next" if s["settled"] else "First"} settlement: {e(nd["title"])}, {den(nd["deadline"])}', f'{"다음" if s["settled"] else "첫"} 채점: {e(nd["title_ko"])}, {dko(nd["deadline"])}', "h3"))
         if nd.get("overdue_days"):
             d, n = nd["overdue_days"], nd.get("overdue_cards", 1)
             b.append(two(f'The deadline passed {d} day{"s" if d > 1 else ""} ago and the result is not written in yet. It is scored as soon as it is.',
@@ -279,15 +284,15 @@ def page(m):
             b.append(two(f'History: {f("all")} funding gaps since 1976 lasted more than {r["threshold_days"]} days ({pc(c["all"]["share"])}, 90% range {pc(c["all"]["range90"][0])} to {pc(c["all"]["range90"][1])}). Counting only gaps where agencies actually closed: {f("shutdown")}. Counting only gaps since 1990: {f("since_1990")}.',
                          f'과거: 1976년 이후 예산 공백 {g("all")}이 {r["threshold_days"]}일 넘게 이어졌습니다({pc(c["all"]["share"])}, 90% 범위 {pc(c["all"]["range90"][0])}~{pc(c["all"]["range90"][1])}). 기관이 실제로 문을 닫은 공백만 세면 {g("shutdown")}, 1990년 이후만 세면 {g("since_1990")}입니다.', cls="big2"))
             b.append(two("The answer moves from one in five to one in two depending on which past is counted. That choice is a judgment too.", "어느 과거를 세느냐에 따라 답이 다섯 번에 한 번에서 두 번에 한 번으로 바뀝니다. 그 선택도 판단입니다."))
-            b.append(two(f'AFMX judgment: {pc(r["judgment"]["p_worsened"])} that any worsening condition is reached by {r["deadline"]}. That covers a lapse of any length, so the two numbers answer different questions.',
-                         f'AFMX 판단: {r["deadline"]}까지 악화 조건 가운데 하나라도 닿을 확률 {pc(r["judgment"]["p_worsened"])}. 길이와 상관없이 예산이 끊기는 경우를 모두 포함하므로 두 숫자는 서로 다른 질문의 답입니다.'))
+            b.append(two(f'AFMX judgment: {pc(r["judgment"]["p_worsened"])} that any worsening condition is reached by {den(r["deadline"])}. That covers a lapse of any length, so the two numbers answer different questions.',
+                         f'AFMX 판단: {dko(r["deadline"])}까지 악화 조건 가운데 하나라도 닿을 확률 {pc(r["judgment"]["p_worsened"])}. 길이와 상관없이 예산이 끊기는 경우를 모두 포함하므로 두 숫자는 서로 다른 질문의 답입니다.'))
         elif r["use"] == "ends_by_deadline":
-            b.append(two(f'History: this cycle began on {r["started"]} and has run {r["running_days"]} days. {r["past_cases_that_ran_this_long"]} of {r["cases"]} past cycles ran at least this long, and {r["of_those_ended_by_deadline_day"]} of those had ended by the point the deadline marks (day {r["deadline_day"]}). A simple constant-rate model gives {pc(r["constant_rate_ends_by_deadline"])}, with a 90% range of {pc(r["range90"][0])} to {pc(r["range90"][1])}.',
-                         f'과거: 이번 인상기는 {r["started"]}에 시작해 {r["running_days"]}일째입니다. 과거 인상기 {r["cases"]}번 가운데 {r["past_cases_that_ran_this_long"]}번이 이만큼 이어졌고, 그중 기한에 해당하는 시점({r["deadline_day"]}일째)까지 끝난 것은 {r["of_those_ended_by_deadline_day"]}번입니다. 끝날 가능성이 매일 같다고 보는 단순한 모형으로는 {pc(r["constant_rate_ends_by_deadline"])}, 90% 범위는 {pc(r["range90"][0])}~{pc(r["range90"][1])}입니다.', cls="big2"))
-            b.append(two(f'AFMX judgment: {pc(r["judgment"]["p_resolved"])} resolved by {r["deadline"]}.', f'AFMX 판단: {r["deadline"]}까지 해소 {pc(r["judgment"]["p_resolved"])}.'))
+            b.append(two(f'History: this cycle began on {den(r["started"])} and has run {r["running_days"]} days. {r["past_cases_that_ran_this_long"]} of {r["cases"]} past cycles ran at least this long, and {r["of_those_ended_by_deadline_day"]} of those had ended by the point the deadline marks (day {r["deadline_day"]}). A simple constant-rate model gives {pc(r["constant_rate_ends_by_deadline"])}, with a 90% range of {pc(r["range90"][0])} to {pc(r["range90"][1])}.',
+                         f'과거: 이번 인상기는 {dko(r["started"])}에 시작해 {r["running_days"]}일째입니다. 과거 인상기 {r["cases"]}번 가운데 {r["past_cases_that_ran_this_long"]}번이 이만큼 이어졌고, 그중 기한에 해당하는 시점({r["deadline_day"]}일째)까지 끝난 것은 {r["of_those_ended_by_deadline_day"]}번입니다. 끝날 가능성이 매일 같다고 보는 단순한 모형으로는 {pc(r["constant_rate_ends_by_deadline"])}, 90% 범위는 {pc(r["range90"][0])}~{pc(r["range90"][1])}입니다.', cls="big2"))
+            b.append(two(f'AFMX judgment: {pc(r["judgment"]["p_resolved"])} resolved by {den(r["deadline"])}.', f'AFMX 판단: {dko(r["deadline"])}까지 해소 {pc(r["judgment"]["p_resolved"])}.'))
         else:
             b.append(two(f'History: {lens} days in the {r["cases"]} cases read so far.', f'과거: 지금까지 읽은 {r["cases"]}건은 {lens}일이었습니다.', cls="big2"))
-            b.append(two(f'AFMX judgment: {pc(r["judgment"]["p_resolved"])} resolved by {r["deadline"]}.', f'AFMX 판단: {r["deadline"]}까지 해소 {pc(r["judgment"]["p_resolved"])}.'))
+            b.append(two(f'AFMX judgment: {pc(r["judgment"]["p_resolved"])} resolved by {den(r["deadline"])}.', f'AFMX 판단: {dko(r["deadline"])}까지 해소 {pc(r["judgment"]["p_resolved"])}.'))
         b.append(two("Where it does not fit: " + e(r["fit_en"]), "맞지 않는 부분: " + e(r["fit_ko"]), cls="su"))
         b.append(f'<p class="su">{two(e(r["class_en"]) + ". Lengths in days: " + lens + ".", e(r["class_ko"]) + ". 길이(일): " + lens + ".", "span")} {src}</p></section>')
     rest = m["cards_open"] - len(m["history"])
@@ -304,7 +309,7 @@ def page(m):
         ("A past event rarely matches a card's conditions exactly. Each card says where it does not.", "과거 사건이 카드의 조건과 꼭 맞는 경우는 드뭅니다. 어디가 맞지 않는지 카드마다 적었습니다."),
         ("A forecast is never edited. A change to one fails an automatic check on the repository.", "한 번 적은 예측은 고치지 않습니다. 고치면 저장소의 자동 점검에서 걸립니다."),
         ("Not investment advice.", "투자 조언이 아닙니다."))) + "</ul>")
-    b.append(f'<p class="su">{two("Computed for " + m["as_of"] + ".", m["as_of"] + " 기준 계산.", "span")} <a href="https://github.com/ksjaj-hub/risk-ledger/blob/main/forecasts/README.md" rel="noopener">{two("Rules and method", "규칙과 방법", "span")}</a> · <a href="https://github.com/ksjaj-hub/risk-ledger/blob/main/forecasts/math.json" rel="noopener">{two("All numbers", "전체 숫자", "span")}</a></p>')
+    b.append(f'<p class="su">{two("Computed for " + den(m["as_of"]) + ".", dko(m["as_of"]) + " 기준 계산.", "span")} <a href="https://github.com/ksjaj-hub/risk-ledger/blob/main/forecasts/README.md" rel="noopener">{two("Rules and method", "규칙과 방법", "span")}</a> · <a href="https://github.com/ksjaj-hub/risk-ledger/blob/main/forecasts/math.json" rel="noopener">{two("All numbers", "전체 숫자", "span")}</a></p>')
     return PAGE.replace("__BODY__", "\n".join(b))
 
 
