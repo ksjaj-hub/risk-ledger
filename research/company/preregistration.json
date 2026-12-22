@@ -1,7 +1,7 @@
 {
  "title": "Company events in the ticker box: what is shown, how it is judged, the base rates beside it, and the test",
  "written_on": "2026-12-22",
- "status": "Written after the rules were tuned on filings of 2025-12-20 to 2026-12-22 and before any filing of the test window was read. Not changed afterwards; a later version gets its own file.",
+ "status": "Written after the rules were tuned on filings of 2025-12-20 to 2026-12-22 and before any filing of the test window was read, except the ones named under seen_before_the_test. Not changed once the test sample is drawn; a later version gets its own file.",
  "what_it_is": "For a US-listed company, the ten kinds of event it reported to the SEC itself: open or closed, what closes it, since when, one sentence of the filing, and what happened next to past companies with the same kind of event.",
  "what_it_is_not": [
   "a score or an index",
@@ -114,9 +114,10 @@
   "reader": "Claude, who also wrote the rules. As a check, the project's separate pre-merge verification reads at least 15 of the 60 without seeing the marks."
  },
  "seen_before_the_test": [
-  "All filings with these items of 2025-12-20 to 2026-12-22 (about 2,900): used to write and tune the patterns. Among them every exchange warning the program had closed (192), read against the sentence that closed it, and the later sentences about compliance that it had not counted. An exact re-run on them is not a test.",
+  "All filings with these items of 2025-12-20 to 2026-12-22 (about 2,900): used to write and tune the patterns. Among them every price, size and other exchange warning that the program had closed by a statement of the company (192), read against the sentence that closed it, and the later sentences about compliance that it had not counted. An exact re-run on them is not a test.",
   "105 amended reports filed 2025-01 to 2026-12 after do-not-rely notices, used to write the rule for restated figures. The companies whose 2025 amendments were read by eye are left out of the sample.",
   "Counts from the filing lists alone (item numbers and form types, no text): base rates 2015 to 2024 by size, the closing times of late notices and do-not-rely notices for 2015 to 2024, the number of late notices matched to a report in 2025-01 to 2026-09, and the share of 10-K and 10-Q reports of 2026 filed by the computed due date.",
+  "The base-rate program has read the exchange notices and debt filings of 2014 to 2025 by itself, some of them from the test window; of those only its counts were looked at.",
   "A cross-check with Nasdaq's own list of late filers (20 companies, 17 in agreement, 3 already filed). Private: Nasdaq's data is not shown or used on the page."
  ],
  "known_limits": [
