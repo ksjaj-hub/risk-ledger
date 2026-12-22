@@ -1,7 +1,7 @@
 {
- "checked_at_utc": "2026-12-22T15:25Z",
- "passed": 29,
- "total": 30,
+ "checked_at_utc": "2026-12-22T23:49Z",
+ "passed": 30,
+ "total": 31,
  "checks": [
   {
    "area": "content",
@@ -98,7 +98,7 @@
    "area": "content",
    "id": "glossary",
    "pass": true,
-   "now": "31 terms explained",
+   "now": "30 terms explained",
    "bar": "8 or more terms"
   },
   {
@@ -107,6 +107,13 @@
    "pass": true,
    "now": "0 withheld values shown",
    "bar": "0 (VIX, NFCI, S&P 500, ICE, Nasdaq, Nikkei values stay off the page)"
+  },
+  {
+   "area": "content",
+   "id": "no_trend",
+   "pass": true,
+   "now": "0 public files mention the 200-day trend",
+   "bar": "0 (the 200-day trend and market breadth stay off public pages)"
   },
   {
    "area": "content",
@@ -210,7 +217,7 @@
    "area": "screen",
    "id": "page_weight",
    "pass": true,
-   "now": "first screen 226 KB in English, 242 KB in Korean; with every card and tab opened 579 KB and 595 KB",
+   "now": "first screen 224 KB in English, 240 KB in Korean; with every card and tab opened 577 KB and 593 KB",
    "bar": "300 KB or less on the first screen, in both languages"
   }
  ],

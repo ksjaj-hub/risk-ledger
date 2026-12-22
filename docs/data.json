@@ -2127,20 +2127,6 @@
 }
 ]
 },
-"shadow_breadth": {
-"sector_funds": {
-"as_of": "2026-12-21",
-"below": 4,
-"members": 11,
-"level": 1
-},
-"industries_49": {
-"as_of": "2026-10-30",
-"below": 22,
-"members": 49,
-"level": 1
-}
-},
 "links": {
 "2022-russia-ukraine-war-oil-sanctions": {
 "energy": {
@@ -3264,8 +3250,8 @@
 "ko.json": "dcd5a7",
 "tabs/map.en.json": "0cd56b",
 "tabs/map.ko.json": "d8a1c9",
-"tabs/method.en.json": "15b21d",
-"tabs/method.ko.json": "0aa636",
+"tabs/method.en.json": "5baa0d",
+"tabs/method.ko.json": "bb1c6f",
 "tabs/past.en.json": "77f7ca",
 "tabs/past.ko.json": "01b091",
 "tabs/tickers.json": "cd9035",

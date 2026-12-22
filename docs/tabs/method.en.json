@@ -90,12 +90,6 @@
 "def": "Under rule v4 the one measure, the OFR index, is shown as 0 to 2 filled steps: one step when it is above the middle of its own past, two when it is in the top tenth. Under rule v3 each of five measures had 0 to 3 steps (Low, Moderate, High, Extreme in the files; Quiet, Normal, Strained, Extreme in card conditions), and the AFMX score was the filled steps out of 15 as a number out of 100. Card conditions written under v3 keep that meaning."
 }
 },
-"ma200": {
-"en": {
-"term": "200-day average",
-"def": "The average closing price over the last 200 trading days, about ten months. A price below it is commonly read as a longer downtrend. Here it is only counted: how many sectors are below their own average."
-}
-},
 "hash_chain": {
 "en": {
 "term": "Hash chain",
