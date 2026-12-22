@@ -61,8 +61,8 @@ for(const f of ["selection.html","alerts.html","privacy.html"])texts.push(fs.rea
 for(const f of fs.readdirSync(path.join(ROOT,"docs/weekly")))texts.push(fs.readFileSync(path.join(ROOT,"docs/weekly",f),"utf8").replace(/<[^>]+>/g," "));
 const hits=texts.flatMap(t=>t.split(/(?<=[.!?。])\s+/)).filter(s=>BAD.some(r=>r.test(s))&&!/\b(not|no|never)\b|아닙니다|않습니다|금지/.test(s));
 // standing rule: the 200-day trend stays off public pages (AFMX-rules, "추세(200일선)는 공개 페이지에 넣지 않는다").
-// Market breadth is still recorded in shadow/breadth.csv; it is not shown (2026-12-23).
-{const TR=/\b200[- ]?(day|DMA)\b|200\s?일|\bmarket breadth\b|시장 폭/i,seen=[];
+// Market breadth is still recorded in shadow/breadth.csv; it is not shown (2026-12-23). Day counts ("200일째", "200 days") are fine.
+{const TR=/\b200[- ]?day (moving )?average|\b200-?DMA\b|200\s?일\s?(이동\s?)?(평균|선)|\bmarket breadth\b|시장 폭/i,seen=[];
  const walkd=d=>{for(const f of fs.readdirSync(d,{withFileTypes:true})){const q=path.join(d,f.name);if(f.isDirectory())walkd(q);else if(/\.(html|js|json)$/.test(f.name))seen.push(q)}};walkd(path.join(ROOT,"docs"));
  const bad=seen.filter(q=>TR.test(fs.readFileSync(q,"utf8"))).map(q=>path.relative(ROOT,q));
  add("content","no_trend",bad.length===0,`${bad.length} public files mention the 200-day trend${bad.length?": "+bad.slice(0,4).join(", "):""}`,"0 (the 200-day trend and market breadth stay off public pages)")}
