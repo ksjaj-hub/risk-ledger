@@ -110,6 +110,49 @@
    "worse": 1,
    "doc": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/",
    "doc_date": "2026-12-12"
+  },
+  {
+   "date": "2026-12-17",
+   "commit": "dc99fc0ef1d3694184dfbda79f0793ea59bf0620",
+   "card": "2026-us-appropriations-lapse",
+   "tier": 1,
+   "label": "main",
+   "changes": 2,
+   "worse": 1,
+   "doc": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/",
+   "doc_date": "2026-12-12"
+  },
+  {
+   "date": "2026-12-18",
+   "commit": "4dd266e3937f8f778cebf38e553d8eb3b6a6602f",
+   "card": "2026-us-appropriations-lapse",
+   "tier": 1,
+   "label": "main",
+   "changes": 2,
+   "worse": 1,
+   "doc": "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/",
+   "doc_date": "2026-12-12"
+  },
+  {
+   "date": "2026-12-19",
+   "commit": "059f1851091a9a0228833ca9da3b321b6b8605ee",
+   "card": null,
+   "tier": null,
+   "label": "none"
+  },
+  {
+   "date": "2026-12-20",
+   "commit": "a85c788e665771339aa5e70ef974a957f893e93a",
+   "card": null,
+   "tier": null,
+   "label": "none"
+  },
+  {
+   "date": "2026-12-21",
+   "commit": "ace0c310077b609c7a5a239c64ea1fe655d5bf7e",
+   "card": null,
+   "tier": null,
+   "label": "none"
   }
  ]
 }

@@ -1,0 +1,92 @@
+{
+  "bis": {
+    "date": "2026-11-19",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm",
+    "locator": "91 FR 74970, summary and effective date",
+    "fact": "The rule covers specified advanced computing transactions and remote access, with conditions and exclusions."
+  },
+  "fed": {
+    "date": "2026-11-16",
+    "url": "https://www.federalreserve.gov/newsevents/speech/barr20261116a.htm",
+    "locator": "Governor Barr, discussion of advanced computing debt",
+    "fact": "The financing channels include borrowing, leases, long-term contracts and guarantees."
+  },
+  "ustr": {
+    "date": "2026-11-25",
+    "url": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural",
+    "locator": "Proposed actions by economy and product exemptions",
+    "fact": "USTR proposed origin-specific measures with product exceptions for comment. This notice does not enact a duty."
+  },
+  "aws": {
+    "date": "2026-04-20",
+    "url": "https://www.aboutamazon.com/news/company-news/amazon-invests-additional-5-billion-anthropic-ai",
+    "locator": "Opening announcement on Trainium capacity",
+    "fact": "The agreement reserves computing capacity for Anthropic's models."
+  },
+  "apple25": {
+    "date": "2025-10-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+    "locator": "Item 1A, competition for talent",
+    "fact": "The example involving export controls concerns recruitment and retention."
+  },
+  "NVDA": {
+    "date": "2026-12-09",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+    "locator": "10-Q, Note 10 guarantees, legal proceedings and MD&A on November export controls",
+    "fact": "NVIDIA describes AI infrastructure guarantees, restrictions on deployments under the November rule, and an investigation involving the SEC."
+  },
+  "AMD": {
+    "date": "2026-11-04",
+    "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm",
+    "locator": "10-Q, Guarantees, data center leases and partner debt, and risk factors on export restrictions",
+    "fact": "AMD guarantees partner leases and borrowing for data centers. Its filing discusses earlier licensing limits."
+  },
+  "DELL": {
+    "date": "2026-12-08",
+    "url": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000054/dell-20261030.htm",
+    "locator": "10-Q, Infrastructure Solutions Group and counterparty credit risk, AI-optimized servers",
+    "fact": "Dell reports concentrated AI server sales involving larger credit amounts and potential exposure through receivables."
+  },
+  "AAPL": {
+    "date": "2026-11-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+    "locator": "10-K, Item 1A supply chain risks and MD&A, Tariffs and Other Measures",
+    "fact": "Outsourced hardware production includes several Asian countries. Apple discusses tariff uncertainty and other trade measures."
+  },
+  "MSFT": {
+    "date": "2026-10-28",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+    "locator": "10-Q, Note 12 Leases and MD&A capital expenditures",
+    "fact": "Microsoft reports data center leases and investment in cloud and AI training infrastructure."
+  },
+  "GOOGL": {
+    "date": "2026-10-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
+    "locator": "10-Q, Credit derivatives, uncommenced leases and mandatory convertible preferred stock",
+    "fact": "Alphabet backstops certain data center payments. AI capacity is among intended uses of offering proceeds."
+  },
+  "AMZN": {
+    "date": "2026-10-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+    "locator": "10-Q, AWS performance obligations, Anthropic investment and facility, technology and infrastructure costs",
+    "fact": "Amazon reports a financing facility for Anthropic and multi-year AWS commitments including chip performance terms."
+  },
+  "META": {
+    "date": "2026-10-22",
+    "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
+    "locator": "10-Q, Data Center Ventures, residual value guarantees and MD&A infrastructure investments",
+    "fact": "Meta reports data center venture leases and guarantees alongside expansion of AI infrastructure."
+  },
+  "TSLA": {
+    "date": "2026-10-22",
+    "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm",
+    "locator": "10-Q, MD&A cash flow and capital expenditure trends, tariff refunds",
+    "fact": "Tesla includes compute facilities in a broader investment plan and discusses refunds under earlier tariffs."
+  },
+  "JPM": {
+    "date": "2026-11-03",
+    "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/jpm-20260930.htm",
+    "locator": "10-Q, Commercial real estate portfolio, Other Income Producing Properties footnote and credit commitments",
+    "fact": "JPMorgan includes data centers in a broader real estate category without isolating AI exposure there."
+  }
+}

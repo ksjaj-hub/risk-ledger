@@ -1,5 +1,5 @@
 {
- "checked_at_utc": "2026-12-16T23:48Z",
+ "checked_at_utc": "2026-12-22T15:22Z",
  "passed": 29,
  "total": 30,
  "checks": [
@@ -49,14 +49,14 @@
    "area": "content",
    "id": "fact_links",
    "pass": true,
-   "now": "142/142 facts carry their own link",
+   "now": "147/147 facts carry their own link",
    "bar": "every fact links to its article"
   },
   {
    "area": "content",
    "id": "freshness",
    "pass": false,
-   "now": "13/22 open cards reviewed in the last 7 days",
+   "now": "8/22 open cards reviewed in the last 7 days",
    "bar": "all open cards"
   },
   {
@@ -210,7 +210,7 @@
    "area": "screen",
    "id": "page_weight",
    "pass": true,
-   "now": "first screen 211 KB in English, 227 KB in Korean; with every card and tab opened 548 KB and 569 KB",
+   "now": "first screen 226 KB in English, 242 KB in Korean; with every card and tab opened 579 KB and 595 KB",
    "bar": "300 KB or less on the first screen, in both languages"
   }
  ],

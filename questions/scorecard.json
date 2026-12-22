@@ -1,13 +1,13 @@
 {
  "note": "Brier score, lower is better. One probability per question, never revised. Fewer than about 30 settled questions say very little.",
  "questions": 11,
- "settled": 7,
+ "settled": 8,
  "void": 0,
- "releases_settled": 4,
+ "releases_settled": 5,
  "next_release": "2026-12-15",
- "brier": 0.1725,
+ "brier": 0.1762,
  "always_50pct": 0.25,
- "no_change": 0.7143,
+ "no_change": 0.625,
  "if_exactly_right_all": {
   "questions": 11,
   "expected_brier": 0.2305,
@@ -111,7 +111,8 @@
    "p": 0.55,
    "no_change": 1,
    "void": false,
-   "outcome": null
+   "outcome": 1,
+   "brier": 0.2025
   },
   {
    "id": "2026-12-23-pce-price",

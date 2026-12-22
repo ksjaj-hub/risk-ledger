@@ -27,7 +27,7 @@ jobs:
           python scripts/residual.py --selftest
           python scripts/residual.py --check
       - name: The page asks for the current copy of its screen text
-        run: python scripts/build_site.py --check-strings
+        run: python scripts/build_site.py --check-strings && python scripts/build_site.py --selftest
       - name: The card check-age arithmetic still holds, and the check file names only real cards
         run: python scripts/card_age.py --selftest
       - name: Every workflow that commits back on a claude/** push waits for the push gate
@@ -43,13 +43,17 @@ jobs:
       - name: Weekly notes already out rebuild as published, and a rule v4 note matches the home page's numbers
         run: python scripts/build_weekly.py --selftest
       - name: The ticker list's float pick and the Risk Factors comparison work on fixed text, and the saved list follows from its rules
-        run: python scripts/ticker_sectors.py --selftest && python scripts/ticker_sectors.py --check && python scripts/risk_diff.py --selftest
+        run: python scripts/ticker_sectors.py --selftest && python scripts/ticker_sectors.py --check && python scripts/risk_diff.py --selftest && python scripts/ticker_countries.py --selftest && python scripts/ticker_countries.py --check
       - name: The ticker box's filing flags follow the round 3 rule on fixed text, and the shown lines match the scope and the mention record
         run: python scripts/ticker_filings.py --selftest && python scripts/ticker_filings.py --check
       - name: Every card is checked against the selection criteria
         run: python scripts/selection_check.py --check
       - name: Government source readers
         run: python scripts/gov_sources.py --selftest && python scripts/market_check.py --selftest
+      - name: Member alert preview and company exposure pilot stay offline and consistent
+        run: |
+          node --test alerts-member/alerts.test.js
+          cd alerts-member/exposure && python -B validate.py && python -B test_exposure.py
       - name: Published records, alerts, rule versions and forecasts may be added but never changed or removed
         run: |
           base="${{ github.event.before }}"

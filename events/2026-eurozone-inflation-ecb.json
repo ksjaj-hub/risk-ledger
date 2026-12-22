@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "id": "2026-eurozone-inflation-ecb",
- "title": "Eurozone inflation up to 3.8% with the ECB on hold",
+ "title": "Eurozone inflation at 3.7% after the ECB raises rates to 2.75%",
  "category": "monetary policy",
  "markets": [
   "EU"
@@ -9,7 +9,7 @@
  "first_recorded": "2026-11-26",
  "event_started": "2026-11",
  "status": "open",
- "what_happened": "Euro area inflation rose to 3.8% in September 2026 from 3.2% in August, with energy inflation at 18.9%. The ECB held its deposit rate at 2.50% on 2026-10-29. An October reading of 4.0% has been reported but could not yet be confirmed at Eurostat.",
+ "what_happened": "Euro area inflation rose to 3.8% in September 2026 and 4.0% in October, then fell to 3.7% in November (Eurostat). The ECB held its deposit rate at 2.50% on 2026-10-29 and on 2026-12-17 raised its three key rates by 0.25 points, taking the deposit rate to 2.75% from 2026-12-23. Its staff now see headline inflation averaging 3.1% in 2026 and 2027.",
  "how_it_reaches_markets": "Higher rates in Europe at the same time as in the US and Japan tighten global financing conditions; pressure on highly indebted euro governments ahead of elections in Spain, France and Italy.",
  "sourced_facts": [
   {
@@ -23,6 +23,18 @@
    "url": "https://www.ecb.europa.eu/press/press_conference/monetary-policy-statement/shared/pdf/ecb.ds261029~3abd26884e.en.pdf",
    "tier": "primary",
    "checked": "2026-11-26"
+  },
+  {
+   "text": "2026-12-17: the ECB 'decided to raise the three key ECB interest rates by 25 basis points': deposit facility 2.75%, main refinancing operations 2.90%, marginal lending facility 3.15%, 'with effect from 23 December 2026'. Staff projections: headline inflation averaging 3.1% in 2026 and 2027, 2.3% in 2028, 2.0% in 2029. It 'will follow a data-dependent and meeting-by-meeting approach'",
+   "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+   "tier": "primary",
+   "checked": "2026-12-17"
+  },
+  {
+   "text": "Eurostat, 2026-12-17: 'The euro area annual inflation rate was 3.7% in November 2026, down from 4.0% in October'; the flash estimate published on 1 December 2026 was 3.7%",
+   "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-17122026-ap",
+   "tier": "primary",
+   "checked": "2026-12-17"
   }
  ],
  "resolution_conditions": {
@@ -42,7 +54,9 @@
  ],
  "sources": [
   "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
-  "https://www.ecb.europa.eu/press/press_conference/monetary-policy-statement/shared/pdf/ecb.ds261029~3abd26884e.en.pdf"
+  "https://www.ecb.europa.eu/press/press_conference/monetary-policy-statement/shared/pdf/ecb.ds261029~3abd26884e.en.pdf",
+  "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+  "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-17122026-ap"
  ],
  "history": [
   {
@@ -79,11 +93,19 @@
    "date": "2026-11-27",
    "status": "open",
    "note": "Title was 'Eurozone inflation at 4% and further ECB rate rises'. Changed to say only what is confirmed. Conditions and forecasts unchanged."
+  },
+  {
+   "date": "2026-12-17",
+   "status": "open",
+   "note": "ECB press release of 2026-12-17: 'The Governing Council today decided to raise the three key ECB interest rates by 25 basis points'; deposit facility rate 2.75% with effect from 23 December 2026. A rise of exactly 0.25 does not meet the worsening condition (more than 0.25), and the statement keeps a 'meeting-by-meeting approach' rather than saying rates are at their peak. Eurostat release of 2026-12-17: November 3.7%, 'down from 4.0% in October'. This confirms the October 4.0% reading, so it is removed from the unconfirmed facts; October rose and November fell, so the count of lower months is 1 of 3. Title and summary updated to the new decision. Read in GitHub Actions read_official.yml, runs 50084432461 and 50084461385. Status and forecast unchanged.",
+   "sources": [
+    "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+    "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-17122026-ap"
+   ]
   }
  ],
  "note": "Not investment advice. Forecasts are AFMX's own judgment, scored in public.",
  "unconfirmed_facts": [
-  "October 2026 euro area inflation 4.0%: Eurostat release titles of 2026-11-04 and 2026-11-18 read 'annual inflation up to 4.0%', but the pages could not be opened, so the figure is not counted as confirmed; core 2.6% likewise",
   "Week ending 2026-11-20: STOXX 600 -5.80%, DAX -7.28%: not confirmed at a primary or wire source",
   "A fund manager's expectation of one more ECB hike in December to 2.75%: commentary, not used as support"
  ],
@@ -116,25 +138,25 @@
    {
     "side": "resolved",
     "measure": "Headline inflation (Eurostat final release) lower than the month before, 3 months in a row",
-    "latest": "0 of 3. Last confirmed: September 3.8%, up from 3.2% in August",
+    "latest": "1 of 3. November 3.7%, down from 4.0% in October (October was up from 3.8% in September)",
     "state": "not_met"
    },
    {
     "side": "resolved",
     "measure": "One ECB monetary policy statement that says rates are at their peak or drops any reference to further increases",
-    "latest": "0 of 1. On 2026-10-29 rates were held, deposit rate 2.50%",
+    "latest": "0 of 1. On 2026-12-17 rates were raised by 0.25, deposit rate 2.75%; the statement does not say rates are at their peak",
     "state": "not_met"
    },
    {
     "side": "worsened",
     "measure": "Headline inflation at 4.5% or more",
-    "latest": "Last confirmed 3.8% (September): 0.7 points below. October is reported at 4.0%, not yet confirmed",
+    "latest": "3.7% in November: 0.8 points below. October was 4.0%",
     "state": "not_reached"
    },
    {
     "side": "worsened",
     "measure": "A rise of more than 0.25 percentage points at one meeting",
-    "latest": "Last decision: no change",
+    "latest": "Last decision: +0.25 on 2026-12-17, not more than 0.25",
     "state": "not_reached"
    }
   ]

@@ -1,0 +1,60 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+:root { color: #172e2a; background: #f4f6f5; font: 16px/1.5 "Segoe UI", Arial, sans-serif }
+body, p, h1, h2, h3 { margin: 0 }
+.wrap { width: min(1030px, 92%); margin: auto }
+header { background: #102e2a; color: #fff }
+.bar, .brand, .tools, .run { display: flex; align-items: center }
+.bar { min-height: 68px; gap: 18px; color: #ccddd9; font-size: 14px }
+.brand { gap: 9px; color: #fff; font-size: 21px; letter-spacing: .06em }
+small { margin-left: auto; border: 1px solid #53756e; color: #c8eadd; padding: 3px 10px; border-radius: 20px }
+main { padding: 40px 0 70px }
+h1 { font-size: 36px; line-height: 1.2; letter-spacing: -.04em }
+#intro { margin: 8px 0 28px; color: #516661 }
+.layout { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 32px; align-items: start }
+form, .stage, #inbox button { border: 1px solid #d7e0dc; border-radius: 12px; background: white }
+form { padding: 22px }
+button, input { font: inherit; color: inherit; border-radius: 7px; background: #fff; border: 1px solid #bdcec8 }
+button, summary { cursor: pointer }
+button:hover, #inbox button:hover { background: #f0f9f5 }
+button:focus-visible, input:focus, summary:focus-visible { outline: 3px solid #6cb6a3; outline-offset: 2px }
+label, h2, .tools { font-size: 14px; font-weight: 600 }
+input { display: block; margin-top: 6px; width: 100%; min-width: 0; padding: 10px 12px }
+details { font-size: 13px; color: #196851; margin: 8px 0 20px }
+#supported { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px }
+#supported button { padding: 5px }
+#supported [aria-pressed=true] { background: #d9f4e8 }
+.run { background: #10654f; color: white; margin-top: 20px; width: 100%; padding: 11px 15px; font-weight: 600; justify-content: space-between; border: 0 }
+.run:hover { background: #0b4b3a }
+h2 { margin: 24px 0 10px }
+#inbox { display: grid; gap: 8px }
+#inbox button { padding: 12px 16px; text-align: left; font-weight: 600; font-size: 14px }
+#inbox button[aria-pressed=true] { border-color: #278865; background: #e4f5ed }
+#inbox span { display: block; font-size: 13px; color: #526860; margin-top: 4px; font-weight: 400 }
+#warning, #review { color: #854918; background: #fff1d9; padding: 12px; font-size: 14px; overflow-wrap: anywhere }
+#warning { margin-top: 12px }
+.stage { overflow: hidden; box-shadow: 0 5px 18px #16352c06 }
+.tools { background: #fafcfb; border-bottom: 1px solid #e1e8e5; justify-content: space-between; padding: 14px 24px }
+#copy { font-size: 13px; padding: 6px 12px; color: #12614c }
+article { padding: 32px 40px; overflow-wrap: anywhere }
+h3 { font-size: 23px; line-height: 1.3; letter-spacing: -.02em; margin-bottom: 10px }
+.meta { color: #577169; font-size: 14px; padding-bottom: 20px; border-bottom: 1px solid #dee8e3 }
+.state { margin-top: 20px; font-size: 18px; font-weight: 600; color: #14624d }
+h4 { margin: 24px 0 8px; color: #556961; font-size: 12px; text-transform: uppercase; letter-spacing: .09em }
+.change { margin-top: 12px }
+.change b { font-size: 14px; font-weight: 600 }
+.change p { margin-top: 2px }
+a { color: #10654f; text-underline-offset: 3px; font-size: 14px; display: block; width: fit-content; padding: 4px 0 }
+@media (max-width: 780px) {
+  main { padding-top: 24px }
+  .layout { grid-template-columns: minmax(0,1fr); gap: 20px }
+  article { padding: 24px 20px }
+  .tools { padding: 12px 20px }
+  .bar { gap: 10px; font-size: 13px }
+  .brand { font-size: 18px }
+  h1 { font-size: 30px }
+}
+ol { padding-left: 22px; margin: 0 }
+li + li { margin-top: 8px }
+.foot { margin-top: 20px; padding-top: 12px; border-top: 1px solid #dee8e3; color: #577169; font-size: 13px }
+.foot + .foot { margin-top: 4px; padding-top: 0; border-top: 0 }

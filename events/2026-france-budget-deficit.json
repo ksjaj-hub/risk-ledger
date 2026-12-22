@@ -89,6 +89,14 @@
    "date": "2026-11-29",
    "status": "open",
    "note": "One fact added: third-quarter GDP from Eurostat's flash estimate of 2026-11-13. Conditions and forecast unchanged."
+  },
+  {
+   "date": "2026-12-21",
+   "status": "open",
+   "note": "Reuters, Paris, 2026-12-18 (read as republished by The Star): 'France's government finally secured a 2027 budget on Friday'; 'The government survived four final no-confidence measures on Friday, which means all parts of the 2027 budget have now been approved.' It used Article 49.3 to pass the texts without a vote. The budget aims to 'reduce its deficit from a projected 5.4% of economic output this year to its target of 5.0% in 2027'. No censure motion was adopted, so the worsening condition is not met. Resolution needs the law to be published in the Journal officiel and its opening article to show 5.0% or lower; neither has been read yet, so the items stay not met. Status and forecast unchanged.",
+   "sources": [
+    "https://www.thestar.com.my/news/world/2026/12/19/french-government-passes-budget-after-surviving-all-no-confidence-votes"
+   ]
   }
  ],
  "note": "Not investment advice. Forecasts are AFMX's own judgment, scored in public.",
@@ -115,19 +123,19 @@
    {
     "side": "resolved",
     "measure": "1 finance law for 2027 published in the Journal officiel",
-    "latest": "0 of 1. Rejected at first reading in the Assembly on 2026-11-04; the Senate is examining it",
+    "latest": "0 of 1. Finally adopted by Parliament on 2026-12-18 (Reuters); not yet published in the Journal officiel",
     "state": "not_met"
    },
    {
     "side": "resolved",
     "measure": "2027 general government deficit target in that law at or below 5.0% of GDP",
-    "latest": "No law yet. The bill as tabled aims at about 5%; 2026 is expected at 5.4%",
+    "latest": "No law published yet. Reuters reports the budget targets a 5.0% deficit in 2027, after a projected 5.4% in 2026; the law's opening article has not been read",
     "state": "not_met"
    },
    {
     "side": "worsened",
     "measure": "1 censure motion adopted or 1 confidence vote lost in the National Assembly, from 2026-11-29",
-    "latest": "0",
+    "latest": "0. The government survived four final no-confidence motions on 2026-12-18 (Reuters)",
     "state": "not_reached"
    },
    {

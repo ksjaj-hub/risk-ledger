@@ -1,0 +1,2165 @@
+{
+"note": "Written by scripts/ticker_countries.py; do not edit by hand. country is the business address the SEC lists; foreign is true where its latest periodic report is a 20-F or 40-F (6-Ks where the recent list has none). links follows aids/country_cards.json.",
+"read_on": "2026-12-17",
+"sources": [
+"https://data.sec.gov/submissions/"
+],
+"companies": {
+"SKHY": {
+"cik": 2120882,
+"country": "Korea",
+"foreign": true
+},
+"ASML": {
+"cik": 937966,
+"country": "Netherlands",
+"foreign": true
+},
+"NVS": {
+"cik": 1114448,
+"country": "Switzerland",
+"foreign": true
+},
+"AZN": {
+"cik": 901832,
+"country": "United Kingdom",
+"foreign": true
+},
+"HSBC": {
+"cik": 1089113,
+"country": "United Kingdom",
+"foreign": true
+},
+"SHEL": {
+"cik": 1306965,
+"country": "United Kingdom",
+"foreign": true
+},
+"RY": {
+"cik": 1000275,
+"country": "Canada",
+"foreign": true
+},
+"TM": {
+"cik": 1094517,
+"country": "Japan",
+"foreign": true
+},
+"LIN": {
+"cik": 1707925,
+"country": "United Kingdom",
+"foreign": false
+},
+"SAP": {
+"cik": 1000184,
+"country": "Germany",
+"foreign": true
+},
+"MUFG": {
+"cik": 67088,
+"country": "Japan",
+"foreign": true
+},
+"BABA": {
+"cik": 1577552,
+"country": "Hong Kong",
+"foreign": true
+},
+"BHP": {
+"cik": 811809,
+"country": "Australia",
+"foreign": true
+},
+"TTE": {
+"cik": 879764,
+"country": "France",
+"foreign": true
+},
+"ARM": {
+"cik": 1973239,
+"country": "United Kingdom",
+"foreign": true
+},
+"CYATY": {
+"cik": 2070829,
+"country": "China",
+"foreign": false
+},
+"TD": {
+"cik": 947263,
+"country": "Canada",
+"foreign": true
+},
+"NVO": {
+"cik": 353278,
+"country": "Denmark",
+"foreign": true
+},
+"SHOP": {
+"cik": 1594805,
+"country": "Canada",
+"foreign": false
+},
+"SAN": {
+"cik": 891478,
+"country": "Spain",
+"foreign": true
+},
+"RTNTF": {
+"cik": 887028,
+"country": "Australia",
+"foreign": true
+},
+"HTHIY": {
+"cik": 47710,
+"country": "Japan",
+"foreign": true
+},
+"BUD": {
+"cik": 1668717,
+"country": "Belgium",
+"foreign": true
+},
+"SONY": {
+"cik": 313838,
+"country": "Japan",
+"foreign": true
+},
+"SMFG": {
+"cik": 1022837,
+"country": "Japan",
+"foreign": true
+},
+"ACN": {
+"cik": 1467373,
+"country": "Ireland",
+"foreign": false
+},
+"HDB": {
+"cik": 1144967,
+"country": "India",
+"foreign": true
+},
+"CB": {
+"cik": 896159,
+"country": "Switzerland",
+"foreign": false
+},
+"DTEGY": {
+"cik": 946770,
+"country": "Germany",
+"foreign": true
+},
+"UL": {
+"cik": 217410,
+"country": "United Kingdom",
+"foreign": true
+},
+"ETN": {
+"cik": 1551182,
+"country": "Ireland",
+"foreign": false
+},
+"UBS": {
+"cik": 1610520,
+"country": "Switzerland",
+"foreign": true
+},
+"ATEYY": {
+"cik": 1158838,
+"country": "Japan",
+"foreign": true
+},
+"STX": {
+"cik": 1137789,
+"country": "Singapore",
+"foreign": false
+},
+"IBN": {
+"cik": 1103838,
+"country": "India",
+"foreign": true
+},
+"BBVA": {
+"cik": 842180,
+"country": "Spain",
+"foreign": true
+},
+"SNY": {
+"cik": 1121404,
+"country": "France",
+"foreign": true
+},
+"RIO": {
+"cik": 863064,
+"country": "United Kingdom",
+"foreign": true
+},
+"SPOT": {
+"cik": 1639920,
+"country": "Luxembourg",
+"foreign": true
+},
+"BTI": {
+"cik": 1303523,
+"country": "United Kingdom",
+"foreign": true
+},
+"SMERY": {
+"cik": 1830056,
+"country": "Germany",
+"foreign": false
+},
+"MFG": {
+"cik": 1335730,
+"country": "Japan",
+"foreign": true
+},
+"PDD": {
+"cik": 1737806,
+"country": "Ireland",
+"foreign": true
+},
+"MDT": {
+"cik": 1613103,
+"country": "Ireland",
+"foreign": false
+},
+"BP": {
+"cik": 313807,
+"country": "United Kingdom",
+"foreign": true
+},
+"BMO": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"ENB": {
+"cik": 895728,
+"country": "Canada",
+"foreign": false
+},
+"PBR": {
+"cik": 1119639,
+"country": "Brazil",
+"foreign": true
+},
+"TKOMY": {
+"cik": 1169486,
+"country": "Japan",
+"foreign": true
+},
+"GSK": {
+"cik": 1131399,
+"country": "United Kingdom",
+"foreign": true
+},
+"BNS": {
+"cik": 9631,
+"country": "Canada",
+"foreign": true
+},
+"CM": {
+"cik": 1045520,
+"country": "Canada",
+"foreign": true
+},
+"MGCLY": {
+"cik": 2039784,
+"country": "China",
+"foreign": false
+},
+"CNQ": {
+"cik": 1017413,
+"country": "Canada",
+"foreign": true
+},
+"TT": {
+"cik": 1466258,
+"country": "Ireland",
+"foreign": false
+},
+"EQNR": {
+"cik": 1140625,
+"country": "Norway",
+"foreign": true
+},
+"AEM": {
+"cik": 2809,
+"country": "Canada",
+"foreign": true
+},
+"JCI": {
+"cik": 833444,
+"country": "Ireland",
+"foreign": false
+},
+"ING": {
+"cik": 1039765,
+"country": "Netherlands",
+"foreign": true
+},
+"CP": {
+"cik": 16875,
+"country": "Canada",
+"foreign": false
+},
+"NGG": {
+"cik": 1004315,
+"country": "United Kingdom",
+"foreign": true
+},
+"ITUB": {
+"cik": 1132597,
+"country": "Brazil",
+"foreign": true
+},
+"SU": {
+"cik": 311337,
+"country": "Canada",
+"foreign": true
+},
+"ASX": {
+"cik": 1122411,
+"country": "Taiwan",
+"foreign": true
+},
+"BAESY": {
+"cik": 895564,
+"country": "United Kingdom",
+"foreign": false
+},
+"CNI": {
+"cik": 16868,
+"country": "Canada",
+"foreign": true
+},
+"E": {
+"cik": 1002242,
+"country": "Italy",
+"foreign": true
+},
+"MELI": {
+"cik": 1099590,
+"country": "Uruguay",
+"foreign": false
+},
+"ARGX": {
+"cik": 1697862,
+"country": "Belgium",
+"foreign": true
+},
+"AMX": {
+"cik": 1129137,
+"country": "Mexico",
+"foreign": true
+},
+"TAK": {
+"cik": 1395064,
+"country": "Japan",
+"foreign": true
+},
+"BCS": {
+"cik": 312069,
+"country": "United Kingdom",
+"foreign": true
+},
+"AON": {
+"cik": 315293,
+"country": "Ireland",
+"foreign": false
+},
+"RACE": {
+"cik": 1648416,
+"country": "Italy",
+"foreign": true
+},
+"RELX": {
+"cik": 929869,
+"country": "United Kingdom",
+"foreign": true
+},
+"MFC": {
+"cik": 1086888,
+"country": "Canada",
+"foreign": true
+},
+"LYG": {
+"cik": 1160106,
+"country": "United Kingdom",
+"foreign": true
+},
+"IFNNY": {
+"cik": 1107457,
+"country": "Germany",
+"foreign": true
+},
+"NTES": {
+"cik": 1110646,
+"country": "China",
+"foreign": true
+},
+"LSEGY": {
+"cik": 1842726,
+"country": "United Kingdom",
+"foreign": false
+},
+"CRH": {
+"cik": 849395,
+"country": "Ireland",
+"foreign": false
+},
+"TEL": {
+"cik": 1385157,
+"country": "Ireland",
+"foreign": false
+},
+"WPM": {
+"cik": 1323404,
+"country": "Canada",
+"foreign": true
+},
+"CSLLY": {
+"cik": 1274152,
+"country": "Australia",
+"foreign": false
+},
+"B": {
+"cik": 756894,
+"country": "Canada",
+"foreign": true
+},
+"NWG": {
+"cik": 844150,
+"country": "United Kingdom",
+"foreign": true
+},
+"IMO": {
+"cik": 49938,
+"country": "Canada",
+"foreign": false
+},
+"NU": {
+"cik": 1691493,
+"country": "Brazil",
+"foreign": true
+},
+"GWLIF": {
+"cik": 850918,
+"country": "Canada",
+"foreign": true
+},
+"DEO": {
+"cik": 835403,
+"country": "United Kingdom",
+"foreign": true
+},
+"GRMN": {
+"cik": 1121788,
+"country": "Switzerland",
+"foreign": false
+},
+"EONGY": {
+"cik": 1136808,
+"country": "Germany",
+"foreign": true
+},
+"CCEP": {
+"cik": 1650107,
+"country": "United Kingdom",
+"foreign": true
+},
+"INFY": {
+"cik": 1067491,
+"country": "India",
+"foreign": true
+},
+"CVE": {
+"cik": 1475260,
+"country": "Canada",
+"foreign": true
+},
+"FNV": {
+"cik": 1456346,
+"country": "Canada",
+"foreign": true
+},
+"ONC": {
+"cik": 1651308,
+"country": "Switzerland",
+"foreign": false
+},
+"RBGLY": {
+"cik": 1420798,
+"country": "United Kingdom",
+"foreign": false
+},
+"NOK": {
+"cik": 924613,
+"country": "Finland",
+"foreign": true
+},
+"TRI": {
+"cik": 1075124,
+"country": "Canada",
+"foreign": true
+},
+"TEVA": {
+"cik": 818686,
+"country": "Israel",
+"foreign": false
+},
+"MT": {
+"cik": 1243429,
+"country": "Luxembourg",
+"foreign": true
+},
+"FER": {
+"cik": 1468522,
+"country": "Netherlands",
+"foreign": true
+},
+"HMC": {
+"cik": 715153,
+"country": "Japan",
+"foreign": true
+},
+"FMX": {
+"cik": 1061736,
+"country": "Mexico",
+"foreign": true
+},
+"VALE": {
+"cik": 917851,
+"country": "Brazil",
+"foreign": true
+},
+"SE": {
+"cik": 1703399,
+"country": "Singapore",
+"foreign": true
+},
+"ABEV": {
+"cik": 1565025,
+"country": "Brazil",
+"foreign": true
+},
+"HLN": {
+"cik": 1900304,
+"country": "United Kingdom",
+"foreign": true
+},
+"SCMWY": {
+"cik": 1069336,
+"country": "Switzerland",
+"foreign": true
+},
+"AU": {
+"cik": 1973832,
+"country": "United Kingdom",
+"foreign": true
+},
+"JHPCY": {
+"cik": 2071868,
+"country": "China",
+"foreign": false
+},
+"FRFHF": {
+"cik": 915191,
+"country": "Canada",
+"foreign": true
+},
+"STM": {
+"cik": 932787,
+"country": "Netherlands",
+"foreign": true
+},
+"KB": {
+"cik": 1445930,
+"country": "Korea",
+"foreign": true
+},
+"SLF": {
+"cik": 1097362,
+"country": "Canada",
+"foreign": true
+},
+"CHT": {
+"cik": 1132924,
+"country": "Taiwan",
+"foreign": true
+},
+"IX": {
+"cik": 1070304,
+"country": "Japan",
+"foreign": true
+},
+"GMAB": {
+"cik": 1434265,
+"country": "Denmark",
+"foreign": true
+},
+"BSBR": {
+"cik": 1471055,
+"country": "Brazil",
+"foreign": true
+},
+"UMC": {
+"cik": 1033767,
+"country": "Taiwan",
+"foreign": true
+},
+"ESLT": {
+"cik": 1027664,
+"country": "Israel",
+"foreign": true
+},
+"ROIV": {
+"cik": 1635088,
+"country": "United Kingdom",
+"foreign": false
+},
+"JD": {
+"cik": 1549802,
+"country": "China",
+"foreign": true
+},
+"ACGL": {
+"cik": 947484,
+"country": "Bermuda",
+"foreign": false
+},
+"ERIC": {
+"cik": 717826,
+"country": "Sweden",
+"foreign": true
+},
+"NBIS": {
+"cik": 1513845,
+"country": "Netherlands",
+"foreign": true
+},
+"NTR": {
+"cik": 1725964,
+"country": "Canada",
+"foreign": true
+},
+"WTW": {
+"cik": 1140536,
+"country": "United Kingdom",
+"foreign": false
+},
+"GFI": {
+"cik": 1172724,
+"country": "South Africa",
+"foreign": true
+},
+"FSNUY": {
+"cik": 904868,
+"country": "Germany",
+"foreign": false
+},
+"VOD": {
+"cik": 839923,
+"country": "United Kingdom",
+"foreign": true
+},
+"FTS": {
+"cik": 1666175,
+"country": "Canada",
+"foreign": true
+},
+"PUK": {
+"cik": 1116578,
+"country": "United Kingdom",
+"foreign": true
+},
+"SHG": {
+"cik": 1263043,
+"country": "Korea",
+"foreign": true
+},
+"PBA": {
+"cik": 1546066,
+"country": "Canada",
+"foreign": true
+},
+"CCJ": {
+"cik": 1009001,
+"country": "Canada",
+"foreign": true
+},
+"RSHGY": {
+"cik": 1447391,
+"country": "Japan",
+"foreign": false
+},
+"AVVIY": {
+"cik": 1140022,
+"country": "United Kingdom",
+"foreign": true
+},
+"CLS": {
+"cik": 1030894,
+"country": "Canada",
+"foreign": false
+},
+"TS": {
+"cik": 1190723,
+"country": "Luxembourg",
+"foreign": true
+},
+"PHG": {
+"cik": 313216,
+"country": "Netherlands",
+"foreign": true
+},
+"RYAAY": {
+"cik": 1038683,
+"country": "Ireland",
+"foreign": true
+},
+"STE": {
+"cik": 1757898,
+"country": "Ireland",
+"foreign": false
+},
+"AMRZ": {
+"cik": 2035989,
+"country": "Switzerland",
+"foreign": false
+},
+"SW": {
+"cik": 2005951,
+"country": "Ireland",
+"foreign": false
+},
+"CRDO": {
+"cik": 1807794,
+"country": "Cayman Islands",
+"foreign": false
+},
+"AMCR": {
+"cik": 1748790,
+"country": "United Kingdom",
+"foreign": false
+},
+"RBA": {
+"cik": 1046102,
+"country": "Canada",
+"foreign": false
+},
+"EG": {
+"cik": 1095073,
+"country": "Bermuda",
+"foreign": false
+},
+"FN": {
+"cik": 1408710,
+"country": "Cayman Islands",
+"foreign": false
+},
+"LULU": {
+"cik": 1397187,
+"country": "Canada",
+"foreign": false
+},
+"PNR": {
+"cik": 77360,
+"country": "United Kingdom",
+"foreign": false
+},
+"APTV": {
+"cik": 1521332,
+"country": "Switzerland",
+"foreign": false
+},
+"TSM": {
+"cik": 1046179,
+"country": "Taiwan",
+"foreign": true
+},
+"ASMLF": {
+"cik": 937966,
+"country": "Netherlands",
+"foreign": true
+},
+"BABAF": {
+"cik": 1577552,
+"country": "Hong Kong",
+"foreign": true
+},
+"NVSEF": {
+"cik": 1114448,
+"country": "Switzerland",
+"foreign": true
+},
+"RYDAF": {
+"cik": 1306965,
+"country": "United Kingdom",
+"foreign": true
+},
+"TOYOF": {
+"cik": 1094517,
+"country": "Japan",
+"foreign": true
+},
+"SAPGF": {
+"cik": 1000184,
+"country": "Germany",
+"foreign": true
+},
+"MBFJF": {
+"cik": 67088,
+"country": "Japan",
+"foreign": true
+},
+"BHPLF": {
+"cik": 811809,
+"country": "Australia",
+"foreign": true
+},
+"HBCYF": {
+"cik": 1089113,
+"country": "United Kingdom",
+"foreign": true
+},
+"CTATF": {
+"cik": 2070829,
+"country": "China",
+"foreign": false
+},
+"NONOF": {
+"cik": 353278,
+"country": "Denmark",
+"foreign": true
+},
+"BCDRF": {
+"cik": 891478,
+"country": "Spain",
+"foreign": true
+},
+"SNEJF": {
+"cik": 313838,
+"country": "Japan",
+"foreign": true
+},
+"SNYNF": {
+"cik": 1121404,
+"country": "France",
+"foreign": true
+},
+"UNLYF": {
+"cik": 217410,
+"country": "United Kingdom",
+"foreign": true
+},
+"BUDFF": {
+"cik": 1668717,
+"country": "Belgium",
+"foreign": true
+},
+"BTAFF": {
+"cik": 1303523,
+"country": "United Kingdom",
+"foreign": true
+},
+"DTEGF": {
+"cik": 946770,
+"country": "Germany",
+"foreign": true
+},
+"GLAXF": {
+"cik": 1131399,
+"country": "United Kingdom",
+"foreign": true
+},
+"BPAQF": {
+"cik": 313807,
+"country": "United Kingdom",
+"foreign": true
+},
+"RTPPF": {
+"cik": 863064,
+"country": "United Kingdom",
+"foreign": true
+},
+"SMFNF": {
+"cik": 1022837,
+"country": "Japan",
+"foreign": true
+},
+"CMXHF": {
+"cik": 1274152,
+"country": "Australia",
+"foreign": false
+},
+"NETTF": {
+"cik": 1110646,
+"country": "China",
+"foreign": true
+},
+"EBBNF": {
+"cik": 895728,
+"country": "Canada",
+"foreign": false
+},
+"BAESF": {
+"cik": 895564,
+"country": "United Kingdom",
+"foreign": false
+},
+"AMXOF": {
+"cik": 1129137,
+"country": "Mexico",
+"foreign": true
+},
+"PBR-A": {
+"cik": 1119639,
+"country": "Brazil",
+"foreign": true
+},
+"STOHF": {
+"cik": 1140625,
+"country": "Norway",
+"foreign": true
+},
+"RLXXF": {
+"cik": 929869,
+"country": "United Kingdom",
+"foreign": true
+},
+"RBGPF": {
+"cik": 1420798,
+"country": "United Kingdom",
+"foreign": false
+},
+"DGEAF": {
+"cik": 835403,
+"country": "United Kingdom",
+"foreign": true
+},
+"EIPAF": {
+"cik": 1002242,
+"country": "Italy",
+"foreign": true
+},
+"IFNNF": {
+"cik": 1107457,
+"country": "Germany",
+"foreign": true
+},
+"MZHOF": {
+"cik": 1335730,
+"country": "Japan",
+"foreign": true
+},
+"HTHIF": {
+"cik": 47710,
+"country": "Japan",
+"foreign": true
+},
+"NGGTF": {
+"cik": 1004315,
+"country": "United Kingdom",
+"foreign": true
+},
+"TKPHF": {
+"cik": 1395064,
+"country": "Japan",
+"foreign": true
+},
+"NOKBF": {
+"cik": 924613,
+"country": "Finland",
+"foreign": true
+},
+"INGVF": {
+"cik": 1039765,
+"country": "Netherlands",
+"foreign": true
+},
+"LLDTF": {
+"cik": 1160106,
+"country": "United Kingdom",
+"foreign": true
+},
+"BBVXF": {
+"cik": 842180,
+"country": "Spain",
+"foreign": true
+},
+"HLNCF": {
+"cik": 1900304,
+"country": "United Kingdom",
+"foreign": true
+},
+"JDCMF": {
+"cik": 1549802,
+"country": "China",
+"foreign": true
+},
+"HNDAF": {
+"cik": 715153,
+"country": "Japan",
+"foreign": true
+},
+"TKOMF": {
+"cik": 1169486,
+"country": "Japan",
+"foreign": true
+},
+"ENAKF": {
+"cik": 1136808,
+"country": "Germany",
+"foreign": true
+},
+"RBSPF": {
+"cik": 844150,
+"country": "United Kingdom",
+"foreign": true
+},
+"ERIXF": {
+"cik": 717826,
+"country": "Sweden",
+"foreign": true
+},
+"PUKPF": {
+"cik": 1116578,
+"country": "United Kingdom",
+"foreign": true
+},
+"BCLYF": {
+"cik": 312069,
+"country": "United Kingdom",
+"foreign": true
+},
+"ORXCF": {
+"cik": 1070304,
+"country": "Japan",
+"foreign": true
+},
+"VODPF": {
+"cik": 839923,
+"country": "United Kingdom",
+"foreign": true
+},
+"GNMSF": {
+"cik": 1434265,
+"country": "Denmark",
+"foreign": true
+},
+"STMEF": {
+"cik": 932787,
+"country": "Netherlands",
+"foreign": true
+},
+"AMSYF": {
+"cik": 1243429,
+"country": "Luxembourg",
+"foreign": true
+},
+"TNRSF": {
+"cik": 1190723,
+"country": "Luxembourg",
+"foreign": true
+},
+"AMCCF": {
+"cik": 1748790,
+"country": "United Kingdom",
+"foreign": false
+},
+"ADTTF": {
+"cik": 1158838,
+"country": "Japan",
+"foreign": true
+},
+"AIVAF": {
+"cik": 1140022,
+"country": "United Kingdom",
+"foreign": true
+},
+"FSNUF": {
+"cik": 904868,
+"country": "Germany",
+"foreign": false
+},
+"FRFFF": {
+"cik": 915191,
+"country": "Canada",
+"foreign": true
+},
+"FNGD": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"GFIOF": {
+"cik": 1172724,
+"country": "South Africa",
+"foreign": true
+},
+"BRZL": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"ARCXF": {
+"cik": 1243429,
+"country": "Luxembourg",
+"foreign": true
+},
+"TMSOF": {
+"cik": 1075124,
+"country": "Canada",
+"foreign": true
+},
+"BEIGF": {
+"cik": 1651308,
+"country": "Switzerland",
+"foreign": false
+},
+"AEMRF": {
+"cik": 2809,
+"country": "Canada",
+"foreign": true
+},
+"FORFF": {
+"cik": 1666175,
+"country": "Canada",
+"foreign": true
+},
+"FINCF": {
+"cik": 1666175,
+"country": "Canada",
+"foreign": true
+},
+"FRTSF": {
+"cik": 1666175,
+"country": "Canada",
+"foreign": true
+},
+"FTPSF": {
+"cik": 1666175,
+"country": "Canada",
+"foreign": true
+},
+"FRTJF": {
+"cik": 1666175,
+"country": "Canada",
+"foreign": true
+},
+"FTRSF": {
+"cik": 1666175,
+"country": "Canada",
+"foreign": true
+},
+"TDBCP": {
+"cik": 947263,
+"country": "Canada",
+"foreign": true
+},
+"BULZ": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"HYGU": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"JPND": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"CARD": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"HYGD": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"TPEI": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"CARU": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"BRZD": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"XLCU": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"JETD": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"MNGU": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"JPNU": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"SPYU": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"AIQD": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"XLPD": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"JETU": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"XLCD": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"XLPU": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"LQDU": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"SMHU": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"AIQU": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"GLLD": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"TAWN": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"WTID": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"WTIU": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"LQDD": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"OILD": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"OILU": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"SMHD": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"GDXD": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"GDXU": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"NRGD": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"NRGU": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"FLYU": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"FNGO": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"FNGS": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"FNGU": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"DULL": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"FLYD": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"BERZ": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"BNKD": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"BNKU": {
+"cik": 927971,
+"country": "Canada",
+"foreign": true
+},
+"MNUPF": {
+"cik": 1086888,
+"country": "Canada",
+"foreign": true
+},
+"MNUFF": {
+"cik": 1086888,
+"country": "Canada",
+"foreign": true
+},
+"MNLCF": {
+"cik": 1086888,
+"country": "Canada",
+"foreign": true
+},
+"MNQFF": {
+"cik": 1086888,
+"country": "Canada",
+"foreign": true
+},
+"SWZCF": {
+"cik": 1069336,
+"country": "Switzerland",
+"foreign": true
+},
+"LLOBF": {
+"cik": 1160106,
+"country": "United Kingdom",
+"foreign": true
+},
+"CNDIF": {
+"cik": 1045520,
+"country": "Canada",
+"foreign": true
+},
+"NMPWP": {
+"cik": 1004315,
+"country": "United Kingdom",
+"foreign": true
+},
+"NMKCP": {
+"cik": 1004315,
+"country": "United Kingdom",
+"foreign": true
+},
+"NMKBP": {
+"cik": 1004315,
+"country": "United Kingdom",
+"foreign": true
+},
+"NEWEN": {
+"cik": 1004315,
+"country": "United Kingdom",
+"foreign": true
+},
+"RSNHF": {
+"cik": 1447391,
+"country": "Japan",
+"foreign": false
+},
+"ACGLN": {
+"cik": 947484,
+"country": "Bermuda",
+"foreign": false
+},
+"ACGLO": {
+"cik": 947484,
+"country": "Bermuda",
+"foreign": false
+},
+"RYLBF": {
+"cik": 1000275,
+"country": "Canada",
+"foreign": true
+},
+"SLFQF": {
+"cik": 1097362,
+"country": "Canada",
+"foreign": true
+},
+"SLFIF": {
+"cik": 1097362,
+"country": "Canada",
+"foreign": true
+},
+"SUNFF": {
+"cik": 1097362,
+"country": "Canada",
+"foreign": true
+},
+"GRWLF": {
+"cik": 850918,
+"country": "Canada",
+"foreign": true
+},
+"GRWTF": {
+"cik": 850918,
+"country": "Canada",
+"foreign": true
+},
+"GWLPF": {
+"cik": 850918,
+"country": "Canada",
+"foreign": true
+},
+"MGCOF": {
+"cik": 2039784,
+"country": "China",
+"foreign": false
+},
+"BPPFF": {
+"cik": 313807,
+"country": "United Kingdom",
+"foreign": true
+},
+"EBGEF": {
+"cik": 895728,
+"country": "Canada",
+"foreign": false
+},
+"EBRGF": {
+"cik": 895728,
+"country": "Canada",
+"foreign": false
+},
+"EBRZF": {
+"cik": 895728,
+"country": "Canada",
+"foreign": false
+},
+"ENFFF": {
+"cik": 895728,
+"country": "Canada",
+"foreign": false
+},
+"ENBHF": {
+"cik": 895728,
+"country": "Canada",
+"foreign": false
+},
+"ENBMF": {
+"cik": 895728,
+"country": "Canada",
+"foreign": false
+},
+"ENBOF": {
+"cik": 895728,
+"country": "Canada",
+"foreign": false
+},
+"ENBSF": {
+"cik": 895728,
+"country": "Canada",
+"foreign": false
+},
+"ENBNF": {
+"cik": 895728,
+"country": "Canada",
+"foreign": false
+},
+"ENBFF": {
+"cik": 895728,
+"country": "Canada",
+"foreign": false
+},
+"ENBGF": {
+"cik": 895728,
+"country": "Canada",
+"foreign": false
+},
+"ENBRF": {
+"cik": 895728,
+"country": "Canada",
+"foreign": false
+},
+"ENNPF": {
+"cik": 895728,
+"country": "Canada",
+"foreign": false
+},
+"EBBGF": {
+"cik": 895728,
+"country": "Canada",
+"foreign": false
+},
+"HXSCL": {
+"cik": 2120882,
+"country": "Korea",
+"foreign": true
+},
+"PBNAF": {
+"cik": 1546066,
+"country": "Canada",
+"foreign": true
+},
+"BBAAY": {
+"cik": 1577552,
+"country": "Hong Kong",
+"foreign": true
+},
+"PPLOF": {
+"cik": 1546066,
+"country": "Canada",
+"foreign": true
+},
+"PBPRF": {
+"cik": 1546066,
+"country": "Canada",
+"foreign": true
+},
+"PMBPF": {
+"cik": 1546066,
+"country": "Canada",
+"foreign": true
+},
+"PMMBF": {
+"cik": 1546066,
+"country": "Canada",
+"foreign": true
+},
+"PPLAF": {
+"cik": 1546066,
+"country": "Canada",
+"foreign": true
+},
+"JNGHF": {
+"cik": 2071868,
+"country": "China",
+"foreign": false
+},
+"SMEGF": {
+"cik": 1830056,
+"country": "Germany",
+"foreign": false
+}
+},
+"links": {
+"ABEV": {
+"country": "Brazil",
+"cards": [
+"2026-brazil-copom-inflation-pause"
+]
+},
+"AEM": {
+"country": "Canada",
+"cards": [
+"2026-canada-boc-rate-rise"
+]
+},
+"ARGX": {
+"country": "Belgium",
+"cards": [
+"2026-eurozone-inflation-ecb"
+]
+},
+"ARM": {
+"country": "United Kingdom",
+"cards": [
+"2026-uk-inflation-bank-rate"
+]
+},
+"ASML": {
+"country": "Netherlands",
+"cards": [
+"2026-eurozone-inflation-ecb"
+]
+},
+"ATEYY": {
+"country": "Japan",
+"cards": [
+"2026-japan-boj-tightening-yen"
+]
+},
+"AVVIY": {
+"country": "United Kingdom",
+"cards": [
+"2026-uk-inflation-bank-rate"
+]
+},
+"AZN": {
+"country": "United Kingdom",
+"cards": [
+"2026-uk-inflation-bank-rate"
+]
+},
+"B": {
+"country": "Canada",
+"cards": [
+"2026-canada-boc-rate-rise"
+]
+},
+"BABA": {
+"country": "Hong Kong",
+"cards": [
+"2026-china-domestic-demand-property"
+]
+},
+"BBVA": {
+"country": "Spain",
+"cards": [
+"2026-eurozone-inflation-ecb"
+]
+},
+"BCS": {
+"country": "United Kingdom",
+"cards": [
+"2026-uk-inflation-bank-rate"
+]
+},
+"BHP": {
+"country": "Australia",
+"cards": [
+"2026-australia-rba-rate-rise-housing"
+]
+},
+"BMO": {
+"country": "Canada",
+"cards": [
+"2026-canada-boc-rate-rise"
+]
+},
+"BNS": {
+"country": "Canada",
+"cards": [
+"2026-canada-boc-rate-rise"
+]
+},
+"BP": {
+"country": "United Kingdom",
+"cards": [
+"2026-uk-inflation-bank-rate"
+]
+},
+"BSBR": {
+"country": "Brazil",
+"cards": [
+"2026-brazil-copom-inflation-pause"
+]
+},
+"BTI": {
+"country": "United Kingdom",
+"cards": [
+"2026-uk-inflation-bank-rate"
+]
+},
+"BUD": {
+"country": "Belgium",
+"cards": [
+"2026-eurozone-inflation-ecb"
+]
+},
+"CCEP": {
+"country": "United Kingdom",
+"cards": [
+"2026-uk-inflation-bank-rate"
+]
+},
+"CCJ": {
+"country": "Canada",
+"cards": [
+"2026-canada-boc-rate-rise"
+]
+},
+"CM": {
+"country": "Canada",
+"cards": [
+"2026-canada-boc-rate-rise"
+]
+},
+"CNI": {
+"country": "Canada",
+"cards": [
+"2026-canada-boc-rate-rise"
+]
+},
+"CNQ": {
+"country": "Canada",
+"cards": [
+"2026-canada-boc-rate-rise"
+]
+},
+"CVE": {
+"country": "Canada",
+"cards": [
+"2026-canada-boc-rate-rise"
+]
+},
+"DEO": {
+"country": "United Kingdom",
+"cards": [
+"2026-uk-inflation-bank-rate"
+]
+},
+"DTEGY": {
+"country": "Germany",
+"cards": [
+"2026-eurozone-inflation-ecb"
+]
+},
+"E": {
+"country": "Italy",
+"cards": [
+"2026-eurozone-inflation-ecb"
+]
+},
+"EONGY": {
+"country": "Germany",
+"cards": [
+"2026-eurozone-inflation-ecb"
+]
+},
+"FER": {
+"country": "Netherlands",
+"cards": [
+"2026-eurozone-inflation-ecb"
+]
+},
+"FNV": {
+"country": "Canada",
+"cards": [
+"2026-canada-boc-rate-rise"
+]
+},
+"FRFHF": {
+"country": "Canada",
+"cards": [
+"2026-canada-boc-rate-rise"
+]
+},
+"FTS": {
+"country": "Canada",
+"cards": [
+"2026-canada-boc-rate-rise"
+]
+},
+"GFI": {
+"country": "South Africa",
+"cards": [
+"2026-south-africa-inflation-sarb"
+]
+},
+"GSK": {
+"country": "United Kingdom",
+"cards": [
+"2026-uk-inflation-bank-rate"
+]
+},
+"GWLIF": {
+"country": "Canada",
+"cards": [
+"2026-canada-boc-rate-rise"
+]
+},
+"HDB": {
+"country": "India",
+"cards": [
+"2026-india-rbi-rate-rise"
+]
+},
+"HLN": {
+"country": "United Kingdom",
+"cards": [
+"2026-uk-inflation-bank-rate"
+]
+},
+"HMC": {
+"country": "Japan",
+"cards": [
+"2026-japan-boj-tightening-yen"
+]
+},
+"HSBC": {
+"country": "United Kingdom",
+"cards": [
+"2026-uk-inflation-bank-rate"
+]
+},
+"HTHIY": {
+"country": "Japan",
+"cards": [
+"2026-japan-boj-tightening-yen"
+]
+},
+"IBN": {
+"country": "India",
+"cards": [
+"2026-india-rbi-rate-rise"
+]
+},
+"IFNNY": {
+"country": "Germany",
+"cards": [
+"2026-eurozone-inflation-ecb"
+]
+},
+"INFY": {
+"country": "India",
+"cards": [
+"2026-india-rbi-rate-rise"
+]
+},
+"ING": {
+"country": "Netherlands",
+"cards": [
+"2026-eurozone-inflation-ecb"
+]
+},
+"ITUB": {
+"country": "Brazil",
+"cards": [
+"2026-brazil-copom-inflation-pause"
+]
+},
+"IX": {
+"country": "Japan",
+"cards": [
+"2026-japan-boj-tightening-yen"
+]
+},
+"JD": {
+"country": "China",
+"cards": [
+"2026-china-domestic-demand-property"
+]
+},
+"KB": {
+"country": "Korea",
+"cards": [
+"2026-korea-bok-rate-rise"
+]
+},
+"LYG": {
+"country": "United Kingdom",
+"cards": [
+"2026-uk-inflation-bank-rate"
+]
+},
+"MFC": {
+"country": "Canada",
+"cards": [
+"2026-canada-boc-rate-rise"
+]
+},
+"MFG": {
+"country": "Japan",
+"cards": [
+"2026-japan-boj-tightening-yen"
+]
+},
+"MT": {
+"country": "Luxembourg",
+"cards": [
+"2026-eurozone-inflation-ecb"
+]
+},
+"MUFG": {
+"country": "Japan",
+"cards": [
+"2026-japan-boj-tightening-yen"
+]
+},
+"NBIS": {
+"country": "Netherlands",
+"cards": [
+"2026-eurozone-inflation-ecb"
+]
+},
+"NGG": {
+"country": "United Kingdom",
+"cards": [
+"2026-uk-inflation-bank-rate"
+]
+},
+"NOK": {
+"country": "Finland",
+"cards": [
+"2026-eurozone-inflation-ecb"
+]
+},
+"NTES": {
+"country": "China",
+"cards": [
+"2026-china-domestic-demand-property"
+]
+},
+"NTR": {
+"country": "Canada",
+"cards": [
+"2026-canada-boc-rate-rise"
+]
+},
+"NU": {
+"country": "Brazil",
+"cards": [
+"2026-brazil-copom-inflation-pause"
+]
+},
+"NWG": {
+"country": "United Kingdom",
+"cards": [
+"2026-uk-inflation-bank-rate"
+]
+},
+"PBA": {
+"country": "Canada",
+"cards": [
+"2026-canada-boc-rate-rise"
+]
+},
+"PBR": {
+"country": "Brazil",
+"cards": [
+"2026-brazil-copom-inflation-pause"
+]
+},
+"PHG": {
+"country": "Netherlands",
+"cards": [
+"2026-eurozone-inflation-ecb"
+]
+},
+"PUK": {
+"country": "United Kingdom",
+"cards": [
+"2026-uk-inflation-bank-rate"
+]
+},
+"RACE": {
+"country": "Italy",
+"cards": [
+"2026-eurozone-inflation-ecb"
+]
+},
+"RELX": {
+"country": "United Kingdom",
+"cards": [
+"2026-uk-inflation-bank-rate"
+]
+},
+"RIO": {
+"country": "United Kingdom",
+"cards": [
+"2026-uk-inflation-bank-rate"
+]
+},
+"RTNTF": {
+"country": "Australia",
+"cards": [
+"2026-australia-rba-rate-rise-housing"
+]
+},
+"RY": {
+"country": "Canada",
+"cards": [
+"2026-canada-boc-rate-rise"
+]
+},
+"RYAAY": {
+"country": "Ireland",
+"cards": [
+"2026-eurozone-inflation-ecb"
+]
+},
+"SAN": {
+"country": "Spain",
+"cards": [
+"2026-eurozone-inflation-ecb"
+]
+},
+"SAP": {
+"country": "Germany",
+"cards": [
+"2026-eurozone-inflation-ecb"
+]
+},
+"SHEL": {
+"country": "United Kingdom",
+"cards": [
+"2026-uk-inflation-bank-rate"
+]
+},
+"SHG": {
+"country": "Korea",
+"cards": [
+"2026-korea-bok-rate-rise"
+]
+},
+"SKHY": {
+"country": "Korea",
+"cards": [
+"2026-korea-bok-rate-rise"
+]
+},
+"SLF": {
+"country": "Canada",
+"cards": [
+"2026-canada-boc-rate-rise"
+]
+},
+"SMFG": {
+"country": "Japan",
+"cards": [
+"2026-japan-boj-tightening-yen"
+]
+},
+"SNY": {
+"country": "France",
+"cards": [
+"2026-eurozone-inflation-ecb",
+"2026-france-budget-deficit"
+]
+},
+"SONY": {
+"country": "Japan",
+"cards": [
+"2026-japan-boj-tightening-yen"
+]
+},
+"STM": {
+"country": "Netherlands",
+"cards": [
+"2026-eurozone-inflation-ecb"
+]
+},
+"SU": {
+"country": "Canada",
+"cards": [
+"2026-canada-boc-rate-rise"
+]
+},
+"TAK": {
+"country": "Japan",
+"cards": [
+"2026-japan-boj-tightening-yen"
+]
+},
+"TD": {
+"country": "Canada",
+"cards": [
+"2026-canada-boc-rate-rise"
+]
+},
+"TKOMY": {
+"country": "Japan",
+"cards": [
+"2026-japan-boj-tightening-yen"
+]
+},
+"TM": {
+"country": "Japan",
+"cards": [
+"2026-japan-boj-tightening-yen"
+]
+},
+"TRI": {
+"country": "Canada",
+"cards": [
+"2026-canada-boc-rate-rise"
+]
+},
+"TTE": {
+"country": "France",
+"cards": [
+"2026-eurozone-inflation-ecb",
+"2026-france-budget-deficit"
+]
+},
+"UL": {
+"country": "United Kingdom",
+"cards": [
+"2026-uk-inflation-bank-rate"
+]
+},
+"VALE": {
+"country": "Brazil",
+"cards": [
+"2026-brazil-copom-inflation-pause"
+]
+},
+"VOD": {
+"country": "United Kingdom",
+"cards": [
+"2026-uk-inflation-bank-rate"
+]
+},
+"WPM": {
+"country": "Canada",
+"cards": [
+"2026-canada-boc-rate-rise"
+]
+}
+}
+}
