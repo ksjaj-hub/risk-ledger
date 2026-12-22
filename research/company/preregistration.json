@@ -1,7 +1,7 @@
 {
  "title": "Company events in the ticker box: what is shown, how it is judged, the base rates beside it, and the test",
  "written_on": "2026-12-22",
- "status": "Written after the rules were tuned on filings of 2025-12-20 to 2026-12-22 and before any filing of the test window was read, except the ones named under seen_before_the_test. Not changed once the test sample is drawn; a later version gets its own file.",
+ "status": "Second wording, still before the test: the first one (commit ea19aaf, 2026-12-22T18:47Z) was tuned on filings of 2025-12-20 to 2026-12-22 alone; practising on older filings showed that the exchange-notice patterns misread them, so the patterns were corrected and the changes are written below. No sample has been drawn and no filing of the test window was read, except the ones named under seen_before_the_test. Not changed once the test sample is drawn; a later version gets its own file.",
  "what_it_is": "For a US-listed company, the ten kinds of event it reported to the SEC itself: open or closed, what closes it, since when, one sentence of the filing, and what happened next to past companies with the same kind of event.",
  "what_it_is_not": [
   "a score or an index",
@@ -43,24 +43,24 @@
  },
  "kinds": {
   "late_10k, late_10q": "Form NT 10-K or NT 10-Q. Closed by the first report of that family for the period named on the notice (at most 7 days apart, because some type December 31 for a year that ended on December 28); when the period typed there does not fit the notice's date (window above), by the report whose period does. Several notices for one report are one event.",
-  "nonreliance": "8-K item 4.02. Closed by the next 10-K, or by a 10-K/A or 10-Q/A that carries restated figures (not one that only adds Part III, exhibits or fixes typing errors).",
+  "nonreliance": "8-K item 4.02. Closed by the next 10-K, or by a 10-K/A or 10-Q/A that carries restated figures (not one that only adds Part III, exhibits or fixes typing errors). Some companies file the corrected report first, so such a report counts from the day on which the company decided, which the 8-K names, when that day is at most 14 days before the 8-K.",
   "auditor": "8-K item 4.01. Closed by the next 10-K, which carries an audit opinion.",
-  "listing": "8-K item 3.01, unless the same filing reports a completed deal (2.01) or a change of control (5.01). The text decides: an exchange warning and its reason (share price, size, late report, board seats, other), a decision by the exchange to delist, or the company giving up its listing. A move to another US exchange is not shown, nor is a notice that is only about warrants, notes, preferred shares, rights or units. A price, size or other warning is closed only by a later SEC filing that states, as done, that the company is back in compliance with that rule (or with no particular rule named); what the company only believes, expects or plans does not count; a late-report warning also by the missing reports. The closing day is the day that filing gives for it; when it gives none, only a month, or a day before the notice, the day the filing was made. A filing can report one matter as over and another as new; a notice never closes itself. Board notices and giving up a listing are dated facts. When the SEC's list shows no US exchange for the company any more, an open warning becomes 'off the exchange'.",
-  "default": "8-K item 2.04 whose text reports a default, a demand or an acceleration. A redemption, prepayment or conversion is not shown. Dated fact.",
-  "bankruptcy": "8-K item 1.03. Dated fact.",
-  "cyber": "8-K item 1.05. Dated fact.",
-  "restructuring": "8-K item 2.05. Dated fact.",
-  "impairment": "8-K item 2.06, unless the same filing also reports 2.05. Dated fact."
+  "listing": "8-K item 3.01 of the last two years, unless the same filing reports a completed deal (2.01) or a change of control (5.01). The text decides: an exchange warning and the listing rule it is about (price: the share price; size: equity, assets, income or market value; float: too few shares or holders in public hands, or too low a value of them; late: a missing report; board: seats on the board or its committees; other), a decision by the exchange, or the company giving up its listing (leave), which a fund, a trust or a blank-check company also does when it ends itself. Not shown: a move to another US exchange; a notice that is only about warrants, notes, preferred shares, rights or units; suspended trading by itself (a merger brings it too); the end of a listing because a merger is completed; risk-factor sentences, general rules of the exchange and the title of the item. One filing can report several rules: one event for each, the news of the filing first; what a filing only retells ('as previously disclosed') starts nothing new. The exchange has decided when the filing says that it determined to delist or suspend the shares, that they will be delisted unless a hearing is requested, that trading will be suspended, that the failure serves as an additional basis for delisting, that the company appeals such a decision or asks for a hearing about it, or that the exchange files Form 25; what could happen, a right and a plan are no decision, and the company's own decision is giving up the listing. Removal for a bankruptcy, as a shell, for unpaid fees or for a blank-check company's missed deadline has the reason 'other'. A notice that names no rule belongs to the matter already open. When a hearings panel lets the company stay for now, the mark 'decided' ends and the panel's day is shown; a decision after the panel's word marks the event again. A price, size, float or other warning is closed only by a later SEC filing that states, as done, that the company is back in compliance with that rule (or with no particular rule named), or that the exchange has taken its notice back or closed the matter; an approved move from Nasdaq's Global Market to its Capital Market, where the bars are lower, ends the warnings about size and float; what the company only believes, expects or plans does not count; a late-report warning also when every missing report has been filed, together with any other report that fell behind in the meantime; a statement that comes while one of the reports named in the notices is still missing does not close it. The closing day is the day that filing gives for it; when it gives none, only a month, or a day before the notice, the day the filing was made. A filing can report one matter as over and another as new; a notice never closes itself. A warning about a rule for which one is already open belongs to the same event, dated by its first notice, unless more than a year lies between them. Board notices and giving up a listing are dated facts. When Form 25 for the shares has been filed, by the exchange or by the company, an open warning and a listing given up become 'off the exchange' on the day of that filing (the listing itself ends 10 days later); an open warning also when the SEC's list shows no US exchange for the company any more.",
+  "default": "8-K item 2.04 whose text reports a default, a demand or an acceleration. A redemption, prepayment or conversion is not shown. Dated fact, the latest filing in front.",
+  "bankruptcy": "8-K item 1.03. Dated fact, dated by the first filing of the last two years; when later ones follow, the latest of them is shown beside it with its own day, sentence and link. A bankruptcy filing that also reports a debt default (2.04) counts once, as a bankruptcy.",
+  "cyber": "8-K item 1.05. Dated fact, the latest filing in front.",
+  "restructuring": "8-K item 2.05. Dated fact, the latest filing in front.",
+  "impairment": "8-K item 2.06, unless the same filing also reports 2.05. Dated fact, the latest filing in front."
  },
  "next_report": "The report that comes after the last one filed, in the company's own order of a year ago, and its due date by the SEC filer category (10-K 60, 75 or 90 days, 10-Q 40 or 45 days, moved to the next working day). Past the due date without the report: 'was due, not in SEC filings yet', unless an open late report above already says so. Past the due date and a Form 15 filed since the last report: 'filed Form 15 to stop reporting'. Form 15 alone is not shown, because large companies also file it for a single bond.",
- "quote": "One sentence of the filing that names the event, word for word, with spaces joined and cut at 420 characters with an ellipsis. For an exchange notice, the sentence of the new notice, not one that retells an earlier notice.",
- "shown": "Late reports, do-not-rely notices and auditor changes while open (two years at most) and for 12 months after they closed. Exchange warnings for 12 months after the last notice. Dated facts for 12 months, one line per kind with the number of filings. An item number that is on the filing's cover but not in its text is not shown. Amended 8-K filings (8-K/A) start no event.",
+ "quote": "One sentence of the filing that names the event, word for word, with spaces joined and cut at 420 characters with an ellipsis. News goes before what the filing retells ('as previously disclosed'); for an exchange notice, the sentence of the new notice. When the item only points to another item of the same filing, the sentence is taken from there. When the text under an item is about something else (the number was typed wrong), the item is not shown; when it is about the event but has no fitting sentence, the event is shown without a quote.",
+ "shown": "Late reports, do-not-rely notices and auditor changes while open (two years at most) and for 12 months after they closed. Exchange warnings for 12 months after the last notice. Dated facts for 12 months after the latest filing, one line per kind with the number of filings. An item number that is on the filing's cover but not in its text is not shown. Amended 8-K filings (8-K/A) start no event.",
  "wording": {
   "open_warning": "An open exchange warning is described as 'no later SEC filing says it ended', because in a check of 85 companies during development 20 of 60 companies that were back to normal had never said so in an SEC filing.",
   "base_rate": "Always 'of past companies', with the number of cases and the average company of the same size beside it. Never 'the chance that this company'."
  },
  "base_rates": {
-  "cases": "A company's first event of a kind in 365 days, filed 2015-01-01 to 2024-12-31 while the company was listed (last 10-K or 10-Q at most 400 days old, file number 001-). Exchange notices and debt filings by what their text says, read by the same patterns; exchange notices by reason; a first notice that is already a decision to delist is not a case.",
+  "cases": "A company's first event of a kind in 365 days, filed 2015-01-01 to 2024-12-31 while the company was listed (last 10-K or 10-Q at most 400 days old, file number 001-). Exchange notices and debt filings by what their text says, read by the same patterns; exchange notices by reason; an exchange case starts with a plain warning, not with a decision or a panel's step, and a filing about two rules is a case for each.",
   "outcome": "Seen in the 365 days after the case: another late notice (for another report), a do-not-rely notice, an auditor change, an exchange warning, a decision by the exchange to delist, a default, a bankruptcy filing, a restructuring or write-down.",
   "comparison": "Every 10-K filed in the same ten years by a listed company of the same size: the same outcomes in the 365 days after it.",
   "size": "S under 75 million dollars, M 75 to 700 million, L 700 million or more: the public float known on that day. Fewer than 30 cases of a size: all sizes together. Fewer than 30 in all: no number.",
@@ -77,7 +77,7 @@
    "cyber": "no number"
   },
   "all_outcomes": "All eight outcomes are published for every kind and size in base_rates.json and in the opened row, so that the one line cannot be picked to impress.",
-  "time_to_close": "For late reports and do-not-rely notices: of the past cases still open after as many days, the share closed in the next 30 days. Shown when at least 20 past cases were still open."
+  "time_to_close": "For late reports and do-not-rely notices: of the past cases still open after as many days, the share closed in the next 30 days. A case closes by the same rules as on the page; the amended reports filed after do-not-rely notices are read for restated figures. Shown when at least 20 past cases were still open."
  },
  "test": {
   "as_of": "2025-12-19",
@@ -105,19 +105,29 @@
    1373670,
    1992243,
    1404281,
-   1688126
+   1688126,
+   1826660,
+   862861,
+   1582554,
+   1780201,
+   1674227,
+   1971387,
+   1840317
   ],
-  "how": "The program judges every company as of 2025-12-19 from the SEC's lists and filings up to that day. 60 of the events it shows with a first notice from 2024-12-20 on are drawn by the seed, in the numbers per kind above. Each is then read on sec.gov. Right means all four: the filing reports this kind of event of this company (for an exchange notice also the reason); the date is the filing's; open, closed (by that filing, on that day) or dated is what the company's filings up to 2025-12-19 show; the quoted sentence is in the filing word for word and is about the event.",
+  "how": "The program judges every company as of 2025-12-19 from the SEC's lists and filings up to that day. 60 of the events it shows with a first notice from 2024-12-20 on are drawn by the seed, in the numbers per kind above. Each is then read on sec.gov. Right means all four: the filing reports this kind of event of this company (for an exchange notice also the reason); the date is that of the filing which the rules above call for (the first one about the matter; for a default, a cyber incident, a restructuring or a write-down the latest one); open, closed (by that filing, on that day) or dated, and for an exchange notice whether the exchange has decided or a panel lets the company stay, is what the company's filings up to 2025-12-19 show; the quoted sentence is in the filing word for word and is about the event.",
   "pass_mark": "57 of 60 right. Below that nothing goes on the page until the rules are changed; the failure is published, and a new sample is drawn as of 2024-12-19. A second failure takes the kinds with mistakes off the page.",
   "also_reported": "20 filings the rules decided not to show (read for events wrongly hidden; reported, no pass mark). The next-report line for every company: right form and period (within 7 days) and, without a late notice, filed by the computed due date; both at least 95%, otherwise the line is not shown.",
   "tickers": "100 covered tickers drawn by the same seed from the first live build: each must give at least one line about the company itself on the page, in English and in Korean.",
   "reader": "Claude, who also wrote the rules. As a check, the project's separate pre-merge verification reads at least 15 of the 60 without seeing the marks."
  },
  "seen_before_the_test": [
-  "All filings with these items of 2025-12-20 to 2026-12-22 (about 2,900): used to write and tune the patterns. Among them every price, size and other exchange warning that the program had closed by a statement of the company (192), read against the sentence that closed it, and the later sentences about compliance that it had not counted. An exact re-run on them is not a test.",
-  "105 amended reports filed 2025-01 to 2026-12 after do-not-rely notices, used to write the rule for restated figures. The companies whose 2025 amendments were read by eye are left out of the sample.",
+  "All filings with these items of 2025-12-20 to 2026-12-22 (about 2,900): used to write and tune the patterns. Among them every price, size and other exchange warning that the program had closed by a statement of the company (192), read against the sentence that closed it, and the later sentences about compliance that it had not counted. An exact re-run on them is not a test. Some of these filings retell notices of the year before, which is the test window.",
+  "The text of all exchange notices and debt filings (items 3.01 and 2.04) of 2014-01 to 2023-12-19 (8,296), and the text of all ten items of 2022-12-20 to 2023-12-19: used to find what rules tuned on one year misread in others.",
+  "A rehearsal of this test as of 2023-12-19 with another seed (58 events and 20 filings not shown, all read): about 53 of 58 were right. The faults found there (reports filed before the notice, notices older than a year, shares already off the exchange, statements that close a matter, bankruptcies dated by a later filing, weak quotes, mistyped item numbers) were repaired afterwards, so the rehearsal says nothing about the rules as they are now.",
+  "105 amended reports filed 2025-01 to 2026-12 after do-not-rely notices, used to write the rule for restated figures. The companies whose 2025 amendments were read by eye, and seven companies of which something from the test window was seen while the rules were tuned (a filing, or how a later filing retells one), are left out of the sample.",
+  "A few filings of 2023-12-20 to 2024-12-18, the window kept for a second test; their companies would be left out of it: 1070050, 1829794, 1680048, 1716583, 1506251, 1817232, 1893311, 1854583, 1947861, 1811115, 1213660, 1443611, 1883788, 1435064, 1810140, 1843714.",
   "Counts from the filing lists alone (item numbers and form types, no text): base rates 2015 to 2024 by size, the closing times of late notices and do-not-rely notices for 2015 to 2024, the number of late notices matched to a report in 2025-01 to 2026-09, and the share of 10-K and 10-Q reports of 2026 filed by the computed due date.",
-  "The base-rate program has read the exchange notices and debt filings of 2014 to 2025 by itself, some of them from the test window; of those only its counts were looked at.",
+  "The programs have read filings of the test window by themselves (base rates, the runs for the development year, which look two years back); of those only counts were looked at.",
   "A cross-check with Nasdaq's own list of late filers (20 companies, 17 in agreement, 3 already filed). Private: Nasdaq's data is not shown or used on the page."
  ],
  "known_limits": [
@@ -125,6 +135,7 @@
   "The filer picks the item number; a wrong or missing number means a missed event.",
   "Events a company reports only in a press release or a quarterly report are not seen.",
   "A default waived in the same filing is not shown.",
+  "One reason can stand for two rules of the exchange (too few holders and too few public shares, for example). When the company settles one of them, the event is shown as closed.",
   "Large companies have few events: about one in nine had any in the last 12 months."
  ],
  "record": "research/company/log.csv gets one row whenever the page starts showing an event, shows it closed or takes it back ('withdrawn'). Rows are only added; scripts/guard.sh fails any change."

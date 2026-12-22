@@ -48,7 +48,8 @@ def listed_on(co):
 
 
 def to_read(cos):
-    """Old exchange notices and debt filings of companies listed on that day: [(cik, row, items)]."""
+    """Old exchange notices and debt filings of companies listed on that day, and the amended reports that can end a do-not-rely
+    notice: [(cik, row, items)]."""
     out = []
     for co in cos:
         on = listed_on(co)
@@ -57,11 +58,19 @@ def to_read(cos):
             got = [i for i in ("3.01", "2.04") if i in its and not (i == "3.01" and {"2.01", "5.01"} & its)]
             if r.form == "8-K" and got and "2014-01-01" <= r.filed < "2025-12-20" and on(o(r.filed)):
                 out.append((co["cik"], r, got))
+        fix = {}
+        for x in co["rows"]:
+            if x.form == "8-K" and "4.02" in x.items.split(",") and FROM <= x.filed < TO and on(o(x.filed)):
+                end = next((r.filed for r in co["rows"] if r.filed >= ce.since(x) and r.form in ("10-K", "10-KT")), "9999")
+                fix.update({r.acc: r for r in co["rows"] if r.form in ce.AMENDED and ce.since(x) <= r.filed <= min(end, ce.iso(o(x.filed) + ce.KEEP_OPEN))})
+        out += [(co["cik"], r, ["restates"]) for r in fix.values()]
     return out
 
 
 def history(cos):
-    """{accession: {"3.01": "price" | "price!" (the exchange has decided to delist) | "-", "2.04": "default" | "-"}}, read once."""
+    """{accession: {"3.01": what company_text.short says, e.g. "price", "price!+size" (! the exchange has decided to delist), "size~" (a
+    hearings panel lets the company stay), "leave" or "-" (nothing), "2.04": "default", "own" or "-", "restates": "yes" or "no"
+    (does an amended report carry corrected figures?)}}, read once."""
     H = {}
     if HIST.exists():
         for r in csv.DictReader(open(HIST, encoding="utf-8")):
@@ -73,7 +82,7 @@ def history(cos):
     for _, r, items in jobs:
         for i in items if r.acc in R else ():
             f = R[r.acc].get(i) or {}
-            H.setdefault(r.acc, {})[i] = ((f.get("warn") or "") + ("!" if f.get("delist") else "") or ("leave" if f.get("leave") else "-")) if i == "3.01" else f.get("debt") or "-"
+            H.setdefault(r.acc, {})[i] = ("yes" if f else "no") if i == "restates" else ct.short(f) if i == "3.01" else f.get("debt") or "-"
     if jobs:
         rows = sorted((r.filed, c, r.acc, i, H[r.acc][i]) for c, r, items in to_read(cos) if r.acc in H for i in items)
         with open(HIST, "w", encoding="utf-8", newline="") as fh:
@@ -86,17 +95,19 @@ def history(cos):
 
 # ------------------------------------------------------------------ cases and outcomes of one company
 def days_by_kind(co, H):
-    """Every event of the company: {kind: sorted [(day, reason or period, row)]}; exchange notices and defaults by what the text says."""
+    """Every event of the company: {kind: sorted [(day, reason or period, row)]}; exchange notices and defaults by what the text says,
+    a filing about two listing rules once for each."""
     by = collections.defaultdict(list)
     for r in co["rows"]:
         d, its = o(r.filed), set(r.items.split(",")) if r.form == "8-K" else set()
         if r.form in ce.FAMILY:
             by["late_10k" if r.form == "NT 10-K" else "late_10q"].append((d, r.period, r))
         for i in its & set(ce.ITEM):
-            why = H.get(r.acc, {}).get(i, "-") if i in ("3.01", "2.04") else ""
-            if i == "2.04" and why != "default" or i == "3.01" and why in ("-", "leave"):
-                continue
-            by[ce.ITEM[i]].append((d, why, r))
+            said = H.get(r.acc, {}).get(i, "-") if i in ("3.01", "2.04") else ""
+            if i == "3.01":
+                by["listing"] += [(d, why + "~" * said.endswith("~"), r) for why in said.rstrip("~").split("+") if why not in ("-", "leave")]
+            elif i != "2.04" or said == "default":
+                by[ce.ITEM[i]].append((d, said, r))
     return by
 
 
@@ -112,30 +123,29 @@ def after(days, d, not_period=None):
     return any(d < x <= d + ce.YEAR and not ce.same_period(p, not_period) for x, p in days)
 
 
-def closing(co, kind, r):
-    """Days until the late report was filed, or until corrected figures were filed after a do-not-rely notice; None = never."""
-    if kind.startswith("late"):
-        y = ce.late_close(co["rows"], r)
-    else:
-        y = next((x for x in co["rows"] if x.filed >= r.filed and x.at > r.at and x.form in ("10-K", "10-KT", "10-K/A", "10-Q/A")), None)
-    return o(y.filed) - o(r.filed) if y else None
+def closing(co, kind, r, ends):
+    """Days until the late report was filed, or until corrected figures were filed after a do-not-rely notice (0 when they came
+    first), by the same rules as on the page; None = never."""
+    y = ce.late_close(co["rows"], r) if kind.startswith("late") else next((x for x in co["rows"] if ends(x, r)), None)
+    return max(0, o(y.filed) - o(r.filed)) if y else None
 
 
 def cases(co, H, size_at):
     """[(kind, reason, size, {outcome: bool}, days to close or "" when not tracked)] of one company, and its average-company cases."""
     by, on, out = days_by_kind(co, H), listed_on(co), []
     late = outcome_days(by)
+    ends = ce.corrected({r.acc: {"restates": True} for r in co["rows"] if H.get(r.acc, {}).get("restates") == "yes"})
     lo, hi = o(FROM), o(TO)
     for kind, evs in by.items():
         last = {}
         for d, why, r in evs:
-            tag = why.rstrip("!") if kind == "listing" else ""
+            tag = why.rstrip("!~") if kind == "listing" else ""
             new = d - last.get(tag, -9999) > ce.YEAR
             last[tag] = d
-            if new and lo <= d < hi and on(d) and not (kind == "listing" and why.endswith("!")):
+            if new and lo <= d < hi and on(d) and not (kind == "listing" and why[-1] in "!~"):      # a case starts with a warning, not with a later step
                 own = r.period if kind.startswith("late") else None
                 out.append((kind, tag, size_at(co["cik"], d), {k: after(v, d, own if k == "late" else None) for k, v in late.items()},
-                            closing(co, kind, r) if kind in ("late_10k", "late_10q", "nonreliance") else ""))
+                            closing(co, kind, r, ends) if kind in ("late_10k", "late_10q", "nonreliance") else ""))
     for r in co["rows"]:
         d = o(r.filed)
         if r.form == "10-K" and r.num.startswith("001-") and lo <= d < hi:
@@ -265,7 +275,14 @@ def selftest():
     assert by["late_10q"] == ("", "L", ["bankruptcy", "delist", "listing"], 10), by      # the second notice is for the same report; the company's own debt move is no default
     assert by["listing"] == ("price", "L", ["bankruptcy", "delist", "listing"], "") and by["average"][2] == ["bankruptcy", "delist", "late", "listing"]
     assert "default" not in by and by["bankruptcy"][2] == []
-    assert closing(co(("8-K", "2019-05-01", "", "4.02"), ("10-Q", "2019-05-10", ""), ("10-K/A", "2019-06-01", "")), "nonreliance", co(("8-K", "2019-05-01", "", "4.02"))["rows"][0]._replace(at="2019-05-01T0000")) == 31
+    two = cases(c, {a[4]: {"3.01": "price+size"}, a[5]: {"3.01": "price~"}, a[8]: {"3.01": "board!+size!"}}, size)
+    assert [(w, sorted(x for x, v in out.items() if v)) for k, w, _, out, _ in two if k == "listing"] == [("price", ["bankruptcy", "delist", "listing"]), ("size", ["bankruptcy", "delist", "listing"])]
+    # a do-not-rely notice ends with corrected figures, not with any amended report; the corrected report can come days before the notice
+    c = co(("10-K", "2019-03-01", "2018-12-31"), ("10-Q/A", "2019-04-29", "2018-09-30"), ("8-K", "2019-05-01", "2019-04-28", "4.02"), ("10-Q", "2019-05-10", "2019-03-31"), ("10-K/A", "2019-06-01", "2018-12-31"), ("10-Q/A", "2019-06-20", "2018-09-30"), ("10-K", "2020-03-01", "2019-12-31"))
+    a = [r.acc for r in c["rows"]]
+    days = lambda **fixed: next(g for k, _, _, _, g in cases(c, {a[int(n[1:])]: {"restates": v} for n, v in fixed.items()}, size) if k == "nonreliance")
+    assert [r.acc for _, r, its in to_read([c]) if its == ["restates"]] == [a[1], a[4], a[5]]
+    assert days(f1="no", f4="no", f5="yes") == 50 and days(f1="yes") == 0 and days(f4="no") == 305
     assert size(7, o("2018-07-15")) == "" and size(7, o("2018-09-15")) == "L" and size(7, o("2021-06-01")) == ""
     many = [("late_10q", "", "L", {"late": i < 45}, i if i < 80 else None) for i in range(100)] + [("average", "", "L", {"late": i < 2}, "") for i in range(100)]
     P = page({"next_year": table(many), "closing": closings(many)})
