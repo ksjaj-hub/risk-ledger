@@ -44,6 +44,12 @@
 "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218b.pdf",
 "tier": "primary",
 "checked": "2026-12-18"
+},
+{
+"text": "Nikkei Inc. index summary pages: Nikkei Stock Average close 60,482.35, '+1.20% +716.39', on Fri 2026-12-18, and 61,438.76, '+1.58% +956.41', on Mon 2026-12-21.",
+"url": "https://indexes.nikkei.co.jp/en/nkave/archives/summary?dt=12212026",
+"tier": "official_index",
+"checked": "2026-12-22"
 }
 ],
 "sources": [
@@ -131,6 +137,23 @@
 "sources": [
 "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv"
 ]
+},
+{
+"date": "2026-12-22",
+"status": "open",
+"note": "Nikkei Inc. index summary pages (the index publisher): the Nikkei 225 closed at 60,482.35, '+1.20% +716.39', on 2026-12-18, the Bank of Japan decision day, and at 61,438.76, '+1.58% +956.41', on 2026-12-21, the next trading day. Neither day fell, so with the decision equal to the Reuters poll (history line of 2026-12-18) numeric_criteria item 1 is met. The card resolves only when all items hold: the yen item (20 trading days below 155.00) is still not met, so the status stays open. Read by the web-fetch helper. Forecast unchanged.",
+"sources": [
+"https://indexes.nikkei.co.jp/en/nkave/archives/summary?dt=12182026",
+"https://indexes.nikkei.co.jp/en/nkave/archives/summary?dt=12212026"
+],
+"criteria_change": {
+"item": 1,
+"from": "not_met",
+"to": "met",
+"doc": "https://indexes.nikkei.co.jp/en/nkave/archives/summary?dt=12212026",
+"doc_date": "2026-12-21",
+"by": "weekday-check"
+}
 }
 ],
 "unconfirmed_facts": [
@@ -158,8 +181,8 @@
 {
 "side": "resolved",
 "measure": "One Bank of Japan meeting whose decision equals the median of the Reuters poll, with the Nikkei 225 down no more than 3.0% on that day and the next",
-"latest": "0 of 1, not yet decided. The December 2026 decision (around 1.5%) matches the Reuters poll before the meeting; the Nikkei test needs the closes of 2026-12-18 and 2026-12-21",
-"state": "not_met"
+"latest": "1 of 1. The December 2026 decision (around 1.5%) equals the Reuters poll before the meeting; the Nikkei 225 rose 1.20% on the decision day 2026-12-18 (close 60,482.35) and 1.58% on the next trading day 2026-12-21 (close 61,438.76), Nikkei Inc. index pages",
+"state": "met"
 },
 {
 "side": "worsened",
