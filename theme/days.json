@@ -153,6 +153,17 @@
    "card": null,
    "tier": null,
    "label": "none"
+  },
+  {
+   "date": "2026-12-22",
+   "commit": "91013f7144abddb42ddf9d1752f2f0e8aecb0aa7",
+   "card": "2026-japan-boj-tightening-yen",
+   "tier": 1,
+   "label": "main",
+   "changes": 1,
+   "worse": 0,
+   "doc": "https://indexes.nikkei.co.jp/en/nkave/archives/summary?dt=12212026",
+   "doc_date": "2026-12-21"
   }
  ]
 }
