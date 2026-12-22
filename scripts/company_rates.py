@@ -1,0 +1,294 @@
+#!/usr/bin/env python3
+"""What happened next to companies that had the same kind of event, 2015 to 2024: the base rate beside each event in the ticker box.
+
+A count of past cases, not this company's odds and not a forecast. One case = a company's first event of a kind in 365 days; the
+outcome is looked for in the 365 days after it. The comparison is the average company of the same size: every annual report filed in
+the same ten years is one case. Definitions and the line shown per kind: research/company/preregistration.json, "base_rates".
+
+  python scripts/company_rates.py --zip FILE   # one-off, from the SEC's bulk file; the first time it also reads about 11,500 old
+                                               # exchange notices and debt filings (research/company/history.csv keeps the readings)
+  python scripts/company_rates.py --selftest   # the counting on made-up filings, no network
+  python scripts/company_rates.py --check      # docs/e/rates.json is what base_rates.json says, no network
+"""
+import argparse, bisect, collections, csv, json, os, sys, time, zipfile
+
+import company_events as ce
+import company_text as ct
+
+FROM, TO, SINCE = "2015-01-01", "2025-01-01", "2013-06-01"      # cases from FROM to the day before TO; filings are read from SINCE
+RATES, PAGE, HIST = ce.RD / "base_rates.json", ce.OUT / "rates.json", ce.RD / "history.csv"
+OUTCOMES = ("late", "nonreliance", "auditor", "listing", "delist", "default", "bankruptcy", "charge")
+SHOW = {"late_10k": "late", "late_10q": "late", "nonreliance": "late", "auditor": "late", "listing": "delist", "default": "bankruptcy",
+        "restructuring": "charge", "impairment": "charge"}
+MIN_N, DAYS = 30, (5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 270, 365)
+o = ce.o
+
+
+# ------------------------------------------------------------------ the filings
+def scan(job):
+    """Companies of one share of the bulk file that filed as listed operating companies at some time since SINCE."""
+    path, k, n = job
+    out = []
+    with zipfile.ZipFile(path) as z:
+        names = set(z.namelist())
+        for f in sorted(x for x in names if len(x) == 18 and x.startswith("CIK"))[k::n]:
+            raw = z.read(f)
+            if b'"operating"' in raw and b'"001-' in raw and (b'"10-K' in raw or b'"10-Q' in raw):
+                co = ce.company(z, names, int(f[3:13]), SINCE)
+                if co["sic"] and co["sic"] not in ("6189", "6770") and any(r.form in ce.PERIODIC and r.num.startswith("001-") for r in co["rows"]):
+                    out.append(co)
+    return out
+
+
+def listed_on(co):
+    """day -> was the company listed then? (last annual or quarterly report at most REPORT_AGE days old, file number 001-)"""
+    per = [(o(r.filed), r.num.startswith("001-")) for r in co["rows"] if r.form in ce.PERIODIC]
+    at = [d for d, _ in per]
+    return lambda d: (lambda i: i > 0 and d - at[i - 1] <= ce.REPORT_AGE and per[i - 1][1])(bisect.bisect_right(at, d))
+
+
+def to_read(cos):
+    """Old exchange notices and debt filings of companies listed on that day: [(cik, row, items)]."""
+    out = []
+    for co in cos:
+        on = listed_on(co)
+        for r in co["rows"]:
+            its = set(r.items.split(","))
+            got = [i for i in ("3.01", "2.04") if i in its and not (i == "3.01" and {"2.01", "5.01"} & its)]
+            if r.form == "8-K" and got and "2014-01-01" <= r.filed < "2025-12-20" and on(o(r.filed)):
+                out.append((co["cik"], r, got))
+    return out
+
+
+def history(cos):
+    """{accession: {"3.01": "price" | "price!" (the exchange has decided to delist) | "-", "2.04": "default" | "-"}}, read once."""
+    H = {}
+    if HIST.exists():
+        for r in csv.DictReader(open(HIST, encoding="utf-8")):
+            H.setdefault(r["acc"], {})[r["item"]] = r["reads"]
+    jobs = [j for j in to_read(cos) if j[1].acc not in H]
+    print(f"old filings to read: {len(jobs)}, read before: {len(H)}", flush=True)
+    R = {}
+    failed = ce.read_all(jobs, R, time.time() + 4 * 3600)
+    for _, r, items in jobs:
+        for i in items if r.acc in R else ():
+            f = R[r.acc].get(i) or {}
+            H.setdefault(r.acc, {})[i] = ((f.get("warn") or "") + ("!" if f.get("delist") else "") or ("leave" if f.get("leave") else "-")) if i == "3.01" else f.get("debt") or "-"
+    if jobs:
+        rows = sorted((r.filed, c, r.acc, i, H[r.acc][i]) for c, r, items in to_read(cos) if r.acc in H for i in items)
+        with open(HIST, "w", encoding="utf-8", newline="") as fh:
+            w = csv.writer(fh, lineterminator="\n")
+            w.writerow(["filed", "cik", "acc", "item", "reads"])
+            w.writerows(rows)
+    print(f"could not read {len(failed)}", flush=True)
+    return H, len(failed)
+
+
+# ------------------------------------------------------------------ cases and outcomes of one company
+def days_by_kind(co, H):
+    """Every event of the company: {kind: sorted [(day, reason or period, row)]}; exchange notices and defaults by what the text says."""
+    by = collections.defaultdict(list)
+    for r in co["rows"]:
+        d, its = o(r.filed), set(r.items.split(",")) if r.form == "8-K" else set()
+        if r.form in ce.FAMILY:
+            by["late_10k" if r.form == "NT 10-K" else "late_10q"].append((d, r.period, r))
+        for i in its & set(ce.ITEM):
+            why = H.get(r.acc, {}).get(i, "-") if i in ("3.01", "2.04") else ""
+            if i == "2.04" and why != "default" or i == "3.01" and why in ("-", "leave"):
+                continue
+            by[ce.ITEM[i]].append((d, why, r))
+    return by
+
+
+def outcome_days(by):
+    late = sorted((d, p) for k in ("late_10k", "late_10q") for d, p, _ in by[k])
+    return {"late": late, **{k: [(d, None) for d, _, _ in by[k]] for k in ("nonreliance", "auditor", "listing", "default", "bankruptcy")},
+            "delist": [(d, None) for d, w, _ in by["listing"] if w.endswith("!")],
+            "charge": sorted((d, None) for k in ("restructuring", "impairment") for d, _, _ in by[k])}
+
+
+def after(days, d, not_period=None):
+    """Did it happen in the 365 days after day d? A second notice for the same report is not a second late report."""
+    return any(d < x <= d + ce.YEAR and not ce.same_period(p, not_period) for x, p in days)
+
+
+def closing(co, kind, r):
+    """Days until the late report was filed, or until corrected figures were filed after a do-not-rely notice; None = never."""
+    if kind.startswith("late"):
+        y = ce.late_close(co["rows"], r)
+    else:
+        y = next((x for x in co["rows"] if x.filed >= r.filed and x.at > r.at and x.form in ("10-K", "10-KT", "10-K/A", "10-Q/A")), None)
+    return o(y.filed) - o(r.filed) if y else None
+
+
+def cases(co, H, size_at):
+    """[(kind, reason, size, {outcome: bool}, days to close or "" when not tracked)] of one company, and its average-company cases."""
+    by, on, out = days_by_kind(co, H), listed_on(co), []
+    late = outcome_days(by)
+    lo, hi = o(FROM), o(TO)
+    for kind, evs in by.items():
+        last = {}
+        for d, why, r in evs:
+            tag = why.rstrip("!") if kind == "listing" else ""
+            new = d - last.get(tag, -9999) > ce.YEAR
+            last[tag] = d
+            if new and lo <= d < hi and on(d) and not (kind == "listing" and why.endswith("!")):
+                own = r.period if kind.startswith("late") else None
+                out.append((kind, tag, size_at(co["cik"], d), {k: after(v, d, own if k == "late" else None) for k, v in late.items()},
+                            closing(co, kind, r) if kind in ("late_10k", "late_10q", "nonreliance") else ""))
+    for r in co["rows"]:
+        d = o(r.filed)
+        if r.form == "10-K" and r.num.startswith("001-") and lo <= d < hi:
+            out.append(("average", "", size_at(co["cik"], d), {k: after(v, d) for k, v in late.items()}, ""))
+    return out
+
+
+# ------------------------------------------------------------------ the public float at the time
+def floats():
+    """{cik: sorted [(day, USD)]} of every float on an annual report's cover since 2013, from the SEC's XBRL frames."""
+    out = collections.defaultdict(dict)
+    for y in range(2012, 2025):
+        for q in range(1, 5):
+            try:
+                for d in json.loads(ce.get(ce.FLOAT.format(y, q)))["data"]:
+                    if d["val"] > 0:
+                        out[d["cik"]][o(d["end"])] = d["val"]
+            except ce.urllib.error.HTTPError as e:
+                if e.code != 404:
+                    raise
+    return {c: sorted(v.items()) for c, v in out.items()}
+
+
+def size_at(F):
+    """(cik, day) -> S, M, L or "": the last float known on that day. It is printed about 60 days or more after its own date."""
+    def at(cik, d):
+        v = F.get(cik) or []
+        i = bisect.bisect_right([a for a, _ in v], d - 60)
+        return ce.size_of([v[i - 1][1], ce.iso(v[i - 1][0])], ce.iso(d)) if i else ""
+    return at
+
+
+# ------------------------------------------------------------------ counting and writing
+def table(C):
+    """{kind: {size or "all": {"n", outcome: number of cases}}}; exchange notices also by reason, as "listing:price"."""
+    T = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))
+    for kind, why, size, got, _ in C:
+        for k in (kind,) + ((f"{kind}:{why}",) if why else ()):
+            for s in ("all",) + ((size,) if size else ()):
+                T[k][s]["n"] += 1
+                T[k][s].update({x: 0 for x in OUTCOMES} | {x: 1 for x, v in got.items() if v})
+    return {k: {s: {x: v[x] for x in ("n",) + OUTCOMES} for s, v in sorted(t.items())} for k, t in sorted(T.items())}
+
+
+def closings(C):
+    """{kind: {size: {"n", "by": [cases closed within DAYS[i] days], "days": every closing time, sorted}}}"""
+    T = collections.defaultdict(lambda: collections.defaultdict(list))
+    for kind, _, size, _, g in C:
+        if g != "":
+            for s in ("all",) + ((size,) if size else ()):
+                T[kind][s].append(g)
+    return {k: {s: {"n": len(v), "by": [sum(g is not None and g <= n for g in v) for n in DAYS], "days": sorted(g for g in v if g is not None and g <= ce.KEEP_OPEN)}
+                for s, v in sorted(t.items())} for k, t in sorted(T.items())}
+
+
+def pct(a, n):
+    """Whole percents from 10 up, one decimal below."""
+    p = 100 * a / n
+    return round(p) if p >= 9.95 else round(p, 1)
+
+
+def page(B):
+    """What the page loads: per kind and size the outcome shown, [cases, percent, percent for the average company], and closing times."""
+    line = {}
+    for k, t in B["next_year"].items():
+        kind = k.split(":")[0]
+        if kind == "average" or kind not in SHOW:
+            continue
+        x, avg = SHOW[kind], B["next_year"]["average"]
+        line[k] = {"to": x, **{s: [v["n"], pct(v[x], v["n"]), pct(avg[s][x], avg[s]["n"])] for s, v in t.items() if v["n"] >= MIN_N}}
+        line[k]["more"] = {s: {y: [pct(v[y], v["n"]), pct(avg[s][y], avg[s]["n"])] for y in OUTCOMES} for s, v in t.items() if v["n"] >= MIN_N}
+    return {"years": [FROM[:4], str(int(TO[:4]) - 1)], "next": line, "close": {k: {s: {"n": v["n"], "days": v["days"]} for s, v in t.items() if v["n"] >= MIN_N} for k, t in B["closing"].items()}}
+
+
+def write_page(B):
+    ce.write(PAGE, json.dumps(page(B), separators=(",", ":")) + "\n")
+
+
+def run(path):
+    from concurrent.futures import ProcessPoolExecutor
+    t0, n = time.time(), os.cpu_count() or 2
+    with ProcessPoolExecutor(n) as ex:
+        cos = [c for part in ex.map(scan, [(path, k, n) for k in range(n)]) for c in part]
+    print(f"{len(cos)} companies filed as listed operating companies since {SINCE}, {time.time() - t0:.0f}s", flush=True)
+    H, failed = history(cos)
+    if failed > 100:
+        sys.exit("too many old filings could not be read; run again")
+    at = size_at(floats())
+    C = [c for co in cos for c in cases(co, H, at)]
+    B = {"note": "Counts of past cases, 2015 to 2024. Definitions: preregistration.json, base_rates. Written by scripts/company_rates.py; do not edit by hand.",
+         "bulk_file": ce.dt.datetime.fromtimestamp(os.path.getmtime(path), ce.dt.timezone.utc).strftime("%Y-%m-%d"), "companies": len(cos), "unread": failed,
+         "days": DAYS, "next_year": table(C), "closing": closings(C)}
+    ce.write(RATES, json.dumps(B, indent=1) + "\n")
+    write_page(B)
+    for k, t in B["next_year"].items():
+        for s, v in t.items():
+            print(f"{k:16}{s:4}n={v['n']:6}", *[f"{x} {v[x] / v['n']:.1%}" for x in OUTCOMES])
+
+
+def check():
+    B = json.loads(RATES.read_text(encoding="utf-8"))
+    if json.loads(PAGE.read_text(encoding="utf-8")) != json.loads(json.dumps(page(B))):
+        sys.exit("docs/e/rates.json is not what research/company/base_rates.json says; run scripts/company_rates.py")
+    for k, t in B["next_year"].items():
+        for s, v in t.items():
+            if any(not 0 <= v[x] <= v["n"] for x in OUTCOMES):
+                sys.exit(f"base rates: impossible count in {k} {s}")
+    print(f"company base rates check passed: {B['companies']} companies, {sum(t['all']['n'] for k, t in B['next_year'].items() if ':' not in k and k != 'average')} cases")
+
+
+def selftest():
+    n = [0]
+
+    def co(*rows):
+        rs = []
+        for form, filed, *rest in rows:
+            n[0] += 1
+            per, items = list(rest) + ["", ""][len(rest):]
+            rs.append(ce.Row(form, filed, per, items, f"a{n[0]}", f"{filed}T{n[0]:04d}", "a.htm", "001-1"))
+        return {"cik": 7, "rows": rs}
+    size = size_at({7: [(o("2018-06-30"), 1e9)]})
+    c = co(("10-K", "2019-03-01", "2018-12-31"), ("NT 10-Q", "2019-05-10", "2019-03-31"), ("NT 10-Q", "2019-05-12", "2019-03-31"), ("10-Q", "2019-05-20", "2019-03-31"),
+           ("8-K", "2019-06-01", "", "3.01"), ("8-K", "2019-07-01", "", "3.01"), ("8-K", "2019-08-01", "", "2.04"), ("8-K", "2019-09-01", "", "1.03"), ("8-K", "2019-10-01", "", "3.01,5.01"))
+    a = [r.acc for r in c["rows"]]
+    got = cases(c, {a[4]: {"3.01": "price"}, a[5]: {"3.01": "price!"}, a[6]: {"2.04": "-"}}, size)
+    by = {k: (w, s, sorted(x for x, v in out.items() if v), g) for k, w, s, out, g in got}
+    assert by["late_10q"] == ("", "L", ["bankruptcy", "delist", "listing"], 10), by      # the second notice is for the same report; the company's own debt move is no default
+    assert by["listing"] == ("price", "L", ["bankruptcy", "delist", "listing"], "") and by["average"][2] == ["bankruptcy", "delist", "late", "listing"]
+    assert "default" not in by and by["bankruptcy"][2] == []
+    assert closing(co(("8-K", "2019-05-01", "", "4.02"), ("10-Q", "2019-05-10", ""), ("10-K/A", "2019-06-01", "")), "nonreliance", co(("8-K", "2019-05-01", "", "4.02"))["rows"][0]._replace(at="2019-05-01T0000")) == 31
+    assert size(7, o("2018-07-15")) == "" and size(7, o("2018-09-15")) == "L" and size(7, o("2021-06-01")) == ""
+    many = [("late_10q", "", "L", {"late": i < 45}, i if i < 80 else None) for i in range(100)] + [("average", "", "L", {"late": i < 2}, "") for i in range(100)]
+    P = page({"next_year": table(many), "closing": closings(many)})
+    assert P["next"]["late_10q"]["L"] == [100, 45, 2.0] and P["close"]["late_10q"]["L"]["n"] == 100 and len(P["close"]["late_10q"]["L"]["days"]) == 80
+    assert "L" not in page({"next_year": table(many[:20] + many[100:]), "closing": closings(many[:20])})["next"]["late_10q"], "too few cases: no line"
+    print("company base rates selftest passed")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--zip")
+    ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--check", action="store_true")
+    a = ap.parse_args()
+    if a.selftest:
+        selftest()
+    elif a.check:
+        check()
+    elif a.zip:
+        run(a.zip)
+    else:
+        ap.error("say what to do: --zip FILE, --selftest or --check")
+
+
+if __name__ == "__main__":
+    main()
