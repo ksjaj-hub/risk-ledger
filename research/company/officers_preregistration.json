@@ -1,0 +1,43 @@
+{
+ "title": "Chief executives and finance chiefs: how a change is read from an 8-K, and the one reading test before it may go on the page",
+ "written_on": "2026-12-23",
+ "status": "Committed before the test. The rules are scripts/company_officers.py of the same commit; neither they nor this file change afterwards, unless the test is failed and the kinds stay off the page.",
+ "what_it_is": "For the companies the site calls large (at least $700 million of shares in public hands on the cover of the last annual report, about 1,880 companies): one sentence, quoted from the company's own 8-K, that says that its chief executive or its finance chief leaves or that a new one is named, with the day and the link.",
+ "what_it_is_not": [
+  "a judgement whether the change is good or bad",
+  "a sign that something is wrong at the company",
+  "a forecast of the share price",
+  "advice"
+ ],
+ "rules": {
+  "which_filings": "Form 8-K with the SEC's item 5.02, filed in the last 12 months. Amended ones (8-K/A) are not read. Each filing is read once.",
+  "which_offices": "Chief executive officer (also principal executive officer) and chief financial officer (also principal financial officer, chief finance officer and combined titles such as chief financial and administrative officer), of the company itself, of its general partner or manager when that runs it, interim, acting and co- included. Not of a division, a subsidiary, a company that is spun off, or another company.",
+  "what_counts": "Somebody leaves the office, says so, or is named to it; also for the time being, on a leave, and back from one. Not: a change of pay or contract, a wider title for the one who holds the office already, a condition, a career told, a change that the filing itself says was told before or dates 20 days or more before its own day (a change is due at the SEC within four business days).",
+  "how": "Fixed written patterns on the sentences of the item. The office must stand where the grammar ties it to a verb of coming or going (three places, described in the file). No person and no language model reads.",
+  "what_is_shown": "The first such sentence for each office, as filed, at most 420 characters (a longer one is cut, with the office in it). One event for each office, the latest filing in front, the earlier ones of 12 months linked. No count of what followed such changes in the past, and nothing is called open or closed."
+ },
+ "how_it_did_while_it_was_written": {
+  "first_draft": "Counting the words between the office and a verb: 33 of 40 changes right in filings nobody had read. Thrown away.",
+  "these_rules": "Written on 1,338 filings of the last 12 months, then read on three sets of filings of the year before that were new to them, and corrected after each: about 92%, 92% and 94% of the changes they found were right.",
+  "first_rehearsal": "Read as in the test: of 60 changes drawn from 2,942 further filings of the last 12 months, new to the rules, 55 were right. Then all 566 changes in those filings were read: about 527 right (93%), 39 wrong. The causes of the wrong ones were corrected.",
+  "second_rehearsal": "Read as in the test: of 60 changes drawn from 2,100 filings of 2022-12-20 to 2023-12-19, new to the rules, 54 were right (53 if a doubtful one counts as wrong). Then all 355 changes in those filings were read: 325 right (92%), 30 wrong. The causes of the wrong ones were corrected.",
+  "since_then": "After that the rules were not tried on new filings again. Every round of corrections removed the mistakes it was made for, and the next new set still showed 6 to 8% wrong. So the test will probably come out near 92%, not better.",
+  "missed": "In the 2,100 filings of the second rehearsal about 10 changes were missed, against about 335 there are (3%). 7 of the 10 are found now."
+ },
+ "practice": "The rules were written, tried and corrected on 10,556 8-Ks with item 5.02 of large companies: 8,456 filed from 2024-12-20 to 2026-12-22 and 2,100 filed from 2022-12-20 to 2023-12-19. Often wrong at first: directors' careers, chiefs of divisions and subsidiaries, a wider title for the same person, clauses of contracts, changes told again, a father and a son of one name.",
+ "test": {
+  "from": "2023-12-20",
+  "to": "2024-12-19",
+  "seed": 20261223,
+  "changes": 60,
+  "pass": 51,
+  "none": 40,
+  "which": "All 8-Ks with item 5.02 filed in that year by the companies that docs/e/index.json of this commit calls large. The rules read them all; of the changes they find (one for each office in a filing), 60 are drawn by the seed, and 40 of the filings in which they find none.",
+  "seen_before": "No filing of that year was read for item 5.02 while the rules were written. Some 8-Ks of that year were read on 2026-12-23 for other items, in the second test of the other kinds.",
+  "how": "python scripts/company_officers_test.py sample, once. Each of the 60 is read on sec.gov, the whole item, and gets three marks. news: the filing tells that somebody leaves the office or is named to it, and does not itself say that this was told before. office: it is the office named on the page, of this company. quote: the sentence as shown says so by itself, with the person or the title that changes. All three must be true.",
+  "strict": "In doubt a mark is false. Wrong are also: the same person going on in the office with a wider title or a new contract, a yearly re-election of all officers, a finance chief who is only named principal financial officer as well, a date or detail added to a change told before, a quote that gives only a condition, and an office of a subsidiary. Right are also: somebody for the time being, on a leave or back from one, an interim chief who becomes the lasting one, and a retirement planned for later. A later 8-K/A makes it wrong only when it takes the change back.",
+  "pass_mark": "51 of 60 right (85%). The page would then say how many were right, whatever the number.",
+  "none_marks": "The 40 filings without a finding are read for changes that were missed. Their number is published and decides nothing.",
+  "once": "This is the only test of these rules. If it fails, the sample, the marks and the result are published all the same, the kinds do not go on the page, and no second test follows with the same method."
+ }
+}

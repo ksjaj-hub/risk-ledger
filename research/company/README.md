@@ -120,6 +120,17 @@ at most 5 points in each of six comparisons. The result is published here either
 On the years on which they were made the odds said 63.0% within the extra days and 62.2% came, and within 90 days they said 85.6% and 85.8% came. A test on new years
 will probably come out worse.
 
+## Chief executives and finance chiefs: registered, not tested yet
+
+For large companies (at least $700 million of shares in public hands, about 1,880 companies) the page is to quote the sentence in which a company
+itself says that its chief executive or its finance chief leaves or that a new one is named (8-K, item 5.02). The rules are in
+`scripts/company_officers.py`; the one test and its pass mark, 51 of 60, are in `officers_preregistration.json`. Both were committed before the
+test. Until it is passed nothing of this is on the page, and `python scripts/company_officers_test.py --check` fails if it is.
+
+While the rules were written they read 10,556 filings in six sets. In each set that was new to them 92 to 94% of the changes they found were
+right, so about one in twelve will be wrong. What they got wrong most often: the chief of a division or a subsidiary, the same person who goes on
+in the office with a wider title or a new contract, and a change that the company had told before.
+
 ## What followed in the past
 
 The percentages beside an event are counts of what happened within a year to companies with the same kind of event, 2015 to 2024:
@@ -193,6 +204,7 @@ the percentages beside events were up to 2 points off, most of them less than 1.
 | `test1_results.json`, `test2_results.json` | The count, written by `scripts/company_test.py` |
 | `late_preregistration.json` | Rules, results on 2015 to 2024, test and pass marks of the odds for late reports, committed before the test. Never changed |
 | `late_cases.csv` | The 6,048 late notices of 2015 to 2024 on which those rules were made: due date, what the notice says, and how long the report took |
+| `officers_preregistration.json` | Rules, practice results, sample and pass mark of the one test on chief executives and finance chiefs, committed before it. Never changed |
 | `base_rates.json`, `history.csv` | Counts of past cases, 2015 to 2024, and how each old filing was read (`scripts/company_rates.py`) |
 | `cases/` | Every past case behind a percentage on the page, by name, with what followed and the link to the filing |
 | `log.csv` | One row whenever the page starts to show an event, shows it closed or takes it back. Rows are only added |
