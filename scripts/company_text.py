@@ -915,26 +915,29 @@ def moves(sen):
 
 
 MARKET = r"\b(?:nasdaq|nyse|new\s+york\s+stock\s+exchange|cboe)"
+THERE = r"\b(?:(?!\b(?:otc|over[- ]the[- ]counter|pink|tsx|toronto)\b)[^.;])"      # up to the US exchange, not past another market
 FORLISTING = r"(?:for\s+(?:the\s+)?(?:initial\s+|re-?|original\s+|new\s+)?listing|to\s+(?:re-?)?list)\b"
-STARTED = re.compile(r"(?i)\b(?:(?:commenced|began|begun|started)\s+(?:to\s+(?:trade|be\s+(?:listed|traded))|trading)|(?:was|were|became)\s+(?:listed|approved\s+for\s+(?:initial\s+)?listing))\b[^.;]{0,90}?" + MARKET)
+STARTED = re.compile(r"(?i)\b(?:(?:commenced|began|begun|started)\s+(?:to\s+(?:trade|be\s+(?:listed|traded))|trading)|(?:was|were|became)\s+(?:listed|approved\s+for\s+(?:initial\s+)?listing))" + THERE + r"{0,90}?" + MARKET)
 ADMITTED = re.compile(r"(?i)" + MARKET + r"\b[^.;]{0,160}?\bapproved\b[^.;]{0,60}?\bapplication\b[^.;]{0,60}?\b" + FORLISTING + r"|\bapplication\b[^.;]{0,60}?\b" + FORLISTING + r"[^.;]{0,160}?\b(?:was|were|has\s+been|had\s+been)\s+approved\b"
                       r"|\b(?:was|were|has\s+been|had\s+been|been)\s+approved\s+(?:by\s+[^.;]{0,30}?)?" + FORLISTING + r"[^.;]{0,60}?" + MARKET)
-TRADES = re.compile(r"(?i)\b(?:will|(?:is|are)\s+expected\s+to|expects?\s+(?:to|that)[^.;]{0,60}?)\s*(?:begin|commence|start|be\s+listed|trade)\b[^.;]{0,120}?" + MARKET + r"|\b(?:is|are)\s+(?:now\s+|currently\s+)?(?:listed|approved\s+for\s+listing|traded)\b[^.;]{0,60}?" + MARKET)
+TRADES = re.compile(r"(?i)\b(?:will|(?:is|are)\s+expected\s+to|expects?\s+(?:to|that)[^.;]{0,60}?)\s*(?:(?:begin|commence|start)(?:\s+(?:regular[- ]way\s+)?trading|\s+to\s+(?:trade|be\s+(?:listed|traded))|\s+on)|be\s+(?:listed|traded)|trade)" + THERE + r"{0,120}?" + MARKET + r"|\b(?:is|are)\s+(?:now\s+|currently\s+)?(?:listed|approved\s+for\s+listing|traded)\b[^.;]{0,60}?" + MARKET)
 BYGONE = re.compile(r"(?i)\b(?:prior\s+to|before|until|historically|previously|formerly|if|(?-i:may)|could|cannot|no\s+assurance|conditions?|conditional|conditioned)\b")
-ROUTINE = re.compile(r"(?i)\bsplit|\btransfer|\bnew\s+(?:ticker\s+|trading\s+)?symbols?\b|\bnew\s+(?:corporate\s+)?name\b|\bname\s+change|\bcusip\b|\badditional\s+shares\b|\bsubject\s+to\s+(?:official\s+)?notice|\binitial\s+public\s+offering\b|\bipo\b|\bresum")
+AWAY = re.compile(r"(?i)\bdelist|\bsuspen|\bproceedings\b")
+TIER = re.compile(r"(?i)\btransfer\w*\b[^.;]{0,200}?\b(?:capital|global)\s+(?:select\s+)?market")
+ROUTINE = re.compile(r"(?i)\bsplit|\bconsolidation|\btransfer|\bchang\w+\s+(?:its|our|the\s+company's)\s+(?:corporate\s+)?name\b|\bsymbol\b[^.;]{0,160}?\bto\s+change\b|\bnew\s+(?:ticker\s+|trading\s+)?symbols?\b|\bnew\s+(?:corporate\s+)?name\b|\bname\s+change|\bcusip\b|\badditional\s+shares\b|\bsubject\s+to\s+(?:official\s+)?notice|\binitial\s+public\s+offering\b|\bipo\b|\bresum")
 
 
 def listed(text, filed):
     """What an 8-K says of a new listing of the company's shares on a US exchange: [day or "", is it news by itself?, sentence], None
     when it says nothing. News by itself is that trading began within the last 60 days, or that the exchange has approved the
-    company's application, apart from splits, new names and transfers. The rest ("are listed on Nasdaq under the symbols ...") counts only in the
+    company's application, apart from splits, new names and transfers between Nasdaq's markets. The rest ("are listed on Nasdaq under the symbols ...") counts only in the
     filing that reports a blank-check company's merger. The day is the one on which trading began, "" for the filing's own."""
-    out, recent = [], lambda d: dt.date.fromisoformat(filed) - dt.date.fromisoformat(d) <= dt.timedelta(60)
+    out, recent, tier = [], lambda d: dt.date.fromisoformat(filed) - dt.date.fromisoformat(d) <= dt.timedelta(60), bool(TIER.search(flat(text)))
     for x in sentences(flat(text)):
         start, done = STARTED.search(x), ADMITTED.search(x)
-        if (start or done or TRADES.search(x)) and not BYGONE.search(x) and STOCK.search(BUYS.sub(" ", x)):
+        if (start or (done or TRADES.search(x)) and not AWAY.search(x)) and not BYGONE.search(x) and STOCK.search(BUYS.sub(" ", x)):
             days = [d for d in dates(x) if d <= filed]
-            out.append((bool(done and not start or days and recent(max(days))) and not ROUTINE.search(x), max(filter(recent, days), default=""), x))
+            out.append((bool(done and not start or not tier and days and recent(max(days))) and not ROUTINE.search(x), max(filter(recent, days), default=""), x))
     if not out:
         return None
     news = max(out, key=lambda v: v[:2])
@@ -1219,7 +1222,7 @@ STEPS_TAKEN = (r"(?:\brestructur\w*|\bwork\s?force\s+(?:reduction|restructuring|
 PLAN = r"\b(?:plans?|programs?|initiatives?|actions?|measures|steps|cost[\s-]+(?:reduction|saving|cutting)s?)\b"
 FIRST = r"^(?!\W*(?:if|given|when|decisions|as\s+the|certain\s+employees)\b)"
 COUNTED = r"(?:\d%|\bpercent\b|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|\d[\d,]*)[\s-]+(?:\w+[\s-]+){0,3}" + WORKERS + r"|\b(?:(?:all|half)\s+of\s+(?:its|the|our)|all\s+(?:remaining\s+|other\s+)?(?:full-time\s+)?" + WORKERS + r"|one-(?:third|quarter|half|fifth))\b)"
-FIRMLY = NOTOK.replace(r"\bdelinquen|", "") + r"|\b(?:10-[kq]|annual\s+report|quarterly\s+report)\b[^.]{0,120}\bnot\s+(?:been\s+)?(?:timely\s+)?filed"      # "the Filing Delinquency" is a name; a sentence that tells the failing itself is quoted before it
+FIRMLY = NOTOK.replace(r"\bdelinquen|", "") + r"|\b(?:has|have|had)\s+not\s+(?:yet\s+)?held\s+(?:an?|its)\s+annual\b|\b(?:10-[kq]|annual\s+report|quarterly\s+report)\b[^.]{0,120}\bnot\s+(?:been\s+)?(?:timely\s+)?filed"      # "the Filing Delinquency" is a name; a sentence that tells the failing itself is quoted before it
 PICK = {   # tried in order; the first sentence that matches is quoted
     "late": (r"^(?=.*\b(?:additional\s+time|more\s+time|delay\w*|unable|cannot|(?:not|n't)\s+(?:\w+\s+)?(?:be\s+|been\s+)?(?:able|complete\w*|file\w*|finali[sz]ed?)|could\s+not)\b).*?" + CAUSE,
              r"\bas\s+a\s+result,.*\b(?:does|did)\s+not\s+have\b|\b(?:additional|more|further|sufficient)\s+(?:\w+\s+)?time\b[^.;]{0,90}?\bto\s+(?!(?:complete\s+and\s+)?file\b)|\b(?:needs?|requires?|needed|required|necessary)\b[^.;]{0,40}?\b(?:additional|more|further)\s+(?:\w+\s+)?time\b(?!\s+to\s+(?:complete\s+and\s+)?file\b)(?!.*without\s+unreasonable)"
@@ -1403,7 +1406,8 @@ def notice(words, warn, delist, stay=False, alone=True):
         q = grounds(sen).get(warn) or next((x for x in sen if same(x) and UNMET.search(x) and good(x) and not RETOLD.search(x[:120])), q)
     if delist and alone and warn == "other" and not decided(q) and not (good(q) and SAY.search(q) and re.search(r"(?i)\bdelist", q)):      # no rule to name: the decision itself
         q = next((x for x in sen if decided(x) and good(x)), q)
-    if not same(q) and (about(q) or not alone and not delist and warn != "other"):      # it tells of another rule, or of none: a sentence that names the one shown goes before it
+    fails = any(not re.match(r"(?i)grant", m.group(0)) for m in LACK.finditer(one(q)))       # "Nasdaq granted the Company an extension until March 12" names no failing
+    if not same(q) and (about(q) or not delist and warn != "other" and not (alone and fails)):      # it tells of another rule, or of none: a sentence that names the one shown goes before it
         mine = [x for x in sen if same(x) and not titled(x) and good(x)]
         tries = [lambda x: decided(x), lambda x: True] if delist else [lambda x: True]
         q = next((x for t in tries for p in PICK["listing"] for x in mine if t(x) and re.search(r"(?i)" + p, x)), q)
@@ -1513,6 +1517,15 @@ def selftest():
     assert new("The Company's common stock began trading on Nasdaq on a post-reverse split basis on December 4, 2023.", "2023-12-04")[1] is False and new("Our common stock began trading on the Nasdaq Capital Market on June 8, 2022.", "2025-05-30") == ["", False]
     for x in ("Prior to the Closing, the units, common stock and public warrants were listed on the Nasdaq under the symbols \"OLITU,\" \"OLIT\" and \"OLITW.\"", "The Company's warrants commenced trading on The Nasdaq Capital Market on September 25, 2023.", "The shares began trading on the OTCQB marketplace on April 17, 2025."):
         assert listed(x, "2025-05-01") is None, x
+    for x, filed in (("On April 19, 2023, Lannett Company, Inc. received a written notice notifying the Company that the NYSE will commence proceedings to delist the Company's common stock (\"Common Stock\") from the NYSE.", "2023-04-20"),
+                     ("Trading of the Company's securities on the Pink Tier of the OTC market is expected to commence shortly after the Company's securities are delisted from Nasdaq on April 21, 2025.", "2025-04-21"),
+                     ("The Company expects its common stock to begin trading on the OTC Pink market on April 21, 2025, when Nasdaq will suspend trading.", "2025-04-21"),
+                     ("On March 27, 2023, the Company issued a press release announcing that the Common Shares will commence trading on the TSX Venture Exchange and its decision to voluntarily delist the Common Shares from The Nasdaq Global Market.", "2023-03-27")):
+        assert listed(x, filed) is None, x
+    for x, filed in (("The Common Shares began trading on a share consolidation-adjusted basis on the Nasdaq Capital Market on September 8, 2023.", "2023-09-08"),
+                     ("On December 12, 2025, the Company announced that it changed its name to Axe Compute Inc. and that its common stock began trading on Nasdaq under the ticker symbol AGPU on December 12, 2025.", "2025-12-12"),
+                     ("On November 30, 2022, Nasdaq approved the Company's request to transfer the listing of its common shares from The Nasdaq Global Select Market to The Nasdaq Capital Market. As a result, the Company's common shares will begin trading on The Nasdaq Capital Market effective with the open of trading on December 2, 2022.", "2022-12-02")):
+        assert listed(x, filed)[1] is False, x
     # "the transfer resolves the deficiency": on the day of the transfer, not on that of the old notice or of the filing that told it
     done = lambda x: [v[:2] for v in cures(flat(x))]
     assert done("On July 14, 2025, the listing of the common stock of Alpha Modus Holdings, Inc. was transferred to The Nasdaq Capital Market. The transfer resolves (i) the Company's Market Value of Publicly Held Shares deficiency under Nasdaq Listing Rule 5450(b)(2)(C), and Nasdaq's related notice dated January 6, 2025 "
@@ -1732,6 +1745,9 @@ def selftest():
               "Unless the Company timely requests a hearing before the Panel, the Company's securities would be subject to suspension and delisting at the opening of business on November 21, 2026.")
     assert got(months)["warn"] == [("other", True), ("float", True)] and got(months)["own"] and notice(months, "float", True, alone=False).startswith("Additionally")
     assert short(got('On August 4, 2026, Greenlane Holdings, Inc. received a letter from Nasdaq notifying the Company that it no longer is in compliance with the minimum 500,000 publicly held shares requirement in Listing Rule 5550(a)(4).')) == "float"
+    late_meeting = ("On January 23, 2026, GameSquare Holdings, Inc. received a notification letter from Nasdaq regarding the timing of its annual meeting of shareholders. Nasdaq noted that the Company has not yet held an annual meeting of shareholders "
+                    "within twelve months of the end of its fiscal year, as required under Listing Rules 5620(a) and 5810(c)(2)(G). Nasdaq granted the Company an extension until March 12, 2026 to regain compliance.")
+    assert short(got(late_meeting)) == "board" and notice(late_meeting, "board", False).startswith("Nasdaq noted that the Company has not yet held")
     # a class of preferred shares named after the common stock, and a trust's units
     form25 = lambda x: removes_shares(f"<descriptionClassSecurity>{x}</descriptionClassSecurity>")
     assert form25("Common Stock, 13.00% Series A Cumulative Redeemable Preferred Stock") and form25("Units of Beneficial Interest") and not form25("13.00% Series A Cumulative Redeemable Preferred Stock")

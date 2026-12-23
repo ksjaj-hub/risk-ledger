@@ -324,9 +324,10 @@ def listing_events(co, R, today, late):
     # the Form 25 that ends a matter: not one long before its last notice, which only took an older class of shares off the list
     # (when the first filing tells of the decision itself, the form can be a few days older)
     removed = lambda e, upto: next((r for r in co["rows"] if r.form in REMOVAL and max(iso(o(e["on"]) - 7 * (e.get("x") == e["on"])), iso(o(e.get("last", e["on"])) - 30)) <= r.filed <= upto and (R.get(r.acc) or {}).get("shares")), None)
-    # shares that are newly listed: of a blank-check company that has merged (item 5.06), or after the exchange had decided to remove them
+    # shares that are newly listed: of a blank-check company that has merged (item 5.06), or after the exchange had decided to remove them;
+    # that ends every older matter but a missing report
     begun = [(v[0] or r.filed, r, "5.06" in r.items.split(","), v[1]) for r in co["rows"] if r.filed <= today for v in [(R.get(r.acc) or {}).get("listed")] if v]
-    started = lambda e, upto: next(((d, r) for d, r, merged, news in begun if d > e.get("last", e["on"]) and r.filed <= upto and (merged or news and "x" in e) and e["r"] not in ("late", "leave")), None)
+    started = lambda e, upto: next(((d, r) for d, r, merged, news in begun if d > e.get("last", e["on"]) and r.filed <= upto and (merged or news and any(y.get("x", d) < d and (y["st"] == "open" or y.get("mv")) for y in cur.values())) and e["r"] not in ("late", "leave")), None)
     # twice 180 days to recover, then the decision and four days to report it
     live = lambda e, x, decided=False: e["st"] in ("open", "dated") and o(x.filed) - o(e.get("last", e["on"])) <= YEAR + 15 * (decided and e["r"] in ("price", "size", "float"))
     # "in compliance with all listing standards" says nothing about a rule for which this filing or a later one still counts time
@@ -1048,7 +1049,7 @@ def selftest():
     R = lambda why: {acc(c, 0): {"shares": True}, acc(c, 1): w(why)}
     otc = {**c, "exchanges": []}
     assert say(one(otc, R("size!")), "st", "off", "by") == ("gone", "2026-04-23", "25-NSE") and one(otc, R("size"))["st"] == "open"
-    # a new listing ends the older matters: after a blank-check company's merger every one, else only what the exchange had decided
+    # a new listing ends the older matters: after a blank-check company's merger or a decision to remove the shares, not after a mere warning
     c = co(("8-K", "2026-03-02", "", "3.01"), ("25-NSE", "2026-04-01", ""), ("8-K", "2026-06-05", "", "2.01,5.06"), ("8-K", "2026-10-10", "", "3.01"))
     R = lambda why, news=False: {acc(c, 0): w(why), acc(c, 1): {"shares": False}, acc(c, 2): {"listed": ["2026-06-02", news, "s"]}, acc(c, 3): w("size")}
     assert [say(e, "on", "st", "off", "by", "mv") for e in judge(c, R("size"), T)] == [("2026-10-10", "open", None, None, None), ("2026-03-02", "closed", "2026-06-02", "8-K", True)]
@@ -1056,6 +1057,10 @@ def selftest():
     assert [e["n"] for e in judge(c, R("size", True), T)] == [2] and [e["st"] for e in judge(c, R("size!"), T)] == ["open"]
     assert [say(e, "on", "st", "off") for e in judge(c, R("size!", True), T)] == [("2026-10-10", "open", None), ("2026-03-02", "closed", "2026-06-02")]
     assert say(one(c, {**R("price!", True), acc(c, 1): {"shares": True}, acc(c, 3): {}}), "st", "off", "mv") == ("closed", "2026-06-02", True), "also after its Form 25"
+    c = co(("8-K", "2026-01-12", "", "3.01"), ("8-K", "2026-03-02", "", "3.01"), ("8-K", "2026-06-05", "", "8.01"))
+    R = lambda day, why: {acc(c, 0): w("price"), acc(c, 1): w(why), acc(c, 2): {"listed": [day, True, "s"]}}
+    assert {(e["r"], e["st"], e.get("off")) for e in judge(c, R("2026-06-02", "size!"), T)} == {("price", "closed", "2026-06-02"), ("size", "closed", "2026-06-02")}
+    assert {e["st"] for e in judge(c, R("2026-06-02", "size"), T)} == {e["st"] for e in judge(c, R("2026-03-01", "size!"), T)} == {"open"}, "a listing before the decision ends nothing"
     # the item 3.01 of a filing about a merger or a sale: a notice about a listing rule counts, the end of the old listing does not
     c = co(("8-K", "2026-03-02", "", "2.01,3.01"))
     assert say(one(c, {acc(c, 0): w("price")}), "r", "st") == ("price", "open") and not judge(c, {acc(c, 0): w("other!")}, T) and not judge(c, {acc(c, 0): {"3.01": {"leave": True, "q": ""}}}, T)
