@@ -123,15 +123,8 @@ if _cs.exists() and not V4:
     aids["component_stats"] = {"last": _c["last"], "all": _c["share_fall10_all_days"], "c": {
         k: {"first": v["first"], "steps": [[x["share_of_days"], None if x["thin"] else x["share_fall10"], x["days"]] for x in v["steps"]]}
         for k, v in _c["components"].items()}}
-# market breadth: a reference reading under test, outside the rule (shadow/README.md). Reading aid.
-_sb = ROOT / "shadow" / "breadth.csv"
-if _sb.exists():
-    import csv as _csv
-    _last = {}
-    for _r in _csv.DictReader(open(_sb)):
-        _last[_r["measure"]] = _r
-    aids["shadow_breadth"] = {m: {"as_of": r["as_of"], "below": round(float(r["breadth"]) * int(r["members"])), "members": int(r["members"]),
-                                  "level": int(r["level"])} for m, r in _last.items()}
+# Market breadth (shadow/breadth.csv) is recorded every day but not shown: it rests on 200-day averages, and the
+# standing rule keeps the 200-day trend off public pages. shadow/README.md says how the record will be judged.
 POINTS, TOPN = mapping["score"]["points"], mapping["score"]["top_groups"]
 links = {}
 for e in data["events"]:
