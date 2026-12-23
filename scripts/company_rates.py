@@ -105,7 +105,7 @@ def days_by_kind(co, H):
         for i in its & set(ce.ITEM):
             said = H.get(r.acc, {}).get(i, "-") if i in ("3.01", "2.04") else ""
             if i == "3.01":
-                by["listing"] += [(d, why + "~" * said.endswith("~"), r) for why in said.rstrip("~").split("+") if why not in ("-", "leave")]
+                by["listing"] += [(d, why + "~" * said.endswith("~"), r) for why in said.rstrip("~").split("+") if why not in ("", "-", "leave")]
             elif i != "2.04" or said == "default":
                 by[ce.ITEM[i]].append((d, said, r))
     return by
