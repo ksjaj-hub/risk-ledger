@@ -16,7 +16,7 @@ Facts from filings, never a score, never a price claim.
 Source: the SEC's nightly bulk file of filing lists (submissions.zip, about 1.6 GB) and the filings it points to.
 Declared User-Agent, under 6 requests a second. Stored: dates, form types, one quoted sentence per event. Never the filing.
 """
-import argparse, bisect, collections, csv, datetime as dt, gzip, io, json, os, re, subprocess, sys, tempfile, threading, time
+import argparse, bisect, collections, contextlib, csv, datetime as dt, gzip, http.client, io, json, os, re, subprocess, sys, tempfile, threading, time
 import urllib.error, urllib.request, zipfile
 from pathlib import Path
 
@@ -78,20 +78,47 @@ def get(url, tries=4, cap=None):
         time.sleep(2 ** k * 2)
 
 
-def bulk_time():
-    """When the SEC last rewrote the bulk file, as an ISO time in UTC."""
-    req = urllib.request.Request(BULK, method="HEAD", headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return dt.datetime.strptime(r.headers["Last-Modified"], "%a, %d %b %Y %H:%M:%S %Z").strftime("%Y-%m-%dT%H:%MZ")
+def bulk_time(tries=4):
+    """When the SEC last rewrote the bulk file."""
+    for k in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(BULK, method="HEAD", headers={"User-Agent": UA}), timeout=60) as r:
+                return written(r)
+        except OSError:
+            if k == tries - 1:
+                raise
+            time.sleep(5 * 2 ** k)
 
 
-def download(url, path):
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=120) as r, open(path, "wb") as f:
-        while True:
-            b = r.read(1 << 20)
-            if not b:
-                return path
-            f.write(b)
+def written(r):
+    """When the file of this answer was written, as an ISO time in UTC."""
+    return dt.datetime.strptime(r.headers["Last-Modified"], "%a, %d %b %Y %H:%M:%S %Z").strftime("%Y-%m-%dT%H:%MZ")
+
+
+def download(url, path, tries=10, wait=5):
+    """A large file. After a broken connection it goes on from there (1.6 GB broke off on 2026-12-23), and it starts over if the SEC has
+    replaced the file in the meantime. Returns when the file was written."""
+    at, size, tag, stamp, broke = 0, 1, "", "", 0
+    with open(path, "wb") as f:
+        while at < size:
+            ask = {"User-Agent": UA, **({"Range": f"bytes={at}-", "If-Range": tag} if at else {})}
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, headers=ask), timeout=120) as r:
+                    at = at if r.status == 206 else 0
+                    size, tag, stamp = at + int(r.headers["Content-Length"]), r.headers["Last-Modified"], written(r)
+                    f.seek(at)
+                    while b := r.read(1 << 20):
+                        at += f.write(b)
+                if at < size:
+                    raise ConnectionError(f"cut off at {at} of {size} bytes")
+            except (OSError, http.client.HTTPException) as e:
+                broke += 1
+                if broke == tries:
+                    raise
+                print(f"download: {e!r} at {at} of {size} bytes, going on", flush=True)
+                time.sleep(wait * broke)
+        f.truncate(size)
+    return stamp
 
 
 def doc_url(cik, acc, doc):
@@ -920,7 +947,8 @@ def fetch(again=False):
         print("the SEC's bulk file is still the one of", stamp)
         return
     with tempfile.TemporaryDirectory() as t:
-        run(download(BULK, Path(t) / "submissions.zip"), stamp, *days_of(stamp))
+        stamp = download(BULK, Path(t) / "submissions.zip")
+        run(Path(t) / "submissions.zip", stamp, *days_of(stamp))
 
 
 # ------------------------------------------------------------------ checks
@@ -1262,6 +1290,38 @@ def selftest():
     assert on(co(*year, ("6-K", "2026-10-02", "")), "2026-11-18") == ["", 0, 0], "a company that became a foreign filer owes no 10-Q"
     assert on(co(*year, ("10-KT", "2026-10-30", "2026-08-31")), "2026-11-18") == ["", 0, 0], "nor one that changed its fiscal year and filed a transition report"
     assert on(co(*year, ("10-Q/A", "2026-11-12", "2026-09-30")), "2026-11-18") == ["", 0, 0], "an amended report proves the first one"
+
+    # a broken download goes on where it stopped, one that ends early too, and a file replaced in the meantime is read from the start
+    old, new, asked, real = b"the first file of the night", b"the file that took its place", [], urllib.request.urlopen
+
+    class Answer(io.BytesIO):
+        def __init__(self, req, timeout):
+            body, tag = (old, "Wed, 23 Dec 2026 06:11:43 GMT") if len(asked) < 3 else (new, "Thu, 24 Dec 2026 06:07:00 GMT")
+            at = int(req.headers["Range"][6:-1]) if req.headers.get("If-range") == tag else 0
+            asked.append(at)
+            super().__init__(body[at:])
+            self.status, self.headers = 206 if at else 200, {"Content-Length": str(len(body) - at), "Last-Modified": tag}
+
+        def read(self, n):
+            if len(asked) < 4 and self.tell():
+                if len(asked) == 2:
+                    return b""
+                raise BrokenPipeError(32, "Broken pipe")
+            return super().read(5 if len(asked) < 4 else n)
+    with tempfile.TemporaryDirectory() as t:
+        try:
+            urllib.request.urlopen = Answer
+            with contextlib.redirect_stdout(io.StringIO()):
+                assert download("https://example.invalid", Path(t) / "x", wait=0) == "2026-12-24T06:07Z" and asked == [0, 5, 10, 0], asked
+                assert (Path(t) / "x").read_bytes() == new
+                try:
+                    del asked[:]
+                    download("https://example.invalid", Path(t) / "x", tries=2, wait=0)
+                    raise AssertionError("two broken connections are the end when two are allowed")
+                except ConnectionError:
+                    pass
+        finally:
+            urllib.request.urlopen = real
 
     # what the bulk file lacks, by the SEC's index of all filings
     c = co(("8-K", "2026-12-03", ""), ("10-Q", "2026-12-10", "2026-10-31"))
