@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at_utc": "2026-12-22T21:39:25Z",
+  "generated_at_utc": "2026-12-23T20:37:04Z",
   "config_version": 1,
   "rules": {
    "high_in_5y": "The latest value is in the top fifth of its own last 1,260 observations (about five years).",
@@ -29,9 +29,9 @@
      "ko": "브렌트유 현물",
      "unit": "usd",
      "owner": "U.S. Energy Information Administration",
-     "value": 83.33,
-     "as_of": "2026-12-15",
-     "percentile_5y": 52,
+     "value": 93.05,
+     "as_of": "2026-12-22",
+     "percentile_5y": 75,
      "observations": 1260,
      "series": [
       "DCOILBRENTEU"

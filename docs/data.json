@@ -2723,8 +2723,8 @@
 "theme": 7
 },
 "market": {
-"as_of": "2026-12-22",
-"at": "21:39",
+"as_of": "2026-12-23",
+"at": "20:37",
 "cards": {
 "2026-us-iran-war-oil": {
 "verdict": "does_not_show"
@@ -3257,7 +3257,7 @@
 "cards/2026-us-appropriations-lapse.ko.json": "d2cf55",
 "cards/2026-us-excess-capacity-tariffs.json": "c9f12a",
 "cards/2026-us-excess-capacity-tariffs.ko.json": "ff1b60",
-"cards/2026-us-iran-war-oil.json": "59f95a",
+"cards/2026-us-iran-war-oil.json": "129fdf",
 "cards/2026-us-iran-war-oil.ko.json": "3683d3",
 "cards/2026-us-private-credit-defaults.json": "a15516",
 "cards/2026-us-private-credit-defaults.ko.json": "676711",
