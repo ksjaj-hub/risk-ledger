@@ -32,6 +32,7 @@ US_EXCH = ("NYSE", "Nasdaq", "CBOE", "TXSE")
 GAP, WORKERS, BUDGET = 0.18, 8, 45 * 60          # seconds between requests, threads that share that gap, seconds of reading per run
 YEAR, KEEP_OPEN, REPORT_AGE = 365, 730, 400      # days: shown window, how far back an open event may have begun, "still files reports"
 BEFORE = 14                                      # days: a corrected report can come this long before the notice that tells about it
+AFTER = 200                                      # days: a report this long after "all listing rules are met" can still count time for one (it lasts 180 days)
 FAMILY = {"NT 10-K": ("10-K", "10-KT", "10-K/A"), "NT 10-Q": ("10-Q", "10-QT", "10-Q/A")}
 PERIODIC = ("10-K", "10-KT", "10-Q", "10-QT")
 AMENDED = ("10-K/A", "10-KT/A", "10-Q/A", "10-QT/A")
@@ -142,8 +143,6 @@ def wanted(co, today):
     for r in co["rows"]:
         if r.form == "8-K" and since <= r.filed <= today:
             its = [i for i in r.items.split(",") if i in ITEM]
-            if "3.01" in its and {"2.01", "5.01"} & set(r.items.split(",")):
-                its.remove("3.01")          # the listing ends because the company was bought or merged
             if its and (r.filed >= iso(o(today) - YEAR) or {"4.01", "4.02", "3.01", "1.03"} & set(its)):
                 out[r.acc] = its
     return out
@@ -167,10 +166,11 @@ def reading(form, items, raw, filed=""):
                 f = ct.listing(words)
                 out[i] = {"leave": True, "q": ct.quote("leave", words)} if f["leave"] else {}
                 if f["warn"]:
-                    out[i] = {"warn": [[why, decided, ct.notice(words, why, decided, f["stay"], len(f["warn"]) == 1)] for why, decided in f["warn"]], **({"stay": True} if f["stay"] else {}), **({"own": True} if f["own"] else {}), **({"new": f["new"]} if f["new"] else {}),
+                    out[i] = {"warn": [[why, decided, ct.notice(words, why, decided, f["stay"], len(f["warn"]) == 1)] for why, decided in f["warn"]], **({"stay": True} if f["stay"] else {}), **({"stays": f["stays"]} if f["stays"] else {}), **({"own": True} if f["own"] else {}), **({"new": f["new"]} if f["new"] else {}), **({"again": f["again"]} if f["again"] else {}),
+                              **({"back": [[why, decided, day, ct.cut(x, ct.RULE[why].replace("(?i)", ""))] for why, decided, day, x in f["back"]]} if f["back"] else {}),
                               **({"lift": f["lift"], "q": ct.notice(words, "other", False, True)} if f["lift"] else {})}
                 elif f["stay"]:
-                    out[i] = {"stay": True, "q": ct.notice(words, "other", False, True)}
+                    out[i] = {"stay": True, **({"stays": f["stays"]} if f["stays"] else {}), "q": ct.notice(words, "other", False, True)}
                 out[i] = {**out[i], "move": True} if f["move"] else out[i]
             elif i == "2.04":
                 k = ct.debt(words)
@@ -179,10 +179,19 @@ def reading(form, items, raw, filed=""):
                 out[i] = ct.item_says(ITEM[i], text, i, filed)
     elif form.endswith("/A"):
         out["restates"] = ct.restates(text)
-    said = [[d, k, s[:300]] for d, k, s in ct.cures_in(text)]
+    said = [[d, k, s[:300]] for d, k, s in ct.cures_in(text, form == "8-K")]
     if form == "8-K" and "3.01" in items:       # there "the Rule" is a listing rule even when the sentence does not name the exchange
         said += [[d, k, s[:300]] for d, k, s in ct.cures(ct.body(text, "3.01") or "", here=True) if s[:300] not in {x for _, _, x in said}]
-    return {**out, "cures": said} if said else out
+    if (out.get("3.01") or {}).get("warn"):     # "the staff has determined that this matter is now closed", told under another item
+        gone = ct.over_since(ct.body(text, "3.01"), said)
+        left = [w for w in out["3.01"]["warn"] if w[0] not in gone]
+        out["3.01"] = {**out["3.01"], "warn": left} if left else {k: v for k, v in out["3.01"].items() if k == "move"}
+    over = {k for _, k, _ in said}              # when "all listing rules" are met and none is named, it may be the very one that the text counts time for
+    runs = [k for k in ct.counts(text, filed) if k not in over] if over != {"any"} else []
+    new = ct.listed(text, filed) if filed and form == "8-K" else None
+    new = new and (new[1] or "5.06" in text) and [new[0], new[1], new[2][:300]]
+    word = [list(w) for w in ct.fate(text, filed, form == "8-K", ct.body(text, "3.01") or "" if form == "8-K" and "3.01" in items else "")] if filed else []
+    return {**out, **({"cures": said} if said else {}), **({"runs": runs} if runs else {}), **({"word": word} if word else {}), **({"listed": new} if new else {})}
 
 
 # ------------------------------------------------------------------ judging: open or closed, by the written rules
@@ -273,22 +282,23 @@ def corrected(R):
 
 
 def cures_of(co, R, today):
-    """Every back-in-compliance statement in the company's later filings: [(day, reason, row, is the day exact?)]. A statement
-    that gives only a month counts from the end of that month. One without a day counts only in an 8-K, which reports news; an
-    annual or quarterly report may be telling history."""
+    """Every back-in-compliance statement in the company's later filings: [(day, reason, row, is the day exact?, text)]. A statement
+    that gives only a month counts from the end of that month, one that follows an older notice in the text from the day of that
+    notice. One without any day counts only in an 8-K, which reports news; an annual or quarterly report may be telling history."""
     out = []
     for r in co["rows"]:
         if r.filed > today:
             break
-        for d, k, _ in (R.get(r.acc) or {}).get("cures") or []:
+        for d, k, x in (R.get(r.acc) or {}).get("cures") or []:
             if d and len(d) == 7:
                 y, m = int(d[:4]), int(d[5:])
                 d = min(r.filed, iso(dt.date(y + m // 12, m % 12 + 1, 1).toordinal() - 1)) if d <= r.filed[:7] else None
                 exact = False
             else:
-                exact = bool(d and d <= r.filed)
+                exact = bool(d and len(d) == 10 and d <= r.filed)
+                d = d and d.rstrip("+")             # "2025-07-17+": the text only tells that the end came after this day
             if exact or d and d <= r.filed or r.form == "8-K":
-                out.append((d if d and d <= r.filed else r.filed, k, r, exact))
+                out.append((d if d and d <= r.filed else r.filed, k, r, exact, x))
     return out
 
 
@@ -296,10 +306,31 @@ def listing_events(co, R, today, late):
     """Exchange notices, one event for each listing rule a filing names. A warning stays open until a later filing says the company
     is back in compliance with that rule (or, for a missing report, until the report is filed), or until the shares leave the
     exchange ("gone": Form 25, else the SEC's own list of exchanges). When the company goes to another US exchange, or is on one
-    again three months later, that Form 25 closes the warning (mv). Board-seat notices and a company's own decision to leave are
+    again three months later, that Form 25 closes the warning; so does a new listing, after a blank-check company's merger or after
+    the exchange had decided to remove the shares (mv: the shares are on a US exchange). Board-seat notices and a company's own decision to leave are
     dated facts, the latter until its Form 25 is filed. An exchange's decision to remove the shares marks the event (x: its day, xa: the filing); a hearings panel that
     lets the company stay takes the mark off (g, ga) until a new decision."""
-    said, out, cur, told, moved = cures_of(co, R, today), [], {}, {}, ""
+    said, out, cur, told, first, moved = cures_of(co, R, today), [], {}, {}, {}, ""
+    heard = {}                                  # the day of the last decision about a matter, or of the panel's last word, and which of the two
+    runs, notes = {}, {}
+    for r in co["rows"]:
+        got = R.get(r.acc) or {} if r.filed <= today else {}
+        for k in got.get("runs", []):
+            runs.setdefault(k, []).append(r.filed)
+        for w in (got.get("3.01") or {}).get("warn", []):
+            notes.setdefault(w[0], []).append(r.filed)
+    vote = lambda t: bool(re.search(r"(?i)\b5635\b|holders?'?\s+approval", t or ""))
+    other_vote = lambda e, x: vote(x) and not vote(e["q"])        # a share issue without the holders' vote and, say, a missed annual meeting are two matters
+    # the Form 25 that ends a matter: not one long before its last notice, which only took an older class of shares off the list
+    # (when the first filing tells of the decision itself, the form can be a few days older)
+    removed = lambda e, upto: next((r for r in co["rows"] if r.form in REMOVAL and max(iso(o(e["on"]) - 7 * (e.get("x") == e["on"])), iso(o(e.get("last", e["on"])) - 30)) <= r.filed <= upto and (R.get(r.acc) or {}).get("shares")), None)
+    # shares that are newly listed: of a blank-check company that has merged (item 5.06), or after the exchange had decided to remove them
+    begun = [(v[0] or r.filed, r, "5.06" in r.items.split(","), v[1]) for r in co["rows"] if r.filed <= today for v in [(R.get(r.acc) or {}).get("listed")] if v]
+    started = lambda e, upto: next(((d, r) for d, r, merged, news in begun if d > e.get("last", e["on"]) and r.filed <= upto and (merged or news and "x" in e) and e["r"] not in ("late", "leave")), None)
+    # twice 180 days to recover, then the decision and four days to report it
+    live = lambda e, x, decided=False: e["st"] in ("open", "dated") and o(x.filed) - o(e.get("last", e["on"])) <= YEAR + 15 * (decided and e["r"] in ("price", "size", "float"))
+    # "in compliance with all listing standards" says nothing about a rule for which this filing or a later one still counts time
+    void = lambda k, r: any(r.filed <= d and not any(r.filed < n <= d for n in notes.get(k, [])) for d in runs.get(k, []))
 
     def settle(e, upto):
         """Close e if something ended it by the day `upto`. What the notice itself says is already in its reading."""
@@ -313,63 +344,125 @@ def listing_events(co, R, today, late):
                 owed = [x for x in late if x["on"] <= end["off"] and (x["st"] == "open" or x["off"] > end["off"])]      # the next report fell behind meanwhile
             end = None if owed else end
             y = None if miss else next((r for r in co["rows"] if r.form in PERIODIC and iso(o(last) - 7) <= r.filed <= upto), None)
-            if y:
-                close(e, y, max(y.filed, e["on"]))
-                return
-        fits = [(d, r, exact) for d, k, r, exact in said if last <= r.filed <= upto and r.acc != told[id(e)] and o(d) >= o(last) - 7 and (k in ("any", e["r"]) or e["r"] == "other" and not e.get("own"))
+            end = {"off": y.filed, "by": y.form, "c": link(y)} if y else end
+            while end and overdue(co, max(end["off"], last), end["off"] > last):      # ... also one for which the company sent no late notice
+                y = next((r for r in co["rows"] if r.form in PERIODIC and end["off"] < r.filed <= upto), None)
+                end = {"off": y.filed, "by": y.form, "c": link(y)} if y else None
+        fits = [(d, r, exact) for d, k, r, exact, x in said if last <= r.filed <= upto and r.acc != told[id(e)] and o(d) >= o(last) - 7 and (k == e["r"] or k == "any" and not void(e["r"], r) or k == "panel" and ("x" in e or "g" in e) or e["r"] == "other" and not e.get("own"))
+                and not (k == e["r"] == "board" and other_vote(e, x))
+                and not (exact and d == first[id(e)])       # "we received a notice that we are in compliance", of the very letter that told the failing: a slip
                 and not any(x["st"] == "closed" and x["off"] > r.filed for x in miss)]      # "complies" with one report still to come is not the end
-        if end and not (fits and fits[0][1].filed < end["off"]):
+        new = started(e, upto)
+        if new and not (fits and fits[0][1].filed <= new[1].filed):
+            close(e, new[1], new[0])
+            e["mv"] = True
+        elif end and not (fits and fits[0][1].filed < end["off"]):
             e.update(st="closed", off=max(end["off"], e["on"]), by=end["by"], c=end["c"])
         elif fits:
-            r = fits[0][1]                      # its own day when it is an exact one after the notice, else the day the filing was made
-            close(e, r, next((d for d, y, exact in fits if y is r and exact and d > last), r.filed))
+            r = fits[0][1]                      # its own day when it is an exact one not before the last notice, else the day the filing was made
+            close(e, r, next((d for d, y, exact in fits if y is r and exact and d >= last), r.filed))
+            if not any(k == e["r"] for d, k, y, *_ in said if y is r):
+                e["all"] = True                 # no filing names this rule: the next reports can still show that it was not meant
 
-    for x in co["rows"]:
-        f = (R.get(x.acc) or {}).get("3.01") if x.form == "8-K" and x.filed <= today else None
+    def hear(x):
+        """The panel's word, or a decision, that the company tells under another item of an 8-K or only in its next report."""
+        for day, stays, rules, q in (R.get(x.acc) or {}).get("word", []):
+            for e in cur.values():
+                settle(e, x.filed)
+                when, was = heard.get(id(e), (first[id(e)], None))
+                if e["st"] != "open" or not live(e, x) or day < when:
+                    continue
+                if stays and ("x" in e or e["r"] in rules) and (was != "stays" or o(day) - o(when) > 14):      # not the same word told again
+                    e.pop("x", None), e.pop("xa", None)
+                    e.update(g=x.filed, ga=link(x), q=q)
+                    heard[id(e)] = day, "stays"
+                elif not stays and "x" not in e and e["r"] in rules and (was != "stays" or day > when):
+                    e.pop("g", None), e.pop("ga", None)
+                    e.update(x=x.filed, xa=link(x), q=q)
+                    heard[id(e)] = day, "goes"
+
+    for x in sorted(co["rows"], key=lambda r: (r.filed, r.form != "8-K")):      # of one day the 8-K first: its item 3.01 is the source, a report retells it
+        if x.filed > today:
+            break
+        f = (R.get(x.acc) or {}).get("3.01") if x.form == "8-K" else None
+        if f and {"2.01", "5.01"} & set(x.items.split(",")):      # a company bought or merged gives up its old listing: only a notice about a listing rule counts
+            f = {**{k: v for k, v in f.items() if k != "leave"}, "warn": [w for w in f.get("warn", []) if w[0] != "other" or f.get("own")]}
+            f = f if f["warn"] or f.get("stay") or f.get("move") else None
         if not f:
+            hear(x)
             continue
         moved = x.filed if f.get("move") else moved
         for e in cur.values():
             settle(e, x.filed)
-        live = lambda e: e["st"] in ("open", "dated") and o(x.filed) - o(e.get("last", e["on"])) <= YEAR
-        for e in [e for e in cur.values() if f.get("lift") and e["st"] == "open" and "x" in e and live(e) and e["x"] <= f["lift"]]:
+        for e in [e for e in cur.values() if f.get("lift") and e["st"] == "open" and "x" in e and live(e, x) and e["x"] <= f["lift"]]:
             e.pop("x"), e.pop("xa")             # something newer follows the panel's word: only the decisions before its day are lifted
             e.update(g=x.filed, ga=link(x), q=f.get("q") or e["q"])
+            heard[id(e)] = f["lift"], "stays"
         here = []
         for why, decided, q in [("leave", False, f.get("q"))] if f.get("leave") else f.get("warn", []):
             e = cur.get(why)
             if why == "other" and not f.get("own"):      # no rule named: a step in a matter that is already open, unless it is the first decision
-                known = [e for e in cur.values() if e["st"] == "open" and live(e) and ("x" in e or not decided or e["r"] == why)]
+                known = [e for e in cur.values() if e["st"] == "open" and live(e, x) and ("x" in e or not decided or e["r"] == why)]
                 e = max(known, key=lambda e: ("x" in e, e.get("last", e["on"])), default=None)
-            day = f.get("new", {}).get(why)
-            if e and e["st"] == "open" and day and o(day) - o(e.get("last", e["on"])) > 30 and o(x.filed) - o(day) <= 14:
-                e.update(st="past", off=x.filed)            # a first notice: the older one had ended, though no filing says when
-            if e and live(e):
+            day, count = f.get("new", {}).get(why), f.get("again", {}).get(why)
+            gap = o(day or count) - o(e.get("last", e["on"])) if e and (day or count) and o(x.filed) - o(day or count) <= 14 else 0
+            y = removed(e, iso(o(x.filed) - 60)) if e and e["st"] == "open" and (day or why not in ("price", "size", "float")) else None
+            if gap > 60 and day and why in ("board", "other") or e and e["st"] == "dated" and any(k in (why, "any") and e.get("last", e["on"]) < r.filed < x.filed for _, k, r, *_ in said):
+                e = None                                    # another seat or another meeting is a matter of its own, which does not end the older one
+            elif y:
+                e.update(st="gone", off=y.filed, by=y.form, c=link(y))      # listed again since then: the notice opens a new matter
+            elif e and e["st"] == "open" and gap > (30 if day else 190) and (day or not 350 <= gap <= 375):
+                e.update(st="past", off=x.filed)            # a first notice, or a new count long after the 180 days (or twice 180) of the older one, which had ended, though no filing says when
+            if e and live(e, x, decided):
                 e["n"] += 1
                 e["last"] = x.filed
             else:
                 e = cur[why] = event("listing", x, r=why, st="dated" if why in ("board", "leave") else "open", q=q, **({"own": True} if why == "other" and f.get("own") else {}))
                 out.append(e)
+                first[id(e)] = x.period
             told[id(e)] = x.acc
             here.append(e)
             if decided and "x" not in e:
-                e.update(x=x.filed, xa=link(x), q=q or e["q"])
+                e.update(x=x.filed, xa=link(x), q=q or e["q"], st="open")
                 e.pop("g", None), e.pop("ga", None)
+                heard[id(e)] = x.period or x.filed, "goes"
         if f.get("stay"):                       # the panel's word is about the listing as a whole: it lifts every decision so far
-            also = [e for e in cur.values() if live(e) and e["st"] == "open" and e not in here]
-            for e in here + ([e for e in also if "x" in e] or ([] if here else also)):
-                if not here:
+            also, named = [e for e in cur.values() if live(e, x) and e["st"] == "open" and e not in here], f.get("stays", [])
+            for e in here + ([e for e in also if "x" in e or e["r"] in named] or ([] if here else also)):
+                if e in also and (not here or e["r"] in named):
                     e.update(n=e["n"] + 1, last=x.filed)
                 e.pop("x", None), e.pop("xa", None)
                 e.update(g=x.filed, ga=link(x), q=(f["warn"][0][2] if f.get("warn") else f.get("q")) or e["q"])
+                heard[id(e)] = x.period or x.filed, "stays"
+        for why, decided, day, q in f.get("back", []):      # an older letter that no item 3.01 has told so far: the matter starts here
+            if why in cur or day and o(x.filed) - o(day) > YEAR or any(k in (why, "any") and r.filed < x.filed for _, k, r, *_ in said):
+                continue
+            e = event("listing", x, r=why, st="open" if decided or why != "board" else "dated", q=q)
+            first[id(e)], told[id(e)] = day, x.acc
+            settle(e, x.filed)
+            if e["st"] == "closed":
+                continue
+            if f.get("stay"):
+                e.update(g=x.filed, ga=link(x), q=f["warn"][0][2] or q)
+                heard[id(e)] = x.period or x.filed, "stays"
+            elif decided:
+                e.update(x=x.filed, xa=link(x))
+                heard[id(e)] = day or x.period or x.filed, "goes"
+            cur[why] = e
+            out.append(e)
+        hear(x)
     for e in out:
-        y = next((r for r in co["rows"] if r.form in REMOVAL and e["on"] <= r.filed <= today and (R.get(r.acc) or {}).get("shares")), None)
+        y = removed(e, today)
         settle(e, y.filed if y else today)
-        if y and e["st"] == "open" and (moved and 0 <= o(y.filed) - o(moved) <= 60 or any(z in US_EXCH for z in co["exchanges"][:1]) and o(today) - o(y.filed) > 90):
+        new = started(e, today) if y and e["st"] == "open" else None
+        if new:                                 # listed again after its Form 25
+            close(e, new[1], new[0])
+            e["mv"] = True
+        elif y and e["st"] == "open" and (moved and 0 <= o(y.filed) - o(moved) <= 60 or any(z in US_EXCH for z in co["exchanges"][:1]) and o(today) - o(y.filed) > 90):
             close(e, y)
             e.update(by="Form 25", mv=True)
         elif y and (e["st"] == "open" or e["r"] == "leave"):
-            e.update(st="gone", off=y.filed, by=y.form, c=link(y))
+            e.update(st="gone", off=max(y.filed, e["on"]), by=y.form, c=link(y))
         elif e["st"] == "open" and co["exchanges"] and not any(z in US_EXCH for z in co["exchanges"]):
             e["st"] = "gone"                    # the SEC's own list no longer shows a US exchange for the company
         e.pop("own", None)
@@ -415,6 +508,8 @@ def judge(co, R, today, past=False):
     ev = [e for e in ev if (e["on"] >= far if e["st"] == "open" else e["off"] >= old)]
     ev += [e for e in listing_events(co, R, today, late) if e.get("last", e["on"]) >= old and (past or e["st"] != "past")]
     ev += dated_events(co, R, today)
+    for e in ev if not past else ():
+        e.pop("all", None)
     rank = {"open": 0, "gone": 1, "dated": 2, "closed": 3, "past": 4}
     return sorted(sorted(ev, key=lambda e: e.get("last", e["on"]), reverse=True), key=lambda e: rank[e["st"]])
 
@@ -479,12 +574,19 @@ def next_report(co, today):
     return {"form": form, "per": per, "due": due_date(form, per, co["cat"])}
 
 
+def overdue(co, day, spare=True):
+    """Was the company's next report still missing on that day? spare: only when the extra days that a late notice gives had passed too."""
+    nx = next_report(co, day)
+    return bool(nx) and o(day) - o(nx["due"]) > (0 if not spare else 15 if nx["form"] == "10-K" else 5) and not any(
+        r.form in PERIODIC and r.period and r.filed <= day and o(r.period) >= o(nx["per"]) - 7 for r in co["rows"])
+
+
 # ------------------------------------------------------------------ what still has to be read, and reading it
 def need(co, R, today, skip=()):
     """The filings of one company that the rules have not read yet and that could change what the page says, [(row, items)].
-    First the filings that report events; then, for an exchange warning, every later 8-K and Form 25 and, while it is still open,
-    every later annual or quarterly report (does one say the company is back in compliance?); for a do-not-rely notice, the
-    amended reports."""
+    First the filings that report events; then, for an exchange warning and up to its end, every later 8-K and Form 25 and every
+    annual or quarterly report (does one say that the company is back in compliance, or what a hearings panel decided?), also those of the months after an end
+    that no filing tells of this very rule; for a do-not-rely notice, the amended reports."""
     old, far, want = iso(o(today) - YEAR), iso(o(today) - KEEP_OPEN), wanted(co, today)
     fresh = [r for r in co["rows"] if r.acc not in R and r.acc not in skip and far <= r.filed <= today]
     out = [(r, want.get(r.acc, [])) for r in fresh if r.acc in want or (r.form in FAMILY and r.filed >= old)]
@@ -499,7 +601,8 @@ def need(co, R, today, skip=()):
         elif e.get("r") == "leave":
             out += [(r, []) for r in span if r.form in REMOVAL]
         elif e["k"] == "listing" and e["st"] != "dated":
-            out += [(r, []) for r in span if r.form in ("8-K",) + REMOVAL] or [(r, []) for r in span if (e["st"] != "closed" or e.get("mv")) and r.form in PERIODIC + AMENDED]
+            out += [(r, []) for r in span if r.form in ("8-K",) + REMOVAL] or [(r, []) for r in span if r.form in PERIODIC + AMENDED]
+            out += [(r, []) for r in fresh if e.get("all") and 0 <= o(r.filed) - o(e["off"]) <= AFTER and r.form in PERIODIC]
     return list({r.acc: (r, i) for r, i in out}.values())
 
 
@@ -861,6 +964,11 @@ def selftest():
     assert one({**c, "exchanges": ["OTC"]}, R)["st"] == "gone"
     R[acc(c, 2)] = {"cures": [["2026-02-01", "any", ""]]}
     assert say(one(c, R), "n", "on", "last", "x") == (2, "2026-03-02", "2026-09-01", "2026-09-01"), "a statement about an earlier matter closes nothing"
+    # a letter that no filing told under item 3.01 before starts a matter where it is first retold, unless it is older than a year
+    c = co(("8-K", "2026-06-13", "", "3.01"))
+    R = lambda day: {acc(c, 0): w("size", back=[["price", False, day, "told"]])}
+    assert sorted(say(e, "r", "st", "on", "q") for e in judge(c, R("2026-05-13"), T)) == [("price", "open", "2026-06-13", "told"), ("size", "open", "2026-06-13", "size")]
+    assert [e["r"] for e in judge(c, R("2025-05-13"), T)] == ["size"]
     # unpaid fees and voting rights are matters of their own; a letter that names no rule is a step of the one already open
     c = co(("8-K", "2026-03-02", "", "3.01"), ("8-K", "2026-04-01", "", "3.01"), ("8-K", "2026-05-01", "", "8.01"), ("8-K", "2026-06-01", "", "8.01"))
     R = {acc(c, 0): w("price"), acc(c, 1): w("other", own=True), acc(c, 2): {"cures": [["2026-05-01", "price", ""]]}, acc(c, 3): {"cures": [["2026-06-01", "other", ""]]}}
@@ -872,10 +980,23 @@ def selftest():
     assert ends("2026-04-28", 1) == ("closed", "2026-04-28", "8-K") and ends("2026-04", 1) == ("closed", "2026-05-01", "8-K") and ends(None, 1) == ("closed", "2026-05-01", "8-K")
     assert ends("2026-02-27", 1) == ("closed", "2026-05-01", "8-K") and ends("2026-07", 2) == ("closed", "2026-08-10", "10-Q")
     assert ends(None, 2)[0] == ends("2025-12", 2)[0] == ends("2026-01-05", 1)[0] == "open", "a quarterly report without a day may be telling history"
-    c = co(("NT 10-K", "2026-02-26", "2025-12-31"), ("8-K", "2026-04-21", "", "3.01"), ("10-K", "2026-05-19", "2025-12-31"), ("8-K", "2026-06-05", "", "3.01"), ("8-K", "2026-07-01", "", "3.01"))
-    R = {acc(c, 1): w("late"), acc(c, 3): w("board"), acc(c, 4): {"3.01": {"leave": True, "q": ""}}}
+    c = co(("NT 10-K", "2026-02-26", "2025-12-31"), ("8-K", "2026-04-21", "", "3.01"), ("10-Q", "2026-05-11", "2026-03-31"), ("10-K", "2026-05-19", "2025-12-31"), ("8-K", "2026-06-05", "", "3.01"), ("8-K", "2026-07-01", "", "3.01"))
+    R = {acc(c, 1): w("late"), acc(c, 4): w("board"), acc(c, 5): {"3.01": {"leave": True, "q": ""}}}
     got = {(e["k"], e.get("r")): say(e, "st", "off", "by") for e in judge(c, R, T)}
     assert got == {("late_10k", None): ("closed", "2026-05-19", "10-K"), ("listing", "late"): ("closed", "2026-05-19", "10-K"), ("listing", "board"): ("dated", None, None), ("listing", "leave"): ("dated", None, None)}
+    # the exchange's warning about a missing report goes on while the next one is overdue too, with or without a late notice for it
+    c = co(("NT 10-K", "2026-04-01", "2025-12-31"), ("8-K", "2026-04-24", "", "3.01"), ("10-K", "2026-06-11", "2025-12-31"), ("8-K", "2026-06-16", "", "3.01"), ("10-Q", "2026-07-08", "2026-03-31"), ("8-K", "2026-07-10", "", "8.01"))
+    R = {acc(c, 1): w("late"), acc(c, 3): w("late"), acc(c, 5): {"cures": [["2026-07-09", "late", ""]]}}
+    assert [say(e, "on", "n", "last", "off", "by") for e in judge(c, R, T) if e["k"] == "listing"] == [("2026-04-24", 2, "2026-06-16", "2026-07-08", "10-Q")]
+    assert say(judge(c, R, "2026-07-01")[0], "k", "st") == ("listing", "open")
+    # a letter of the very day of the first notice ends nothing (a slip in the later report); one of the day of a later filing does
+    c = co(("8-K", "2026-04-07", "2026-04-02", "3.01"), ("8-K", "2026-06-17", "2026-06-17", "3.01"), ("8-K", "2026-06-22", "2026-06-17", "8.01"))
+    R = lambda day: {acc(c, 0): w("size"), acc(c, 1): w("size"), acc(c, 2): {"cures": [[day, "size", ""]]}}
+    assert say(one(c, R("2026-06-17")), "st", "off") == ("closed", "2026-06-17") and one(c, {k: v for k, v in R("2026-04-02").items() if k != acc(c, 1)})["st"] == "open"
+    # a notice about the board is a dated fact, until the exchange decides to remove the shares: then it is open until that is over
+    c = co(("8-K", "2026-01-07", "", "3.01"), ("8-K", "2026-06-25", "", "3.01"), ("8-K", "2026-09-04", "", "8.01"))
+    R = {acc(c, 0): w("board"), acc(c, 1): w("board!"), acc(c, 2): {"cures": [["2026-09-02", "board", ""]]}}
+    assert [say(judge(c, R, day)[0], "st", "x", "off") for day in ("2026-06-01", "2026-07-01", T)] == [("dated", None, None), ("open", "2026-06-25", None), ("closed", "2026-06-25", "2026-09-02")]
 
     c = co(("NT 10-K", "2026-03-31", "2025-12-31"), ("8-K", "2026-04-22", "", "3.01"), ("NT 10-Q", "2026-05-15", "2026-03-31"), ("8-K", "2026-05-22", "", "3.01"), ("10-K", "2026-06-04", "2025-12-31"), ("8-K", "2026-06-12", "", "3.01"), ("10-Q", "2026-07-31", "2026-03-31"))
     R = {acc(c, 1): w("late"), acc(c, 3): w("late"), acc(c, 5): {**w("size"), "cures": [["2026-06-10", "late", ""]]}}
@@ -888,14 +1009,21 @@ def selftest():
     c = co(("8-K", "2026-09-22", "", "3.01"))
     R = {acc(c, 0): {**w("size"), "cures": [["2026-09-16", "any", ""]]}}
     assert one(c, R)["st"] == "open", "a notice that also reports the end of another matter does not close itself"
+    # "all listing standards are met" ends no rule for which a later report still counts time, unless a new notice came in between
+    c = co(("8-K", "2026-03-02", "", "3.01"), ("8-K", "2026-05-01", "", "8.01"), ("10-Q", "2026-05-12", "2026-03-31"), ("8-K", "2026-08-01", "", "3.01"), ("10-Q", "2026-08-10", "2026-06-30"))
+    R = {acc(c, 0): w("size"), acc(c, 1): {"cures": [["2026-05-01", "any", ""]]}, acc(c, 3): {"3.01": {}}}
+    assert say(one(c, R), "st", "off", "all") == ("closed", "2026-05-01", None) and [r.form for r, _ in need(c, R, T)] == ["10-Q", "10-Q"]
+    assert one(c, {**R, acc(c, 2): {"runs": ["price"]}})["st"] == "closed" and one(c, {**R, acc(c, 2): {"runs": ["size"]}})["st"] == "open"
+    assert one(c, {**R, acc(c, 1): {"cures": [["2026-05-01", "size", ""]]}, acc(c, 2): {"runs": ["size"]}})["st"] == "closed", "the rule itself is named"
+    assert [(e["on"], e["st"]) for e in judge(c, {**R, acc(c, 2): {}, acc(c, 3): w("size"), acc(c, 4): {"runs": ["size"]}}, T)] == [("2026-08-01", "open"), ("2026-03-02", "closed")]
     # a warning that began more than a year ago keeps its first day
     c = co(("8-K", "2025-09-09", "", "3.01"), ("8-K", "2026-03-08", "", "3.01"), ("8-K", "2026-09-06", "", "3.01"))
     assert len(need(c, {}, T)) == 3 and say(one(c, {acc(c, 0): w("price"), acc(c, 1): w("price"), acc(c, 2): w("price!")}), "on", "n", "x") == ("2025-09-09", 3, "2026-09-06")
     # Form 25 ends the listing when it names the shares, whatever the SEC's list of exchanges still says; a report filed later changes nothing
-    c = co(("NT 10-K", "2026-03-31", "2025-12-31"), ("8-K", "2026-04-22", "", "3.01"), ("25-NSE", "2026-06-01", ""), ("25-NSE", "2026-10-01", ""), ("10-K", "2026-11-02", "2025-12-31"))
-    R = {acc(c, 1): w("late!"), acc(c, 2): {"shares": False}}
+    c = co(("NT 10-K", "2026-03-31", "2025-12-31"), ("8-K", "2026-04-22", "", "3.01"), ("10-Q", "2026-05-11", "2026-03-31"), ("25-NSE", "2026-06-01", ""), ("10-Q", "2026-08-10", "2026-06-30"), ("25-NSE", "2026-10-01", ""), ("10-K", "2026-11-02", "2025-12-31"))
+    R = {acc(c, 1): w("late!"), acc(c, 3): {"shares": False}}
     assert [r.form for r, _ in need(c, {acc(c, 0): {}, **R}, T)] == ["25-NSE"] and [e["st"] for e in judge(c, R, T)] == ["closed", "closed"]
-    R[acc(c, 3)] = {"shares": True}
+    R[acc(c, 5)] = {"shares": True}
     assert say(one(c, R), "k", "st", "off", "by") == ("listing", "gone", "2026-10-01", "25-NSE")
     c = co(("8-K", "2026-07-01", "", "3.01"), ("25", "2026-07-31", ""))
     R = {acc(c, 0): {"3.01": {"leave": True, "q": "q"}}}
@@ -915,6 +1043,61 @@ def selftest():
     c = co(("8-K", "2026-04-22", "", "3.01"), ("25-NSE", "2026-05-20", ""))
     R = {acc(c, 0): w("other!"), acc(c, 1): {"shares": True}}
     assert say(one(c, R), "st", "mv") == ("closed", True) and one({**c, "exchanges": ["OTC", "NYSE"]}, R)["st"] == "gone", "its notes may still be on an exchange"
+    # the form can be a few days older than the first filing about the decision, but not older than a mere warning
+    c = co(("25-NSE", "2026-04-20", ""), ("8-K", "2026-04-23", "", "3.01"))
+    R = lambda why: {acc(c, 0): {"shares": True}, acc(c, 1): w(why)}
+    otc = {**c, "exchanges": []}
+    assert say(one(otc, R("size!")), "st", "off", "by") == ("gone", "2026-04-23", "25-NSE") and one(otc, R("size"))["st"] == "open"
+    # a new listing ends the older matters: after a blank-check company's merger every one, else only what the exchange had decided
+    c = co(("8-K", "2026-03-02", "", "3.01"), ("25-NSE", "2026-04-01", ""), ("8-K", "2026-06-05", "", "2.01,5.06"), ("8-K", "2026-10-10", "", "3.01"))
+    R = lambda why, news=False: {acc(c, 0): w(why), acc(c, 1): {"shares": False}, acc(c, 2): {"listed": ["2026-06-02", news, "s"]}, acc(c, 3): w("size")}
+    assert [say(e, "on", "st", "off", "by", "mv") for e in judge(c, R("size"), T)] == [("2026-10-10", "open", None, None, None), ("2026-03-02", "closed", "2026-06-02", "8-K", True)]
+    c["rows"][2] = c["rows"][2]._replace(items="8.01")
+    assert [e["n"] for e in judge(c, R("size", True), T)] == [2] and [e["st"] for e in judge(c, R("size!"), T)] == ["open"]
+    assert [say(e, "on", "st", "off") for e in judge(c, R("size!", True), T)] == [("2026-10-10", "open", None), ("2026-03-02", "closed", "2026-06-02")]
+    assert say(one(c, {**R("price!", True), acc(c, 1): {"shares": True}, acc(c, 3): {}}), "st", "off", "mv") == ("closed", "2026-06-02", True), "also after its Form 25"
+    # the item 3.01 of a filing about a merger or a sale: a notice about a listing rule counts, the end of the old listing does not
+    c = co(("8-K", "2026-03-02", "", "2.01,3.01"))
+    assert say(one(c, {acc(c, 0): w("price")}), "r", "st") == ("price", "open") and not judge(c, {acc(c, 0): w("other!")}, T) and not judge(c, {acc(c, 0): {"3.01": {"leave": True, "q": ""}}}, T)
+    # the conditions of the panel's decision are met: all that was before it is over
+    c = co(("8-K", "2026-03-02", "", "3.01"), ("8-K", "2026-04-10", "", "3.01"), ("10-Q", "2026-08-10", "2026-06-30"))
+    R = {acc(c, 0): w("price"), acc(c, 1): w("other!", own=True), acc(c, 2): {"cures": [["2026-07-29", "price", "s"], ["2026-07-29", "panel", "s"]]}}
+    assert {say(e, "r", "st", "off") for e in judge(c, R, T)} == {("price", "closed", "2026-07-29"), ("other", "closed", "2026-07-29")}
+    assert one(c, {**R, acc(c, 1): w("other", own=True)})["st"] == "open"
+    # a decision about a new shortfall (a letter that gives no time to recover) is a matter of its own; so is a new count of 30 days long after the 180 days
+    c = co(("8-K", "2026-01-05", "", "3.01"), ("8-K", "2026-07-22", "2026-07-20", "3.01"))
+    on = lambda R: [e["on"] for e in judge(c, R, T, past=True)]
+    news = lambda key, day: {acc(c, 0): w("price"), acc(c, 1): {"3.01": {**w("price!")["3.01"], key: {"price": day}}}}
+    assert on(news("new", "2026-07-20")) == on(news("again", "2026-07-20")) == ["2026-07-22", "2026-01-05"] and on(news("none", "")) == ["2026-01-05"]
+    c["rows"][1] = c["rows"][1]._replace(filed="2026-04-03")
+    assert on(news("again", "2026-04-02")) == ["2026-01-05"], "the 180 days are not over"
+    # twice 180 days and the days for the letter: a decision still belongs to the older notice, a mere warning does not
+    c = co(("8-K", "2025-06-09", "2025-06-05", "3.01"), ("8-K", "2026-06-12", "", "3.01"))
+    assert [e["on"] for e in judge(c, {acc(c, 0): w("price"), acc(c, 1): w("price!")}, T)] == ["2025-06-09"] and [e["on"] for e in judge(c, {acc(c, 0): w("price"), acc(c, 1): w("price")}, T)][0] == "2026-06-12"
+    # two board matters: a notice more than 60 days later, or after the older one was told as over; a missed vote does not end with a missed meeting
+    c = co(("8-K", "2026-01-12", "", "3.01"), ("8-K", "2026-02-20", "", "8.01"), ("8-K", "2026-03-02", "", "3.01"), ("8-K", "2026-07-06", "", "3.01"))
+    b = lambda day: {"3.01": {**w("board")["3.01"], "new": {"board": day}}}
+    R = {acc(c, 0): b("2026-01-08"), acc(c, 2): b("2026-02-27"), acc(c, 3): b("2026-07-02")}
+    assert [say(e, "on", "n") for e in judge(c, R, T)] == [("2026-07-06", 1), ("2026-01-12", 2)]
+    assert [say(e, "on", "n") for e in judge(c, {**R, acc(c, 1): {"cures": [["2026-02-19", "board", "s"]]}}, T)] == [("2026-07-06", 1), ("2026-03-02", 1), ("2026-01-12", 1)]
+    c = co(("8-K", "2026-01-12", "", "3.01"), ("8-K", "2026-05-20", "", "8.01"))
+    R = lambda q, x: {acc(c, 0): {"3.01": {"warn": [["board", True, q]]}}, acc(c, 1): {"cures": [["2026-05-19", "board", x]]}}
+    assert one(c, R("Rule 5620(a), no annual meeting", "complies with Rule 5635(d)"))["st"] == "open" and one(c, R("Rule 5635(d)", "complies with Rule 5635(d)"))["st"] == one(c, R("Rule 5620(a)", "held its annual meeting"))["st"] == "closed"
+    # a Form 25 long before the last notice took only an older class of shares off the list; a notice long after one opens a new matter
+    c = co(("8-K", "2026-01-12", "", "3.01"), ("25-NSE", "2026-02-02", ""), ("8-K", "2026-06-20", "", "3.01"))
+    R = {acc(c, 0): w("price"), acc(c, 1): {"shares": True}, acc(c, 2): w("price")}
+    assert [say(e, "on", "n", "st") for e in judge(c, R, T)] == [("2026-01-12", 2, "open")]
+    R[acc(c, 2)] = {"3.01": {**w("price")["3.01"], "new": {"price": "2026-06-18"}}}
+    assert [say(e, "on", "st", "off") for e in judge(c, R, T)] == [("2026-06-20", "open", None), ("2026-01-12", "gone", "2026-02-02")]
+    # the panel's word, or a decision, told under another item or in a quarterly report: not one from before the decision, not the same one told again
+    c = co(("8-K", "2026-03-02", "2026-02-27", "3.01"), ("8-K", "2026-05-01", "", "8.01"), ("10-Q", "2026-05-12", "2026-03-31"), ("10-Q", "2026-08-10", "2026-06-30"))
+    told = lambda k, *v: {acc(c, k): {"word": [list(v)]}}
+    fate = lambda why, *more: say(one(c, {acc(c, 0): w(why), **{a: v for m in more for a, v in m.items()}}), "x", "g")
+    assert fate("price!", told(1, "2026-04-29", True, [], "q")) == (None, "2026-05-01") and fate("price!", told(1, "2026-02-01", True, [], "q")) == ("2026-03-02", None)
+    assert fate("price", told(1, "2026-04-29", True, [], "q")) == (None, None) and fate("price", told(1, "2026-04-29", True, ["price"], "q")) == (None, "2026-05-01"), "of a matter not decided it must name the rule"
+    assert fate("price!", told(1, "2026-04-29", True, [], "q"), told(2, "2026-04-29", True, [], "q")) == (None, "2026-05-01")
+    assert fate("price", told(2, "2026-05-06", False, ["price"], "q")) == ("2026-05-12", None) and fate("price", told(2, "2026-05-06", False, ["size"], "q")) == (None, None)
+    assert fate("price!", told(1, "2026-04-29", True, [], "q"), told(3, "2026-07-20", False, ["price"], "q")) == ("2026-08-10", None)
     # one filing, two rules; a panel that lets the company stay lifts the decision, a later decision counts again
     c = co(("8-K", "2026-03-02", "", "3.01"), ("8-K", "2026-04-01", "", "3.01"), ("8-K", "2026-06-01", "", "3.01"), ("8-K", "2026-09-01", "", "3.01"), ("8-K", "2026-10-01", "", "3.01"))
     show = lambda R: [say(e, "r", "n", "on", "x", "g", "q") for e in judge(c, R, T)]
@@ -965,7 +1148,7 @@ def selftest():
     assert [say(e, "k", "on", "n", "last", "q", "lq") for e in judge(c, R, T)] == [("bankruptcy", "2025-11-28", 3, "2026-11-17", "a", "c"), ("restructuring", "2026-11-17", 2, None, "c", None)], "a bankruptcy is dated by its first filing"
 
     # what is read next, and that reading ends
-    c = co(("8-K", "2026-03-02", "", "3.01"), ("8-K", "2026-05-01", "", "8.01"), ("10-Q", "2026-05-08", "2026-03-31"), ("8-K", "2026-06-01", "", "3.01,5.01"))
+    c = co(("8-K", "2026-03-02", "", "3.01"), ("8-K", "2026-05-01", "", "8.01"), ("10-Q", "2026-05-08", "2026-03-31"), ("8-K", "2026-06-01", "", "5.01"))
     R, seen = {}, []
     for got in ({**w("price")}, {}, {}, {"cures": []}):
         todo = need(c, R, T)

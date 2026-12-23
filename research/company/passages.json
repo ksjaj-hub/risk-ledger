@@ -213,7 +213,7 @@
   "item": "3.01",
   "kind": "listing",
   "text": "As previously reported, on February 24, 2025, urban-gro, Inc. (the \"Company\") received a deficiency letter from the Listing Qualifications Department of Nasdaq notifying the Company that, for the last 30 consecutive business days, the bid price for the Company's common stock, par value $0.001 per share (the \"Common Stock\") had closed at a price of below $1.00 per share, which is the minimum closing price required to maintain continued listing on the Nasdaq Capital Market under Nasdaq Listing Rule 5550(a)(2) (the \"Minimum Bid Requirement\"). The Determination stated that the failure to comply with the Minimum Bid Requirement during the compliance period would serve as an additional basis for delisting the Company's securities from the Nasdaq Capital Market and would be considered by a Hearings Panel (the \"Panel\"), in addition to the Company's failure to comply with (i) Nasdaq Listing Rule 5250(c)(1) due to the Company's delay in filing its Annual Report on Form 10-K for the fiscal year ended December 31, 2024 and its Quarterly Reports on Form 10-Q for the periods ended March 31, June 30, 2025 (the \"Timely Filing Requirement\"), and (ii) Nasdaq Listing Rule 5550(b)(1), which requires the Company to maintain minimum stockholders' equity of $2.5 million (the \"Stockholders' Equity Requirement\"). On August 18, 2025, Nasdaq notified the Company that it had determined (the \"Prior Determination\") that the Company was not in compliance with the Timely Filing Requirement and the Stockholders' Equity Requirement.",
-  "reads": "price!+size"
+  "reads": "price!+late+size"
  },
  {
   "acc": "0001213900-25-085190",
@@ -726,7 +726,7 @@
   "item": "3.01",
   "kind": "listing",
   "text": "On November 8, 2023, Axcella Health Inc. (the \"Company\") was notified by the Listing Qualifications Department (the \"Staff\") of The Nasdaq Stock Market LLC (\"Nasdaq\") that in light of the (i) approval by the board of directors of the Company (the \"Board\") of the transfer and assignment of substantially all of the Company's assets to an assignee for the benefit of creditors and Plan of Dissolution (the \"Plan\") pending shareholder approval; (ii) resignations of Torben Straight Nissen, Ph.D., Michael Rosenblatt, M.D., William D. \"Chip\" Baird, Gary P. Pisano, Ph.D., Cristina M. Rondinone, Ph.D., Paul J. Sekhri, William R. Hinshaw, Jr., Martin Hendrix, Robert Rosiello and Catherine Angell Sohn, Pharm.D. from the Board and respective committee assignments effective November 1, 2023 (the \"Board Resignations\"); and (iii) termination of the Company's executive team, including the Chief Executive Officer and Chief Legal Officer and Corporate Secretary, it is the Staff's belief that the Company is a \"public shell\" as that term is defined in Nasdaq Listing Rule 5101. The Staff also expressed concerns relating to the Company's non-compliance with all requirements for continued listing on the Nasdaq, including for failing to regain compliance with the $50,000,000 minimum Market Value of Listed Securities and $15,000,000 minimum Market Value of Publicly Held Shares requirements after being provided 180 calendar days within which to regain compliance.",
-  "reads": "size+float"
+  "reads": "other+size+float"
  },
  {
   "acc": "0001493152-23-008871",

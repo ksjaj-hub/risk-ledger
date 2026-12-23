@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""The one reading test of the company events (research/company/preregistration.json, "test"), on filings not read while the rules were written.
+"""The reading tests of the company events (research/company/preregistration.json, "test" and "second_test"), on filings not read
+while the rules were written. The first one failed on 2026-12-23 (55 of 60, 57 needed); its files stay as they are.
 
-  python scripts/company_test.py sample --zip FILE   # judge every company as of the test day, draw the sample -> test1_sample.json (once)
-  python scripts/company_test.py results             # test1_marks.json (one mark per sampled event) -> test1_results.json
+  python scripts/company_test.py sample --zip FILE   # judge every company as of the test day, draw the sample -> test2_sample.json (once)
+  python scripts/company_test.py results             # test2_marks.json (one mark per sampled event) -> test2_results.json
+  python scripts/company_test.py results --test 1    # the same for the first test
   python scripts/company_test.py --selftest
 
 The sample is drawn by a fixed seed from what the program itself says for that day; the marks are written by reading the filings on sec.gov.
@@ -12,9 +14,17 @@ import argparse, collections, json, random, sys
 import company_events as ce
 import company_rates as cr
 
-T = ce.PLAN.get("test", {})
-SAMPLE, MARKS, RESULTS = (ce.RD / f"test1_{x}.json" for x in ("sample", "marks", "results"))
 FIELDS = ("event", "date", "status", "quote")
+
+
+def use(n):
+    """Choose the test: its registered block and its three files."""
+    global T, SAMPLE, MARKS, RESULTS
+    T = ce.PLAN.get({1: "test", 2: "second_test"}[n], {})
+    SAMPLE, MARKS, RESULTS = (ce.RD / f"test{n}_{x}.json" for x in ("sample", "marks", "results"))
+
+
+use(2)
 
 
 def reports(cos, day):
@@ -116,8 +126,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("do", nargs="?", choices=["sample", "results"])
     ap.add_argument("--zip")
+    ap.add_argument("--test", type=int, choices=[1, 2], default=2)
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
+    use(a.test)
     if a.selftest:
         selftest()
     elif a.do == "sample" and a.zip:
