@@ -1,0 +1,75 @@
+{
+ "title": "Late reports: the odds that a late 10-K or 10-Q still comes in time, how they are made, and the one test before they may go on the page",
+ "written_on": "2026-12-23",
+ "status": "Committed before the test. The rules are in scripts/company_late.py of the same commit; neither they nor this file change afterwards. Everything here was built on late notices filed from 2015-01-01 to 2024-12-31 (research/company/late_cases.csv, 6,048 notices).",
+ "what_it_is": "Two odds for each new late notice (Form NT 10-K or NT 10-Q) of a US-listed company: \"ext\", that the report is filed by the end of the extra days of SEC Rule 12b-25 (15 days for a 10-K, 5 for a 10-Q; the SEC then counts it as on time), and \"long\", that it is filed within 90 days of its due date.",
+ "what_it_is_not": [
+  "a forecast of the share price",
+  "a grade of the company",
+  "a sign that its figures are wrong",
+  "advice"
+ ],
+ "constants": {
+  "legal_days": {
+   "10-K": [
+    60,
+    75,
+    90
+   ],
+   "10-Q": [
+    40,
+    45
+   ]
+  },
+  "extra_days": {
+   "10-K": 15,
+   "10-Q": 5
+  },
+  "slack_days": 7,
+  "long_days": 90,
+  "fewest_cases": 60,
+  "recent_cases": 300,
+  "missing_days": 730
+ },
+ "rules": {
+  "which_notices": "Every NT 10-K and NT 10-Q of an operating company that was listed on a US exchange that day (file number 001- on its last annual or quarterly report, which is at most 400 days old), companies that have left the exchange since included. Not asset-backed trusts, blank-check shells or foreign filers. A second notice for the same report is not a new case, and one notice for a parent and its subsidiary counts once. A report that was filed by the end of the day of the notice leaves nothing to forecast.",
+  "due_date": "The legal due date nearest to the day of the notice (60, 75 or 90 days after the period for a 10-K, 40 or 45 for a 10-Q, moved to the next business day), because the SEC's record tells a company's filer group of today and not of that day. A notice more than 7 days from all of them is left out.",
+  "answer": "Yes when the report for that period (or an amended or transition report for it) is filed on or before the date. No in every other case: a company that is bought, goes bankrupt or stops reporting before it files counts as no.",
+  "sort": "The form; what the notice says about the extra days: yes (expects to file within them), no (does not, or can only give no assurance of it), or nothing (or both); and whether another late report of the company from the last 730 days is still missing.",
+  "usual_share": "Of all earlier notices of the same sort since 2015 whose date has passed: (answered in time + 1) / (all + 2). With fewer than 60 of them the sort without the words of the notice is taken, then the form alone.",
+  "drift": "The usual shares are then all moved by one step in log odds, the step that makes the last 300 notices with a known answer (both forms) come out right as a whole. Reason: whole years differ. In 2023 69% of late 10-Ks came within the extra days, in 2024 59%.",
+  "when_known": "An earlier notice counts from the day its date has passed, not from the day its report came."
+ },
+ "how_it_did_on_2015_to_2024": {
+  "note": "Walking forward: each notice with only what was known the morning after it. The rules were chosen on these same years, so the test will probably come out worse.",
+  "2018_to_2024": {
+   "notices": 4625,
+   "ext": "said 63.0%, came 62.2%, Brier 0.195 (form alone 0.234, always 50% 0.250)",
+   "long": "said 85.6%, came 85.8%, Brier 0.099 (form alone 0.122)"
+  },
+  "a_business_day_later": "The same rules for the 4,412 notices of 2018 to 2024 still unanswered a business day after they were filed, counted from past notices that were too: ext said 61.2%, came 60.4%; long said 84.9%, came 85.1%.",
+  "stretches_of_21_months": "Of the 64 such stretches that start in the months from January 2018 to April 2023, all six gaps of the pass marks stayed within 5 points in 61.",
+  "tried_and_dropped": "The last 100, 150 or 300 notices of the same sort alone (all six gaps within 5 points in only 51 of 64 stretches with 150: too slow when 2024 turned worse); the last 12 or 24 months of the sort; all years without the drift; the drift over the last 75 to 400 notices, for each form apart, and at half its size."
+ },
+ "test": {
+  "from": "2025-01-01",
+  "asof": "2026-12-22",
+  "which": "Every notice that fits the rules above, was filed from 2025-01-01 on, and whose 90-day date is on or before 2026-12-22. About 1,290. No sample is drawn and none is left out; one whose text cannot be read counts as a notice that says nothing, and how many there were is told.",
+  "how": "python scripts/company_late.py test, once, on the SEC's bulk file. It walks forward through 2015 to 2026, so a notice of 2026 is judged with the answers of 2025 that were known by then. The same numbers for the notices still unanswered a business day later are given beside it and decide nothing.",
+  "seen_before": "Of notices filed from 2025-01-01 on, these were seen before with the day their report came: the late reports among the 60 events of the first reading test (test1_sample.json), companies looked at on the page and in practice while the event rules were built, and the reports called overdue in the README of this folder. Nothing was counted on them for these odds, and no share of any month of 2025 or 2026 was looked at."
+ },
+ "pass_marks": {
+  "gap_points": 5.0,
+  "text": "For both odds, over all notices of the test and for each form apart: the average of the odds and the share of reports that came differ by at most 5.0 points (six numbers). And for both odds the Brier score is below that of the same count by the form alone, and below 0.25, what always saying 50% gets. All ten must hold."
+ },
+ "when_it_passes": "The page shows the two odds beside a new late report, with the count behind them and the result of this test. They are written once, before the report is in, in a file whose rows are never changed, and scored by the program (live_record below).",
+ "when_it_fails": "The numbers are published in the README, and no odds go on the page. No second test on these notices. New rules could be tested only on notices filed after those rules were committed.",
+ "live_record": {
+  "rows": "One row per notice with both odds, written by the first run after the SEC's nightly file has the notice, while at most one business day has passed since the day of the notice. They are never changed.",
+  "a_run_that_comes_late": "When a business day has passed already, the odds count only the past notices that were still unanswered by then, too.",
+  "no_row": "When the report came before the row could be written, or when more than one business day has passed. How many notices got no row is told on the page.",
+  "void": "A row whose report the SEC had accepted before the row was written is void, for both odds.",
+  "known_flaw": "A row written in the course of the next day counts nothing of that day. 2.8% of late 10-Ks and 5.7% of late 10-Qs came on the first business day after the notice, so odds written late in that day are up to about 2 points too high.",
+  "score": "Every row that is not void counts once its date has passed, not from the day its report came: otherwise the quick ones would count before the slow ones. Given are the average of the odds, the share that came, and the Brier score next to 0.25 for always saying 50%."
+ }
+}

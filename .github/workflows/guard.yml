@@ -51,6 +51,7 @@ jobs:
           python scripts/company_text.py --selftest && python scripts/company_events.py --selftest && python scripts/company_events.py --check
           python scripts/company_feed.py --selftest && python scripts/company_feed.py --check
           python scripts/company_rates.py --selftest && python scripts/company_rates.py --check && python scripts/company_test.py --selftest
+          python scripts/company_late.py --selftest && python scripts/company_late.py --check
       - name: Every card is checked against the selection criteria
         run: python scripts/selection_check.py --check
       - name: Government source readers

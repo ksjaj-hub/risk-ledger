@@ -106,6 +106,20 @@ Olenox). In its first days the Korean title said that the company itself had gon
 | 2 | [Profusa, Inc., 2024-06-07](https://www.sec.gov/Archives/edgar/data/1859807/000121390024050834/ea0207517-8k_northview.htm) | Exchange (delisting) notice | "Partially regained compliance" was taken for the end; one report was still missing |
 | 2 | [Big Digital Energy, Inc., 2024-03-29](https://www.sec.gov/Archives/edgar/data/1218683/000117184324001726/f8k_032924.htm) | Default or early repayment | The quoted sentence is the company's claim against a lender, not the default |
 
+## Late reports: odds, registered, not tested yet
+
+When a company tells the SEC that its annual or quarterly report will be late (Form NT 10-K or NT 10-Q), the page is to say how likely the
+report is to come by the end of the extra days that the SEC gives (15 for an annual report, 5 for a quarterly one), and within 90 days of its due
+date. The odds are a count of how earlier notices of the same sort ended, moved by how the last 300 came out. The rules are in
+`scripts/company_late.py`, the 6,048 notices of 2015 to 2024 on which they were made in `late_cases.csv`, the one test and its pass marks in
+`late_preregistration.json`. All three were committed before the test.
+
+The test is every such notice of 2025 and 2026 whose date has passed, about 1,290 of them. To pass, what the odds said and what came may differ by
+at most 5 points in each of six comparisons. The result is published here either way, and until the test is passed no odds go on the page.
+
+On the years on which they were made the odds said 63.0% within the extra days and 62.2% came, and within 90 days they said 85.6% and 85.8% came. A test on new years
+will probably come out worse.
+
 ## What followed in the past
 
 The percentages beside an event are counts of what happened within a year to companies with the same kind of event, 2015 to 2024:
@@ -177,6 +191,8 @@ the percentages beside events were up to 2 points off, most of them less than 1.
 | `test1_sample.json`, `test2_sample.json` | The 60 events and the 20 left-out filings of each test, with links, committed before they were read |
 | `test1_marks.json`, `test2_marks.json` | The four marks of every event, with a note on each mistake |
 | `test1_results.json`, `test2_results.json` | The count, written by `scripts/company_test.py` |
+| `late_preregistration.json` | Rules, results on 2015 to 2024, test and pass marks of the odds for late reports, committed before the test. Never changed |
+| `late_cases.csv` | The 6,048 late notices of 2015 to 2024 on which those rules were made: due date, what the notice says, and how long the report took |
 | `base_rates.json`, `history.csv` | Counts of past cases, 2015 to 2024, and how each old filing was read (`scripts/company_rates.py`) |
 | `cases/` | Every past case behind a percentage on the page, by name, with what followed and the link to the filing |
 | `log.csv` | One row whenever the page starts to show an event, shows it closed or takes it back. Rows are only added |
