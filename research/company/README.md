@@ -33,8 +33,8 @@ The seven kinds on the page: 34 of 36 right in test 1, 36 of 36 in test 2. They 
 better than a new test would. The same reader (Claude) wrote the rules and marked the events; every mark, with the link, is in the files
 below, so anyone can mark them again.
 
-Of 20 filings per test that the program left out, it was wrong to leave out 0 in test 1 and 1 in test 2. The line "Next report due" was checked against what
-companies filed later: form and period were right for 99.6% in both.
+Of 20 filings per test that the program left out, it was wrong to leave out 0 in test 1 and 1 in test 2. The line "Next report due" was
+checked against what companies filed later: form and period were right for 99.6% in both.
 
 ## Corrected after the tests
 

@@ -787,15 +787,15 @@ def upcoming(co, ev, today, asof):
     if not nr or any(r.form in ("20-F", "40-F", "6-K") and r.filed > last.filed or r.form in ("10-KT", "10-QT") and r.period > usual
                      or r.form in AMENDED and r.period >= iso(o(nr["per"]) - 7) for r in rows):
         return ["", 0, 0]
-    if nr["due"] < asof:
-        nr = {**nr, "due": due_date(nr["form"], nr["per"], "")}
-    if nr["due"] < asof:
+    due = nr["due"]
+    if due < asof:
         if any(e["k"].startswith("late") and e["st"] == "open" for e in ev):
             return ["", 0, 0]
         ended = [r.filed for r in co["rows"] if r.form.startswith("15-") and (last.period or last.filed) < r.filed <= today]
         if ended:                                   # alone it proves little: large companies file it for a single bond, too
             return ["X", 0, day(ended[-1])]
-    return [nr["form"][3], day(nr["per"]), day(nr["due"])]
+        due = due_date(nr["form"], nr["per"], "")   # the smallest filers' date
+    return [nr["form"][3], day(nr["per"]), day(due)]
 
 
 def index_row(co, ev, size, coming, ind):
@@ -1254,7 +1254,9 @@ def selftest():
     assert up(co(*year)) == ["Q", "2026-09-30", "2026-11-16"] and up(co(*year, ("NT 10-Q", "2026-11-10", "2026-09-30"))) == ["", 0, 0]
     assert up(co(*year, ("15-12G", "2026-10-02", ""))) == ["X", 0, "2026-10-02"] and up(co(("15-15D", "2025-09-01", ""), *year))[0] == "Q"
 
-    on = lambda c, day: (lambda x: [x[0]] + [iso(v + BASE) if v else 0 for v in x[1:]])(upcoming(c, [], day, iso(o(day) - 1)))
+    on = lambda c, day: (lambda x: [x[0]] + [iso(v + BASE) if v else 0 for v in x[1:]])(upcoming(c, judge(c, {}, day), day, iso(o(day) - 1)))
+    assert on(co(*year, ("NT 10-Q", "2026-11-10", "2026-09-30")), "2026-11-12") == ["", 0, 0], "the open late report says it already"
+    assert on(co(*year, ("15-12G", "2026-10-02", "")), "2026-11-12") == ["X", 0, "2026-10-02"]
     assert on(co(*year), "2026-11-10") == ["Q", "2026-09-30", "2026-11-09"] and on(co(*year), "2026-11-12") == ["Q", "2026-09-30", "2026-11-16"], "the group with more time first"
     assert on(co(*year), "2026-11-18") == ["Q", "2026-09-30", "2026-11-16"], "then overdue"
     assert on(co(*year, ("6-K", "2026-10-02", "")), "2026-11-18") == ["", 0, 0], "a company that became a foreign filer owes no 10-Q"
