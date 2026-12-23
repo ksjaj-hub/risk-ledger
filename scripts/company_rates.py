@@ -18,8 +18,8 @@ import company_text as ct
 FROM, TO, SINCE = "2015-01-01", "2025-01-01", "2013-06-01"      # cases from FROM to the day before TO; filings are read from SINCE
 RATES, PAGE, HIST = ce.RD / "base_rates.json", ce.OUT / "rates.json", ce.RD / "history.csv"
 OUTCOMES = ("late", "nonreliance", "auditor", "listing", "delist", "default", "bankruptcy", "charge")
-SHOW = {"late_10k": "late", "late_10q": "late", "nonreliance": "late", "auditor": "late", "listing": "delist", "default": "bankruptcy",
-        "restructuring": "charge", "impairment": "charge"}
+SHOW = {"late_10k": "late", "late_10q": "late", "auditor": "late", "restructuring": "charge", "impairment": "charge"}
+ON_PAGE = tuple(x for x in OUTCOMES if x not in ce.HELD + ("delist",))      # the three kinds that failed the reading test are not shown as outcomes either
 MIN_N, DAYS = 30, (5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 270, 365)
 o = ce.o
 
@@ -208,7 +208,8 @@ def pct(a, n):
 
 
 def page(B):
-    """What the page loads: per kind and size the outcome shown, [cases, percent, percent for the average company], and closing times."""
+    """What the page loads, for the kinds it shows: per kind and size the outcome shown, [cases, percent, percent for the average
+    company], and closing times. base_rates.json keeps the counts of every kind."""
     line = {}
     for k, t in B["next_year"].items():
         kind = k.split(":")[0]
@@ -216,8 +217,8 @@ def page(B):
             continue
         x, avg = SHOW[kind], B["next_year"]["average"]
         line[k] = {"to": x, **{s: [v["n"], pct(v[x], v["n"]), pct(avg[s][x], avg[s]["n"])] for s, v in t.items() if v["n"] >= MIN_N}}
-        line[k]["more"] = {s: {y: [pct(v[y], v["n"]), pct(avg[s][y], avg[s]["n"])] for y in OUTCOMES} for s, v in t.items() if v["n"] >= MIN_N}
-    return {"years": [FROM[:4], str(int(TO[:4]) - 1)], "next": line, "close": {k: {s: {"n": v["n"], "days": v["days"]} for s, v in t.items() if v["n"] >= MIN_N} for k, t in B["closing"].items()}}
+        line[k]["more"] = {s: {y: [pct(v[y], v["n"]), pct(avg[s][y], avg[s]["n"])] for y in ON_PAGE} for s, v in t.items() if v["n"] >= MIN_N}
+    return {"years": [FROM[:4], str(int(TO[:4]) - 1)], "next": line, "close": {k: {s: {"n": v["n"], "days": v["days"]} for s, v in t.items() if v["n"] >= MIN_N} for k, t in B["closing"].items() if k in ce.SHOWN}}
 
 
 def write_page(B):

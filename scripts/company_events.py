@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Ticker box: what each US-listed company itself has reported to the SEC that is still open, and what closes it.
 
-Ten kinds of event, read from the SEC's own form types and 8-K item numbers, then from the words of the filing (scripts/
+Ten kinds of event are judged, from the SEC's own form types and 8-K item numbers, then from the words of the filing (scripts/
 company_text.py). Rules, sizes, test and pass marks: research/company/preregistration2.json, committed before the second test was run
-(preregistration.json is the first version, whose test failed).
+(preregistration.json is the first version). Both tests failed, 55 and 56 of 60 right where 57 were needed, so the registered rule
+applies: the kinds in which the second test found a mistake (HELD) are not published. Seven kinds are.
 Facts from filings, never a score, never a price claim.
 
   python scripts/company_events.py fetch            # new SEC bulk file? read it, read new filings, rewrite docs/e, append log.csv
@@ -42,7 +43,8 @@ WINDOW = {"NT 10-K": (50, 135), "NT 10-Q": (30, 75)}   # days from period end to
 ITEM = {"4.02": "nonreliance", "4.01": "auditor", "3.01": "listing", "2.04": "default", "1.03": "bankruptcy", "1.05": "cyber",
         "2.05": "restructuring", "2.06": "impairment"}
 KINDS = ("late_10k", "late_10q") + tuple(ITEM.values())
-TRACKED = ("late_10k", "late_10q", "nonreliance", "auditor", "listing")
+HELD = ("nonreliance", "listing", "default")     # judged but never published: --check compares this with the results of the second test
+SHOWN = tuple(k for k in KINDS if k not in HELD)
 LFIELDS = ["shown_on", "cik", "ticker", "kind", "reason", "what", "filed", "acc", "closed_on", "closed_by"]
 Row = collections.namedtuple("Row", "form filed period items acc at doc num")
 
@@ -137,14 +139,16 @@ def foreign(co, today):
 
 
 # ------------------------------------------------------------------ reading filings (each one once)
-def wanted(co, today):
-    """8-K filings that carry one of the ten kinds' items: {accession: [items]}. Of the shown window, and of the year before it for
-    the kinds that can still be open or whose first filing may lie there."""
+def wanted(co, today, held=()):
+    """8-K filings that carry one of the kinds' items: {accession: [items]}. Of the shown window, and of the year before it for the
+    kinds that can still be open or whose first filing may lie there. held: kinds that are no reason to read a filing (one that is
+    read for another kind is read in full)."""
     since, out = iso(o(today) - KEEP_OPEN), {}
     for r in co["rows"]:
         if r.form == "8-K" and since <= r.filed <= today:
             its = [i for i in r.items.split(",") if i in ITEM]
-            if its and (r.filed >= iso(o(today) - YEAR) or {"4.01", "4.02", "3.01", "1.03"} & set(its)):
+            why = {i for i in its if ITEM[i] not in held}
+            if why and (r.filed >= iso(o(today) - YEAR) or {"4.01", "4.02", "3.01", "1.03"} & why):
                 out[r.acc] = its
     return out
 
@@ -585,17 +589,20 @@ def overdue(co, day, spare=True):
 
 
 # ------------------------------------------------------------------ what still has to be read, and reading it
-def need(co, R, today, skip=()):
-    """The filings of one company that the rules have not read yet and that could change what the page says, [(row, items)].
+def need(co, R, today, skip=(), held=()):
+    """The filings of one company that the rules have not read yet and that could change what they say, [(row, items)], leaving out
+    what matters only for the kinds in held.
     First the filings that report events; then, for an exchange warning and up to its end, every later 8-K and Form 25 and every
     annual or quarterly report (does one say that the company is back in compliance, or what a hearings panel decided?), also those of the months after an end
     that no filing tells of this very rule; for a do-not-rely notice, the amended reports."""
-    old, far, want = iso(o(today) - YEAR), iso(o(today) - KEEP_OPEN), wanted(co, today)
+    old, far, want = iso(o(today) - YEAR), iso(o(today) - KEEP_OPEN), wanted(co, today, held)
     fresh = [r for r in co["rows"] if r.acc not in R and r.acc not in skip and far <= r.filed <= today]
     out = [(r, want.get(r.acc, [])) for r in fresh if r.acc in want or (r.form in FAMILY and r.filed >= old)]
     if out:
         return out
     for e in judge(co, R, today, past=True):
+        if e["k"] in held:
+            continue
         span = [r for r in fresh if e["on"] <= r.filed <= e.get("off", today)]
         if e["k"].startswith("late"):
             out += [(r, []) for r in span if link(r) == e["a"]]
@@ -632,11 +639,12 @@ def read_all(jobs, R, stop):
     return failed
 
 
-def settle_all(cos, R, today):
-    """Read until no company's events wait on an unread filing, or the time is up. Returns the filings that could not be read."""
+def settle_all(cos, R, today, held=()):
+    """Read until no company's events (of the kinds not in held) wait on an unread filing, or the time is up. Returns the filings that
+    could not be read."""
     stop, failed, todo = time.time() + BUDGET, {}, list(cos)
     for turn in range(12):
-        jobs = [(c, r, i) for c in todo for r, i in need(cos[c], R, today, failed)]
+        jobs = [(c, r, i) for c in todo for r, i in need(cos[c], R, today, failed, held)]
         if not jobs:
             break
         print(f"round {turn + 1}: {len(jobs)} filings of {len({j[0] for j in jobs})} companies to read", flush=True)
@@ -756,7 +764,7 @@ def build(cos, fgn, R, today, asof, stamp, size, unread):
     table, at = industries(list(cos.values()) + list(fgn.values()))
     rows, share, shown = {}, {}, {}
     for c, co in cos.items():
-        ev = [with_extension(e, co) for e in judge(co, R, today)]
+        ev = [with_extension(e, co) for e in judge(co, R, today) if e["k"] in SHOWN]
         main = co["tickers"][0]
         rows[main] = index_row(co, ev, size_of(size.get(str(c)), today), upcoming(co, ev, today, asof), at)
         share.update({t: main for t in co["tickers"][1:] if t != main})
@@ -834,7 +842,7 @@ def run(zip_path, stamp, today, asof, ciks=None):
         cos, fgn = load(z, ciks or listed(), today)
     print(f"{len(cos)} companies covered, {len(fgn)} foreign filers listed without events, {time.time() - t0:.0f}s", flush=True)
     R = load_readings()
-    failed = settle_all(cos, R, today)
+    failed = settle_all(cos, R, today, HELD)
     late = sum(why == "out of time" for _, why in failed.values())
     print(f"readings: {len(R)}, could not read {len(failed) - late}, left for the next run {late}, {time.time() - t0:.0f}s", flush=True)
     save_readings(R, {r.acc: r.filed for co in cos.values() for r in co["rows"]})
@@ -870,9 +878,17 @@ def fetch():
 RULES = {"shown_days": YEAR, "open_days": KEEP_OPEN, "report_age_days": REPORT_AGE, "notice_window_days": {k: list(v) for k, v in WINDOW.items()}, "items": ITEM}
 
 
+def failed_kinds():
+    """The registered rule: when the second test fails, the kinds with a mistake do not go on the page."""
+    S, r = (json.loads((RD / f"test2_{x}.json").read_text(encoding="utf-8")) for x in ("sample", "results"))
+    return set() if r["passed"] else {e["k"] for e in S["sample"] if e["id"] in r["wrong"]}
+
+
 def check():
-    """docs/e agrees with itself, with the preregistered constants and with the log's last word on every event."""
+    """docs/e agrees with itself, with the preregistered constants, with the test and with the log's last word on every event."""
     bad = [f"{k} differs from the preregistration" for k, v in RULES.items() if PLAN.get("constants", {}).get(k) != v]
+    if failed_kinds() != set(HELD):
+        bad.append(f"the kinds left out are not those with a mistake in the second test: {sorted(failed_kinds())}")
     if (OUT / "index.json").exists():
         X = json.loads((OUT / "index.json").read_text(encoding="utf-8"))
         today, _ = days_of(X["read"])
@@ -885,7 +901,7 @@ def check():
             if (sum(e["st"] in ("open", "gone") for e in ev), len(ev)) != (row[10], row[11]):
                 bad.append(f"{tk}: the index and c/{c}.json count different events")
             for e in ev:
-                if e["k"] not in KINDS or e["st"] not in ("open", "gone", "dated", "closed") or (e["st"] == "closed") > ("off" in e) or e["st"] in ("open", "dated") and "off" in e or not re.fullmatch(r"\d{18}/[^/\s]*", e["a"]):
+                if e["k"] not in SHOWN or e["st"] not in ("open", "dated", "closed") or (e["st"] == "closed") > ("off" in e) or e["st"] in ("open", "dated") and "off" in e or not re.fullmatch(r"\d{18}/[^/\s]*", e["a"]):
                     bad.append(f"{tk}: malformed event {e['k']} {e['on']}")
                 if max(e["on"], *(e.get(k, "") for k in ("off", "last", "x", "g"))) > today or len(e.get("q", "")) > ct.LIMIT + 2:
                     bad.append(f"{tk}: a date after the file's own day or a quote over the limit in {e['k']} {e['on']}")
@@ -1165,6 +1181,13 @@ def selftest():
         seen.append([r.filed for r, _ in todo])
         R.update({r.acc: got for r, _ in todo})
     assert seen == [["2026-03-02"], ["2026-05-01", "2026-06-01"], ["2026-05-08"], []], seen
+
+    # the kinds that failed the test: no filing is read for them alone, one that is read anyway is read in full, and none is shown
+    c = co(("8-K", "2024-12-30", "", "3.01,2.05"), ("8-K", "2026-03-02", "", "3.01"), ("8-K", "2026-04-01", "", "4.02,4.01"), ("10-Q/A", "2026-04-20", "2025-12-31"), ("8-K", "2026-05-01", "", "2.04,1.03"))
+    assert [(r.filed, i) for r, i in need(c, {}, T, held=HELD)] == [("2026-04-01", ["4.02", "4.01"]), ("2026-05-01", ["2.04", "1.03"])] and len(need(c, {}, T)) == 4
+    R = {acc(c, 2): {"4.02": {"q": "a"}, "4.01": {"q": "b"}}, acc(c, 4): {"2.04": {"debt": "default"}, "1.03": {"q": "c"}}}
+    assert need(c, R, T, held=HELD) == [] and [e["k"] for e in judge(c, R, T) if e["k"] in SHOWN] == ["auditor", "bankruptcy"]
+    assert len(SHOWN) == 7 and not set(SHOWN) & set(HELD)
 
     # due dates and the next report
     assert due_date("10-K", "2025-12-31", "Large accelerated filer") == "2026-03-02" and due_date("10-Q", "2026-09-30", "Non-accelerated filer") == "2026-11-16"
