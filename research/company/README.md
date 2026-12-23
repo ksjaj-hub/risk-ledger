@@ -103,10 +103,10 @@ such event in about 1 of 100. Drawn at random and read at the SEC on December 23
 | 24 restructurings or write-downs that followed one | 18 were another one | 4 made the same plan larger, 2 were about the same deal. So the page says "reported ... again" |
 
 **Counted twice until December 23, 2026.** An auditor that leaves and the new one that is named are often two filings. Both were counted, so that a
-change of auditor seemed to be followed by another one within a year in 9%, 16% and 24% of cases (large, mid-size, small companies). Counted as
+change of auditor seemed to be followed by another one within a year in 9.6%, 16% and 24% of cases (large, mid-size, small companies). Counted as
 the page itself counts, one change until the next annual report, it is 1.3%, 3.8% and 7.4%. A bankruptcy, too, has more than one
-filing: the petition, later the confirmed plan. Counted once, 7.4% instead of 11% of mid-size companies went bankrupt within a year of a late
-quarterly report, and 6.6% instead of 9.7% after a late annual report.
+filing: the petition, later the confirmed plan. Counted once, 7.4% instead of 12% of mid-size companies went bankrupt within a year of a late
+quarterly report, and 6.6% instead of 9.8% after a late annual report.
 
 ## Company size, and amounts typed a thousand times too large
 
