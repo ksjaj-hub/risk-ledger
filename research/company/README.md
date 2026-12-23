@@ -31,14 +31,37 @@ leave out the kinds with mistakes. So three of the ten kinds are not on the page
 
 The seven kinds on the page: 34 of 36 right in test 1, 36 of 36 in test 2. They were picked after the tests, so these two numbers look
 better than a new test would. The same reader (Claude) wrote the rules and marked the events; every mark, with the link, is in the files
-below, so anyone can mark them again.
+below, so anyone can mark them again. Read more strictly the numbers are lower still: see the next section.
 
 Of 20 filings per test that the program left out, it was wrong to leave out 0 in test 1 and 1 in test 2. The line "Next report due" was
 checked against what companies filed later: form and period were right for 99.6% in both.
 
+## Read more strictly: 54 and 51 of 60
+
+The program does not read amended 8-Ks (form 8-K/A). The rules say that an 8-K/A "starts no event", and that a cyberattack, a
+restructuring and a write-down carry the day of "the latest filing". When the tests were marked, the 8-K on the page was taken for the
+latest one. A second reader (another Claude session, which read 17 events of test 2 again before this went online and agreed on 16)
+objected: an 8-K/A under the same item is a later filing, too. Read that way, six more events are wrong:
+
+| Test | On the page | Later 8-K/A | What it told |
+|---|---|---|---|
+| 1 | Nucor, cyberattack, 2025-05-14 | [2025-06-20](https://www.sec.gov/Archives/edgar/data/73309/000119312525143135/d926586d8ka.htm) | The attackers had taken data |
+| 2 | Brandywine Realty Trust, cyberattack, 2024-05-07 | [2024-05-28](https://www.sec.gov/Archives/edgar/data/790816/000119312524147625/d774339d8ka.htm) | Personal data had been taken; no material effect expected |
+| 2 | UnitedHealth, cyberattack, 2024-02-22 | [2024-03-08](https://www.sec.gov/Archives/edgar/data/731766/000073176624000085/unh-20240221.htm), [2024-04-24](https://www.sec.gov/Archives/edgar/data/731766/000073176624000150/unh-20240221.htm) | Two updates on the damage and the repair |
+| 2 | Trinseo, restructuring, 2024-09-30 | [2024-11-19](https://www.sec.gov/Archives/edgar/data/1519061/000155837024015854/tse-20240926x8ka.htm) | A new decision to take down the plant in Stade, and new costs |
+| 2 | Ginkgo Bioworks, restructuring, 2024-05-09 | [2024-06-24](https://www.sec.gov/Archives/edgar/data/1830214/000162828024029635/dna-20240509.htm), [2024-08-08](https://www.sec.gov/Archives/edgar/data/1830214/000162828024036226/dna-20240509.htm) | Job cuts of 35% instead of 25%, and their cost |
+| 2 | Jade Biosciences (then Aerovate), restructuring, 2024-06-28 | [2024-07-01](https://www.sec.gov/Archives/edgar/data/1798749/000179874924000039/tmb-20240625x8ka.htm) | Only a title in the signature was corrected |
+
+That makes 54 of 60 in test 1, 51 of 60 in test 2, and 64 of 72 for the seven kinds on the page (cyberattack 3 of 6, restructuring 8 of
+12). Both tests had failed anyway. But read that way cyberattack and restructuring are kinds with mistakes, too, and by the rule above they
+would have to go. They are still on the page because what the page said of these six (kind, day of the filing, sentence) is what the
+filing says, and what was missing can be shown without judging it: every 8-K event now names the later 8-K/As under its item, with day and
+link, and says that they are not read. On December 23, 2026 that was the case for 48 of the 905 8-K events shown.
+
 ## Corrected after the tests
 
-The events are judged by the rules of test 2, unchanged. Only the line about the next report was corrected. On its first real day,
+The events are judged by the rules of test 2, unchanged. What was added beside them are the later 8-K/As (above) and a line in the box of
+a company when one of its filings could not be read. The line about the next report was corrected. On its first real day,
 December 23, 2026, it called 7 reports overdue. Looked up one by one at the SEC, 4 of the 7 were wrong or in doubt:
 
 - Two had been filed. The SEC's nightly file lacked them: that day it lacked 8 filings of 7 of the 4,313 companies. Every run now compares
@@ -74,6 +97,8 @@ of any one company, and a company in trouble often has several events at once.
 
 - Foreign companies that file 20-F, 40-F and 6-K are not covered: those forms carry no event numbers.
 - The company picks the item number of its 8-K. A wrong number means a missed event.
+- An amended 8-K (8-K/A) is named with day and link but not read. What a company adds or corrects that way, such as the damage from a
+  cyberattack or a further plant to be closed, is not in our line, and an event told only in an 8-K/A is not shown at all.
 - What is told only in a press release, or only in the text of a quarterly report, is not seen.
 - Data are a day old: the SEC rewrites its list of filings once a night.
 - No open event does not mean safe.

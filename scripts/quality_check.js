@@ -110,21 +110,24 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
             tkGo("zzzz");if(!document.querySelector("#tkr h2"))bad.push("unknown ticker shows nothing");tkGo("");return bad});await q.close()}
         // the company's own events in the ticker box (scripts/company_events.py), both languages: 100 covered tickers drawn by a fixed seed
         // (research/company/preregistration2.json, "tickers") each give a fact about the company itself, with the rows and the open count the
-        // index promises; an opened row has its sentence or SEC link and no small tap target; a foreign filer is named as not covered
+        // index promises; an opened row has its sentence or SEC link and no small tap target; a foreign filer is named as not covered; and one company
+        // whose 8-K was amended later shows the day of the 8-K/A in the row and its link in the opened row
         if(u==="/"&&w===390){const q=await b.newContext({viewport:{width:375,height:812},locale:loc}),h=await q.newPage();h.on("pageerror",()=>errs++);await h.goto("http://localhost:8791/");await h.waitForTimeout(700);
-          coev.push(...(await h.evaluate(async()=>{const bad=[],box=document.getElementById("tkr"),t=T[document.documentElement.lang]||T.en;await Promise.all([loadTk(),loadEi()]);if(!EI)return ["the company table did not load"];
+          const amd=fs.readdirSync(path.join(ROOT,"docs/e/c")).map(f=>[+f.slice(0,-5),JSON.parse(fs.readFileSync(path.join(ROOT,"docs/e/c",f),"utf8")).ev.flatMap(e=>e.am||[])]).find(x=>x[1].length)||[0,[]];
+          coev.push(...(await h.evaluate(async([amc,aml])=>{const bad=[],box=document.getElementById("tkr"),t=T[document.documentElement.lang]||T.en;await Promise.all([loadTk(),loadEi()]);if(!EI)return ["the company table did not load"];
             const ks=Object.keys(EI.c).sort(),pick=new Set();let s=20261223;while(pick.size<Math.min(100,ks.length)){s=(s*48271)%2147483647;pick.add(ks[s%ks.length])}
             const vis=e=>e.getBoundingClientRect().height>0,until=async f=>{for(let i=0;i<80&&!f();i++)await new Promise(r=>setTimeout(r,50));return f()};let opened=0;
-            const busy=ks.filter(k=>EI.c[k][11]).sort((a,b)=>EI.c[b][11]-EI.c[a][11]).slice(0,3);
-            for(const k of [...pick,...busy]){const r=EI.c[k];tkGo(k);if(!box.textContent.includes(k)){bad.push(k+" shows nothing");continue}
+            const busy=ks.filter(k=>EI.c[k][11]).sort((a,b)=>EI.c[b][11]-EI.c[a][11]).slice(0,3),amk=ks.filter(k=>EI.c[k][1]===amc);
+            for(const k of [...amk,...pick,...busy]){const r=EI.c[k];tkGo(k);if(!box.textContent.includes(k)){bad.push(k+" shows nothing");continue}
               if(r[11]&&!await until(()=>box.querySelector(".evr"))){bad.push(k+": no event rows, index says "+r[11]);continue}
               const n=box.querySelectorAll(".evr").length,say=(box.querySelector(".evs>.say")||{}).textContent||"",dt=(box.querySelector(".evn span:last-child")||{}).textContent||"";
               if(n!==r[11])bad.push(k+": "+n+" event rows, index says "+r[11]);if(!/\d/.test(say)||r[10]&&!say.includes(String(r[10])))bad.push(k+": first line lacks the open count or the date");if(!/\d/.test(dt))bad.push(k+": no report date");const g=box.querySelector(".evg");if(!g||g.textContent!==t.co.gap||!g.nextElementSibling.querySelector('a[href*="CIK='+String(r[1]).padStart(10,"0")+'&type=8-K"]'))bad.push(k+": does not name the kinds that are not checked, with the SEC list");
               if(n&&opened<12){opened++;box.querySelectorAll(".evs details").forEach(d=>d.open=true);await new Promise(r=>setTimeout(r,60));box.querySelectorAll(".evr").forEach(d=>{if(!d.querySelector('a[href^="https://www.sec.gov/Archives/edgar/data/"]'))bad.push(k+": an event without its SEC link")});
+                if(r[1]===amc&&aml.some(([d,a])=>!box.querySelector('.evr a[href$="/'+a+'"]')||![...box.querySelectorAll(".evr summary")].some(x=>x.textContent.includes("8-K/A")&&x.textContent.includes(fmt(d)))))bad.push(k+": an amended 8-K is not named or not linked");
                 const sm=[...box.querySelectorAll(".evs a,.evs summary,.evs button")].filter(vis).filter(e=>e.getBoundingClientRect().height<44);if(sm.length)bad.push(k+": "+sm.length+" tap targets under 44px: "+sm[0].textContent.slice(0,24));
                 if(document.documentElement.scrollWidth>375)bad.push(k+": scrolls sideways");openS.clear()}}
             const f=Object.keys(EI.f)[0];if(f){tkGo(f);if(!box.textContent.includes(t.co.abroad))bad.push(f+": a foreign filer is not named as not covered")}
-            tkGo("");return bad})).map(x=>loc+" "+x));await q.close()}
+            tkGo("");return bad},amd)).map(x=>loc+" "+x));await q.close()}
         // the Risks list (stage 2 of the design of 2026-12-02), in both languages: the first view within four phone screens, eight rows until
         // "show all", cards already worsened first and then the nearest deadline, every open row with its deadline and both odds by name, no percentage standing alone;
         // the card score line shows only once a card question is scored, with the score and a link to the odds page;
@@ -242,7 +245,7 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
   add("screen","market_history",hist.length===0,`${hist.length} problems${hist.length?": "+hist.slice(0,3).join("; "):""}`,"0 (each Market history record: levels read against the cells of the rule it was made under, its score named with its rule, and why the state stayed up when that day's score pointed lower)");
   add("screen","signup_and_frame",sign.length===0,`${sign.length} problems${sign.length?": "+sign.slice(0,3).join("; "):""}`,"0 (signup: email field, button and no-payment line on the first 375 x 812 screen, 2 required fields, within 2 screens with folds closed, no tap target under 44px; menu fits; footer within 160px with the FRED notice unfolded, data sources open only on Market)");
   add("screen","home_entrance",home.length===0,`${home.length} problems${home.length?": "+home.slice(0,3).join("; "):""}`,"0 (ticker box on the first phone screen, home within 2 screens, one email field, every named ticker gives its cards, the opened filings fold has 44px tap targets)");
-  add("screen","company_events",coev.length===0,`${coev.length} problems${coev.length?": "+coev.slice(0,3).join("; "):""}`,"0 (100 covered tickers by a fixed seed and the 3 with most events, English and Korean: a dated fact about the company itself, as many event rows as the index says, an SEC link in every opened row, 44px tap targets; the three kinds that failed the reading test named as not checked, with the SEC's own list; a foreign filer named as not covered)");
+  add("screen","company_events",coev.length===0,`${coev.length} problems${coev.length?": "+coev.slice(0,3).join("; "):""}`,"0 (100 covered tickers by a fixed seed and the 3 with most events, English and Korean: a dated fact about the company itself, as many event rows as the index says, an SEC link in every opened row, 44px tap targets; a later amended 8-K named by day and linked; the three kinds that failed the reading test named as not checked, with the SEC's own list; a foreign filer named as not covered)");
   add("screen","no_sideways_scroll",scroll===0,`${scroll} pages scroll sideways`,"0");
   add("screen","internal_links",broken.length===0,`${broken.length} broken${broken.length?": "+[...new Set(broken)].slice(0,3).join(", "):""}`,"0 (links inside the site; outside links are not checked)");
   add("screen","text_contrast",lowc.length===0,`${lowc.length} texts below the AA contrast ratio${lowc.length?": "+[...new Set(lowc)].slice(0,3).join("; "):""}`,"0 (4.5:1 for normal text, 3:1 for large)");

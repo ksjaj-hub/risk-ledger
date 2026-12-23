@@ -3,7 +3,8 @@ on:
   schedule:
     # The SEC rewrites its bulk file of filing lists every night, at about 06:05 UTC. GitHub starts scheduled runs many hours late
     # (11 to 14 hours in the middle case, December 2026), so a run is asked for every two hours: each one looks at the date of the
-    # SEC's file first and stops there when that file has been read already.
+    # SEC's file first and stops there when that file has been read already. A failed run sends a mail, so while the SEC gives no answer
+    # a run only leaves a warning, until the last file read is two days old (bearable() in company_events.py).
     - cron: "41 */2 * * *"
   workflow_dispatch:
   push:

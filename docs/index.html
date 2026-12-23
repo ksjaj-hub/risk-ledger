@@ -336,7 +336,7 @@ const COLORS=["#79a596","#b9c06a","#e2a43a","#f0594b"], SCOL=["#79a596","#a3bd7c
 const REPO="https://github.com/ksjaj-hub/risk-ledger";
 // OPEN=false when the repository is private: hides repository links and explains how the record can be proven later.
 const OPEN=true;
-const T={},TV="1dc6e397";  // screen text lives in t.en.js and t.ko.js; TV is their mark, written by scripts/build_site.py
+const T={},TV="09853a66";  // screen text lives in t.en.js and t.ko.js; TV is their mark, written by scripts/build_site.py
 let lang="en";try{lang=localStorage.getItem("lang")||((navigator.language||"").startsWith("ko")?"ko":"en")}catch(e){if((navigator.language||"").startsWith("ko"))lang="ko"}{const q=new URLSearchParams(location.search).get("lang");if(q==="ko"||q==="en")lang=q}
 let D=null,tab="home";const open=new Set(),openC=new Set(),openG=new Set(),openK=new Set(),openS=new Set();
 // Fetched only when needed: the screen text of one language, a card's detail when it is opened, the Past and Method tabs' text when shown.
@@ -531,22 +531,26 @@ function evRow(e,cik,size,RT){const t=T[lang],c=t.co,d=$("details","evr"),s=$("s
   const S=RT&&e.st==="open"&&RT.close[e.k],y=S&&(S[size]?size:S.all?"all":""),left=y?S[y].n-S[y].days.filter(v=>v<=age).length:0;
   if(left>=20)lines.push(c.shuts(left.toLocaleString("en-US"),c.z[y],age,Math.round(100*S[y].days.filter(v=>v>age&&v<=age+30).length/left)));
   if(e.la)line("evc",c.latest(fmt(e.last)));
+  if(e.am)line("evc",c.am(e.am.map(a=>fmt(a[0])).join(", ")));
   if(lines.length&&e.st!=="closed")s.append(rich("evp",lines[0]));
   d.append(s);d.open=openS.has(id);
   const fill=()=>{if(d.childNodes.length>1)return;const b=$("div","evb");lines.slice(e.st==="closed"?0:1).forEach(l=>b.append(rich("evp",l)));
     const say=x=>{if(x){const q=$("blockquote",null,x);q.lang="en";b.append(q);if(t.mlen)b.append($("div","mlen",t.mlen))}};
     say(e.q);b.append(src(e.a,late?"NT "+form:form,""));if(e.la){if(e.lq!==e.q)say(e.lq);b.append(src(e.la,"8-K",fmt(e.last)+": "))}if(e.c)b.append(src(e.c,e.by,c.by));
+    (e.am||[]).forEach(a=>b.append(src(a[1],"8-K/A",fmt(a[0])+": ")));
     if(z){const g=$("div","evt");c.h.forEach(x=>g.append($("span","evh",x)));Object.keys(c.o).forEach(k=>{const v=X.more[z][k];g.append($("span",null,c.o[k]),$("b",null,v[0]+"%"),$("span",null,v[1]+"%"))});b.append(g,$("p",null,c.note(X[z][0].toLocaleString("en-US"),c.z[z],...RT.years)))}
     d.append(b)};
   d.addEventListener("toggle",()=>{d.open?(openS.add(id),fill()):openS.delete(id)});if(d.open)fill();return d}
 const EVMAX=5;
 function rEv(box,key,r){const t=T[lang],c=t.co,[,cik,,size,nf,np,nd,lf,lp,ld,open,shown]=r,q=tkSel,w=$("div","evs"),l=$("div"),ok=()=>q===tkSel&&w.isConnected,asof=EI.asof;box.append(w);
   if(tdays(asof,nyDate(Date.now()))>2)w.append($("p","stale",c.stale(fmt(asof))));
-  const x=nf==="X",over=!x&&nf&&eiDay(nd)<asof,n=$("div","evn");  // the next report: due, overdue without a notice, ended by Form 15, or only the last one filed
-  n.append($("span",null,x?c.ended:!nf?c.past("10-"+lf,lp?fmt(eiDay(lp)):""):over?c.over("10-"+nf,fmt(eiDay(np))):c.due("10-"+nf)),$("span",over?"due":null,fmt(eiDay(nf?nd:ld))));
+  if((EI.unread||[]).includes(cik))w.append($("p","stale",c.unread));
+  // the next report: due, past its filer group's date (a small letter: the smallest filers' date is then given), overdue without a notice, ended by Form 15, or only the last one filed
+  const x=nf==="X",over=!x&&nf&&eiDay(nd)<asof,F="10-"+nf.toUpperCase(),n=$("div","evn");
+  n.append($("span",null,x?c.ended:!nf?c.past("10-"+lf,lp?fmt(eiDay(lp)):""):over?c.over(F,fmt(eiDay(np))):F.endsWith(nf)?c.due(F):c.limit(F,fmt(eiDay(np)))),$("span",over?"due":null,fmt(eiDay(nf?nd:ld))));
   const how=x?2:over?1:0,say=$("p","say",open?c.open(open,fmt(asof)):shown?"":c.none(fmt(asof),how));w.append(say);if(x||over)w.append(n);w.append(l);
   const fold=(id,head,cls)=>{const d=$("details","fold tkv "+(cls||""));d.open=openS.has(id);d.addEventListener("toggle",()=>{d.open?openS.add(id):openS.delete(id)});d.append($("summary",null,head));return d};
-  if(shown){l.append($("p",null,t.tkld));Promise.all([eiJ("c/"+cik+".json"),eiJ("rates.json").catch(()=>null)]).then(([o,RT])=>{if(!ok())return;const row=e=>evRow(e,cik,size,RT),now=o.ev.filter(e=>e.st!=="closed"),past=o.ev.filter(e=>e.st==="closed");if(!open)say.textContent=now.length?c.known(now.length,fmt(asof),how):c.none(fmt(asof),how);
+  if(shown){l.append($("p",null,t.tkld));Promise.all([eiJ("c/"+cik+".json"),eiJ("rates.json").catch(()=>null)]).then(([o,RT])=>{if(!ok())return;const row=e=>evRow(e,cik,size,RT),now=o.ev.filter(e=>e.st!=="closed").sort((a,b)=>(b.k==="bankruptcy")-(a.k==="bankruptcy")),past=o.ev.filter(e=>e.st==="closed");if(!open)say.textContent=now.length?c.known(now.length,fmt(asof),how):c.none(fmt(asof),how);
       l.replaceChildren(...now.slice(0,EVMAX).map(row));if(now.length>EVMAX){const d=fold("evm:"+cik,c.more(now.length-EVMAX));d.append(...now.slice(EVMAX).map(row));l.append(d)}
       if(past.length){const d=fold("evx:"+cik,c.closed(past.length));d.append(...past.map(row));l.append(d)}}).catch(()=>{if(ok())l.replaceChildren($("p",null,c.fail))})}
   if(!x&&!over)w.append(n);
