@@ -42,8 +42,9 @@ jobs:
         run: |
           python scripts/company_text.py --selftest
           python scripts/company_events.py --selftest
-          python scripts/company_events.py fetch
+          python scripts/company_events.py fetch ${{ github.ref != 'refs/heads/main' && '--again' || '' }}
           python scripts/company_events.py --check
+          git status --short docs/e research/company   # on a branch: which files the run would change
       - name: Commit
         if: github.ref == 'refs/heads/main'   # a run on a pull request's branch only shows that the job works
         run: |

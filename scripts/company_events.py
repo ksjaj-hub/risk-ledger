@@ -914,9 +914,9 @@ def days_of(stamp):
     return d.isoformat(), (d - dt.timedelta(1)).isoformat()
 
 
-def fetch():
+def fetch(again=False):
     stamp, idx = bulk_time(), OUT / "index.json"
-    if idx.exists() and json.loads(idx.read_text(encoding="utf-8"))["read"] == stamp:
+    if not again and idx.exists() and json.loads(idx.read_text(encoding="utf-8"))["read"] == stamp:
         print("the SEC's bulk file is still the one of", stamp)
         return
     with tempfile.TemporaryDirectory() as t:
@@ -1297,6 +1297,7 @@ def main():
     ap.add_argument("do", nargs="?", choices=["fetch", "build"])
     ap.add_argument("--zip", help="a bulk file already on disk")
     ap.add_argument("--stamp", help="when the SEC wrote it, e.g. 2026-12-22T06:05Z")
+    ap.add_argument("--again", action="store_true", help="with fetch: a full run even when this file of the SEC was read before")
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--guard", metavar="BASE")
@@ -1308,7 +1309,7 @@ def main():
     elif a.guard:
         guard(a.guard)
     elif a.do == "fetch":
-        fetch()
+        fetch(a.again)
     elif a.do == "build" and a.zip and a.stamp:
         run(a.zip, a.stamp, *days_of(a.stamp))
     else:
