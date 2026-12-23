@@ -1,0 +1,22 @@
+{
+ "events": 60,
+ "right": 56,
+ "wrong": [
+  15,
+  25,
+  32,
+  38
+ ],
+ "passed": false,
+ "wrong_by_field": {
+  "event": 0,
+  "date": 1,
+  "status": 2,
+  "quote": 1
+ },
+ "not_shown_read": 20,
+ "not_shown_wrongly": 1,
+ "next_report_right": 99.6,
+ "filed_by_due_date": 96.6,
+ "next_report_shown_on_page": true
+}
