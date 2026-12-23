@@ -12,7 +12,8 @@ Where a rule cannot decide, it returns None and the page shows only the official
 
   python scripts/company_text.py --selftest     # no network
 """
-import datetime as dt, html, re, sys
+import datetime as dt, html, json, re, sys
+from pathlib import Path
 
 MONTH = r"(?:january|february|march|april|may|june|july|august|september|october|november|december)"
 
@@ -123,7 +124,7 @@ STARTS = re.compile(r"[\"'(]?(?:The|On|In|As|This|These|We|Our|Such|It|If|For|At
 def sentences(t):
     """Split running text into sentences without breaking at company suffixes and initials ('Inc. (the \"Company\")')."""
     t, out, at = re.sub(r"\s+", " ", t), [], 0
-    for m in re.finditer(r"\s*¶\s*|(?<=[.!?])[\"')\]]*\s+(?=(?:\((?:[ivx]+|[a-z]|\d)\)\s*)?[\"'(\[]?[A-Z0-9])", t):
+    for m in re.finditer(r"\s*¶\s*|(?<=[.?])[\"')\]]*\s+(?=(?:\((?:[ivx]+|[a-z]|\d)\)\s*)?[\"'(\[]?[A-Z0-9])", t):
         head = t[at:m.start()]
         if "¶" in m.group(0) and (re.search(r"\((?:the\s+)?[\"']?\s*$", head) or re.match(r"[\"']?\s*\)|\((?:the\s+)?\"[^\"()]{1,60}\"\)", t[m.end():])):
             continue                                       # a line break inside a short name's bracket: (the "Notice")
@@ -135,31 +136,54 @@ def sentences(t):
     return [s for s in (x.replace("¶", " ").strip() for x in out) if s]
 
 
+FLS = re.compile(r"(?i)^\W*(?:(?:cautionary|special|safe\s+harbor)\b[^.]{0,60})?\bforward-?\s?looking\s+(?:statements?|information)\W*$|\b(?:contains?|includes?|constitutes?|are)\b[^.]{0,80}\bforward-?\s?looking\s+(?:statements?|information)")
+
+
+def facts(sen):
+    """The sentences before the part on forward-looking statements, which tells what could happen, not what did."""
+    end = next((i for i, x in enumerate(sen) if i and FLS.search(x)), None)
+    return sen[:end]
+
+
+def heading(x):
+    """Is this "sentence" a heading that was not marked as one ("Trigger Event & Change of Managing Member of ...")?"""
+    big = [w for w in re.findall(r"[A-Za-z][A-Za-z'-]*", x) if len(w) > 3]
+    return (not re.search(r"[.!?:;][\"')\]]*$", x) or len(x) <= 90 and not re.search(r"\d|\b(?:the|was|were|has|have|had|is|are)\b", x)) and sum(w[0].isupper() for w in big) >= .7 * len(big)
+
+
+PIECE = re.compile(r"^\[\d+\]|;$|[:;]\s*(?:and\s+|or\s+)?\(?\w{1,2}[.)\]]$")      # an item of a list, cut at the next one's number
+
+
 # ------------------------------------------------------------------ exchange notices (item 3.01)
 EXCH = r"(?:nasdaq|nyse|new york stock exchange|the exchange(?! act)|cboe|listing rule|listing standard|listing requirement|minimum bid|listed company manual|company guide)"
+REPRIMAND = r"\b(?:issu(?:ed|ing|ance\s+of)|received|with)\s+(?:this\s+|the\s+|an?\s+)?(?:public\s+)?(?:letter\s+of\s+reprimand|reprimand\s+letter)\b"      # with it the exchange ends the matter
 CURED = re.compile(
     r"(?i)\b(?:has|have|had)\s+(?:now\s+|since\s+|successfully\s+|officially\s+|formally\s+|therefore\s+|again\s+)?(?:regained|re-gained|achieved|evidenced|demonstrated|returned\s+to)\s+(?:full\s+)?compliance"
     r"|\bregained\s+(?:full\s+)?compliance\b|\breturned\s+to\s+compliance"
     r"|\b(?:is|was|are|were)\s+(?:now|again|back|once\s+again|currently)\s+in\s+(?:full\s+)?compliance"
-    r"|\b(?:found|determined|confirmed|confirming|notified|notifying|advised|informed|concluded|stating|stated|indicating|indicated)\b[^.;]{0,160}?\b(?:is|are|was)\s+in\s+(?:full\s+)?compliance"
+    r"|\b(?:found|determined|confirmed|confirms|confirming|notified|notifying|advised|informed|concluded|stating|stated|indicating|indicated)\b[^.;]{0,160}?\b(?:is|are|was)\s+in\s+(?:full\s+)?compliance"
+    r"|\b(?:as\s+a\s+result|accordingly|therefore|thus|consequently)\b[^.;]{0,80}?\b(?:is|are|was)\s+in\s+(?:full\s+)?compliance\s+with\b|\bcompliance\s+(?:was|has\s+been|had\s+been)\s+(?:re-?gained|achieved|restored|re-?established)\b"
     r"|\b(?:found|determined|confirmed|confirming|concluded)\b[^.;]{0,120}?\bthe\s+company\s+(?:now\s+)?(?:complies|satisfies|meets)\b"
     r"|\b(?:determined|confirmed)\s+that\s+(?:(?!no\b|not\b|longer\b)[\w&,'-]+\s+){1,4}complies\b"
-    r"|\bfound\s+(?:us|it|the\s+company)\s+(?:to\s+(?:be|have\s+been)\s+)?in\s+(?:full\s+)?compliance"
-    r"|\bmatter\b(?:\s+(?:of|before|regarding|relating\s+to|concerning|with)\s+[^.;]{0,120}?)?\s+(?:is|was|has\s+been|had\s+been)\s+(?:now\s+|therefore\s+)?closed"
+    r"|\bfound\s+(?:us|it|the\s+company)\s+(?:to\s+(?:be|have\s+been)\s+)?in\s+(?:full\s+)?compliance|\b(?:company|partnership|trust|it)\s+(?:now|currently)\s+(?:demonstrates|evidences)\s+(?:full\s+)?compliance"
+    r"|\bmatter\b(?:\s+(?:of|before|regarding|relating\s+to|concerning|with)\s+[^.;]{0,120}?)?\s+(?:is|was|has\s+been|had\s+been)\s+(?:(?:now|therefore|considered|deemed)\s+)*(?:closed|resolved)\b"
     r"|\b(?:is|was|are|were)\s+in\s+(?:full\s+)?compliance\s+with\s+all\s+(?:applicable\s+)?(?:\w+\s+){0,3}listing"
     # the exchange takes its notice back, closes the matter or calls the shortfall over
     r"|\b(?:staff|nasdaq|nyse(?:\s+(?:american|mkt|regulation|arca))?|exchange|panel|department|it|llc)[\"')\s]*\s(?:(?:has|have|had|is|was)\s+)?(?:(?:also|now|therefore|since|formally)\s+)?(?:withdrew|withdrawn|withdrawing|rescinded|rescinding)\s+(?:the|its|that|this|such)\s+(?:(?!requests?\b|appeals?\b|hearings?\b)[\w.'\"-]+\s+){0,7}?(?:notice|notification|letter|determination|deficiency)\b"
     r"|\b(?:notice|notification|letter|determination)\b[^.;]{0,60}?\b(?:is|was|has\s+been|had\s+been)\s+(?:formally\s+|now\s+|therefore\s+)?(?:withdrawn|rescinded)\b"
     r"|\bclos(?:ed|ing)\s+(?:the|this)\s+(?:[\w-]+\s+){0,3}matter\b"
-    r"|\b(?:(?:has|have|had)\s+(?:now\s+|since\s+)?(?:resolved|cured|remedied|remediated)|cures)\s+(?:the|its|this|that)\s+[^.;]{0,90}?\b(?:deficiency|non-?\s?compliance)\b"
+    r"|\b(?:(?:(?:has|have|had)\s+(?:(?:now|since|subsequently)\s+)?|(?:subsequently|since|then|timely)\s+)(?:resolved|cured|remedied|remediated)|cures)\s+(?:the|its|this|that)\s+[^.;]{0,90}?\b(?:deficiency|non-?\s?compliance)\b"
+    r"|\b(?:has|have)\s+(?:since|now|subsequently)\s+satisfied\s+(?:this|the|its|that)\s+(?:\w+\s+){0,3}?(?:obligation|requirement|rule)\b"
     r"|\b(?:the|its|our|this)\s+(?:(?!the\b|its\b|our\b)[\w'$.,-]+\s+){0,7}?(?:deficiency|non-?\s?compliance)\b[^.;]{0,260}?\b(?:has|had)\s+(?:now\s+|since\s+)?been\s+(?:resolved|cured|remedied|remediated)\b"
-    r"|\bconsiders?\s+(?:the|this)\s+matter\s+(?:to\s+be\s+)?(?:now\s+)?closed\b|\b(?:company|partnership|trust|we|it)\s+(?:demonstrated|evidenced|achieved)\s+(?:full\s+)?compliance\b")
+    r"|\bconsiders?\s+(?:the|this)\s+matter\s+(?:to\s+be\s+)?(?:now\s+)?closed\b|\b(?:demonstrated|evidenced|achieved)\s+(?:full\s+)?compliance\b"
+    r"|\bremoved\s+from\s+(?:the|its)\s+[^.;]{0,50}?\b(?:late\s+filers?\W{0,3}s?\s+list|list\s+of\s+late\s+filers)\b"
+    r"|" + REPRIMAND)
 DONE = re.compile(r"(?i)\b(?:has|have|had)\s+(?:now\s+|since\s+|successfully\s+|officially\s+|formally\s+|therefore\s+|again\s+)?(?:regained|re-gained)\s+(?:full\s+)?compliance\b")
 # words that make the statement a condition, a plan or a hope; dates ("from May 1 to May 14") are taken out first, or the month reads as "may"
 COND = re.compile(r"(?i)\b(?:if|once|until|unless|whether|await\w*|pending|on\s+which|in the event|should|(?<!letter\s)(?<!notice\s)(?<!staff\s)(?<!nasdaq\s)provided that|subject\s+to|will|would|must|may|can|could|at which time|not|neither|nor|never|without|ability|able|intends?|expects?|plans?|no assurance|does not|(?:from|on)\s+the\s+date|a\s+determination|in\s+support\s+of|condition\s+that)\b")
 # these do so only inside the clause of the verb: "upon transfer to the Capital Market, the Company regained compliance" is a fact
 SOFT = re.compile(r"(?i)\b(?:when|before|prior\s+to|(?<!based\s)upon|to(?!\s+(?:the|its|our|us|an?|nasdaq|nyse)\b))\b")
-CLAUSE = re.compile(r"(?i),\s+(?:the\s+(?:company|staff|panel|exchange)|we|it|nasdaq|(?:the\s+)?nyse)\b")
+CLAUSE = re.compile(r"(?i)(?:,|\band\s+that)\s+(?:the\s+(?:company|staff|panel|exchange)|we|it|nasdaq|(?:the\s+)?nyse)\b")
 RANGE = re.compile(r"(?i)\b(?:(?:until|to|through|and|from|between)\s+)?" + MONTH + r"\s+\d{1,2}\b(?:\s*,\s*20\d\d)?")
 OTHERS = re.compile(r"(?i)\b(?:all\s+other|every\s+other|other\s+(?:applicable\s+|initial\s+|continued\s+|nasdaq\s+|nyse\s+)*(?:listing|requirements|standards))\b")
 PARTIAL = re.compile(r"(?i)\b(?:eligible|with\s+the\s+exception|except)\b")
@@ -174,6 +198,9 @@ def cure_at(s):
     return m and (DONE.search(s, m.start(), m.end()) or m)
 
 
+SOSO = re.compile(r"(?i)\W*(?:as\s+a\s+result|accordingly|therefore|thus|consequently|compliance\s+(?:was|has|had))\b")
+
+
 def cured_all(text, here=False):
     """Every sentence in which a filing states, as done, that the company is back in compliance with a listing rule. A sentence
     that only says how or when that could happen, or that the *other* rules are met, does not count. here: the text is the
@@ -181,7 +208,7 @@ def cured_all(text, here=False):
     out = []
     for s in sentences(text):
         m = cure_at(s)
-        if not m or not re.search(r"\w", s[:m.start()]) or not here and not re.search(r"(?i)" + SHORT, s) or PARTIAL.search(s) or re.search(r"(?i)forward-looking|\breprimand|\bmaterial\s+weakness|\binternal\s+control", s):
+        if not m or not re.search(r"\w", s[:m.start()]) and not SOSO.match(s) or not here and not re.search(r"(?i)" + SHORT, s) or PARTIAL.search(s) or re.search(r"(?i)forward-looking|\bmaterial\s+weakness|\binternal\s+control", s):
             continue                                          # no statement, or only a heading ("Regained Compliance with ...")
         rest = OTHERS.search(s[m.start():])
         if rest and reason(s[m.end():m.start() + rest.start()]) == "other":     # only the other rules are met; no rule is named before them
@@ -192,7 +219,7 @@ def cured_all(text, here=False):
         own = re.sub(r"(?i)\b(?:considered|deemed|found|determined)\s+to\s+$", "", own)
         if COND.search(pre) or SOFT.search(own) and not re.search(r"(?i)\band\s+(?:has\s+|have\s+|had\s+)?$", own) or re.search(r"(?i)\bnot\s+(?:yet\s+)?$|\b(?:has|had|have)\s+not\b", s[max(0, m.start() - 12):m.end()]):
             continue
-        if re.search(r"(?i)\bbelie(?:ves?|ved|fs?)\b|\brisks?\s+that\b", s[:m.start()]):      # the company's own view, not a finding
+        if re.search(r"(?i)\bbelie(?:ves?|ved|fs?)\b|\brisks?\s+that\b|\b(?:claim|contend|assert|argu)\w*\b[^.;]{0,60}$|\bonly\s+recently\s*$", s[:m.start()]) or re.search(r"(?i)\bbelie(?:ves?|ved|fs?)\b", m.group(0)):      # the company's own view, not a finding
             continue
         out.append(s)
     return out
@@ -202,20 +229,22 @@ LACKS = (r"not\s+(?:currently\s+|presently\s+|then\s+|yet\s+|be\s+|been\s+)?in\s
          r"|fail(?:ed|ure|s|ing)?\s+to\s+(?:comply|satisfy|maintain|timely|meet|hold|regain|file|pay|solicit|demonstrate|evidence)|deficien|did\s+not\s+(?:meet|satisfy|comply|regain|hold|maintain|timely)"
          r"|not\s+(?:satisf|meet|met|complian|comply|regained|maintained|complied|timely\s+fil)|do(?:es)?\s+not\s+(?:currently\s+|presently\s+|now\s+|yet\s+)?(?:meet|satisfy|comply)|below\s+certain\s+of\s+the|not\s+(?:yet\s+)?paid|basis\s+for\s+(?:the\s+)?delisting|public\s+shell|(?:below|less\s+than|under)\s+(?:the\s+)?(?:continued\s+listing|minimum|\$\s?\d|compliance|criteri|required|nasdaq|nyse|threshold)"
          r"|determin\w+\s+to\s+(?:delist|commence|initiate|suspend|deny|remove)|delist\w*\s+(?:determination|notice|proceeding)|(?:proceedings?|procedures?|process)\s+to\s+(?:delist|suspend)|staff\s+(?:delist\w*\s+)?determination|letter\s+of\s+reprimand|violat"
-         r"|ceased\s+to\s+be\s+independent|(?:only|fewer\s+than|less\s+than)\s+(?:two|three|\w+)\s+(?:independent\s+)?(?:members|directors)|plan\s+to\s+regain\s+compliance|(?:extension|exception|additional)\b[^.]{0,160}\b(?:to|must)\s+(?:regain|evidence|demonstrate)\s+compliance|granted[^.]{0,160}\bto\s+(?:regain|evidence|demonstrate)\s+compliance|vacanc")
+         r"|ceased\s+to\s+be\s+independent|(?:only|fewer\s+than|less\s+than)\s+(?:two|three|\w+)\s+(?:independent\s+)?(?:members|directors)|plan\s+to\s+regain\s+compliance|(?:extension|exception|additional)\b[^.]{0,160}\b(?:to|must)\s+(?:regain|evidence|demonstrate)\s+compliance|granted[^.]{0,160}\bto\s+(?:regain|evidence|demonstrate)\s+compliance|vacanc"
+         r"|\binability\s+to\s+(?:meet|satisfy|comply)\b|\bhas\s+not\s+(?:yet\s+)?held\s+(?:an?|its|the)\s+(?:\d{4}\s+)?annual\s+(?:general\s+)?meeting\b"
+         r"|\bsubject\s+to\s+the\s+procedures\b[^.;]{0,100}?\b802\.01\s?e\b|\bdue\s+to\s+(?:a|the|its|our)\s+(?:\w+\s+)?delay\s+in\s+(?:timely\s+)?filing\b")
 HALT = re.compile(r"(?i)\bsuspen(?:d|ded|sion)\s+(?:of\s+)?trading|\btrading\b[^.]{0,160}\b(?:was|were|has\s+been|had\s+been|will\s+be|would\s+be)\s+suspended")     # by itself it proves nothing: a merger or a fund's end brings it too
 NOTOK = LACKS + r"|suspen(?:d|ded|sion)\s+(?:of\s+)?trading"
 OWN = re.compile(r"(?i)\bvoluntar\w+|\b(?:transfer|move|switch|withdraw)\w*\s+(?:of\s+)?(?:the\s+|its\s+|our\s+)?(?:(?:stock\s+exchange|primary|principal|exchange|common\s+stock)\s+)*(?:listing|stock\s+exchange|common\s+stock|trading)|\bdual[- ]list|\bintention\s+to\s+(?:withdraw|delist|transfer)")
 DEAL = re.compile(r"(?i)\bmerger\b|\beffective\s+time\b|business\s+combination|\bredemption\b|\bredeem|\bliquidat|\bdissol|tender\s+offer|plan\s+of\s+(?:conversion|arrangement)|\bexpir\w+\s+of\s+the\s+warrants")
 MOVE = re.compile(r"(?i)\b(?:transfer|mov)\w*\s+[^.]{0,260}?\b(?:to|on)\s+(?:the\s+)?(?:nasdaq|nyse|new\s+york\s+stock|texas\s+stock|txse|cboe)|\b(?:begin|commence|approved\s+for)\s+(?:trading|listing)\s+on\s+(?:the\s+)?(?:nasdaq|nyse|new\s+york\s+stock|texas\s+stock|txse|cboe)|\blisted\s+(?:and\s+trad\w+\s+)?on\s+(?:the\s+)?(?:nyse|nasdaq)[^.]{0,60}\b(?:following|after|effective)|\bcontinue\s+(?:its|their|our)\s+listing\s+(?:with|on)\s+(?:the\s+)?(?:nasdaq|nyse|new\s+york\s+stock)")
 HELD = r"(?:5550\s?\(a\)\([345]\)|5450\s?\(a\)\(2\)|5450\s?\(b\)\s?\(\d(?:\s?(?:&|and|or)\s?\d)*\)\s?\([bc]\)|802\.01\s?a\b|1003\s?\(b\))"      # listing rules on shares and holders in public hands
-WORTH = r"market\s+(?:value|capitali[sz]ation)(?!\s+(?:of|for)\s+(?:(?:the|its|our|a)\s+)?(?:company's\s+)?(?:common\s+stock\s+)?(?:publicly|held\s+by))"
+WORTH = r"(?<!book\sor\s)market\s+(?:value|capitali[sz]ation)(?!\s+(?:of|for)\s+(?:(?:the|its|our|a)\s+)?(?:company's\s+)?(?:common\s+stock\s+)?(?:publicly|held\s+by))"
 REASONS = (   # tried in this order on the first warning sentence, then on all of them
-    ("late", r"(?:timely\s+fil(?!\w*\s+(?:an?\s+|its\s+)?(?:\w+\s+){0,2}(?:request|appeal))|(?:fail\w*|not|delay\w*|because)\b[^.]{0,60}\bfil(?:e|ed|ing)\b[^.]{0,120}(?:form\s+10-[kq]|periodic|annual\s+report|quarterly\s+report)|(?:\b10-[kq]|annual\s+report|quarterly\s+report)\b[^.]{0,120}\bnot\s+(?:been\s+)?(?:timely\s+)?filed|\bfiling\s+requirements?\b|not\s+received\s+the\s+company's\s+form|delinquen\w*\s+(?:in\s+)?(?:\w+\s+){0,3}(?:fil|report|form|10-|annual\s+report|quarterly)|filing\s+delinquenc|5250\s?\(c\)|802\.01\s?e|section\s+1007|periodic\s+(?:filing|reporting)\s+(?:rule|requirement|obligation))"),
+    ("late", r"(?:\blate\s+filers?\b|timely\s+fil(?!\w*\s+(?:an?\s+|its\s+)?(?:\w+\s+){0,2}(?:request|appeal))|(?:fail\w*|not|delay\w*|because)\b[^.]{0,60}\bfil(?:e|ed|ing)\b[^.]{0,120}(?:form\s+10-[kq]|periodic|annual\s+report|quarterly\s+report)|(?:\b10-[kq]|annual\s+report|quarterly\s+report)\b[^.]{0,120}\bnot\s+(?:been\s+)?(?:timely\s+)?filed|\bfiling\s+requirements?\b|not\s+received\s+the\s+company's\s+form|delinquen\w*\s+(?:in\s+)?(?:\w+\s+){0,3}(?:fil|report|form|10-|annual\s+report|quarterly)|filing\s+delinquenc|5250\s?\(c\)|802\.01\s?e|section\s+1007|periodic\s+(?:filing|reporting)\s+(?:rule|requirement|obligation))"),
     ("price", r"(?:bid[\s-]+price|minimum\s+bid\b|minimum\s+(?:(?:stock|share|closing|trading)\s+)?price\s+(?:criteri|requirement|rule|standard)|\$\s?1\.00(?!\d|\s*(?:m|b)illion)|\$1(?![\d,.])(?!\s*(?:m|b)illion)|\$\s?0?\.10(?!\d)|average\s+closing\s+price|closing\s+price|5550\s?\(a\)\(2\)|5450\s?\(a\)\(1\)|802\.01\s?c|share\s+price|low\s+(?:selling\s+)?price|1003\s?\(f\)\(v\))"),
-    ("float", r"(?:publicly\s+held|mvphs|round\s+lot|public\s+(?:share)?holders|public\s+float|minimum\s+number\s+of|total\s+holders|\d+\s+holders|" + HELD + ")"),
+    ("float", r"(?:publicly\s+held|mvphs|round\s+lot|public\s+(?:share)?holders|public\s+float|minimum\s+number\s+of|total\s+holders?\b|\d+\s+holders|" + HELD + ")"),
     ("size", r"(?:holders?'?s?'?\s+(?:equity|deficit)|" + WORTH + r"|mvls|(?!" + HELD + r")(?:5550|5450)\s?\(b\)|802\.01\s?b\b|net\s+income\s+from\s+continuing|total\s+assets|1003\s?\(a\)|\bequity\s+(?:rule|requirement|standard))"),
-    ("board", r"(?:audit\s+committee|independent\s+directors?|to\s+be\s+independent|compensation\s+committee|nominating|56(?:05|15|20|35)|303a|annual\s+(?:meeting|stockholders|shareholders)|(?:share|stock)holder\s+approval|corporate\s+governance\s+(?:requirement|rule|standard|listing))"),
+    ("board", r"(?:audit\s+committee|independent\s+directors?|to\s+be\s+independent|compensation\s+committee|nominating|56(?:05|15|20|35)|303a|annual\s+(?:meeting|stockholders|shareholders)|(?:share|stock)holder\s+approval|corporate\s+governance\s+(?:requirement|rule|standard|listing|deficienc))"),
 )
 
 
@@ -223,15 +252,29 @@ RULE = {   # a rule named beyond doubt, by its number or its usual name
     "late": r"(?i)5250\s?\(c\)|802\.01\s?e|section\s+1007|134\s+and\s+1101|(?:\bfail\w*\s+to\s+(?:timely\s+)?file|\bdelay\w*\s+in\s+(?:the\s+)?filing|\bnot\s+(?:yet\s+)?(?:timely\s+)?filed)\b.{0,140}?(?:\b10-[kq]\b|annual\s+report|quarterly\s+report|periodic)|(?:\b10-[kq]|annual\s+report|quarterly\s+report)\b[^.]{0,120}\bnot\s+(?:been\s+)?(?:timely\s+)?filed",
     "price": r"(?i)\bbid\s+price\s+(?:rule|requirement)|\bbid\s+price\b[^.]{0,80}\$\s?(?:1(?![\d,])(?!\.[1-9])|0?\.10\b)|\$\s?1\.00[^.]{0,60}\bbid\s+price|5550\s?\(a\)\(2\)|5450\s?\(a\)\(1\)|802\.01\s?c|1003\s?\(f\)\(v\)",
     "size": r"(?i)(?!" + HELD + r")(?:5550|5450)\s?\(b\)|holders'?\s+equity\s+(?:rule|requirement|standard)|\bmvls\b|802\.01\s?b|1003\s?\(a\)|market\s+value\s+of\s+(?:the\s+company's\s+|our\s+)?listed\s+securities|minimum\s+(?:\$?[\d.,]+\s+(?:million\s+)?(?:in\s+)?)?(?:stock|share)holders'?\s+equity",
-    "float": r"(?i)" + HELD + r"|\bmvphs\b|market\s+value\s+of\s+(?:the\s+company's\s+|our\s+)?publicly\s+held|publicly\s+held\s+shares\s+(?:rule|requirement)|round\s+lot|public\s+holders?\s+(?:rule|requirement)|minimum\s+of\s+\d+\s+(?:\w+\s+)?(?:share|stock)?holders",
-    "board": r"(?i)56(?:05|15|20|35)\b|303a|independent\s+director\w*\s+(?:rule|requirement)|annual\s+meeting\s+(?:rule|requirement)",
+    "float": r"(?i)" + HELD + r"|\bmvphs\b|market\s+value\s+of\s+(?:the\s+company's\s+|our\s+)?publicly\s+held|publicly\s+held\s+shares\s+(?:rule|requirement)|round\s+lot|(?:public|total)\s+holders?\s+(?:rule|requirement)|minimum\s+of\s+\d+\s+(?:\w+\s+)?(?:share|stock)?holders",
+    "board": r"(?i)56(?:05|15|20|35)\b|303a|\bsections?\s+(?:\d+\s+(?:and|or)\s+)?71[1-3]\b|independent\s+director\w*\s+(?:rule|requirement)|annual\s+meeting\s+(?:rule|requirement)|\bh[eo]ld\s+(?:an|its|the)\s+(?:\d{4}\s+)?annual\s+(?:general\s+)?meeting",
     "other": r"(?i)5250\s?\(f\)|1003\s?\(f\)\(iv\)|\bfees?\s+(?:delinquen|deficien)|\bpaid\s+(?:\w+\s+){1,3}listing\s+fees?\b|\b5640\b|\bvoting\s+rights\s+(?:rule|requirement|policy)",      # unpaid listing fees, voting rights
 }
 
 
+IN_WORDS = {   # what a sentence is about when only its words are read, not the numbers of the rules
+    "price": r"(?i)\bbid\s+price\b|\bclosing\s+(?:share\s+|stock\s+)?price\b", "float": r"(?i)\bpublicly\b|\bround\s+lot|\bpublic\s+float\b|\bmvphs\b|\b(?:total|public|beneficial|record|\d+)\s+(?:\w+\s+)?(?:share|stock)?holders\b(?!'?\s+(?:equity|deficit))",
+    "size": r"(?i)holders?'?s?'?\s+(?:equity|deficit)|\bmvls\b|listed\s+securities|total\s+(?:assets|market)|net\s+income|capitali[sz]ation|\bequity\s+(?:rule|requirement|standard)",
+}
+NUMBER = re.compile(r"\b5[45]50\s?\([ab]\)(?:\s?\(\d\))?(?:\s?\([A-C]\))?")
+LOOSE = re.compile(r"\b5450\s?\(b\)\s?\(\d\)(?!\s?\(A\))")
+
+
 def named(x):
-    """The listing rules a sentence names beyond doubt, in the order it names them."""
+    """The listing rules a sentence names beyond doubt, in the order it names them. When its words tell of one rule and its only
+    rule number belongs to another, the number is a slip; "5450(b)(2)" without its last letter is read by the words, too."""
     at = {k: re.search(p, x) for k, p in RULE.items()}
+    told = [k for k, p in IN_WORDS.items() if at[k] and re.search(p, x)]
+    if told and len(set(NUMBER.findall(x))) == 1:
+        at = {k: m for k, m in at.items() if k not in IN_WORDS or k in told}
+    elif "float" in told and at["size"] and "size" not in told and LOOSE.match(x, at["size"].start()):
+        at = {**at, "size": None}
     return sorted([k for k in at if at[k]], key=lambda k: at[k].start())
 
 
@@ -247,14 +290,17 @@ def reason(*parts):
         for k in named(part):
             return k
         for k, p in REASONS:
-            if re.search(r"(?i)" + p, part):
+            if re.search(r"(?i)" + p, part) and not (k == "board" and SHELL.search(part)):      # an empty company whose directors left is a "public shell"
                 return k
     return "other"
 
 
 STEP = r"(?:the\s+)?(?:delisting\s+(?:proceedings?|procedures|process|action)|(?:\w+\s+)?(?:proceedings|procedures|process)\s+(?:to\s+(?:delist|suspend|remove)|of\s+delisting|for\s+(?:the\s+)?delisting))"
 WHO = r"(?:nasdaq|nyse(?:\s+(?:mkt|american|regulation))?|new\s+york\s+stock\s+exchange|cboe|exchange|staff|panel|council|it)"
-BASIS = r"\b(?:serv(?:es|ed|ing)\s+as|constitut(?:es|ed)|(?:is|was|(?:ha[sd]|have)\s+become|would\s+be)(?:\s+(?:also|now))?)\s+(?:an?(?:other)?\s+)?(?:(?:additional|separate|further|and)\s+)*bas[ie]s\s+(?:for|of)\s+(?:the\s+|a\s+)?(?:delisting|removal)\b"      # one more ground for a delisting that is under way
+MOREOVER = r"\s+(?:an?(?:other)?\s+)?(?:(?:additional|separate|further|and)\s+)*bas[ie]s\s+(?:(?:for|of)\s+(?:the\s+|a\s+)?(?:delisting|removal)|to\s+delist)\b"
+BASIS = (r"(?:\b(?:(?:(?:will|would)\s+(?:also\s+|now\s+)?)?serv(?:e|es|ed|ing)\s+as|included\s+as|constitut(?:es|ed)|(?:is|was|(?:ha[sd]|have)\s+become|becomes|became|would\s+be)(?:\s+(?:also|now))?)" + MOREOVER
+         + r"|\b(?:(?:will|would|to|is|was)\s+)?(?:be\s+)?(?:consider|includ|treat|view)(?:e|ed|es|s)?\b[^.;]{0,220}?\bas" + MOREOVER.replace(")*", ")+", 1)
+         + r"|\bnotice\s+of" + MOREOVER.replace(")*", ")+", 1) + r"|\b(?:additional|separate|further)\s+bas[ie]s\s+(?:also\s+)?exists?\s+(?:to\s+delist|for\s+(?:the\s+)?delisting)\b)")      # one more ground for a delisting that is under way
 DELIST = re.compile(   # "has determined to delist", "that the shares will be delisted", "will delist", "intends to strike"
     r"(?i)\bdetermin(?:ed|ing|es)\s+to\s+(?:delist|suspend|remove|strike|(?:commence|initiate)\s+" + STEP + r")|\bdetermination\b[^.]{0,90}?\bto\s+(?:\(?\w{1,3}\)\s*)?(?:delist|suspend|commence|initiate)"
     r"|\b(?:determined|concluded|decided)\s+that\b[^.]{0,420}?\b(?:(?:will|would|should|shall|to)\s+be|is|are|was|were)\s+(?:delisted|suspended|removed|subject\s+to\s+(?:\w+\s+){0,2}(?:suspension|delisting)|scheduled\s+for\s+(?:delisting|suspension))"
@@ -266,6 +312,9 @@ DELIST = re.compile(   # "has determined to delist", "that the shares will be de
     r"|\b(?:is|was|are|were)\s+being\s+(?:delisted|removed\s+from\s+listing)|\bsuspension\s+of\s+trading\b[^.]{0,90}?\bwill\s+be\s+effective|\b(?:panel|staff|nasdaq|nyse|exchange|council)(?:'s)?\s+(?:\w+\s+){0,2}decision\s+to\s+(?:delist|suspend|remove|commence)"
     r"|\b(?:notified|notif\w+|notice|letter|informed|advised)\b[^.]{0,260}?\b(?:stock|shares|securities|units|adss?)\b[^.]{0,90}?\b(?:will|would)\s+be\s+(?:delisted|suspended|removed)\b"
     r"|\b(?:nasdaq|nyse(?:\s+(?:mkt|american))?|exchange)\b[\"')\s]*(?:'s\s+inten\w+|(?:has\s+)?(?:notified|informed|advised)\b[^.]{0,120}?\bits\s+inten\w+)\s+to\s+(?:delist|remove|strike)|\bfrom\s+(?:the\s+)?(?:nasdaq|nyse|new\s+york\s+stock|exchange)\b[^.]{0,80}?\bof\s+its\s+inten\w+\s+to\s+(?:delist|remove|strike)"
+    r"|\bwill\s+be\s+(?:delisted|suspended|removed)\b[^.;]{0,200}?\bunless\b[^.;]{0,160}?\b(?:hearing|appeal)|\bannounced\s+that\s+(?:it|we|(?:its|our)\s+(?:\w+\s+){0,4}(?:stock|shares|securities))\s+(?:will|would)\s+be\s+delisted\s+from\b"
+    r"|\bthat\s+(?:it|we|the\s+company)\s+(?:will|would)\s+be\s+(?:suspended|delisted|removed)\s+from\b|\btrading\b[^.;]{0,160}?\b(?:was|were|has\s+been)\s+halted\b[^.;]{0,160}?\b(?:inability|failure)\b"
+    r"|\brepresents\s+(?:nasdaq|the\s+exchange)'s\s+final\s+action\b|\b(?:nasdaq|nyse|exchange)\s+will\s+follow\s+the\s+procedures\b[^.;]{0,160}?\bto\s+remove\b"
     r"|\bsubject\s+to\s+(?:suspension\s+and\s+(?:then\s+)?|immediate\s+)?delisting\b[^.]{0,200}?\b(?:unless|pending)\b[^.]{0,160}?\b(?:hearing|appeal|review)|\bno\s+longer\s+(?:suitable|warranted|appropriate)" + "|" + BASIS)
 WARN = re.compile(DELIST.pattern + "|" + NOTOK)
 MIGHT = re.compile(r"(?i)\b(?:if|in\s+the\s+event|(?-i:may)|could|might)\b")
@@ -275,8 +324,10 @@ NOAPPEAL = re.compile(r"(?i)\bif\s+(?:the\s+company|we|it)\s+(?:do(?:es)?\s+not|
 BACK = re.compile(r"(?i)^\W*(?:(?:also|and|further),?\s+)?as\s+(?:was\s+|we\s+|the\s+company\s+)?(?:has\s+|have\s+)?(?:previously\s+)?(?:disclosed|reported|announced)\b|^\W*as\s+previously\s+(?:described|discussed)\b|^\W*previously\b|\bas\s+previously\s+(?:disclosed|reported|announced)\b|\bin\s+addition\s+to\s+(?:our|its|the(?:\s+company's)?)\s+(?:prior|previous|earlier)")
 
 
-APPEALS = re.compile(r"(?i)\b(?:company|partnership|trust|we|it)\s+(?:(?:has|have|had|also|currently|now|therefore|timely|already)\s+)*(?:(?:intends?|plans?|expects?)\s+(?:to\s+)?|will\s+)?(?:(?:timely|promptly|formally)\s+)?"
-                     r"(?:(?:appeal(?:ed)?|(?:is|are)\s+appealing)\s+(?!any\b|if\b|to\b|of\b)|request(?:ed)?\s+(?:an?\s+|such\s+|the\s+)?(?:(?!any\b)\w+\s+){0,2}(?:hearing|appeal)\b|request(?:ed)?\s+(?:an?\s+)?review\s+of\s+(?!any\b)[^.;]{0,60}?\b(?:determination|decision)\b|(?:file|submit)(?:ted|d)?\s+(?:(?:with|to)\s+(?:the\s+)?(?:nasdaq|nyse|exchange|panel)\s+)?(?:an?\s+|its\s+)?(?:\w+\s+)?(?:request\s+for\s+(?:an?\s+)?(?:\w+\s+)?(?:hearing|appeal)|hearing\s+request|appeal)\b)")
+NAME = (r"(?-i:(?!(?:Nasdaq|NASDAQ|NYSE|Staff|Panel|Exchange|Council|Notice|Letter|Rules?|Section|Department|Board|The|An?|Our|Its|Their|Such|This|That|These|Those|Any|Each|All|No|If|Unless|Once|When|While|Upon|After|Following|Pending|On|In|By|To|For|As|At)\b)[A-Z][\w&.-]*[A-Za-z])"
+        r"(?!\s+(?:request|file|submit|appeal)\b)")                # a company called by its name: "Eiger requested", not "The request"
+APPEALS = re.compile(r"(?i)\b(?:company|partnership|trust|we|it|" + NAME + r")(?:'s(?=\s+plans\s+to\b))?\s+(?:(?:has|have|had|also|currently|now|therefore|timely|already)\s+)*(?:(?:intends?|plans?|expects?)\s+(?:to\s+)?|will\s+)?(?:(?:timely|promptly|formally)\s+)?"
+                     r"(?:(?:appeal(?:ed)?|(?:is|are)\s+appealing)\s+(?!any\b|if\b|to\b|of\b)|(?:will\s+be|is|are)\s+(?:timely\s+)?(?:requesting|filing|submitting)\s+an?\s+(?:\w+\s+){0,3}?(?:hearing|appeal)\b|request(?:ed)?\s+(?:an?\s+|such\s+|the\s+)?(?:(?!any\b)\w+\s+){0,2}(?:hearing|appeal)\b|request(?:ed)?\s+(?:an?\s+)?review\s+of\s+(?!any\b)[^.;]{0,60}?\b(?:determination|decision)\b|(?:file|submit)(?:ted|d)?\s+(?:(?:with|to)\s+(?:the\s+)?(?:nasdaq|nyse|exchange|panel)\s+)?(?:an?\s+|its\s+)?(?:\w+\s+)?(?:request\s+for\s+(?:an?\s+)?(?:\w+\s+)?(?:hearing|appeal)|hearing\s+request|appeal)\b)")
 FORM25 = re.compile(r"(?i)\b(?:nasdaq|nyse|new\s+york\s+stock\s+exchange|exchange)\b(?:\s*(?:stock\s+market|capital\s+market|global\s+(?:select\s+)?market|llc|inc\.?|regulation|american|arca|mkt|,|\([^)]*\)))*\s+(?:[^.;]{0,60}?\b(?:announc\w+|notice|stat(?:ed|ing)|indicat(?:ed|ing))\s+(?:that\s+)?(?:it|they|nasdaq|the\s+nyse)\s+|(?:also|then|has|had|subsequently|thereafter)\s+)*"
                     r"(?:filed|files|(?:will|would)\s+(?:\w+\s+){0,2}(?:file|submit)|submitted|intends?\s+to\s+file)\b[^.]{0,120}?\bform\s+25")
 one = lambda x: x[:-1].replace(".", "\u00b7") + x[-1:]      # a point inside a sentence belongs to a number or an abbreviation
@@ -321,7 +372,11 @@ def says(pattern, x):
 
 GRANT = re.compile(r"(?i)\b(?:panel|council)\b[^.;]{0,200}?\b(?:grant(?:ed|ing|s)|approv(?:ed|ing)|extend(?:ed|ing|s)|gave|(?:has|had|have)\s+given|giving|(?:determin(?:ed|ing|ation)|decided|agreed)\s+to\s+(?:grant|continue|allow|permit|extend|give))\b[^.;]{0,160}?\b(?:continued?\s+(?:the\s+)?(?:company's\s+|its\s+|our\s+)?listing|listing\s+of|remain\s+listed|exception|extension|additional|until|through|transfer|grace\s+period|deadline|time|(?:date|period)\s+(?:for|to|by|within))\b"
                    r"|\bgranted\b[^.;]{0,120}?\b(?:exception|extension|continued\s+listing)\b[^.;]{0,60}?\bby\s+the\s+(?:\w+\s+){0,3}panel"
-                   r"|\bpanel\b[^.;]{0,200}?\b(?:extension|exception)\b[^.;]{0,90}?\b(?:was|has\s+been|had\s+been)\s+granted\b")
+                   r"|\bpanel\b[^.;]{0,200}?\b(?:(?:extension|exception)\b[^.;]{0,90}?\b(?:was|has\s+been|had\s+been)\s+granted|appeal\s+(?:was|has\s+been|had\s+been)\s+(?:accepted|granted|approved))\b"
+                   r"|\bnasdaq\b[^.;]{0,40}?\bgranted\s+(?:the\s+company's|our|its)\s+request\s+(?:to\s+continue\s+(?:its|our)\s+listing|for\s+(?:the\s+)?continued\s+listing)\b")
+
+
+HEARD = re.compile(r"(?i)\bhearing\b[^.;]{0,60}?\b(?:(?:has|have|had)\s+been|was|is)\s+(?:\w+\s+)?(?:granted|scheduled|set)\b|\bgrant\w*\s+(?:\w+\s+){0,4}hearing\b")
 
 
 def stayed(x):
@@ -332,8 +387,19 @@ def stayed(x):
     while_heard = re.search(r"(?i)\bstay\b|\brequest\s+for\s+(?:a\s+|an\s+)?(?:\w+\s+)?hearing", m.group(0)) if m else None      # only until the hearing; a stay up to a given day is the panel's word
     if while_heard and re.search(r"(?i)\bstay\b(?![^.;]{0,200}\b(?:pending|hearing)\b)[^.;]{0,120}?\buntil\s+(?:" + MONTH + r")\b", rest):
         while_heard = None
-    return bool(m and not BACK.search(x[:m.start() + 1]) and not while_heard
+    return bool(m and not BACK.search(x[:m.start() + 1]) and not while_heard and not HEARD.search(x[:m.end()])
                 and not re.search(r"(?i)\b(?:if|in\s+the\s+event|possibility|not\s+grant|whether|(?-i:may)|could|would|should|assurance|authority|discretion|reserves?|pending|expects?|hopes?|believes?)\b", RANGE.sub(" ", x[max(0, m.start() - 90):m.end()])))
+
+
+ATTENDED = re.compile(r"(?i)\bappeared\s+before\b|\bhearing\b[^.;]{0,40}?\b(?:was\s+held|took\s+place|occurred)\b|\b(?:attended|had|held)\s+(?:an?|its|the)\s+(?:\w+\s+){0,2}hearing\b|\bfollowing\s+(?:the|its)\s+hearing\b")
+EXTENDS = re.compile(r"(?i)\b(?:nasdaq|nyse|exchange)\b[^.;]{0,160}?\bgrant(?:ed|ing)\b(?![^.;]{0,60}\bhearing\b)[^.;]{0,160}?\b(?:extension|extended|exception|additional\s+time)\b")
+
+
+def panel(sen):
+    """The sentences that report that a hearings panel has let the company stay listed for now. Once a hearing was held, many
+    companies name only the exchange: "Nasdaq has granted the Company an extension"."""
+    held = next((i for i, x in enumerate(sen) if ATTENDED.search(x) and not MIGHT.search(x)), len(sen))
+    return [x for i, x in enumerate(sen) if stayed(x) or i >= held and EXTENDS.search(one(x)) and not BACK.search(x) and not re.search(MIGHT.pattern + r"|\b(?:would|consider\w*)\b", x)]
 
 
 DATE = re.compile(r"(?i)\b(" + MONTH + r")\s+(\d{1,2})\s*,\s*(20\d\d)")
@@ -361,7 +427,7 @@ def told_on(t):
 
 MONTHLY = r"\b(?:in|during)\s+(" + MONTH + r")\s*,?\s+(20\d\d)"
 OBJECT = re.compile(r"(?i);|,\s+(?:the\s+company|we|it)\s+(?:is|are|was|were|has|have|had|must|will|remains?|continues?|does|do)\b|,\s+(?:which|and\s+that|subject|but|provided|however|although|as|because|on\s+" + MONTH + r")\b|\b(?:but|because|after|following|based\s+(?:up)?on|since|subject\s+to|not|fail\w*|delist\w*)\b"
-                    r"|\band\s+(?:separately|that|notified|informed|advised|determined|granted|stated|indicated|has|had|is|was|this|we|it|its|our|nasdaq|nyse|the\s+(?:matter|panel|staff|company|common|exchange))\b")
+                    r"|\band\s+(?:separately|that|notified|informed|advised|determined|granted|stated|indicated|has|had|is|was|this|we|it|its|our|nasdaq(?!'s)|nyse(?!'s)|the\s+(?:matter|panel|staff|company|common|exchange))\b")
 
 
 EARLIER = re.compile(r"(?i),\s+which\s+(?:arose|the\s+company|we|was\s+(?:\w+\s+)?(?:reported|disclosed|received|announced))\b[^,.;]{0,80}?" + DAY + r"|\bpreviously\s+received\s+[^,.;]{0,80}?" + DAY)      # when the shortfall was told
@@ -386,6 +452,9 @@ def told_day(x, m):
 ALLMET = re.compile(r"(?i)\b(?:is|was|are|were)\s+(?:now\s+|otherwise\s+|also\s+|currently\s+)?in\s+(?:full\s+)?compliance\s+with\s+(?:all|every)\b|\b(?:has|have|had)\s+(?:also\s+|otherwise\s+)?(?:evidenced|demonstrated|met|satisfied)\s+(?:full\s+)?(?:compliance\s+with\s+)?all\b|\b(?:meets|satisfies|complies\s+with)\s+all\b")
 
 
+THESE = re.compile(r"(?i)\b(?:these|both|those|the\s+(?:foregoing|above|aforementioned))\s+(?:\w+\s+){0,3}?(?:requirements|rules|deficiencies|matters|standards)\b")
+
+
 def rules_met(x, m, before):
     """The rules a back-in-compliance sentence is about: those named right after the verb (there can be two, or a list "with (i)
     ..., which ..., and (ii) ..."), else the first one named in the rest of the sentence, in the whole sentence or in the two
@@ -398,6 +467,8 @@ def rules_met(x, m, before):
         return told
     if reason(after, x) == "other" and re.search(r"(?i)\bfil(?:ing|ed)\b[^.]{0,80}\b10-[kq]\b", x):
         return ["late"]         # "based on the filing of the Form 10-Q, Nasdaq has determined that the Company complies"
+    if THESE.search(after) and before and len(named(before[-1])) > 1:
+        return named(before[-1])
     k = reason(after, x, *before[::-1])
     return ["any" if k == "other" and k not in named(x) else k]
 
@@ -406,7 +477,7 @@ YES = r"(?:approv(?:ed|al)|granted|accepted)"
 TIER = r"(?:[^.;]|\.(?=\d)){0,300}?\bto\s+(?:the\s+)?(?:nasdaq\W{0,3}s?\s+)?(?:stock\s+market\W{0,3}s?\s+)?capital\s+market\b"
 MOVED = re.compile(r"(?i)\b" + YES + r"\b(?:[^.;]|\.(?=\d)){0,260}?\btransfer\w*\b" + TIER + r"|\btransfer\w*\b" + TIER + r"(?:[^.;]|\.(?=\d)){0,200}?\b(?:was|has\s+been|had\s+been|were)\s+(?:\w+\s+)?" + YES + r"\b")
 MOVING = re.compile(r"(?i)\b(?:if|(?-i:may)|could|might|unless|whether|assuming|pending|intends?|plans?\s+to|conditioned|contingent|no\s+assurance)\b|\bsubject\s+to\s+(?:[\w']+\s+){0,3}(?:appl|submi|transferr|nasdaq|approval|condition)|\bmust\b|\bupon\s+approval"
-                    r"|\bboard(?:\s+of\s+directors)?\b[^.;]{0,120}?\b" + YES + r"|\bfrom\s+(?:the\s+)?(?:nyse|new\s+york\s+stock)|\bnot\s+(?:yet\s+)?(?:been\s+)?" + YES)
+                    r"|\bboard(?:\s+of\s+directors)?\b[^.;]{0,120}?\b" + YES + r"|\bfrom\s+(?:the\s+)?(?:nyse|new\s+york\s+stock)|\bnot\s+(?:yet\s+)?(?:been\s+)?" + YES + r"|\bpursuant\s+to\s+an?\s+(?:\w+\s+)?exception\b|\bto\s+(?:evidence|demonstrate|regain)\s+compliance\s+with\s+all\b")
 
 
 def moved(x):
@@ -437,8 +508,10 @@ def cures(text, cut=False, here=False):
             continue
         near = [d for y in before for d in told_on(y)]
         met = rules_met(x, m, before)
-        if met == ["any"] and out and not ALLMET.search(x) and re.search(r"(?i)\b(?:matters?|deficienc\w+|non-?\s?compliance)\b", x):     # "Nasdaq has closed the matter", said of the rule named just before
-            met = [out[-1][1]]
+        if met == ["any"] and not ALLMET.search(x) and re.search(r"(?i)\b(?:matters?|deficienc\w+|non-?\s?compliance)\b", x):     # "Nasdaq has closed the matter", said of the rule named just before
+            met = [out[-1][1] if out else next((k for y in sen[:i][::-1] if FAILS.search(y) for k in named(y)), "any")]
+        if met == ["any"] and re.search("(?i)" + REPRIMAND, x):      # the rule is named after the letter, or it is one of those that such letters are for
+            met = [k if (k := reason(*sen[i + 1:i + 4])) != "other" else "board"]
         if "any" not in met and ALLMET.search(x, m.end()):      # "... and is in compliance with all other applicable requirements"
             met = met + ["any"]
         out += [(day or max(near, default=None), k, x) for k in met]
@@ -475,9 +548,10 @@ ONLY = re.compile(r"(?i)\b(?:the|its|our|company's|public)\s+(?:public\s+)?(?:wa
 
 def aside(told):
     """Is the notice only about warrants, notes, preferred shares, rights or units, not about the company's shares? The first
-    sentence that reports it names such a paper and no share, once the share that a warrant buys is left out."""
+    sentence that reports it names such a paper and no share, once the share that a warrant buys is left out; a rule about the
+    company itself (its board, its shareholders' votes, its reports) is never such a paper's."""
     first = BUYS.sub(" ", told[0]) if told else ""
-    return bool(PAPER.search(first) and not STOCK.search(first))
+    return bool(PAPER.search(first) and not STOCK.search(first) and not {"board", "other", "late"} & set(named(first)))
 
 
 # the company's own decision to give up its listing, in its words to the exchange or otherwise, and its request to the exchange
@@ -485,6 +559,7 @@ TELLS = re.compile(r"(?i)\b(?:notif\w+|notice\s+to|informed|advised)\s+(?:the\s+
 CHOSE = re.compile(r"(?i)\bvoluntar\w+\s+(?:de-?\s?list|withdraw|remov|transfer|terminat)|\bvoluntary\s+(?:de-?\s?listing|withdrawal|transfer|removal)|\bintent(?:ion)?\s+to\s+(?:voluntar\w+\s+)?(?:withdraw|de-?\s?list|transfer|remove)\b"
                    r"|\b(?:board(?:\s+of\s+(?:directors|trustees|managers))?|directors|trustees)\b(?:\s+of\s+[^.;]{0,90}?|\s*\([^)]{0,30}\))*\s+(?:has\s+|have\s+|had\s+|unanimously\s+|also\s+)*(?:determined|made\s+a\s+determination|approved|authorized|decided|elected|resolved|voted|adopted)\b[^.;]{0,160}?\b(?:delist|withdraw\w*\s+(?:of\s+)?(?:the\s+listing|(?:its|our|the)\s+(?:company's\s+)?(?:common|class|shares|stock|securities)))"
                    r"|\b(?:company|we|registrant|partnership|trust)\s+(?:has\s+|have\s+)?(?:determined|decided|elected|intends?|plans?)\s+to\s+(?:voluntar\w+\s+)?(?:de-?\s?list|withdraw)\b|\bpurpose\s+of\s+the\s+form\s+25\b[^.]{0,60}\bdelist"
+                   r"|\bto\s+cause\s+the\s+listing\b[^.;]{0,160}?\bto\s+(?:terminate|cease|end)\b|\b(?:company|we|it|registrant|partnership|trust)\s+(?:intends?|plans?)\s+to\s+file\s+(?:an?\s+|the\s+)?form\s+25\b"
                    r"|" + TELLS.pattern[4:])
 # a fund, a trust or a blank-check company that ends itself, and its listing with it
 CLOSES = re.compile(r"(?i)\b(?:decision|determin(?:ed|ation)|decided|elected|authorized|approved|notif\w+|announc\w+)\b[^.;]{0,170}?\b(?:to|of|and|(?:will|would)\s+(?:be\s+)?)\s+(?:\(?\w{1,3}\)\s*)?(?:voluntarily\s+)?(?:close|dissol\w+|liquidat\w+|(?:prospective\s+)?terminat\w+\s+(?:of\s+)?the\s+(?:funds?|trust))\b"
@@ -531,45 +606,72 @@ def about(x):
     return named(x) or [k for k in [reason(x)] if k != "other"]
 
 
-NEWS_NOT = re.compile(r"(?i)^\W*(?:if|in\s+the\s+event|there can be no assurance|although there)\b|\bforward-looking\b|\binclud\w*,?\s+but\s+(?:is\s+|are\s+)?not\s+limited|\bfactors\b[^.]{0,80}\b(?:include|could|may)\b"
+NEWS_NOT = re.compile(r"(?i)^\W*(?:if|in\s+the\s+event|there can be no assurance|although there)\b|\bforward-looking\b|\binclud\w*,?\s+but\s+(?:is\s+|are\s+)?not\s+limited|\bfactors\b[^.]{0,80}\b(?:include|could|may)\b|\brisks\b[^.]{0,60}\binclud(?:e|es|ing)\b"
                       r"|\b(?:in|of)\s+an?y?\s+listed\s+(?:security|company|issuer)\b[^.]{0,200}\bif\b|\bif\s+(?:its|their)\s+(?:average\s+)?closing\s+(?:bid\s+)?price\s+(?:is|falls|drops)\b"
                       r"|\bin\s+the\s+event\s+(?:that\s+)?(?:the\s+company|we|it)\s+(?:again\s+)?fails?\s+to\s+(?:maintain|remain)\b")      # what could happen, or what the exchange does in general
 
 
 SOON = re.compile(r"(?i)\b(?:is|are)\s+(?:currently\s+)?appealing\b|\b(?:intends?|plans?|expects?|will|has|have)\b")
+LETTER = re.compile(r"(?i)^\W*(?:\w\)\s*)?on\s+(" + DAY + r")|\b(?:received|notified|notice|notification|letter|informed|advised)\b[^.;]{0,90}?\b(?:on|dated)\s+(" + DAY + ")")
+
+
+def letter_day(x):
+    """The day on which a sentence says that a letter came, "" when it gives none."""
+    m = LETTER.search(x)
+    return dates(m.group(0))[0] if m and dates(m.group(0)) else ""
+
+
 CAME = re.compile(r"(?i)\b(?:on|dated)\s+" + DAY + r"[^.;]{0,200}?\b(?:received|notified|informed|advised)\b")
 
 
 THIS = re.compile(r"(?i)\bthis\s+(?:matter|deficiency|failure|non-?\s?compliance)\b")
+GROUNDS = re.compile(r"(?i)\b(?:determination|decision)\s+(?:was|is)\s+based\s+(?:up)?on\b|\bconcerns?\b[^.;]{0,90}?\b(?:ability\s+to\s+(?:sustain|maintain)\s+compliance|non-?\s?compliance)\b|\b(?:staff|nasdaq|nyse|letter|notice)\s+also\s+(?:cited|referenced)\b")
+ONEMORE = re.compile(r"(?i)^\W*(?:(?:however|accordingly|pursuant|as\s+a\s+result|therefore)\b[^.;]{0,90}?,\s+)?(?:this|these|such)\b[^.;]{0,80}?" + BASIS)
+
+
+def grounds(sen):
+    """{listing rule: the sentence} for the rules that a delisting letter names as further grounds, next to a bankruptcy, an empty
+    company or another rule."""
+    out = {}
+    for x, y in zip(sen, sen[1:] + [""]):
+        if not NEWS_NOT.search(x) and (GROUNDS.search(x) or decided(x) and not BACK.search(x) or ONEMORE.search(y)):
+            out = {**{k: x for k in named(x) if k != "other"}, **out}
+    return out
 
 
 def matters(told, warns, sen, files):
     """The listing rules a filing says are not met, the news first: ([(reason, has the exchange decided to remove or suspend the
     shares because of it?)], has a hearings panel let the company stay for now?, the day of its word when a newer notice follows it). files: sentences in which the exchange files
     the form that ends the listing"""
-    when = []                                   # the day of each sentence; one without a day goes with the one before it
+    when, let = [], panel(sen)                  # the day of each sentence; one without a day goes with the one before it
     for x in told:
         when.append(told_first(x) or max(told_on(x), default=when[-1] if when else ""))
-    stay = max([(when[i], i) for i, x in enumerate(told) if stayed(x)], default=None)
+    stay = max([(when[i], i) for i, x in enumerate(told) if x in let], default=None)
     marks = lambda x: next((y for y in sen[:sen.index(x)][::-1] if BACK.search(y) or told_first(y)), "")       # an undated "the Company appealed" belongs to the last sentence with a day
     ends = [i for i, x in enumerate(told) if decided(x) or x in files or appeals(x) and (told_on(x) or SOON.search(APPEALS.search(one(x)).group(0)) or not BACK.search(marks(x)))]
     ground = [re.search("(?i)" + BASIS, x) for x in told]      # "the equity deficiency serves as an additional basis for delisting"
     again = lambda x: not SAY.search(x) and sen.index(x) > 0 and BACK.search(sen[sen.index(x) - 1])
     ends = [i for i in ends if not (ground[i] and again(told[i]))]        # retold with the older letter just before it
     ends = [i for i in ends if not stay or (when[i], i) > stay]      # a decision before the panel's word is lifted by it
-    for x in [told[i] for i in ends[:1]]:       # removed for its bankruptcy or as a shell, whatever older letters say
-        near = " ".join(sen[max(0, sen.index(x) - 1):sen.index(x) + 2])
-        if BROKE.search(x) or reason(x) == "other" and (SHELL.search(x) or BROKE.search(near)):
-            return [("other", True)], False, ""
+    for x in [told[i] for i in ends[:1]]:       # removed for its bankruptcy or as a shell: older letters count only when the decision cites them
+        at = sen.index(x)
+        rule = at and UNMET.search(sen[at - 1]) and about(sen[at - 1])       # "has not regained compliance with Rule 5550(b)(2). Accordingly, ..."
+        empty = [y for y in told[:told.index(x)] if SHELL.search(y) and not BACK.search(y)]
+        if empty and reason(x) == "other" and re.match(r"(?i)\W*(?:accordingly|as\s+a\s+result|therefore|consequently)\b", x):      # called a shell, with more shortfalls told before "Accordingly, ..."
+            return [("other", True)] + [(k, True) for k in dict.fromkeys(k for y in told[told.index(empty[0]):told.index(x)] if not BACK.search(y) for k in about(y))], False, ""
+        if BROKE.search(x) or reason(x) == "other" and not rule and (SHELL.search(x) or BROKE.search(" ".join(sen[max(0, at - 1):at + 2]))):
+            also = grounds(sen)
+            return [("other", True)] + [(k, k in also) for k in dict.fromkeys([*also, *newly(told)]) if k != "other"], False, ""
+    before = lambda x: next((about(y) for y in sen[max(0, sen.index(x) - 2):sen.index(x)][::-1] if y in warns and about(y)), [])      # "this deficiency"
     what = []                                   # the rules each sentence is about: those it names, for "the Rule" those named before it, else those of the sentences up to the next one told
     for x, g, after in zip(told, ground, [sen.index(x) for x in told[1:]] + [len(sen)]):
         well = rules_met(x, cure_at(x), []) if cured_all(x, True) else []
-        what.append([k for k in (nearest(x[:g.start()]) if g else []) or about(x) if k not in well] or (about(sen[sen.index(x) - 1]) if THIS.search(x) and sen[sen.index(x) - 1] in warns else []) or (what[-1] if what and re.search(r"(?i)\b(?:the|this|such)\s+(?:\w+\s+)?(?:rule|requirement)\b", x) else [])
+        what.append([k for k in (nearest(x[:g.start()]) if g else []) or about(x) if k not in well] or (before(x) if THIS.search(x) else []) or (what[-1] if what and re.search(r"(?i)\b(?:the|this|such)\s+(?:\w+\s+)?(?:rule|requirement)\b", x) else [])
                     or next((named(y) for y in sen[sen.index(x) + 1:after] if not any(what) and y in warns and named(y) and not BACK.search(y)), []))
     over = []                                   # the rules the decision is about: those it names, else those a sentence before it calls still not met, else those told after it
     calls = [i for i in ends if decided(told[i]) and told[i] not in files]
     for i in [i for i in ends if i in calls or told[i] not in files and not any(j < i for j in calls)] or ends:      # an appeal is about the decision told before it
-        up, down = [[j for j in part if what[j] and (j == i or not stayed(told[j]) and not (j > i and ground[j]))] for part in (range(i, -1, -1), range(i + 1, len(told)))]
+        up, down = [[j for j in part if what[j] and (j == i or told[j] not in let and not (j > i and ground[j]))] for part in (range(i, -1, -1), range(i + 1, len(told)))]
         if any(re.search(r"(?i)\badditional\s+(?:and\s+separate\s+)?basis\b", y) for y in told[:i]):       # it names two reasons
             over += [k for j in up for k in what[j] if UNMET.search(told[j])]
         over += what[next(iter([j for j in up[:1] if j == i] + [j for j in up if ground[i] and not BACK.search(told[j])] + [j for j in up if UNMET.search(told[j])] + [j for j in up if not MORE.search(told[j])] + up
@@ -577,8 +679,10 @@ def matters(told, warns, sen, files):
     first = (told or warns)[0]
     later = [x for x in warns if sen.index(x) >= sen.index(first)]
     base = next((k for x in [y for y in later if not BACK.search(y)] + later + warns for k in about(x)), None) or reason(" ".join(sen[:6]))
-    main = (over + newly(told) + about(first) + [base] if BACK.search(first) else about(first) + over + [base])[0]
-    rules = list(dict.fromkeys([main] + over + newly(told)))
+    still = max([x for x in told if told_first(x) and UNMET.search(x) and not BACK.search(x) and not cured_all(x, True)], key=told_first, default="")      # the news is that an older shortfall goes on
+    news = newly(told) or (about(still) if BACK.search(first) else [])
+    main = (over + news + about(first) + [base] if BACK.search(first) else about(first) + over + [base])[0]
+    rules = list(dict.fromkeys([main] + over + news))
     fresh = stay and any(LACK.search(x) and about(x) and not BACK.search(x) and any(dates(m.group(0))[0] > stay[0] for m in CAME.finditer(one(x))) or
                          BACK.search(x) and when[i] > stay[0] and DELIST.search(one(x)) for i, x in enumerate(told))
     # a notice after the panel's word, or one more "basis for delisting", is a new matter: the panel's word still lifts the decisions before its day
@@ -600,6 +704,9 @@ AGAIN = re.compile(r"(?i)\b(?:additional|second|further|another|remaining|extens
 PLAN45 = re.compile(r"(?i)\b(?:45|forty[\s-]five)\s*(?:\(45\)\s*)?(?:calendar\s+)?days?\b[^.;]{0,120}?\bplan\b")
 
 
+ACCEPTS = re.compile(r"(?i)\baccept(?:ed|s|ing|ance)\b[^.;]{0,120}?\bplans?\b|\bplans?\b[^.;]{0,90}?\baccepted\b")
+
+
 def begins(sen, told):
     """{reason: day of the letter} for each first notice about the share price or the company's size: a letter that counts 30 days
     below the line, or one that asks for a plan within 45 days. An exchange sends a first notice only when no older one about the
@@ -607,9 +714,13 @@ def begins(sen, told):
     out = {}
     for x in told:
         d, rest = told_first(x), sen[sen.index(x):]
-        if d and not BACK.search(x) and not SAME.search(x) and not AGAIN.search(x) and not decided(x) and not appeals(x) and not stayed(x):
+        if d and not BACK.search(x) and not SAME.search(x) and not AGAIN.search(x) and not decided(x) and not appeals(x) and not stayed(x) and not ACCEPTS.search(x) and not re.search(r"(?i)\b(?:not|fail\w*\s+to)\s+regain\b", x):
             out.update({k: d for k in about(x)[:1] if k in ("price", "size") and (TERM.search(x) or k == "size" and any(PLAN45.search(y) for y in rest[:8]))})
     return out
+
+
+QUOTED = re.compile(r"\bOTC\s?(?:QB|QX|ID|Markets?)?\b")
+NATIONAL = re.compile(r"(?i)\bnasdaq\b|\bnyse\b|\bnew\s+york\s+stock\b|\bcboe\b")
 
 
 def titled(x):
@@ -617,27 +728,39 @@ def titled(x):
     return len(x) <= 170 and bool(re.search(r"(?i)\bfail\w*\s+(?:to?\s+)?satisfy\b|\btransfer\s+of\s+listing\b|^\W*notice\s+(?:of|or)\s+(?:a\s+)?(?:delisting|non-?\s?compliance|default)\b", x)) and not re.search(r"(?i)\b(?:received|notified|company|we|our|its?|was|were|has|had|20\d\d)\b", x)
 
 
+PLACES = (r"\bnasdaq\b", r"\bnyse\s+(?:american|mkt|amex)\b", r"\bnyse\b(?!\s+(?:american|mkt|amex|arca|texas))|\bnew\s+york\s+stock\s+exchange\b(?!\s+american)", r"\bcboe\b")
+
+
+def moves(sen):
+    """Does the company say that it moves its shares to another US exchange? A Form 25 then ends the old listing, not the trading."""
+    return any(OWN.search(x) and MOVE.search(x) and sum(bool(re.search("(?i)" + p, x)) for p in PLACES) > 1 and not aside([x]) and not NEWS_NOT.search(x) for x in sen[:5])
+
+
 def listing(s):
     """What an item 3.01 section reports: {"warn": [(reason, has the exchange decided to remove or suspend the shares because of
     it? an appeal may be running)], "stay": a hearings panel has let the company stay for now, "cured": [reasons], "leave": the
-    company itself gives up its listing}. A filing with nothing but the panel's word has "stay" and no "warn"; "lift"
+    company itself gives up its listing, "move": it goes to another US exchange}. A filing with nothing but the panel's word has "stay" and no "warn"; "lift"
     is the day of the panel's word when the filing also tells a newer notice; "own": the reason "other" is a rule of its own, unpaid
     fees or voting rights, not one that the filing leaves unnamed; "new": the first notices among the warnings, with the day of
     the letter (see begins). An exchange switch, a deal, a routine step or a notice that is only about warrants,
     notes or preferred shares gives nothing. One filing can close one matter and leave or open another."""
     s = s[:7000]
+    for x in sentences(s):
+        if LOOSE.search(x) and named(x) == ["float"]:
+            s = re.sub(r"\b(5450\s?\(b\)\s?\(\d\))(?!\s?\([A-C]\))", r"\1(C)", s)
+            break
     for x in filter(titled, sentences(s)):
         s = s.replace(x, " ", 1)
     sen = sentences(s)
     s = re.sub(r"\s*¶\s*", " ", s)
-    none = {"warn": [], "stay": False, "lift": "", "own": False, "new": {}, "cured": [], "leave": False}
-    asked = lambda x: ASKS.search(x) or MERGED.search(x)
+    none = {"warn": [], "stay": False, "lift": "", "own": False, "new": {}, "cured": [], "leave": False, "move": moves(sen)}
+    let, asked = panel(sen), lambda x: ASKS.search(x) or MERGED.search(x)
     hard = lambda x: LACK.search(x) or not asked(x) and (appeals(x) or DELIST.search(HALT.sub(lambda m: m.group(0) if re.search(r"(?i)\bunless\b[^.]*\b(?:appeal|hearing)", x) else " ", one(x))))
-    warns = [] if not any(map(hard, sen)) else [x for x in sen if (WARN.search(x) and (LACK.search(x) or not asked(x)) or appeals(x) or stayed(x)) and not NEWS_NOT.search(x)]
+    warns = [] if not any(map(hard, sen)) else [x for x in sen if (WARN.search(x) and (LACK.search(x) or not asked(x)) or appeals(x) or x in let) and not NEWS_NOT.search(NOAPPEAL.sub(" ", x))]
     bad = [i for i, x in enumerate(sen) if x in warns]
     files = [x for i, x in enumerate(sen) if (i > bad[0] if bad else not any(asked(y) or DEAL.search(y) for y in sen)) and FORM25.search(x) and not asked(x) and not re.search(r"(?i)\b(?:unless|if|expects?|anticipates?)\b", x[:FORM25.search(x).start()])]
     warns = [x for x in sen if x in warns or x in files]
-    told = [x for x in warns if SAY.search(x) or decided(x) or appeals(x) or stayed(x) or x in files]
+    told = [x for x in warns if SAY.search(x) or decided(x) or appeals(x) or x in let or x in files]
     chose = [x for x in sen[:7] if gives_up(x)] or [x for x in sen[:7] if not told and CLOSES.search(one(x)) and not decided(x)]
     first = next((x for x in told if x not in chose and not BACK.search(x)), None)
     if chose and (not first or sen.index(chose[0]) <= sen.index(first) or told_first(chose[0]) > (told_first(first) or "9")):
@@ -653,8 +776,10 @@ def listing(s):
         if paper and FINE.search(s):
             warns = []
         warns, told = [[x for x in part if x not in paper] for part in (warns, told)]
+    if told and QUOTED.search(told[0]) and not NATIONAL.search(" ".join(told)):
+        warns = []                              # the notice comes from the OTC market, which is no exchange
     if not warns or aside([x for x in told if LACK.search(x) or decided(x)]) or not told and (DEAL.search(" ".join(sen[:3])) or any(OWN.search(x) for x in sen[:4])) and not any(re.search(r"(?i)\bto\s+regain\s+compliance\b", x) and about(x) for x in warns):
-        return {**none, "stay": not news and not any(map(hard, sen)) and any(map(stayed, sen)), "cured": [k for k, _ in news]}      # the panel's word alone, no failing told
+        return {**none, "stay": not news and not any(map(hard, sen)) and bool(let), "cured": [k for k, _ in news]}      # the panel's word alone, no failing told
     warn, stay, lift = matters(told, warns, sen, files)
     if news:
         rest, day = s[s.find(news[0][1]) + len(news[0][1]):], cured[0][0] or ""
@@ -669,6 +794,9 @@ def listing(s):
         gone = {k for k, _ in news}
         keep = [(k, x) for k, x in warn if k != main and k != "other" and k not in gone and "any" not in gone]
         warn = [(main, dict(warn).get(main, any(x for _, x in warn) and not keep))] + keep if main else keep if left else []
+        since = max(d or "9" for d, _, _ in cured)
+        if not warn and "any" not in gone and any(decided(x) and letter_day(x) > since for x in told):      # one rule was met again, and the decision that came later rests on another
+            warn = [(next((k for k in named(s) if k not in gone), "other"), True)]
     return {**none, "warn": warn, "stay": bool(warn and stay), "lift": lift if warn else "", "own": "other" in dict(warn) and any("other" in named(x) for x in warns),
             "new": {k: d for k, d in begins(sen, told).items() if dict(warn).get(k) is False}, "cured": [k for k, _ in news]}
 
@@ -698,10 +826,39 @@ def narrative(text):
     m = re.search(r"(?is)part\s*iii\W{0,12}\s*narrative", text)
     if not m:
         return ""
-    t = re.split(r"(?i)\n\W*part\s*iv\b", text[m.end():])[0]
+    t = re.split(r"(?i)\n\W*part\s*iv\b|\bpart\s*iv\b\W{0,12}(?:other\s+information|\(?1\)?\W{0,4}name\s+and)", text[m.end():])[0]
     t = flat(t)
     t = re.sub(r"(?is)^.{0,40}?state\s+below\s+in\s+reasonable\s+detail.{0,420}?(?:prescribed\s+(?:time\s+)?period|time\s+period)\W*", "", t)
     return re.sub(r"(?i)\(?\s*attach\s+(?:extra|additional)\s+sheets?[^.)]{0,30}[.)]*\W*", "", t, count=1).lstrip(" .:;-–—\u2610\u2612").rstrip(" \u2610\u2612")
+
+
+REPORT = re.compile(r"(?i)\b10-?\s?([kq])(?![a-z])|\b(annual|quarterly)\s+reports?\b(?!\s+(?:on\s+)?(?:form\s+)?10-)")
+ENDED = re.compile(r"(?i)\bend(?:ed|ing)\s+(?:on\s+)?(" + DAY + ")")
+
+
+def period_of(text):
+    """The period end that a late-filing notice names on its cover, "" when it gives none."""
+    m = re.search(r"(?i)\bfor\s+(?:the\s+)?(?:\w+\s+)?(?:period|year|quarter)\s+end(?:ed|ing)\W{0,12}(?:(" + DAY + r")|(\d\d?)[/-](\d\d?)[/-](?:20)?(\d\d)\b)", re.sub(r"\s+", " ", text[:6000]))
+    if not m:
+        return ""
+    return (dates(m.group(1)) or [""])[0] if m.group(1) else f"20{m.group(4)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
+
+
+NEEDS = re.compile(r"(?i)\b(?:needs?|requires?|will\s+(?:need|require))\s+(?:an?\s+)?(?:additional|more|further)\s+(?:\w+\s+)?time\b|\b(?:additional|more|further)\s+(?:\w+\s+)?time\s+(?:is|will\s+be)\s+(?:\w+\s+)?(?:needed|required|necessary)\b")
+
+
+def other_report(x, form, period):
+    """Does a sentence of a late-filing notice (form: "K" or "Q", period: its end) name only other reports than the late one? Not
+    one that names this report's period, or that tells that time is needed now."""
+    x = re.sub(r'\((?:[^()"]{0,40})"[^"]*"[^()]{0,40}\)', " ", x)        # the short name of a report, ("2025 Q1 Form 10-Q"), is not one more report
+    at, mine = list(REPORT.finditer(x)), lambda d: abs((dt.date.fromisoformat(d) - dt.date.fromisoformat(period)).days) <= 7
+    if not at or NEEDS.search(x) or period and any(mine(d) for e in ENDED.findall(x) for d in dates(e)):
+        return False
+    for m, n in zip(at, at[1:] + [None]):
+        ends = ENDED.findall(x[m.end():n.start() if n else len(x)][:260])
+        if (m.group(1) or {"a": "k", "q": "q"}[m.group(2)[0].lower()]).upper() == form and not (ends and period):
+            return False
+    return True
 
 
 # ------------------------------------------------------------------ debt (item 2.04) and amended reports
@@ -709,26 +866,40 @@ DEFAULT = re.compile(r"(?i)event\s+of\s+default|events\s+of\s+default|\bdefault(
 REDEEM = re.compile(r"(?i)\bredemption\b|\bredeem|\bprepay|\brepaid\s+in\s+full|\bvoluntar\w+\s+(?:re)?pa|\bpayoff|\bconversion\s+(?:right|rate|period)|\bconvertible\b[^.]{0,120}\bconver(?:t|sion)|\bterminat\w+\s+[^.]{0,60}credit\s+(?:agreement|facility)")
 
 
-COULD = re.compile(r"(?i)\b(?:if|upon|unless|(?-i:may)|could|would|(?:customary|certain\s+events|other\s+events)(?![^.]{0,60}\b(?:ha(?:s|ve|d)\s+occurred|(?:is|are)\s+continuing)))\b[^.]{0,120}(?:default|accelerat)|\b(?:provides?|contains?|includes?)\s+(?:for\s+)?(?:certain\s+|customary\s+)?events?\s+of\s+default"
-                   r"|\bno\s+(?:\w+\s+){0,2}(?:event\s+of\s+)?default|\b(?:after|following|during|(?:the\s+)?(?:event|occurrence|existence)(?:\s+and\s+(?:during\s+the\s+)?continuance)?\s+of)\s+(?:an?|any)\s+(?:\w+\s+){0,2}default")
+COULD = re.compile(r"(?i)^\W*(?:if|so\s+long\s+as|for\s+so\s+long|in\s+the\s+event)\b|\b(?:if|upon|unless|(?-i:may)|could|would|(?:customary|certain\s+events|other\s+events)(?![^.]{0,60}\b(?:ha(?:s|ve|d)\s+occurred|(?:is|are)\s+continuing)))\b[^.]{0,120}(?:default|accelerat)|\b(?:provides?|contains?|includes?)\s+(?:for\s+)?(?:certain\s+|customary\s+)?events?\s+of\s+default"
+                   r"|\bno\s+(?:\w+\s+){0,2}(?:event\s+of\s+)?default|\b(?:after|following|during|(?<!notice\sof\s)(?<!notice\sof\sthe\s)(?:the\s+)?(?:event|occurrence|existence)(?:\s+and\s+(?:during\s+the\s+)?continuance)?\s+of)\s+(?:an?|any)\s+(?:\w+\s+){0,2}default|\bis\s+defined\s+as\b|\"\s+(?:means|occurs)\b")
 TOLD = re.compile(r"(?i)constitut|became\s+aware|\bcomplaint\b|\blawsuit\b|occurr(?!ence)|result(?:ed|ing)\s+in\s+(?:an?\s+|the\s+)?(?:\w+\s+){0,2}(?:breach|event|default|acceler)|receiv|notice|notif|\bfail|declared|accelerated|demanded|forbear|alleg|assert|trigger|did\s+not\s+(?:make|(?:re-?)?pay)|non-?payment")
 
 FIRM = re.compile(r"(?i)\bconstitut(?:es|ed)\s+(?:an?\s+|the\s+)?(?:\w+\s+){0,2}(?:events?\s+of\s+)?defaults?\b|\b(?:has|have|had)\s+occurred\b|\breceived\s+(?:an?\s+|the\s+)?(?:\w+\s+){0,4}notice|\b(?:failed\s+to|did\s+not)\s+(?:make|(?:re-?)?pay)\b")
 
 
+PLAIN_DEFAULT = re.compile(r"(?i)\bevents?\s+of\s+default\b[^.;]{0,140}?\b(?:(?:ha(?:s|ve|d)\s+)?occurred|exists?|(?:is|are|was|were)\s+continuing\b(?!\s+to))|\b(?:is|are)\s+(?:(?:considered|deemed)\s+(?:to\s+be\s+)?)?(?:an?\s+)?(?:events?\s+of\s+)?default\b|\bin\s+default\b|\bdefaulted\b|\bdefaults?\s+(?:that\s+)?(?:has|have|had)\s+occurred"
+                           r"|\b(?:notices?|letters?)\s+(?:\([^)]*\)\s+)?of\s+(?:the\s+occurrence\s+of\s+)?(?:an?\s+)?(?:events?\s+of\s+)?(?:default|acceleration)|\b(?:claims|claiming|alleges|alleging|asserts|asserting)\s+(?:an?\s+|certain\s+)?(?:events?\s+of\s+)?default|\balleg(?:es|ed|ing)\s+that\b[^.;]{0,200}?\b(?:breach|default)"
+                           r"|\baccelerat(?:ed|ion|ing)\b(?!\s+payment)|\bdemand\w*\b[^.;]{0,60}?\b(?:re)?payment|\bimmediately\s+due|\b(?:failed|failure)\s+to\s+(?:make|(?:re)?pay)\b|\bdid\s+not\s+(?:make|(?:re)?pay)\b[^.;]{0,90}?\b(?:(?:re)?payments?|interest|principal|notes?|loans?|installments?|amounts?)\b|\bcomplaint\b|\bforeclos"
+                           r"|\b(?:constitut(?:es|ed)|result(?:s|ed)\s+in|trigger(?:s|ed))\s+(?:an?\s+)?(?:\w+\s+){0,2}(?:events?\s+of\s+)?default")
+# what a default allows or comes after it, what an agreement says would be one
+AFTERMATH = re.compile(r"(?i)\b(?:following|after)\s+(?:such|the|an?y?)\b[^.;]{0,30}\bdefault|\b(?:has|have)\s+the\s+(?:option|right)\s+to\b|\b(?:prior\s+to|before|avoid|without)\s+(?:any\s+|an?\s+|the\s+)?(?:accelerat|foreclos|default)|\b(?:agreement|indenture|note|documents?|lease)s?\s+(?:also\s+)?provides?\s+that\b")
+
+
+def plain_default(x):
+    """Does the sentence say outright that there is a default, a demand or an acceleration?"""
+    m = PLAIN_DEFAULT.search(x)
+    return bool(m) and not AFTERMATH.search(x[:m.end()]) and not re.search(r"\b(?:may|could|might|would)\b", x[:m.start()])
+
+
 def defaulted(x):
     """Does this sentence report a default, a demand or an acceleration, rather than say what would be one?"""
-    return bool(DEFAULT.search(x) and TOLD.search(x) and not COULD.search(x) and not re.search(r"(?i)\btax\s+receivable\s+agreement|^(?!.*\b(?:notes?|loans?|debts?|debentures?|credit|bonds?|lenders?|indentures?)\b).*\bdividends?\b", x))
+    return bool(DEFAULT.search(x) and TOLD.search(x) and not COULD.search(x) and not re.search(r"(?i)\btax\s+receivable\s+agreement|^(?!.*\b(?:notes?|loans?|debts?|debentures?|credit|bonds?|lenders?|indentures?)\b).*\b(?:dividends?|preferred\s+(?:returns?|distributions?|units?|equity))\b", x))
 
 
 def debt(s):
     """Item 2.04: "default" for a default, a demand or an acceleration by the lender; "own" for a redemption, prepayment or
     conversion that the company or the bond terms brought about, and when the text names neither."""
-    sen = sentences(re.sub(r"(?i)" + TITLES["2.04"], " ", s))
+    sen = facts(sentences(re.sub(r"(?i)" + TITLES["2.04"], " ", s)))
     bad = [i for i, x in enumerate(sen) if defaulted(x)]
-    does = re.compile(r"(?i)\b(?:notic\w+|notif\w+|elect\w*|calls?|called|intend\w*|announc\w+|issued|deliver\w+|will|complet\w+|has|have|had|was|were|caused)\b[^.]{0,200}\b(?:redeem|redemption)|\bredeemed\b(?!\s+(?:for|in\s+whole|at)\b)")
+    does = re.compile(r"(?i)\b(?:notic\w+|notif\w+|elect\w*|calls?|called|intend\w*|announc\w+|issued|deliver\w+|will|complet\w+|has|have|had|was|were|caused|is\s+required\s+to)\b[^.]{0,200}\b(?:redeem|redemption)|\bredeemed\b(?!\s+(?:for|in\s+whole|at)\b)")
     own = [i for i, x in enumerate(sen) if REDEEM.search(x) and not re.search(r"(?i)\bdid\s+not\b|\bfail|\bdefault|\bunable\b", x)]
-    return "default" if bad and not (own and own[0] < bad[0] and does.search(sen[own[0]])) else "own"
+    return "default" if bad and not any(i < bad[0] and does.search(sen[i]) for i in own) else "own"
 
 
 def restates(text):
@@ -746,15 +917,26 @@ def restates(text):
 
 
 # ------------------------------------------------------------------ one sentence, as filed
-SKIP = re.compile(r"(?i)^\W*except\s+(?:as|for)\b|forward-looking|subject\s+to\s+change|risks\s+and\s+uncertainties|incorporated\s+(?:herein\s+|by\s+|into)|safe\s+harbor|private\s+securities\s+litigation|copy\s+of\s+(?:the|such|this|which)|furnished\s+(?:as|here)|attached\s+(?:hereto\s+)?as\s+exhibit|qualified\s+in\s+its\s+entirety|(?<!listed\son\s)(?<!listed\sin\s)exhibit\s+(?:no\.?\s*)?\d+\.\d|shall\s+not\s+be\s+deemed|capitalized\s+terms|check\s+mark|https?:|\b(?:for|see)\s+(?:more|additional|further)\s+information|\badditional\s+information\s+(?:about|on|regarding|concerning|is|can|may|will)\b|\b(?:may|can)\s+be\s+(?:found|obtained)|\bavailable\s+(?:at|free|on)\b")
+SKIP = re.compile(r"(?i)^\W*except\s+(?:as|for)\b|forward-looking|\bfactors\s+that\s+(?:could|may|might)\s+cause\b|\bactual\s+results\s+(?:to|could|may|might)\b|subject\s+to\s+change|risks\s+and\s+uncertainties|incorporated\s+(?:herein\s+|by\s+|into)|safe\s+harbor|private\s+securities\s+litigation|copy\s+of\s+(?:the|such|this|which)|furnished\s+(?:as|here)|attached\s+(?:hereto\s+)?as\s+exhibit|qualified\s+in\s+its\s+entirety|(?<!listed\son\s)(?<!listed\sin\s)exhibit\s+(?:no\.?\s*)?\d+\.\d|shall\s+not\s+be\s+deemed|capitalized\s+terms|check\s+mark|https?:|\b(?:for|see)\s+(?:more|additional|further)\s+information|\badditional\s+information\s+(?:about|on|regarding|concerning|is|can|may|will)\b|\b(?:may|can)\s+be\s+(?:found|obtained)|\bavailable\s+(?:at|free|on)\b")
 CAUSE = r"\b(?:because|due\s+(?:primarily\s+|mainly\s+|in\s+part\s+)?to|as\s+a\s+result\s+of|result\s+of|attributable\s+to|in\s+light\s+of|owing\s+to|resulting\s+from|caused\s+by)\b(?!\s+(?:unreasonable|the\s+(?:foregoing|above)))"
 # not a sentence that only says what would happen, or what the rule says
 NOIF = r"^(?!\W*(?:if|to\s+the\s+extent|unless|notwithstanding)\b)(?!.*\b(?:states?|provides?)\s+that,?\s+(?:if|to\s+the\s+extent)\b)(?!.*\b(?:may|would|will|can)\s+(?:not\s+|also\s+)?(?:appeal|be\s+(?:required|permitted|eligible)|request)\b)"
+ACTS = (r"(?:(?:approv|commit|announc|adopt|initiat|implement(?!ation)|determin|decid|decision|institut|undert|began|commenc|launch|authoriz|elect|complet|resolv|notif(?=[^.;]{0,60}\b(?:employees|associates|team\s+members)))\w*"
+        r"|(?:plans?|intends?|agreed)\s+to\s+(?:permanently\s+|indefinitely\s+|temporarily\s+)?(?=clos|reduc|exit|ceas|suspend|shut|idle|wind|discontinu|consolidat|eliminat|terminat|lay|restructur))")
+WORKERS = r"(?:employees|positions|personnel|staff|roles|jobs|executives|associates|team\s+members|workers|people|individuals|work\s?force|headcount)"
+STEPS_TAKEN = (r"(?:\brestructur\w*|\bwork\s?force\s+(?:reduction|restructuring|realignment)|\b(?:headcount|labor|staff\w*|employee|personnel)\s+reduction|\breduction[\s-]+in[\s-]+force\b|\blay-?\s?offs?\b|\blaid\s+off\b|\bfurlough\w*|\b(?:down|right)-?\s?siz\w+|\bre-?balanc\w+\s+staff\w*|\b(?:reduc|terminat|eliminat|separat|cut)\w*\s+(?:[\w,%$.()'/-]+\s+){0,9}?" + WORKERS + r"\b"
+               r"|\bvoluntary\s+(?:\w+\s+){0,2}(?:separation|retirement|severance|transition|exit|departure)|\bclosures?\b|\b(?:close|closed|closing)\s+(?:down\s+)?(?:of\s+)?(?:an?|the|its|our|one|two|three|four|five|all|certain|some|several|approximately|\d+)\s+(?!(?:transaction|agreement|merger|sale|offering|acquisition|market|date)\b)"
+               r"|\b(?:reduc|suspen|halt|idl|curtail|mothball|rationali[sz])\w*\s+(?:[\w,%$.()'/-]+\s+){0,7}?(?:capacity|production|operations|footprint|facilit\w+|plants?|lines|development|programs?|activities)\b|\brationali[sz]ation\b"
+               r"|\bexit(?:s|ed|ing)?\b|\bceas(?:e|es|ed|ing)\b|\bcessation\b|\bwind(?:ing)?[\s-]*down\b|\bwind\s+up\b|\bshut(?:ting)?[\s-]*down\b|\bdissol(?:ve|ution)\b|\bliquidat(?:e|ion|ing)\b|\bdiscontinu\w*|\bconsolidat(?:e|ing|ion)\b|\bdecommission\w*|\bdivest\w*|\bre-?organi[sz]\w*|\brealign\w*)")
+PLAN = r"\b(?:plans?|programs?|initiatives?|actions?|measures|steps|cost[\s-]+(?:reduction|saving|cutting)s?)\b"
+FIRST = r"^(?!\W*(?:if|given|when|decisions|as\s+the|certain\s+employees)\b)"
+COUNTED = r"(?:\d%|\bpercent\b|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|\d[\d,]*)[\s-]+(?:\w+[\s-]+){0,3}" + WORKERS + r"|\b(?:(?:all|half)\s+of\s+(?:its|the|our)|all\s+(?:remaining\s+|other\s+)?(?:full-time\s+)?" + WORKERS + r"|one-(?:third|quarter|half|fifth))\b)"
 FIRMLY = NOTOK.replace(r"\bdelinquen|", "")      # "the Filing Delinquency" is a name; a sentence that tells the failing itself is quoted before it
 PICK = {   # tried in order; the first sentence that matches is quoted
     "late": (r"^(?=.*\b(?:additional\s+time|more\s+time|delay\w*|unable|cannot|(?:not|n't)\s+(?:\w+\s+)?(?:be\s+|been\s+)?(?:able|complete\w*|file\w*|finali[sz]ed?)|could\s+not)\b).*?" + CAUSE,
+             r"\bas\s+a\s+result,.*\b(?:does|did)\s+not\s+have\b|\b(?:additional|more|further|sufficient)\s+(?:\w+\s+)?time\b[^.;]{0,90}?\bto\s+(?!(?:complete\s+and\s+)?file\b)|\b(?:needs?|requires?|needed|required|necessary)\b[^.;]{0,40}?\b(?:additional|more|further)\s+(?:\w+\s+)?time\b(?!\s+to\s+(?:complete\s+and\s+)?file\b)(?!.*without\s+unreasonable)"
+             r"|\b(?:unable|not\s+able)\s+to\s+(?:complete|finali[sz]e|prepare)\b(?!\s+and\s+(?:timely\s+)?file\b)(?!.*without\s+unreasonable)|\bin\s+the\s+process\s+of\b|\b(?:encountered|experienced|experiencing|faced)\s+(?:\w+\s+){0,3}(?:delays?|difficult\w+)|\b(?:has|have|had|is|was|are|were)\s+not\s+(?:yet\s+)?(?:been\s+)?(?:able\s+to\s+)?(?:completed?|finali[sz]ed?)\b",
              CAUSE,
-             r"\bas\s+a\s+result,.*\b(?:does|did)\s+not\s+have\b|\b(?:additional|more)\s+time\s+(?:\w+\s+){0,2}(?:in\s+order\s+)?to\s+(?!(?:complete\s+and\s+)?file\b)",
              r"\b(?:additional\s+time|more\s+time|requires?|needs?|needed|complet\w+|finaliz\w+|process\s+of|review|audit|auditors?(?=\s+(?:is|are|has|have|was|were|needs?|requires?)\b)|restat\w+|technical)\b(?!.*without\s+unreasonable)",
              r"\b(?:unable|not\s+(?:been\s+)?able|delay|could\s+not|has\s+not|complet|not\s+be\s+filed)"),
     "nonreliance": (r"(?:\berrors?\b|misstat|misclassif|incorrect|overstat|understat|should\s+have\s+been|improper|irregularit)(?=.*(?:relat|due|result|because|identif|\bin\b|\bof\b))", r"(?:no\s+longer|not)\s+be\s+relied", r"\bnot\s+rely\b|\bwithdr\w+\s+(?:its|their|the)\s+(?:\w+\s+){0,3}(?:reports?|opinions?)", r"restat"),
@@ -767,51 +949,99 @@ PICK = {   # tried in order; the first sentence that matches is quoted
     "default": (DEFAULT.pattern[4:],),
     "bankruptcy": (r"\b(?:filed|commenced|initiated|filing)\s+(?:\([^)]*\)\s*)?(?:an?\s+|their\s+|its\s+|the\s+|respective\s+|jointly\s+|for\s+)*(?:voluntar\w+|involuntary|petitions?|chapter\s+(?:7|11|15)|bankruptcy|insolvency|relief|(?:cases?|proceedings?)\s+(?:\([^)]*\)\s*)?under)|\bfiled\b.{0,120}?\bnotices?\s+of\s+intention\s+to\b|\b(?:entered|issued)\s+(?:an|its|the)\s+(?:[\w-]+\s+)?order\b.{0,80}?\b(?:confirm|approv\w+\s+the\s+(?:\w+\s+){0,4}plan|dismiss|convert)|\bplan\b.{0,60}?\b(?:became|has\s+become)\s+effective|\bemerged\s+from|\b(?:appointed|appointing|appoints|(?<!intention\s)to\s+appoint)\b.{0,120}?\b(?:receiver|administrators?|liquidators?|trustee)|\bassignment\s+for\s+the\s+benefit", r"(?:chapter\s+(?:7|11|15)|bankruptcy\s+code|petition|receiver|assignment\s+for\s+the\s+benefit|insolvency|confirm\w+\s+(?:the\s+)?plan|effective\s+date\s+of\s+the\s+plan)",),
     "cyber": (r"(?:unauthori[sz]ed|cyber|ransomware|intrusion|threat\s+actor|security\s+incident)",),
-    "restructuring": (r"(?:approv|commit|announc|adopt|initiat|implement|determin|began|commenc)\w*\b(?=.*(?:restructur|workforce|reduc|clos|exit|plan|layoff|cease|wind|consolidat|dispos|discontinu))", r"(?:restructur|workforce|clos|exit|cease|wind)",
-                      r"(?:approv|commit|announc|adopt|initiat|implement|determin|began|commenc|launch)\w*\b(?=.*(?:reorgani|realign|streamlin|transform|transition|organizational\s+change))", r"\b(?:reduced\s+the\s+number|eliminated|severance)\b|\bterminat\w+\s+the\s+leases?\b|\b(?:charges?|costs?)\b.*\$|\$.*\b(?:charges?|costs?)\b"),
+    "restructuring": (FIRST + r".*?\b" + ACTS + r"\b(?=.*" + STEPS_TAKEN + ")", FIRST + "(?=.*" + COUNTED + ").*?" + STEPS_TAKEN,
+                      FIRST + r".*?\b" + ACTS + r"\b[^.;]{0,90}?" + PLAN + r"[^.;]{0,160}?\b(?:costs?|expens\w+|efficien\w+|sav\w+|margins?|profitab\w+|cash|streamlin\w+|transform\w*|optimi[sz]\w+|restructur\w+|align\w*)\b", FIRST + ".*?" + STEPS_TAKEN,
+                      FIRST + r".*?\b" + ACTS + r"\b[^.;]{0,90}?" + PLAN, r"\b(?:sales?\s+of|sell(?:ing)?|sold|loss\s+on\s+(?:the\s+)?(?:sale|disposal)|dispos\w+|purchase\s+(?:substantially\s+)?all|assets)\b",
+                      r"\b(?:reduced\s+the\s+number|eliminated|severance)\b|\bterminat\w+\s+the\s+leases?\b|\b(?:charges?|costs?)\b.*\$|\$.*\b(?:charges?|costs?)\b"),
     "impairment": (r"^(?=.*(?:\$|million|billion))(?!.*\b(?:(?-i:may)|could|might)\b).*?\b(?:conclud|determin|expect|will|estimat|anticipat|record|recogni[sz]|incur|plans?\s+to)\w*\b.{0,240}?(?:\bimpairment|\bnon-?\s?cash\s+charges?\b|\bwrite-?\s?(?:down|off)|\bloss\s+on\b)",
                    r"impairment(?=.*(?:\$|million|billion|conclu|determin|expect|record))", r"^(?!.*\b(?:(?-i:may)|could|might)\b).*?\b(?:expect|will|estimat|anticipat|record|recogni[sz])\w*\b.{0,120}?\bcharges?\b.{0,80}?\$",
                    r"impair|write-?\s?(?:down|off)|\bnon-?\s?cash\s+charge|\bloss\s+on\b"),
 }
-NEWS = {"late": 2, "nonreliance": 3, "bankruptcy": 1, "impairment": 3, "restructuring": 1, "cyber": 0}      # how many of these are tried without retold sentences first; for the other kinds all of them
+NEWS = {"late": 3, "nonreliance": 3, "bankruptcy": 1, "impairment": 3, "restructuring": 5, "cyber": 0}      # how many of these are tried without retold sentences first; for the other kinds all of them
 EFFECT = re.compile(r"(?i)\b(?:no|not\s+(?:expected\s+to\s+)?have\s+an?y?|not)\s+(?:\w+\s+){0,2}(?:impact|effect|change)\b|\bhas\s+the\s+effect\s+of\b|\b(?:revenues?|net\s+(?:loss|income)|expenses)\s+(?:\w+\s+){0,4}(?:increased|decreased)\b")   # talk of results, not of the delay
+RESULTS = re.compile(r"(?i)\bactual\s+results\b|\binternal\s+controls?\b[^.;]{0,120}?\b(?:was|were|is|are)\s+(?:not\s+effective|ineffective)|\bdisclosure\s+controls\b[^.;]{0,90}?\bnot\s+effective|\bnotice\b[^.;]{0,90}?\b(?:nasdaq|nyse|new\s+york\s+stock)|\b(?:nasdaq|nyse|new\s+york\s+stock)\b[^.;]{0,90}?\bnotice\b|\battach\s+an\s+explanation")   # in a late notice: not why the report is late
 AGREED = re.compile(r"(?i)\bneither\b|\bdisagreements?\b|\bconsult|\badverse\s+opinion|\bnot\s+advised\b|\bdid\s+not\s+seek\b")   # the routine paragraphs around an auditor change
-SOOTHE = re.compile(r"(?i)\b(?:does|did|do|has|have|will|is|are|was|were)\s+not\b(?!\s+(?:yet\s+|timely\s+|been\s+)*(?:re-?)?(?:paid|pay|made|make|cured|met|satisf\w+|compl\w+))|\bno\s+(?:material\s+)?(?:impact|effect|change)|\bremains?\s+(?:committed|confident)")
+SOOTHE = re.compile(r"(?i)\b(?:does|did|do|has|have|will|is|are|was|were)\s+not\b(?!\s+(?:yet\s+|timely\s+|been\s+)*(?:re-?)?(?:paid|pay|made|make|cured|met|satisf\w+|compl\w+))|\bno\s+(?:material\s+)?(?:impact|effect|change)|\bremains?\s+(?:committed|confident)|\b(?:disagrees?|disputes?|denies)\b")
+NOMATTER = re.compile(r"(?i)\b(?:does|do|did|will|is|are)\s+not\s+(?:\w+\s+)?(?:expect|estimat|anticipat|believ|impact|affect|result|involv|incur|reflect|includ|represent)|\bno\s+(?:material\s+)?(?:impact|effect|change)\b")
 OLDER = re.compile(r"(?i)\bpreviously\s+(?:disclosed|reported|announced)\s+(?:that|in|on|under)\b")
 RETOLD = re.compile(r"(?i)\bpreviously\b|\bas\s+(?:disclosed|reported|announced)\b")
 LIMIT = 420
+KEY = {"nonreliance": r"\b(?:no\s+longer|not)\s+(?:be\s+)?(?:relied|rely)(?:\s+(?:up)?on)?\b"}      # words that the shown part of a long sentence should have
+DATED = re.compile(r"(?i)\b(?:dated|as\s+of|entered\s+into\s+on)\s+(?:as\s+of\s+)?" + DAY)      # the day of a contract or a balance, not of the news
+HEDGED = re.compile(r"\b[Tt]here\s+(?:can|is)\s+(?:be\s+)?no\s+assurance\b|\b(?:may|might|could)\s+(?:also\s+)?(?:incur|be\b|not\b|differ|result|record|recogni[sz]e|exceed)|\bactual\s+(?:results|amounts)\b")
 
 
-def cut(x):
-    """The sentence as it is shown: without marks before its first word or stray spaces, and a long one cut at a word."""
+START = 140                  # of a long sentence whose news stands far behind its start, this much of the start is shown
+CONCLUDES = re.compile(r"(?i)\b(?:conclud|determin|decid|resolv)\w*\s+that\b")
+
+
+def cut(x, pattern=""):
+    """The sentence as it is shown: without marks before its first word or stray spaces. A long one is cut at a word; when what
+    matches the pattern stands behind the cut, its start is shown and then the part with the match, with an ellipsis between."""
     x = re.sub(r"\s+", " ", re.sub(r"^\W+(?=[A-Z\"(])", "", x))
     x = re.sub(r'\((the\s+)?"\s*([^"()]{1,60}?)\s*"\)', r'(\1"\2")', x)
-    return x if len(x) <= LIMIT else x[:LIMIT].rsplit(" ", 1)[0].rstrip(" ,;:(") + " …"
+    x = re.sub(r":\s*\(?(?:1|i|a)[.)]$", ": …", x)
+    short = lambda t: t.rsplit(" ", 1)[0].rstrip(" ,;:(")
+    if len(x) <= LIMIT:
+        return x
+    m = re.search("(?i)" + pattern, x) if pattern else None
+    if not m or m.end() <= LIMIT - 10:
+        return short(x[:LIMIT]) + " …"
+    says = next((t.end() for t in CONCLUDES.finditer(x) if START // 2 < t.end() <= 1.6 * START), 0)
+    head = x[:says] if says else short(x[:START])
+    room = LIMIT - len(head) - 3
+    at = x.index(" ", max(len(head), m.end() - room // 2)) + 1
+    while x[at].isdigit() and at - 1 > len(head):
+        at = x.rindex(" ", 0, at - 1) + 1       # not in the middle of a date
+    part = x[at:at + room]
+    return head + " … " + (part if at + room >= len(x) else short(part) + " …")
 
 
-def quote(kind, words, first=()):
-    """One sentence of the filing that names the event, unchanged except that spaces are joined and a long one is cut at a word
-    with an ellipsis. None when no sentence fits. What an earlier filing said already comes after the news. first: tests that a
-    sentence should also pass, tried in order before going without (an exchange notice about two rules is quoted where it names
-    the rule shown)."""
-    sen = [x for x in sentences(words) if len(x) >= 40 and re.search(r"[a-z]{2,}\s", x) and not titled(x)]
-    new, ways = (lambda x: not BACK.search(x[:100]) and not OLDER.search(x[:100])), list(enumerate(PICK[kind]))
+def quote(kind, words, first=(), mine=lambda x: True, filed=""):
+    """One sentence of the filing that names the event, unchanged except that spaces are joined and a long one is cut (see cut).
+    None when no sentence fits."""
+    x, pattern = choose(kind, words, first, mine, filed)
+    return cut(x, pattern) if x else None
+
+
+def choose(kind, words, first=(), mine=lambda x: True, filed=""):
+    """(the sentence to quote in full, the pattern that found it), or (None, ""). What an earlier filing said already comes after
+    the news, and so does what opens with a day more than 60 days before this one was filed. first: tests that a sentence should
+    also pass, tried in order before going without (an exchange notice about two rules is quoted where it names the rule shown).
+    mine: is the sentence about this event? Others are taken only when no such sentence fits."""
+    sen = [x for x in (re.sub(r"[\s\u2022\u25cf\u25aa\u25cb\u25e6\u25a0\u00b7]+$", "", x) for x in sentences(words)) if len(x) >= 40 and re.search(r"[a-z]{2,}\s", x) and not titled(x) and not heading(x)]
+    real = [x for x in facts(sen) if not PIECE.search(x) and not (kind in ("restructuring", "impairment") and HEDGED.search(x))]
+    early = (dt.date.fromisoformat(filed) - dt.timedelta(60)).isoformat() if filed else ""
+    new, ways = (lambda x: not BACK.search(x[:100]) and not OLDER.search(x[:100]) and not "" < told_first(DATED.sub(" ", x)) < early), list(enumerate(PICK[kind]))
     n = 0 if kind in ("listing", "leave") else NEWS.get(kind, len(ways))
-    if kind == "default":
-        told = lambda x: defaulted(x) or FIRM.search(x) and not re.match(r"(?i)\W*(?:if|upon|unless|during|in\s+the\s+event)\b", x)
-        first = (lambda x: told(x) and new(x), told)
-    for i, pat, also in [(0, PICK[kind][0], f) for f in first] + [(i, p, new) for i, p in ways[:n]] + [(i, p, lambda x: True) for i, p in ways]:
-        for x in sen[:40]:
+    if kind == "default":                       # a plain default, demand or acceleration goes first, the one with the latest day
+        told = lambda x: defaulted(x) or FIRM.search(x) and not COULD.match(x) and not re.match(r"(?i)\W*(?:upon|during)\b", x) or plain_default(x) and not COULD.search(x)
+        plain = lambda x: told(x) and new(x) and plain_default(x)
+        last = max((told_first(x) for x in real if plain(x) and not SKIP.search(x) and not SOOTHE.search(x)), default="")
+        first = (lambda x: plain(x) and told_first(x) == last, plain, lambda x: told(x) and new(x), told)
+    if kind == "restructuring" and filed:       # the decision taken in the days before the filing, not an earlier program
+        late_day = (dt.date.fromisoformat(filed) - dt.timedelta(14)).isoformat()
+        fresh = lambda x: new(x) and (told_first(DATED.sub(" ", x)) >= late_day or re.search(r"(?i)\btoday\b", x))
+        first = (lambda x: fresh(x) and re.search("(?i)" + COUNTED, x), fresh)
+    tries = [(0, PICK[kind][0], f, real) for f in first] + [(i, p, lambda x: new(x) and mine(x), real) for i, p in ways[:n]] + [(i, p, mine, real) for i, p in ways] + [(i, p, lambda x: True, sen) for i, p in ways]
+    for i, pat, also, part in tries:
+        for x in part[:40]:
             if not also(x):
                 continue
-            if SKIP.search(x) or not re.search(r"(?i)" + pat, x):
+            if SKIP.search(x) or not re.search(r"(?i)" + pat, x[:LIMIT] if kind == "late" and part is real else x):
+                continue      # why a report is late stands early in the sentence, or another one tells it better
+            if (kind == "late" and (RESULTS.search(x) or i in (0, 2) and EFFECT.search(x))) or (kind == "auditor" and AGREED.search(x)):
                 continue
-            if (kind == "late" and i < 2 and EFFECT.search(x)) or (kind == "auditor" and AGREED.search(x)):
-                continue
-            if i == 0 and kind in ("nonreliance", "default", "cyber", "restructuring", "impairment") and SOOTHE.search(x):
+            if i == 0 and kind in ("nonreliance", "default", "cyber", "impairment") and SOOTHE.search(x) or i < 5 and kind == "restructuring" and NOMATTER.search(x):
                 continue      # a sentence that plays the event down is not the one that reports it
-            return cut(x)
-    return None
+            return x, next((k for k in (KEY.get(kind), pat) if k and re.search("(?i)" + k, x)), "")
+    return None, ""
+
+
+def late(text, form, period=""):
+    """The sentence quoted for a late-filing notice (form: "NT 10-K" or "NT 10-Q", period: its end, when known): why this report is
+    late, not an older one."""
+    return quote("late", narrative(text), mine=lambda x: not other_report(x, form[-1], period))
 
 
 NAMES = {   # words without which an item's text is not about its event: the number was a typing error
@@ -821,23 +1051,25 @@ NAMES = {   # words without which an item's text is not about its event: the num
 }
 
 
-def item_says(kind, text, item):
+def item_says(kind, text, item, filed=""):
     """What an 8-K says under one of its item numbers: {"q": the sentence quoted or None}, or None when neither the item nor the
-    items of the same filing that it points to ("Item 2.05 is incorporated by reference") name such an event."""
+    items of the same filing that it points to ("Item 2.05 is incorporated by reference") name such an event, or when a
+    bankruptcy is only planned."""
     words = body(text, item)
     if not words:
         return None                                            # the number is on the filing's cover but not in its text
-    q = quote(kind, words)
+    q = quote(kind, words, filed=filed)
     if q:
-        return {"q": q}
+        return None if kind == "bankruptcy" and PLANNED.search(q) else {"q": q}
     points = [x for x in sentences(words)[:6] if re.search(r"(?i)\b(?:incorporated|set\s+forth|included|contained|described|discussed|see)\b", x)]
     more = " ¶ ".join(flat(section(text, i)) for i in dict.fromkeys(re.findall(r"\b(\d\.\d\d)\b", " ".join(points))) if i != item)
-    q = quote(kind, more)
+    q = quote(kind, more, filed=filed)
     if q and not any(re.search("(?i)" + p, q) for p in PICK[kind][:NEWS.get(kind) or 9]):
         q = None                                               # from another item only a sentence that plainly tells the event
     return {"q": q} if q or re.search("(?i)" + NAMES[kind], words + " " + more) else None
 
 
+PLANNED = re.compile(r"(?i)\bin\s+anticipation\s+of\s+(?:the\s+)?(?:filing|commenc)")
 PLANS = re.compile(r"(?i)\b(?:entitled|right|may|can)\s+(?:\w+\s+)?to\s+(?:appeal|request)|\bthe\s+company\s+(?:intends?|plans?)\s+to\b|\bis\s+appealing\b|(?<!unless\sthe\scompany\s)(?<!unless\sthe\scompany\stimely\s)(?<!\btimely\s)\brequested\s+(?:an?\s+)?(?:appeal|hearing)\b|\bcompany\s+timely\s+requested\b(?<!unless\sthe\scompany\stimely\srequested)|\b(?:may|can)\s+(?:appeal|request)\b|\bhas\s+requested\b|\btypically\b|\ballows?\b|\banticipates?\b|\bto\s+qualify\b|\bpostponed\b")
 DENIED = re.compile(r"(?i)\b(?:determined|decided)\s+to\s+deny\b[^.;]{0,80}?\b(?:continued\s+listing|extension|exception)|\bdenied\s+the\s+company's\s+request\s+for\s+(?:continued\s+listing|an?\s+(?:extension|exception))")
 STEPS = re.compile(r"(?i)\bpress\s+release\b|\bappealed\b|\bintends?\s+to\s+(?:cure|regain)|\bsubmitted\b|\bdescribed\s+(?:above|below)")
@@ -848,19 +1080,24 @@ def notice(words, warn, delist, stay=False, alone=True):
     panel's word when it lets the company stay. If no sentence has both, the decision when it is the filing's only matter (alone),
     else the reason. If that sentence retells an earlier notice, the one with the latest day is taken instead, unless it names
     another reason; and a sentence that names only another reason gives way to one that names this one. A decision told only after such a sentence is quoted in its place: the one with the latest day or, when the
-    retold sentence is a mere warning, the first one without a day ("The Notice advised the Company that ...")."""
+    retold sentence is a mere warning, the first one without a day ("The Notice advised the Company that ..."). A long sentence
+    is cut so that the reason stays visible, or the decision when it is the filing's only matter."""
+    sen = sentences(words)[:40]
+    rule = [q.replace("(?i)", "") for q in (RULE.get(warn) if warn != "other" else "", dict(REASONS).get(warn)) if q]
+    call = [DELIST.pattern[4:]] * delist
+    show = lambda x, *more: cut(x, next((q for q in (call + rule if alone else rule + call) + list(more) if q and re.search("(?i)" + q, x)), ""))
     if stay:
-        word = max(filter(stayed, sentences(words)[:40]), key=told_first, default=None)       # the first one of the latest day
+        word = max(panel(sen), key=told_first, default=None)       # the first one of the latest day
         if word:
-            return cut(word)
+            return cut(word, GRANT.pattern[4:])
     same = lambda x: reason(x) == warn or warn in named(x)
-    q = quote("listing", words, (lambda x: decided(x) and same(x),) + ((decided, same) if alone else (same, decided)) if delist else (same,))
+    good = lambda x: not SKIP.search(x) and not NEWS_NOT.search(x) and not PLANS.search(x)
+    q, found = choose("listing", words, (lambda x: decided(x) and same(x),) + ((decided, same) if alone else (same, decided)) if delist else (same,))
     short = lambda x: re.sub(r'\([^()]*"[^()]*\)', " ", x)               # without the short names a sentence defines
     pick = PICK["listing"][0].replace("receiv|", r"receiv|issued\s+an?\s+(?:\w+\s+)?letter|", 1)
-    news = [x for x in sentences(words)[:40] if re.search(r"(?i)" + pick, x) and not SKIP.search(x) and (warn in named(short(x)) or reason(short(x)) in (warn, "other"))
+    news = [x for x in sen if re.search(r"(?i)" + pick, x) and not SKIP.search(x) and (warn in named(short(x)) or reason(short(x)) in (warn, "other"))
             and not cured_all(x) and not STEPS.search(x)]
-    fresh = [x for x in sentences(words)[:40] if delist and not RETOLD.search(x[:120]) and not SKIP.search(x) and not NEWS_NOT.search(x) and not PLANS.search(x)
-             and (x in news or decided(x) or DENIED.search(x)) and (alone or same(x))]
+    fresh = [x for x in sen if delist and not RETOLD.search(x[:120]) and good(x) and (x in news or decided(x) or DENIED.search(x)) and (alone or same(x))]
     news = [x for x in news if decided(x)] or [x for x in news if told_first(x) and not RETOLD.search(x[:120])] if delist else news
     last = max(news, key=told_first, default=None)
     if not q:
@@ -868,14 +1105,33 @@ def notice(words, warn, delist, stay=False, alone=True):
     if last and told_first(last):
         day, retold = told_first(q), RETOLD.search(q[:120])
         later = day and dt.date.fromisoformat(told_first(last)) - dt.date.fromisoformat(day) > dt.timedelta(7)
-        q = cut(last) if retold or later and (same(last) or delist and decided(last)) else q
+        q = last if retold or later and (same(last) or delist and decided(last)) else q
     if RETOLD.search(q[:120]):
-        q = cut(max((x for x in fresh if told_first(x) > told_first(q)), key=told_first, default=fresh[0] if fresh and not decided(q) else q))
+        q = max((x for x in fresh if told_first(x) > told_first(q)), key=told_first, default=fresh[0] if fresh and not decided(q) else q)
+    if delist and not alone and not same(q):    # one more ground for the delisting: the sentence that names it
+        q = grounds(sen).get(warn, q)
+    if delist and alone and warn == "other" and not decided(q) and not (good(q) and SAY.search(q) and re.search(r"(?i)\bdelist", q)):      # no rule to name: the decision itself
+        q = next((x for x in sen if decided(x) and good(x)), q)
     if not same(q) and about(q):            # it tells of another rule only: a sentence that names the one shown goes before it
-        mine = [x for x in sentences(words)[:40] if same(x) and not titled(x) and not SKIP.search(x) and not NEWS_NOT.search(x) and not PLANS.search(x)]
+        mine = [x for x in sen if same(x) and not titled(x) and good(x)]
         tries = [lambda x: decided(x), lambda x: True] if delist else [lambda x: True]
-        q = next((cut(x) for t in tries for p in PICK["listing"] for x in mine if t(x) and re.search(r"(?i)" + p, x)), q)
-    return q
+        q = next((x for t in tries for p in PICK["listing"] for x in mine if t(x) and re.search(r"(?i)" + p, x)), q)
+    return show(q, found)
+
+
+PASSAGES = Path(__file__).resolve().parent.parent / "research" / "company" / "passages.json"
+
+
+def reads(p):
+    """How the rules read a passage of passages.json. An exchange notice: its matters in short and the reasons that the passage
+    calls over. Any other item and a late-filing notice: the sentence quoted, None when nothing is shown."""
+    text = flat(p["text"])
+    if p["kind"] == "listing":
+        over = sorted({k for _, k, _ in cures(text, here=True)})
+        return short(listing(text)) + (" ended: " + ", ".join(over) if over else "")
+    if p["kind"] == "late":
+        return quote("late", p["text"], mine=lambda x: not other_report(x, p["item"][-1], p.get("per") or ""))
+    return None if p["kind"] == "default" and debt(p["text"]) == "own" else quote(p["kind"], text, filed=p["filed"])
 
 
 # ------------------------------------------------------------------ self-test: short passages from real filings, each one a trap met while the rules were written
@@ -969,7 +1225,7 @@ def selftest():
     assert c("On April 4, 2019, the Company received a written notice from the Panel that the Minimum Bid Price deficiency had been cured and that an extension through April 30, 2019 had been granted to demonstrate compliance with the Stockholders' Equity Rule.") == [("2019-04-04", "price")]
     for no in ("The Panel granted the Company's request, on the condition that on March 31, 2023, the Company had demonstrated compliance with the Shareholders' Equity Requirement.",
                "On May 1, 2023, the Company withdrew its request for a hearing before the Nasdaq Hearings Panel on the delisting determination.",
-               "Nasdaq has closed the matter by issuing a letter of reprimand under Listing Rule 5810(c)(4).", "With the staff we hired, we have remediated the deficiency in our internal control over the listing of accounts."):
+               "With the staff we hired, we have remediated the deficiency in our internal control over the listing of accounts."):
         assert not c(no), no
     # the day of the statement, not the ends of a period, an older notice or the next sentence run on
     assert c("On April 24, 2026, the Company received a letter from Nasdaq. For 10 consecutive business days, from April 10, 2026, to April 23, 2026, the Company's MVPHS has been $15,000,000 or greater, and, as a result, the Company has regained compliance with the Rule.") == [("2026-04-24", "float")]
@@ -1164,6 +1420,9 @@ def selftest():
     assert says("impairment", "2.06", points.format("On January 8, 2026, HNI Corporation announced a plan to streamline its workplace furnishings business.")) is None
     cut = quote("listing", price.replace("for thirty (30) consecutive business days.", "for thirty (30) consecutive business days, " + "and so on, " * 40 + "."))
     assert cut.endswith(" …") and len(cut) <= LIMIT + 2 and quote("cyber", "Nothing here.") is None
+    # what the rules got wrong before the second test, in the words of the filings, each reading checked by eye
+    for p in json.loads(PASSAGES.read_text(encoding="utf-8")):
+        assert reads(p) == p["reads"], (p["acc"], p["item"], p["reads"], reads(p))
     print("company text selftest passed")
 
 

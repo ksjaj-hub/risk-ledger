@@ -149,13 +149,14 @@ def wanted(co, today):
     return out
 
 
-def reading(form, items, raw):
+def reading(form, items, raw, filed=""):
     """What one filing says, by the fixed rules of company_text. Stored once in research/company/read/, never re-read."""
     if form in REMOVAL:
         return {"shares": ct.removes_shares(raw)}
     text = ct.clean(raw)
     if form.startswith("NT"):
-        return {"q": ct.quote("late", ct.narrative(text))}
+        per, (lo, hi) = ct.period_of(text), WINDOW[form]
+        return {"q": ct.late(text, form, per if not (filed and per) or lo <= o(filed) - o(per) <= hi else "")}      # a period typed wrong says nothing
     out = {}
     if form == "8-K":
         for i in items:
@@ -170,11 +171,12 @@ def reading(form, items, raw):
                               **({"lift": f["lift"], "q": ct.notice(words, "other", False, True)} if f["lift"] else {})}
                 elif f["stay"]:
                     out[i] = {"stay": True, "q": ct.notice(words, "other", False, True)}
+                out[i] = {**out[i], "move": True} if f["move"] else out[i]
             elif i == "2.04":
                 k = ct.debt(words)
-                out[i] = {"debt": k, "q": ct.quote("default", words)} if k == "default" else {"debt": k}
+                out[i] = {"debt": k, "q": ct.quote("default", words, filed=filed)} if k == "default" else {"debt": k}
             else:
-                out[i] = ct.item_says(ITEM[i], text, i)
+                out[i] = ct.item_says(ITEM[i], text, i, filed)
     elif form.endswith("/A"):
         out["restates"] = ct.restates(text)
     said = [[d, k, s[:300]] for d, k, s in ct.cures_in(text)]
@@ -293,10 +295,11 @@ def cures_of(co, R, today):
 def listing_events(co, R, today, late):
     """Exchange notices, one event for each listing rule a filing names. A warning stays open until a later filing says the company
     is back in compliance with that rule (or, for a missing report, until the report is filed), or until the shares leave the
-    exchange ("gone": Form 25, else the SEC's own list of exchanges). Board-seat notices and a company's own decision to leave are
+    exchange ("gone": Form 25, else the SEC's own list of exchanges). When the company goes to another US exchange, or is on one
+    again three months later, that Form 25 closes the warning (mv). Board-seat notices and a company's own decision to leave are
     dated facts, the latter until its Form 25 is filed. An exchange's decision to remove the shares marks the event (x: its day, xa: the filing); a hearings panel that
     lets the company stay takes the mark off (g, ga) until a new decision."""
-    said, out, cur, told = cures_of(co, R, today), [], {}, {}
+    said, out, cur, told, moved = cures_of(co, R, today), [], {}, {}, ""
 
     def settle(e, upto):
         """Close e if something ended it by the day `upto`. What the notice itself says is already in its reading."""
@@ -325,6 +328,7 @@ def listing_events(co, R, today, late):
         f = (R.get(x.acc) or {}).get("3.01") if x.form == "8-K" and x.filed <= today else None
         if not f:
             continue
+        moved = x.filed if f.get("move") else moved
         for e in cur.values():
             settle(e, x.filed)
         live = lambda e: e["st"] in ("open", "dated") and o(x.filed) - o(e.get("last", e["on"])) <= YEAR
@@ -361,7 +365,10 @@ def listing_events(co, R, today, late):
     for e in out:
         y = next((r for r in co["rows"] if r.form in REMOVAL and e["on"] <= r.filed <= today and (R.get(r.acc) or {}).get("shares")), None)
         settle(e, y.filed if y else today)
-        if y and (e["st"] == "open" or e["r"] == "leave"):
+        if y and e["st"] == "open" and (moved and 0 <= o(y.filed) - o(moved) <= 60 or any(z in US_EXCH for z in co["exchanges"][:1]) and o(today) - o(y.filed) > 90):
+            close(e, y)
+            e.update(by="Form 25", mv=True)
+        elif y and (e["st"] == "open" or e["r"] == "leave"):
             e.update(st="gone", off=y.filed, by=y.form, c=link(y))
         elif e["st"] == "open" and co["exchanges"] and not any(z in US_EXCH for z in co["exchanges"]):
             e["st"] = "gone"                    # the SEC's own list no longer shows a US exchange for the company
@@ -492,7 +499,7 @@ def need(co, R, today, skip=()):
         elif e.get("r") == "leave":
             out += [(r, []) for r in span if r.form in REMOVAL]
         elif e["k"] == "listing" and e["st"] != "dated":
-            out += [(r, []) for r in span if r.form in ("8-K",) + REMOVAL] or [(r, []) for r in span if e["st"] != "closed" and r.form in PERIODIC + AMENDED]
+            out += [(r, []) for r in span if r.form in ("8-K",) + REMOVAL] or [(r, []) for r in span if (e["st"] != "closed" or e.get("mv")) and r.form in PERIODIC + AMENDED]
     return list({r.acc: (r, i) for r, i in out}.values())
 
 
@@ -506,7 +513,7 @@ def read_all(jobs, R, stop):
             if time.time() > stop:
                 return job, "out of time"
             try:
-                return job, pool.submit(reading, r.form, items, get(doc_url(cik, r.acc, re.sub(r"^xsl[^/]+/", "", r.doc)))).result()
+                return job, pool.submit(reading, r.form, items, get(doc_url(cik, r.acc, re.sub(r"^xsl[^/]+/", "", r.doc))), r.filed).result()
             except Exception as e:  # noqa: BLE001
                 return job, (f"http {e.code}" if hasattr(e, "code") else f"{type(e).__name__} {e}"[:80])
         for n, ((cik, r, _), got) in enumerate(net.map(one, jobs), 1):
@@ -895,6 +902,19 @@ def selftest():
     assert say(one(c, R), "st", "off") == ("dated", None) and [r.form for r, _ in need(c, R, T)] == ["25"]
     R[acc(c, 1)] = {"shares": True}
     assert say(one(c, R), "r", "st", "off", "by") == ("leave", "gone", "2026-07-31", "25"), "its own decision to leave ends with Form 25"
+    # its own move to another US exchange, or new shares listed after a bankruptcy: the Form 25 ends the old warning, not the trading
+    c = co(("8-K", "2026-04-22", "", "3.01"), ("8-K", "2026-10-10", "", "3.01"), ("25-NSE", "2026-10-20", ""))
+    R = {acc(c, 0): w("size"), acc(c, 1): {"3.01": {"move": True}}, acc(c, 2): {"shares": True}}
+    assert say(one(c, R), "st", "off", "by", "mv") == ("closed", "2026-10-20", "Form 25", True)
+    assert say(one(c, {**R, acc(c, 1): {"3.01": {}}}), "st", "mv") == ("gone", None)
+    c = co(("8-K", "2026-04-22", "", "3.01"), ("10-Q", "2026-08-05", "2026-06-30"), ("8-K", "2026-10-10", "", "3.01"), ("25", "2026-10-20", ""))
+    R = {acc(c, 0): w("price"), acc(c, 2): {"3.01": {"move": True}}, acc(c, 3): {"shares": True}}
+    assert [r.form for r, _ in need(c, R, T)] == ["10-Q"], "a report before the move may tell of an earlier end"
+    R[acc(c, 1)] = {"cures": [["2026-06-08", "price", "s"]]}
+    assert say(one(c, R), "st", "off", "by", "mv") == ("closed", "2026-06-08", "10-Q", None)
+    c = co(("8-K", "2026-04-22", "", "3.01"), ("25-NSE", "2026-05-20", ""))
+    R = {acc(c, 0): w("other!"), acc(c, 1): {"shares": True}}
+    assert say(one(c, R), "st", "mv") == ("closed", True) and one({**c, "exchanges": ["OTC", "NYSE"]}, R)["st"] == "gone", "its notes may still be on an exchange"
     # one filing, two rules; a panel that lets the company stay lifts the decision, a later decision counts again
     c = co(("8-K", "2026-03-02", "", "3.01"), ("8-K", "2026-04-01", "", "3.01"), ("8-K", "2026-06-01", "", "3.01"), ("8-K", "2026-09-01", "", "3.01"), ("8-K", "2026-10-01", "", "3.01"))
     show = lambda R: [say(e, "r", "n", "on", "x", "g", "q") for e in judge(c, R, T)]
