@@ -126,6 +126,14 @@
 "sources": [
 "https://aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war"
 ]
+},
+{
+"date": "2026-12-23",
+"status": "open",
+"note": "Reuters, 2026-12-21 (read as republished by bdnews24, byline 'Reuters'): 'A bulk carrier and a tanker were struck by unknown projectiles in separate incidents in the Strait of Hormuz, causing fires on board both vessels, the United Kingdom Maritime Trade Operations (UKMTO) said on Monday.' The tanker fire 'had been extinguished'; no casualties or environmental impact were reported. The attacker is not named. The 60-day count of days without a reported attack restarts from 2026-12-21. The strait is not reported closed to all traffic. Conditions and forecast unchanged.",
+"sources": [
+"https://bdnews24.com/world/middle-east/shb0oxdle6"
+]
 }
 ],
 "unconfirmed_facts": [
@@ -153,7 +161,7 @@
 {
 "side": "resolved",
 "measure": "60 days in a row with no reported attack on commercial shipping in or around the Strait of Hormuz",
-"latest": "0 of 60. Last reported incident: 2026-12-17, a tanker struck by an unknown projectile while trying to cross the Strait of Hormuz; maritime security sources told Reuters at least eight tankers were hit by Iran over 24 hours",
+"latest": "0 of 60. Last reported incidents: a bulk carrier and a tanker struck by unknown projectiles in the Strait of Hormuz, both set on fire, reported by UKMTO on 2026-12-21 (Reuters)",
 "state": "not_met"
 },
 {

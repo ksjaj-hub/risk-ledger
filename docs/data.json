@@ -461,7 +461,7 @@
 "A ceasefire with every sanction still in place: the limits on Russian oil, tankers and banks are what reach prices"
 ],
 "last_date": "2026-11-30",
-"checked": "2026-12-22",
+"checked": "2026-12-23",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -784,7 +784,7 @@
 "A hike that was fully priced in being delivered as expected"
 ],
 "last_date": "2026-12-11",
-"checked": "2026-12-22",
+"checked": "2026-12-23",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -832,7 +832,7 @@
 "The yield gap to Germany narrowing for a few days"
 ],
 "last_date": "2026-12-21",
-"checked": "2026-12-22",
+"checked": "2026-12-23",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -993,7 +993,7 @@
 "Verbal warnings by officials against excessive currency moves"
 ],
 "last_date": "2026-12-22",
-"checked": "2026-12-22",
+"checked": "2026-12-23",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1156,7 +1156,7 @@
 "A few weeks of lower oil prices: the bank noted that oil had eased and still judged inflation risks to the upside"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-22",
+"checked": "2026-12-23",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -1192,7 +1192,7 @@
 "A statement that the banks are resilient: IMF staff said so in the same document that reports the fall in reserves"
 ],
 "last_date": "2026-12-14",
-"checked": "2026-12-22",
+"checked": "2026-12-23",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -1302,7 +1302,7 @@
 "Reports that licenses 'will be granted' without confirmed resumed shipments"
 ],
 "last_date": "2026-11-27",
-"checked": "2026-12-22",
+"checked": "2026-12-23",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1410,7 +1410,7 @@
 "Reports of talks or delays without a published change to the proposed rates"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-22",
+"checked": "2026-12-23",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1447,8 +1447,8 @@
 "Announcements of talks without a ceasefire",
 "Single-day falls in oil prices"
 ],
-"last_date": "2026-12-21",
-"checked": "2026-12-22",
+"last_date": "2026-12-23",
+"checked": "2026-12-23",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1481,6 +1481,16 @@
 "",
 "https://aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war",
 "Reuters reporting of 2026-12-17 (read as published by Al Jazeera, credited 'Al Jazeera Staff and Reuters'): 'Maritime security sources told Reuters that at least eight of the tankers were hit by Iran' over a 24-hour period, near Basra, off…"
+],
+[
+"2026-12-23",
+"open",
+"open",
+-2,
+"",
+"",
+"https://bdnews24.com/world/middle-east/shb0oxdle6",
+"Reuters, 2026-12-21 (read as republished by bdnews24, byline 'Reuters'): 'A bulk carrier and a tanker were struck by unknown projectiles in separate incidents in the Strait of Hormuz, causing fires on board both vessels, the United Kingdom…"
 ]
 ]
 },
@@ -1936,7 +1946,7 @@
 "theme": {
 "main": "2026-fed-rate-hikes",
 "since": "2026-12-14",
-"reviewed": "2026-12-22"
+"reviewed": "2026-12-23"
 },
 "short": {
 "2026-ai-buildout-financing": {
@@ -3241,8 +3251,8 @@
 "cards/2026-us-appropriations-lapse.ko.json": "d2cf55",
 "cards/2026-us-excess-capacity-tariffs.json": "c9f12a",
 "cards/2026-us-excess-capacity-tariffs.ko.json": "ff1b60",
-"cards/2026-us-iran-war-oil.json": "181865",
-"cards/2026-us-iran-war-oil.ko.json": "0017e2",
+"cards/2026-us-iran-war-oil.json": "59f95a",
+"cards/2026-us-iran-war-oil.ko.json": "3683d3",
 "cards/2026-us-private-credit-defaults.json": "a15516",
 "cards/2026-us-private-credit-defaults.ko.json": "676711",
 "cards/2027-us-debt-limit.json": "8a7b17",
