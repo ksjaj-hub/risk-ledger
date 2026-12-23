@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""The reading tests of the company events (research/company/preregistration.json, "test" and "second_test"), on filings not read
-while the rules were written. The first one failed on 2026-12-23 (55 of 60, 57 needed); its files stay as they are.
+"""The reading tests of the company events ("test" in research/company/preregistration.json and preregistration2.json), on filings
+not read while the rules were written. The first one failed on 2026-12-23 (55 of 60, 57 needed); its files stay as they are.
 
   python scripts/company_test.py sample --zip FILE   # judge every company as of the test day, draw the sample -> test2_sample.json (once)
   python scripts/company_test.py results             # test2_marks.json (one mark per sampled event) -> test2_results.json
@@ -15,12 +15,13 @@ import company_events as ce
 import company_rates as cr
 
 FIELDS = ("event", "date", "status", "quote")
+PLANS = {1: "preregistration.json", 2: "preregistration2.json"}
 
 
 def use(n):
-    """Choose the test: its registered block and its three files."""
+    """Choose the test: the block that its registration fixed and its three files."""
     global T, SAMPLE, MARKS, RESULTS
-    T = ce.PLAN.get({1: "test", 2: "second_test"}[n], {})
+    T = json.loads((ce.RD / PLANS[n]).read_text(encoding="utf-8"))["test"]
     SAMPLE, MARKS, RESULTS = (ce.RD / f"test{n}_{x}.json" for x in ("sample", "marks", "results"))
 
 

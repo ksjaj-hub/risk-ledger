@@ -2,7 +2,8 @@
 """Ticker box: what each US-listed company itself has reported to the SEC that is still open, and what closes it.
 
 Ten kinds of event, read from the SEC's own form types and 8-K item numbers, then from the words of the filing (scripts/
-company_text.py). Rules, sizes, test and pass marks: research/company/preregistration.json, committed before the test was run.
+company_text.py). Rules, sizes, test and pass marks: research/company/preregistration2.json, committed before the second test was run
+(preregistration.json is the first version, whose test failed).
 Facts from filings, never a score, never a price claim.
 
   python scripts/company_events.py fetch            # new SEC bulk file? read it, read new filings, rewrite docs/e, append log.csv
@@ -23,7 +24,7 @@ import company_text as ct
 ROOT = Path(__file__).resolve().parent.parent
 RD, OUT = ROOT / "research" / "company", ROOT / "docs" / "e"
 LOG, READ = RD / "log.csv", RD / "read"
-PLAN = json.loads((RD / "preregistration.json").read_text(encoding="utf-8")) if (RD / "preregistration.json").exists() else {}
+PLAN = json.loads((RD / "preregistration2.json").read_text(encoding="utf-8"))
 UA = os.environ.get("SEC_USER_AGENT") or "AFMX risk-ledger AFMX.risk@gmail.com"
 BULK = "https://www.sec.gov/Archives/edgar/daily-index/bulkdata/submissions.zip"
 LISTED = "https://www.sec.gov/files/company_tickers_exchange.json"

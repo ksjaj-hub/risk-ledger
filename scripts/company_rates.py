@@ -3,7 +3,7 @@
 
 A count of past cases, not this company's odds and not a forecast. One case = a company's first event of a kind in 365 days; the
 outcome is looked for in the 365 days after it. The comparison is the average company of the same size: every annual report filed in
-the same ten years is one case. Definitions and the line shown per kind: research/company/preregistration.json, "base_rates".
+the same ten years is one case. Definitions and the line shown per kind: research/company/preregistration2.json, "base_rates".
 
   python scripts/company_rates.py --zip FILE   # one-off, from the SEC's bulk file; the first time it also reads about 11,500 old
                                                # exchange notices and debt filings (research/company/history.csv keeps the readings)
@@ -235,7 +235,7 @@ def run(path):
         sys.exit("too many old filings could not be read; run again")
     at = size_at(floats())
     C = [c for co in cos for c in cases(co, H, at)]
-    B = {"note": "Counts of past cases, 2015 to 2024. Definitions: preregistration.json, base_rates. Written by scripts/company_rates.py; do not edit by hand.",
+    B = {"note": "Counts of past cases, 2015 to 2024. Definitions: preregistration2.json, base_rates. Written by scripts/company_rates.py; do not edit by hand.",
          "bulk_file": ce.dt.datetime.fromtimestamp(os.path.getmtime(path), ce.dt.timezone.utc).strftime("%Y-%m-%d"), "companies": len(cos), "unread": failed,
          "days": DAYS, "next_year": table(C), "closing": closings(C)}
     ce.write(RATES, json.dumps(B, indent=1) + "\n")

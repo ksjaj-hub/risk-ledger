@@ -128,7 +128,7 @@ def sentences(t):
         head = t[at:m.start()]
         if "¶" in m.group(0) and (re.search(r"\((?:the\s+)?[\"']?\s*$", head) or re.match(r"[\"']?\s*\)|\((?:the\s+)?\"[^\"()]{1,60}\"\)", t[m.end():])):
             continue                                       # a line break inside a short name's bracket: (the "Notice")
-        if "¶" not in m.group(0) and ABBR.search(t[at:m.end()].rstrip()) and not (STARTS.match(t[m.end():]) and not re.search(r"(?<!\d-)\b[A-Z]\.$", head)):
+        if "¶" not in m.group(0) and ABBR.search(t[at:m.end()].rstrip()) and not (STARTS.match(t[m.end():]) and not re.search(r"(?<!\d-)\b[A-Z]\.$", head)) and not re.match(r"During\s+(?:the|our|its)\b", t[m.end():]):
             continue
         if "¶" not in m.group(0) and re.match(r"(?:Inc|Corp|Ltd|LLC|Co)\b\.?,?\s*(?:\(|[a-z])", t[m.end():]):
             continue                                       # a stray period inside a company's name: "RYVYL. Inc. (the "Company") received"
@@ -254,7 +254,7 @@ HELD = r"(?:5550\s?\(a\)\([345]\)|5450\s?\(a\)\(2\)|5450\s?\(b\)\s?\(\d(?:\s?(?:
 WORTH = r"(?<!book\sor\s)market\s+(?:value|capitali[sz]ation)(?!\s+(?:of|for)\s+(?:(?:the|its|our|a)\s+)?(?:company's\s+)?(?:common\s+stock\s+)?(?:publicly|held\s+by))"
 REASONS = (   # tried in this order on the first warning sentence, then on all of them
     ("late", r"(?:\blate\s+filers?\b|timely\s+fil(?!\w*\s+(?:an?\s+|its\s+)?(?:\w+\s+){0,2}(?:request|appeal))|(?:fail\w*|not|delay\w*|because)\b[^.]{0,60}\bfil(?:e|ed|ing)\b[^.]{0,120}(?:form\s+10-[kq]|periodic|annual\s+report|quarterly\s+report)|(?:\b10-[kq]|annual\s+report|quarterly\s+report)\b[^.]{0,120}\bnot\s+(?:been\s+)?(?:timely\s+)?filed|\bfilings?\s+requirements?\b|(?-i:\bFilings?\s+Rule\b)|not\s+received\s+the\s+company's\s+form|delinquen\w*\s+(?:in\s+)?(?:\w+\s+){0,3}(?:fil|report|form|10-|annual\s+report|quarterly)|filing\s+delinquenc|5250\s?\(c\)|802\.01\s?e|section\s+1007|periodic\s+(?:filing|reporting)\s+(?:rule|requirement|obligation))"),
-    ("price", r"(?:bid[\s-]+price|(?-i:\bPrice\s+(?:Rule|Requirement|Standard)s?\b)|minimum\s+bid\b|(?:minimum|stock|share|closing|trading)\s+(?:(?:stock|share|closing|trading)\s+)?price\s+(?:(?:continued\s+)?listing\s+)?(?:criteri|requirement|rule|standard)|\$\s?1\.00(?!\d|\s*(?:m|b)illion)|\$1(?![\d,.])(?!\s*(?:m|b)illion)|\$\s?0?\.10(?!\d)|average\s+closing\s+price|closing\s+price|5550\s?\(a\)\(2\)|5450\s?\(a\)\(1\)|802\.01\s?c|share\s+price|low\s+(?:selling\s+)?price|1003\s?\(f\)\(v\))"),
+    ("price", r"(?:bid[\s-]+price|(?-i:\bPrice\s+(?:Rule|Requirement|Standard)s?\b)|minimum\s+bid\b|(?:minimum|stock|share|closing|trading)\s+(?:(?:stock|share|closing|trading)\s+)?price\s+(?:(?:continued\s+)?listing\s+)?(?:criteri|requirement|rule|standard)|\$\s?1\.00(?!\d|\s*(?:m|b)illion)|\$1(?![\d,.])(?!\s*(?:m|b)illion)|\$\s?0?\.10(?!\d)|average\s+closing\s+price|closing\s+price|5550\s?\(a\)\(2\)|5450\s?\(a\)(?:\(1\)|~\(2\))|802\.01\s?c|share\s+price|low\s+(?:selling\s+)?price|1003\s?\(f\)\(v\))"),
     ("float", r"(?:publicly[\s-]+held|mvphs|round\s+lot|public\s+(?:share)?holders|public\s+float|minimum\s+number\s+of|total\s+holders?\b|\d+\s+holders|" + HELD + ")"),
     ("size", r"(?:holders?'?s?'?\s+(?:equity|deficit)|" + WORTH + r"|mvls|(?!" + HELD + r")(?:5550|5450)\s?\(b\)|802\.01\s?b\b|net\s+income\s+from\s+continuing|total\s+assets|1003\s?\(a\)|\bequity\s+(?:rule|requirement|standard))"),
     ("board", r"(?:audit\s+committee|independent\s+directors?|to\s+be\s+independent|compensation\s+committee|nominating|56(?:05|15|20|35)|303a|annual\s+(?:meeting|stockholders|shareholders)|(?:share|stock)holder\s+approval|corporate\s+governance\s+(?:requirement|rule|standard|listing|deficienc))"),
@@ -263,7 +263,7 @@ REASONS = (   # tried in this order on the first warning sentence, then on all o
 
 RULE = {   # a rule named beyond doubt, by its number or its usual name
     "late": r"(?i)5250\s?\(c\)|(?-i:\b(?:Filings?|Reporting)\s+(?:Rule|Requirement)s?\b)|802\.01\s?e|section\s+1007|134\s+and\s+1101|(?:\bfail\w*\s+to\s+(?:timely\s+)?file|\bdelay\w*\s+in\s+(?:the\s+)?filing|\bnot\s+(?:yet\s+)?(?:timely\s+)?filed)\b.{0,140}?(?:\b10-[kq]\b|annual\s+report|quarterly\s+report|periodic)|(?:\b10-[kq]|annual\s+report|quarterly\s+report)\b[^.]{0,120}\bnot\s+(?:been\s+)?(?:timely\s+)?filed",
-    "price": r"(?i)\bbid\s+price\s+(?:rule|requirement)|(?-i:\bPrice\s+(?:Rule|Requirement|Standard)s?\b)|\bbid\s+price\b[^.]{0,80}\$\s?(?:1(?![\d,])(?!\.[1-9])|0?\.10\b)|\$\s?1\.00[^.]{0,60}\bbid\s+price|5550\s?\(a\)\(2\)|5450\s?\(a\)\(1\)|802\.01\s?c|1003\s?\(f\)\(v\)",
+    "price": r"(?i)\bbid\s+price\s+(?:rule|requirement)|(?-i:\bPrice\s+(?:Rule|Requirement|Standard)s?\b)|\bbid\s+price\b[^.]{0,80}\$\s?(?:1(?![\d,])(?!\.[1-9])|0?\.10\b)|\$\s?1\.00[^.]{0,60}\bbid\s+price|5550\s?\(a\)\(2\)|5450\s?\(a\)(?:\(1\)|~\(2\))|802\.01\s?c|1003\s?\(f\)\(v\)",
     "size": r"(?i)(?!" + HELD + r")(?:5550|5450)\s?\(b\)|holders'?\s+equity\s+(?:rule|requirement|standard)|\bmvls\b|802\.01\s?b|1003\s?\(a\)|market\s+value\s+of\s+(?:the\s+company's\s+|our\s+)?listed\s+securities|minimum\s+(?:\$?[\d.,]+\s+(?:million\s+)?(?:in\s+)?)?(?:stock|share)holders'?\s+equity",
     "float": r"(?i)" + HELD + r"|\bmvphs\b|(?:market\s+value|capitali~?[sz]ation)\s+(?:of|attributable\s+to)\s+(?:the\s+company's\s+|its\s+|our\s+)?publicly[\s-]+held|publicly[\s-]+held\s+shares\s+(?:rule|requirement)|round\s+lot|(?:public|total)\s+holders?\s+(?:rule|requirement)|(?:minimum\s+of|(?:fewer|less)\s+than|at\s+least)\s+\d+\s+(?:\w+\s+){0,2}(?:share|stock)?holders|\b\d[\d,]{4,}\s+publicly[\s-]+held\s+shares",
     "board": r"(?i)56(?:05|15|20|35)\b|303a|\bsections?\s+(?:\d+\s+(?:and|or)\s+)?71[1-3]\b|independent\s+director\w*\s+(?:rule|requirement)|annual\s+meeting\s+(?:rule|requirement)|\bh[eo]ld\s+(?:an|its|the)\s+(?:\d{4}\s+)?annual\s+(?:general\s+)?meeting",
@@ -286,10 +286,18 @@ TWOFOLD = re.compile(r"(?i)(\b802\.01\s?)(B\b)")
 INHAND = re.compile(r"(?i)\bpublicly[\s-]+held\b|\bpublic\s+(?:stock|share|security\s*)?holders\b|\b(?:300|400)\s+(?:\w+\s+){0,2}(?:stock|share)?holders\b")
 
 
+HOLDERS = re.compile(r"(?i)\bpublicly[\s-]+held\b|\bpublic\s+(?:float\b|(?:share|stock|unit|security\s)?holders?\b)|\bround\s+lot|\bholders\s+of\s+record\b|\bholders?\s+(?:rule|requirement)\b|\bnumber\s+of\s+(?:\w+\s+){0,3}(?:share|stock|unit)?holders\b"
+                     r"|\b(?:total|beneficial|record|minimum|\d+)\s+(?:\w+\s+){0,3}(?:share|stock|unit)?holders?\b(?!'?s?'?\s+(?:equity|deficit))")
+BIDSLIP = re.compile(r"\b(5450\s?\(a\)\s?)(\(2\))")
+
+
 def twofold(text, notice):
     """NYSE's rule 802.01B asks an operating company for value and equity, a blank-check company for the value of its shares in public
     hands and for public holders. The number is marked ("802.01~B") in a filing whose notice tells of the latter only, so
-    that it counts as a rule on shares in public hands, and so is "capitalization"; unmark() takes the marks off what was read."""
+    that it counts as a rule on shares in public hands, and so is "capitalization". Nasdaq's rule 5450(a)(2) asks for 400 holders, but
+    a notice without a word about holders means the bid price, whose rule has the same last letters on the other market, 5550(a)(2): it is
+    marked, too. unmark() takes the marks off what was read."""
+    text = text if HOLDERS.search(notice) else BIDSLIP.sub(r"\1~\2", text)
     return re.sub(r"(?i)\b(capitali)([sz]ation)", r"\1~\2", TWOFOLD.sub(r"\1~\2", text)) if INHAND.search(notice) and not re.search(r"(?i)holders?'?s?'?\s+(?:equity|deficit)", notice) else text
 
 
@@ -299,7 +307,7 @@ def unmark(x):
         return {k: unmark(v) for k, v in x.items()}
     if isinstance(x, (list, tuple)):
         return type(x)(unmark(v) for v in x)
-    return re.sub(r"(?i)(?<=capitali)~|(?<=802\.01)~|(?<=802\.01\s)~", "", x) if isinstance(x, str) else x
+    return re.sub(r"(?i)(?<=capitali)~|(?<=802\.01)~|(?<=802\.01\s)~|(?<=5450\(a\))~|(?<=5450\s\(a\))~|(?<=5450\(a\)\s)~", "", x) if isinstance(x, str) else x
 
 
 FULLSUM = re.compile(r"(?i)\$\s?(?:35|50|75)(?:,000,000|(?:\.0)?\s+million)\b")      # limits for the value of the whole company, never for that of its shares in public hands
@@ -377,6 +385,7 @@ MIGHT = re.compile(r"(?i)\b(?:if|in\s+the\s+event|(?-i:may)|could|might)\b")
 NOAPPEAL = re.compile(r"(?i)\bif\s*,?\s+(?:however,\s+)?(?:the\s+company|we|it)\s+(?:do(?:es)?\s+not|fails?\s+to|(?:elects?|chooses?|decides?)\s+not\s+to)\s+(?:timely\s+)?(?:request|appeal|submit\s+a\s+request)")
 
 
+RELEASED = re.compile(r"(?i)\W*as\s+(?:announced|disclosed|reported)\s+in\s+(?:the|our|its|a)\s+press\s+release\b")
 BACK = re.compile(r"(?i)^\W*(?:(?:also|and|further),?\s+)?as\s+(?:was\s+|we\s+|the\s+company\s+)?(?:has\s+|have\s+)?(?:previously\s+)?(?:disclosed|reported|announced)\b|^\W*as\s+previously\s+(?:described|discussed)\b|^\W*previously\b|\bas\s+previously\s+(?:disclosed|reported|announced)\b|\bin\s+addition\s+to\s+(?:our|its|the(?:\s+company's)?)\s+(?:prior|previous|earlier)")
 
 
@@ -1207,7 +1216,8 @@ def other_report(x, form, period):
 
 
 # ------------------------------------------------------------------ debt (item 2.04) and amended reports
-DEFAULT = re.compile(r"(?i)event\s+of\s+default|events\s+of\s+default|\bdefault(?:ed|s)?\b|accelerat(?!\w*\s+(?:purchase|filer|vest))|declar\w+\s+[^.]{0,80}due\s+and\s+payable|immediately\s+due\s+and\s+payable|demand\w*\s+(?:for\s+)?(?:re)?payment|fail\w*\s+to\s+(?:pay|make|repay)|\bdid\s+not\s+(?:(?:re-?)?pay\b|make\s+(?:\w+\s+){0,4}(?:payment|installment|deposit))|breach|forbear|foreclos|non-?payment|cross-default|margin\s+call|amortization\s+event|trigger\s+event|early\s+amortization|notice\s+of\s+acceleration|notice\s+of\s+(?:private|public|proposed)\s+(?:sale|disposition|foreclosure)")
+UNKEPT = r"\b(?:did|does|do|were|was|are|is)\s+not\s+(?:meet|in\s+compliance\s+with|comply\s+with|satisfy|maintain)\b[^.;]{0,160}?\b(?:covenants?|coverage\s+ratio|leverage\s+ratio)\b"      # a promise to the lender that was not kept
+DEFAULT = re.compile(r"(?i)" + UNKEPT + r"|event\s+of\s+default|events\s+of\s+default|\bdefault(?:ed|s)?\b|accelerat(?!\w*\s+(?:purchase|filer|vest))|declar\w+\s+[^.]{0,80}due\s+and\s+payable|immediately\s+due\s+and\s+payable|demand\w*\s+(?:for\s+)?(?:re)?payment|fail\w*\s+to\s+(?:pay|make|repay)|\bdid\s+not\s+(?:(?:re-?)?pay\b|make\s+(?:\w+\s+){0,4}(?:payment|installment|deposit))|\b(?:notes?|loans?|principal|interest|balance)\s+(?:was|were)\s+not\s+(?:re)?paid\b|breach|forbear|foreclos|non-?payment|cross-default|margin\s+call|amortization\s+event|trigger\s+event|early\s+amortization|notice\s+of\s+acceleration|notice\s+of\s+(?:private|public|proposed)\s+(?:sale|disposition|foreclosure)")
 REDEEM = re.compile(r"(?i)\bredemption\b|\bredeem|\bprepay|\brepaid\s+in\s+full|\bvoluntar\w+\s+(?:re)?pa|\bpayoff|\bconversion\s+(?:right|rate|period)|\bconvertible\b[^.]{0,120}\bconver(?:t|sion)|\bterminat\w+\s+[^.]{0,60}credit\s+(?:agreement|facility)")
 
 
@@ -1220,7 +1230,7 @@ FIRM = re.compile(r"(?i)\bconstitut(?:es|ed)\s+(?:an?\s+|the\s+)?(?:\w+\s+){0,2}
 
 PLAIN_DEFAULT = re.compile(r"(?i)\bevents?\s+of\s+default\b[^.;]{0,140}?\b(?:(?:ha(?:s|ve|d)\s+)?occurred|exists?|(?:is|are|was|were)\s+continuing\b(?!\s+to))|\b(?:is|are)\s+(?:(?:considered|deemed)\s+(?:to\s+be\s+)?)?(?:an?\s+)?(?:events?\s+of\s+)?default\b|\bin\s+default\b|\bdefaulted\b|\bdefaults?\s+(?:that\s+)?(?:has|have|had)\s+occurred"
                            r"|\b(?:notices?|letters?)\s+(?:\([^)]*\)\s+)?of\s+(?:the\s+occurrence\s+of\s+)?(?:an?\s+)?(?:events?\s+of\s+)?(?:default|acceleration)|\b(?:claims|claiming|alleges|alleging|asserts|asserting)\s+(?:an?\s+|certain\s+)?(?:events?\s+of\s+)?default|\balleg(?:es|ed|ing)\s+that\b[^.;]{0,200}?\b(?:breach|default)"
-                           r"|\baccelerat(?:ed|ion|ing)\b(?!\s+payment)|\bdemand\w*\b[^.;]{0,60}?\b(?:re)?payment|\bimmediately\s+due|\b(?:failed|failure)\s+to\s+(?:make|(?:re)?pay)\b|\bdid\s+not\s+(?:make|(?:re)?pay)\b[^.;]{0,90}?\b(?:(?:re)?payments?|interest|principal|notes?|loans?|installments?|amounts?)\b|\bcomplaint\b|\bforeclos"
+                           r"|\baccelerat(?:ed|ion|ing)\b(?!\s+payment)|" + UNKEPT + r"|\bdemand\w*\b[^.;]{0,60}?\b(?:re)?payment|\bimmediately\s+due|\b(?:failed|failure)\s+to\s+(?:make|(?:re)?pay)\b|\bdid\s+not\s+(?:make|(?:re)?pay)\b[^.;]{0,90}?\b(?:(?:re)?payments?|interest|principal|notes?|loans?|installments?|amounts?)\b|\b(?:notes?|loans?|principal|interest|balance)\s+(?:was|were)\s+not\s+(?:re)?paid\b|\bcomplaint\b|\bforeclos"
                            r"|\b(?:constitut(?:es|ed)|result(?:s|ed)\s+in|trigger(?:s|ed))\s+(?:an?\s+)?(?:\w+\s+){0,2}(?:events?\s+of\s+)?default|\bnotice\s+of\s+(?:private|public|proposed)\s+(?:sale|disposition|foreclosure)")
 # what a default allows or comes after it, what an agreement says would be one
 AFTERMATH = re.compile(r"(?i)\b(?:following|after)\s+(?:such|the|an?y?)\b[^.;]{0,30}\bdefault|\b(?:has|have)\s+the\s+(?:option|right)\s+to\b|\b(?:prior\s+to|before|avoid|without)\s+(?:any\s+|an?\s+|the\s+)?(?:accelerat|foreclos|default)|\b(?:agreement|indenture|note|documents?|lease)s?\s+(?:also\s+)?provides?\s+that\b")
@@ -1237,11 +1247,18 @@ def defaulted(x):
     return bool(DEFAULT.search(x) and TOLD.search(x) and not COULD.search(x) and not re.search(r"(?i)\btax\s+receivable\s+agreement|^(?!.*\b(?:notes?|loans?|debts?|debentures?|credit|bonds?|lenders?|indentures?)\b).*\b(?:dividends?|preferred\s+(?:returns?|distributions?|units?|equity))\b", x))
 
 
+SETTLED = re.compile(r"(?i)\bsatisfaction\s+and\s+release\b|\bis\s+(?:now\s+)?(?:fully|completely)\s+(?:satisfied|repaid|paid|discharged)\b|\bno\s+further\s+obligations?\s+under\s+the\b|\bpaid\s+(?:off\s+)?in\s+full\s+and\b")
+AT_SALE = re.compile(r"(?i)\bupon\s+(?:the\s+)?(?:completion|closing|consummation)\s+of\s+(?:the\s+|such\s+)?(?:\w+\s+){0,2}(?:sale|divestiture|disposition)\b")      # repaid early because the company sold what stood behind the loan
+
+
 def debt(s):
     """Item 2.04: "default" for a default, a demand or an acceleration by the lender; "own" for a redemption, prepayment or
-    conversion that the company or the bond terms brought about, and when the text names neither."""
+    conversion that the company or the bond terms brought about, for the end of a default that an earlier filing told, and when
+    the text names none of these."""
     sen = facts(sentences(re.sub(r"(?i)" + TITLES["2.04"], " ", s)))
-    bad = [i for i, x in enumerate(sen) if defaulted(x)]
+    bad = [i for i, x in enumerate(sen) if defaulted(x) and not (AT_SALE.search(x) and not re.search(r"(?i)\bdefault|\bdemand|\bnotice", x))]
+    if bad and all(BACK.search(sen[i][:100]) or OLDER.search(sen[i][:100]) for i in bad) and any(SETTLED.search(x) for x in sen[bad[-1] + 1:]):
+        return "own"
     does = re.compile(r"(?i)\b(?:notic\w+|notif\w+|elect\w*|calls?|called|intend\w*|announc\w+|issued|deliver\w+|will|complet\w+|has|have|had|was|were|caused|is\s+required\s+to)\b[^.]{0,200}\b(?:redeem|redemption)|\bredeemed\b(?!\s+(?:for|in\s+whole|at)\b)")
     own = [i for i, x in enumerate(sen) if REDEEM.search(x) and not re.search(r"(?i)\bdid\s+not\b|\bfail|\bdefault|\bunable\b", x)]
     return "default" if bad and not any(i < bad[0] and does.search(sen[i]) for i in own) else "own"
@@ -1262,7 +1279,7 @@ def restates(text):
 
 
 # ------------------------------------------------------------------ one sentence, as filed
-SKIP = re.compile(r"(?i)^\W*except\s+(?:as|for)\b|forward-looking|\bfactors\s+that\s+(?:could|may|might)\s+cause\b|\bactual\s+results\s+(?:to|could|may|might)\b|subject\s+to\s+change|risks\s+and\s+uncertainties|incorporated\s+(?:herein\s+|by\s+|into)|safe\s+harbor|private\s+securities\s+litigation|copy\s+of\s+(?:the|such|this|which)|furnished\s+(?:as|here)|attached\s+(?:hereto\s+)?as\s+exhibit|qualified\s+in\s+its\s+entirety|(?<!listed\son\s)(?<!listed\sin\s)exhibit\s+(?:no\.?\s*)?\d+\.\d|shall\s+not\s+be\s+deemed|capitalized\s+terms|check\s+mark|https?:|\b(?:for|see)\s+(?:more|additional|further)\s+information|\badditional\s+information\s+(?:about|on|regarding|concerning|is|can|may|will)\b|\b(?:may|can)\s+be\s+(?:found|obtained)|\bavailable\s+(?:at|free|on)\b")
+SKIP = re.compile(r"(?i)^\W*except\s+(?:as|for)\b|forward-looking|\bfactors\s+that\s+(?:could|may|might)\s+cause\b|\bactual\s+results\s+(?:to|could|may|might)\b|subject\s+to\s+change|risks\s+and\s+uncertainties|(?<!which\sdescription\sis\s)incorporated\s+(?:herein\s+|by\s+|into)|safe\s+harbor|private\s+securities\s+litigation|copy\s+of\s+(?:the|such|this|which)|furnished\s+(?:as|here)|attached\s+(?:hereto\s+)?as\s+exhibit|qualified\s+in\s+its\s+entirety|(?<!listed\son\s)(?<!listed\sin\s)(?<!named\sin\s)exhibit\s+(?:no\.?\s*)?\d+\.\d|shall\s+not\s+be\s+deemed|capitalized\s+terms|check\s+mark|https?:|\b(?:for|see)\s+(?:more|additional|further)\s+information|\badditional\s+information\s+(?:about|on|regarding|concerning|is|can|may|will)\b|\b(?:may|can)\s+be\s+(?:found|obtained)|\bavailable\s+(?:at|free|on)\b")
 CAUSE = r"\b(?:because|due\s+(?:primarily\s+|mainly\s+|in\s+part\s+)?to|as\s+a\s+result\s+of|result\s+of|attributable\s+to|in\s+light\s+of|owing\s+to|resulting\s+from|caused\s+by)\b(?!\s+(?:unreasonable|the\s+(?:foregoing|above)|(?:the\s+)?(?:following\s+)?reasons?\s+(?:described|set\s+forth|stated|discussed|given|below)))"
 # not a sentence that only says what would happen, or what the rule says
 NOIF = r"^(?!\W*(?:if|to\s+the\s+extent|unless|notwithstanding)\b)(?!.*\b(?:states?|provides?)\s+that,?\s+(?:if|to\s+the\s+extent)\b)(?!.*\b(?:may|would|will|can)\s+(?:not\s+|also\s+)?(?:appeal|be\s+(?:required|permitted|eligible)|request)\b)" \
@@ -1286,8 +1303,8 @@ PICK = {   # tried in order; the first sentence that matches is quoted
              r"\b(?:additional\s+time|more\s+time|requires?|needs?|needed|(?<!will\sbe\s)complet\w+|finaliz\w+|process\s+of|review|audit|auditors?(?=\s+(?:is|are|has|have|was|were|needs?|requires?)\b)|restat\w+|technical)\b(?!.*without\s+unreasonable)",
              r"\b(?:unable|not\s+(?:been\s+)?able|delay|could\s+not|has\s+not|complet|not\s+be\s+filed)"),
     "nonreliance": (r"(?:\berrors?\b|misstat|misclassif|incorrect|overstat|understat|should\s+have\s+been|improper|irregularit)(?=.*(?:relat|due|result|because|identif|\bin\b|\bof\b))", r"(?:no\s+longer|not)\s+be\s+relied", r"\bnot\s+rely\b|\bwithdr\w+\s+(?:its|their|the)\s+(?:\w+\s+){0,3}(?:reports?|opinions?)", r"restat"),
-    "auditor": (r"^(?=.*(?:\d{4}|effective|company|registrant))(?=.*(?:audit|accountan|public\s+accounting|accounting\s+firm|\bL\.?L\.?P\b|\bPLLC\b|\bCPA|\bdismiss|\bresign)).*?\b(?:dismiss|resign|declin\w+\s+to\s+stand|terminat|ceased|elected\s+to\s+replace|(?:will|would|decision|decided)\s+not\s+(?:to\s+)?(?:be\s+able\s+to\s+)?(?:stand|seek)|(?:will|would)\s+no\s+longer\s+(?:be|serve|act))", r"\bon\s+\w+\s+\d.*\b(?:engag|appoint|selected|retained|approved)(?=.*(?:audit|accountan|public\s+accounting|accounting\s+firm))",
-                r"\b(?:engag|appoint|select|approved)(?=.*(?:\d{4}|company|registrant))|\b(?:engaged|appointed|selected|retained)\b(?=.*(?:accounting\s+firm|accountant|auditor))",
+    "auditor": (r"^(?=.*(?:\d{4}|effective|company|registrant))(?=.*(?:audit|accountan|public\s+accounting|accounting\s+firm|\bL\.?L\.?P\b|\bPLLC\b|\bCPA|\bdismiss|\bresign)).*?\b(?:dismiss|resign|declin\w+\s+to\s+stand|terminat|ceased|elected\s+to\s+replace|(?:elected|decided|determined|chose|chosen|voted)\s+not\s+to\s+(?:continue|renew|extend|retain|re-?\s?engage|re-?\s?appoint)|(?:will|would|decision|decided)\s+(?:to\s+)?not\s+(?:to\s+)?(?:be\s+able\s+to\s+)?(?:stand|seek)|(?:decision|determination|decided|determined)\s+to\s+release\b|(?:will|would)\s+no\s+longer\s+(?:be|serve|act))", r"\bon\s+\w+\s+\d.*\b(?:engag|appoint|selected|retained|approved)(?=.*(?:audit|accountan|public\s+accounting|accounting\s+firm))",
+                r"\b(?:engag|appoint|select(?!ion\s+process)|approved)(?=.*(?:\d{4}|company|registrant))|\b(?:engaged|appointed|selected|retained)\b(?=.*(?:accounting\s+firm|accountant|auditor))",
                 r"^(?=.*\b(?:was|were|is|has|have|had|will)\b).*\b(?:certifying\s+accountant|accounting\s+firm)"),
     "listing": (NOIF + r"(?!.*\b(?:such|this|its|the\s+resulting)\s+non-?\s?compliance)(?=.*\b(?:receiv|notif|determin|inform|advis|grant|den(?:y|ied))\w*\b)(?=.*(?:nasdaq|nyse|new\s+york\s+stock|exchange|staff|panel)).*?(?:" + FIRMLY + r")",
                 NOIF + r".*?(?:" + FIRMLY + r")(?=.*(?:nasdaq|nyse|new\s+york\s+stock|rule|standard|require|section))", NOTOK, DELIST.pattern[4:]),
@@ -1306,10 +1323,17 @@ PICK = {   # tried in order; the first sentence that matches is quoted
 NEWS = {"late": 3, "nonreliance": 3, "bankruptcy": 1, "impairment": 3, "restructuring": 5, "cyber": 0}      # how many of these are tried without retold sentences first; for the other kinds all of them
 EFFECT = re.compile(r"(?i)\b(?:no|not\s+(?:expected\s+to\s+)?have\s+an?y?|not)\s+(?:\w+\s+){0,2}(?:impact|effect|change)\b|\bhas\s+the\s+effect\s+of\b|\b(?:revenues?|net\s+(?:loss|income)|expenses)\s+(?:\w+\s+){0,4}(?:increased|decreased)\b")   # talk of results, not of the delay
 RESULTS = re.compile(r"(?i)\bactual\s+results\b|\binternal\s+controls?\b[^.;]{0,120}?\b(?:was|were|is|are)\s+(?:not\s+effective|ineffective)|\bdisclosure\s+controls\b[^.;]{0,90}?\bnot\s+effective|\bnotice\b[^.;]{0,90}?\b(?:nasdaq|nyse|new\s+york\s+stock)|\b(?:nasdaq|nyse|new\s+york\s+stock)\b[^.;]{0,90}?\bnotice\b|\battach\s+an\s+explanation")   # in a late notice: not why the report is late
-AGREED = re.compile(r"(?i)\bneither\b|\bdisagreements?\b|\bconsult|\badverse\s+opinion|\bnot\s+advised\b|\bdid\s+not\s+seek\b")   # the routine paragraphs around an auditor change
+AGREED = re.compile(r"(?i)\bneither\b|\bdisagreements?\b|\bconsult|\badverse\s+opinion|\bnot\s+advised\b|\bdid\s+not\s+seek\b|\bno\s+(?:resignation|dismissal)\b|^\W*this\s+(?:decision|change|action)\s+was\b")   # the routine paragraphs around an auditor change
 ANSWERS = re.compile(r"(?i)^\W*(?:the\s+company|the\s+borrowers?|we|it)\s+(?:has\s+|have\s+|also\s+|timely\s+)*(?:respond(?:ed|s)|repl(?:ied|ies)|disput(?:ed|es?)|reject(?:ed|s)|contest(?:ed|s)|den(?:ied|ies|y)|disagree(?:d|s))\b")      # the company's reply, not the lender's word
-SOOTHE = re.compile(r"(?i)\b(?:does|did|do|has|have|will|is|are|was|were)\s+not\b(?!\s+(?:yet\s+|timely\s+|been\s+)*(?:re-?)?(?:paid|pay|made|make|cured|met|satisf\w+|compl\w+))|\bno\s+(?:material\s+)?(?:impact|effect|change)|\bremains?\s+(?:committed|confident)|\b(?:disagrees?|disputes?|denies)\b")
+SOOTHE = re.compile(r"(?i)\b(?:does|did|do|has|have|will|is|are|was|were)\s+not\b(?!\s+(?:yet\s+|timely\s+|been\s+)*(?:re-?)?(?:paid|pay|made|make|cured|met|satisf\w+|compl\w+))(?!\s+(?:meet|maintain|in\s+compliance)\b[^.;]{0,160}?\b(?:covenants?|ratio)\b)|\bno\s+(?:material\s+)?(?:impact|effect|change)|\bremains?\s+(?:committed|confident)|\b(?:disagrees?|disputes?|denies)\b")
+ASIDE = {   # a sentence beside the event, never the one that reports it
+    "default": re.compile(r"(?i)\bnotice\b[^.;]{0,90}?\b(?:withdraw|rescind)ing\b|\b(?:withdr[ae]w|rescinded)\s+(?:the|its|such|that)\b[^.;]{0,90}?\bnotice\b|\bforbear\s+from\s+(?:entering|declaring|calling|asserting)\b|\bdate\s+of\s+this\s+(?:current\s+)?report\b"),
+    "nonreliance": re.compile(r"(?i)^(?!.*\brel(?:ied|iance)\b).*(?:\bmaterial\s+weakness|\bdisclosure\s+controls\s+and\s+procedures\s+(?:were|are|was)\b)"),
+}
 NOMATTER = re.compile(r"(?i)\b(?:does|do|did|will|is|are)\s+not\s+(?:\w+\s+)?(?:expect|estimat|anticipat|believ|impact|affect|result|involv|incur|reflect|includ|represent)|\bno\s+(?:material\s+)?(?:impact|effect|change)\b")
+ACTED = re.compile(r"(?i)\bon\s+(" + DAY + r")\s*,?\s+[^.;]{0,160}?\b" + ACTS)      # "..., on February 3, 2025, the Company committed to"
+TIMING = re.compile(r"(?i)^(?!.*\b(?:approv|announc|commit|adopt|decid|determin)\w*).*?\b(?:expect(?:s|ed)?|plan(?:s|ned)|anticipate[sd]?|intend(?:s|ed)?|estimate[sd]?)\b[^.;]{0,90}?\b(?:to\s+(?:be\s+)?|will\s+be\s+)(?:substantially\s+|largely\s+|fully\s+)?complete"
+                    r"|\b(?:unable|not\s+(?:\w+\s+)?able)\b[^.;]{0,60}?\b(?:determin|estimat)")      # when a program ends, or that its cost is not known yet
 OLDER = re.compile(r"(?i)\bpreviously\s+(?:disclosed|reported|announced)\s+(?:that|in|on|under)\b")
 RETOLD = re.compile(r"(?i)\bpreviously\b|\bas\s+(?:disclosed|reported|announced)\b")
 LIMIT = 420
@@ -1359,10 +1383,10 @@ def choose(kind, words, first=(), mine=lambda x: True, filed=""):
     sen = [x for x in (re.sub(r"[\s\u2022\u25cf\u25aa\u25cb\u25e6\u25a0\u00b7]+$", "", x) for x in sentences(words)) if len(x) >= 40 and re.search(r"[a-z]{2,}\s", x) and not titled(x) and not heading(x)]
     real = [x for x in facts(sen) if not PIECE.search(x) and not (kind in ("restructuring", "impairment") and HEDGED.search(x))]
     early = (dt.date.fromisoformat(filed) - dt.timedelta(60)).isoformat() if filed else ""
-    new, ways = (lambda x: not BACK.search(x[:100]) and not OLDER.search(x[:100]) and not "" < told_first(DATED.sub(" ", x)) < early), list(enumerate(PICK[kind]))
+    new, ways = (lambda x: (not BACK.search(x[:100]) or RELEASED.match(x)) and not OLDER.search(x[:100]) and not "" < told_first(DATED.sub(" ", x)) < early), list(enumerate(PICK[kind]))
     n = 0 if kind in ("listing", "leave") else NEWS.get(kind, len(ways))
     # a default told first ("... certain events of default, as liens that do not constitute permitted liens") is not played down by what follows
-    soothes = lambda x: SOOTHE.search(x[:PLAIN_DEFAULT.search(x).end()] if kind == "default" and PLAIN_DEFAULT.search(x) else x)
+    soothes = lambda x: SOOTHE.search(x[:PLAIN_DEFAULT.search(x).end()] if kind == "default" and PLAIN_DEFAULT.search(x) else x) or ASIDE.get(kind) and ASIDE[kind].search(x)
     if kind == "default":                       # a plain default, demand or acceleration goes first, the one with the latest day
         told = lambda x: not ANSWERS.search(x) and (defaulted(x) or FIRM.search(x) and not COULD.match(x) and not re.match(r"(?i)\W*(?:upon|during)\b", x) or plain_default(x) and not COULD.search(x))
         plain = lambda x: told(x) and new(x) and plain_default(x)
@@ -1370,7 +1394,7 @@ def choose(kind, words, first=(), mine=lambda x: True, filed=""):
         first = (lambda x: plain(x) and told_first(x) == last, plain, lambda x: told(x) and new(x), told)
     if kind == "restructuring" and filed:       # the decision taken in the days before the filing, not an earlier program
         late_day = (dt.date.fromisoformat(filed) - dt.timedelta(14)).isoformat()
-        fresh = lambda x: new(x) and (told_first(DATED.sub(" ", x)) >= late_day or re.search(r"(?i)\btoday\b", x))
+        fresh = lambda x: new(x) and (told_first(DATED.sub(" ", x)) >= late_day or re.search(r"(?i)\btoday\b", x) or any(dates(m.group(1))[-1:] >= [late_day] for m in ACTED.finditer(x)))
         first = (lambda x: fresh(x) and re.search("(?i)" + COUNTED, x), fresh)
     tries = [(0, PICK[kind][0], f, real) for f in first] + [(i, p, lambda x: new(x) and mine(x), real) for i, p in ways[:n]] + [(i, p, mine, real) for i, p in ways] + [(i, p, lambda x: True, sen) for i, p in ways]
     for i, pat, also, part in tries:
@@ -1381,7 +1405,7 @@ def choose(kind, words, first=(), mine=lambda x: True, filed=""):
                 continue      # why a report is late stands early in the sentence, or another one tells it better
             if (kind == "late" and (RESULTS.search(x) or i in (0, 2) and EFFECT.search(x))) or (kind == "auditor" and AGREED.search(x)):
                 continue
-            if i == 0 and kind in ("nonreliance", "default", "cyber", "impairment") and soothes(x) or i < 5 and kind == "restructuring" and NOMATTER.search(x):
+            if i == 0 and kind in ("nonreliance", "default", "cyber", "impairment") and soothes(x) or i < 5 and kind == "restructuring" and (NOMATTER.search(x) or TIMING.search(x) and not re.search("(?i)" + COUNTED, x)):
                 continue      # a sentence that plays the event down is not the one that reports it
             return x, next((k for k in (KEY.get(kind), pat) if k and re.search("(?i)" + k, x)), "")
     return None, ""
@@ -1402,14 +1426,14 @@ NAMES = {   # words without which an item's text is not about its event: the num
 
 def item_says(kind, text, item, filed=""):
     """What an 8-K says under one of its item numbers: {"q": the sentence quoted or None}, or None when neither the item nor the
-    items of the same filing that it points to ("Item 2.05 is incorporated by reference") name such an event, or when a
-    bankruptcy is only planned."""
+    items of the same filing that it points to ("Item 2.05 is incorporated by reference") name such an event, when a bankruptcy
+    is only planned, when assets are only being tested for a write-down, or when the filing says that no auditor left."""
     words = body(text, item)
-    if not words:
+    if not words or kind == "auditor" and STAYS_ON.search(words):
         return None                                            # the number is on the filing's cover but not in its text
     q = quote(kind, words, filed=filed)
     if q:
-        return None if kind == "bankruptcy" and PLANNED.search(q) else {"q": q}
+        return None if kind == "bankruptcy" and PLANNED.search(q) or kind == "impairment" and UNDECIDED.search(q) else {"q": q}
     points = [x for x in sentences(words)[:6] if re.search(r"(?i)\b(?:incorporated|set\s+forth|included|contained|described|discussed|see)\b", x)]
     more = " ¶ ".join(flat(section(text, i)) for i in dict.fromkeys(re.findall(r"\b(\d\.\d\d)\b", " ".join(points))) if i != item)
     q = quote(kind, more, filed=filed)
@@ -1418,6 +1442,8 @@ def item_says(kind, text, item, filed=""):
     return {"q": q} if q or re.search("(?i)" + NAMES[kind], words + " " + more) else None
 
 
+STAYS_ON = re.compile(r"(?i)\bthere\s+(?:was|were|has\s+been|have\s+been)\s+no\s+(?:resignation|dismissal)\b")      # after a merger the auditor of the business goes on
+UNDECIDED = re.compile(r"(?i)\bimpairment\s+(?:review|analysis|test|assessment)\b[^.;]{0,120}?\bto\s+determine\s+(?:whether|if|the\s+extent)\b")      # a review, not yet a write-down
 PLANNED = re.compile(r"(?i)\bin\s+anticipation\s+of\s+(?:the\s+)?(?:filing|commenc)")
 PLANS = re.compile(r"(?i)\b(?:entitled|right|may|can)\s+(?:\w+\s+)?to\s+(?:appeal|request)|\bthe\s+company\s+(?:intends?|plans?)\s+to\b|\bis\s+appealing\b|(?<!unless\sthe\scompany\s)(?<!unless\sthe\scompany\stimely\s)(?<!\btimely\s)\brequested\s+(?:an?\s+)?(?:appeal|hearing)\b|\bcompany\s+timely\s+requested\b(?<!unless\sthe\scompany\stimely\srequested)|\b(?:may|can)\s+(?:appeal|request)\b|\bhas\s+requested\b|\btypically\b|\ballows?\b|\banticipates?\b|\bto\s+qualify\b|\bpostponed\b")
 DENIED = re.compile(r"(?i)\b(?:determined|decided)\s+to\s+deny\b[^.;]{0,80}?\b(?:continued\s+listing|extension|exception)|\bdenied\s+the\s+company's\s+request\s+for\s+(?:continued\s+listing|an?\s+(?:extension|exception))")
@@ -1462,8 +1488,9 @@ def notice(words, warn, delist, stay=False, alone=True):
         q = grounds(sen).get(warn) or next((x for x in sen if same(x) and UNMET.search(x) and good(x) and not RETOLD.search(x[:120])), q)
     if delist and alone and warn == "other" and not decided(q) and not (good(q) and SAY.search(q) and (ground([q]) or re.search(r"(?i)\bdelist", q))):      # no rule to name: the decision itself
         q = next((x for x in sen if decided(x) and good(x)), q)
-    if warn == "other" and alone and "other" not in named(q) and not ground([q]):      # unpaid fees, voting rights: only the sentence that names them tells the reason
-        q = next((x for x in sen if "other" in named(x) and LACK.search(x) and good(x) and not RETOLD.search(x[:120])), q)
+    if warn == "other" and alone and "other" not in named(q) and not ground([q]) and not BROKE.search(q):      # past its 36 months, unpaid fees, voting rights: only the sentence that names it tells the reason
+        tells = [x for x in sen if LACK.search(x) and good(x) and not RETOLD.search(x[:120])]
+        q = next((x for x in tells if ground([x])), next((x for x in tells if "other" in named(x)), q))
     fails = any(not re.match(r"(?i)grant", m.group(0)) for m in LACK.finditer(one(q)))       # "Nasdaq granted the Company an extension until March 12" names no failing
     if not same(q) and (about(q) or not delist and warn != "other" and not (alone and fails)):      # it tells of another rule, or of none: a sentence that names the one shown goes before it
         mine = [x for x in sen if same(x) and not titled(x) and good(x)]
@@ -1590,12 +1617,22 @@ def selftest():
     x = ("On September 2, 2025, the Company received a written notice from Nasdaq indicating that because the Company did not regain compliance with Nasdaq Listing Rule 5450(b)(2)(A), requiring that the Company maintain a minimum market value of its publicly held shares of "
          "$50,000,000 for 30 consecutive trading days, by September 1, 2025, Nasdaq will consider this deficiency in its decision.")
     assert named(x) == ["size"] and named(x.replace("$50,000,000", "$15,000,000")) == ["float"], "the amount tells which of the two was mistaken"
+    x = ("On April 21, 2025, Yotta Acquisition Corporation (the \"Company\") received a letter from Nasdaq stating that the Staff has determined that the Company's securities will be delisted from the Nasdaq Stock Market and trading will be suspended on April 28, 2025. "
+         "Since the Company failed to complete its initial business combination by April 19, 2025, the Company did not comply with IM-5101-2, and its securities are now subject to delisting. Additionally, the Company has not paid certain fees required by Listing Rule 5250(f).")
+    assert notice(flat(x), "other", True).startswith("Since the Company failed to complete"), "the ground goes before one more reason"
+    x = ("On June 6, 2023, the Company received written notice from the staff of Nasdaq that, as a result of its Chapter 11 filing and in accordance with Nasdaq Listing Rules 5101, 5110(b) and IM-5101-1, the staff had determined that the common stock will be delisted from Nasdaq. "
+         "In the notice, the staff of Nasdaq referenced concerns about the Company's ability to sustain compliance with all requirements for continued listing and public interest concerns related to the filing.")
+    assert notice(flat(x), "other", True).startswith("On June 6, 2023"), "a bankruptcy is told by the decision itself"
     # NYSE's rule 802.01B on shares and holders in public hands, and rule numbers that contradict the words before them
     rows = lambda x: listing(flat(twofold(x, x)))["warn"]
     assert rows("On January 26, 2026, Rithm Acquisition Corp. (the \"Company\") received a notice from the NYSE notifying the Company that it is not in compliance with Section 802.01B of the NYSE Listed Company Manual, which requires an NYSE-listed company to maintain a minimum of 300 public stockholders on a continuous basis.") == [("float", False)]
     x = ("On December 1, 2023, ShoulderUp Technology Acquisition Corp. (the \"Company\") received notice from the NYSE that the Company is not in compliance with the continued listing standard set forth in Section 802.01B of the NYSE's Listed Company Manual (the \"Listing Rule\"). "
          "The Listing Rule requires a listed acquisition company to maintain an average aggregate global market capitalization attributable to its publicly held shares over a consecutive 30 trading day period of at least $40,000,000.")
     assert rows(x) == [("float", False)] and unmark({"q": [twofold(x, x)]}) == {"q": [x]}
+    x = ("On April 23, 2025, Cumulus Media Inc. received a notification from Nasdaq indicating that, as a result of the Company's previously disclosed noncompliance with Nasdaq Listing Rules 5450(a)(2) and 5450(b)(1)(A), "
+         "Nasdaq has determined to delist the Company's Class A common stock from the Nasdaq Global Market.")
+    assert rows(x) == [("price", True), ("size", True)] and unmark(twofold(x, x)) == x, "the number of the rule on holders, but no word about holders: the bid price, whose rule is 5550(a)(2) on the other market"
+    assert rows(x.replace("5450(a)(2)", "5450(a)(2), which asks for 400 total holders,"))[0] == ("float", True) and rows("On October 9, 2023, Nasdaq notified the Company that it failed to comply with the total shareholder requirement as set forth in Listing Rule 5450(a)(2).") == [("float", False)]
     assert rows("On March 1, 2026, the Company was notified by the NYSE that it is not in compliance with Section 802.01B because its average global market capitalization over a consecutive 30 trading-day period was less than $50 million and its stockholders' equity was less than $50 million, on a day with 20 million publicly held shares.") == [("size", False)]
     assert rows("On March 12, 2025, the Company received written notification from Nasdaq that the Company's securities would be delisted for failing to comply with the 400 total holders requirement under Listing Rule 5450(a)(2) and the minimum 1,100,000 publicly held shares under Listing Rule 5450(b)(2)(A).") == [("float", True)]
     x = ("On January 31, 2023, Apeiron Capital Investment Corp. (the \"Company\") received a written notice from the NYSE stating that the Company was not in compliance with Section 802.01B of the NYSE Listed Company Manual, which requires a listed company to maintain an average aggregate global market capitalization attributable to its publicly-held shares over a consecutive 30 trading day period of at least $40,000,000 (the \"Market Capitalization Requirement\"). "
@@ -1885,6 +1922,40 @@ def selftest():
     # early repayment: a default or a demand, not a redemption the company chose or a contract's boilerplate
     assert debt("On March 2, 2026, the Company received a notice of default from the lender declaring all amounts immediately due and payable.") == "default"
     assert debt("The Company did not make the interest payment due on May 1, 2026. The failure constitutes an event of default under the Indenture.") == "default"
+    over = ("As previously disclosed in a Current Report on Form 8-K filed on November 8, 2022, EF Hutton notified the Company on November 2, 2022 that it was in default on a promissory note in the total amount of $2,166,250. On March 10, 2023, the parties agreed to resolve the balance due for $550,000. "
+            "On March 13, 2023, SHF was provided with a fully executed Satisfaction and Release of Promissory Note. As such, the Note is fully satisfied and SHF has no further obligations under the Note.")
+    assert debt(over) == "own" and debt(over.replace("As previously disclosed in a Current Report on Form 8-K filed on November 8, 2022, ", "")) == "default", "an old default told again with its end; one told here for the first time"
+    assert debt("Pursuant to the Loan Agreement, upon the completion of the sale of the Facility described in Item 2.01 above all amounts owed by us under the Loan Agreement accelerated. The outstanding balance of the loan was repaid by us on April 26, 2023.") == "own"
+    took_back = "By letter dated August 6, 2025, GNCU notified New Rise Reno of additional events of default and the acceleration of the full unpaid balances of the GNCU Loan. On August 27, 2025, the Company received a notice from GNCU withdrawing the August 6, 2025 notice of acceleration."
+    assert quote("default", took_back, filed="2025-08-29").startswith("By letter dated August 6, 2025, GNCU notified")
+    waited = "On December 13, 2022, the parties entered into a letter agreement pursuant to which Jefferson agreed to forbear from entering an Event of Default under the terms of the Jefferson Note until December 29, 2022. The Jefferson Note was not paid on December 29, 2022. Accordingly, a charge was added to the principal amount."
+    assert quote("default", waited, filed="2023-08-30") == "The Jefferson Note was not paid on December 29, 2022."
+    assert quote("default", "In February 2023, the Company determined that as of December 31, 2022, we did not meet the required Post-Distribution Basic Fixed Charge Coverage Ratio contained in each of our six loans. While we believe we may regain compliance, continued non-compliance with the covenant "
+                 "grants the lender the right to exercise certain remedies under the loans, including the right to accelerate the indebtedness.", filed="2023-03-01").startswith("In February 2023, the Company determined")
+    assert quote("default", "*The date of this Report is indicated to be February 22, 2023, provided, however, the breach of lender covenant disclosed hereunder may be deemed to have occurred on or about December 31, 2022. "
+                 "On February 23, 2023, we received from the lender a written waiver of the breach of the Fixed Charge Covenant.", filed="2023-03-01").startswith("On February 23, 2023, we received")
+    said = lambda kind, item, x, day="": (item_says(kind, "Item " + item + " " + TITLED[item] + " " + x + " Item 9.01 Financial Statements and Exhibits.", item, day) or {}).get("q")
+    TITLED = {"4.01": "Changes in Registrant's Certifying Accountant.", "2.05": "Costs Associated with Exit or Disposal Activities.", "2.06": "Material Impairments.", "4.02": "Non-Reliance on Previously Issued Financial Statements."}
+    assert said("auditor", "4.01", "On August 15, 2023, the audit committee of the Company received notice from Plante & Moran, PLLC, the Company's independent registered public accounting firm, regarding Plante Moran's decision to not stand for re-election. "
+                "The Audit Committee intends to conduct a competitive selection process to determine the Company's independent registered public accounting firm for the fiscal year ending February 28, 2024.").startswith("On August 15, 2023")
+    assert said("auditor", "4.01", "On November 29, 2023, we informed Audit Alliance LLP of the determination to release AA as our independent accountants, effective immediately. This decision was approved and ratified by our board of directors on November 30, 2023.").startswith("On November 29, 2023")
+    assert said("auditor", "4.01", "The Audit Committee of the Company recently conducted a competitive selection process to determine the Company's independent registered public accounting firm for the fiscal year ending December 31, 2025. "
+                "As a result of this process, the Committee approved the engagement of Cherry Bekaert LLP as the independent registered public accounting firm for the Company.").startswith("As a result of this process")
+    assert said("auditor", "4.01", "On December 10, 2025, the Company engaged KNAV CPA LLP as its independent public accounting firm. As a result, there was no resignation, dismissal or refusal to stand for re-appointment of an accounting firm.") is None
+    assert said("impairment", "2.06", "The management of the Company is conducting an impairment review under applicable accounting rules to determine whether, and to what extent, this change creates any impairment.") is None
+    assert said("restructuring", "2.05", "As announced in the Press Release, on January 18, 2025, Fortune Brands Innovations, Inc. decided to consolidate its U.S. regional offices into one campus headquarters in Deerfield, Illinois. "
+                "At this time, the Company is unable in good faith to make a determination of an estimate required by Item 2.05 with respect to such consolidation activities.", "2025-01-22").startswith("As announced in the Press Release")
+    assert said("restructuring", "2.05", "On February 14, 2023, Ecolab announced that it has expanded its previously announced Europe cost savings program to also focus on other regions. Ecolab expects that these restructuring actions will be completed by the end of 2024. "
+                "Program actions include headcount reductions from terminations, not filling certain open positions and facility closures.", "2023-02-14").startswith(("On February 14, 2023", "Program actions"))
+    assert said("auditor", "4.01", "The Audit Committee of the Company recently conducted a competitive selection process to determine the Company's independent registered public accounting firm. As a result of this process, on July 12, 2023, the Committee approved the appointment of "
+                "Rosenberg Rich Baker Berman P.A. (\"RRBB\") as the Company's independent registered public accounting firm for 2023, replacing Mayer Hoffman McCann P.C. During the two most recent fiscal years the Company did not consult with RRBB regarding any of the matters.").endswith("McCann P.C.")
+    assert said("restructuring", "2.05", "As a component of the plan, on February 5, 2024, the Company announced a two-year restructuring program. The Company has since disclosed information about specific initiatives approved under the restructuring program, including in the latest Form 8-K/A filed on December 20, 2024. "
+                "After reviewing additional potential initiatives and the progress of previously approved initiatives, on February 3, 2025, the Company committed to the expansion of the PRGP, including an expansion of the restructuring program.", "2025-02-04").startswith("After reviewing")
+    assert said("nonreliance", "4.02", "On February 4, 2025, the management and the Board of Directors of the Company concluded that the Company's previously issued financial statements for 2023, Management's Report on Internal Control over Financial Reporting, and the related report should no longer be relied upon due to a material weakness and a material misclassification. "
+                "Also, the Board concluded that the unaudited statements included in the quarterly reports should no longer be relied upon.", "2025-02-06").startswith("On February 4, 2025")
+    weak = ("After further review, the Company's management concluded that the interim financial statements for the quarter ended September 30, 2022 should no longer be relied upon. As a result of the error, management has determined that a material weakness existed in the Company's internal control over financial reporting.")
+    assert quote("nonreliance", weak).endswith("should no longer be relied upon.")
+    assert quote("bankruptcy", "On July 23, 2023, the Debtors named in Exhibit 99.1 filed voluntary petitions for relief under chapter 11 of Title 11 of the United States Code. The Company will continue to operate its business as a debtor in possession under the jurisdiction of the Bankruptcy Court.").startswith("On July 23, 2023, the Debtors")
     assert debt("On March 2, 2026, the Company issued a notice of redemption for all of its 5.375% Senior Notes due 2027.") == "own"
     assert debt("The New Credit Agreement provides for events of default, which include, among others, nonpayment of principal or interest when due.") == "own"
 
@@ -1920,6 +1991,7 @@ def selftest():
     head = "Item 4.01 Changes in Registrant's Certifying Accountant|"
     assert says("auditor", "4.01", head + "Effective July 4, 2026, Greenland Mines, Ltd. terminated its At-the-Market Sales Agreement with A.G.P./Alliance Global Partners. No shares remain available for sale.") is None
     assert says("auditor", "4.01", head + "On June 8, 2026, the Audit Committee dismissed Marcum LLP as the Company's independent registered public accounting firm.")["q"].startswith("On June 8")
+    assert says("auditor", "4.01", head + "On April 24, 2023, Kandi Technologies Group, Inc. elected not to continue the engagement of Kreit & Chiu CPA LLP (\"K&C\") serving as the Company's independent registered public accounting firm. The termination of the engagement of K&C was approved by the Company's audit committee.")["q"].startswith("On April 24")
     points = "Item 2.05 Costs Associated with Exit or Disposal Activities|{}|Item 2.06 Material Impairments|The disclosure under Item 2.05 is incorporated by reference into this Item 2.06.|" + "This report contains forward-looking statements. " * 20
     assert says("impairment", "2.06", points.format("On January 5, 2026, the Company decided to idle its plant. The Company expects to record a non-cash impairment charge of $12 million."))["q"].startswith("The Company expects to record")
     assert says("impairment", "2.06", points.format("On January 8, 2026, HNI Corporation announced a plan to streamline its workplace furnishings business.")) is None
