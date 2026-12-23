@@ -29,6 +29,8 @@ PLAN = json.loads((RD / "preregistration2.json").read_text(encoding="utf-8"))
 UA = os.environ.get("SEC_USER_AGENT") or "AFMX risk-ledger AFMX.risk@gmail.com"
 BULK = "https://www.sec.gov/Archives/edgar/daily-index/bulkdata/submissions.zip"
 LISTED = "https://www.sec.gov/files/company_tickers_exchange.json"
+INDEX = "https://www.sec.gov/Archives/edgar/full-index/{}/QTR{}/master.gz"      # every filing of a quarter up to the last business day
+ONE = "https://data.sec.gov/submissions/CIK{:010d}.json"                        # the same record as in the bulk file, always current
 FLOAT = "https://data.sec.gov/api/xbrl/frames/dei/EntityPublicFloat/USD/CY{}Q{}I.json"
 US_EXCH = ("NYSE", "Nasdaq", "CBOE", "TXSE")
 GAP, WORKERS, BUDGET = 0.18, 8, 45 * 60          # seconds between requests, threads that share that gap, seconds of reading per run
@@ -99,8 +101,9 @@ def doc_url(cik, acc, doc):
 FORMS = re.compile(r"^(?:8-K|NT 10-[KQ]|10-KT?|10-QT?|10-K/A|10-KT/A|10-Q/A|10-QT/A|20-F|40-F|6-K|15-12[BG]|15-15D|25|25-NSE)$")
 
 
-def company(z, names, cik, since):
-    """One company's record and its filings since a date, newest pages first. None when the bulk file has no record of it."""
+def company(z, names, cik, since, live=None, asof=""):
+    """One company's record and its filings since a date, newest pages first. None when the bulk file has no record of it. live: the
+    company's current record, whose filings up to asof are added to those of the bulk file."""
     n = f"CIK{int(cik):010d}.json"
     if n not in names:
         return None
@@ -109,14 +112,49 @@ def company(z, names, cik, since):
     for f in d["filings"].get("files", []):
         if f.get("filingTo", "9999") >= since and f["name"] in names:
             pages.append(json.loads(z.read(f["name"])))
+    if live:
+        d = live
+        pages.append(live["filings"]["recent"])
     rows = {}
     for p in pages:
         for v in zip(p["form"], p["filingDate"], p["reportDate"], p["items"], p["accessionNumber"], p["acceptanceDateTime"], p["primaryDocument"], p["fileNumber"]):
-            if v[1] >= since and FORMS.match(v[0]):
+            if v[1] >= since and FORMS.match(v[0]) and (p is not pages[-1] or not live or v[1] <= asof):
                 rows[v[4]] = Row(*v)
     return {"cik": int(cik), "name": d.get("name") or "", "tickers": d.get("tickers") or [], "exchanges": d.get("exchanges") or [], "sic": str(d.get("sic") or ""),
             "sicd": d.get("sicDescription") or "", "fye": d.get("fiscalYearEnd") or "", "cat": re.split(r"<|\n", d.get("category") or "")[0].strip(), "type": d.get("entityType") or "",
             "rows": sorted(rows.values(), key=lambda r: (r.filed, r.at))}
+
+
+def lacking(index, cos, asof):
+    """Which companies' records lack a filing that the SEC's index of all filings has: {cik: how many}. index: lines of master.idx."""
+    out, have = collections.Counter(), {}
+    for line in index:
+        p = line.rstrip().split("|")
+        if len(p) != 5 or not p[0].isdigit() or int(p[0]) not in cos or not FORMS.match(p[2]) or p[3] > asof:
+            continue
+        rows = cos[int(p[0])]["rows"]
+        mine = have.setdefault(int(p[0]), {r.acc for r in rows})
+        if rows and p[3] >= rows[0].filed and p[4].rsplit("/", 1)[-1][:-4] not in mine:
+            out[int(p[0])] += 1
+    return out
+
+
+def fill_gaps(z, cos, today, asof, since):
+    """The bulk file can be days behind for a company: on 2026-12-23 it lacked 8 filings of 7 companies, two of them reports that the page
+    then called overdue. The index of this quarter and the last one shows which companies; their current records are read one by one."""
+    y, q, gaps = int(today[:4]), (int(today[5:7]) + 2) // 3, collections.Counter()
+    for yy, qq in ((y, q), (y - (q == 1), q - 1 or 4)):
+        try:
+            raw = get(INDEX.format(yy, qq))
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 404) and (yy, qq) == (y, q) and o(today) - dt.date(y, 3 * q - 2, 1).toordinal() < 5:
+                continue                            # the first days of a quarter: its index is not there yet
+            raise
+        gaps += lacking((gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw).decode("latin-1").split("\n"), cos, asof)
+    names = set(z.namelist())
+    for c in gaps:
+        cos[c] = company(z, names, c, since, json.loads(get(ONE.format(c))), asof)
+    print(f"the bulk file lacks {sum(gaps.values())} filings of {len(gaps)} companies: read again one by one", *sorted(gaps)[:20], flush=True)
 
 
 def covered(co, today, history=False):
@@ -739,10 +777,18 @@ def with_extension(e, co):
 def upcoming(co, ev, today, asof):
     """The next report as the page shows it, [form letter, period end, due date]. A due date in the past means that the report is
     not in the SEC's file and no notice explains it. Nothing when an open late report above says so already, or when the date
-    cannot be told; ["X", 0, day] when the company has filed Form 15 since its last report, to end its duty to report."""
-    nr, last = next_report(co, today), [r for r in co["rows"] if r.form in PERIODIC and r.filed <= today][-1]
-    if not nr:
+    cannot be told; ["X", 0, day] when the company has filed Form 15 since its last report, to end its duty to report. A company can
+    have moved to a filer group with more time since its last annual report, so once its own date has passed the page gives the date of
+    the smallest filers, and calls a report overdue only after that one. One that files 6-Ks or 20-Fs by now owes no 10-K or 10-Q, and
+    after a change of the fiscal year (a 10-KT or 10-QT later than the last 10-K or 10-Q) last year's order says nothing. An amended
+    report for the period proves that the report itself was filed."""
+    nr, rows = next_report(co, today), [r for r in co["rows"] if r.filed <= today]
+    last, usual = [r for r in rows if r.form in PERIODIC][-1], max((r.period for r in rows if r.form in ("10-K", "10-Q")), default="")
+    if not nr or any(r.form in ("20-F", "40-F", "6-K") and r.filed > last.filed or r.form in ("10-KT", "10-QT") and r.period > usual
+                     or r.form in AMENDED and r.period >= iso(o(nr["per"]) - 7) for r in rows):
         return ["", 0, 0]
+    if nr["due"] < asof:
+        nr = {**nr, "due": due_date(nr["form"], nr["per"], "")}
     if nr["due"] < asof:
         if any(e["k"].startswith("late") and e["st"] == "open" for e in ev):
             return ["", 0, 0]
@@ -823,8 +869,9 @@ def listed():
     return sorted({int(r[d["fields"].index("cik")]) for r in d["data"]})
 
 
-def load(z, ciks, today):
-    """Records of the companies the rules can read, and of the foreign ones they cannot: ({cik: record}, {cik: record})."""
+def load(z, ciks, today, asof=None):
+    """Records of the companies the rules can read, and of the foreign ones they cannot: ({cik: record}, {cik: record}). asof: also fill
+    what the bulk file lacks up to that day."""
     names, since, cos, fgn = set(z.namelist()), iso(o(today) - 1150), {}, {}
     for c in ciks:
         co = company(z, names, c, since)
@@ -832,6 +879,8 @@ def load(z, ciks, today):
             cos[c] = co
         elif co and co["tickers"] and any(e in US_EXCH for e in co["exchanges"]) and foreign(co, today):
             fgn[c] = co
+    if asof:
+        fill_gaps(z, cos, today, asof, since)
     return cos, fgn
 
 
@@ -839,7 +888,7 @@ def run(zip_path, stamp, today, asof, ciks=None):
     """One full pass over a bulk file."""
     t0 = time.time()
     with zipfile.ZipFile(zip_path) as z:
-        cos, fgn = load(z, ciks or listed(), today)
+        cos, fgn = load(z, ciks or listed(), today, asof)
     print(f"{len(cos)} companies covered, {len(fgn)} foreign filers listed without events, {time.time() - t0:.0f}s", flush=True)
     R = load_readings()
     failed = settle_all(cos, R, today, HELD)
@@ -1202,8 +1251,29 @@ def selftest():
     up = lambda c: (lambda x: [x[0]] + [iso(v + BASE) if v else 0 for v in x[1:]])(upcoming(c, judge(c, {}, T), T, "2026-12-21"))
     assert up(c) == ["K", "2026-12-31", "2027-03-01"]
     year = [("10-Q", "2025-08-05", "2025-06-30"), ("10-Q", "2025-11-05", "2025-09-30"), ("10-K", "2026-02-20", "2025-12-31"), ("10-Q", "2026-05-05", "2026-03-31"), ("10-Q", "2026-08-05", "2026-06-30")]
-    assert up(co(*year)) == ["Q", "2026-09-30", "2026-11-09"] and up(co(*year, ("NT 10-Q", "2026-11-10", "2026-09-30"))) == ["", 0, 0]
+    assert up(co(*year)) == ["Q", "2026-09-30", "2026-11-16"] and up(co(*year, ("NT 10-Q", "2026-11-10", "2026-09-30"))) == ["", 0, 0]
     assert up(co(*year, ("15-12G", "2026-10-02", ""))) == ["X", 0, "2026-10-02"] and up(co(("15-15D", "2025-09-01", ""), *year))[0] == "Q"
+
+    on = lambda c, day: (lambda x: [x[0]] + [iso(v + BASE) if v else 0 for v in x[1:]])(upcoming(c, [], day, iso(o(day) - 1)))
+    assert on(co(*year), "2026-11-10") == ["Q", "2026-09-30", "2026-11-09"] and on(co(*year), "2026-11-12") == ["Q", "2026-09-30", "2026-11-16"], "the group with more time first"
+    assert on(co(*year), "2026-11-18") == ["Q", "2026-09-30", "2026-11-16"], "then overdue"
+    assert on(co(*year, ("6-K", "2026-10-02", "")), "2026-11-18") == ["", 0, 0], "a company that became a foreign filer owes no 10-Q"
+    assert on(co(*year, ("10-KT", "2026-10-30", "2026-08-31")), "2026-11-18") == ["", 0, 0], "nor one that changed its fiscal year and filed a transition report"
+    assert on(co(*year, ("10-Q/A", "2026-11-12", "2026-09-30")), "2026-11-18") == ["", 0, 0], "an amended report proves the first one"
+
+    # what the bulk file lacks, by the SEC's index of all filings
+    c = co(("8-K", "2026-12-03", ""), ("10-Q", "2026-12-10", "2026-10-31"))
+    line = lambda k, form, day, a: f"{k}|X|{form}|{day}|edgar/data/{k}/{a}.txt"
+    idx = ["CIK|Company Name|Form Type|Date Filed|Filename", "-----", line(1, "10-Q", "2026-12-10", acc(c, 1)), line(1, "4", "2026-12-11", "x"), line(1, "8-K", "2026-12-11", "new"), line(1, "8-K", "2026-12-22", "today"),
+           line(1, "8-K", "2026-11-01", "before the record begins"), line(2, "8-K", "2026-12-11", "not ours")]
+    assert dict(lacking(idx, {1: c}, "2026-12-21")) == {1: 1} and not lacking(idx[:3], {1: c}, "2026-12-21")
+    page = lambda *rows: {"filings": {"recent": dict(zip(("form", "filingDate", "reportDate", "items", "accessionNumber", "acceptanceDateTime", "primaryDocument", "fileNumber"), map(list, zip(*rows))))}}
+    row = lambda form, day, a: (form, day, "", "", a, day, "a.htm", "001-1")
+
+    class Z:
+        read = staticmethod(lambda n: json.dumps({"name": "OLD", **page(row("8-K", "2026-12-03", "a1"))}))
+    got = company(Z, {"CIK0000000001.json"}, 1, "2026-01-01", {"name": "NEW", **page(row("10-Q", "2026-12-10", "a2"), row("8-K", "2026-12-22", "a3"))}, "2026-12-21")
+    assert got["name"] == "NEW" and [r.acc for r in got["rows"]] == ["a1", "a2"], "both records, up to the last whole day"
 
     # who is covered
     c = co(("10-Q", "2026-11-05", "2026-09-30"))
