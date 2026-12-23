@@ -34,7 +34,21 @@ better than a new test would. The same reader (Claude) wrote the rules and marke
 below, so anyone can mark them again.
 
 Of 20 filings per test that the program left out, it was wrong to leave out 0 in test 1 and 1 in test 2. The line "Next report due" was checked against what
-companies filed later: form and period were right for 99.6% and 99.6%.
+companies filed later: form and period were right for 99.6% in both.
+
+## Corrected after the tests
+
+The events are judged by the rules of test 2, unchanged. Only the line about the next report was corrected. On its first real day,
+December 23, 2026, it called 7 reports overdue. Looked up one by one at the SEC, 4 of the 7 were wrong or in doubt:
+
+- Two had been filed. The SEC's nightly file lacked them: that day it lacked 8 filings of 7 of the 4,313 companies. Every run now compares
+  the nightly file with the SEC's index of all filings and reads the companies with a gap again.
+- One company had become a foreign filer and owed no quarterly report.
+- One could have moved to a group of filers with 30 more days.
+
+"Overdue" is now said only after the last date that any US filer has, and never after a change to foreign forms or of the fiscal year. Tried on
+12 days between June 2024 and September 2026, the corrected line called 190 reports overdue: 50 were filed later, 132 were never filed, and 8
+times the company went on with another period, so the line was wrong or in doubt.
 
 ## The nine mistakes
 
