@@ -158,6 +158,7 @@ def reading(form, items, raw, filed=""):
         return {"q": ct.late(text, form, per if not (filed and per) or lo <= o(filed) - o(per) <= hi else "")}      # a period typed wrong says nothing
     out = {}
     if form == "8-K":
+        text = ct.twofold(text, ct.body(text, "3.01") or "") if "3.01" in items else text
         for i in items:
             words = ct.body(text, i)
             if not words:
@@ -166,7 +167,7 @@ def reading(form, items, raw, filed=""):
                 f = ct.listing(words)
                 out[i] = {"leave": True, "q": ct.quote("leave", words)} if f["leave"] else {}
                 if f["warn"]:
-                    out[i] = {"warn": [[why, decided, ct.notice(words, why, decided, f["stay"], len(f["warn"]) == 1)] for why, decided in f["warn"]], **({"stay": True} if f["stay"] else {}), **({"stays": f["stays"]} if f["stays"] else {}), **({"own": True} if f["own"] else {}), **({"new": f["new"]} if f["new"] else {}), **({"again": f["again"]} if f["again"] else {}),
+                    out[i] = {"warn": [[why, decided, ct.notice(words, why, decided, f["stay"], len(f["warn"]) == 1)] for why, decided in f["warn"]], **({"stay": True} if f["stay"] else {}), **({"stays": f["stays"]} if f["stays"] else {}), **({"own": True} if f["own"] else {}), **({"redo": True} if "late" in dict(f["warn"]) and ct.INVALID.search(words) else {}), **({"new": f["new"]} if f["new"] else {}), **({"again": f["again"]} if f["again"] else {}),
                               **({"back": [[why, decided, day, ct.cut(x, ct.RULE[why].replace("(?i)", ""))] for why, decided, day, x in f["back"]]} if f["back"] else {}),
                               **({"lift": f["lift"], "q": ct.notice(words, "other", False, True)} if f["lift"] else {})}
                 elif f["stay"]:
@@ -191,7 +192,7 @@ def reading(form, items, raw, filed=""):
     new = ct.listed(text, filed) if filed and form == "8-K" else None
     new = new and (new[1] or "5.06" in text) and [new[0], new[1], new[2][:300]]
     word = [list(w) for w in ct.fate(text, filed, form == "8-K", ct.body(text, "3.01") or "" if form == "8-K" and "3.01" in items else "")] if filed else []
-    return {**out, **({"cures": said} if said else {}), **({"runs": runs} if runs else {}), **({"word": word} if word else {}), **({"listed": new} if new else {})}
+    return ct.unmark({**out, **({"cures": said} if said else {}), **({"runs": runs} if runs else {}), **({"word": word} if word else {}), **({"listed": new} if new else {})})
 
 
 # ------------------------------------------------------------------ judging: open or closed, by the written rules
@@ -344,7 +345,7 @@ def listing_events(co, R, today, late):
                 end = max(owed, key=lambda x: x["off"])
                 owed = [x for x in late if x["on"] <= end["off"] and (x["st"] == "open" or x["off"] > end["off"])]      # the next report fell behind meanwhile
             end = None if owed else end
-            y = None if miss else next((r for r in co["rows"] if r.form in PERIODIC and iso(o(last) - 7) <= r.filed <= upto), None)
+            y = None if miss else next((r for r in co["rows"] if r.form in (AMENDED if e.get("redo") else PERIODIC) and iso(o(last) - 7) <= r.filed <= upto), None)
             end = {"off": y.filed, "by": y.form, "c": link(y)} if y else end
             while end and overdue(co, max(end["off"], last), end["off"] > last):      # ... also one for which the company sent no late notice
                 y = next((r for r in co["rows"] if r.form in PERIODIC and end["off"] < r.filed <= upto), None)
@@ -418,7 +419,7 @@ def listing_events(co, R, today, late):
                 e["n"] += 1
                 e["last"] = x.filed
             else:
-                e = cur[why] = event("listing", x, r=why, st="dated" if why in ("board", "leave") else "open", q=q, **({"own": True} if why == "other" and f.get("own") else {}))
+                e = cur[why] = event("listing", x, r=why, st="dated" if why in ("board", "leave") else "open", q=q, **({"own": True} if why == "other" and f.get("own") else {}), **({"redo": True} if why == "late" and f.get("redo") else {}))
                 out.append(e)
                 first[id(e)] = x.period
             told[id(e)] = x.acc
@@ -466,7 +467,7 @@ def listing_events(co, R, today, late):
             e.update(st="gone", off=max(y.filed, e["on"]), by=y.form, c=link(y))
         elif e["st"] == "open" and co["exchanges"] and not any(z in US_EXCH for z in co["exchanges"]):
             e["st"] = "gone"                    # the SEC's own list no longer shows a US exchange for the company
-        e.pop("own", None)
+        e.pop("own", None), e.pop("redo", None)
     return out
 
 
@@ -1057,6 +1058,9 @@ def selftest():
     assert [e["n"] for e in judge(c, R("size", True), T)] == [2] and [e["st"] for e in judge(c, R("size!"), T)] == ["open"]
     assert [say(e, "on", "st", "off") for e in judge(c, R("size!", True), T)] == [("2026-10-10", "open", None), ("2026-03-02", "closed", "2026-06-02")]
     assert say(one(c, {**R("price!", True), acc(c, 1): {"shares": True}, acc(c, 3): {}}), "st", "off", "mv") == ("closed", "2026-06-02", True), "also after its Form 25"
+    # a report that was filed without a valid audit or review: the corrected one ends the warning, not the next quarter's
+    c = co(("8-K", "2026-05-21", "", "3.01"), ("10-Q", "2026-08-12", "2026-06-30"), ("10-K/A", "2026-09-04", "2025-12-31"))
+    assert [say(one(c, {acc(c, 0): {"3.01": {**w("late")["3.01"], **more}}}), "off", "by") for more in ({"redo": True}, {})] == [("2026-09-04", "10-K/A"), ("2026-08-12", "10-Q")]
     c = co(("8-K", "2026-01-12", "", "3.01"), ("8-K", "2026-03-02", "", "3.01"), ("8-K", "2026-06-05", "", "8.01"))
     R = lambda day, why: {acc(c, 0): w("price"), acc(c, 1): w(why), acc(c, 2): {"listed": [day, True, "s"]}}
     assert {(e["r"], e["st"], e.get("off")) for e in judge(c, R("2026-06-02", "size!"), T)} == {("price", "closed", "2026-06-02"), ("size", "closed", "2026-06-02")}

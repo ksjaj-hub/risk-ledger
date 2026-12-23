@@ -160,8 +160,8 @@ PIECE = re.compile(r"^\[\d+\]|;$|[:;]\s*(?:and\s+|or\s+)?\(?\w{1,2}[.)\]]$")    
 EXCH = r"(?:nasdaq|nyse|new york stock exchange|the exchange(?! act)|cboe|listing rule|listing standard|listing requirement|minimum bid|listed company manual|company guide)"
 REPRIMAND = r"\b(?:issu(?:ed|ing|ance\s+of)|received|with)\s+(?:this\s+|the\s+|an?\s+)?(?:public\s+)?(?:letter\s+of\s+reprimand|reprimand\s+letter)\b"      # with it the exchange ends the matter
 CURED = re.compile(
-    r"(?i)\b(?:has|have|had)\s+(?:now\s+|since\s+|successfully\s+|officially\s+|formally\s+|therefore\s+|again\s+)?(?:regained|re-gained|achieved|evidenced|demonstrated|returned\s+to)\s+(?:full\s+)?compliance"
-    r"|\bregained\s+(?:full\s+)?compliance\b|\breturned\s+to\s+compliance"
+    r"(?i)\b(?:has|have|had)\s+(?:now\s+|since\s+|successfully\s+|officially\s+|formally\s+|therefore\s+|again\s+)?(?:regained|re-gained|achieved|evidenced|demonstrated|returned\s+to)\s+(?:(?:full|such)\s+)?compliance"
+    r"|\bregained\s+(?:(?:full|such)\s+)?compliance\b|\breturned\s+to\s+compliance"
     r"|\b(?:is|was|are|were)\s+(?:now|again|back|once\s+again|currently)\s+in\s+(?:full\s+)?compliance"
     r"|\b(?:found|determined|confirmed|confirms|confirming|notified|notifying|advised|informed|concluded|stating|stated|indicating|indicated|(?:notice|notification|letter|confirmation)\b[^.;]{0,60}?\bthat)\b[^.;]{0,160}?\b(?:is|are|was|were)\s+in\s+(?:full\s+)?compliance"
     r"|\breceived\s+(?:an?\s+|the\s+)?(?:written\s+|formal\s+)*(?:notice|notification|letter|confirmation)\s+of\s+compliance\b|\bconfirm(?:ed|ing|s)\s+(?:the\s+company's|our|its)\s+compliance\s+with\b"
@@ -171,6 +171,7 @@ CURED = re.compile(
     # the bid price in the exchange's letter: "met or exceeded $1.00 for at least 10 consecutive business days"
     r"|\b(?:notif\w+|inform(?:ed|ing)|advis(?:ed|ing)|confirm(?:ed|ing|s)|stating|stated|indicat(?:ed|ing))\b(?:[^.;]|\.(?=\d)){0,120}?\b(?:closing|bid)\s+(?:bid\s+)?price\b(?:[^.;]|\.(?=\d)){0,120}?\bmet\s+or\s+exceeded\s+\$\s?1(?:\.00)?\b[^.;]{0,60}?\b(?:10|ten)\b"
     r"|\b(?:found|determined|confirmed|confirming|concluded)\b[^.;]{0,120}?\b(?:the\s+company|we)\s+(?:now\s+)?(?:compl(?:ies|y)|satisf(?:ies|y)|meets?)\b"
+    r"|\b(?:found|determined|confirmed|confirming|concluded)\b[^.;]{0,120}?\b(?:the\s+company|we)\s+(?:has\s+|had\s+)?met\s+(?:all\s+|the\s+|applicable\s+)*(?:requirements|criteria|standards)\b[^.;]{0,60}?\bcontinued\s+listing\b"
     r"|\b(?:company|we|it)\s+remains?\s+in\s+(?:full\s+)?compliance\s+with\s+all\b"
     r"|\b(?:determined|confirmed)\s+that\s+(?:(?!no\b|not\b|longer\b)[\w&,'-]+\s+){1,4}complies\b"
     r"|\bfound\s+(?:us|it|the\s+company)\s+(?:to\s+(?:be|have\s+been)\s+)?in\s+(?:full\s+)?compliance|\b(?:company|partnership|trust|it)\s+(?:now|currently)\s+(?:demonstrates|evidences)\s+(?:full\s+)?compliance"
@@ -189,7 +190,7 @@ CURED = re.compile(
     r"|\bconsiders?\s+(?:the|this)\s+matter\s+(?:to\s+be\s+)?(?:now\s+)?closed\b|\b(?:demonstrated|evidenced|achieved)\s+(?:full\s+)?compliance\b"
     r"|\bremoved\s+from\s+(?:the|its)\s+[^.;]{0,50}?\b(?:late\s+filers?\W{0,3}s?\s+list|list\s+of\s+late\s+filers)\b"
     r"|" + REPRIMAND)
-DONE = re.compile(r"(?i)\b(?:has|have|had)\s+(?:now\s+|since\s+|successfully\s+|officially\s+|formally\s+|therefore\s+|again\s+)?(?:regained|re-gained)\s+(?:full\s+)?compliance\b")
+DONE = re.compile(r"(?i)\b(?:has|have|had)\s+(?:now\s+|since\s+|successfully\s+|officially\s+|formally\s+|therefore\s+|again\s+)?(?:regained|re-gained)\s+(?:(?:full|such)\s+)?compliance\b")
 # words that make the statement a condition, a plan or a hope; dates ("from May 1 to May 14") are taken out first, or the month reads as "may"
 COND = re.compile(r"(?i)\b(?:if|once|until|unless|whether|await\w*|pending|on\s+which|in the event|should|(?<!letter\s)(?<!notice\s)(?<!staff\s)(?<!nasdaq\s)provided that|subject\s+to|will|would|shall|must|may|can|could|at which time|not|neither|nor|never|without|ability|able|intends?|expects?|plans?|no assurance|does not|(?:from|on)\s+the\s+date|a\s+determination|in\s+support\s+of|condition\s+that)\b")
 # these do so only inside the clause of the verb: "upon transfer to the Capital Market, the Company regained compliance" is a fact
@@ -199,7 +200,7 @@ RANGE = re.compile(r"(?i)\b(?:(?:until|to|through|and|from|between)\s+)?" + MONT
 OTHERS = re.compile(r"(?i)\b(?:all\s+other|every\s+other|other\s+(?:applicable\s+|initial\s+|continued\s+|nasdaq\s+|nyse\s+)*(?:listing|requirements|standards))\b")
 PARTIAL = re.compile(r"(?i)\b(?:eligible|with\s+the\s+exception|except)\b")
 # a listing rule under its short name, in a sentence that does not name the exchange again
-SHORT = EXCH + r"|\bsection\s+(?:80[1-4]\.0|303a|1003)|\bthe\s+(?:staff|panel)\b|\bbid\s+price\s+(?:rule|requirement)|\bmv(?:ls|phs)\b|\bpublicly\s+held\s+shares|\bequity\s+(?:rule|requirement|standard)|\bperiodic\s+(?:filing|reporting)\s+(?:rule|requirement|obligation)"
+SHORT = EXCH + r"|\bsection\s+(?:80[1-4]\.0|303a|1003)|\bthe\s+(?:staff|panel)\b|\bbid\s+price\s+(?:rule|requirement)|\bmv(?:ls|phs)\b|\bpublicly[\s-]+held\s+shares|\bequity\s+(?:rule|requirement|standard)|\bperiodic\s+(?:filing|reporting)\s+(?:rule|requirement|obligation)"
 
 
 def cure_at(s):
@@ -247,14 +248,14 @@ LACKS = (r"not\s+(?:currently\s+|presently\s+|then\s+|yet\s+|be\s+|been\s+|being
 HALT = re.compile(r"(?i)\bsuspen(?:d|ded|sion)\s+(?:of\s+)?trading|\btrading\b[^.]{0,160}\b(?:was|were|has\s+been|had\s+been|will\s+be|would\s+be)\s+suspended")     # by itself it proves nothing: a merger or a fund's end brings it too
 NOTOK = LACKS + r"|suspen(?:d|ded|sion)\s+(?:of\s+)?trading"
 OWN = re.compile(r"(?i)\bvoluntar\w+|\b(?:transfer|move|moving|switch|withdraw)\w*\s+(?:of\s+)?(?:the\s+|its\s+|our\s+)?(?:(?:stock\s+exchange|primary|principal|exchange|common\s+stock)\s+)*(?:listing|stock\s+exchange|common\s+stock|trading)|\bdual[- ]list|\bintention\s+to\s+(?:withdraw|delist|transfer)")
-DEAL = re.compile(r"(?i)\bmerger\b|\beffective\s+time\b|business\s+combination|\bredemption\b|\bredeem|\bliquidat|\bdissol|tender\s+offer|plan\s+of\s+(?:conversion|arrangement)|\bexpir\w+\s+of\s+the\s+warrants")
+DEAL = re.compile(r"(?i)\bmerger\b(?!\s+(?:corp|co\b|company\b|holdings))|\beffective\s+time\b|business\s+combination|\bredemption\b|\bredeem|\bliquidat|\bdissol|tender\s+offer|plan\s+of\s+(?:conversion|arrangement)|\bexpir\w+\s+of\s+the\s+warrants")
 MOVE = re.compile(r"(?i)\b(?:transfer|mov)\w*\s+[^.]{0,260}?\b(?:to|on)\s+(?:the\s+)?(?:nasdaq|nyse|new\s+york\s+stock|texas\s+stock|txse|cboe)|\b(?:begin|commence|approved\s+for)\s+(?:trading|listing)\s+on\s+(?:the\s+)?(?:nasdaq|nyse|new\s+york\s+stock|texas\s+stock|txse|cboe)|\blisted\s+(?:and\s+trad\w+\s+)?on\s+(?:the\s+)?(?:nyse|nasdaq)[^.]{0,60}\b(?:following|after|effective)|\b(?:continue\s+(?:its|their|our)\s+listing\s+(?:with|on)|in\s+connection\s+with\s+(?:the\s+|its\s+|our\s+)?listing\s+on)\s+(?:the\s+)?(?:nasdaq|nyse|new\s+york\s+stock)")
-HELD = r"(?:5550\s?\(a\)\([345]\)|5450\s?\(a\)\(2\)|5450\s?\(b\)\s?\(\d(?:\s?(?:&|and|or)\s?\d)*\)\s?\([bc]\)|802\.01\s?a\b|1003\s?\(b\))"      # listing rules on shares and holders in public hands
+HELD = r"(?:5550\s?\(a\)\([345]\)|5450\s?\(a\)\(2\)|5450\s?\(b\)\s?\(\d(?:\s?(?:&|and|or)\s?\d)*\)\s?\([bc]\)|802\.01\s?(?:a|~b)\b|1003\s?\(b\))"      # listing rules on shares and holders in public hands
 WORTH = r"(?<!book\sor\s)market\s+(?:value|capitali[sz]ation)(?!\s+(?:of|for)\s+(?:(?:the|its|our|a)\s+)?(?:company's\s+)?(?:common\s+stock\s+)?(?:publicly|held\s+by))"
 REASONS = (   # tried in this order on the first warning sentence, then on all of them
     ("late", r"(?:\blate\s+filers?\b|timely\s+fil(?!\w*\s+(?:an?\s+|its\s+)?(?:\w+\s+){0,2}(?:request|appeal))|(?:fail\w*|not|delay\w*|because)\b[^.]{0,60}\bfil(?:e|ed|ing)\b[^.]{0,120}(?:form\s+10-[kq]|periodic|annual\s+report|quarterly\s+report)|(?:\b10-[kq]|annual\s+report|quarterly\s+report)\b[^.]{0,120}\bnot\s+(?:been\s+)?(?:timely\s+)?filed|\bfilings?\s+requirements?\b|(?-i:\bFilings?\s+Rule\b)|not\s+received\s+the\s+company's\s+form|delinquen\w*\s+(?:in\s+)?(?:\w+\s+){0,3}(?:fil|report|form|10-|annual\s+report|quarterly)|filing\s+delinquenc|5250\s?\(c\)|802\.01\s?e|section\s+1007|periodic\s+(?:filing|reporting)\s+(?:rule|requirement|obligation))"),
     ("price", r"(?:bid[\s-]+price|(?-i:\bPrice\s+(?:Rule|Requirement|Standard)s?\b)|minimum\s+bid\b|(?:minimum|stock|share|closing|trading)\s+(?:(?:stock|share|closing|trading)\s+)?price\s+(?:(?:continued\s+)?listing\s+)?(?:criteri|requirement|rule|standard)|\$\s?1\.00(?!\d|\s*(?:m|b)illion)|\$1(?![\d,.])(?!\s*(?:m|b)illion)|\$\s?0?\.10(?!\d)|average\s+closing\s+price|closing\s+price|5550\s?\(a\)\(2\)|5450\s?\(a\)\(1\)|802\.01\s?c|share\s+price|low\s+(?:selling\s+)?price|1003\s?\(f\)\(v\))"),
-    ("float", r"(?:publicly\s+held|mvphs|round\s+lot|public\s+(?:share)?holders|public\s+float|minimum\s+number\s+of|total\s+holders?\b|\d+\s+holders|" + HELD + ")"),
+    ("float", r"(?:publicly[\s-]+held|mvphs|round\s+lot|public\s+(?:share)?holders|public\s+float|minimum\s+number\s+of|total\s+holders?\b|\d+\s+holders|" + HELD + ")"),
     ("size", r"(?:holders?'?s?'?\s+(?:equity|deficit)|" + WORTH + r"|mvls|(?!" + HELD + r")(?:5550|5450)\s?\(b\)|802\.01\s?b\b|net\s+income\s+from\s+continuing|total\s+assets|1003\s?\(a\)|\bequity\s+(?:rule|requirement|standard))"),
     ("board", r"(?:audit\s+committee|independent\s+directors?|to\s+be\s+independent|compensation\s+committee|nominating|56(?:05|15|20|35)|303a|annual\s+(?:meeting|stockholders|shareholders)|(?:share|stock)holder\s+approval|corporate\s+governance\s+(?:requirement|rule|standard|listing|deficienc))"),
 )
@@ -264,7 +265,7 @@ RULE = {   # a rule named beyond doubt, by its number or its usual name
     "late": r"(?i)5250\s?\(c\)|(?-i:\b(?:Filings?|Reporting)\s+(?:Rule|Requirement)s?\b)|802\.01\s?e|section\s+1007|134\s+and\s+1101|(?:\bfail\w*\s+to\s+(?:timely\s+)?file|\bdelay\w*\s+in\s+(?:the\s+)?filing|\bnot\s+(?:yet\s+)?(?:timely\s+)?filed)\b.{0,140}?(?:\b10-[kq]\b|annual\s+report|quarterly\s+report|periodic)|(?:\b10-[kq]|annual\s+report|quarterly\s+report)\b[^.]{0,120}\bnot\s+(?:been\s+)?(?:timely\s+)?filed",
     "price": r"(?i)\bbid\s+price\s+(?:rule|requirement)|(?-i:\bPrice\s+(?:Rule|Requirement|Standard)s?\b)|\bbid\s+price\b[^.]{0,80}\$\s?(?:1(?![\d,])(?!\.[1-9])|0?\.10\b)|\$\s?1\.00[^.]{0,60}\bbid\s+price|5550\s?\(a\)\(2\)|5450\s?\(a\)\(1\)|802\.01\s?c|1003\s?\(f\)\(v\)",
     "size": r"(?i)(?!" + HELD + r")(?:5550|5450)\s?\(b\)|holders'?\s+equity\s+(?:rule|requirement|standard)|\bmvls\b|802\.01\s?b|1003\s?\(a\)|market\s+value\s+of\s+(?:the\s+company's\s+|our\s+)?listed\s+securities|minimum\s+(?:\$?[\d.,]+\s+(?:million\s+)?(?:in\s+)?)?(?:stock|share)holders'?\s+equity",
-    "float": r"(?i)" + HELD + r"|\bmvphs\b|market\s+value\s+of\s+(?:the\s+company's\s+|our\s+)?publicly\s+held|publicly\s+held\s+shares\s+(?:rule|requirement)|round\s+lot|(?:public|total)\s+holders?\s+(?:rule|requirement)|minimum\s+of\s+\d+\s+(?:\w+\s+)?(?:share|stock)?holders",
+    "float": r"(?i)" + HELD + r"|\bmvphs\b|(?:market\s+value|capitali~?[sz]ation)\s+(?:of|attributable\s+to)\s+(?:the\s+company's\s+|its\s+|our\s+)?publicly[\s-]+held|publicly[\s-]+held\s+shares\s+(?:rule|requirement)|round\s+lot|(?:public|total)\s+holders?\s+(?:rule|requirement)|(?:minimum\s+of|(?:fewer|less)\s+than|at\s+least)\s+\d+\s+(?:\w+\s+){0,2}(?:share|stock)?holders|\b\d[\d,]{4,}\s+publicly[\s-]+held\s+shares",
     "board": r"(?i)56(?:05|15|20|35)\b|303a|\bsections?\s+(?:\d+\s+(?:and|or)\s+)?71[1-3]\b|independent\s+director\w*\s+(?:rule|requirement)|annual\s+meeting\s+(?:rule|requirement)|\bh[eo]ld\s+(?:an|its|the)\s+(?:\d{4}\s+)?annual\s+(?:general\s+)?meeting",
     "other": r"(?i)5250\s?\(f\)|1003\s?\(f\)\(iv\)|\bfees?\s+(?:delinquen|deficien)|\bpaid\s+(?:\w+\s+){1,3}listing\s+fees?\b|\b5640\b|\bvoting\s+rights\s+(?:rule|requirement|policy)",      # unpaid listing fees, voting rights
 }
@@ -274,15 +275,56 @@ IN_WORDS = {   # what a sentence is about when only its words are read, not the 
     "price": r"(?i)\bbid\s+price\b|\bclosing\s+(?:share\s+|stock\s+)?price\b", "float": r"(?i)\bpublicly\b|\bround\s+lot|\bpublic\s+float\b|\bmvphs\b|\b(?:total|public|beneficial|record|\d+)\s+(?:\w+\s+)?(?:share|stock)?holders\b(?!'?\s+(?:equity|deficit))",
     "size": r"(?i)holders?'?s?'?\s+(?:equity|deficit)|\bmvls\b|listed\s+securities|total\s+(?:assets|market)|net\s+income|capitali[sz]ation|\bequity\s+(?:rule|requirement|standard)",
 }
-NUMBER = re.compile(r"\b5[45]50\s?\([ab]\)(?:\s?\(\d\))?(?:\s?\([A-C]\))?")
+NUMBER = re.compile(r"\b5[45]50\s?\([ab]\)(?:\s?\(\d\))?(?:\s?\([A-C]\))?|\b802\.01\s?~?[A-E]\b")
 LOOSE = re.compile(r"\b5450\s?\(b\)\s?\(\d\)(?!\s?\(A\))")
+
+
+BYRULE = re.compile(r"(?i)\b(?:under|in|by|of|to)\s+(?:(?:the|nasdaq|nyse|listing|marketplace|continued|listed\s+company\s+manual)\s+)*(?:rules?|sections?|standards?)\s*$")
+
+
+TWOFOLD = re.compile(r"(?i)(\b802\.01\s?)(B\b)")
+INHAND = re.compile(r"(?i)\bpublicly[\s-]+held\b|\bpublic\s+(?:stock|share|security\s*)?holders\b|\b(?:300|400)\s+(?:\w+\s+){0,2}(?:stock|share)?holders\b")
+
+
+def twofold(text, notice):
+    """NYSE's rule 802.01B asks an operating company for value and equity, a blank-check company for the value of its shares in public
+    hands and for public holders. The number is marked ("802.01~B") in a filing whose notice tells of the latter only, so
+    that it counts as a rule on shares in public hands, and so is "capitalization"; unmark() takes the marks off what was read."""
+    return re.sub(r"(?i)\b(capitali)([sz]ation)", r"\1~\2", TWOFOLD.sub(r"\1~\2", text)) if INHAND.search(notice) and not re.search(r"(?i)holders?'?s?'?\s+(?:equity|deficit)", notice) else text
+
+
+def unmark(x):
+    """What was read of a filing, without the mark of twofold()."""
+    if isinstance(x, dict):
+        return {k: unmark(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return type(x)(unmark(v) for v in x)
+    return re.sub(r"(?i)(?<=capitali)~|(?<=802\.01)~|(?<=802\.01\s)~", "", x) if isinstance(x, str) else x
+
+
+FULLSUM = re.compile(r"(?i)\$\s?(?:35|50|75)(?:,000,000|(?:\.0)?\s+million)\b")      # limits for the value of the whole company, never for that of its shares in public hands
+
+
+def slips(x):
+    """The sentence without the rule numbers that contradict the words just before them: "the minimum 1,100,000 publicly held
+    shares under Listing Rule 5450(b)(2)(A)" gives the number of the rule on market value."""
+    out, end = [], 0
+    for m in NUMBER.finditer(x):
+        before = re.split(r"(?i)[,;]\s|\b(?:and|or)\b", x[end:m.start()])[-1]
+        told = [k for k, p in IN_WORDS.items() if re.search(p, before) and re.search(RULE[k], before)] if BYRULE.search(before) else []
+        out.append(x[end:m.start()] + (m.group(0) if len(told) != 1 or re.search(RULE[told[0]], m.group(0)) else ""))
+        end = m.end()
+    return "".join(out) + x[end:]
 
 
 def named(x):
     """The listing rules a sentence names beyond doubt, in the order it names them. When its words tell of one rule and its only
-    rule number belongs to another, the number is a slip; "5450(b)(2)" without its last letter is read by the words, too."""
+    rule number belongs to another, the number is a slip, unless the amount fits the number; "5450(b)(2)" without its last letter
+    is read by the words, too."""
+    x = slips(x) if len(set(NUMBER.findall(x))) > 1 else x
     at = {k: re.search(p, x) for k, p in RULE.items()}
     told = [k for k, p in IN_WORDS.items() if at[k] and re.search(p, x)]
+    told = ["size"] if told == ["float"] and at["size"] and FULLSUM.search(x) else told
     if told and len(set(NUMBER.findall(x))) == 1:
         at = {k: m for k, m in at.items() if k not in IN_WORDS or k in told}
     elif "float" in told and at["size"] and "size" not in told and LOOSE.match(x, at["size"].start()):
@@ -310,7 +352,7 @@ def reason(*parts):
 STEP = r"(?:the\s+)?(?:delisting\s+(?:proceedings?|procedures|process|action)|(?:\w+\s+)?(?:proceedings|procedures|process)\s+(?:to\s+(?:delist|suspend|remove)|of\s+delisting|for\s+(?:the\s+)?delisting))"
 WHO = r"(?:nasdaq|nyse(?:\s+(?:mkt|american|regulation))?|new\s+york\s+stock\s+exchange|cboe|exchange|staff|panel|council|it)"
 MOREOVER = r"\s+(?:an?(?:other)?\s+)?(?:(?:additional|separate|further|and)\s+)*bas[ie]s\s+(?:(?:for|of)\s+(?:the\s+|a\s+)?(?:delisting|removal)|to\s+delist)\b"
-BASIS = (r"(?:\b(?:(?:(?:will|would)\s+(?:also\s+|now\s+)?)?serv(?:e|es|ed|ing)\s+as|included\s+as|constitut(?:es|ed)|(?:is|was|(?:ha[sd]|have)\s+become|becomes|became|would\s+be)(?:\s+(?:also|now))?)" + MOREOVER
+BASIS = (r"(?:\b(?:(?:(?:will|would)\s+(?:also\s+|now\s+)?)?serv(?:e|es|ed|ing)(?:\s+as)?|included\s+as|constitut(?:es|ed)|(?:is|was|(?:ha[sd]|have)\s+become|becomes|became|would\s+be)(?:\s+(?:also|now))?)" + MOREOVER
          + r"|\b(?:(?:will|would|to|is|was)\s+)?(?:be\s+)?(?:consider|includ|treat|view)(?:e|ed|es|s)?\b[^.;]{0,220}?\bas" + MOREOVER.replace(")*", ")+", 1)
          + r"|\bnotice\s+of" + MOREOVER.replace(")*", ")+", 1) + r"|\b(?:additional|separate|further)\s+bas[ie]s\s+(?:also\s+)?exists?\s+(?:to\s+delist|for\s+(?:the\s+)?delisting)\b)")      # one more ground for a delisting that is under way
 DELIST = re.compile(   # "has determined to delist", "that the shares will be delisted", "will delist", "intends to strike"
@@ -328,6 +370,7 @@ DELIST = re.compile(   # "has determined to delist", "that the shares will be de
     r"|\bthat\s+(?:it|we|the\s+company)\s+(?:will|would)\s+be\s+(?:suspended|delisted|removed)\s+from\b|\btrading\b[^.;]{0,160}?\b(?:was|were|has\s+been)\s+halted\b[^.;]{0,160}?\b(?:inability|failure)\b"
     r"|\brepresents\s+(?:nasdaq|the\s+exchange)'s\s+final\s+action\b|\b(?:nasdaq|nyse|exchange)\s+will\s+follow\s+the\s+procedures\b[^.;]{0,160}?\bto\s+remove\b"
     r"|\bsubject\s+to\s+(?:suspension\s+and\s+(?:then\s+)?|immediate\s+)?delisting\b[^.]{0,200}?\b(?:unless|pending)\b[^.]{0,160}?\b(?:hearing|appeal|review)|\bno\s+longer\s+(?:suitable|warranted|appropriate)|\bha[sd]\s+scheduled\s+(?:the\s+company's|its|our|the)\b[^.;]{0,60}?\bfor\s+(?:delisting|suspension)"
+    r"|\b(?:(?:will|would)\s+)?not\s+(?:be\s+able\s+to\s+)?(?:complete|consummate)d?\s+(?:its|an?|the)\s+(?:initial\s+)?business\s+combination\b[^.]{0,260}?\bwill\s+be\s+(?:suspended|delisted)\b"
     r"|\b(?:not\s+(?:yet\s+)?regain\w*|fail\w*\s+to\s+regain)\b[^.;]{0,260}?\b(?:is|are|was|were)\s+(?:now\s+)?subject\s+to\s+(?:suspension\s+and\s+)?delisting\b" + "|" + BASIS)
 WARN = re.compile(DELIST.pattern + "|" + NOTOK)
 MIGHT = re.compile(r"(?i)\b(?:if|in\s+the\s+event|(?-i:may)|could|might)\b")
@@ -535,16 +578,17 @@ def rules_met(x, m, before):
 
 YES = r"(?:approv(?:ed|al)|granted|accepted)"
 TIER = r"(?:[^.;]|\.(?=\d)){0,300}?\bto\s+(?:the\s+)?(?:nasdaq\W{0,3}s?\s+)?(?:stock\s+market\W{0,3}s?\s+)?capital\s+market\b"
-MOVED = re.compile(r"(?i)\b" + YES + r"\b(?:[^.;]|\.(?=\d)){0,260}?\btransfer\w*\b" + TIER + r"|\btransfer\w*\b" + TIER + r"(?:[^.;]|\.(?=\d)){0,200}?\b(?:was|has\s+been|had\s+been|were)\s+(?:\w+\s+)?" + YES + r"\b")
+MOVED = re.compile(r"(?i)\b" + YES + r"\b(?:[^.;]|\.(?=\d)){0,260}?\btransfer\w*\b" + TIER + r"|\btransfer\w*\b" + TIER + r"(?:[^.;]|\.(?=\d)){0,200}?\b(?:was|has\s+been|had\s+been|were)\s+(?:\w+\s+)?" + YES + r"\b"
+                   r"|\b" + YES + r"\b[^.;]{0,120}?\b(?:application|request)\s+(?:to\s+list|for\s+(?:the\s+)?listing)\b[^.;]{0,200}?\bon\s+(?:the\s+)?(?:nasdaq\W{0,3}s?\s+)?(?:stock\s+market\W{0,3}s?\s+)?capital\s+market\b")
 MOVING = re.compile(r"(?i)\b(?:if|(?-i:may)|could|might|unless|whether|assuming|pending|intends?|plans?\s+to|conditioned|contingent|no\s+assurance)\b|\bsubject\s+to\s+(?:[\w']+\s+){0,3}(?:appl|submi|transferr|nasdaq|approval|condition)|\bmust\b|\bupon\s+approval"
-                    r"|\bboard(?:\s+of\s+directors)?\b[^.;]{0,120}?\b" + YES + r"|\bfrom\s+(?:the\s+)?(?:nyse|new\s+york\s+stock)|\bnot\s+(?:yet\s+)?(?:been\s+)?" + YES + r"|\bpursuant\s+to\s+an?\s+(?:\w+\s+)?exception\b|\bto\s+(?:evidence|demonstrate|regain)\s+compliance\s+with\s+all\b")
+                    r"|\babilit(?:y|ies)\s+to\b|\bboard(?:\s+of\s+directors)?\b[^.;]{0,120}?\b" + YES + r"|\bfrom\s+(?:the\s+)?(?:nyse|new\s+york\s+stock)|\bnot\s+(?:yet\s+)?(?:been\s+)?" + YES + r"|\bpursuant\s+to\s+an?\s+(?:\w+\s+)?exception\b|\bto\s+(?:evidence|demonstrate|regain)\s+compliance\s+with\s+all\b")
 
 
 def moved(x):
     """Nasdaq has let the company move from its Global to its Capital Market: the higher market's rules on equity, value and float
     no longer count. (Its share-price rule is the same in both.)"""
     m = MOVED.search(x)
-    return m if m and not MOVING.search(x) else None
+    return m if m and not MOVING.search(x) and not NEWS_NOT.search(x) else None
 
 
 MORETIME = re.compile(r"(?i)\b(?:extension|exception|additional\s+time|until|no\s+later\s+than|on\s+or\s+before)\b")
@@ -674,18 +718,21 @@ def cures_in(text, news=False):
 
 PAPER = re.compile(r"(?i)\b(?:warrants?|notes|debentures|preferred\s+(?:stock|shares|securities)|(?<!voting\s)rights|units)\b")
 STOCK = re.compile(r"(?i)\bcommon\s+(?:stock|shares|units)|\bunits\s+(?:of\s+beneficial|representing|of\s+the\s+(?:trust|partnership))|\b(?:trust|partnership)(?:'s)?\s+units|\bordinary\s+shares?|\bclass\s+[a-c]\b|\badss?\b|\b(?:its|company's|our|the)\s+(?:listed\s+)?(?:shares|stock|securities(?!\s+(?:and|&|act|exchange)\b))\b")
-BUYS = re.compile(r"(?i)\([^)]*\b(?:compris|consist)\w*[^)]*\)|(?<=\bwarrants)\s+to\s+(?:purchase|buy|acquire)\s+(?:the\s+company's\s+|its\s+|our\s+)?(?:class\s+\w\s+)?(?:common\s+(?:stock|shares)|ordinary\s+shares?)\b|(?:\b(?:each|every)\s+(?:whole\s+)?warrant\b[^.;]{0,120}?|\bexercis\w+\s+(?:for|to\s+purchase|into)\b[^.;]{0,80}?|(?<=\bwarrants)\s+to\s+(?:purchase|buy|acquire)\b[^.;]{0,60}?)\bshares?\b(?:\s+of\s+(?:the\s+company's\s+|its\s+|our\s+)?(?:class\s+\w\s+)?(?:common\s+(?:stock|shares)|ordinary\s+shares?)(?:,\s+par\s+value\s+\$[\d.]+\s+per\s+share)?(?:\s*\([^)]*\))?)?")
+BUYS = re.compile(r"(?i)\([^)]*\b(?:compris|consist)\w*[^)]*\)|(?<=\bwarrants)\s+to\s+(?:purchase|buy|acquire)\s+(?:the\s+company's\s+|its\s+|our\s+)?(?:class\s+\w\s+)?(?:common\s+(?:stock|shares)|ordinary\s+shares?)\b|(?:\b(?:each|every)\s+(?:whole\s+)?warrant\b[^.;]{0,120}?|\bexercis\w+\s+(?:for|to\s+purchase|into)\b[^.;]{0,80}?|(?<=\bwarrants)\s+to\s+(?:purchase|buy|acquire)\b[^.;]{0,60}?)\bshares?\b(?:\s+of\s+(?:(?:[\w.&-]+\s+){0,4}?[\w.&-]+'s\s+|its\s+|our\s+)?(?:class\s+\w\s+)?(?:common\s+(?:stock|shares)|ordinary\s+shares?)(?:,\s+par\s+value\s+\$[\d.]+\s+per\s+share)?(?:\s*\([^)]*\))?)?")
 
 
 FINE = re.compile(r"(?i)\b(?:met|meets|satisf(?:ied|ies))\s+the\s+common\s+(?:stock|shares?)\b|\bcommon\s+(?:stock|shares)\s+(?:(?:has|have)\s+)?(?:met|meets?|satisf(?:ied|ies|y)|compl(?:ied|ies|y))\b|\bcommon\s+(?:stock|shares)\s+will\s+continue\s+to\s+(?:be\s+listed|trade|list)\b")
 ONLY = re.compile(r"(?i)\b(?:the|its|our|company's|public)\s+(?:public\s+)?(?:warrants|preferred\s+(?:stock|shares))\b")
 
 
+DEFS = re.compile(r"""\s*\([^()"]{0,60}"[^()]*"[^()"]{0,40}\)""")      # (the "Class A Common Stock")
+
+
 def aside(told):
     """Is the notice only about warrants, notes, preferred shares, rights or units, not about the company's shares? The first
     sentence that reports it names such a paper and no share, once the share that a warrant buys is left out; a rule about the
     company itself (its board, its shareholders' votes, its reports) is never such a paper's."""
-    first = BUYS.sub(" ", told[0]) if told else ""
+    first = BUYS.sub(" ", DEFS.sub(" ", told[0])) if told else ""
     return bool(PAPER.search(first) and not STOCK.search(first) and not {"board", "other", "late"} & set(named(first)))
 
 
@@ -700,7 +747,7 @@ CHOSE = re.compile(r"(?i)\bvoluntar\w+\s+(?:de-?\s?list|withdraw|remov|transfer|
 CLOSES = re.compile(r"(?i)\b(?:decision|determin(?:ed|ation)|decided|elected|authorized|approved|notif\w+|announc\w+)\b[^.;]{0,170}?\b(?:to|of|and|(?:will|would)\s+(?:be\s+)?)\s+(?:\(?\w{1,3}\)\s*)?(?:voluntarily\s+)?(?:close|dissol\w+|liquidat\w+|(?:prospective\s+)?terminat\w+\s+(?:of\s+)?the\s+(?:funds?|trust))\b"
                     r"|\b(?:funds?|trust)\s+will\s+(?:liquidate|terminate)\b|\bliquidations?\s+of\s+the\s+[^.;]{0,160}?\bfunds?\b")
 ASKS = re.compile(r"(?i)\brequest\w*\s+(?:that\s+)?(?:the\s+)?(?:nasdaq|nyse|new\s+york\s+stock|exchange|trading)|\b(?:its|their|our)\s+(?:intent(?:ion)?|decision|election)\s+to\b[^.]{0,60}\b(?:delist|withdraw|remove|transfer)")
-MERGED = re.compile(r"(?i)\bmerger\b|\beffective\s+time\b|(?<!initial\s)\bbusiness\s+combination\b|\btender\s+offer\b|\bacquisition\s+(?:of|by)\b|\bholding\s+company\s+(?:reorgani|structure|merger)|\breclassif|\bscheme\s+of\s+arrangement\b|\bexchange\s+agreement\b|\b13e-3\b")
+MERGED = re.compile(r"(?i)\bmerger\b(?!\s+(?:corp|co\b|company\b|holdings))|\beffective\s+time\b|(?<!initial\s)\bbusiness\s+combination\b|\btender\s+offer\b|\bacquisition\s+(?:of|by)\b|\bholding\s+company\s+(?:reorgani|structure|merger)|\breclassif|\bscheme\s+of\s+arrangement\b|\bexchange\s+agreement\b|\b13e-3\b")
 FAILS = re.compile("(?i)" + NOTOK)
 LACK = re.compile("(?i)" + LACKS)
 BROKE = re.compile(r"(?i)\bchapter\s+(?:7|11|15)\b|\bbankruptcy\b|\b5110\s?\(b\)|\bIM-?\s?5101|\binitial\s+business\s+combination\b")
@@ -742,7 +789,7 @@ def about(x):
 
 
 NEWS_NOT = re.compile(r"(?i)^\W*(?:if|in\s+the\s+event|there can be no assurance|although there)\b|\bforward-looking\b|\binclud\w*,?\s+but\s+(?:is\s+|are\s+)?not\s+limited|\bfactors\b[^.]{0,80}\b(?:include|could|may)\b|\brisks\b[^.]{0,60}\binclud(?:e|es|ing)\b"
-                      r"|\b(?:in|of)\s+an?y?\s+listed\s+(?:security|company|issuer)\b[^.]{0,200}\bif\b|\bif\s+(?:its|their)\s+(?:average\s+)?closing\s+(?:bid\s+)?price\s+(?:is|falls|drops)\b"
+                      r"|\bin\s+the\s+case\s+of\s+a\s+(?-i:C|c)ompany\s+whose\b|\b(?:in|of)\s+an?y?\s+listed\s+(?:security|company|issuer)\b[^.]{0,200}\bif\b|\bif\s+(?:its|their)\s+(?:average\s+)?closing\s+(?:bid\s+)?price\s+(?:is|falls|drops)\b"
                       r"|\bin\s+the\s+event\s+(?:that\s+)?(?:the\s+company|we|it)\s+(?:again\s+)?fails?\s+to\s+(?:maintain|remain)\b")      # what could happen, or what the exchange does in general
 
 
@@ -869,7 +916,7 @@ ACCEPTS = re.compile(r"(?i)\baccept(?:ed|s|ing|ance)\b[^.;]{0,120}?\bplans?\b|\b
 
 
 GIVEN = re.compile(r"(?i)\b(?:180|one\s+hundred\s+(?:and\s+)?eighty)\b[^.;]{0,30}?\bday")
-LONGER = re.compile(r"(?i)\bgrant\w*\b|\bexten(?:sion|ded)\b")
+LONGER = re.compile(r"(?i)\bgrant\w*\b|\bexten(?:sion|ded)\b|\bconfirm\w*\s+(?:the\s+company's|its|our)\s+(?:non-?\s?compliance|deficiency|failure)\b")
 
 
 def begins(sen, told):
@@ -923,7 +970,7 @@ ADMITTED = re.compile(r"(?i)" + MARKET + r"\b[^.;]{0,160}?\bapproved\b[^.;]{0,60
 TRADES = re.compile(r"(?i)\b(?:will|(?:is|are)\s+expected\s+to|expects?\s+(?:to|that)[^.;]{0,60}?)\s*(?:(?:begin|commence|start)(?:\s+(?:regular[- ]way\s+)?trading|\s+to\s+(?:trade|be\s+(?:listed|traded))|\s+on)|be\s+(?:listed|traded)|trade)" + THERE + r"{0,120}?" + MARKET + r"|\b(?:is|are)\s+(?:now\s+|currently\s+)?(?:listed|approved\s+for\s+listing|traded)\b[^.;]{0,60}?" + MARKET)
 BYGONE = re.compile(r"(?i)\b(?:prior\s+to|before|until|historically|previously|formerly|if|(?-i:may)|could|cannot|no\s+assurance|conditions?|conditional|conditioned)\b")
 AWAY = re.compile(r"(?i)\bdelist|\bsuspen|\bproceedings\b")
-TIER = re.compile(r"(?i)\btransfer\w*\b[^.;]{0,200}?\b(?:capital|global)\s+(?:select\s+)?market")
+TIERS = re.compile(r"(?i)\btransfer\w*\b[^.;]{0,200}?\b(?:capital|global)\s+(?:select\s+)?market")
 ROUTINE = re.compile(r"(?i)\bsplit|\bconsolidation|\btransfer|\bchang\w+\s+(?:its|our|the\s+company's)\s+(?:corporate\s+)?name\b|\bsymbol\b[^.;]{0,160}?\bto\s+change\b|\bnew\s+(?:ticker\s+|trading\s+)?symbols?\b|\bnew\s+(?:corporate\s+)?name\b|\bname\s+change|\bcusip\b|\badditional\s+shares\b|\bsubject\s+to\s+(?:official\s+)?notice|\binitial\s+public\s+offering\b|\bipo\b|\bresum")
 
 
@@ -932,7 +979,7 @@ def listed(text, filed):
     when it says nothing. News by itself is that trading began within the last 60 days, or that the exchange has approved the
     company's application, apart from splits, new names and transfers between Nasdaq's markets. The rest ("are listed on Nasdaq under the symbols ...") counts only in the
     filing that reports a blank-check company's merger. The day is the one on which trading began, "" for the filing's own."""
-    out, recent, tier = [], lambda d: dt.date.fromisoformat(filed) - dt.date.fromisoformat(d) <= dt.timedelta(60), bool(TIER.search(flat(text)))
+    out, recent, tier = [], lambda d: dt.date.fromisoformat(filed) - dt.date.fromisoformat(d) <= dt.timedelta(60), bool(TIERS.search(flat(text)))
     for x in sentences(flat(text)):
         start, done = STARTED.search(x), ADMITTED.search(x)
         if (start or (done or TRADES.search(x)) and not AWAY.search(x)) and not BYGONE.search(x) and STOCK.search(BUYS.sub(" ", x)):
@@ -985,13 +1032,14 @@ def fate(text, filed, news=False, skip=""):
     return out
 
 
-GROUND = re.compile(r"(?i)\bpublic\s+interest\s+concern|\bpublic\s+shell\b|\ban?\s+\W?shell\s+company\b|\b(?:IM-)?5101\b")
+GROUND = re.compile(r"(?i)\bpublic\s+interest\s+concern|\bpublic\s+shell\b|\ban?\s+\W?shell\s+company\b|\b(?:IM-)?5101\b|\b102\.06")
+SPENT = re.compile(r"(?i)\b(?:not\s+(?:yet\s+)?|fail(?:ed|ure)\b[^.;]{0,30}?\bto\s+)(?:complete|consummate)d?\s+(?:its|an?|the|one\s+or\s+more)\s+(?:initial\s+)?business\s+combinations?\b")      # the time of a blank-check company is up
 
 
 def ground(told):
     """Does a notice name a ground for removal that is no listing standard: the exchange has public interest concerns, the company
     has become a shell, a blank-check company has run out of its 36 months? Not a bankruptcy, which has an event of its own."""
-    return any(map(GROUND.search, told)) and not any(re.search(r"(?i)\b5110\b|\bbankrupt|\bchapter\s+(?:7|11)\b", x) for x in told)
+    return any(GROUND.search(x) or SPENT.search(x) for x in told) and not any(re.search(r"(?i)\b5110\b|\bbankrupt|\bchapter\s+(?:7|11)\b", x) for x in told)
 
 
 FEES = re.compile(r"(?i)\b5250\s?\(f\)|\b(?:listing|annual|past\s+due|certain|required|unpaid|outstanding)\s+(?:\w+\s+)?fees?\b")
@@ -1001,6 +1049,11 @@ PAID = re.compile(r"(?i)\b(?:the\s+company|we|it)\s+(?:(?:has|have|had|since|sub
 def paid(sen):
     """Has the company paid the exchange's fees by the time it reports the notice about them? Not "if it paid", not the fee for a hearing."""
     return any(FEES.search(x) for x in sen) and any(m and not COND.search(x[:m.end()]) for x in sen for m in [PAID.search(x)])
+
+
+# a report that was filed, but whose audit or review does not count
+INVALID = re.compile(r"(?i)\b(?:10-[kq]|(?:annual|quarterly)\s+report|financial\s+statements)\b(?:[^.;]|\.(?=\d)){0,200}?\b(?:(?:was|were|had|has|have)\s+not\s+(?:been\s+)?(?:reviewed|audited)|(?:was|were|had\s+been)\s+audited\s+by|"
+                     r"without\s+(?:(?:the|a|an|any|having)\s+)*(?:required\s+)?(?:review|audit)|did\s+not\s+(?:include|contain)\b[^.;]{0,80}?\b(?:audit|review)\w*)\b")
 
 
 def listing(s):
@@ -1018,13 +1071,15 @@ def listing(s):
         if LOOSE.search(x) and named(x) == ["float"]:
             s = re.sub(r"\b(5450\s?\(b\)\s?\(\d\))(?!\s?\([A-C]\))", r"\1(C)", s)
             break
+    s = re.sub(r"(?i)\b802\.01\s?~?B,?\s+(?:and|or|&)\s+(?=(?:section\s+)?102\.06)", "", s)      # there it stands for the time limit, not for the company's size
     for x in filter(titled, sentences(s)):
         s = s.replace(x, " ", 1)
     sen = sentences(s)
     s = re.sub(r"\s*¶\s*", " ", s)
     none = {"warn": [], "stay": False, "lift": "", "own": False, "new": {}, "again": {}, "cured": [], "leave": False, "move": moves(sen), "stays": [], "back": []}
-    let, asked = panel(sen), lambda x: ASKS.search(x) or MERGED.search(x)
-    hard = lambda x: LACK.search(x) or not asked(x) and (appeals(x) or DELIST.search(HALT.sub(lambda m: m.group(0) if re.search(r"(?i)\bunless\b[^.]*\b(?:appeal|hearing)", x) else " ", one(x))))
+    let = panel(sen)
+    asked = lambda x: ASKS.search(x) or MERGED.search(x) or re.match(r"(?i)\W*(?:as\s+a\s+result|accordingly|therefore|consequently|thus)\b(?!\s+of\b)", x) and x in sen[1:] and ASKS.search(sen[sen.index(x) - 1])      # "requested that Nasdaq suspend trading. As a result, ..."
+    hard = lambda x: LACK.search(x) or not asked(x) and (appeals(x) or DELIST.search(HALT.sub(lambda m: m.group(0) if SPENT.search(x) or re.search(r"(?i)\bunless\b[^.]*\b(?:appeal|hearing)", x) else " ", one(x))))
     warns = [] if not any(map(hard, sen)) else [x for x in sen if (WARN.search(x) and (LACK.search(x) or not asked(x)) or appeals(x) or x in let) and not NEWS_NOT.search(NOAPPEAL.sub(" ", x))]
     bad = [i for i, x in enumerate(sen) if x in warns]
     files = [x for i, x in enumerate(sen) if (i > bad[0] if bad else not any(asked(y) or DEAL.search(y) for y in sen)) and FORM25.search(x) and not asked(x) and not re.search(r"(?i)\b(?:unless|if|expects?|anticipates?)\b", x[:FORM25.search(x).start()])]
@@ -1075,7 +1130,7 @@ def listing(s):
     back = [(k, *next((bool(decided(BACK.sub("", x))), told_first(x), x) for x in told if k in about(x) and LACK.search(x))) for k in newly(told, True) if k not in {*dict(warn), *over, "other"} and "any" not in over]
     count, once = {k: d for k, d in recounts(told).items() if dict(warn).get(k)}, any(NOTIME.search(x) for x in sen)
     apart = {k: d for k, d in count.items() if any(decided(x) and letter_day(x) > d for x in told) and not any(decided(x) and told_first(x) == d for x in told)}      # a letter of its own, told together with the decision that followed on it
-    return {**none, "warn": warn, "stay": bool(warn and stay), "stays": [k for k in covers(sen, let) if k not in dict(warn)] if warn and stay else [], "lift": lift if warn else "", "own": "other" in dict(warn) and (any("other" in named(x) for x in warns) or ground(told)),
+    return {**none, "warn": warn, "stay": bool(warn and stay), "stays": [k for k in covers(sen, let) if k not in dict(warn)] if warn and stay else [], "lift": lift if warn else "", "own": "other" in dict(warn) and (any("other" in named(x) for x in warns) or ground(told) or ground(warns)),
             "back": back, "new": {**{k: d for k, d in begins(sen, told).items() if dict(warn).get(k) is False or k == "board" and k in dict(warn)}, **(count if once else apart)}, "again": {} if once else {k: d for k, d in count.items() if k not in apart}, "cured": [k for k, _ in news]}
 
 
@@ -1399,13 +1454,16 @@ def notice(words, warn, delist, stay=False, alone=True):
     if last and told_first(last):
         day, retold = told_first(q), RETOLD.search(q[:120])
         later = day and dt.date.fromisoformat(told_first(last)) - dt.date.fromisoformat(day) > dt.timedelta(7)
-        q = last if retold or later and (same(last) or delist and decided(last)) else q
+        first = warn == "other" and ground([q]) and not ground([last])       # the letter that names the ground, before the day on which trading stopped
+        q = last if retold or later and not first and (same(last) or delist and decided(last)) else q
     if RETOLD.search(q[:120]):
         q = max((x for x in fresh if told_first(x) > told_first(q)), key=told_first, default=fresh[0] if fresh and not decided(q) else q)
     if delist and not same(q) and (not alone or GROUND.search(q)):    # one more ground for the delisting: the sentence that names it
         q = grounds(sen).get(warn) or next((x for x in sen if same(x) and UNMET.search(x) and good(x) and not RETOLD.search(x[:120])), q)
-    if delist and alone and warn == "other" and not decided(q) and not (good(q) and SAY.search(q) and re.search(r"(?i)\bdelist", q)):      # no rule to name: the decision itself
+    if delist and alone and warn == "other" and not decided(q) and not (good(q) and SAY.search(q) and (ground([q]) or re.search(r"(?i)\bdelist", q))):      # no rule to name: the decision itself
         q = next((x for x in sen if decided(x) and good(x)), q)
+    if warn == "other" and alone and "other" not in named(q) and not ground([q]):      # unpaid fees, voting rights: only the sentence that names them tells the reason
+        q = next((x for x in sen if "other" in named(x) and LACK.search(x) and good(x) and not RETOLD.search(x[:120])), q)
     fails = any(not re.match(r"(?i)grant", m.group(0)) for m in LACK.finditer(one(q)))       # "Nasdaq granted the Company an extension until March 12" names no failing
     if not same(q) and (about(q) or not delist and warn != "other" and not (alone and fails)):      # it tells of another rule, or of none: a sentence that names the one shown goes before it
         mine = [x for x in sen if same(x) and not titled(x) and good(x)]
@@ -1509,6 +1567,59 @@ def selftest():
     for x in ("On March 21, 2023, the Company was approved for listing on the NYSE American. In connection with listing on the NYSE American, the Company will voluntarily delist from the New York Stock Exchange (\"NYSE\").",
               "On April 6, 2023, the staff of NYSE Regulation determined to commence proceedings to delist the common stock of GigCapital5, Inc. On April 11, 2023, GigCapital5 announced that it is moving the listing of its common stock from the NYSE to The Nasdaq Global Market."):
         assert listing(flat(x))["move"], x
+    # a blank-check company whose time is up
+    for x in ("On March 4, 2025, Valuence Merger Corp. I (the \"Company\") received a written notice from the Nasdaq Listing Qualifications Department that the Company's securities will be delisted from Nasdaq by reason of the failure of the Company to complete its initial business combination by February 28, 2025 (or 36 months from the effectiveness of its IPO registration statement) as required by IM-5101-2.",
+              "On October 9, 2023, the Company received a written notice from the staff of Nasdaq stating that since the Company had not completed its initial business combination within 36 months, as required by IM-5101-2, trading of the Company's securities will be suspended at the opening of business on October 16, 2023, and a Form 25-NSE will be filed.",
+              "On November 15, 2022, the NYSE notified G&P Acquisition Corp. that the NYSE determined to commence proceedings to delist the Company's Class A common stock and units pursuant to Sections 802.01B and 102.06e of the NYSE Listed Company Manual because the Company failed to consummate a business combination within the time period specified by its constitutive documents."):
+        assert (lambda f: (f["warn"], f["own"]))(listing(flat(x))) == ([("other", True)], True), x
+    x = ("Pearl Holdings Acquisition Corp (the \"Company\") received a letter from the staff of Nasdaq dated as of December 16, 2022, indicating that, as a result of the Company's failure to complete one or more business combinations by December 14, 2022, the Company did not comply with the requirements of Nasdaq IM 5101-2. "
+         "As a result, the Company's ordinary shares, units and warrants (the \"Securities\") became subject to delisting. On December 23, 2022, Nasdaq suspended trading in the Securities and indicated that a Form 25-NSE will be filed with the Securities and Exchange Commission.")
+    assert listing(flat(x))["own"] and notice(x, "other", True).startswith("Pearl Holdings")
+    x = ("On February 11, 2025, byNordic Acquisition Corporation (the \"Company\") received a letter from Nasdaq stating that the staff has determined that: the Company's securities will be delisted from Nasdaq, trading of the Company's Class A common stock will be suspended at the opening of business on February 18, 2025, pursuant to Nasdaq Listing Rule IM-5101-2. "
+         "However, the Staff noted that pursuant to Nasdaq Listing Rule 5815(c)(1)(H), in the case of a Company whose business plan is to complete one or more acquisitions, as described in Rule IM-5101-2, where the Staff's delisting determination letter issued is based on a failure to satisfy the requirement to complete one or more business combinations within 36 months, a hearing request does not stay the suspension.")
+    assert listing(flat(x))["own"] and notice(x, "other", True).startswith("On February 11, 2025")
+    x = ("On April 2, 2025, Metal Sky Star Acquisition Corporation (the \"Company\") received a letter from Nasdaq stating that the Staff has determined that the Company's securities will be delisted and that trading will be suspended at the opening of business on April 9, 2025. "
+         "Since the Company failed to complete its initial business combination by March 31, 2025, the Company did not comply with IM-5101-2, and its securities are now subject to delisting.")
+    assert listing(flat(x))["own"], "the ground may stand in the sentence after the news"
+    x = ("On July 21, 2022, the Company notified Nasdaq that due to Mr. James' resignation, the Company is no longer in compliance with Nasdaq Listing Rule 5605(c)(2)(A), which requires the audit committee to have three members. "
+         "On November 17, 2022, Nasdaq issued a letter to the Company confirming the Company's noncompliance with Nasdaq Listing Rule 5605.")
+    assert listing(flat(x))["new"] == {"board": "2022-07-21"}, "a letter that confirms a shortfall is no first notice"
+    x = ("On February 7, 2023, the New York Stock Exchange (the \"NYSE\") notified Adit EdTech Acquisition Corp. that trading in the Company's common stock, units and warrants had been halted, as the Company no longer satisfies the continued listing standard of the NYSE "
+         "requiring the Company to maintain an average aggregate global market capitalization attributable to its publicly-held shares over a consecutive 30 trading day period of at least $40,000,000.")
+    assert [w[0] for w in listing(twofold(flat(x), flat(x)))["warn"]] == ["float"], "the value of the shares in public hands, no rule number"
+    x = ("On September 2, 2025, the Company received a written notice from Nasdaq indicating that because the Company did not regain compliance with Nasdaq Listing Rule 5450(b)(2)(A), requiring that the Company maintain a minimum market value of its publicly held shares of "
+         "$50,000,000 for 30 consecutive trading days, by September 1, 2025, Nasdaq will consider this deficiency in its decision.")
+    assert named(x) == ["size"] and named(x.replace("$50,000,000", "$15,000,000")) == ["float"], "the amount tells which of the two was mistaken"
+    # NYSE's rule 802.01B on shares and holders in public hands, and rule numbers that contradict the words before them
+    rows = lambda x: listing(flat(twofold(x, x)))["warn"]
+    assert rows("On January 26, 2026, Rithm Acquisition Corp. (the \"Company\") received a notice from the NYSE notifying the Company that it is not in compliance with Section 802.01B of the NYSE Listed Company Manual, which requires an NYSE-listed company to maintain a minimum of 300 public stockholders on a continuous basis.") == [("float", False)]
+    x = ("On December 1, 2023, ShoulderUp Technology Acquisition Corp. (the \"Company\") received notice from the NYSE that the Company is not in compliance with the continued listing standard set forth in Section 802.01B of the NYSE's Listed Company Manual (the \"Listing Rule\"). "
+         "The Listing Rule requires a listed acquisition company to maintain an average aggregate global market capitalization attributable to its publicly held shares over a consecutive 30 trading day period of at least $40,000,000.")
+    assert rows(x) == [("float", False)] and unmark({"q": [twofold(x, x)]}) == {"q": [x]}
+    assert rows("On March 1, 2026, the Company was notified by the NYSE that it is not in compliance with Section 802.01B because its average global market capitalization over a consecutive 30 trading-day period was less than $50 million and its stockholders' equity was less than $50 million, on a day with 20 million publicly held shares.") == [("size", False)]
+    assert rows("On March 12, 2025, the Company received written notification from Nasdaq that the Company's securities would be delisted for failing to comply with the 400 total holders requirement under Listing Rule 5450(a)(2) and the minimum 1,100,000 publicly held shares under Listing Rule 5450(b)(2)(A).") == [("float", True)]
+    x = ("On January 31, 2023, Apeiron Capital Investment Corp. (the \"Company\") received a written notice from the NYSE stating that the Company was not in compliance with Section 802.01B of the NYSE Listed Company Manual, which requires a listed company to maintain an average aggregate global market capitalization attributable to its publicly-held shares over a consecutive 30 trading day period of at least $40,000,000 (the \"Market Capitalization Requirement\"). "
+         "The NYSE further advised the Company that, as a result of its failure to comply with the Market Capitalization Requirement, the NYSE had determined to commence proceedings to delist the Company's Class A common stock from the NYSE.")
+    assert rows(x) == [("float", True)]
+    # a notice about warrants alone, though it tells which share they buy
+    assert not rows("On December 5, 2022, the NYSE notified Concord, and publicly announced, that the NYSE determined to commence proceedings to delist Concord's warrants, each whole warrant exercisable to purchase one share of Concord's Class A common stock, par value $0.0001 per share (the \"Class A Common Stock\"), at a price of $11.50 per share, and listed to trade on the NYSE under the symbol \"CND WS\" (the \"Warrants\"), from the NYSE due to \"abnormally low\" trading price levels pursuant to Section 802.01D.")
+    # trading that stops because the company asked for it
+    x = ("The Board of Directors determined to dissolve and liquidate the Company. The Company has requested that Nasdaq (A) suspend trading of the Company's shares of common stock effective before the opening of trading on December 12, 2022, and (B) file with the SEC a Form 25 to delist the shares. "
+         "As a result, the shares will be suspended from trading on Nasdaq on December 12, 2022.")
+    assert not rows(x)
+    # unpaid fees: the sentence that names them
+    x = ("On April 21, 2023, Financial Strategies Acquisition Corp. (the \"Company\") received a notice from Nasdaq stating that the Company is not in compliance with Nasdaq Listing Rule 5250(f) because it has not paid certain fees to Nasdaq. The Company's past due fee balance currently totals $133,000. "
+         "The Company will be delisted unless it appeals this determination as described pursuant to the procedures set forth in the Nasdaq Listing Rule 5800 Series.")
+    assert rows(x) == [("other", True)] and notice(x, "other", True).startswith("On April 21, 2023")
+    x = "Because dMY Squared will not complete its initial business combination by such date, the trading of dMY Squared's Class A common stock, warrants, and units will be suspended at the closing of business on September 29, 2025, and a Form 25-NSE will be filed by NYSE American with the Securities Exchange Commission."
+    assert listing(flat(x))["warn"] == [("other", True)]
+    assert w("On March 24, 2025, the Company received written notice from Nasdaq stating that the Company is not in compliance with Nasdaq Listing Rule 5450(b) because the Company has not maintained a minimum 1,100,000 publicly held shares.")[0] == "float"
+    assert listing(flat("On April 11, 2025, the Company received a notice from Nasdaq stating that the Company's failure to file its Annual Report on Form 10-K for the year ended December 31, 2024 serves a basis for delisting the Company's securities from Nasdaq."))["warn"] == [("late", True)]
+    # a report that was filed, but without a valid audit or review
+    for x, there in (("since its Form 10-Q for the period ended June 30, 2023 was not reviewed by an independent registered public accounting firm, the Company does not comply with Listing Rule 5250(c)(1)", True),
+                     ("because the Company's Form 10-K for the year ended December 31, 2022 was audited by a firm that the SEC has barred, the Company no longer complies with Listing Rule 5250(c)(1)", True),
+                     ("because the Company has not yet filed its Form 10-K for the year ended December 31, 2022, it does not comply with Listing Rule 5250(c)(1). The new auditor has to audit the financial statements again", False)):
+        assert bool(INVALID.search(x)) is there, x
     # a new listing: the day trading began, or the exchange's word; a split, a new name or an old story is none
     new = lambda x, filed: (listed(x, filed) or [None, None])[:2]
     assert new("On June 12, 2023, CalciMedica, Inc. issued a press release announcing that The Nasdaq Stock Market LLC approved its application for listing the Company's common stock on the Nasdaq Capital Market under the ticker symbol \"CALC.\"", "2023-06-12") == ["2023-06-12", True]
@@ -1546,6 +1657,10 @@ def selftest():
     assert w("On October 19, 2026, the Company received written notice from Nasdaq. Accordingly, the Company has regained compliance with the Minimum Bid Price Requirement of Nasdaq. Prior to receiving the Compliance Notice, the Company received a determination letter from the Staff notifying the Company that it had not regained compliance with the Minimum Bid Price.") == (None, False, ["price"], False)
 
     c = lambda s: [(d, k) for d, k, _ in cures(flat(s))]
+    assert c("On May 19, 2026, Nasdaq confirmed that the Company has regained such compliance.") == [("2026-05-19", "any")]
+    assert c("On July 7, 2023, Nasdaq approved the Company's application to list its common stock, units, and warrants on the Capital Market.") == [("2023-07-07", "size"), ("2023-07-07", "float")]
+    assert c("On April 20, 2023, the Panel concluded that, as of that date, the Company met the requirements of the Listing Rules for continued listing on The Nasdaq Capital Market, and instructed the Staff to transfer the Company.") == [("2023-04-20", "any")]
+    assert not c("These risks include, but are not limited to: (i) the Company's ability to regain compliance; (ii) the Company's ability to obtain approval to transfer its listing to the Nasdaq Capital Market.")
     assert c("On May 14, 2026, Nasdaq notified the Company that, because the closing bid price was at least $1.00 from May 1, 2026 to May 14, 2026, the Company has regained compliance with Listing Rule 5550(a)(2) and the matter is now closed.") == [("2026-05-14", "price")]
     assert c("On April 21, 2026, the Company was formally notified that the Nasdaq Hearings Panel determined that the Company has regained compliance with the stockholders' equity requirement.") == [("2026-04-21", "size")]
     assert c("On June 12, 2026, the Company received a letter of compliance from Nasdaq stating that, having filed its Form 10-Q, the Staff has determined that Laser Photonics complies with the periodic filing requirement under Listing Rule 5250(c)(1) and that the matter of non-compliance addressed in its notice was now closed.") == [("2026-06-12", "late")]
