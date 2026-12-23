@@ -1,0 +1,534 @@
+{
+ "read_on": "2026-12-23",
+ "reader": "Claude, who also wrote the rules. The marks were written before any rule was changed.",
+ "marks": [
+  {
+   "id": 1,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 2,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 3,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 4,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 5,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 6,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 7,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 8,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 9,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": false,
+   "note": "The quoted sentence tells of two older reports that were late (the 10-K for 2024 and the 10-Q for September 2024), not of the 10-Q for March 2025, which this event is about."
+  },
+  {
+   "id": 10,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 11,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 12,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 13,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 14,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 15,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 16,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 17,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 18,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 19,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 20,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 21,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 22,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 23,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 24,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 25,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 26,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 27,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 28,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 29,
+   "event": true,
+   "date": true,
+   "status": false,
+   "quote": true,
+   "note": "On 2025-06-30 the company reported that Nasdaq would suspend and remove the shares, citing this equity notice as well. The event does not carry the mark that the exchange has decided. The main ground was that the company was a shell; the reader was in doubt and counted it as wrong."
+  },
+  {
+   "id": 30,
+   "event": true,
+   "date": false,
+   "status": true,
+   "quote": true,
+   "note": "The first notice about this rule was filed on 2025-05-09. The program took the filing of 2025-08-06, in which the exchange accepts the company's plan, for a new first notice."
+  },
+  {
+   "id": 31,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 32,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 33,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 34,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 35,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 36,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 37,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 38,
+   "event": false,
+   "date": true,
+   "status": true,
+   "quote": true,
+   "note": "The filing is about a preferred return that a subsidiary did not pay on its preferred units. The rules leave out dividends missed on preferred stock."
+  },
+  {
+   "id": 39,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 40,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 41,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 42,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 43,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 44,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 45,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true,
+   "note": "No quote. The company put a general assignment for its creditors under item 1.03 (bankruptcy or receivership)."
+  },
+  {
+   "id": 46,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 47,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 48,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 49,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 50,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 51,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 52,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 53,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 54,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 55,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 56,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 57,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": false,
+   "note": "The quoted sentence tells that a lender is about to foreclose. The event is the end of all remaining jobs, told two sentences later."
+  },
+  {
+   "id": 58,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 59,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 60,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  }
+ ],
+ "not_shown": [
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/862022/000119312525284037/hgt_8-k_2511_distributio.htm",
+   "item": "2.04",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1839285/000121390025087694/ea0257453-8k_healthcare.htm",
+   "item": "3.01",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1658566/000119312525191221/d83141d8k.htm",
+   "item": "2.04",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1789029/000095017025006260/aeva-20250116.htm",
+   "item": "3.01",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/69422/000149315225014019/form8-k.htm",
+   "item": "3.01",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1811414/000119312525313459/qs-20251210.htm",
+   "item": "3.01",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1889450/000149315225006207/form8-k.htm",
+   "item": "3.01",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1648087/000149315225005963/form8-k.htm",
+   "item": "3.01",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/319655/000095017025022084/sjt_february_2025_8-k_no.htm",
+   "item": "2.04",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1824293/000182429325000045/val-20250310.htm",
+   "item": "3.01",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1468492/000119312525206295/hscs-20250916.htm",
+   "item": "3.01",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1298946/000129894625000089/drh-20251112.htm",
+   "item": "3.01",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1859199/000121390025039296/ea0240797-8k_realpha.htm",
+   "item": "2.04",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1817511/000164117225026750/form8-k.htm",
+   "item": "3.01",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1435064/000149315225000404/form8-k.htm",
+   "item": "3.01",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1517413/000151741325000331/fsly-20251126.htm",
+   "item": "3.01",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1805077/000121390025050833/ea0244435-8k_eosenergy.htm",
+   "item": "2.04",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1959994/000149315225001430/form8-k.htm",
+   "item": "3.01",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/2028293/000121390025107392/ea0264285-8k_rain.htm",
+   "item": "3.01",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1847874/000164117225009728/form8-k.htm",
+   "item": "3.01",
+   "should_show": false
+  }
+ ]
+}
