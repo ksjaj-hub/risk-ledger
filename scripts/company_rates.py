@@ -111,9 +111,18 @@ def days_by_kind(co, H):
     return by
 
 
-def outcome_days(by):
+def starts(evs, ends=(), keep=0):
+    """The days on which a new event starts, as the page counts events. A filing that belongs to the one before it is no second event:
+    the new auditor named after the old one left (until one of the days in ends), the next step of a bankruptcy (within keep days)."""
+    days = [d for d, _, _ in evs]
+    return [(d, None) for was, d in zip([None] + days, days) if was is None or any(was < x < d for x in ends) or keep and d - was > keep]
+
+
+def outcome_days(by, annual):
+    """{outcome: the days it happened on}; annual: the days on which annual reports were filed."""
     late = sorted((d, p) for k in ("late_10k", "late_10q") for d, p, _ in by[k])
-    return {"late": late, **{k: [(d, None) for d, _, _ in by[k]] for k in ("nonreliance", "auditor", "listing", "default", "bankruptcy")},
+    return {"late": late, **{k: [(d, None) for d, _, _ in by[k]] for k in ("nonreliance", "listing", "default")},
+            "auditor": starts(by["auditor"], annual), "bankruptcy": starts(by["bankruptcy"], keep=ce.KEEP_OPEN),
             "delist": [(d, None) for d, w, _ in by["listing"] if w.endswith("!")],
             "charge": sorted((d, None) for k in ("restructuring", "impairment") for d, _, _ in by[k])}
 
@@ -133,7 +142,7 @@ def closing(co, kind, r, ends):
 def cases(co, H, size_at):
     """[(kind, reason, size, {outcome: bool}, days to close or "" when not tracked)] of one company, and its average-company cases."""
     by, on, out = days_by_kind(co, H), listed_on(co), []
-    late = outcome_days(by)
+    came = outcome_days(by, [o(r.filed) for r in co["rows"] if r.form in ("10-K", "10-KT")])
     ends = ce.corrected({r.acc: {"restates": True} for r in co["rows"] if H.get(r.acc, {}).get("restates") == "yes"})
     lo, hi = o(FROM), o(TO)
     for kind, evs in by.items():
@@ -144,29 +153,19 @@ def cases(co, H, size_at):
             last[tag] = d
             if new and lo <= d < hi and on(d) and not (kind == "listing" and why[-1] in "!~"):      # a case starts with a warning, not with a later step
                 own = r.period if kind.startswith("late") else None
-                out.append((kind, tag, size_at(co["cik"], d), {k: after(v, d, own if k == "late" else None) for k, v in late.items()},
+                out.append((kind, tag, size_at(co["cik"], d), {k: after(v, d, own if k == "late" else None) for k, v in came.items()},
                             closing(co, kind, r, ends) if kind in ("late_10k", "late_10q", "nonreliance") else ""))
     for r in co["rows"]:
         d = o(r.filed)
         if r.form == "10-K" and r.num.startswith("001-") and lo <= d < hi:
-            out.append(("average", "", size_at(co["cik"], d), {k: after(v, d) for k, v in late.items()}, ""))
+            out.append(("average", "", size_at(co["cik"], d), {k: after(v, d) for k, v in came.items()}, ""))
     return out
 
 
 # ------------------------------------------------------------------ the public float at the time
 def floats():
-    """{cik: sorted [(day, USD)]} of every float on an annual report's cover since 2013, from the SEC's XBRL frames."""
-    out = collections.defaultdict(dict)
-    for y in range(2012, 2025):
-        for q in range(1, 5):
-            try:
-                for d in json.loads(ce.get(ce.FLOAT.format(y, q)))["data"]:
-                    if d["val"] > 0:
-                        out[d["cik"]][o(d["end"])] = d["val"]
-            except ce.urllib.error.HTTPError as e:
-                if e.code != 404:
-                    raise
-    return {c: sorted(v.items()) for c, v in out.items()}
+    """{cik: sorted [(day, USD or None)]} of every float on an annual report's cover, 2012 to 2024, typing errors of scale put right."""
+    return {c: sorted((d, x) for d, (x, _) in v.items()) for c, v in ce.floats([(y, q) for y in range(2012, 2025) for q in range(1, 5)]).items()}
 
 
 def size_at(F):
@@ -273,6 +272,14 @@ def selftest():
     a = [r.acc for r in c["rows"]]
     got = cases(c, {a[4]: {"3.01": "price"}, a[5]: {"3.01": "price!"}, a[6]: {"2.04": "-"}}, size)
     by = {k: (w, s, sorted(x for x, v in out.items() if v), g) for k, w, s, out, g in got}
+    # an auditor leaves and the next one is named: one change, over with the annual report; a petition and the confirmed plan: one bankruptcy
+    def followed(*more):
+        q = co(("10-K", "2019-03-01", "2018-12-31"), ("8-K", "2019-04-01", "", "4.01"), ("8-K", "2019-05-01", "", "1.03"), ("NT 10-Q", "2019-05-10", "2019-03-31"),
+               ("8-K", "2019-05-20", "", "4.01"), ("10-K", "2020-02-20", "2019-12-31"), ("8-K", "2020-03-20", "", "1.03"), *more)
+        return {k: [x for x, v in out.items() if v] for k, _, _, out, *_ in cases(q, {}, size) if k in ("auditor", "late_10q")}
+    assert followed() == {"auditor": ["late", "bankruptcy"], "late_10q": []}
+    assert followed(("8-K", "2020-03-25", "", "4.01")) == {"auditor": ["late", "auditor", "bankruptcy"], "late_10q": ["auditor"]}
+    assert starts([(1, "", 0), (5, "", 0), (9, "", 0)], [0, 5, 7]) == [(1, None), (9, None)] and starts([(1, "", 0), (700, "", 0), (1500, "", 0)], keep=730) == [(1, None), (1500, None)]
     assert by["late_10q"] == ("", "L", ["bankruptcy", "delist", "listing"], 10), by      # the second notice is for the same report; the company's own debt move is no default
     assert by["listing"] == ("price", "L", ["bankruptcy", "delist", "listing"], "") and by["average"][2] == ["bankruptcy", "delist", "late", "listing"]
     assert "default" not in by and by["bankruptcy"][2] == []

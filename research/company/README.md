@@ -90,8 +90,42 @@ times the company went on with another period, so the line was wrong or in doubt
 ## What followed in the past
 
 The percentages beside an event are counts of what happened within a year to companies with the same kind of event, 2015 to 2024:
-14,858 cases at 7,381 companies, those that have since left the exchange included. "Usual" is the average company of the same size. They are not the odds
+14,858 cases at 7,380 companies, those that have since left the exchange included. "Usual" is the average company of the same size. They are not the odds
 of any one company, and a company in trouble often has several events at once.
+
+Cases are counted by the SEC form or the 8-K item that the company chose, not by reading. Of the 8-Ks that are read for the page, the rules find no
+such event in about 1 of 100. Drawn at random and read at the SEC on December 23, 2026, of what followed the cases:
+
+| Read | Right | Not right |
+|---|---|---|
+| 24 bankruptcies | 23 | 1 was a subsidiary's |
+| 14 new auditors | 13 | 1 was the second half of the change before |
+| 24 restructurings or write-downs that followed one | 18 were another one | 4 made the same plan larger, 2 were about the same deal. So the page says "reported ... again" |
+
+**Counted twice until December 23, 2026.** An auditor that leaves and the new one that is named are often two filings. Both were counted, so that a
+change of auditor seemed to be followed by another one within a year in 9%, 16% and 24% of cases (large, mid-size, small companies). Counted as
+the page itself counts, one change until the next annual report, it is 1.3%, 3.8% and 7.4%. A bankruptcy, too, has more than one
+filing: the petition, later the confirmed plan. Counted once, 7.4% instead of 11% of mid-size companies went bankrupt within a year of a late
+quarterly report, and 6.6% instead of 9.7% after a late annual report.
+
+## Company size, and amounts typed a thousand times too large
+
+Large, mid-size and small follow the SEC's own limits for filers: $700 million and $75 million of shares in public hands, as the company
+states them on the cover of its annual report. In the SEC's data some of these amounts are in the wrong scale, just as the company typed them:
+Civista Bancshares has $351,125,166,000 there, while the words on the same cover say $351,125,166. So each amount is compared with three other
+figures of the same company: the shares on the cover, total assets and its other years.
+
+- Two of the three say that it is 1,000 or 1,000,000 times too large: it is divided. That was so for 474 of the 49,139 amounts that listed
+  companies gave for 2012 to 2024.
+- All three say that it is too small (111 amounts): the size is left unknown, because the shares of a company about to go bankrupt look the
+  same. Five that are far too large for the company's assets, with no other year to compare, are left unknown, too.
+- `size.json` keeps the typed amount beside each one that was changed.
+
+100 divided amounts, drawn at random, were compared with the words on the cover: 88 are the amount stated there; 9 covers print an impossible
+amount in words, too; one was not found; two are wrong, one of them enough to put the company in another group.
+
+Before December 23, 2026 the amounts were taken as typed. 11 of the 4,313 companies stood in the wrong group, 8 of them among the large, and
+the percentages beside events were up to 2 points off, most of them less than 1.
 
 ## Known limits
 
@@ -114,7 +148,7 @@ of any one company, and a company in trouble often has several events at once.
 | `base_rates.json`, `history.csv` | Counts of past cases, 2015 to 2024, and how each old filing was read (`scripts/company_rates.py`) |
 | `log.csv` | One row whenever the page starts to show an event, shows it closed or takes it back. Rows are only added |
 | `read/` | What the rules read in each filing: marks and one quoted sentence, never the filing |
-| `size.json` | Public float stated on the cover of the last annual report, for the size groups |
+| `size.json` | Public float stated on the cover of the last annual report, for the size groups, with the typed amount where it was changed |
 | `passages.json` | Sentences from real filings that the text rules must keep reading the same way |
 
 `python scripts/company_events.py --check` compares the page's files with the log, the registered constants and the result of test 2.

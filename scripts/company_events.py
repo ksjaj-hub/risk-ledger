@@ -16,7 +16,7 @@ Facts from filings, never a score, never a price claim.
 Source: the SEC's nightly bulk file of filing lists (submissions.zip, about 1.6 GB) and the filings it points to.
 Declared User-Agent, under 6 requests a second. Stored: dates, form types, one quoted sentence per event. Never the filing.
 """
-import argparse, bisect, collections, contextlib, csv, datetime as dt, gzip, http.client, io, json, os, re, ssl, subprocess, sys, tempfile, threading, time
+import argparse, bisect, collections, contextlib, csv, datetime as dt, gzip, http.client, io, json, os, re, ssl, statistics, subprocess, sys, tempfile, threading, time
 import urllib.error, urllib.request, zipfile
 from pathlib import Path
 
@@ -31,10 +31,12 @@ BULK = "https://www.sec.gov/Archives/edgar/daily-index/bulkdata/submissions.zip"
 LISTED = "https://www.sec.gov/files/company_tickers_exchange.json"
 INDEX = "https://www.sec.gov/Archives/edgar/full-index/{}/QTR{}/master.gz"      # every filing of a quarter up to the last business day
 ONE = "https://data.sec.gov/submissions/CIK{:010d}.json"                        # the same record as in the bulk file, always current
-FLOAT = "https://data.sec.gov/api/xbrl/frames/dei/EntityPublicFloat/USD/CY{}Q{}I.json"
+FRAME = "https://data.sec.gov/api/xbrl/frames/{}/CY{}Q{}I.json"                  # one figure of every company that has reported it for that day
+FIGURES = ("dei/EntityPublicFloat/USD", "dei/EntityCommonStockSharesOutstanding/shares", "us-gaap/Assets/USD")
 US_EXCH = ("NYSE", "Nasdaq", "CBOE", "TXSE")
 GAP, WORKERS, BUDGET = 0.18, 8, 45 * 60          # seconds between requests, threads that share that gap, seconds of reading per run
 YEAR, KEEP_OPEN, REPORT_AGE = 365, 730, 400      # days: shown window, how far back an open event may have begun, "still files reports"
+FLOAT_AGE = 900                                  # days: an older public float tells no size
 BEFORE = 14                                      # days: a corrected report can come this long before the notice that tells about it
 AFTER = 200                                      # days: a report this long after "all listing rules are met" can still count time for one (it lasts 180 days)
 FAMILY = {"NT 10-K": ("10-K", "10-KT", "10-K/A"), "NT 10-Q": ("10-Q", "10-QT", "10-Q/A")}
@@ -744,33 +746,82 @@ def write(p, text):
 
 
 # ------------------------------------------------------------------ size: the public float on the cover of the last annual report
+PRICE, WORTH, YEARS = (0.1, 1000), (0.01, 30), (1 / 30, 30)     # ordinary: dollars of float per share, float to total assets, float to the company's other years
+
+
+def scaled(floats, shares, assets):
+    """The floats of one company, {day: USD}, with typing errors of scale put right; None where the size cannot be told.
+
+    Some companies type the float 1,000 or 1,000,000 times too large, others in thousands, and the SEC passes it on as typed. Three
+    figures tell: the price it implies for each share on the cover, its ratio to total assets (both from what the company reported
+    within a year of that day; two figures that fit are enough) and the company's other years.
+    Too large by two of the three: divided. Too small by all three: None, because a company on its way into bankruptcy looks the same.
+    """
+    def power(v, r):
+        """The power of 1,000 that brings v into the range: 1 when it is there already, 0 when none does."""
+        return next((f for f in (1, 1e-3, 1e-6, 1e3, 1e6) if r[0] <= v * f <= r[1]), 0)
+
+    def against(day, known, r):
+        near = [v for d, v in known.items() if abs(d - day) <= 370]
+        fit = sum(r[0] <= floats[day] / v <= r[1] for v in near)
+        return None if not near else 1 if fit >= min(2, len(near)) else power(floats[day] / statistics.median(near), r)
+
+    price, worth = ({d: against(d, known, r) for d in floats} for known, r in ((shares, PRICE), (assets, WORTH)))
+    out, sure = dict(floats), {d for d in floats if worth[d] == 1}
+    for _ in range(2):                              # again with the years that the first round has put right
+        for d, v in sorted(floats.items()):
+            years = [out[e] for e in sure if e != d and abs(e - d) <= 1500 and out[e]]
+            own = power(v / statistics.median(years), YEARS) if years else None
+            signs = (price[d], worth[d], own)
+            down = next((f for f in (1e-3, 1e-6) if signs.count(f) > 1), None)
+            if down and v >= 1e9:
+                out[d] = v * down
+                sure.add(d)
+            elif own in (1e3, 1e6) and signs.count(own) == 3 or worth[d] in (0, 1e-3, 1e-6) and own != 1 and v >= 1e10:
+                out[d] = None
+            else:
+                out[d] = v
+    return out
+
+
+def floats(quarters):
+    """{cik: {day: (USD or None, as typed)}} of the floats on annual reports' covers, from the SEC's XBRL frames of those quarters."""
+    got = [collections.defaultdict(dict) for _ in FIGURES]
+    for y, q in quarters:
+        for g, name in zip(got, FIGURES):
+            try:
+                data = json.loads(get(FRAME.format(name, y, q)))["data"]
+            except urllib.error.HTTPError as e:
+                if e.code == 404:                   # a quarter with no reports yet
+                    continue
+                raise
+            for d in data:
+                if d["val"] > 0:
+                    g[d["cik"]][o(d["end"])] = d["val"]
+    typed, shares, assets = got
+    return {c: {d: (x, v[d]) for d, x in scaled(v, shares.get(c, {}), assets.get(c, {})).items()} for c, v in typed.items()}
+
+
 def sizes(today, path=None):
-    """{cik: [float in USD, as of]} from the SEC's XBRL frames, read again when the saved copy is a week old."""
+    """{cik: [float in USD or None, as of, as typed when we changed it]}, read again when the saved copy is a week old."""
     p = path or RD / "size.json"
     saved = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"read": "2000-01-01", "c": {}}
     if o(today) - o(saved["read"]) < 7:
         return saved["c"]
-    y, q, got = int(today[:4]), (int(today[5:7]) + 2) // 3, {}
-    for k in range(10):
-        yy, qq = y - (k // 4 + (k % 4 >= q)), (q - 1 - k) % 4 + 1
-        try:
-            data = json.loads(get(FLOAT.format(yy, qq)))["data"]
-        except urllib.error.HTTPError as e:
-            if e.code == 404:                       # a quarter with no reports yet
-                continue
-            raise
-        for d in data:
-            if d["val"] > 0 and (str(d["cik"]) not in got or got[str(d["cik"])][1] < d["end"]):
-                got[str(d["cik"])] = [int(d["val"]), d["end"]]
+    now, got = int(today[:4]) * 4 + (int(today[5:7]) - 1) // 3, {}
+    for c, v in sorted(floats([((now - k) // 4, (now - k) % 4 + 1) for k in range(28)]).items()):       # seven years, to compare each with
+        x, typed = v[max(v)]
+        if o(today) - max(v) <= FLOAT_AGE:
+            got[str(c)] = [x and int(x), iso(max(v))] + ([int(typed)] if x != typed else [])
     if len(got) < 3000:
         raise SystemExit(f"public float for only {len(got)} companies: the SEC's frames look incomplete")
-    write(p, json.dumps({"read": today, "c": dict(sorted(got.items(), key=lambda x: int(x[0])))}, separators=(",", ":")) + "\n")
+    write(p, json.dumps({"read": today, "c": got}, separators=(",", ":")) + "\n")
     return got
 
 
 def size_of(v, today):
     """L: 700 million dollars or more, M: 75 to 700 million, S: under 75 million (the SEC's own filer limits); "" when unknown."""
-    if not v or o(today) - o(v[1]) > 900 or v[0] >= 6e12:
+    if not v or not v[0] or o(today) - o(v[1]) > FLOAT_AGE or v[0] >= 6e12:
         return ""
     return "L" if v[0] >= 700e6 else "M" if v[0] >= 75e6 else "S"
 
@@ -1388,7 +1439,23 @@ def selftest():
     assert covered(c, T) and not covered({**c, "sic": "6770"}, T) and not covered({**c, "type": "other"}, T) and not covered(c, "2028-01-01")
     assert covered({**c, "exchanges": ["OTC"]}, T) and not covered({**co(("10-Q", "2026-11-05", "2026-09-30", "", "333-1")), "exchanges": ["OTC"]}, T)
     assert foreign(co(("20-F", "2026-04-05", "2025-12-31"), ("6-K", "2026-11-05", "")), T) and not foreign(c, T)
-    assert [size_of(v, T) for v in ([700e6, "2026-06-30"], [75e6, "2026-06-30"], [1e6, "2026-06-30"], [1e9, "2020-06-30"], None)] == ["L", "M", "S", "", ""]
+    assert [size_of(v, T) for v in ([700e6, "2026-06-30"], [75e6, "2026-06-30"], [1e6, "2026-06-30"], [1e9, "2020-06-30"], None, [None, "2026-06-30", 5e10])] == ["L", "M", "S", "", "", ""]
+
+    # floats typed in the wrong scale, the latest first, a year apart; shares and assets the same in each year unless told by day
+    def f(v, shares=50e6, assets=500e6):
+        days = range(1500, 0, -365)[:len(v)]
+        got = scaled(dict(zip(days, v)), *(k if isinstance(k, dict) else dict.fromkeys(days, k) if k else {} for k in (shares, assets)))
+        return [got[d] for d in days]
+    assert f([400e9, 380e6]) == [400e6, 380e6] and f([400e12]) == [400e6], "a thousand and a million times too large: 8,000 dollars a share, 800 times total assets"
+    assert f([400e9, 380e6], shares=None) == [400e6, 380e6] and f([41e9, 9e9, 5e9], shares=None, assets=1e9) == [41e9, 9e9, 5e9], "assets and other years; dear beside its assets but not beside its other years"
+    assert f([40e9, 30e9], shares=5e6, assets=9e9) == [40e9, 30e9] and f([5e9], shares=100, assets=4e9) == [5e9], "8,000 dollars a share and right; a subsidiary's 100 shares"
+    assert f([20e9, 18e9, 22e6], shares=400e6, assets=40e6) == [20e6, 18e6, 22e6], "a 5 cent share: 50 dollars looks ordinary, assets and the one right year do not agree with it"
+    assert f([665e6, 2e6], shares=60e6, assets={1135: 2e6, 1500: 3e6, 1590: 450e6, 1680: 3e9}) == [665e6, 2e6], "bought much more within a year"
+    assert f([2.6e9, 2e6], shares=60e6, assets={1135: 2e6, 1200: 2e6, 1500: 3e6, 1590: 1.8e9, 1680: 3e9}) == [2.6e9, 2e6], "two figures that fit are enough"
+    assert f([12e9], assets={400: 2e6, 600: 2e6}) == [12e9] and f([680e6], shares=0.5e6, assets=1e6) == [680e6], "figures of other years are not asked; under a billion nothing is divided"
+    assert scaled({0: 80e9, 800: 57e9}, {0: 9.8e9, 800: 10e6}, {0: 114e6, 800: 114e6}) == {0: 80e6, 800: 57e6}, "a year that was put right helps the one before it"
+    assert f([3.3e6, 1.7e9], shares={1410: 79e6, 1500: 79e6, 1590: 8e6}, assets=2.6e9) == [None, 1.7e9], "typed in thousands, or a price that has collapsed: not told; one share count is mistyped"
+    assert f([45e9], shares=411e6, assets=12.7e6) == [None] and f([350e6], shares=30e6, assets=100e3) == [350e6], "no other year to ask"
 
     # the log: nothing twice, a closing adds a row, an event that vanishes is marked withdrawn, a merged one is not
     e = {"k": "late_10q", "st": "open", "on": "2026-11-09", "a": "1/a.htm"}
