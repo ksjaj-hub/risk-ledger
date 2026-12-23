@@ -222,7 +222,7 @@ def selftest():
     assert qmod.BLS_CITE in pages["2026-12-04-jobs-unemployment"] and "computed" not in pages["2026-12-04-jobs-unemployment"]
     hand = qmod.auto_note({"settled_on": "2026-12-10", "how": "by hand from the release text: 'rose 0.2 percent'. The automatic reading stopped"})
     assert "by hand" in hand and "automatically" not in hand and "rose 0.2 percent" in hand, hand
-    assert "FOMC statement" in pages["2026-12-09-fomc-hike"] and "Dec 10 (UTC)" in pages["2026-12-09-fomc-hike"] and "12월 10일(UTC)" in pages["2026-12-09-fomc-hike"]
+    assert "FOMC statement" in pages["2026-12-09-fomc-hike"] and "Dec 10, 2026 (UTC)" in pages["2026-12-09-fomc-hike"] and "2026년 12월 10일(UTC)" in pages["2026-12-09-fomc-hike"]
     w = waiting_items(["2026-12-10-cpi-core: CUSR0000SA0L1E: 0.2448% is within 0.01 of a rounding edge; read the release text"],
                       [{"id": "2026-12-10-cpi-core", "release": {"date": "2026-12-10"}}])
     assert w[0]["id"] == "2026-12-10-cpi-core" and w[0]["since"] == "2026-12-10" and "rounding edge" in w[0]["what"], w

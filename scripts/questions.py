@@ -114,8 +114,8 @@ def two(en, ko, tag="p", cls=None):
 
 
 MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
-den = lambda d: f"{MON[D(d).month - 1]} {D(d).day}"
-dko = lambda d: f"{D(d).month}월 {D(d).day}일"
+den = lambda d: f"{MON[D(d).month - 1]} {D(d).day}, {D(d).year}"
+dko = lambda d: f"{D(d).year}년 {D(d).month}월 {D(d).day}일"
 pc = lambda p: f"{round(p * 100)}%"
 
 
@@ -165,7 +165,8 @@ def qcard(q):
         v, a = num(o["value"], q["unit"]), (("Yes", "그렇다") if o["answer"] else ("No", "아니다"))
         bs = (q["p"] - o["answer"]) ** 2
         b = ['<details class="card res"><summary>' + two(e(q["question"]["en"]), e(q["question"]["ko"]), "span", "rq")
-             + two(f'AFMX {pc(q["p"])} yes · Result: {v[0]}, {a[0]} · Brier {bs:.3f}', f'AFMX 그렇다 {pc(q["p"])} · 결과: {v[1]}, {a[1]} · 브라이어 {bs:.3f}', "span", "rs")
+             + two(f'AFMX {pc(q["p"])} yes · Result: {v[0]}, {a[0]} · Brier {bs:.3f}' + (" (worse than always 50%)" if bs > 0.25 else ""),
+                 f'AFMX 그렇다 {pc(q["p"])} · 결과: {v[1]}, {a[1]} · 브라이어 {bs:.3f}' + (" (항상 50%보다 나쁨)" if bs > 0.25 else ""), "span", "rs")
              + '</summary>']
     else:
         b = ['<section class="card">' + two(e(q["question"]["en"]), e(q["question"]["ko"]), "h3")]
@@ -235,9 +236,9 @@ def page(qs, s, asof):
             ("Not investment advice.", "투자 조언이 아닙니다.")]
     b.append("<ul>" + "".join(two(a, k, "li") for a, k in lim) + "</ul>")
     if any("BLS" in (q.get("outcome") or {}).get("how", "") for q in qs):
-        b.append(two("Results marked as read from BLS come from the Bureau of Labor Statistics public data API. " + BLS_CITE,
-                     "BLS에서 읽었다고 적은 결과는 미국 노동통계국(BLS) 공개 자료 API에서 받은 것입니다. BLS.gov는 BLS.gov에서 받아 간 뒤의 자료와 그 자료로 낸 분석을 보증하지 않습니다 (원문: " + BLS_CITE + ")", cls="su"))
-    b.append(f'<p class="su">{two(f"Computed for {den(asof.isoformat())}, {asof.year}.", f"{asof.year}년 {dko(asof.isoformat())} 기준 계산.", "span")} <a href="https://github.com/ksjaj-hub/risk-ledger/blob/main/questions/README.md" rel="noopener">{two("Rules", "규칙", "span")}</a> · <a href="https://github.com/ksjaj-hub/risk-ledger/blob/main/questions/questions.json" rel="noopener">{two("Every question with its reasoning", "모든 질문과 근거", "span")}</a> · <a href="odds.html">{two("Odds on event cards", "사건 카드의 확률", "span")}</a></p>')
+        b.append(two("Results marked as read from BLS come from the Bureau of Labor Statistics public data API; each result says when it was read. " + BLS_CITE,
+                     "BLS에서 읽었다고 적은 결과는 미국 노동통계국(BLS) 공개 자료 API에서 받은 것이고, 받은 날짜는 각 결과 안에 적었습니다. BLS.gov는 BLS.gov에서 받아 간 뒤의 자료와 그 자료로 낸 분석을 보증하지 않습니다 (원문: " + BLS_CITE + ")", cls="su"))
+    b.append(f'<p class="su">{two(f"Computed for {den(asof.isoformat())}.", f"{dko(asof.isoformat())} 기준 계산.", "span")} <a href="https://github.com/ksjaj-hub/risk-ledger/blob/main/questions/README.md" rel="noopener">{two("Rules", "규칙", "span")}</a> · <a href="https://github.com/ksjaj-hub/risk-ledger/blob/main/questions/questions.json" rel="noopener">{two("Every question with its reasoning", "모든 질문과 근거", "span")}</a> · <a href="odds.html">{two("Odds on event cards", "사건 카드의 확률", "span")}</a></p>')
     return (PAGE.replace("AFMX: the arithmetic behind the odds", "AFMX: short questions, scored").replace("</style>", CSS + "</style>")
             .replace("How the odds on AFMX event cards are scored, and what past events of the same kind say.", "Probabilities on official releases, fixed in advance and scored in public.")
             .replace("__BODY__", "\n".join(b) + "\n" + PENDING_JS))
@@ -305,7 +306,9 @@ def selftest():
     text = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>|<[^>]+>", " ", pg)
     assert pg.count('<details class="card res">') == 1 and pg.count('<section class="card">') == 1, "settled folds, open stays"
     assert not re.search(r"\b20\d\d-\d\d-\d\d\b", text), re.findall(r".{30}\b20\d\d-\d\d-\d\d\b", text)
-    assert "Jan 8 (UTC)" in text and "Computed for Jan 9, 2026." in text and text.count("cannot vouch") == 4
+    assert "Jan 8, 2026 (UTC)" in text and "worse than always 50%" not in text and "Computed for Jan 9, 2026." in text and text.count("cannot vouch") == 4
+    bad = mk("i", "r1", 0.8, 1, 0)
+    assert "(worse than always 50%)" in qcard(bad) and "(항상 50%보다 나쁨)" in qcard(bad) and "worse" not in qcard(auto)
     lo, hi = release_bootstrap([{"release": "r1", "p": 0.8, "no_change": 0, "outcome": 1}, {"release": "r2", "p": 0.7, "no_change": 0, "outcome": 1}])
     assert lo <= hi < 0
     print("selftest ok")
