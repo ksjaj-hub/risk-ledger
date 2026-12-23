@@ -2724,7 +2724,7 @@
 },
 "market": {
 "as_of": "2026-12-23",
-"at": "20:37",
+"at": "21:29",
 "cards": {
 "2026-us-iran-war-oil": {
 "verdict": "does_not_show"
@@ -2735,8 +2735,8 @@
 "en": "2-year Treasury yield minus the top of the Fed's target range",
 "ko": "2년 국채 금리에서 연준 목표 범위 상단을 뺀 값",
 "unit": "pt",
-"value": 0.6,
-"as_of": "2026-12-22",
+"value": 0.61,
+"as_of": "2026-12-23",
 "percentile_5y": 79,
 "shows": true,
 "rule": "above_zero"
@@ -3231,7 +3231,7 @@
 "cards/2026-china-domestic-demand-property.ko.json": "c2a2d1",
 "cards/2026-eurozone-inflation-ecb.json": "d282a4",
 "cards/2026-eurozone-inflation-ecb.ko.json": "2a764e",
-"cards/2026-fed-rate-hikes.json": "9d8902",
+"cards/2026-fed-rate-hikes.json": "b59175",
 "cards/2026-fed-rate-hikes.ko.json": "1951d9",
 "cards/2026-france-budget-deficit.json": "fe31a6",
 "cards/2026-france-budget-deficit.ko.json": "3912b9",
@@ -3257,11 +3257,11 @@
 "cards/2026-us-appropriations-lapse.ko.json": "d2cf55",
 "cards/2026-us-excess-capacity-tariffs.json": "c9f12a",
 "cards/2026-us-excess-capacity-tariffs.ko.json": "ff1b60",
-"cards/2026-us-iran-war-oil.json": "129fdf",
+"cards/2026-us-iran-war-oil.json": "16c93f",
 "cards/2026-us-iran-war-oil.ko.json": "3683d3",
 "cards/2026-us-private-credit-defaults.json": "a15516",
 "cards/2026-us-private-credit-defaults.ko.json": "676711",
-"cards/2027-us-debt-limit.json": "8a7b17",
+"cards/2027-us-debt-limit.json": "0846a9",
 "cards/2027-us-debt-limit.ko.json": "39505e",
 "ko.json": "dcd5a7",
 "tabs/map.en.json": "0cd56b",
