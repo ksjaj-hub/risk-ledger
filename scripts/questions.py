@@ -138,11 +138,11 @@ def auto_note(o):
                    "자동 판정이 반올림을 확신하지 못해 보도자료 문장을 읽고 손으로 판정했습니다. 원문: " + html.escape(how[len("by hand from the release text: "):].split(". The automatic")[0]) + ".", cls="su")
     calc = ("computed from the printed levels and rounded as the release rounds it. ", "공표된 수준값으로 계산해 보도자료처럼 반올림한 값입니다. ") if "(pct)" in how else ("", "")
     if "BLS" in how:
-        return two(f"Settled automatically from the BLS public data API, retrieved {when} (UTC); {calc[0] or 'the value as printed. '}{BLS_CITE}",
-                   f"BLS 공개 자료 API에서 {when}(UTC)에 받아 자동으로 채점했습니다. {calc[1] or '공표된 값 그대로입니다. '}"
+        return two(f"Settled automatically from the BLS public data API, retrieved {den(when)} (UTC); {calc[0] or 'the value as printed. '}{BLS_CITE}",
+                   f"BLS 공개 자료 API에서 {dko(when)}(UTC)에 받아 자동으로 채점했습니다. {calc[1] or '공표된 값 그대로입니다. '}"
                    f"BLS.gov는 BLS.gov에서 받아 간 뒤의 자료와 그 자료로 낸 분석을 보증하지 않습니다 (원문: {BLS_CITE})", cls="su")
-    return two(f"Settled automatically from the FOMC statement, retrieved {when} (UTC): change in the upper end of the target range from the meeting before.",
-               f"FOMC 성명을 {when}(UTC)에 읽어 자동으로 채점했습니다: 직전 회의 대비 목표 범위 위쪽 끝의 변화.", cls="su")
+    return two(f"Settled automatically from the FOMC statement, retrieved {den(when)} (UTC): change in the upper end of the target range from the meeting before.",
+               f"FOMC 성명을 {dko(when)}(UTC)에 읽어 자동으로 채점했습니다: 직전 회의 대비 목표 범위 위쪽 끝의 변화.", cls="su")
 
 
 def release_utc(r):
@@ -160,7 +160,15 @@ PENDING_JS = '<script>document.querySelectorAll(".pend[data-at]").forEach(p=>{if
 
 def qcard(q):
     o, r, pv = q.get("outcome"), q["release"], num(q["previous"]["value"], q["unit"])
-    b = ['<section class="card">' + two(e(q["question"]["en"]), e(q["question"]["ko"]), "h3")]
+    fold = bool(o) and "void" not in o   # settled: one line up front (question, what we said, result, score), the rest folded
+    if fold:
+        v, a = num(o["value"], q["unit"]), (("Yes", "그렇다") if o["answer"] else ("No", "아니다"))
+        bs = (q["p"] - o["answer"]) ** 2
+        b = ['<details class="card res"><summary>' + two(e(q["question"]["en"]), e(q["question"]["ko"]), "span", "rq")
+             + two(f'AFMX {pc(q["p"])} yes · Result: {v[0]}, {a[0]} · Brier {bs:.3f}', f'AFMX 그렇다 {pc(q["p"])} · 결과: {v[1]}, {a[1]} · 브라이어 {bs:.3f}', "span", "rs")
+             + '</summary>']
+    else:
+        b = ['<section class="card">' + two(e(q["question"]["en"]), e(q["question"]["ko"]), "h3")]
     b.append(two(f'AFMX: {pc(q["p"])} yes', f'AFMX: 그렇다 {pc(q["p"])}', cls="big"))
     nc = ("yes", "그렇다") if q["no_change_answer"] else ("no", "아니다")
     b.append(two(f'Last time: {pv[0]}. If it repeats, the answer is {nc[0]}.', f'지난번: {pv[1]}. 그대로 나오면 답은 "{nc[1]}"입니다.'))
@@ -174,8 +182,15 @@ def qcard(q):
         if o.get("how"):
             b.append(auto_note(o))
     src = (o or {}).get("source") or r["url"]
-    b.append(f'<p class="su">{two(e(r["agency"]) + ", " + den(r["date"]) + " " + r["time_et"] + " ET. Written " + den(q["written_on"]) + ".", e(r["agency"]) + ", " + dko(r["date"]) + " " + r["time_et"] + " 미국 동부 시간. " + dko(q["written_on"]) + " 작성.", "span")} <a href="{e(src)}" rel="noopener">{two("source", "출처", "span")}</a></p></section>')
+    b.append(f'<p class="su">{two(e(r["agency"]) + ", " + den(r["date"]) + " " + r["time_et"] + " ET. Written " + den(q["written_on"]) + ".", e(r["agency"]) + ", " + dko(r["date"]) + " " + r["time_et"] + " 미국 동부 시간. " + dko(q["written_on"]) + " 작성.", "span")} <a href="{e(src)}" rel="noopener">{two("source", "출처", "span")}</a></p>' + ("</details>" if fold else "</section>"))
     return "\n".join(b)
+
+
+# this page only: settled questions fold to one line; links big enough to tap on a phone (44px)
+CSS = (".res summary{cursor:pointer;min-height:44px;padding:10px 0;list-style:none}.res summary::-webkit-details-marker{display:none}"
+       ".res .rq{display:block;font-weight:600}.res .rs{display:block;color:var(--muted);font-size:14px}"
+       ".res summary .rs::after{content:\" ›\"}.res[open] summary .rs::after{content:\" ⌄\"}.res[open]{padding-bottom:6px}"
+       ".su a,.wrap>a{display:inline-block;min-height:44px;line-height:44px}\n")
 
 
 def page(qs, s, asof):
@@ -219,8 +234,11 @@ def page(qs, s, asof):
             ("A good score here says the percentages are honest. It does not say the event cards are right.", "여기서 점수가 좋으면 퍼센트가 정직하다는 뜻입니다. 사건 카드가 맞다는 뜻은 아닙니다."),
             ("Not investment advice.", "투자 조언이 아닙니다.")]
     b.append("<ul>" + "".join(two(a, k, "li") for a, k in lim) + "</ul>")
-    b.append(f'<p class="su">{two("Computed for " + asof.isoformat() + ".", asof.isoformat() + " 기준 계산.", "span")} <a href="https://github.com/ksjaj-hub/risk-ledger/blob/main/questions/README.md" rel="noopener">{two("Rules", "규칙", "span")}</a> · <a href="https://github.com/ksjaj-hub/risk-ledger/blob/main/questions/questions.json" rel="noopener">{two("Every question with its reasoning", "모든 질문과 근거", "span")}</a> · <a href="odds.html">{two("Odds on event cards", "사건 카드의 확률", "span")}</a></p>')
-    return (PAGE.replace("AFMX: the arithmetic behind the odds", "AFMX: short questions, scored")
+    if any("BLS" in (q.get("outcome") or {}).get("how", "") for q in qs):
+        b.append(two("Results marked as read from BLS come from the Bureau of Labor Statistics public data API. " + BLS_CITE,
+                     "BLS에서 읽었다고 적은 결과는 미국 노동통계국(BLS) 공개 자료 API에서 받은 것입니다. BLS.gov는 BLS.gov에서 받아 간 뒤의 자료와 그 자료로 낸 분석을 보증하지 않습니다 (원문: " + BLS_CITE + ")", cls="su"))
+    b.append(f'<p class="su">{two(f"Computed for {den(asof.isoformat())}, {asof.year}.", f"{asof.year}년 {dko(asof.isoformat())} 기준 계산.", "span")} <a href="https://github.com/ksjaj-hub/risk-ledger/blob/main/questions/README.md" rel="noopener">{two("Rules", "규칙", "span")}</a> · <a href="https://github.com/ksjaj-hub/risk-ledger/blob/main/questions/questions.json" rel="noopener">{two("Every question with its reasoning", "모든 질문과 근거", "span")}</a> · <a href="odds.html">{two("Odds on event cards", "사건 카드의 확률", "span")}</a></p>')
+    return (PAGE.replace("AFMX: the arithmetic behind the odds", "AFMX: short questions, scored").replace("</style>", CSS + "</style>")
             .replace("How the odds on AFMX event cards are scored, and what past events of the same kind say.", "Probabilities on official releases, fixed in advance and scored in public.")
             .replace("__BODY__", "\n".join(b) + "\n" + PENDING_JS))
 
@@ -280,6 +298,14 @@ def selftest():
     assert release_utc({"date": "2026-03-09", "time_et": "08:30"}) == "2026-03-09T12:30Z"   # day after the March change
     pg = page([mk("d", "r2", 0.5, 0, None), mk("a", "r1", 0.8, 1, 1)], score([mk("a", "r1", 0.8, 1, 1)]), D("2026-01-09"))
     assert pg.count('class="pend"') == 1 and 'data-at="2026-01-08T13:30Z" hidden' in pg and PENDING_JS in pg
+    auto = mk("h", "r1", 0.8, 1, 1)
+    auto["outcome"].update(how="BLS public data API, series X", retrieved="2026-01-08T13:31Z")
+    pg = page([mk("d", "r2", 0.5, 0, None), auto], score([auto]), D("2026-01-09"))
+    import re
+    text = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>|<[^>]+>", " ", pg)
+    assert pg.count('<details class="card res">') == 1 and pg.count('<section class="card">') == 1, "settled folds, open stays"
+    assert not re.search(r"\b20\d\d-\d\d-\d\d\b", text), re.findall(r".{30}\b20\d\d-\d\d-\d\d\b", text)
+    assert "Jan 8 (UTC)" in text and "Computed for Jan 9, 2026." in text and text.count("cannot vouch") == 4
     lo, hi = release_bootstrap([{"release": "r1", "p": 0.8, "no_change": 0, "outcome": 1}, {"release": "r2", "p": 0.7, "no_change": 0, "outcome": 1}])
     assert lo <= hi < 0
     print("selftest ok")
