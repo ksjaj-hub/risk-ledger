@@ -152,16 +152,45 @@ the first day whose notices get odds). The page says how many notices since that
 The rules stand in `scripts/company_late.py` and `scripts/company_text.py`; `company_odds.py --check` fails, and no odds are written, when either
 is not the registered file.
 
-## Chief executives and finance chiefs: registered, not tested yet
+## Chief executives and finance chiefs: tested once and failed
 
-For large companies (at least $700 million of shares in public hands, about 1,880 companies) the page is to quote the sentence in which a company
+For large companies (at least $700 million of shares in public hands, about 1,880 companies) the page was to quote the sentence in which a company
 itself says that its chief executive or its finance chief leaves or that a new one is named (8-K, item 5.02). The rules are in
-`scripts/company_officers.py`; the one test and its pass mark, 54 of 60, are in `officers_preregistration.json`. Both were committed before the
-test. Until it is passed nothing of this is on the page, and `python scripts/company_officers_test.py --check` fails if it is.
+`scripts/company_officers.py`; the one test and its pass mark, 54 of 60, are in `officers_preregistration.json`. Both were committed before the test.
 
-While the rules were written they read 10,556 filings in six sets. In each set that was new to them 92 to 94% of the changes they found were
-right, so about one in twelve will be wrong. What they got wrong most often: the chief of a division or a subsidiary, the same person who goes on
-in the office with a wider title or a new contract, and a change that the company had told before.
+**48 of 60 were right. The test failed, and nothing of this is on the page.** It was run once, on December 24, 2026. The rules read all 3,990 such
+filings that these companies made from December 20, 2023 to December 19, 2024 and found 728 changes, of which 60 were drawn. In the 40 filings drawn from those
+without a finding no change was missed. A second reader, another AI model of this project that did not write the rules, read 15 of the 60 without
+seeing the first marks and called none of them wrong that the first had called right.
+
+| No. | Filing | Taken for a change of the | What the filing says |
+|---|---|---|---|
+| 3 | [DiamondRock Hospitality Co, 2024-05-16](https://www.sec.gov/Archives/edgar/data/1298946/000129894624000077/drh-20240514.htm) | finance chief | The finance chief stays; only the task of principal accounting officer goes to somebody else. |
+| 7 | [Macerich, 2024-02-23](https://www.sec.gov/Archives/edgar/data/912242/000091224224000024/mac-20240220.htm) | chief executive | A board seat. That Mr. Hsieh becomes chief executive on March 1 is told as a known date; the company had announced it on February 5. |
+| 8 | [New York Community Bancorp (now Flagstar), 2024-06-04](https://www.sec.gov/Archives/edgar/data/910073/000091007324000139/nycb-20240604.htm) | chief executive | Mr. Otting goes on as chief executive and becomes chairman as well: the same person with a wider title. |
+| 14 | [Workday, Inc., 2024-01-31](https://www.sec.gov/Archives/edgar/data/1327811/000132781124000024/wday-20240126.htm) | chief executive | The filing itself refers to the succession plan it had announced on December 20, 2022; one of two co-chiefs becomes the only one. |
+| 16 | [GE HealthCare Technologies Inc., 2024-04-15](https://www.sec.gov/Archives/edgar/data/1932393/000193239324000027/gehc-20240409.htm) | chief executive | The head of the Imaging business, not of the company. |
+| 21 | [Celanese Corp, 2024-03-14](https://www.sec.gov/Archives/edgar/data/1306830/000130683024000079/ce-20240312.htm) | chief executive | A director of Celanese becomes chief executive of 3M. |
+| 31 | [Core Scientific, 2024-01-23](https://www.sec.gov/Archives/edgar/data/1839341/000119312524013078/d661343d8k.htm) | chief executive | A list of the directors after the bankruptcy plan. Mr. Sullivan was chief executive already. |
+| 32 | [Macy's, Inc., 2024-02-02](https://www.sec.gov/Archives/edgar/data/794367/000079436724000010/n-20240202.htm) | chief executive | The filing itself says that this follows the succession plan announced in March 2023. |
+| 38 | [Intel, 2024-12-05](https://www.sec.gov/Archives/edgar/data/50863/000005086324000180/intc-20241204.htm) | chief executive | A new director of Intel is interim chief executive of Microchip. |
+| 42 | [Papa John's, 2024-08-05](https://www.sec.gov/Archives/edgar/data/901491/000162828024034527/pzza-20240731.htm) | finance chief | Mr. Thanawala was finance chief all along and interim chief executive beside it; he gives the second office up. The change of chief executive in the same filing is another entry. |
+| 51 | [Hilton Grand Vacations Inc., 2024-03-28](https://www.sec.gov/Archives/edgar/data/1674168/000114036124016165/ef20025435_8k.htm) | finance chief | Mr. Mathewes stays finance chief and becomes president as well: the same person with a wider title. |
+| 55 | [Raymond James, 2024-05-24](https://www.sec.gov/Archives/edgar/data/720005/000072000524000042/rjf-20240520.htm) | chief executive | The news is the new finance chief. That Mr. Shoukry is to become chief executive is only expected, part of a planned transition told before. |
+
+9 of these 12 are wrong beyond doubt. In two of them, Workday and Macy's, the filing itself says that the succession was announced before, which the
+registration names as a reason to call a mark false. The other 3 (numbers 7, 42 and 55) can be argued about; the second reader read one of them (55)
+and called it wrong. The registration says that in doubt a mark is false. With all three counted as right it would be 51, still below 54.
+
+The mark was not 54 from the start. The registration was committed on December 23, 2026 with 51 (`ee3025e`; its own text gives the day as
+December 24) and raised to 54 on December 24, before the test, on the advice of the independent check (`874df01`). The strict count, 48, misses both
+marks. The lenient one, 51, would have just met the first.
+
+While the rules were written they read 10,556 other filings in six sets, and in each set that was new to them the same reader had called 92 to 94% right.
+On this year it is 80%. Practice looked better than the test, which is why there was one.
+
+These rules are not repaired and tried again on this year: its filings are seen now. New rules, however small the change, could be tested only on
+filings made after those rules are committed. `python scripts/company_officers_test.py --check` fails if any of this appears on the page.
 
 ## What followed in the past
 
@@ -240,6 +269,7 @@ the percentages beside events were up to 2 points off, most of them less than 1.
 | `late_live.csv` | Every late notice since the test, answered or not. Rewritten by the program when a report comes |
 | `late_forecasts.csv`, `late_outcomes.csv` | The odds as they were written before the report was in, and how each came out. Rows are only added |
 | `officers_preregistration.json` | Rules, practice results, sample and pass mark of the one test on chief executives and finance chiefs, committed before it. Never changed |
+| `officers_sample.json`, `officers_marks.json`, `officers_second.json`, `officers_results.json` | The 60 changes and 40 other filings of that test, the marks of both readers, each committed before the next step, and the result. Never changed |
 | `base_rates.json`, `history.csv` | Counts of past cases, 2015 to 2024, and how each old filing was read (`scripts/company_rates.py`) |
 | `cases/` | Every past case behind a percentage on the page, by name, with what followed and the link to the filing |
 | `log.csv` | One row whenever the page starts to show an event, shows it closed or takes it back. Rows are only added |
