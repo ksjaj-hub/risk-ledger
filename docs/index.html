@@ -340,7 +340,7 @@ const COLORS=["#79a596","#b9c06a","#e2a43a","#f0594b"], SCOL=["#79a596","#a3bd7c
 const REPO="https://github.com/ksjaj-hub/risk-ledger";
 // OPEN=false when the repository is private: hides repository links and explains how the record can be proven later.
 const OPEN=true;
-const T={},TV="bf17f0fe";  // screen text lives in t.en.js and t.ko.js; TV is their mark, written by scripts/build_site.py
+const T={},TV="99169856";  // screen text lives in t.en.js and t.ko.js; TV is their mark, written by scripts/build_site.py
 let lang="en";try{lang=localStorage.getItem("lang")||((navigator.language||"").startsWith("ko")?"ko":"en")}catch(e){if((navigator.language||"").startsWith("ko"))lang="ko"}{const q=new URLSearchParams(location.search).get("lang");if(q==="ko"||q==="en")lang=q}
 let D=null,tab="home";const open=new Set(),openC=new Set(),openG=new Set(),openK=new Set(),openS=new Set();
 // Fetched only when needed: the screen text of one language, a card's detail when it is opened, the Past and Method tabs' text when shown.
@@ -528,20 +528,22 @@ function rMl(box,key,dir,wide){const t=T[lang],from=new Date(Date.parse(LD()+"T0
 // company filed under the SEC's item for them, with the date and the link: nothing is read, and nothing is called open, closed or serious.
 // Days are counted to the last day the SEC file holds in full, which the first line names.
 // what followed past cases of this kind: by size when there were at least 30 such cases, otherwise all sizes together; none for a hack or a bankruptcy
-const coRich=(cl,[a,b,z])=>{const p=$("div",cl,a);p.append($("b",null,b),z);return p},coZ=(X,size)=>X&&(X[size]?size:X.all?"all":""),coPast=(k,size,RT)=>{const c=T[lang].co,X=RT&&RT.next[k],z=coZ(X,size);return z?c.next(c.z[z],X[z][1],c.x[X.to==="late"&&k.startsWith("late")?"again":X.to],X[z][0].toLocaleString("en-US"),X[z][2]):null};
-function evRow(e,cik,size,RT){const t=T[lang],c=t.co,d=$("details","evr"),s=$("summary"),m=$("div","hm"),id="ev:"+cik+e.k+e.on,late=e.k.startsWith("late"),age=dayN(e.on,EI.asof),form=late?(e.k==="late_10k"?"10-K":"10-Q"):"8-K";
+const coRich=(cl,x)=>{const p=$("div",cl);p.append(...x.map((v,i)=>i%2?$("b",null,v):v));return p},coZ=(X,size)=>X&&(X[size]?size:X.all?"all":""),coPast=(k,size,RT)=>{const c=T[lang].co,X=RT&&RT.next[k],z=coZ(X,size);return z?c.next(c.z[z],X[z][1],c.x[X.to==="late"&&k.startsWith("late")?"again":X.to],X[z][0].toLocaleString("en-US"),X[z][2]):null};
+function evRow(e,cik,size,RT,LO){const t=T[lang],c=t.co,d=$("details","evr"),s=$("summary"),m=$("div","hm"),id="ev:"+cik+e.k+e.on,late=e.k.startsWith("late"),age=dayN(e.on,EI.asof),form=late?(e.k==="late_10k"?"10-K":"10-Q"):"8-K";
   const line=(cl,x)=>s.append($("div",cl,x)),src=(a,f,pre)=>{const p=$("div","fil2",pre),l=$("a",null,t.fisec(f));l.href="https://www.sec.gov/Archives/edgar/data/"+cik+"/"+a;l.rel="noopener";l.target="_blank";p.append(l);return p};
+  // a late report's odds, written before it was in (scripts/company_odds.py): [day written, [date, odds, usual share, of how many, came?] twice, or 0]
+  const od=late&&LO&&LO.odds[e.a.split("/")[0]],asks=od?od.slice(1).filter(Boolean):[],ext=asks.length&&od[1]?od[1][0]:e.ext;
   m.append($("span",null,[c.k[late?"late":e.k],fmt(e.on),e.n>1?c.n(e.n):""].filter(Boolean).join(" · ")),$("span",e.st==="open"?"due":null,e.st==="open"?c.on(age):e.st==="closed"?c.shut:c.ago(Math.max(0,dayN(e.on,LD())))));
   s.append(m);line("ht",c.t[e.k]);
-  if(e.st==="closed")line("evc",c.end(fmt(e.off),e.by,dayN(e.on,e.off)));else if(e.st==="open")line("evc",late?c.c.late(form,e.per?fmt(e.per):"")+(e.ext?c.c.ext(e.k==="late_10k"?15:5,fmt(e.ext),e.ext<EI.asof):""):c.c[e.k]);
+  if(e.st==="closed")line("evc",c.end(fmt(e.off),e.by,dayN(e.on,e.off)));else if(e.st==="open")line("evc",late?c.c.late(form,e.per?fmt(e.per):"")+(ext?c.c.ext(e.k==="late_10k"?15:5,fmt(ext),ext<EI.asof):""):c.c[e.k]);
   const X=RT&&RT.next[e.k],z=coZ(X,size),lines=z?[coPast(e.k,size,RT)]:[];
   const S=RT&&e.st==="open"&&RT.close[e.k],y=coZ(S,size),left=y?S[y].n-S[y].days.filter(v=>v<=age).length:0;
-  if(left>=20)lines.push(c.shuts(left.toLocaleString("en-US"),c.z[y],age,Math.round(100*S[y].days.filter(v=>v>age&&v<=age+30).length/left)));
+  if(asks.length)lines.unshift(c.odd(fmt(od[0]),asks.map(a=>[fmt(a[0]),a[1],a[4]])));else if(left>=20)lines.push(c.shuts(left.toLocaleString("en-US"),c.z[y],age,Math.round(100*S[y].days.filter(v=>v>age&&v<=age+30).length/left)));
   if(e.la)line("evc",c.latest(fmt(e.last)));
   if(e.am)line("evc",c.am(e.am.map(a=>fmt(a[0])).join(", ")));
-  if(lines.length&&e.st!=="closed")s.append(coRich("evp",lines[0]));
+  if(lines.length&&(e.st!=="closed"||asks.length))s.append(coRich("evp",lines[0]));
   d.append(s);d.open=openS.has(id);
-  const fill=()=>{if(d.childNodes.length>1)return;const b=$("div","evb");lines.slice(e.st==="closed"?0:1).forEach(l=>b.append(coRich("evp",l)));
+  const fill=()=>{if(d.childNodes.length>1)return;const b=$("div","evb");if(asks.length){const [,p,u,n]=asks[0];b.append($("p",null,c.odw(n.toLocaleString("en-US"),u,Math.sign(p-u))+" "+c.odt(LO.test.n.toLocaleString("en-US"),...LO.test.ext)))}lines.slice(e.st==="closed"&&!asks.length?0:1).forEach(l=>b.append(coRich("evp",l)));
     const say=x=>{if(x){const q=$("blockquote",null,x);q.lang="en";b.append(q);if(t.mlen)b.append($("div","mlen",t.mlen))}};
     say(e.q);b.append(src(e.a,late?"NT "+form:form,""));if(e.la){if(e.lq!==e.q)say(e.lq);b.append(src(e.la,"8-K",fmt(e.last)+": "))}if(e.c)b.append(src(e.c,e.by,c.by));
     (e.am||[]).forEach(a=>b.append(src(a[1],"8-K/A",fmt(a[0])+": ")));
@@ -562,7 +564,7 @@ function rEv(box,key,r){const t=T[lang],c=t.co,[,cik,,size,nf,np,nd,lf,lp,ld,ope
   const fold=(id,head,cls)=>{const d=$("details","fold tkv "+(cls||""));d.open=openS.has(id);d.addEventListener("toggle",()=>{d.open?openS.add(id):openS.delete(id)});d.append($("summary",null,head));return d};
   const out=(a,u)=>{const p=$("div","fil2"),k=$("a",null,a);k.href=u;k.rel="noopener";k.target="_blank";p.append(k);return p},all=()=>out(c.gapl,"https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK="+String(cik).padStart(10,"0")+"&type=8-K&dateb=&owner=include&count=40"),g=$("div","evu");
   const name=([i,on,a,n,f,ex])=>{const d=$("div","evq"),m=$("div","hm");m.append($("span",null,c.sm(i,fmt(on),n)),$("span",null,c.sn));d.append(m,$("div","ht",c.s[i]));if(i==="25")d.append($("div","evc",c.ex(ex)));d.append(out(t.fisec(f),"https://www.sec.gov/Archives/edgar/data/"+cik+"/"+a));return d};
-  if(shown||named){l.append($("p",null,t.tkld));Promise.all([eiJ("c/"+cik+".json"),eiJ("rates.json").catch(()=>null)]).then(([o,RT])=>{if(!ok())return;const row=e=>evRow(e,cik,size,RT),now=o.ev.filter(e=>e.st!=="closed").sort((a,b)=>(b.k==="bankruptcy")-(a.k==="bankruptcy")),past=o.ev.filter(e=>e.st==="closed");if(!open)say.textContent=now.length?c.known(now.length,fmt(asof),how):c.none(fmt(asof),how);if(named)g.replaceChildren(...o.sec.map(name),$("p","evg",c.gapn));
+  if(shown||named){l.append($("p",null,t.tkld));Promise.all([eiJ("c/"+cik+".json").then(o=>o.ev.some(e=>e.k.startsWith("late"))?eiJ("late.json").catch(()=>null).then(L=>[o,L]):[o,null]),eiJ("rates.json").catch(()=>null)]).then(([[o,LO],RT])=>{if(!ok())return;const row=e=>evRow(e,cik,size,RT,LO),now=o.ev.filter(e=>e.st!=="closed").sort((a,b)=>(b.k==="bankruptcy")-(a.k==="bankruptcy")),past=o.ev.filter(e=>e.st==="closed");if(!open)say.textContent=now.length?c.known(now.length,fmt(asof),how):c.none(fmt(asof),how);if(named)g.replaceChildren(...o.sec.map(name),$("p","evg",c.gapn));
       l.replaceChildren(...now.slice(0,EVMAX).map(row));if(now.length>EVMAX){const d=fold("evm:"+cik,c.more(now.length-EVMAX));d.append(...now.slice(EVMAX).map(row));l.append(d)}
       if(past.length){const d=fold("evx:"+cik,c.closed(past.length));d.append(...past.map(row));l.append(d)}}).catch(()=>{if(ok())l.replaceChildren($("p",null,c.fail))})}
   if(!named)g.append($("p","evg",c.gap),all());w.append(g);if(!x&&!over)w.append(n);
@@ -592,7 +594,7 @@ function rCos(){const t=T[lang],c=t.cl,co=t.co,box=document.getElementById("lcos
   const by=new Map();CL.ev.filter(r=>pass(r)).forEach(r=>{const x=by.get(r[0])||{c:r[0],at:0,k:99,late:0,ev:[],j:false},at=clF.w==="end"?r[4]:r[2],j=r[3]!=="n";if(j&&!x.j){x.j=true;x.at=0;x.k=99}if(j===x.j){if(at>x.at){x.at=at;x.k=99}if(at===x.at)x.k=Math.min(x.k,r[1])}x.late=x.late||+(clF.w==="open"&&kd(r)==="late");x.ev.push([at,r]);by.set(r[0],x)});
   const big=x=>"LMS".indexOf(CL.co[x.c][2]||"x")>>>0,rows=[...by.values()].sort((a,b)=>b.late-a.late||b.at-a.at||big(a)-big(b)||a.k-b.k||CL.co[a.c][1].localeCompare(CL.co[b.c][1]));
   const said=new Set(),row=x=>{const [tk,name,sz]=CL.co[x.c],a=$("a","hr"),m=$("div","hm");a.href="./";m.append($("span",null,tk+(sz?" · "+c.z[sz]:"")),$("span",null,fmt(clDay(x.at))));a.append(m,$("div","ht",clName(name)));
-    x.ev.sort((p,q)=>(p[1][3]==="n")-(q[1][3]==="n")||q[0]-p[0]||p[1][1]-q[1][1]).slice(0,3).forEach(([,r])=>{const age=last-r[2];a.append($("div","evc",(r[3]==="n"?co.ss[CL.kinds[r[1]]]+" · "+co.sn:co.t[CL.kinds[r[1]]])+(r[3]==="c"?" · "+c.closed(r[4]-r[2]):r[3]==="o"&&age?" · "+co.on(age):"")))});
+    x.ev.sort((p,q)=>(p[1][3]==="n")-(q[1][3]==="n")||q[0]-p[0]||p[1][1]-q[1][1]).slice(0,3).forEach(([,r])=>{const age=last-r[2];a.append($("div","evc",(r[3]==="n"?co.ss[CL.kinds[r[1]]]+" · "+co.sn:co.t[CL.kinds[r[1]]])+(r[3]==="c"?" · "+c.closed(r[4]-r[2]):r[3]==="o"&&age?" · "+co.on(age):"")+(r[5]?" · "+c.od(fmt(clDay(r[5][0])),r[5][1]):"")))});
     if(x.ev.length>3)a.append($("div","evc",co.more(x.ev.length-3)));
     const e=clF.w==="new"&&x.ev.map(([,r])=>coPast(CL.kinds[r[1]],sz,CLr)).find(Boolean);if(e&&!said.has(e.join())){said.add(e.join());a.append(coRich("evp",e))}
     a.addEventListener("click",ev=>{ev.preventDefault();tkGo(tk);location.hash="";window.scrollTo(0,0)});return a};
@@ -600,6 +602,7 @@ function rCos(){const t=T[lang],c=t.cl,co=t.co,box=document.getElementById("lcos
   const told=rows.filter(x=>x.ev.some(([,r])=>r[3]!=="n")),named=rows.filter(x=>!told.includes(x));put(box,told.length?told:named,0);
   if(!rows.length)box.append($("p","su",c.none));
   if(named.length){const d=told.length?$("details","fold cln"):box;if(d!==box){d.open=openS.has("cln");d.addEventListener("toggle",()=>{d.open?openS.add("cln"):openS.delete("cln")});d.append($("summary",null,c.named(named.length)))}d.append($("p","evg",co.gapn));if(d!==box){put(d,named,1);box.append(d)}}
+  if(CL.late){const p=$("div","fil2"),a=$("a",null,c.odl);a.href="https://github.com/ksjaj-hub/risk-ledger/blob/main/research/company/late_forecasts.csv";a.rel="noopener";a.target="_blank";p.append(a);box.append($("p","su",c.odn(CL.late)),p)}
   box.append($("p","su",c.note))}
 // Filings (scripts/ticker_filings.py, research/disclosure/preregistration3.json and 4): under a company's cards, folded, the first time
 // one of its 10-K or 10-Q filings of the last two years wrote about one of 12 themes, quoted in English as filed, with the form, the date
