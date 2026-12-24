@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""The companies list of the Risks tab and the one line on the home page, taken from what docs/e already shows.
+
+  python scripts/company_feed.py             # docs/e/index.json and docs/e/c/*.json -> docs/e/list.json and docs/e/week.json
+  python scripts/company_feed.py --check     # both files are what docs/e gives
+  python scripts/company_feed.py --selftest
+
+Nothing is judged here. scripts/company_events.py decides whether an event is open, closed or a dated fact; this script only picks
+the ones that are open, or that were reported or ended in the last 7 days of filings, and counts the companies.
+"""
+import argparse, json, sys
+from pathlib import Path
+
+import company_events as ce
+
+DAYS = 7                                            # the days of filings that count as "this week", the last full one included
+KINDS = ["bankruptcy", "late_10k", "late_10q", "cyber", "restructuring", "impairment", "auditor", *ce.UNJUDGED]   # the order within a day and a size: a bankruptcy
+#   filing first, then by how often such companies went bankrupt within a year (docs/e/rates.json; a cyberattack has too few past cases),
+#   and last the filings that the page only names (scripts/company_events.py, UNJUDGED)
+assert set(KINDS) == {*ce.SHOWN, *ce.UNJUDGED}
+
+
+def lately(r, last):
+    """What happened to it in the last DAYS days: "new" (reported, and not closed since), "end" (closed), or ""."""
+    at = r[4] if r[3] == "c" else r[2]
+    return "" if not 0 <= last - at < DAYS else "end" if r[3] == "c" else "new"
+
+
+def feed(X, files):
+    """(list.json, week.json) from the index and {cik: its file}. A row: [cik, kind, day reported, o(pen), c(losed), d(ated fact) or n(ot judged), day closed or 0].
+    top, for the home line: of the judged events of the latest day that of the largest company, then the first kind in the order above:
+    [ticker, name, size, kind, day]. named: how many of the new companies have nothing but filings that are not judged."""
+    day = lambda s: ce.o(s) - ce.o(X["base"]) if s else 0
+    last, name = day(X["asof"]), {v[1]: [k, v[0], v[3]] for k, v in X["c"].items()}
+    rows = [[c, KINDS.index(e["k"]), day(e["on"]), e["st"][0], day(e.get("off", ""))] for c, f in files.items() if c in name for e in f["ev"]]
+    rows += [[c, KINDS.index(n), day(d), "n", 0] for c, f in files.items() if c in name for n, d, *_ in f["sec"]]
+    rows = sorted((r for r in rows if r[3] == "o" or lately(r, last)), key=lambda r: (-max(r[2], r[4]), r[0], r[1]))
+    of = lambda w: {r[0] for r in rows if lately(r, last) == w}
+    first = min((r for r in rows if lately(r, last) == "new" and r[3] != "n"), key=lambda r: (-r[2], "LMS".find(name[r[0]][2] or "x") % 9, r[1], name[r[0]][1]), default=None)
+    head = {"asof": X["asof"], "read": X["read"], "days": DAYS}
+    return ({**head, "base": X["base"], "kinds": KINDS, "co": {str(c): name[c] for c in sorted({r[0] for r in rows})}, "ev": rows},
+            {**head, "new": len(of("new")), "named": len(of("new") - {r[0] for r in rows if lately(r, last) == "new" and r[3] != "n"}), "end": len(of("end")), "open": len({r[0] for r in rows if r[3] == "o"}), "top": first and [*name[first[0]], KINDS[first[1]], ce.iso(first[2] + ce.o(X["base"]))]})
+
+
+def made():
+    X = json.loads((ce.OUT / "index.json").read_text(encoding="utf-8"))
+    return feed(X, {int(p.stem): json.loads(p.read_text(encoding="utf-8")) for p in (ce.OUT / "c").glob("*.json")})
+
+
+def text(d):
+    return json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("],[", "],\n[") + "\n"
+
+
+FILES = (ce.OUT / "list.json", ce.OUT / "week.json")
+
+
+def check():
+    if not (ce.OUT / "index.json").exists():
+        return print("companies list: no company data yet")
+    for p, d in zip(FILES, made()):
+        if not p.exists() or p.read_text(encoding="utf-8") != text(d):
+            sys.exit(f"{p.relative_to(ce.ROOT)} is not what docs/e gives: run scripts/company_feed.py")
+    print("companies list check passed")
+
+
+def selftest():
+    X = {"asof": "2026-12-21", "read": "r", "base": "2024-01-01", "c": {"AA": ["A Inc", 1, 0, "L"], "BB": ["B Inc", 2, 0, "S"]}}
+    ev = lambda k, on, st, **m: {"k": k, "on": on, "st": st, **m}
+    F = lambda E, **sec: {c: {"ev": e, "sec": sec.get(f"s{c}", [])} for c, e in E.items()}
+    E = {1: [ev("late_10q", "2026-12-18", "open"), ev("auditor", "2026-03-02", "closed", off="2026-12-15"), ev("cyber", "2026-02-01", "dated")],
+         2: [ev("auditor", "2026-05-01", "open"), ev("impairment", "2026-12-15", "dated"), ev("restructuring", "2026-12-14", "dated"), ev("late_10k", "2026-12-15", "closed", off="2026-12-21"),
+             ev("late_10q", "2026-08-14", "closed", off="2026-12-14")],
+         3: [ev("auditor", "2026-12-20", "open")]}
+    L, W = feed(X, F(E, s1=[["3.01", "2026-12-19", "a", 2], ["4.02", "2026-05-05", "b", 1]]))
+    last = ce.o("2026-12-21") - ce.o("2024-01-01")
+    assert [(r[0], KINDS[r[1]], lately(r, last)) for r in L["ev"]] == [(2, "late_10k", "end"), (1, "3.01", "new"), (1, "late_10q", "new"), (1, "auditor", "end"), (2, "impairment", "new"), (2, "auditor", "")], L["ev"]
+    assert W == {"asof": "2026-12-21", "read": "r", "days": 7, "new": 2, "named": 0, "end": 2, "open": 2, "top": ["AA", "A Inc", "L", "late_10q", "2026-12-18"]}, W
+    both = {1: [ev("auditor", "2026-12-18", "open")], 2: [ev("auditor", "2026-12-18", "open"), ev("late_10k", "2026-12-18", "open")]}
+    assert feed(X, F(both))[1]["top"][:4] == ["AA", "A Inc", "L", "auditor"] and feed(X, F({2: both[2]}))[1]["top"][:4] == ["BB", "B Inc", "S", "late_10k"], "the larger company first, then the kind"
+    assert feed(X, F({1: []}, s1=[["3.01", "2026-12-19", "a", 2]]))[1] == {**W, "new": 1, "named": 1, "end": 0, "open": 0, "top": None}, "a filing that is only named never leads the home line"
+    assert L["co"] == {"1": ["AA", "A Inc", "L"], "2": ["BB", "B Inc", "S"]} and json.loads(text(L)) == L
+    print("companies list selftest passed")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--selftest", action="store_true")
+    a = ap.parse_args()
+    if a.selftest:
+        return selftest()
+    if a.check:
+        return check()
+    for p, d in zip(FILES, made()):
+        ce.write(p, text(d))
+    print("companies list:", json.dumps(d))
+
+
+if __name__ == "__main__":
+    main()

@@ -699,6 +699,64 @@
 ]
 ]
 },
+"z": {
+"VOO": [
+"Vanguard 500 Index Fund",
+"SPY"
+],
+"IVV": [
+"iShares Core S&P 500 ETF",
+"SPY"
+],
+"SPYM": [
+"State Street SPDR Portfolio S&P 500 ETF",
+"SPY"
+],
+"VFIAX": [
+"Vanguard 500 Index Fund",
+"SPY"
+],
+"FXAIX": [
+"Fidelity 500 Index Fund",
+"SPY"
+],
+"SWPPX": [
+"Schwab S&P 500 Index Fund",
+"SPY"
+],
+"VTI": [
+"Vanguard Total Stock Market Index Fund",
+"SPY"
+],
+"ITOT": [
+"iShares Core S&P Total U.S. Stock Market ETF",
+"SPY"
+],
+"SCHB": [
+"Schwab U.S. Broad Market ETF",
+"SPY"
+],
+"VTSAX": [
+"Vanguard Total Stock Market Index Fund",
+"SPY"
+],
+"FSKAX": [
+"Fidelity Total Market Index Fund",
+"SPY"
+],
+"SWTSX": [
+"Schwab Total Stock Market Index Fund",
+"SPY"
+],
+"FZROX": [
+"Fidelity ZERO Total Market Index Fund",
+"SPY"
+],
+"QQQM": [
+"Invesco NASDAQ 100 ETF",
+"QQQ"
+]
+},
 "f": [
 "ABEV",
 "ADTTF",

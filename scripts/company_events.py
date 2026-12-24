@@ -49,6 +49,7 @@ ITEM = {"4.02": "nonreliance", "4.01": "auditor", "3.01": "listing", "2.04": "de
 KINDS = ("late_10k", "late_10q") + tuple(ITEM.values())
 HELD = ("nonreliance", "listing", "default")     # judged but never published: --check compares this with the results of the second test
 SHOWN = tuple(k for k in KINDS if k not in HELD)
+UNJUDGED = ("25", *(n for n, k in ITEM.items() if k in HELD))     # Form 25 and the SEC's items of those kinds: the page names such a filing and links it, and judges nothing
 LFIELDS = ["shown_on", "cik", "ticker", "kind", "reason", "what", "filed", "acc", "closed_on", "closed_by"]
 Row = collections.namedtuple("Row", "form filed period items acc at doc num")
 
@@ -151,7 +152,7 @@ def company(z, names, cik, since, live=None, asof=""):
                 rows[v[4]] = Row(*v)
     rows = sorted(rows.values(), key=lambda r: (r.filed, r.at))
     return {"cik": int(cik), "name": d.get("name") or "", "tickers": d.get("tickers") or [], "exchanges": d.get("exchanges") or [], "sic": str(d.get("sic") or ""),
-            "sicd": d.get("sicDescription") or "", "fye": d.get("fiscalYearEnd") or "", "cat": re.split(r"<|\n", d.get("category") or "")[0].strip(), "type": d.get("entityType") or "",
+            "sicd": d.get("sicDescription") or "", "former": [[f["name"], (f.get("to") or "9999-12-31")[:10]] for f in d.get("formerNames") or []], "fye": d.get("fiscalYearEnd") or "", "cat": re.split(r"<|\n", d.get("category") or "")[0].strip(), "type": d.get("entityType") or "",
             "rows": [r for r in rows if r.form != "8-K/A"], "amended": [r for r in rows if r.form == "8-K/A"]}
 
 
@@ -659,13 +660,13 @@ def overdue(co, day, spare=True):
 # ------------------------------------------------------------------ what still has to be read, and reading it
 def need(co, R, today, skip=(), held=()):
     """The filings of one company that the rules have not read yet and that could change what they say, [(row, items)], leaving out
-    what matters only for the kinds in held.
+    what matters only for the kinds in held; but then the Form 25s of the last 12 months, which the page names (unjudged()).
     First the filings that report events; then, for an exchange warning and up to its end, every later 8-K and Form 25 and every
     annual or quarterly report (does one say that the company is back in compliance, or what a hearings panel decided?), also those of the months after an end
     that no filing tells of this very rule; for a do-not-rely notice, the amended reports."""
     old, far, want = iso(o(today) - YEAR), iso(o(today) - KEEP_OPEN), wanted(co, today, held)
     fresh = [r for r in co["rows"] if r.acc not in R and r.acc not in skip and far <= r.filed <= today]
-    out = [(r, want.get(r.acc, [])) for r in fresh if r.acc in want or (r.form in FAMILY and r.filed >= old)]
+    out = [(r, want.get(r.acc, [])) for r in fresh if r.acc in want or r.filed >= old and (r.form in FAMILY or held and r.form in REMOVAL)]
     if out:
         return out
     for e in judge(co, R, today, past=True):
@@ -684,8 +685,8 @@ def need(co, R, today, skip=(), held=()):
     return list({r.acc: (r, i) for r, i in out}.values())
 
 
-def read_all(jobs, R, stop):
-    """Fetch and read filings, several at a time; fills R. Returns [(cik, accession, why)] for the ones that failed."""
+def read_all(jobs, R, stop, how=reading):
+    """Fetch and read filings, several at a time; fills R. Returns [(cik, accession, why)] for the ones that failed. how: the rules that read one."""
     from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
     failed = []
     with ProcessPoolExecutor(os.cpu_count() or 2) as pool, ThreadPoolExecutor(WORKERS) as net:
@@ -694,7 +695,7 @@ def read_all(jobs, R, stop):
             if time.time() > stop:
                 return job, "out of time"
             try:
-                return job, pool.submit(reading, r.form, items, get(doc_url(cik, r.acc, re.sub(r"^xsl[^/]+/", "", r.doc))), r.filed).result()
+                return job, pool.submit(how, r.form, items, get(doc_url(cik, r.acc, re.sub(r"^xsl[^/]+/", "", r.doc))), r.filed).result()
             except Exception as e:  # noqa: BLE001
                 return job, (f"http {e.code}" if hasattr(e, "code") else f"{type(e).__name__} {e}"[:80])
         for n, ((cik, r, _), got) in enumerate(net.map(one, jobs), 1):
@@ -869,7 +870,7 @@ def upcoming(co, ev, today, asof):
     not in the SEC's file and no notice explains it. Nothing when an open late report above says so already, or when the date
     cannot be told; ["X", 0, day] when the company has filed Form 15 since its last report, to end its duty to report. A company can
     have moved to a filer group with more time since its last annual report, so once its own date has passed the page gives the date of
-    the smallest filers, marked by a small form letter, and calls a report overdue only after that one. One that files 6-Ks or 20-Fs by
+    the smallest filers, marked by a small form letter and followed by its own date, and calls a report overdue only after that one. One that files 6-Ks or 20-Fs by
     now owes no 10-K or 10-Q, and after a change of the fiscal year (a 10-KT or 10-QT later than the last 10-K or 10-Q) last year's order
     says nothing. An amended report for the period proves that the report itself was filed."""
     nr, rows = next_report(co, today), [r for r in co["rows"] if r.filed <= today]
@@ -885,32 +886,48 @@ def upcoming(co, ev, today, asof):
         if ended:                                   # alone it proves little: large companies file it for a single bond, too
             return ["X", 0, day(ended[-1])]
         due, own = due_date(nr["form"], nr["per"], ""), due        # the smallest filers' date
-        letter = letter.lower() if own < asof <= due else letter
+        if own < asof <= due:
+            return [letter.lower(), day(nr["per"]), day(due), day(own)]
     return [letter, day(nr["per"]), day(due)]
 
 
-def index_row(co, ev, size, coming, ind):
-    """[name, cik, industry, size, next form, its period end, its due date, last form, its period end, day filed, open, shown]"""
+def unjudged(co, R, today):
+    """What the page names without judging it, the latest first: [item, day of the latest filing, that filing, how many, its form].
+    The 8-Ks and 8-K/As of the last 12 months under the SEC's items of the kinds left out: what the company ticked on the form, nothing
+    is read. And, as item "25", the Form 25s that take the company's shares off an exchange, not only its warrants, bonds or preferred
+    shares, with the exchange that the SEC's list names for the ticker now: a takeover, a move and a delisting all use this form."""
+    rows = sorted((r for r in co["rows"] + co["amended"] if iso(o(today) - YEAR) <= r.filed <= today), key=lambda r: (r.filed, r.at))
+    by = {n: [r for r in rows if r.form in ("8-K", "8-K/A") and n in r.items.split(",")] for n in UNJUDGED}
+    by["25"] = [r for r in rows if r.form in REMOVAL and (R.get(r.acc) or {}).get("shares")]
+    return sorted(([n, f[-1].filed, link(f[-1]), len(f), f[-1].form, *([(co["exchanges"] or [""])[0] or ""] if n == "25" else [])] for n, f in by.items() if f),
+                  key=lambda x: (x[1], x[0]), reverse=True)
+
+
+def index_row(co, ev, size, coming, ind, sec=()):
+    """[name, cik, industry, size, next form, its period end, its due date, last form, its period end, day filed, open, shown, unjudged] and,
+    after a small form letter, the due date of the company's own filer group, which has passed"""
     last = [r for r in co["rows"] if r.form in PERIODIC][-1]
-    return [co["name"], co["cik"], ind[co["sic"]], size] + coming \
-        + [last.form[3:], day(last.period), day(last.filed), sum(e["st"] in ("open", "gone") for e in ev), len(ev)]
+    return [co["name"], co["cik"], ind[co["sic"]], size] + coming[:3] \
+        + [last.form[3:], day(last.period), day(last.filed), sum(e["st"] in ("open", "gone") for e in ev), len(ev), len(sec)] + coming[3:]
 
 
 def build(cos, fgn, R, today, asof, stamp, size, unread):
-    """Write docs/e: index.json (every covered company: next report, last report, counts) and c/CIK.json (its events). unread: companies
-    with a filing that could not be read this time; the page says so in their box."""
+    """Write docs/e: index.json (every covered company: next report, last report, counts) and c/CIK.json (its events and its unjudged
+    filings). unread: companies with a filing that could not be read this time; the page says so in their box."""
     table, at = industries(list(cos.values()) + list(fgn.values()))
-    rows, share, shown = {}, {}, {}
+    rows, share, shown, files = {}, {}, {}, set()
     for c, co in cos.items():
         ev = with_amendments([with_extension(e, co) for e in judge(co, R, today) if e["k"] in SHOWN], co, today)
-        main = co["tickers"][0]
-        rows[main] = index_row(co, ev, size_of(size.get(str(c)), today), upcoming(co, ev, today, asof), at)
+        main, sec = co["tickers"][0], unjudged(co, R, today)
+        rows[main] = index_row(co, ev, size_of(size.get(str(c)), today), upcoming(co, ev, today, asof), at, sec)
         share.update({t: main for t in co["tickers"][1:] if t != main})
         if ev:
             shown[c] = (main, ev)
-            write(OUT / "c" / f"{c}.json", json.dumps({"ev": [{k: v for k, v in e.items() if v is not None} for e in ev]}, ensure_ascii=False, separators=(",", ":")) + "\n")
+        if ev or sec:
+            files.add(c)
+            write(OUT / "c" / f"{c}.json", json.dumps({"ev": [{k: v for k, v in e.items() if v is not None} for e in ev], "sec": sec}, ensure_ascii=False, separators=(",", ":")) + "\n")
     for p in (OUT / "c").glob("*.json"):
-        if int(p.stem) not in shown:
+        if int(p.stem) not in files:
             p.unlink()                              # nothing in the last 12 months any more; the log keeps every row
     abroad = {c["tickers"][0]: [c["name"], c["cik"], at.get(c["sic"], -1)] for c in fgn.values()}
     share.update({t: c["tickers"][0] for c in fgn.values() for t in c["tickers"][1:] if t != c["tickers"][0]})
@@ -1052,14 +1069,17 @@ def check():
     if (OUT / "index.json").exists():
         X = json.loads((OUT / "index.json").read_text(encoding="utf-8"))
         today, _ = days_of(X["read"])
-        want, have = {v[1]: (k, v) for k, v in X["c"].items() if v[11]}, {int(p.stem): p for p in (OUT / "c").glob("*.json")}
+        want, have = {v[1]: (k, v) for k, v in X["c"].items() if v[11] or v[12]}, {int(p.stem): p for p in (OUT / "c").glob("*.json")}
         bad += [f"c/{c}.json is missing or not in the index" for c in set(want) ^ set(have)]
         shown = {}
         for c in set(want) & set(have):
-            ev, (tk, row) = json.loads(have[c].read_text(encoding="utf-8"))["ev"], want[c]
+            f, (tk, row) = json.loads(have[c].read_text(encoding="utf-8")), want[c]
+            ev, sec = f["ev"], f["sec"]
             shown[c] = (tk, ev)
-            if (sum(e["st"] in ("open", "gone") for e in ev), len(ev)) != (row[10], row[11]):
+            if (sum(e["st"] in ("open", "gone") for e in ev), len(ev), len(sec)) != (row[10], row[11], row[12]):
                 bad.append(f"{tk}: the index and c/{c}.json count different events")
+            if any(n not in UNJUDGED or d > today or k < 1 or form not in (REMOVAL if n == "25" else ("8-K", "8-K/A")) or not re.fullmatch(r"\d{18}/\S*", a) for n, d, a, k, form, *_ in sec):
+                bad.append(f"{tk}: malformed unjudged filing")
             for e in ev:
                 if e["k"] not in SHOWN or e["st"] not in ("open", "dated", "closed") or (e["st"] == "closed") > ("off" in e) or e["st"] in ("open", "dated") and "off" in e or not re.fullmatch(r"\d{18}/[^/\s]*", e["a"]):
                     bad.append(f"{tk}: malformed event {e['k']} {e['on']}")
@@ -1067,10 +1087,11 @@ def check():
                     bad.append(f"{tk}: malformed amendment of {e['k']} {e['on']}")
                 if max(e["on"], *(e.get(k, "") for k in ("off", "last", "x", "g"))) > today or len(e.get("q", "")) > ct.LIMIT + 2:
                     bad.append(f"{tk}: a date after the file's own day or a quote over the limit in {e['k']} {e['on']}")
+        bad += [f"{k}: a small form letter goes with the company's own date, and only then" for k, v in X["c"].items() if v[4].islower() != (len(v) == 14) or len(v) == 14 and not v[13] < v[6]]
         gap = log_new(shown, log_rows(), today)
         if gap:
             bad.append(f"the log's last word differs from the page for {len(gap)} events, first {gap[0]}")
-        print(f"docs/e: {len(X['c'])} companies, {len(X['f'])} foreign filers, {len(have)} with events, {sum(v[10] for v in X['c'].values())} open, filings through {X['asof']}")
+        print(f"docs/e: {len(X['c'])} companies, {len(X['f'])} foreign filers, {sum(v[11] > 0 for v in X['c'].values())} with events, {sum(v[12] > 0 for v in X['c'].values())} with unjudged filings, {sum(v[10] for v in X['c'].values())} open, filings through {X['asof']}")
     if bad:
         sys.exit("company events check failed:\n" + "\n".join(bad[:20]))
     print("company events check passed")
@@ -1381,7 +1402,7 @@ def selftest():
     on = lambda c, day: (lambda x: [x[0]] + [iso(v + BASE) if v else 0 for v in x[1:]])(upcoming(c, judge(c, {}, day), day, iso(o(day) - 1)))
     assert on(co(*year, ("NT 10-Q", "2026-11-10", "2026-09-30")), "2026-11-12") == ["", 0, 0], "the open late report says it already"
     assert on(co(*year, ("15-12G", "2026-10-02", "")), "2026-11-12") == ["X", 0, "2026-10-02"]
-    assert on(co(*year), "2026-11-10") == ["Q", "2026-09-30", "2026-11-09"] and on(co(*year), "2026-11-12") == ["q", "2026-09-30", "2026-11-16"], "the group with more time first"
+    assert on(co(*year), "2026-11-10") == ["Q", "2026-09-30", "2026-11-09"] and on(co(*year), "2026-11-12") == ["q", "2026-09-30", "2026-11-16", "2026-11-09"], "the group with more time first"
     assert on(co(*year), "2026-11-18") == ["Q", "2026-09-30", "2026-11-16"], "then overdue"
     assert on(co(*year, ("6-K", "2026-10-02", "")), "2026-11-18") == ["", 0, 0], "a company that became a foreign filer owes no 10-Q"
     assert on(co(*year, ("10-KT", "2026-10-30", "2026-08-31")), "2026-11-18") == ["", 0, 0], "nor one that changed its fiscal year and filed a transition report"
@@ -1433,6 +1454,16 @@ def selftest():
     got = company(Z, {"CIK0000000001.json"}, 1, "2026-01-01", {"name": "NEW", **page(row("10-Q", "2026-12-10", "a2"), row("8-K", "2026-12-22", "a3"))}, "2026-12-21")
     assert got["name"] == "NEW" and [r.acc for r in got["rows"]] == ["a1", "a2"], "both records, up to the last whole day"
     assert [r.acc for r in got["amended"]] == ["b1"], "amended 8-Ks apart"
+
+    # the filings that are named but not judged
+    c = co(("8-K", "2025-12-01", "", "3.01"), ("8-K", "2026-02-03", "", "3.01,9.01"), ("8-K", "2026-03-04", "", "2.04"), ("8-K", "2026-12-18", "", "2.02,3.01"), ("8-K", "2026-12-19", "", "13.01"))
+    assert [(n, d, k, f) for n, d, a, k, f in unjudged(c, {}, T)] == [("3.01", "2026-12-18", 2, "8-K"), ("2.04", "2026-03-04", 1, "8-K")] and not unjudged(co(("10-Q", "2026-11-05", "2026-09-30")), {}, T)
+    c["amended"] = co(("8-K/A", "2026-03-20", "", "2.04"), ("8-K/A", "2026-03-20", "", "4.01"))["rows"]
+    assert [(n, d, k, f) for n, d, a, k, f in unjudged(c, {}, T)][1:] == [("2.04", "2026-03-20", 2, "8-K/A")]
+    c = co(("25-NSE", "2025-11-01", ""), ("25-NSE", "2026-02-02", ""), ("25", "2026-05-01", ""), ("25-NSE", "2026-12-16", ""), exchanges=["OTC"])
+    assert [r.filed for r, _ in need(c, {}, T, held=HELD)] == ["2026-02-02", "2026-05-01", "2026-12-16"] and need(c, {}, T) == [], "Form 25s are read for the page only"
+    R = {acc(c, 1): {"shares": True}, acc(c, 2): {"shares": True}, acc(c, 3): {"shares": False}}
+    assert [[x[0], x[1], *x[3:]] for x in unjudged(c, R, T)] == [["25", "2026-05-01", 2, "25", "OTC"]] and need(c, R, T, held=HELD) == [], "a Form 25 for warrants only is not named"
 
     # who is covered
     c = co(("10-Q", "2026-11-05", "2026-09-30"))

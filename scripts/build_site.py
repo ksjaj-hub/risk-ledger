@@ -491,7 +491,10 @@ def split(data):
     _cd = json.loads(_cp.read_text(encoding="utf-8")) if _cp.exists() else {"links": {}, "companies": {}}
     _y = {k: [v["country"], v["cards"]] for k, v in _cd["links"].items()}
     _f = sorted(k for k, v in _cd["companies"].items() if v.get("foreign"))
-    files["tabs/tickers.json"] = {"asof": _tk.get("read_on"), "x": _x, "y": _y, "f": _f, "c": {k: [v["name"], v["sector"] or (v.get("afmx") or {}).get("sector") or "", v["sic_name"], (_tk.get("french_names") or {}).get(v["ind"], v["ind"] or "")]
+    # "z": index funds that no card names (aids/index_funds.json): [name, the fund whose cards they are shown]
+    _zp = ROOT / "aids" / "index_funds.json"
+    _z = {k: [v["name"], v["as"]] for k, v in (json.loads(_zp.read_text(encoding="utf-8"))["funds"] if _zp.exists() else {}).items() if v["as"] in _x and k not in _x}
+    files["tabs/tickers.json"] = {"asof": _tk.get("read_on"), "x": _x, "y": _y, "z": _z, "f": _f, "c": {k: [v["name"], v["sector"] or (v.get("afmx") or {}).get("sector") or "", v["sic_name"], (_tk.get("french_names") or {}).get(v["ind"], v["ind"] or "")]
                                          + ([v["afmx"]["by"][0]] if v.get("afmx") else []) for k, v in _tk["companies"].items() if _plain(k)},
                                    "top": 500}
     aids.pop("glossary", None); aids.pop("history", None)
