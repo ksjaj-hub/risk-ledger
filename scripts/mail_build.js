@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The texts of the alert mails: docs/e/mail.json, what was new in the last 14 days at every company and on every risk card that names a
+// The texts of the alert mails: docs/e/mail.json, what was new in the last 45 days at every company and on every risk card that names a
 // ticker, in English and in Korean. mail/Code.gs, which runs in a reader's own Google account, picks the rows of the tickers it watches and
 // sends them. So the words live and are tested here, and the script that sends has nothing to judge.
 //
@@ -8,10 +8,12 @@
 //
 // Nothing is judged here either: open, closed and dated facts come from scripts/company_events.py, the sentences from the ticker box
 // (docs/t.en.js, t.ko.js), so that a mail says what the page says. scripts/my_check.js compares the two.
+// 45 days, because a change on a card was up to 11 days old when it came into docs/data.json (December 2026), and more when the checks stand
+// still. The script knows by id what it has sent, so a row may come late but not twice.
 // An event is one row: open, and later, under another id, closed. The id holds what the row says, so a mail about it goes out once.
 // .github/workflows/company.yml writes the file every few hours. A change on a card, or in the words of the page, waits for the next run.
 const fs=require("fs"),path=require("path");
-const ROOT=path.resolve(__dirname,".."),DOCS=path.join(ROOT,"docs"),OUT=path.join(DOCS,"e/mail.json"),DAYS=14,LANGS=["en","ko"];
+const ROOT=path.resolve(__dirname,".."),DOCS=path.join(ROOT,"docs"),OUT=path.join(DOCS,"e/mail.json"),DAYS=45,LANGS=["en","ko"];
 const SITE="https://ksjaj-hub.github.io/risk-ledger/",SEC="https://www.sec.gov/Archives/edgar/data/";
 // what only a mail says
 const OWN={en:{card:"new risk card",met:"a condition for its end was met",reached:"a sign of worsening appeared",moved:"a condition changed"},
@@ -28,7 +30,7 @@ function load(){
   return {T,X,tk,co,D:read("data.json"),N:read("tabs/named.json"),RT:read("e/rates.json"),LO:has("e/late.json")?read("e/late.json"):null,
     files:fs.readdirSync(path.join(DOCS,"e/c")).map(f=>[+f.slice(0,-5),read("e/c/"+f)]).filter(([cik])=>co[cik]).sort((a,b)=>a[0]-b[0])};
 }
-const dates=T=>({ko:d=>d.replaceAll("-","."),en:d=>new Date(d+"T00:00:00Z").toLocaleDateString(T.en.loc,{year:"numeric",month:"short",day:"numeric",timeZone:"UTC"})});
+const en={},dates=T=>({ko:d=>d.replaceAll("-","."),en:d=>en[d]=en[d]||new Date(d+"T00:00:00Z").toLocaleDateString(T.en.loc,{year:"numeric",month:"short",day:"numeric",timeZone:"UTC"})});
 
 // an event as it stood at the end of a day
 const at=(e,day)=>{if(e.off&&e.off>day){const {off,by,c,...o}=e;return {...o,st:"open"}}return e};

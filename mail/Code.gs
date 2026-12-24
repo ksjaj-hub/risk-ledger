@@ -14,6 +14,7 @@ const LANG = "ko"; // "ko" 또는 "en"
 const SITE = "https://ksjaj-hub.github.io/risk-ledger/";
 const HOUR = 36e5, DAY = 24 * HOUR;
 const FROM = 8, TO = 23; // 한국 시간으로 이 사이에만 보냅니다
+const SHOW = 14; // 첫 메일에는 지난 이만큼의 소식을 담습니다
 const TRIAL = 30; // 이만큼 지나면 그동안 보낸 것을 모두 적은 보고서 한 통을 보냅니다
 
 const TEXT = {
@@ -24,6 +25,7 @@ const TEXT = {
     on: "알림을 켰습니다", watch: l => "지켜보는 종목 " + l.length + "개: " + l.join(", "), miss: l => "찾지 못한 종목: " + l.join(", "),
     abroad: l => "해외 회사라 공시 사건은 못 보고 리스크 카드만 보는 종목: " + l.join(", "), fund: l => "펀드라 리스크 카드만 보는 종목: " + l.join(", "),
     past: (n, d) => n ? "지난 " + d + "일이었다면 받았을 소식 " + n + "건입니다. 다음 메일부터는 새 소식만 갑니다." : "지난 " + d + "일 동안 이 종목들에는 새 소식이 없었습니다. 새 소식이 생기면 메일이 갑니다.",
+    again: (n, d) => "목록을 새로 맞췄습니다. " + (n ? "아직 알려 드리지 않은 소식 " + n + "건입니다." : "지난 " + d + "일 소식 중 아직 알려 드리지 않은 것은 없습니다."),
     week: "이번 주 확인", weekp: (n, m, d) => "지난번 확인 메일 뒤로(처음이면 켠 뒤로) 자료를 " + n + "번 확인했고 소식 메일을 " + m + "통 보냈습니다. 자료는 " + d + "까지 나온 공시입니다. 이 메일은 알림이 살아 있는지 보여 드리려고 월요일마다 한 통 갑니다.",
     sick: "알림이 멈춰 있습니다", sickp: d => "새 자료를 받지 못하고 있습니다. 마지막으로 받은 것은 " + d + " 자료입니다. 그 뒤의 소식은 아직 모릅니다. 다시 받으면 밀린 소식을 보냅니다.",
     done: "30일 시험 결과", donep: n => "지난 30일 동안 알린 소식 " + n + "건입니다(first는 켤 때 첫 메일에 담은 것). 이 메일을 AFMX 프로젝트 대화창에 그대로 복사해 주시면 사이트 기록과 하나씩 맞춰 봅니다. 알림은 stop을 실행할 때까지 계속됩니다."
@@ -35,16 +37,18 @@ const TEXT = {
     on: "Alerts are on", watch: l => "Watching " + l.length + ": " + l.join(", "), miss: l => "Not found: " + l.join(", "),
     abroad: l => "Foreign filers, only risk cards are looked at: " + l.join(", "), fund: l => "Funds, only risk cards are looked at: " + l.join(", "),
     past: (n, d) => n ? "What you would have had in the last " + d + " days: " + n + ". From the next mail on you get only what is new." : "Nothing new at these tickers in the last " + d + " days. A mail comes when there is.",
+    again: (n, d) => "The list is set. " + (n ? "Not told before: " + n + "." : "Of the last " + d + " days there is nothing you have not been told."),
     week: "Weekly check", weekp: (n, m, d) => "Since the last weekly check (or since the start) the data was looked at " + n + " times and " + m + " alert mails were sent. The data holds filings through " + d + ". This mail comes every Monday to show that the alerts are alive.",
     sick: "The alerts are stuck", sickp: d => "No new data is coming in. The last data is of " + d + ", and what happened since is not known here. When the data is back, what was missed is sent.",
     done: "The 30-day trial", donep: n => "The " + n + " events you were told of in the last 30 days (first: in the mail sent when the alerts were turned on). The alerts go on until you run stop."
   }
 };
 
-// 켜기: 종목을 확인하고, 첫 메일을 보내고, 한 시간마다 확인하도록 맞춥니다.
+// 켜기: 종목을 확인하고, 첫 메일을 보내고, 한 시간마다 확인하도록 맞춥니다. 종목을 고친 뒤에도 이것을 실행합니다.
 function start() {
   LockService.getScriptLock().waitLock(30000); // 한 시간마다 도는 확인과 겹치지 않게 기다립니다
-  const t = TEXT[LANG], P = PropertiesService.getScriptProperties(), M = load_("e/mail.json");
+  if (!Session.getEffectiveUser().getEmail()) throw new Error("이 계정의 메일 주소를 읽지 못해서 켜지 않았습니다. 개인 지메일 계정으로 해 주세요.");
+  const t = TEXT[LANG], P = PropertiesService.getScriptProperties(), S = P.getProperties(), M = load_("e/mail.json");
   if (!M) throw new Error("사이트 자료를 받지 못했습니다. 잠시 뒤에 start를 다시 실행해 주세요.");
   const want = watched_();
   if (!want.length || want.length > 50) throw new Error("TICKERS에 종목을 1개에서 50개까지 적어 주세요.");
@@ -52,10 +56,12 @@ function start() {
   if (!X || !N) throw new Error("사이트 자료를 받지 못했습니다. 잠시 뒤에 start를 다시 실행해 주세요.");
   const own = k => X.c[k] || X.c[X.s[k]], far = k => X.f[k] || X.f[X.s[k]], card = k => N.x[k] || N.y[k] || N.z[k];
   const miss = want.filter(k => !own(k) && !far(k) && !card(k)), abroad = want.filter(k => !own(k) && far(k)), fund = want.filter(k => !own(k) && !far(k) && card(k));
-  const items = mine_(M), now = Date.now();
-  const lines = [t.watch(want)].concat(miss.length ? [t.miss(miss)] : [], abroad.length ? [t.abroad(abroad)] : [], fund.length ? [t.fund(fund)] : [], [t.past(items.length, M.days)]);
+  // 이미 알린 소식은 다시 담지 않습니다. 새로 넣은 종목의 14일보다 오래된 소식은 담지 않고 지난 일로 표시만 해 둡니다
+  const now = Date.now(), cut = day_(Date.parse(M.asof) - SHOW * DAY), before = S.list ? S.list.split(",") : [];
+  const untold = mine_(M).filter(x => !("s:" + x.id in S)), shown = x => x.day > cut || x.tk.some(k => before.includes(k)), items = untold.filter(shown);
+  const lines = [t.watch(want)].concat(miss.length ? [t.miss(miss)] : [], abroad.length ? [t.abroad(abroad)] : [], fund.length ? [t.fund(fund)] : [], [before.length ? t.again(items.length, SHOW) : t.past(items.length, SHOW)]);
   send_("AFMX: " + t.on, lines, items, M);
-  P.setProperties(Object.assign({ began: String(P.getProperty("began") || now), okAt: String(now), read: M.read, week: monday_(now), runs: "0", mails: "0" }, marks_(items.filter(x => !P.getProperty("s:" + x.id)), now, "0")));
+  P.setProperties(Object.assign({ began: S.began || String(now), list: want.join(","), okAt: String(now), read: M.read, week: monday_(now), runs: "0", mails: "0" }, marks_(untold, now, "-"), marks_(items, now, "0")));
   clear_();
   ScriptApp.newTrigger("check").timeBased().everyHours(1).create();
   console.log(lines.join("\n"));
@@ -97,7 +103,7 @@ function look_() {
   if (S.week !== monday_(now) && hour > FROM) once_(P, { week: monday_(now), runs: "0", mails: "0" }, () => send_("AFMX: " + t.week, [t.weekp(+S.runs + 1, +S.mails, M.asof)], [], M));
   // 30일 보고서: 표시해 둔 것이 곧 보낸 것입니다
   if (!S.done && now - S.began > TRIAL * DAY) {
-    const all = P.getProperties(), sent = Object.keys(all).filter(k => k.startsWith("s:")).map(k => all[k].split("|").concat(k.slice(2))).filter(v => v[0] >= day_(+S.began)).sort();
+    const all = P.getProperties(), sent = Object.keys(all).filter(k => k.startsWith("s:")).map(k => all[k].split("|").concat(k.slice(2))).filter(v => v[0] >= day_(+S.began) && v[1] !== "-").sort();
     once_(P, { done: "1" }, () => send_("AFMX: " + t.done, [t.donep(sent.length)].concat(sent.map(v => v[0] + " " + (v[1] === "1" ? "" : "first ") + v[2])), [], M));
   }
   Object.keys(S).filter(k => k.startsWith("s:") && now - Date.parse(S[k].split("|")[0]) > 60 * DAY).forEach(k => P.deleteProperty(k));
@@ -112,7 +118,7 @@ function once_(P, set, send) {
     throw e;
   }
 }
-// 표시 하나: 보낸 날 | 알림으로 보냄(1) 또는 첫 메일에 담음(0)
+// 표시 하나: 날 | 알림으로 보냄(1), 켤 때의 메일에 담음(0), 담지 않은 지난 일(-)
 function marks_(items, now, how) {
   const o = {};
   items.forEach(x => { o["s:" + x.id] = day_(now) + "|" + how; });
