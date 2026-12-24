@@ -6,7 +6,8 @@
 //    has to be exactly what the page held and the reader had not been shown: nothing missed, nothing twice. The list of what was shown is
 //    kept here, apart from the record the page keeps.
 // 2. The page itself on a 375 x 812 phone, in English and in Korean.
-const fs=require("fs"),path=require("path");
+// 3. The alert mails (scripts/mail_build.js) say of an event what the page says: every sentence, quote and link of a mail stands in its row.
+const fs=require("fs"),path=require("path"),mail=require("./mail_build.js");
 const VISIT=5*36e5;   // longer than the four hours after which a page load is a new visit
 
 // runs in the page
@@ -39,7 +40,15 @@ const record=async n=>{await loadMy();await Promise.all([loadTk(),loadEi(),myLoa
   const t=Object.fromEntries(mine.map(c=>[by.get(c),c]));t[Object.keys(EI.f)[0]]=-1;const now=myNow(t,myM,myN,D.events),b=now.seen;mine.slice(0,n).forEach(c=>{b.c[c]=b.c[c].slice(1)});const nil={c:{},e:{}};
   return {t,a:nil,ad:"",b,bd:myBack(LD(),6),at:Date.now()-6*864e5}};
 
+// the events of the mails beside their rows in the ticker box
+const sameAsMail=async rows=>{await Promise.all([loadTk(),loadEi()]);const [RT,LO]=await Promise.all([eiJ("rates.json"),eiJ("late.json")]),bad=[];
+  for(const x of rows){const cik=parseInt(x.id),e=(await eiJ("c/"+cik+".json")).ev.find(e=>cik+e.k+"@"+e.on+e.st[0]===x.id);if(!e){bad.push(x.id+" is not on the page");continue}
+    openS.add("ev:"+cik+e.k+e.on);const d=evRow(e,cik,EI.c[x.tk[0]][3],RT,LO),says=d.textContent;
+    [...x.h.split(" · "),...x.l,...(x.q?[x.q]:[])].filter(s=>!says.includes(s)).forEach(s=>bad.push(x.id+': only the mail says "'+s+'"'));if(![...d.querySelectorAll("a")].some(a=>a.href===x.u))bad.push(x.id+": the mail's link is not on the page")}
+  return bad.length>3?[...bad.slice(0,3),(bad.length-3)+" more"]:bad};
+
 async function savedTickers(browser,base){
+  const events=mail.events(mail.load()).filter(x=>!/@\S+n$/.test(x.id));
   const bad=[];
   await Promise.all(["en-US","ko-KR"].map(async loc=>{
     const say=(where,l)=>bad.push(...l.map(x=>loc+" "+where+": "+x)),open=async(at="/",before)=>{const c=await browser.newContext({viewport:{width:375,height:812},locale:loc}),p=await c.newPage();p.seen=[];p.on("pageerror",e=>bad.push(loc+" script error: "+e.message.slice(0,80)));p.on("request",r=>p.seen.push(new URL(r.url()).pathname));
@@ -48,6 +57,7 @@ async function savedTickers(browser,base){
     // a first visit loads none of it; several tickers typed at once are found by ticker or name, a word that is none is named; one tap saves them
     let p=await open();
     {const l=p.seen.filter(u=>/my\.js|events\.json|named\.json/.test(u));if(l.length)say("first visit",["loads "+l.join(", ")])}
+    say("mails",await p.evaluate(sameAsMail,events.map(x=>({...x,...x[loc.slice(0,2)]}))));
     if(loc==="en-US"){say("replay",await p.evaluate(replay));say("texts",await p.evaluate(()=>{const f=o=>Object.keys(o).sort().join();return f(MYT.en)===f(MYT.ko)?[]:["English and Korean differ"]}))}
     await p.fill("#tkq","apple, DRVN; brk.b, nvda tsm, zzzz");await p.click("#tkf button");await p.waitForSelector(".myb").catch(()=>{});
     say("list",await p.evaluate(()=>{const k=[...document.querySelectorAll("#tkr .myr b")].map(x=>x.textContent).join();return [...(k==="AAPL,DRVN,BRK-B,NVDA,TSM"?[]:["rows are "+k]),...(/zzzz/i.test((document.querySelector("#tkr .say")||{}).textContent)?[]:["the word that is no ticker is not named"])]}));say("list",await p.evaluate(small));

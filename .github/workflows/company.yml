@@ -48,6 +48,7 @@ jobs:
           python scripts/company_odds.py run       # the odds of new late reports, and the scores of those whose date has passed
           python scripts/company_odds.py --check
           python scripts/company_feed.py
+          node scripts/mail_build.js              # the texts of the alert mails (mail/Code.gs reads them)
           git status --short docs/e research/company   # on a branch: which files the run would change
       - name: Commit
         if: github.ref == 'refs/heads/main'   # a run on a pull request's branch only shows that the job works
