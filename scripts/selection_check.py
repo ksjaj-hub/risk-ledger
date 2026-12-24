@@ -8,7 +8,7 @@ What a script can count, it counts (a primary source, both kinds of condition, a
 What needs a reader (does the title run ahead of the confirmed facts?) is written by hand in the audit, and this
 script only makes sure that every card has an audit line and that the audit is not kinder than the count.
 """
-import collections, datetime, glob, html, json, pathlib, sys
+import collections, datetime, glob, html, json, pathlib, re, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from forecast_math import PAGE  # the same page shell as docs/odds.html
@@ -164,6 +164,9 @@ def page(crit, rows, stats):
     out = out.replace("</style>", css + "\n</style>").replace("</body>", js, 1)
     # dates inside the criteria and audit text are the file's own words and stay as written; the page's own dates read like the site
     assert den(crit["written_on"]) in out and dko(crit["written_on"]) in out
+    # no ISO date right after any label the page writes itself (planting one back must fail here)
+    own = re.search(r'(Checked on|written|latest|기준 \d+판,|마지막|<li>(?:<span[^>]*>)?) ?\d{4}-\d\d-\d\d|\d{4}-\d\d-\d\d에 카드에 적힌|<span lang="ko">\d{4}-\d\d-\d\d: ', out)
+    assert not own, f"page-owned date not in the site's form: {own.group(0)!r}"
     assert out.count('<details class="rule">') == len(crit["open_when_all"]) + len(crit["closed_when"])
     return out
 
