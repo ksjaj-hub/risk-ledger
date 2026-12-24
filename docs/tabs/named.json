@@ -1,0 +1,441 @@
+{
+"x": {
+"SPY": [
+"2026-us-appropriations-lapse",
+"2026-us-excess-capacity-tariffs",
+"2026-fed-rate-hikes",
+"2027-us-debt-limit"
+],
+"TLT": [
+"2026-us-appropriations-lapse",
+"2026-fed-rate-hikes",
+"2027-us-debt-limit"
+],
+"NVDA": [
+"2026-nvidia-sec-and-leadership",
+"2026-ai-buildout-financing",
+"2026-us-ai-chip-export-rules"
+],
+"SMH": [
+"2026-nvidia-sec-and-leadership",
+"2026-ai-buildout-financing",
+"2026-us-ai-chip-export-rules"
+],
+"SOXX": [
+"2026-nvidia-sec-and-leadership",
+"2026-us-ai-chip-export-rules"
+],
+"QQQ": [
+"2026-nvidia-sec-and-leadership",
+"2026-ai-buildout-financing",
+"2026-fed-rate-hikes"
+],
+"XLI": [
+"2026-us-excess-capacity-tariffs"
+],
+"FXI": [
+"2026-us-excess-capacity-tariffs",
+"2026-china-domestic-demand-property"
+],
+"EZU": [
+"2026-us-excess-capacity-tariffs",
+"2026-eurozone-inflation-ecb",
+"2026-france-budget-deficit"
+],
+"DELL": [
+"2026-ai-buildout-financing"
+],
+"AMD": [
+"2026-us-ai-chip-export-rules"
+],
+"SHY": [
+"2026-fed-rate-hikes"
+],
+"USO": [
+"2026-us-iran-war-oil"
+],
+"BNO": [
+"2026-us-iran-war-oil",
+"2022-russia-ukraine-war-oil-sanctions"
+],
+"XLE": [
+"2026-us-iran-war-oil",
+"2022-russia-ukraine-war-oil-sanctions"
+],
+"JETS": [
+"2026-us-iran-war-oil"
+],
+"KSA": [
+"2026-us-iran-war-oil"
+],
+"BIL": [
+"2027-us-debt-limit"
+],
+"EWJ": [
+"2026-japan-boj-tightening-yen"
+],
+"DXJ": [
+"2026-japan-boj-tightening-yen"
+],
+"FXY": [
+"2026-japan-boj-tightening-yen"
+],
+"BIZD": [
+"2026-us-private-credit-defaults"
+],
+"BKLN": [
+"2026-us-private-credit-defaults"
+],
+"HYG": [
+"2026-us-private-credit-defaults"
+],
+"FEZ": [
+"2026-eurozone-inflation-ecb"
+],
+"FXE": [
+"2026-eurozone-inflation-ecb",
+"2026-france-budget-deficit"
+],
+"MCHI": [
+"2026-china-domestic-demand-property"
+],
+"KWEB": [
+"2026-china-domestic-demand-property"
+],
+"EWQ": [
+"2026-france-budget-deficit"
+],
+"EUFN": [
+"2026-france-budget-deficit"
+],
+"EWU": [
+"2026-uk-inflation-bank-rate"
+],
+"FXB": [
+"2026-uk-inflation-bank-rate"
+],
+"EWY": [
+"2026-korea-bok-rate-rise"
+],
+"INDA": [
+"2026-india-rbi-rate-rise"
+],
+"EWC": [
+"2026-canada-boc-rate-rise"
+],
+"EWA": [
+"2026-australia-rba-rate-rise-housing"
+],
+"EIDO": [
+"2026-indonesia-rupiah-bi-rate"
+],
+"EWZ": [
+"2026-brazil-copom-inflation-pause"
+],
+"TUR": [
+"2026-turkiye-reserves-fund-stress"
+],
+"EZA": [
+"2026-south-africa-inflation-sarb"
+],
+"VGK": [
+"2022-russia-ukraine-war-oil-sanctions"
+]
+},
+"y": {
+"ABEV": [
+"2026-brazil-copom-inflation-pause"
+],
+"AEM": [
+"2026-canada-boc-rate-rise"
+],
+"ARGX": [
+"2026-eurozone-inflation-ecb"
+],
+"ARM": [
+"2026-uk-inflation-bank-rate"
+],
+"ASML": [
+"2026-eurozone-inflation-ecb"
+],
+"ATEYY": [
+"2026-japan-boj-tightening-yen"
+],
+"AVVIY": [
+"2026-uk-inflation-bank-rate"
+],
+"AZN": [
+"2026-uk-inflation-bank-rate"
+],
+"B": [
+"2026-canada-boc-rate-rise"
+],
+"BABA": [
+"2026-china-domestic-demand-property"
+],
+"BBVA": [
+"2026-eurozone-inflation-ecb"
+],
+"BCS": [
+"2026-uk-inflation-bank-rate"
+],
+"BHP": [
+"2026-australia-rba-rate-rise-housing"
+],
+"BMO": [
+"2026-canada-boc-rate-rise"
+],
+"BNS": [
+"2026-canada-boc-rate-rise"
+],
+"BP": [
+"2026-uk-inflation-bank-rate"
+],
+"BSBR": [
+"2026-brazil-copom-inflation-pause"
+],
+"BTI": [
+"2026-uk-inflation-bank-rate"
+],
+"BUD": [
+"2026-eurozone-inflation-ecb"
+],
+"CCEP": [
+"2026-uk-inflation-bank-rate"
+],
+"CCJ": [
+"2026-canada-boc-rate-rise"
+],
+"CM": [
+"2026-canada-boc-rate-rise"
+],
+"CNI": [
+"2026-canada-boc-rate-rise"
+],
+"CNQ": [
+"2026-canada-boc-rate-rise"
+],
+"CVE": [
+"2026-canada-boc-rate-rise"
+],
+"DEO": [
+"2026-uk-inflation-bank-rate"
+],
+"DTEGY": [
+"2026-eurozone-inflation-ecb"
+],
+"E": [
+"2026-eurozone-inflation-ecb"
+],
+"EONGY": [
+"2026-eurozone-inflation-ecb"
+],
+"FER": [
+"2026-eurozone-inflation-ecb"
+],
+"FNV": [
+"2026-canada-boc-rate-rise"
+],
+"FRFHF": [
+"2026-canada-boc-rate-rise"
+],
+"FTS": [
+"2026-canada-boc-rate-rise"
+],
+"GFI": [
+"2026-south-africa-inflation-sarb"
+],
+"GSK": [
+"2026-uk-inflation-bank-rate"
+],
+"GWLIF": [
+"2026-canada-boc-rate-rise"
+],
+"HDB": [
+"2026-india-rbi-rate-rise"
+],
+"HLN": [
+"2026-uk-inflation-bank-rate"
+],
+"HMC": [
+"2026-japan-boj-tightening-yen"
+],
+"HSBC": [
+"2026-uk-inflation-bank-rate"
+],
+"HTHIY": [
+"2026-japan-boj-tightening-yen"
+],
+"IBN": [
+"2026-india-rbi-rate-rise"
+],
+"IFNNY": [
+"2026-eurozone-inflation-ecb"
+],
+"INFY": [
+"2026-india-rbi-rate-rise"
+],
+"ING": [
+"2026-eurozone-inflation-ecb"
+],
+"ITUB": [
+"2026-brazil-copom-inflation-pause"
+],
+"IX": [
+"2026-japan-boj-tightening-yen"
+],
+"JD": [
+"2026-china-domestic-demand-property"
+],
+"KB": [
+"2026-korea-bok-rate-rise"
+],
+"LYG": [
+"2026-uk-inflation-bank-rate"
+],
+"MFC": [
+"2026-canada-boc-rate-rise"
+],
+"MFG": [
+"2026-japan-boj-tightening-yen"
+],
+"MT": [
+"2026-eurozone-inflation-ecb"
+],
+"MUFG": [
+"2026-japan-boj-tightening-yen"
+],
+"NBIS": [
+"2026-eurozone-inflation-ecb"
+],
+"NGG": [
+"2026-uk-inflation-bank-rate"
+],
+"NOK": [
+"2026-eurozone-inflation-ecb"
+],
+"NTES": [
+"2026-china-domestic-demand-property"
+],
+"NTR": [
+"2026-canada-boc-rate-rise"
+],
+"NU": [
+"2026-brazil-copom-inflation-pause"
+],
+"NWG": [
+"2026-uk-inflation-bank-rate"
+],
+"PBA": [
+"2026-canada-boc-rate-rise"
+],
+"PBR": [
+"2026-brazil-copom-inflation-pause"
+],
+"PHG": [
+"2026-eurozone-inflation-ecb"
+],
+"PUK": [
+"2026-uk-inflation-bank-rate"
+],
+"RACE": [
+"2026-eurozone-inflation-ecb"
+],
+"RELX": [
+"2026-uk-inflation-bank-rate"
+],
+"RIO": [
+"2026-uk-inflation-bank-rate"
+],
+"RTNTF": [
+"2026-australia-rba-rate-rise-housing"
+],
+"RY": [
+"2026-canada-boc-rate-rise"
+],
+"RYAAY": [
+"2026-eurozone-inflation-ecb"
+],
+"SAN": [
+"2026-eurozone-inflation-ecb"
+],
+"SAP": [
+"2026-eurozone-inflation-ecb"
+],
+"SHEL": [
+"2026-uk-inflation-bank-rate"
+],
+"SHG": [
+"2026-korea-bok-rate-rise"
+],
+"SKHY": [
+"2026-korea-bok-rate-rise"
+],
+"SLF": [
+"2026-canada-boc-rate-rise"
+],
+"SMFG": [
+"2026-japan-boj-tightening-yen"
+],
+"SNY": [
+"2026-eurozone-inflation-ecb",
+"2026-france-budget-deficit"
+],
+"SONY": [
+"2026-japan-boj-tightening-yen"
+],
+"STM": [
+"2026-eurozone-inflation-ecb"
+],
+"SU": [
+"2026-canada-boc-rate-rise"
+],
+"TAK": [
+"2026-japan-boj-tightening-yen"
+],
+"TD": [
+"2026-canada-boc-rate-rise"
+],
+"TKOMY": [
+"2026-japan-boj-tightening-yen"
+],
+"TM": [
+"2026-japan-boj-tightening-yen"
+],
+"TRI": [
+"2026-canada-boc-rate-rise"
+],
+"TTE": [
+"2026-eurozone-inflation-ecb",
+"2026-france-budget-deficit"
+],
+"UL": [
+"2026-uk-inflation-bank-rate"
+],
+"VALE": [
+"2026-brazil-copom-inflation-pause"
+],
+"VOD": [
+"2026-uk-inflation-bank-rate"
+],
+"WPM": [
+"2026-canada-boc-rate-rise"
+]
+},
+"z": {
+"VOO": "SPY",
+"IVV": "SPY",
+"SPYM": "SPY",
+"VFIAX": "SPY",
+"FXAIX": "SPY",
+"SWPPX": "SPY",
+"VTI": "SPY",
+"ITOT": "SPY",
+"SCHB": "SPY",
+"VTSAX": "SPY",
+"FSKAX": "SPY",
+"SWTSX": "SPY",
+"FZROX": "SPY",
+"QQQM": "QQQ"
+}
+}

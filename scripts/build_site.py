@@ -497,6 +497,8 @@ def split(data):
     files["tabs/tickers.json"] = {"asof": _tk.get("read_on"), "x": _x, "y": _y, "z": _z, "f": _f, "c": {k: [v["name"], v["sector"] or (v.get("afmx") or {}).get("sector") or "", v["sic_name"], (_tk.get("french_names") or {}).get(v["ind"], v["ind"] or "")]
                                          + ([v["afmx"]["by"][0]] if v.get("afmx") else []) for k, v in _tk["companies"].items() if _plain(k)},
                                    "top": 500}
+    # which cards belong to a saved ticker (docs/my.js): named on the card, by head-office country, or through the fund that holds much the same stocks
+    files["tabs/named.json"] = {"x": _x, "y": {k: v[1] for k, v in _y.items()}, "z": {k: v[1] for k, v in _z.items()}}
     aids.pop("glossary", None); aids.pop("history", None)
     files["ko.json"] = {c: {k: v[k] for k in KO_SUMMARY if k in v} for c, v in ko.items()}
     core = {k: v for k, v in data.items() if k not in ("ko", "hindsight", "events", "aids")} | {"events": events, "aids": aids}
@@ -533,8 +535,8 @@ def full(docs=DOCS):
 
 
 def strings_version():
-    """A short mark of the two screen-text files; the page asks for them by this mark so an old copy is never paired with a new page."""
-    return hashlib.sha256(b"".join((DOCS / f"t.{l}.js").read_bytes() for l in ("en", "ko"))).hexdigest()[:8]
+    """A short mark of the two screen-text files and of my.js; the page asks for them by this mark so an old copy is never paired with a new page."""
+    return hashlib.sha256(b"".join((DOCS / f).read_bytes() for f in ("t.en.js", "t.ko.js", "my.js"))).hexdigest()[:8]
 
 
 def stamp_strings(check=False):
@@ -545,7 +547,7 @@ def stamp_strings(check=False):
         raise SystemExit('docs/index.html: no TV="..." mark found for the screen text files')
     if check:
         if new != src:
-            raise SystemExit("docs/t.en.js or docs/t.ko.js changed: run python3 scripts/build_site.py so the page asks for the new copy")
+            raise SystemExit("docs/t.en.js, docs/t.ko.js or docs/my.js changed: run python3 scripts/build_site.py so the page asks for the new copy")
         return
     if new != src:
         page.write_text(new, encoding="utf-8")

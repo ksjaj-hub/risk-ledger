@@ -249,7 +249,7 @@ a.row.th{display:block;padding:10px 0}.row.th .ti{font-weight:600}.row.th .one{w
 .tkf{display:flex;border:1px solid #5a626c}.tkf input{flex:1;min-width:0;background:transparent;border:0;color:var(--fg);font:inherit;font-size:17px;padding:0 12px;min-height:48px;border-radius:0}.tkf input:focus-visible{outline:2px solid var(--link);outline-offset:-2px}
 .tkf button{width:auto;flex:none;background:var(--fg);color:var(--bg);border:0;font:inherit;font-weight:700;font-size:15px;padding:0 18px;cursor:pointer;border-radius:0}
 .tkc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0;font-size:13.5px;color:var(--muted)}#tkc{display:flex;gap:6px}.tkc{gap:6px}.tkc button,.tkp button{border:1px solid var(--line2);background:transparent;color:var(--fg);font:inherit;font-size:14px;font-weight:600;min-height:44px;min-width:44px;padding:0 12px;cursor:pointer;text-align:left}.tkc button{width:auto;padding:0 10px}
-.tkc a{margin-left:auto}.tkp{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.tkc a{margin-left:auto}.hasmy .tkc,.hasmy .wkl{display:none}.tkp{display:flex;flex-direction:column;gap:6px;margin-top:8px}
 #tkr:not(:empty){margin-top:16px;border-top:1px solid var(--line);padding-top:12px}#tkr h2{font-size:17px;margin:0 0 2px;overflow-wrap:anywhere}#tkr h3{margin:16px 0 0}#tkr p{color:var(--muted);font-size:13.5px;margin:2px 0 0;max-width:64ch}#tkr p.say{color:var(--fg);font-size:14.5px;margin-top:6px}
 .hr{display:block;text-decoration:none;padding:11px 0;border-bottom:1px solid var(--line);color:var(--fg)}.hr:hover{text-decoration:none}.hr:hover .ht{text-decoration:underline}
 .hm{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);margin-bottom:3px}.hm span:last-child{white-space:nowrap}.hm .due{color:var(--watch);font-weight:700}
@@ -287,6 +287,7 @@ a.row.th{display:block;padding:10px 0}.row.th .ti{font-weight:600}.row.th .one{w
   <p class="su" id="tabmsg" data-v="past method" role="status" hidden></p>
   <section class="hero" data-v="home">
     <h1 id="hh" tabindex="-1" data-t="h1"></h1>
+    <div id="my" hidden></div>
     <form class="tkf" id="tkf" role="search" novalidate><input id="tkq" type="search" name="q" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search" aria-label="Ticker or company"><button type="submit" data-t="tkb"></button></form>
     <div class="tkc"><span data-t="tktry"></span><span id="tkc" role="group"></span><a class="more" href="#sectors" data-t="tksec"></a></div>
     <div id="tkr" aria-live="polite"></div>
@@ -340,7 +341,7 @@ const COLORS=["#79a596","#b9c06a","#e2a43a","#f0594b"], SCOL=["#79a596","#a3bd7c
 const REPO="https://github.com/ksjaj-hub/risk-ledger";
 // OPEN=false when the repository is private: hides repository links and explains how the record can be proven later.
 const OPEN=true;
-const T={},TV="98f9d118";  // screen text lives in t.en.js and t.ko.js; TV is their mark, written by scripts/build_site.py
+const T={},TV="cd88ee44";  // screen text lives in t.en.js and t.ko.js; TV is the mark of these two and of my.js, written by scripts/build_site.py
 let lang="en";try{lang=localStorage.getItem("lang")||((navigator.language||"").startsWith("ko")?"ko":"en")}catch(e){if((navigator.language||"").startsWith("ko"))lang="ko"}{const q=new URLSearchParams(location.search).get("lang");if(q==="ko"||q==="en")lang=q}
 let D=null,tab="home";const open=new Set(),openC=new Set(),openG=new Set(),openK=new Set(),openS=new Set();
 // Fetched only when needed: the screen text of one language, a card's detail when it is opened, the Past and Method tabs' text when shown.
@@ -364,6 +365,8 @@ let lsSel="all",lsAll=false,upAll=false,warnN=0;const LSMAX=8,DUE=30;
 function route(user){
   if(!T[lang])return;
   let h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}let to=null;
+  // the link to one's own list (docs/my.js): its tickers are typed into the box, unless this browser has them all
+  if(h.startsWith("my=")&&D){const l=h.slice(3).split(",").filter(k=>/^[A-Z0-9][A-Z0-9.-]{0,9}$/.test(k)),r=(()=>{try{return JSON.parse(localStorage.getItem("my")).t}catch(e){return {}}})();if(l.some(k=>!(k in r)))tkSel=l.join(", ")}
   if(h==="companies"){tab="risks";coV=true}else if(TABS.includes(h)){tab=h;if(h==="risks")coV=false}else if(h.startsWith("ev-")){tab="risks";coV=false;open.add(h.slice(3));lsSel="all";to=h}else if(LEG[h]){tab=LEG[h];to=h==="durations"?"ranges":h}else tab="home";
   document.querySelectorAll("[data-v]").forEach(s=>s.classList.toggle("off",!s.dataset.v.split(" ").includes(tab)));
   // the data sources and their notices stay open on the Market tab, where those numbers are shown; elsewhere they are one tap away
@@ -416,7 +419,9 @@ function rMap(){const t=T[lang],M=D.aids.map,sec=document.getElementById("mapsec
 // the cards that reach its sector the way the Sectors tab counts them. The sector comes from the SEC's industry code and
 // French's industry ranges (scripts/ticker_sectors.py), or, for an industry outside the 11 sectors, from AFMX's own table
 // (aids/industry_sectors.json), which the result says; nothing here is a score. A card title also works as a search.
-let tkSel="",TK=null;try{tkSel=localStorage.getItem("tk")||""}catch(e){}
+// Saved tickers (docs/my.js) take the top of the page on a new visit; the ticker typed last is opened again only without them, or on a reload.
+let tkSel="",TK=null,MYP=null;const hasMy=()=>{try{return /"t":\{"/.test(localStorage.getItem("my")||"")}catch(e){return false}};try{if(!hasMy()||sessionStorage.getItem("tk"))tkSel=localStorage.getItem("tk")||""}catch(e){}
+const loadMy=()=>MYP||(MYP=new Promise((ok,no)=>{const s=$("script");s.src="my.js?v="+TV;s.onload=ok;s.onerror=()=>{MYP=null;s.remove();no()};document.head.append(s)}));if(hasMy()){document.documentElement.classList.add("hasmy");loadMy().catch(()=>document.documentElement.classList.remove("hasmy"))}
 // the home page stays within two phone screens whatever the week brings: at most this many dates and price rows, the rest counted in the heading
 const HOMEMAX={dates:3,prices:2},HOMEWARN={dates:1,prices:1},TKTRY=["NVDA","DRVN","XOM","SPY"],TKMAX=5,nrm=k=>k.toUpperCase().replace(/[^A-Z0-9]/g,"");
 const loadTk=()=>TK?Promise.resolve(TK):get("tabs/tickers.json").then(x=>{x.k={};[x.c,x.x,x.z].flatMap(Object.keys).forEach(k=>x.k[nrm(k)]=k);return TK=x});
@@ -428,7 +433,7 @@ let EI=null,EIx=false;const eiGot={};
 const loadEi=()=>EI||EIx?Promise.resolve(EI):Promise.race([fetch("e/index.json?h="+new Date().toISOString().slice(0,13)).then(r=>{if(!r.ok)throw 0;return r.json()}),new Promise((_,no)=>setTimeout(no,9000))]).then(x=>{x.k={};["s","f","c"].forEach(g=>Object.keys(x[g]).forEach(k=>x.k[nrm(k)]=k));return EI=x}).catch(()=>{EIx=true;return null});
 const eiJ=f=>eiGot[f]||(eiGot[f]=fetch("e/"+f+"?v="+encodeURIComponent(EI.read)).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete eiGot[f];throw e}));
 const eiRow=k=>EI&&(EI.c[k]||EI.f[k]||EI.c[EI.s[k]]||EI.f[EI.s[k]]),eiDay=n=>new Date(Date.parse(EI.base+"T00:00:00Z")+n*864e5).toISOString().slice(0,10),dayN=(a,b)=>Math.round((Date.parse(b+"T00:00:00Z")-Date.parse(a+"T00:00:00Z"))/864e5);
-function tkGo(q){if(EIx&&(q||"").trim())EIx=false;tkSel=(q||"").trim().slice(0,60);try{localStorage.setItem("tk",tkSel)}catch(e){}rTk()}
+function tkGo(q){if(EIx&&(q||"").trim())EIx=false;tkSel=(q||"").trim().slice(0,300);try{localStorage.setItem("tk",tkSel);sessionStorage.setItem("tk","1")}catch(e){}rTk()}
 // One shape for a card wherever it is listed: region, kind and caveat tags with the deadline; the title; on the Risks list the
 // first resolution condition (labelled "still needed" only while none of the card's measures is met, since the page data does not say
 // which condition a met measure belongs to); then both odds by name and the conditions met. A caveat the card carries in brackets at the
@@ -457,14 +462,21 @@ function rTk(){const t=T[lang],box=document.getElementById("tkr"),inp=document.g
   if(!TK||!EI&&!EIx){box.append($("p",null,t.tkld));const q=tkSel;Promise.all([loadTk(),loadEi()]).then(()=>{if(q===tkSel)rTk()},()=>{if(q===tkSel)box.replaceChildren($("p",null,t.ldf))});return}
   const q=tkSel,lq=q.toLowerCase(),A=D.aids,live=D.events.filter(e=>e.status!=="resolved"),name=k=>(TK.z[k]||TK.c[k]||eiRow(k)||[k])[0],nm=k=>name(k).replace(/\s*\/[A-Z]{2,4}\/?\s*$/,"");
   const all=()=>{const a=$("a","morebtn",t.tkall(live.length,live.filter(e=>e.status==="worsened").length));a.href="#risks";return a};
-  let key=TK.k[nrm(q)]||EI&&EI.k[nrm(q)],extra=[];{const k=TKA[lq.replace(/\s+/g,"")];if(k&&(TK.c[k]||eiRow(k)))key=k}
+  const find=s=>{const k=TKA[s.toLowerCase().replace(/\s+/g,"")];return k&&(TK.c[k]||eiRow(k))?k:TK.k[nrm(s)]||EI&&EI.k[nrm(s)]};
+  const hasIn=s=>/^[a-z0-9 .&-]+$/.test(s)?(r=>x=>r.test(x))(new RegExp("(^|[^a-z0-9])"+s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+(s.length<4?"($|[^a-z0-9])":""))):x=>x.includes(s);
+  // companies whose name has the words. One line per company: the first ticker the SEC lists for a name stands for its other share classes and
+  // notes (with the long table loaded, a company is one line whatever the two tables call it: the ticker the SEC lists first)
+  const big=k=>"LMS".indexOf((EI&&EI.c[k]||[])[3]||"x")>>>0,one=k=>{const r=eiRow(k);return r?r[1]:nrm(name(k))},hitsOf=s=>{const has=hasIn(s),seen=new Set(),at=k=>name(k).toLowerCase().startsWith(s);return s.length<2?[]:[...(EI?Object.keys(EI.c).concat(Object.keys(EI.f)):[]),...Object.keys(TK.c)].filter(k=>has(name(k).toLowerCase())&&!seen.has(one(k))&&seen.add(one(k))).sort((a,b)=>at(b)-at(a)||big(a)-big(b))};
+  let key=find(q),extra=[];
+  // several at once: parts between commas (a ticker or a name each), or words that are all tickers and no company's name together
+  if(!key&&/[,;\s]/.test(q)){const cut=/[,;]/.test(q),w=q.split(cut?/[,;]+/:/\s+/).map(s=>s.trim()).filter(Boolean),got=new Set(),miss=[];
+    // (a part of several words is a name first; if no company has it, the words that are tickers count one by one)
+    w.forEach(s=>{const v=s.split(/\s+/),k=find(s)||cut&&!(v.length>1&&v.every(find))&&hitsOf(s.toLowerCase())[0];if(k)got.add(k);else v.forEach(x=>{const y=find(x);if(y)got.add(y);else miss.push(x)})});
+    if(got.size&&got.size+miss.length>1&&(cut||!miss.length&&!hitsOf(lq).length)){const on=k=>live.filter(e=>[...(TK.x[(TK.z[k]||[0,k])[1]]||[]),...((TK.y||{})[k]||[0,[]])[1]].includes(e.id)).length;
+      loadMy().then(()=>{if(q===tkSel){box.replaceChildren();myMany(box,[...got].map(k=>[k,nm(k),eiRow(k)]),miss,on)}},()=>{if(q===tkSel)box.replaceChildren($("p",null,t.ldf))});return}}
   if(!key){
     // not a ticker: companies whose name has the words, and open risks whose title or short name has them (either language), side by side
-    const esc=lq.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),has=/^[a-z0-9 .&-]+$/.test(lq)?(r=>x=>r.test(x))(new RegExp("(^|[^a-z0-9])"+esc+(lq.length<4?"($|[^a-z0-9])":""))):x=>x.includes(lq);
-    // one line per company: the first ticker the SEC lists for a name stands for its other share classes and notes
-    // (with the long table loaded, a company is one line whatever the two tables call it: the ticker the SEC lists first)
-    const big=k=>"LMS".indexOf((EI&&EI.c[k]||[])[3]||"x")>>>0,one=k=>{const r=eiRow(k);return r?r[1]:nrm(name(k))},seen=new Set(),hits=lq.length>1?[...(EI?Object.keys(EI.c).concat(Object.keys(EI.f)):[]),...Object.keys(TK.c)].filter(k=>has(name(k).toLowerCase())&&!seen.has(one(k))&&seen.add(one(k))):[];hits.sort((a,b)=>name(b).toLowerCase().startsWith(lq)-name(a).toLowerCase().startsWith(lq)||big(a)-big(b));
-    const txt=e=>[e.title,((D.ko||{})[e.id]||{}).title,...Object.values((A.short||{})[e.id]||{})].join(" ").toLowerCase(),cs=lq.length>1?live.filter(e=>has(txt(e))):[];
+    const has=hasIn(lq),hits=hitsOf(lq),txt=e=>[e.title,((D.ko||{})[e.id]||{}).title,...Object.values((A.short||{})[e.id]||{})].join(" ").toLowerCase(),cs=lq.length>1?live.filter(e=>has(txt(e))):[];
     if(hits.length===1){key=hits[0];extra=cs}
     else{if(!hits.length&&!cs.length){box.append($("h2",null,t.tkno(q)),$("p",null,t.tknop(TK.top||500,EI&&Object.keys(EI.c).length,EI&&Object.keys(EI.f).length)),all());return}
       if(cs.length){box.append($("h2",null,t.tkcards(q,cs.length)));cs.slice(0,TKMAX).forEach(e=>box.append(hrow(e)));if(cs.length>TKMAX)box.append(all())}
@@ -477,7 +489,7 @@ function rTk(){const t=T[lang],box=document.getElementById("tkr"),inp=document.g
   // a foreign company's head-office country (SEC business address) ties it to that country's own cards (scripts/ticker_countries.py)
   const Y=(TK.y||{})[key],hq=Y?live.filter(e=>Y[1].includes(e.id)&&!dir.includes(e)).sort((a,b)=>pw(b)-pw(a)):[],cn=Y?((t.tkcn||{})[Y[0]]||Y[0]):"";
   const via=sec?live.filter(e=>!dir.includes(e)&&!hq.includes(e)&&hit(lk(e))).sort((a,b)=>((PT[lk(b).level]||0)-(PT[lk(a).level]||0))||(pw(b)-pw(a))):[],n=dir.length+hq.length+via.length,FS=A.forecast_score||{};
-  box.append($("h2",null,key+(co||fu?" · "+nm(key):"")));if(own)rEv(box,key,er);else box.append($("p","say",er?t.co.abroad:fu?t.tkfu(fu[1],dir.length):t.tkn(dir.length,via.length,!!sec)));
+  const hd=$("div","tkh");hd.append($("h2",null,key+(co||fu?" · "+nm(key):"")));box.append(hd);loadMy().then(()=>{if(q===tkSel&&hd.isConnected)myBtn(hd,key,myCik(er))},()=>{});if(own)rEv(box,key,er);else box.append($("p","say",er?t.co.abroad:fu?t.tkfu(fu[1],dir.length):t.tkn(dir.length,via.length,!!sec)));
   if(dir.length){box.append($("h3","lbl",t.tkd(dir.length,fu&&fu[1])));dir.forEach(e=>box.append(hrow(e)))}
   if(hq.length){box.append($("h3","lbl",t.tkhq(cn,hq.length)),$("p","tkhqp",t.tkhqp(cn)));hq.forEach(e=>box.append(hrow(e)))}
   // cards that reach only the company's sector stay folded: they are about the sector, and the path to the sector is shown first
@@ -488,10 +500,11 @@ function rTk(){const t=T[lang],box=document.getElementById("tkr"),inp=document.g
   else if(co)box.append($("p",null,co[2]?t.tksn(co[2]):t.tkfund));
   if(n)box.append($("p",null,FS.settled?t.tksub:t.tksub0(FS.next_deadline?fmt(FS.next_deadline):"")));else box.append($("p",null,t.tkz));
   if(own){if(!n)box.append(all())}else if(n){const c=$("a","tkcta",t.tkcta);c.href="alerts.html?tk="+encodeURIComponent(key);box.append(c)}else box.append(all());
-  // replayed emails: the cards tied to this ticker (named, or by head office), then, apart, the cards on the whole US market,
+  // replayed emails: the company's own events and the cards tied to this ticker (named, or by head office), then, apart, the cards on the whole US market,
   // which every holder of a US company's share would get (companies with an SEC industry that are not foreign issuers; not funds);
   // they are counted and folded separately so they are not taken for news about this company
-  {const its=named.concat(Y?Y[1]:[]),mc=D.events.filter(e=>its.includes(e.id));if(mc.length)rMl(box,key,mc);
+  {const its=named.concat(Y?Y[1]:[]),mc=D.events.filter(e=>its.includes(e.id)),mb=$("div");box.append(mb);if(mc.length)rMl(mb,key,mc);
+   if(own&&(er[11]||er[12]))eiJ("c/"+er[1]+".json").then(o=>{const ev=evMl(o,er[1]);if(ev.length&&q===tkSel&&mb.isConnected){mb.replaceChildren();rMl(mb,key,mc,0,ev)}}).catch(()=>{});
    const SC=A.sectors||{},mw=co&&co[2]&&!Y&&!(TK.f||[]).includes(key)&&!(er&&!own)?D.events.filter(e=>!its.includes(e.id)&&(SC[e.id]||{}).market_wide&&e.markets.includes("US")):[];if(mw.length)rMl(box,key,mw,1)}
   const fw=$("div","tkfw");box.append(fw);rFil(fw,key,live);
   extra=extra.filter(e=>!dir.includes(e));if(extra.length){box.append($("h3","lbl",t.tkcards(q,extra.length)));extra.slice(0,TKMAX).forEach(e=>box.append(hrow(e)))}}
@@ -499,16 +512,22 @@ function rTk(){const t=T[lang],box=document.getElementById("tkr"),inp=document.g
 // card's "chg" list (scripts/build_site.py: a status change or a measure whose state changed; plain notes stay quiet). One email per
 // card, a resolved card included (its last email is the good news). Cards that reach only the sector are left out, so a broad card does not mail every holder. The measure's wording comes from
 // the card file, read only when the fold is opened. No score and no new judgment: the record as written, with its source link.
-function rMl(box,key,dir,wide){const t=T[lang],from=new Date(Date.parse(LD()+"T00:00:00Z")-30*864e5).toISOString().slice(0,10),fk=(wide?"mw:":"ml:")+key;
+// ev: what the company itself reported or closed in those days (evMl), one email per day of filings.
+const mlFrom=()=>new Date(Date.parse(LD()+"T00:00:00Z")-30*864e5).toISOString().slice(0,10);
+function evMl(o,cik){const c=T[lang].co,l=[],put=(on,x,a,f)=>{if(on>mlFrom())l.push({on,x,u:"https://www.sec.gov/Archives/edgar/data/"+cik+"/"+a,f})};
+  o.ev.forEach(e=>{const f=e.k.startsWith("late")?"NT "+(e.k==="late_10k"?"10-K":"10-Q"):"8-K";put(e.on,c.t[e.k],e.a,f);if(e.la)put(e.last,c.t[e.k],e.la,"8-K");if(e.off)put(e.off,c.t[e.k]+" · "+T[lang].cl.closed(dayN(e.on,e.off)),e.c,e.by)});
+  o.sec.forEach(([i,on,a,,f])=>put(on,c.ss[i]+" · "+c.sn,a,f));return l.sort((a,b)=>b.on.localeCompare(a.on))}
+function rMl(box,key,dir,wide,ev=[]){const t=T[lang],from=mlFrom(),fk=(wide?"mw:":"ml:")+key;
   // the whole-market fold carries only status and measure changes: a new fact there (a yield file reading) would reach every holder with no change behind it
   const ms=dir.map(e=>({e,c:(e.chg||[]).filter(c=>c[0]>from&&!(wide&&c[3]===-2))})).filter(m=>m.c.length).sort((a,b)=>b.c.at(-1)[0].localeCompare(a.c.at(-1)[0]));
   // one email per card and day: two status changes recorded the same day (worsened, then resolved) go out together
-  const nm0=ms.reduce((s,m)=>s+new Set(m.c.map(c=>c[0])).size,0);
-  if(!ms.length){if(wide)return;const last=dir.flatMap(e=>(e.chg||[]).map(c=>c[0])).sort().pop();box.append($("p","say",t.ml0(last?fmt(last):"")));return}
+  const nm0=ms.reduce((s,m)=>s+new Set(m.c.map(c=>c[0])).size,new Set(ev.map(x=>x.on)).size);
+  if(!nm0){if(wide)return;const last=dir.flatMap(e=>(e.chg||[]).map(c=>c[0])).sort().pop();box.append($("p","say",t.ml0(last?fmt(last):"")));return}
   const d=$("details","fold tkv mlf"),w=$("div");d.open=openS.has(fk);d.append($("summary",null,wide?t.mlw(nm0):t.mls(nm0)),w);box.append(d);
   const SH=D.aids.short||{},nm=e=>(SH[e.id]||{})[lang]||(SH[e.id]||{}).en||(lang==="ko"&&D.ko&&D.ko[e.id]||e).title;
   const fill=()=>{if(w.childNodes.length)return;const l=lang;w.append($("p",null,t.mlld));
     Promise.all(ms.map(m=>Promise.all([get("cards/"+m.e.id+".json"),l==="ko"?get("cards/"+m.e.id+".ko.json").catch(()=>null):null]))).then(fs=>{if(l!==lang||!w.isConnected)return;w.replaceChildren(...(wide?[$("p","mlft",t.mlwp)]:[]));
+      if(ev.length){const r=$("div","mlr"),h=$("div","mlh");h.append($("b",null,key));r.append(h);ev.forEach(x=>{const p=$("p","mlc"),s=$("a",null,t.fisec(x.f));p.append($("span","mld",fmt(x.on))," · "+x.x);s.href=x.u;s.rel="noopener";s.target="_blank";p.append(s);r.append(p)});w.append(r)}
       ms.forEach((m,i)=>{const [cd,k]=fs[i],its=((cd.event||{}).numeric_criteria||{}).items||[],r=$("div","mlr"),h=$("div","mlh");
         const a=$("a",null,nm(m.e));a.href="#ev-"+m.e.id;h.append($("b",null,key+" · "),a);r.append(h);
         const st=[m.c[0][1]];m.c.forEach(c=>{if(c[1]!==c[2])st.push(c[2])});if(st.length>1)r.append($("p","mls",st.map(x=>t.status[x]||x).join(" → ")));
@@ -890,7 +909,7 @@ r.append(b)}if(link)return [r];
       if(l){const fn=l.factor&&((A.factor_names||{})[l.factor]||{})[lang];a.append($("span",null,[l.level==="direct"?t.ldir2:"",l.factor?t.lfp(fn,l.mean_excess_pct,l.n):l.case?t.lcase(l["case_"+lang]||l.case_en,l.start,l.end,l.excess_pct):l.level==="direct"?"":t.lunc].filter(Boolean).join(" ")));if(l.fact){const f=$("span","wf",t.wfact+(l.fact[lang]||l.fact.en)+" "),x=$("a",null,new URL(l.fact.url).hostname.replace(/^www\./,""));x.href=l.fact.url;x.rel="noopener";f.append(x);a.append(f)}}r.append(a)});if(also.length){const d=$("div","also",t.also);also.forEach((x,k)=>{if(k)d.append(", ");d.append(x)});r.append(d)}
       cnt.push(sn(x)+": "+t.scline(v.open_cards,v.groups));bx.append(r)});const K=A.scorecard,g=K?K.graded_months:0,sf=$("details","fold");sf.id="scfold";sf.open=!!window._scf;sf.addEventListener("toggle",()=>{window._scf=sf.open});sf.append($("summary",null,t.scfold),$("div","su",cnt.join(" / ")),$("div","su",t.scnote),$("div","su",g?t.graded(g,K.as_expected_months):t.nograde));mm.append(bx,sf);if(tks.length)mm.append($("div","mmt",mineHits.length?t.minehit(mineHits.length,nmw,names):t.minenone(nmw,names)))}
   rWk();document.getElementById("lcards").hidden=coV;document.getElementById("lcos").hidden=!coV;if(coV&&tab==="risks")rCos();
-  rMap();rTk();
+  rMap();rTk();if(MYP)MYP.then(()=>rMy(),()=>{});
     {const R=A.residual,f=document.getElementById("residual"),r1e={};f.hidden=!R;if(R){const x=R.index.toFixed(1),bx=document.getElementById("rsd");r1e.textContent=t.rs1(x);const V=R.v2,y=V?V.index.toFixed(1):null;document.getElementById("rsm").textContent=t.rsm(x,y);document.getElementById("rsp").textContent=t.rsp(x,R.open_cards,R.max.toFixed(1))+(V?" "+t.rs2(y,V.causes,V.dropped):"");bx.replaceChildren($("div","lbl",t.rsb));const mx=Math.max(...R.cards.map(c=>c[1]));R.cards.forEach(c=>{const e=D.events.find(e=>e.id===c[0]),r=$("div","br"),b=$("i"),w=$("div");b.style.width=Math.max(2,Math.round(100*c[1]/mx))+"%";w.append(b);r.append($("span",null,e?title(e):c[0]),w,$("b",null,Math.round(100*c[1])+"%"));bx.append(r)});bx.append($("div","lbl",t.rsh));const ul=$("ul","wk");R.history.forEach(h=>{const li=$("li"),tm=$("time",null,fmt(h[0]));tm.dateTime=h[0];li.append(tm,$("span",null,h[1].toFixed(2)));ul.append(li)});const nt=$("p","hsnote",t.rsn(R.equal_reach.toFixed(1))+" "),a=$("a","",t.rsl);a.href="https://github.com/ksjaj-hub/risk-ledger/blob/main/residual/README.md";nt.append(a);bx.append(ul,nt)}}
   const hi=document.getElementById("hist");hi.replaceChildren();((TD.method[lang]||{}).history||[]).forEach(h=>{const li=$("li");const tm=$("time",null,fmt(h.date));tm.dateTime=h.date;li.append(tm,$("span",null,h[lang]||h.en));hi.append(li)});
   const gl=document.getElementById("gl");gl.replaceChildren();Object.entries((TD.method[lang]||{}).glossary||{}).forEach(([k,g])=>{const x=g[lang]||g.en,d=$("details");d.open=openG.has(k);d.append($("summary",null,x.term),$("p",null,x.def));d.addEventListener("toggle",()=>{d.open?openG.add(k):openG.delete(k)});gl.append(d)});
