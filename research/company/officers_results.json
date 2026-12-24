@@ -1,0 +1,44 @@
+{
+ "changes": 60,
+ "right": 48,
+ "wrong": [
+  3,
+  7,
+  8,
+  14,
+  16,
+  21,
+  31,
+  32,
+  38,
+  42,
+  51,
+  55
+ ],
+ "passed": false,
+ "wrong_by_field": {
+  "news": 11,
+  "office": 3,
+  "quote": 5
+ },
+ "second_read": [
+  1,
+  2,
+  8,
+  11,
+  18,
+  21,
+  26,
+  32,
+  34,
+  39,
+  44,
+  48,
+  49,
+  54,
+  55
+ ],
+ "second_called_wrong": [],
+ "none_read": 40,
+ "none_missed": []
+}

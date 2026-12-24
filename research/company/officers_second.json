@@ -1,0 +1,101 @@
+{
+ "reader": "Claude (AI), the pre-merge PR verifier thread of this project; did not write the rules and did not open the first marks",
+ "read_on": "2026-12-24",
+ "how": "Item 5.02 of each filing read in full on sec.gov, marks by test.how and test.strict of officers_preregistration.json",
+ "marks": [
+  {
+   "id": 1,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 2,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 8,
+   "news": false,
+   "office": true,
+   "quote": false,
+   "why": "The same CEO (Otting) only adds the title of Executive Chairman; nobody leaves or is named to the CEO office."
+  },
+  {
+   "id": 11,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 18,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 21,
+   "news": false,
+   "office": false,
+   "quote": false,
+   "why": "A Celanese director leaves the board to become CEO of 3M; Celanese's own CEO office does not change."
+  },
+  {
+   "id": 26,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 32,
+   "news": false,
+   "office": true,
+   "quote": true,
+   "why": "The filing itself says the succession was announced in March 2023 (Spring CEO-Elect since 2023): the start date of a change told before."
+  },
+  {
+   "id": 34,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 39,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 44,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 48,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 49,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 54,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 55,
+   "news": false,
+   "office": true,
+   "quote": false,
+   "why": "The CEO part is only an expectation inside a CFO appointment (\"it is expected that Mr. Shoukry will be appointed\"); no CEO is named or leaves."
+  }
+ ]
+}
