@@ -40,7 +40,7 @@ def feed(X, files, L=None):
     of = lambda w: {r[0] for r in rows if lately(r, last) == w}
     first = min((r for r in rows if lately(r, last) == "new" and r[3] != "n"), key=lambda r: (-r[2], "LMS".find(name[r[0]][2] or "x") % 9, r[1], name[r[0]][1]), default=None)
     head = {"asof": X["asof"], "read": X["read"], "days": DAYS}
-    late = {"late": {"rows": L["rows"], **{k: L["score"].get("ext", {"n": 0}).get(k) for k in ("n", "said", "came")}, "test": [L["test"]["n"], *L["test"]["ext"]]}} if L else {}     # how the odds have done, for the first of the two dates
+    late = {"late": {**{k: L[k] for k in ("rows", "none", "void")}, **{k: L["score"].get("ext", {"n": 0}).get(k) for k in ("n", "said", "came")}, "test": [L["test"]["n"], *L["test"]["ext"]]}} if L else {}     # how the odds have done, for the first of the two dates, and how many notices got none
     return ({**head, "base": X["base"], **late, "kinds": KINDS, "co": {str(c): name[c] for c in sorted({r[0] for r in rows})}, "ev": rows},
             {**head, "new": len(of("new")), "named": len(of("new") - {r[0] for r in rows if lately(r, last) == "new" and r[3] != "n"}), "end": len(of("end")), "open": len({r[0] for r in rows if r[3] == "o"}), "top": first and [*name[first[0]], KINDS[first[1]], ce.iso(first[2] + ce.o(X["base"]))]})
 
@@ -83,9 +83,9 @@ def selftest():
     assert feed(X, F(both))[1]["top"][:4] == ["AA", "A Inc", "L", "auditor"] and feed(X, F({2: both[2]}))[1]["top"][:4] == ["BB", "B Inc", "S", "late_10k"], "the larger company first, then the kind"
     assert feed(X, F({1: []}, s1=[["3.01", "2026-12-19", "a", 2]]))[1] == {**W, "new": 1, "named": 1, "end": 0, "open": 0, "top": None}, "a filing that is only named never leads the home line"
     acc = {1: [ev("late_10q", "2026-12-18", "open", a="1/d.htm"), ev("late_10k", "2026-03-31", "closed", off="2026-12-20", a="2/d.htm")]}
-    O = {"odds": {"1": ["2026-12-19", ["2026-12-20", 60, 70, 99, 0], ["2027-03-14", 88, 90, 99]], "2": ["2026-04-01", 0, ["2026-06-29", 80, 80, 99, 1]]}, "score": {}, "rows": 2, "test": {"n": 9, "ext": [62.0, 61.0], "long": [1, 1]}}
+    O = {"odds": {"1": ["2026-12-19", ["2026-12-20", 60, 70, 99, 0], ["2027-03-14", 88, 90, 99]], "2": ["2026-04-01", 0, ["2026-06-29", 80, 80, 99, 1]]}, "score": {}, "rows": 2, "none": 3, "void": 1, "test": {"n": 9, "ext": [62.0, 61.0], "long": [1, 1]}}
     Z = feed(X, F(acc), O)[0]
-    assert [r[5:] for r in Z["ev"]] == [[], [[ce.o("2027-03-14") - ce.o("2024-01-01"), 88]]] and Z["late"] == {"rows": 2, "n": 0, "said": None, "came": None, "test": [9, 62.0, 61.0]}, "the first date has passed, so the next one is shown; none for a closed event"
+    assert [r[5:] for r in Z["ev"]] == [[], [[ce.o("2027-03-14") - ce.o("2024-01-01"), 88]]] and Z["late"] == {"rows": 2, "none": 3, "void": 1, "n": 0, "said": None, "came": None, "test": [9, 62.0, 61.0]}, "the first date has passed, so the next one is shown; none for a closed event"
     assert L["co"] == {"1": ["AA", "A Inc", "L"], "2": ["BB", "B Inc", "S"]} and json.loads(text(L)) == L
     print("companies list selftest passed")
 

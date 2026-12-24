@@ -340,7 +340,7 @@ const COLORS=["#79a596","#b9c06a","#e2a43a","#f0594b"], SCOL=["#79a596","#a3bd7c
 const REPO="https://github.com/ksjaj-hub/risk-ledger";
 // OPEN=false when the repository is private: hides repository links and explains how the record can be proven later.
 const OPEN=true;
-const T={},TV="99169856";  // screen text lives in t.en.js and t.ko.js; TV is their mark, written by scripts/build_site.py
+const T={},TV="3575c02e";  // screen text lives in t.en.js and t.ko.js; TV is their mark, written by scripts/build_site.py
 let lang="en";try{lang=localStorage.getItem("lang")||((navigator.language||"").startsWith("ko")?"ko":"en")}catch(e){if((navigator.language||"").startsWith("ko"))lang="ko"}{const q=new URLSearchParams(location.search).get("lang");if(q==="ko"||q==="en")lang=q}
 let D=null,tab="home";const open=new Set(),openC=new Set(),openG=new Set(),openK=new Set(),openS=new Set();
 // Fetched only when needed: the screen text of one language, a card's detail when it is opened, the Past and Method tabs' text when shown.
@@ -539,6 +539,7 @@ function evRow(e,cik,size,RT,LO){const t=T[lang],c=t.co,d=$("details","evr"),s=$
   const X=RT&&RT.next[e.k],z=coZ(X,size),lines=z?[coPast(e.k,size,RT)]:[];
   const S=RT&&e.st==="open"&&RT.close[e.k],y=coZ(S,size),left=y?S[y].n-S[y].days.filter(v=>v<=age).length:0;
   if(asks.length)lines.unshift(c.odd(fmt(od[0]),asks.map(a=>[fmt(a[0]),a[1],a[4]])));else if(left>=20)lines.push(c.shuts(left.toLocaleString("en-US"),c.z[y],age,Math.round(100*S[y].days.filter(v=>v>age&&v<=age+30).length/left)));
+  if(late&&LO&&e.st==="open"&&!asks.length)line("evc",e.on<LO.from?c.od0(fmt(LO.from)):c.odx);
   if(e.la)line("evc",c.latest(fmt(e.last)));
   if(e.am)line("evc",c.am(e.am.map(a=>fmt(a[0])).join(", ")));
   if(lines.length&&(e.st!=="closed"||asks.length))s.append(coRich("evp",lines[0]));

@@ -5,11 +5,11 @@ is there, and scores them when their date has passed. Runs only when the registe
 One row is written per notice, by the first run after the SEC's nightly file has it. A run that comes a business day late counts only the
 past notices that were still unanswered by then, too; after that no row is written any more. No row either when the report came
 first, or when the due date is in doubt: the odds take the legal date nearest to the notice, and the filer group on the SEC's record gives
-another one. How many notices got none is told. A row whose report the SEC had accepted before the row was written is void.
+another one. How many notices got none is told on the page. A row whose report the SEC had accepted before the row was written is void.
 
   python scripts/company_odds.py start --zip FILE --asof DAY  # one-off, after the test: the notices since the test's last ones -> late_live.csv
   python scripts/company_odds.py run                          # after company_events.py: new rows, scores, docs/e/late.json, once per SEC file
-  python scripts/company_odds.py --check                      # rows, scores and page agree, no network
+  python scripts/company_odds.py --check                      # rows, scores and page agree, and both program files are the registered ones; no network
   python scripts/company_odds.py --guard BASE                 # rows and scores that are in BASE are unchanged and in place
   python scripts/company_odds.py --selftest                   # made-up companies over some made-up days, no network
 
@@ -29,6 +29,7 @@ ROW = ["written", "acc", "cik", "ticker", "form", "filed", "due", "said", "miss"
 #   p: the odds; u: the usual share of the n past notices of its sort, before the common step of the last 300
 POINT = ["scored", "acc", "ask", "date", "came", "by", "accepted"]
 WAIT = 1                                            # business days after the notice that may have passed without the report when a row is written
+START = "2026-12-24"                                # the first day whose notices get odds; those before it stand in the live list without any
 LOOK = 14                                           # days: how far back the page's events are searched for notices that no list has yet
 BACK = 400                                          # days of notices taken from a company's record
 
@@ -118,12 +119,12 @@ def score(odds, points, asof):
 
 def page(read, asof, live, odds, points):
     """docs/e/late.json. odds: {accession: [day written, [date, odds in %, usual share in %, of how many past notices, came?] for each question, or 0]}, of the
-    last 12 months; came is 1, 0, "void" or missing. none: notices since the first row for which no row was written."""
-    got, had, first = {(r["acc"], r["ask"]): r["came"] for r in points}, {r["acc"] for r in odds}, min((r["filed"] for r in odds), default="9999")
+    last 12 months; came is 1, 0, "void" or missing. none: notices since START (from) for which no row was written."""
+    got, had = {(r["acc"], r["ask"]): r["came"] for r in points}, {r["acc"] for r in odds}
     T = json.loads(cl.RESULT.read_text(encoding="utf-8"))
     ask = lambda r, q: [r[q], round(100 * float(r["p_" + q])), round(100 * float(r["u_" + q])), int(r["n_" + q]), *([x if x == "void" else int(x)] if (x := got.get((r["acc"], q))) else [])] if r["p_" + q] else 0
     return {"read": read, "asof": asof, "test": {"n": T["notices"], **{q: [T[q]["all"]["said"], T[q]["all"]["came"]] for q in cl.ASK}},
-            "rows": len(odds), "none": sum(c["filed"] >= first and c["acc"] not in had for c in live), "void": len({r["acc"] for r in points if r["came"] == "void"}), "from": first if odds else "",
+            "rows": len(odds), "none": sum(c["filed"] >= START and c["acc"] not in had for c in live), "void": len({r["acc"] for r in points if r["came"] == "void"}), "from": START,
             "score": score(odds, points, asof), "odds": {r["acc"].replace("-", ""): [r["written"][:10], *(ask(r, q) for q in cl.ASK)] for r in odds if o(asof) - o(r["filed"]) <= ce.YEAR}}
 
 
@@ -149,6 +150,11 @@ def tested():
     return cl.RESULT.exists() and json.loads(cl.RESULT.read_text(encoding="utf-8"))["passed"]
 
 
+def unregistered():
+    """The rules of the odds stand in two files. company_late.py --check, itself one of them, compares only itself once the test is done."""
+    return cl.changed(json.loads(cl.PLAN.read_text(encoding="utf-8")))
+
+
 def index():
     p = ce.OUT / "index.json"
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
@@ -168,6 +174,8 @@ def run(now=None):
     X = index()
     if not tested() or not X or not LIVE.exists():
         return print("late report odds: none are written (no passed test, no company data or no live list)")
+    if unregistered():
+        return print("::error::late report odds: none are written, because the program is not the registered one:", ", ".join(unregistered()))
     had = json.loads(PAGE.read_text(encoding="utf-8")) if PAGE.exists() else {"read": "", "asof": ""}
     if had["read"] == X["read"]:
         return print("late report odds: up to date with the SEC's file of", X["read"])
@@ -218,7 +226,7 @@ def start(path, asof):
 def check():
     if not LIVE.exists():
         return print("late report odds: not started")
-    live, odds, points, bad = {c["acc"]: c for c in cl.load(LIVE)}, load(ODDS), load(SCORED), []
+    live, odds, points, bad = {c["acc"]: c for c in cl.load(LIVE)}, load(ODDS), load(SCORED), [f"{f} is not the registered file" for f in unregistered()]
     row = {r["acc"]: r for r in odds}
     if len(row) != len(odds) or len({(r["acc"], r["ask"]) for r in points}) != len(points):
         bad.append("a notice with two rows, or a question scored twice")
@@ -294,6 +302,11 @@ def selftest():
     live.append(dict(live[0], acc="1late", closed="", by=""))
     x = turn(utc("2026-11-17 09:00"), past, live, odds, points, {}, record, None)[2]
     assert not x and [(r["ask"], r["came"]) for r in turn(utc("2026-11-17 09:00"), past, live, odds, points, {1: "A"}, record, None)[2]] == [("ext", "0")], "no score before the company's record was read"
+    p = page("r", "2026-12-28", [dict(live[0], acc=a, filed=d) for a, d in (("x", "2026-12-23"), ("y", START), ("z", "2026-12-28"))], [dict(odds[0], acc="z", filed="2026-12-28")], [])
+    assert (p["rows"], p["none"], p["void"], p["from"]) == (1, 1, 0, START), "a notice since START without a row is counted, one from before is not"
+    real, cl.changed = cl.changed, lambda P: ["scripts/company_text.py"]
+    assert unregistered() == ["scripts/company_text.py"]
+    cl.changed = real
     print("late report odds selftest passed")
 
 

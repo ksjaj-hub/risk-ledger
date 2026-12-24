@@ -135,7 +135,11 @@ What this does not show:
 - They say when a report comes, not whether it is right, and nothing about the share price.
 - The due date is the legal one nearest to the notice, because the SEC's record tells a company's filer group of today and not of that day. Today's
   group gives another date for 78 of the 1,175. With those dates 16 answers for the first date would be different, 11 of them yes and 5 no.
-  This was counted after the test and changes nothing in it. For a new notice the group is that of the day, so where the two dates differ, no odds are written.
+  This was counted after the test and changes nothing in it.
+- Those 78 came out worst. For the first date 52.1% was said and 43.6% came, against 58.3% and 60.0% for the other 1,097; within 90 days 78.1% and
+  74.4%, against 82.8% and 84.0%. In most of them today's group gives a later date, so the odds were for a day that was too early. For a new
+  notice the group is that of the day, and where the two dates differ no odds are written. So the live record leaves out the sort of notice on
+  which the test did worst, and that should make it look better than the test.
 
 After the test 20 of its notices, drawn at random, were read at the SEC: what the notice says, its period and the day of the report were right in all 20.
 
@@ -143,8 +147,10 @@ After the test 20 of its notices, drawn at random, were read at the SEC: what th
 
 From then on `scripts/company_odds.py` writes the odds for each new notice before the report is in and scores them when their date has passed
 (`late_forecasts.csv`, `late_outcomes.csv`). Rows are only ever added; `scripts/guard.sh` fails a change that removes or edits one. A notice whose
-report came before the odds could be written gets none, nor does one whose due date is in doubt (12 of the 143 since the test, all without odds
-because they came before the first row could be written).
+report came before the odds could be written gets none, nor does one whose due date is in doubt (12 of the 143 between the test and December 24, 2026,
+the first day whose notices get odds). The page says how many notices since that day got none, and beside an open late report why it has none.
+The rules stand in `scripts/company_late.py` and `scripts/company_text.py`; `company_odds.py --check` fails, and no odds are written, when either
+is not the registered file.
 
 ## Chief executives and finance chiefs: registered, not tested yet
 
