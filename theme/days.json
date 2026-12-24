@@ -175,6 +175,17 @@
    "worse": 0,
    "doc": "https://indexes.nikkei.co.jp/en/nkave/archives/summary?dt=12212026",
    "doc_date": "2026-12-21"
+  },
+  {
+   "date": "2026-12-24",
+   "commit": "44f5e5394bb69cb37e8535c220d6e88666efdd9f",
+   "card": "2026-japan-boj-tightening-yen",
+   "tier": 1,
+   "label": "main",
+   "changes": 1,
+   "worse": 0,
+   "doc": "https://indexes.nikkei.co.jp/en/nkave/archives/summary?dt=12212026",
+   "doc_date": "2026-12-21"
   }
  ]
 }
