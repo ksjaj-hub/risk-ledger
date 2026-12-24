@@ -1,0 +1,534 @@
+{
+ "read_on": "2026-12-23",
+ "reader": "Claude, who also wrote the rules. The marks were written before any rule was changed.",
+ "marks": [
+  {
+   "id": 1,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 2,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 3,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 4,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 5,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 6,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 7,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 8,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 9,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 10,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 11,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 12,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true,
+   "note": "Counted as right. The sentence names the amended earlier reports, and the next one in the filing says that this is why the 10-Q is late, so it is the company's reason, as the rule asks."
+  },
+  {
+   "id": 13,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 14,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 15,
+   "event": true,
+   "date": true,
+   "status": false,
+   "quote": true,
+   "note": "Shown as open. The company filed the corrected report on 2024-10-28, as a 20-F/A for 2022, the form it used before it began to file 10-Ks. The program looks only for a 10-K, a 10-K/A or a 10-Q/A."
+  },
+  {
+   "id": 16,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 17,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 18,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 19,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 20,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 21,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 22,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 23,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 24,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 25,
+   "event": true,
+   "date": false,
+   "status": true,
+   "quote": true,
+   "note": "The first notice about this late report was filed on 2024-11-26. In that filing the board also decided not to submit a plan, and the program took it only for the company's own decision to give up the listing. The quoted sentence is weak as well: it tells of a press release about the exchange's decision, not of the late report."
+  },
+  {
+   "id": 26,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 27,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 28,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 29,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 30,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 31,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 32,
+   "event": true,
+   "date": true,
+   "status": false,
+   "quote": true,
+   "note": "Shown as closed on 2024-10-15. On that day the exchange wrote that the company had partially regained compliance, for one of two missing reports. The last overdue report was filed on 2024-12-17."
+  },
+  {
+   "id": 33,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 34,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 35,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 36,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 37,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 38,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": false,
+   "note": "The quoted sentence is the company's claim against a lender (that the lender broke another contract). The default itself, two notes that fell due and were not paid, is told in the sentences before it."
+  },
+  {
+   "id": 39,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 40,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 41,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 42,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 43,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 44,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 45,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 46,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 47,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 48,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 49,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 50,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 51,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 52,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 53,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 54,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 55,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 56,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 57,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 58,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 59,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  },
+  {
+   "id": 60,
+   "event": true,
+   "date": true,
+   "status": true,
+   "quote": true
+  }
+ ],
+ "not_shown": [
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1042074/000119312524074701/d817708d8k.htm",
+   "item": "3.01",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1560385/000110465924098251/tm2422514d16_8k.htm",
+   "item": "3.01",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1645070/000119312524248212/d850077d8k.htm",
+   "item": "3.01",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1866550/000121390024097457/ea0220617-8k_thought.htm",
+   "item": "3.01",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1575434/000095017024078988/very-20240628.htm",
+   "item": "3.01",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1101215/000110121524000006/bfh-20240108.htm",
+   "item": "2.04",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/872912/000119312524176589/d814418d8k.htm",
+   "item": "3.01",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1116132/000114036124046713/ef20038690_8k.htm",
+   "item": "2.04",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1668010/000149315224015954/form8-k.htm",
+   "item": "3.01",
+   "should_show": true,
+   "note": "Wrongly hidden. The exchange wrote on 2024-04-22 that the shares would be delisted for too little equity unless the company asks for a hearing. The shortfall is told in one sentence and the letter in the next, and the program read neither as a notice."
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1883788/000149315223045613/form8-k.htm",
+   "item": "3.01",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1802450/000095017024132744/lifw-20241203.htm",
+   "item": "3.01",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1830210/000183021023000192/bhil-20231218.htm",
+   "item": "3.01",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1836176/000119312524144026/d817470d8k.htm",
+   "item": "2.04",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1859007/000149315224008508/form8-k.htm",
+   "item": "3.01",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1779474/000177947424000029/maps-20240529.htm",
+   "item": "3.01",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1936224/000095017024081694/srfm-20240627.htm",
+   "item": "3.01",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1828937/000182893724000058/foa-20240702.htm",
+   "item": "3.01",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1826011/000149315224043435/form8-k.htm",
+   "item": "3.01",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/48287/000114036124026875/ef20029475_8k.htm",
+   "item": "2.06",
+   "should_show": false
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1858685/000149315224047928/form8-k.htm",
+   "item": "3.01",
+   "should_show": false
+  }
+ ]
+}

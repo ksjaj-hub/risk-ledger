@@ -1,0 +1,60 @@
+name: company events
+on:
+  schedule:
+    # The SEC rewrites its bulk file of filing lists every night, at about 06:05 UTC. GitHub starts scheduled runs many hours late
+    # (11 to 14 hours in the middle case, December 2026), so a run is asked for every two hours: each one looks at the date of the
+    # SEC's file first and stops there when that file has been read already. A failed run sends a mail, so while the SEC gives no answer
+    # a run only leaves a warning, until the last file read is two days old (bearable() in company_events.py).
+    - cron: "41 */2 * * *"
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["scripts/company_events.py", "scripts/company_text.py"]
+permissions:
+  contents: write
+concurrency:
+  group: company-events-${{ github.ref }}
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: gate
+        run: python3 scripts/push_gate.py .github/workflows/company.yml
+  run:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read the SEC's new filing lists and the filings not read before, then rewrite the ticker box's company events
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          python scripts/company_text.py --selftest
+          python scripts/company_events.py --selftest
+          python scripts/company_events.py fetch ${{ github.ref != 'refs/heads/main' && '--again' || '' }}
+          python scripts/company_events.py --check
+          git status --short docs/e research/company   # on a branch: which files the run would change
+      - name: Commit
+        if: github.ref == 'refs/heads/main'   # a run on a pull request's branch only shows that the job works
+        run: |
+          git config user.name "risk-ledger-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add research/company docs/e
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -m "company events: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git fetch origin main
+          bash scripts/guard.sh "$(git merge-base HEAD origin/main)"   # the workflow token's push does not start guard.yml, so check here
+          git push
