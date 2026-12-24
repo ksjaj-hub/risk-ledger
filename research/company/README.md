@@ -178,10 +178,13 @@ seeing the first marks and called none of them wrong that the first had called r
 | 51 | [Hilton Grand Vacations Inc., 2024-03-28](https://www.sec.gov/Archives/edgar/data/1674168/000114036124016165/ef20025435_8k.htm) | finance chief | Mr. Mathewes stays finance chief and becomes president as well: the same person with a wider title. |
 | 55 | [Raymond James, 2024-05-24](https://www.sec.gov/Archives/edgar/data/720005/000072000524000042/rjf-20240520.htm) | chief executive | The news is the new finance chief. That Mr. Shoukry is to become chief executive is only expected, part of a planned transition told before. |
 
-7 of these 12 are wrong beyond doubt. The other 5 (numbers 7, 14, 32, 42 and 55) can be argued about; the second reader read two of
-them (32 and 55) and called both wrong. The registration says that in doubt a mark is false. With all five counted as right it would be 53, still
-below 54. The plan had first named 51 as the mark, and it was raised to 54 before the registration was committed: the strict count misses both, the
-lenient one only the higher.
+9 of these 12 are wrong beyond doubt. In two of them, Workday and Macy's, the filing itself says that the succession was announced before, which the
+registration names as a reason to call a mark false. The other 3 (numbers 7, 42 and 55) can be argued about; the second reader read one of them (55)
+and called it wrong. The registration says that in doubt a mark is false. With all three counted as right it would be 51, still below 54.
+
+The mark was not 54 from the start. The registration was committed on December 23, 2026 with 51 (`ee3025e`; its own text gives the day as
+December 24) and raised to 54 on December 24, before the test, on the advice of the independent check (`874df01`). The strict count, 48, misses both
+marks. The lenient one, 51, would have just met the first.
 
 While the rules were written they read 10,556 other filings in six sets, and in each set that was new to them the same reader had called 92 to 94% right.
 On this year it is 80%. Practice looked better than the test, which is why there was one.
