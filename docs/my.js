@@ -6,19 +6,19 @@
 // was new is counted as shown only after it has been on the screen for four seconds.
 const MYMAX=30,MYDAYS=7,MYGAP=4*36e5,MYREAD=4e3,MYROWS=3,MYCHIPS=8;
 const MYT={
-en:{h:"Your tickers",new:n=>n?`${n} new`:"No new events",quiet:d=>`Checked: SEC filings through ${d} and our risk cards. Not the news, not prices.`,since:d=>d?`at your tickers since ${d}`:"at your tickers in 7 days",off:"not checked",
-  more:n=>`${n} more`,rest:n=>`${n} more`,open:n=>`${n} open`,card:"new risk card",fact:"new fact",met:"a condition for its end was met",reached:"a sign of worsening appeared",moved:"a condition changed",
+en:{h:"Your tickers",new:n=>n?`${n} new`:"No new events",quiet:d=>`Checked through ${d}: the kinds of SEC filing we follow, and our risk cards. Not executive changes, news or prices.`,since:d=>d?`at your tickers since ${d}`:"at your tickers in 7 days",off:"events not checked",
+  more:n=>`${n} more`,rest:n=>`${n} more`,open:n=>`${n} open`,onc:n=>`${n} ${n===1?"card":"cards"}`,card:"new risk card",fact:"new fact",met:"a condition for its end was met",reached:"a sign of worsening appeared",moved:"a condition changed",
   save:"Save",saved:"Saved",drop:k=>`${k} is saved. Tap to take it out`,add:k=>`Save ${k}`,note:"Saved in this browser only. What is new shows on top here when you come back.",
   full:`${MYMAX} tickers at most. Take one out first.`,no:"This browser does not let the page keep anything, so the list is lost when you close it.",bad:"Could not be saved just now. Try again in a moment.",
-  many:n=>`${n} tickers`,all:n=>`Save these ${n}`,had:"All of these are saved.",miss:x=>`Not found: ${x}`,ev:n=>`${n} open ${n===1?"event":"events"}`,past:n=>`${n} ${n===1?"event":"events"} in 12 months, none open`,none:"no events in 12 months",
+  many:n=>`${n} tickers`,all:n=>`Save these ${n}`,had:"All of these are saved.",miss:x=>`Not found: ${x}`,ev:n=>`${n} open ${n===1?"event":"events"}`,past:n=>`${n} ${n===1?"event":"events"} in 12 months, none open`,none:"none of the kinds we check in 12 months",
   cards:n=>`named on ${n} risk ${n===1?"card":"cards"}`,abroad:"foreign filer, events not checked",fund:"fund",
   mail:"By email (waitlist)",keep:"Keep this list",keepp:"Your list is kept in this browser only. Safari can erase it after 7 days without a visit. This link opens the list again, on another device too: bookmark it or send it to yourself.",copy:"Copy link",copied:"Copied",
   fail:"Not everything could be loaded just now, so something new may be missing here."},
-ko:{h:"내 종목",new:n=>n?`새 소식 ${n}건`:"새 사건 없음",quiet:d=>`${d}까지 나온 SEC 공시와 리스크 카드만 확인했습니다. 뉴스와 주가는 보지 않습니다.`,since:d=>d?`내 종목, ${d} 뒤`:"내 종목, 최근 7일",off:"확인 못 함",
-  more:n=>`${n}건 더`,rest:n=>`${n}개 더`,open:n=>`열림 ${n}`,card:"새 리스크 카드",fact:"새 사실",met:"해소 조건 하나를 채움",reached:"악화 신호가 나타남",moved:"조건 하나가 바뀜",
+ko:{h:"내 종목",new:n=>n?`새 소식 ${n}건`:"새 사건 없음",quiet:d=>`${d}까지 나온 SEC 공시 중 정해 둔 종류와 리스크 카드만 확인했습니다. 경영진 교체, 뉴스, 주가는 보지 않습니다.`,since:d=>d?`내 종목, ${d} 뒤`:"내 종목, 최근 7일",off:"사건 확인 못 함",
+  more:n=>`${n}건 더`,rest:n=>`${n}개 더`,open:n=>`열림 ${n}`,onc:n=>`카드 ${n}`,card:"새 리스크 카드",fact:"새 사실",met:"해소 조건 하나를 채움",reached:"악화 신호가 나타남",moved:"조건 하나가 바뀜",
   save:"저장",saved:"저장됨",drop:k=>`${k} 저장됨. 누르면 뺍니다`,add:k=>`${k} 저장`,note:"이 브라우저에만 저장됩니다. 다시 오시면 새 소식이 여기 맨 위에 나옵니다.",
   full:`${MYMAX}개까지 저장합니다. 하나를 먼저 빼 주세요.`,no:"이 브라우저가 저장을 막고 있어서, 창을 닫으면 목록이 사라집니다.",bad:"지금은 저장하지 못했습니다. 잠시 뒤 다시 눌러 주세요.",
-  many:n=>`종목 ${n}개`,all:n=>`${n}개 모두 저장`,had:"모두 저장돼 있습니다.",miss:x=>`찾지 못함: ${x}`,ev:n=>`열린 사건 ${n}건`,past:n=>`12개월 사건 ${n}건, 열린 것 없음`,none:"12개월 동안 사건 없음",
+  many:n=>`종목 ${n}개`,all:n=>`${n}개 모두 저장`,had:"모두 저장돼 있습니다.",miss:x=>`찾지 못함: ${x}`,ev:n=>`열린 사건 ${n}건`,past:n=>`12개월 사건 ${n}건, 열린 것 없음`,none:"확인하는 종류의 사건, 12개월 동안 없음",
   cards:n=>`이름이 적힌 리스크 카드 ${n}장`,abroad:"해외 회사라 사건은 확인 못 함",fund:"펀드",
   mail:"메일로 받기 (대기 명단)",keep:"목록 지키기",keepp:"목록은 이 브라우저에만 있습니다. 사파리는 7일 동안 들르지 않으면 지울 수 있습니다. 이 링크를 열면 목록이 다시 나오고, 다른 기기에서도 됩니다. 즐겨찾기에 넣거나 나에게 보내 두세요.",copy:"링크 복사",copied:"복사됨",
   fail:"지금은 일부를 불러오지 못해 새 소식이 빠졌을 수 있습니다."}};
@@ -85,8 +85,9 @@ function rMy(){if(!D||!T[lang])return;const box=document.getElementById("my"),hh
   if(rows.length>top){const b=$("button","morebtn",t.more(rows.length-top));b.type="button";b.addEventListener("click",()=>{myAll=true;rMy();const y=box.querySelectorAll(".myr")[top];if(y)y.focus({preventScroll:true})});box.append(b)}
   if(r.b)myHide(now.seen,rows.slice(top),fresh,r.b);
   // the tickers themselves, the ones with something open first
-  const open=k=>now.items.filter(x=>x.tk.includes(k)&&(x.st==="o"||x.card&&x.i<0&&x.live)).length,c=$("div","myc"),L=ks.map((k,i)=>[k,open(k),i]).sort((a,b)=>b[1]-a[1]||a[2]-b[2]),few=!myAll&&L.length>MYCHIPS+1;
-  c.setAttribute("role","group");c.setAttribute("aria-label",t.h);L.slice(0,few?MYCHIPS:MYMAX).forEach(([k,n])=>{const b=$("button",null,k);b.type="button";if(n||r.t[k]<0)b.append($("small",null,n?t.open(n):t.off));b.setAttribute("aria-pressed",String(tkSel===k));b.addEventListener("click",()=>myOpen(k));c.append(b)});
+  // (an open event of the company itself, before a risk card that names it: the two are counted apart)
+  const of=(k,f)=>now.items.filter(x=>x.tk.includes(k)&&f(x)).length,c=$("div","myc"),L=ks.map((k,i)=>[k,of(k,x=>x.st==="o"),of(k,x=>x.card&&x.i<0&&x.live),i]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]||a[3]-b[3]),few=!myAll&&L.length>MYCHIPS+1;
+  c.setAttribute("role","group");c.setAttribute("aria-label",t.h);L.slice(0,few?MYCHIPS:MYMAX).forEach(([k,n,m])=>{const b=$("button",null,k),say=[n?t.open(n):"",m?t.onc(m):"",r.t[k]<0?t.off:""].filter(Boolean).join(" · ");b.type="button";if(say)b.append($("small",null,say));b.setAttribute("aria-pressed",String(tkSel===k));b.addEventListener("click",()=>myOpen(k));c.append(b)});
   box.append(c);
   if(few){const b=$("button"),n=()=>L.length-c.children.length+1,say=()=>{b.textContent="+"+n();b.setAttribute("aria-label",t.rest(n()))};b.type="button";c.append(b);say();
     // two lines of tickers at most: long ones give way
