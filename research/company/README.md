@@ -14,20 +14,20 @@ sec.gov: right kind, right date, right status (open or closed), right sentence. 
 | 2 | Dec 20, 2023 to Dec 19, 2024 | [e99b620](https://github.com/ksjaj-hub/risk-ledger/commit/e99b620) | 56 of 60 | failed |
 
 After the first failure the rules were corrected and tested on another year. The rule written down for a second failure was: publish it, and
-leave out the kinds with mistakes. So three of the ten kinds are not on the page.
+leave out the kinds with mistakes. So the page judges seven of the ten kinds. Of the other three it only names the filings: see "Named, not judged".
 
 | Kind | Test 1, right | Test 2, right | On the page |
 |---|---|---|---|
-| Late annual report | 6 of 6 | 6 of 6 | shown |
-| Late quarterly report | 5 of 6 | 6 of 6 | shown |
-| New auditor | 6 of 6 | 6 of 6 | shown |
-| Bankruptcy or receivership | 6 of 6 | 6 of 6 | shown |
-| Cyberattack | 3 of 3 | 3 of 3 | shown |
-| Restructuring costs | 5 of 6 | 6 of 6 | shown |
-| Material write-down | 3 of 3 | 3 of 3 | shown |
-| Exchange (delisting) notice | 10 of 12 | 10 of 12 | **not shown** |
-| Financial statements withdrawn | 6 of 6 | 5 of 6 | **not shown** |
-| Default or early repayment | 5 of 6 | 5 of 6 | **not shown** |
+| Late annual report | 6 of 6 | 6 of 6 | judged |
+| Late quarterly report | 5 of 6 | 6 of 6 | judged |
+| New auditor | 6 of 6 | 6 of 6 | judged |
+| Bankruptcy or receivership | 6 of 6 | 6 of 6 | judged |
+| Cyberattack | 3 of 3 | 3 of 3 | judged |
+| Restructuring costs | 5 of 6 | 6 of 6 | judged |
+| Material write-down | 3 of 3 | 3 of 3 | judged |
+| Exchange (delisting) notice | 10 of 12 | 10 of 12 | **named, not judged** |
+| Financial statements withdrawn | 6 of 6 | 5 of 6 | **named, not judged** |
+| Default or early repayment | 5 of 6 | 5 of 6 | **named, not judged** |
 
 The seven kinds on the page: 34 of 36 right in test 1, 36 of 36 in test 2. They were picked after the tests, so these two numbers look
 better than a new test would. The same reader (Claude) wrote the rules and marked the events; every mark, with the link, is in the files
@@ -35,6 +35,20 @@ below, so anyone can mark them again. Read more strictly the numbers are lower s
 
 Of 20 filings per test that the program left out, it was wrong to leave out 0 in test 1 and 1 in test 2. The line "Next report due" was
 checked against what companies filed later: form and period were right for 99.6% in both.
+
+## Named, not judged
+
+What we had written down before the second test was that the kinds with mistakes "do not go on the page". That was changed after the failure:
+since December 2026 the page names the 8-Ks that a company files under the SEC's items for them (3.01, 4.02, 2.04), with the item, the day, how many there were in 12 months and the
+link, and says "not judged" beside each. It does not say what the notice is about, whether the matter is open or closed, or what followed at
+past companies, so it makes none of the statements that the tests found wrong. What can still be wrong is the item, which the company picks: item 3.01, for
+one, is used for a delisting notice, for a broken listing rule and for a move to another exchange that the company chose. These filings are
+not in the count of open events, and none leads the line on the home page. To judge them again takes new rules and a new registered test.
+
+Form 25, which takes a security off an exchange, is named the same way. The program reads only which security it is about. Of the 303 forms that
+covered companies filed in the 12 months to December 22, 2026, 96 were about the shares themselves and 207 only about warrants, notes, units or preferred
+shares; those are left out. A takeover, a move to another exchange and a delisting all use this form, so the box adds which exchange the SEC's
+list of tickers names now.
 
 ## Read more strictly: 54 and 51 of 60
 
@@ -73,6 +87,11 @@ December 23, 2026, it called 7 reports overdue. Looked up one by one at the SEC,
 12 days between June 2024 and September 2026, the corrected line called 190 reports overdue: 50 were filed later, 132 were never filed, and 8
 times the company went on with another period, so the line was wrong or in doubt.
 
+The title of a bankruptcy did not say whose it was. Companies use item 1.03 for a subsidiary's bankruptcy too: of the 19 bankruptcies on the page
+on December 23, 2026, the quoted sentence names only subsidiaries in six (Amaze Holdings, Cambium Networks, EchoStar, Greenlane, Kartoon Studios,
+Olenox). In its first days the Korean title said that the company itself had gone into bankruptcy, and the English one left it open. Both now say
+"the company or a subsidiary". The program does not tell the two apart; the quoted sentence does.
+
 ## The nine mistakes
 
 | Test | Filing | Kind | What was wrong |
@@ -93,20 +112,31 @@ The percentages beside an event are counts of what happened within a year to com
 14,858 cases at 7,380 companies, those that have since left the exchange included. "Usual" is the average company of the same size. They are not the odds
 of any one company, and a company in trouble often has several events at once.
 
+Every case behind a percentage on the page is in `cases/`, one table for each kind: the day, the company under its name of that day, its size,
+what followed and when, and the link to the filing. The box names the five largest companies among them.
+`python scripts/company_rates.py --check` counts the tables again and compares them with `base_rates.json`.
+
 Cases are counted by the SEC form or the 8-K item that the company chose, not by reading. Of the 8-Ks that are read for the page, the rules find no
-such event in about 1 of 100. Drawn at random and read at the SEC on December 23, 2026, of what followed the cases:
+such event in about 1 of 100. What was read at the SEC on December 23, 2026:
 
 | Read | Right | Not right |
 |---|---|---|
-| 24 bankruptcies | 23 | 1 was a subsidiary's |
-| 14 new auditors | 13 | 1 was the second half of the change before |
-| 24 restructurings or write-downs that followed one | 18 were another one | 4 made the same plan larger, 2 were about the same deal. So the page says "reported ... again" |
+| The 75 cases that the box names, five for each kind and size | 73 | 2 write-downs were only going to be looked into (Digirad 2017, Lannett 2018) |
+| How long the 30 late reports among them took | 30 | |
+| 24 of the bankruptcies that followed, drawn at random | 23 | 1 was a subsidiary's |
+| 14 of the new auditors that followed, drawn at random | 13 | 1 was the second half of the change before |
+| 24 restructurings or write-downs that followed one, drawn at random | 18 were another one | 4 made the same plan larger, 2 were about the same deal. So the page says "reported ... again", not "had another" |
 
 **Counted twice until December 23, 2026.** An auditor that leaves and the new one that is named are often two filings. Both were counted, so that a
 change of auditor seemed to be followed by another one within a year in 9.6%, 16% and 24% of cases (large, mid-size, small companies). Counted as
 the page itself counts, one change until the next annual report, it is 1.3%, 3.8% and 7.4%. A bankruptcy, too, has more than one
 filing: the petition, later the confirmed plan. Counted once, 7.4% instead of 12% of mid-size companies went bankrupt within a year of a late
-quarterly report, and 6.6% instead of 9.8% after a late annual report.
+quarterly report, and 6.6% instead of 9.8% after a late annual report. The mistake was found by naming the cases.
+
+`base_rates.json` also has the kinds that the page does not judge, and there the change is larger: a bankruptcy seemed to follow 45% of 521
+defaults within a year, and now follows 12%. 271 of these companies were bankrupt already when they reported the default, most of them on the same day.
+Two bankruptcies are told apart by 730 days without such a filing, so a company that goes bankrupt again sooner counts once. A new auditor
+that leaves before the next annual report is no second change, here as on the page.
 
 ## Company size, and amounts typed a thousand times too large
 
@@ -118,11 +148,13 @@ figures of the same company: the shares on the cover, total assets and its other
 - Two of the three say that it is 1,000 or 1,000,000 times too large: it is divided. That was so for 474 of the 49,139 amounts that listed
   companies gave for 2012 to 2024.
 - All three say that it is too small (111 amounts): the size is left unknown, because the shares of a company about to go bankrupt look the
-  same. Five that are far too large for the company's assets, with no other year to compare, are left unknown, too.
+  same. A large company can be among them: PTC Therapeutics has $3,350,589 in the data and $3,350,589,128 on the cover. Five amounts that are
+  far too large for the company's assets, with no other year to compare, are left unknown, too.
 - `size.json` keeps the typed amount beside each one that was changed.
 
 100 divided amounts, drawn at random, were compared with the words on the cover: 88 are the amount stated there; 9 covers print an impossible
-amount in words, too; one was not found; two are wrong, one of them enough to put the company in another group.
+amount in words, too; one was not found; two are wrong, one of them enough to put the company in another group. A third wrong one was
+found outside the draw: Jingbo Technology, which is not on the page, states $1,033,970,872 in words as well.
 
 Before December 23, 2026 the amounts were taken as typed. 11 of the 4,313 companies stood in the wrong group, 8 of them among the large, and
 the percentages beside events were up to 2 points off, most of them less than 1.
@@ -146,6 +178,7 @@ the percentages beside events were up to 2 points off, most of them less than 1.
 | `test1_marks.json`, `test2_marks.json` | The four marks of every event, with a note on each mistake |
 | `test1_results.json`, `test2_results.json` | The count, written by `scripts/company_test.py` |
 | `base_rates.json`, `history.csv` | Counts of past cases, 2015 to 2024, and how each old filing was read (`scripts/company_rates.py`) |
+| `cases/` | Every past case behind a percentage on the page, by name, with what followed and the link to the filing |
 | `log.csv` | One row whenever the page starts to show an event, shows it closed or takes it back. Rows are only added |
 | `read/` | What the rules read in each filing: marks and one quoted sentence, never the filing |
 | `size.json` | Public float stated on the cover of the last annual report, for the size groups, with the typed amount where it was changed |

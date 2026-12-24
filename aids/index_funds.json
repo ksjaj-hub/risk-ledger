@@ -1,0 +1,80 @@
+{
+ "note": "Index funds that no card names but many readers hold. In the ticker box each is shown the open cards that name the fund in \"as\", because it holds much the same US stocks: the funds here follow the S&P 500 or the whole US stock market (as SPY), or the Nasdaq-100 (as QQQ). Chosen by hand; no fund with borrowed money, options or a sector tilt. Names and series numbers are the SEC's: the ticker list for funds joined with the yearly list of series and classes.",
+ "read_on": "2026-12-23",
+ "sources": [
+  "https://www.sec.gov/files/company_tickers_mf.json",
+  "https://www.sec.gov/files/investment/data/other/investment-company-series-class-information/investment-company-series-class-2026.csv"
+ ],
+ "funds": {
+  "VOO": {
+   "name": "Vanguard 500 Index Fund",
+   "as": "SPY",
+   "series": "S000002839"
+  },
+  "IVV": {
+   "name": "iShares Core S&P 500 ETF",
+   "as": "SPY",
+   "series": "S000004310"
+  },
+  "SPYM": {
+   "name": "State Street SPDR Portfolio S&P 500 ETF",
+   "as": "SPY",
+   "series": "S000006983"
+  },
+  "VFIAX": {
+   "name": "Vanguard 500 Index Fund",
+   "as": "SPY",
+   "series": "S000002839"
+  },
+  "FXAIX": {
+   "name": "Fidelity 500 Index Fund",
+   "as": "SPY",
+   "series": "S000006027"
+  },
+  "SWPPX": {
+   "name": "Schwab S&P 500 Index Fund",
+   "as": "SPY",
+   "series": "S000005911"
+  },
+  "VTI": {
+   "name": "Vanguard Total Stock Market Index Fund",
+   "as": "SPY",
+   "series": "S000002848"
+  },
+  "ITOT": {
+   "name": "iShares Core S&P Total U.S. Stock Market ETF",
+   "as": "SPY",
+   "series": "S000004317"
+  },
+  "SCHB": {
+   "name": "Schwab U.S. Broad Market ETF",
+   "as": "SPY",
+   "series": "S000026631"
+  },
+  "VTSAX": {
+   "name": "Vanguard Total Stock Market Index Fund",
+   "as": "SPY",
+   "series": "S000002848"
+  },
+  "FSKAX": {
+   "name": "Fidelity Total Market Index Fund",
+   "as": "SPY",
+   "series": "S000006026"
+  },
+  "SWTSX": {
+   "name": "Schwab Total Stock Market Index Fund",
+   "as": "SPY",
+   "series": "S000005913"
+  },
+  "FZROX": {
+   "name": "Fidelity ZERO Total Market Index Fund",
+   "as": "SPY",
+   "series": "S000063106"
+  },
+  "QQQM": {
+   "name": "Invesco NASDAQ 100 ETF",
+   "as": "QQQ",
+   "series": "S000069448"
+  }
+ }
+}
