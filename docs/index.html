@@ -340,7 +340,7 @@ const COLORS=["#79a596","#b9c06a","#e2a43a","#f0594b"], SCOL=["#79a596","#a3bd7c
 const REPO="https://github.com/ksjaj-hub/risk-ledger";
 // OPEN=false when the repository is private: hides repository links and explains how the record can be proven later.
 const OPEN=true;
-const T={},TV="979d2432";  // screen text lives in t.en.js and t.ko.js; TV is their mark, written by scripts/build_site.py
+const T={},TV="bf17f0fe";  // screen text lives in t.en.js and t.ko.js; TV is their mark, written by scripts/build_site.py
 let lang="en";try{lang=localStorage.getItem("lang")||((navigator.language||"").startsWith("ko")?"ko":"en")}catch(e){if((navigator.language||"").startsWith("ko"))lang="ko"}{const q=new URLSearchParams(location.search).get("lang");if(q==="ko"||q==="en")lang=q}
 let D=null,tab="home";const open=new Set(),openC=new Set(),openG=new Set(),openK=new Set(),openS=new Set();
 // Fetched only when needed: the screen text of one language, a card's detail when it is opened, the Past and Method tabs' text when shown.
@@ -580,7 +580,7 @@ const clName=s=>s.replace(/\s*\/[A-Z]{2,4}\/?\s*$/,""),clDay=n=>new Date(Date.pa
 // the switch on top of the Risks tab, and the one line about companies on the home page (e/week.json: counts only)
 function rWk(){const t=T[lang],c=t.cl,g=document.getElementById("lcv"),n=D.events.filter(e=>e.status!=="resolved").length,w=document.getElementById("wkl");g.setAttribute("aria-label",c.view);g.replaceChildren();
   [[false,c.cards,n],[true,c.cos,WK&&WK.open]].forEach(([v,l,k])=>{const b=$("button",null,l);b.type="button";if(k)b.append($("small",null,k.toLocaleString("en-US")));b.setAttribute("aria-pressed",String(coV===v));b.addEventListener("click",()=>{if(coV!==v)location.hash=v?"companies":"risks"});g.append(b)});
-  w.hidden=!(WK&&WK.top);if(!w.hidden)w.replaceChildren($("span",null,c.home(fmt(WK.top[4]),clName(WK.top[1]),t.co.t[WK.top[3]],WK.new-1)),$("span","more",c.see))}
+  w.hidden=!(WK&&WK.top);if(!w.hidden)w.replaceChildren($("span",null,c.home(fmt(WK.top[4]),clName(WK.top[1]),t.co.t[WK.top[3]],WK.new-WK.named-1,WK.named)),$("span","more",c.see))}
 function rCos(){const t=T[lang],c=t.cl,co=t.co,box=document.getElementById("lcos"),l=lang;
   if(!CL){box.replaceChildren($("p",null,CLx?t.ldf:t.tkld));if(!CLx)loadCl().catch(()=>{CLx=true}).then(()=>{if(coV&&l===lang)rCos()});return}
   const last=dayN(CL.base,CL.asof),lately=n=>last-n>=0&&last-n<CL.days,when={new:r=>r[3]!=="c"&&lately(r[2]),end:r=>r[3]==="c"&&lately(r[4]),open:r=>r[3]==="o"};
@@ -589,10 +589,10 @@ function rCos(){const t=T[lang],c=t.cl,co=t.co,box=document.getElementById("lcos
   const chips=(f,opts,label)=>{const g=$("div","lsc");g.setAttribute("role","group");g.setAttribute("aria-label",label);opts.forEach(([k,name])=>{const b=$("button",null,name);b.type="button";b.append($("small",null,String(cnt(r=>pass(r,f)&&(f==="w"?when[k](r):!k||size(r)===k)))));b.setAttribute("aria-pressed",String(clF[f]===k));b.addEventListener("click",()=>{clF[f]=k;clN=[0,0];rCos();const y=box.querySelector('.lsc[aria-label="'+label+'"] [aria-pressed=true]');if(y)y.focus({preventScroll:true})});g.append(b)});return g};
   box.append(chips("w",["new","end","open"].map(k=>[k,c.w[k]]),c.wl),chips("s",["","L","M","S"].map(k=>[k,c.s[k||"all"]]),c.sl));
   const sel=$("select","clk");sel.setAttribute("aria-label",c.kl);[["",c.all],...Object.entries(co.k),...Object.keys(co.s).map(i=>[i,c.item(i)])].forEach(([k,n])=>{const m=cnt(r=>pass(r,"k")&&(!k||kd(r)===k));if(k&&!m&&clF.k!==k)return;const o=$("option",null,n+" · "+m);o.value=k;o.selected=clF.k===k;sel.append(o)});sel.addEventListener("change",()=>{clF.k=sel.value;clN=[0,0];rCos();box.querySelector("select").focus({preventScroll:true})});box.append(sel);
-  const by=new Map();CL.ev.filter(r=>pass(r)).forEach(r=>{const x=by.get(r[0])||{c:r[0],at:0,k:99,late:0,ev:[]},at=clF.w==="end"?r[4]:r[2];if(at>x.at){x.at=at;x.k=99}if(at===x.at)x.k=Math.min(x.k,r[1]);x.late=x.late||+(clF.w==="open"&&kd(r)==="late");x.ev.push([at,r]);by.set(r[0],x)});
-  const big=x=>"LMS".indexOf(CL.co[x.c][2]||"x")>>>0,rows=[...by.values()].sort((a,b)=>b.late-a.late||b.at-a.at||a.k-b.k||big(a)-big(b)||CL.co[a.c][1].localeCompare(CL.co[b.c][1]));
+  const by=new Map();CL.ev.filter(r=>pass(r)).forEach(r=>{const x=by.get(r[0])||{c:r[0],at:0,k:99,late:0,ev:[],j:false},at=clF.w==="end"?r[4]:r[2],j=r[3]!=="n";if(j&&!x.j){x.j=true;x.at=0;x.k=99}if(j===x.j){if(at>x.at){x.at=at;x.k=99}if(at===x.at)x.k=Math.min(x.k,r[1])}x.late=x.late||+(clF.w==="open"&&kd(r)==="late");x.ev.push([at,r]);by.set(r[0],x)});
+  const big=x=>"LMS".indexOf(CL.co[x.c][2]||"x")>>>0,rows=[...by.values()].sort((a,b)=>b.late-a.late||b.at-a.at||big(a)-big(b)||a.k-b.k||CL.co[a.c][1].localeCompare(CL.co[b.c][1]));
   const said=new Set(),row=x=>{const [tk,name,sz]=CL.co[x.c],a=$("a","hr"),m=$("div","hm");a.href="./";m.append($("span",null,tk+(sz?" · "+c.z[sz]:"")),$("span",null,fmt(clDay(x.at))));a.append(m,$("div","ht",clName(name)));
-    x.ev.sort((p,q)=>q[0]-p[0]||p[1][1]-q[1][1]).slice(0,3).forEach(([,r])=>{const age=last-r[2];a.append($("div","evc",(r[3]==="n"?co.ss[CL.kinds[r[1]]]+" · "+co.sn:co.t[CL.kinds[r[1]]])+(r[3]==="c"?" · "+c.closed(r[4]-r[2]):r[3]==="o"&&age?" · "+co.on(age):"")))});
+    x.ev.sort((p,q)=>(p[1][3]==="n")-(q[1][3]==="n")||q[0]-p[0]||p[1][1]-q[1][1]).slice(0,3).forEach(([,r])=>{const age=last-r[2];a.append($("div","evc",(r[3]==="n"?co.ss[CL.kinds[r[1]]]+" · "+co.sn:co.t[CL.kinds[r[1]]])+(r[3]==="c"?" · "+c.closed(r[4]-r[2]):r[3]==="o"&&age?" · "+co.on(age):"")))});
     if(x.ev.length>3)a.append($("div","evc",co.more(x.ev.length-3)));
     const e=clF.w==="new"&&x.ev.map(([,r])=>coPast(CL.kinds[r[1]],sz,CLr)).find(Boolean);if(e&&!said.has(e.join())){said.add(e.join());a.append(coRich("evp",e))}
     a.addEventListener("click",ev=>{ev.preventDefault();tkGo(tk);location.hash="";window.scrollTo(0,0)});return a};
