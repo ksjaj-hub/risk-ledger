@@ -1,0 +1,833 @@
+{
+ "from": "2023-12-20",
+ "to": "2024-12-19",
+ "companies": 1541,
+ "filings": 3990,
+ "unread": 0,
+ "with_a_change": 702,
+ "changes": 728,
+ "sample": [
+  {
+   "id": 1,
+   "k": "ceo",
+   "cik": 1740332,
+   "name": "RESIDEO TECHNOLOGIES, INC.",
+   "filed": "2024-11-07",
+   "url": "https://www.sec.gov/Archives/edgar/data/1740332/000174033224000058/rezi-20241104.htm",
+   "quote": "On November 7, 2024, the Company announced that Jay Geldmacher, the Company's President and Chief Executive Officer, has informed the Company's Board of Directors (the \"Board\") of his intention to retire, following a CEO transition period."
+  },
+  {
+   "id": 2,
+   "k": "cfo",
+   "cik": 1439288,
+   "name": "Zurn Elkay Water Solutions Corp",
+   "filed": "2024-07-10",
+   "url": "https://www.sec.gov/Archives/edgar/data/1439288/000143928824000103/zws-20240710.htm",
+   "quote": "On July 10, 2024, the Company announced that David J. Pauli, age 42, was promoted to the position of Chief Financial Officer (CFO)."
+  },
+  {
+   "id": 3,
+   "k": "cfo",
+   "cik": 1298946,
+   "name": "DiamondRock Hospitality Co",
+   "filed": "2024-05-16",
+   "url": "https://www.sec.gov/Archives/edgar/data/1298946/000129894624000077/drh-20240514.htm",
+   "quote": "In connection with and effective as of Mr. Spierto's appointment as Chief Accounting Officer, Briony R. Quinn, the Company's Executive Vice President, Chief Financial Officer and Treasurer, will no longer serve as principal accounting officer."
+  },
+  {
+   "id": 4,
+   "k": "ceo",
+   "cik": 1733998,
+   "name": "Northwest Natural Holding Co",
+   "filed": "2024-05-23",
+   "url": "https://www.sec.gov/Archives/edgar/data/1733998/000173399824000083/nwn-20240523.htm",
+   "quote": "David H. Anderson, Chief Executive Officer (CEO) of Northwest Natural Holding Company (NW Holdings) and Northwest Natural Gas Company (NW Natural) informed the Board at its May 23, 2024 meeting of his decision to retire from his position as CEO of NW Holdings and NW Natural effective April 1, 2025."
+  },
+  {
+   "id": 5,
+   "k": "cfo",
+   "cik": 769397,
+   "name": "Autodesk, Inc.",
+   "filed": "2024-11-26",
+   "url": "https://www.sec.gov/Archives/edgar/data/769397/000076939724000175/adsk-20241125.htm",
+   "quote": "On November 25, 2024, the Company appointed Janesh Moorjani as Chief Financial Officer, effective as of December 16, 2024."
+  },
+  {
+   "id": 6,
+   "k": "cfo",
+   "cik": 1475841,
+   "name": "National Bank Holdings Corp",
+   "filed": "2024-09-10",
+   "url": "https://www.sec.gov/Archives/edgar/data/1475841/000147584124000044/nbhc-20240910x8k.htm",
+   "quote": "The Company also announced that Nicole Van Denabeele, the Company's EVP, Chief Accounting Officer has been appointed as the Company's EVP, Chief Financial Officer and will serve as the Company's principal financial officer."
+  },
+  {
+   "id": 7,
+   "k": "ceo",
+   "cik": 912242,
+   "name": "MACERICH CO",
+   "filed": "2024-02-23",
+   "url": "https://www.sec.gov/Archives/edgar/data/912242/000091224224000024/mac-20240220.htm",
+   "quote": "On February 20, 2024, the Board of Directors (the \"Board\") of The Macerich Company (the \"Company\") approved an increase in the size of the Board from nine members to ten members and unanimously appointed Jackson Hsieh to fill the newly created vacancy, effective concurrently with his appointment to the role of Chief Executive Officer and President on March 1, 2024."
+  },
+  {
+   "id": 8,
+   "k": "ceo",
+   "cik": 910073,
+   "name": "FLAGSTAR BANK, NATIONAL ASSOCIATION",
+   "filed": "2024-06-04",
+   "url": "https://www.sec.gov/Archives/edgar/data/910073/000091007324000139/nycb-20240604.htm",
+   "quote": "On June 3, 2024, the Board of Directors of New York Community Bancorp, Inc. (NYSE: NYCB) (the \"Company\") named President and Chief Executive Officer, Joseph M. Otting, to the additional role of Executive Chairman of the Board of Directors of both the Company and Flagstar Bank, N.A. (the \"Bank\"), effective as of close of business on June 5, 2024."
+  },
+  {
+   "id": 9,
+   "k": "cfo",
+   "cik": 935703,
+   "name": "DOLLAR TREE, INC.",
+   "filed": "2024-12-04",
+   "url": "https://www.sec.gov/Archives/edgar/data/935703/000093570324000057/dltr-20241204.htm",
+   "quote": "The Company and Jeffrey A. Davis have agreed that Mr. Davis will step down from his role as the Company's Chief Financial Officer, effective upon the appointment of his successor."
+  },
+  {
+   "id": 10,
+   "k": "cfo",
+   "cik": 1210677,
+   "name": "FIRST ADVANTAGE CORP",
+   "filed": "2024-08-08",
+   "url": "https://www.sec.gov/Archives/edgar/data/1210677/000095017024093275/fa-20240805.htm",
+   "quote": "On August 5, 2024, David L. Gamsey notified the Company of his intent to retire from his position as Executive Vice President and Chief Financial Officer, effective November 8, 2024."
+  },
+  {
+   "id": 11,
+   "k": "cfo",
+   "cik": 1465740,
+   "name": "TWO HARBORS INVESTMENT CORP.",
+   "filed": "2024-11-12",
+   "url": "https://www.sec.gov/Archives/edgar/data/1465740/000146574024000200/two-20241111.htm",
+   "quote": "On November 11, 2024, the Board of Directors of Two Harbors Investment Corp. (the \"Company\") approved the appointment of Travis Swenson as Chief Financial Officer of the Company, with an effective date of May 5, 2025 (the \"Effective Date\")."
+  },
+  {
+   "id": 12,
+   "k": "cfo",
+   "cik": 1650132,
+   "name": "Four Corners Property Trust, Inc.",
+   "filed": "2024-03-07",
+   "url": "https://www.sec.gov/Archives/edgar/data/1650132/000165013224000049/fcpt-20240307.htm",
+   "quote": "Gerald R. Morgan, the Chief Financial Officer of the Company, will retire from employment with the Company as the Chief Financial Officer effective as of May 3, 2024 (such date, the \"Effective Date\")."
+  },
+  {
+   "id": 13,
+   "k": "ceo",
+   "cik": 1039065,
+   "name": "OSI SYSTEMS INC",
+   "filed": "2024-12-05",
+   "url": "https://www.sec.gov/Archives/edgar/data/1039065/000110465924125946/tm2430239d1_8k.htm",
+   "quote": "On December 4, 2024, the board of directors (the \"Board\") of OSI Systems, Inc. (the \"Company\") appointed Ajay Mehra, Executive Vice President of the Company and President of the OSI Security Division, to succeed Deepak Chopra as President and Chief Executive Officer effective January 1, 2025."
+  },
+  {
+   "id": 14,
+   "k": "ceo",
+   "cik": 1327811,
+   "name": "Workday, Inc.",
+   "filed": "2024-01-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1327811/000132781124000024/wday-20240126.htm",
+   "quote": "Carl Eschenbach, Workday's Co-Chief Executive Officer, will serve as Workday's sole Chief Executive Officer effective the Transition Date."
+  },
+  {
+   "id": 15,
+   "k": "cfo",
+   "cik": 59478,
+   "name": "ELI LILLY & Co",
+   "filed": "2024-09-09",
+   "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947824000213/lly-20240905.htm",
+   "quote": "On September 9, 2024, Eli Lilly and Company (the \"Company\" or \"Lilly\") announced that the Board of Directors of the Company elected Lucas Montarce, age 47, as executive vice president and chief financial officer of the Company following an internal and external search performed across industries."
+  },
+  {
+   "id": 16,
+   "k": "ceo",
+   "cik": 1932393,
+   "name": "GE HealthCare Technologies Inc.",
+   "filed": "2024-04-15",
+   "url": "https://www.sec.gov/Archives/edgar/data/1932393/000193239324000027/gehc-20240409.htm",
+   "quote": "On April 9, 2024, Jan Makela, Chief Executive Officer, Imaging, notified GE HealthCare Technologies Inc. (the \"Company\") that he will be resigning from his role at the Company to become the chief executive officer of a private company that is not one of the Company's competitors."
+  },
+  {
+   "id": 17,
+   "k": "cfo",
+   "cik": 7084,
+   "name": "Archer-Daniels-Midland Co",
+   "filed": "2024-01-22",
+   "url": "https://www.sec.gov/Archives/edgar/data/7084/000119312524011608/d737314d8k.htm",
+   "quote": "On January 21, 2024, Archer-Daniels-Midland Company (the \"Company\") announced that the Board of Directors of the Company (the \"Board\") has appointed Ismael Roig to serve as the Company's Interim Chief Financial Officer."
+  },
+  {
+   "id": 18,
+   "k": "ceo",
+   "cik": 98362,
+   "name": "TIMKEN CO",
+   "filed": "2024-04-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/98362/000009836224000045/tkr-20240326.htm",
+   "quote": "On March 26, 2024, Richard G. Kyle, President and Chief Executive Officer of The Timken Company (the \"Company\") and member of the Company's Board of Directors (the \"Board\"), notified the Company of his intention to retire from his position as President and Chief Executive Officer."
+  },
+  {
+   "id": 19,
+   "k": "ceo",
+   "cik": 1639825,
+   "name": "PELOTON INTERACTIVE, INC.",
+   "filed": "2024-10-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1639825/000163982524000164/pton-20241025.htm",
+   "quote": "On October 31, 2024, the Company announced that Peter Stern has been appointed as Chief Executive Officer (\"CEO\") and President of the Company, effective as of January 1, 2025."
+  },
+  {
+   "id": 20,
+   "k": "ceo",
+   "cik": 1601548,
+   "name": "V2X, Inc.",
+   "filed": "2024-05-13",
+   "url": "https://www.sec.gov/Archives/edgar/data/1601548/000114036124025563/ef2008957_8k.htm",
+   "quote": "On May 13, 2024, the Board of Directors (the \"Board\") of V2X, Inc. (the \"Company\") announced the appointment of Mr. Jeremy Wensinger as President, Chief Executive Officer (\"CEO\"), and a Class III Director of the Board, effective June 17, 2024."
+  },
+  {
+   "id": 21,
+   "k": "ceo",
+   "cik": 1306830,
+   "name": "Celanese Corp",
+   "filed": "2024-03-14",
+   "url": "https://www.sec.gov/Archives/edgar/data/1306830/000130683024000079/ce-20240312.htm",
+   "quote": "On March 12, 2024, William M. Brown notified the Board of Directors (the \"Board\") of Celanese Corporation (the \"Company\") that, given the anticipated responsibilities and time commitment associated with his appointment as Chief Executive Officer of 3M Company, he has decided not to stand for re-election at the Company's 2024 Annual Meeting of Shareholders."
+  },
+  {
+   "id": 22,
+   "k": "ceo",
+   "cik": 78814,
+   "name": "PITNEY BOWES INC /DE/",
+   "filed": "2024-05-23",
+   "url": "https://www.sec.gov/Archives/edgar/data/78814/000007881424000037/pbi-20240521.htm",
+   "quote": "The separation of Mr. Dies as Interim Chief Executive Officer of the Company was not due to any disagreement with the Company."
+  },
+  {
+   "id": 23,
+   "k": "cfo",
+   "cik": 795266,
+   "name": "KB HOME",
+   "filed": "2024-09-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/795266/000079526624000114/kbh-20240925.htm",
+   "quote": "On September 25, 2024, Jeff J. Kaminski notified KB Home of his intention to retire as Executive Vice President and Chief Financial Officer in early 2025, after more than 14 years of service."
+  },
+  {
+   "id": 24,
+   "k": "ceo",
+   "cik": 90896,
+   "name": "Champion Homes, Inc.",
+   "filed": "2024-12-13",
+   "url": "https://www.sec.gov/Archives/edgar/data/90896/000119312524278608/d803635d8k.htm",
+   "quote": "On December 13, 2024, the Board of Directors (the \"Board\") of Champion Homes, Inc. (the \"Company\") appointed Timothy Larson as President and Chief Executive Officer (\"CEO\") of the Company, effective immediately, succeeding Mark Yost."
+  },
+  {
+   "id": 25,
+   "k": "ceo",
+   "cik": 1362468,
+   "name": "Allegiant Travel CO",
+   "filed": "2024-07-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1362468/000136246824000034/algt-20240708.htm",
+   "quote": "On July 8, 2024, the Board of Directors elected Gregory C. Anderson to serve as the Company's chief executive officer effective as of September 1, 2024."
+  },
+  {
+   "id": 26,
+   "k": "cfo",
+   "cik": 1350593,
+   "name": "Mueller Water Products, Inc.",
+   "filed": "2024-09-05",
+   "url": "https://www.sec.gov/Archives/edgar/data/1350593/000135059324000066/mwa-20240905.htm",
+   "quote": "On September 5, 2024, Mueller Water Products, Inc. (the \"Company\") entered into a letter agreement (the \"Letter Agreement\") with Steven S. Heinrichs, the Company's Chief Financial Officer and Chief Legal and Compliance Officer, pursuant to which Mr. Heinrichs will transition from his position as Chief Financial Officer and Chief Legal and Compliance Officer of the Company to the position of Senior Advisor to the …"
+  },
+  {
+   "id": 27,
+   "k": "ceo",
+   "cik": 1428336,
+   "name": "HEALTHEQUITY, INC.",
+   "filed": "2024-11-12",
+   "url": "https://www.sec.gov/Archives/edgar/data/1428336/000142833624000104/hqy-20241111.htm",
+   "quote": "On November 12, 2024, HealthEquity, Inc. (the \"Company\") announced that Jon Kessler, President & Chief Executive Officer of the Company and a member of the Board of Directors (the \"Board\"), will retire from his employment with the Company, effective January 6, 2025, and from the Board, effective April 30, 2025."
+  },
+  {
+   "id": 28,
+   "k": "cfo",
+   "cik": 64040,
+   "name": "S&P Global Inc.",
+   "filed": "2024-10-15",
+   "url": "https://www.sec.gov/Archives/edgar/data/64040/000006404024000169/spgi-20241015.htm",
+   "quote": "On October 15, 2024, S&P Global Inc. (the \"Company\") announced the appointment of Eric Aboaf, age 60, as Chief Financial Officer."
+  },
+  {
+   "id": 29,
+   "k": "cfo",
+   "cik": 850141,
+   "name": "HORACE MANN EDUCATORS CORP /DE/",
+   "filed": "2024-09-23",
+   "url": "https://www.sec.gov/Archives/edgar/data/850141/000162828024041074/hmn-20240923.htm",
+   "quote": "On September 17, 2024, Horace Mann Educators Corporation (the \"Company\") approved the appointment of Ryan Greenier, 42, as Executive Vice President and Chief Financial Officer, effective October 1, 2024, succeeding Bret Conklin."
+  },
+  {
+   "id": 30,
+   "k": "cfo",
+   "cik": 310142,
+   "name": "SENSIENT TECHNOLOGIES CORP",
+   "filed": "2024-02-08",
+   "url": "https://www.sec.gov/Archives/edgar/data/310142/000114036124006470/ef20020966_8k.htm",
+   "quote": "On February 6, 2024, Stephen J. Rolfs, Senior Vice President and Chief Financial Officer of the Company, provided notice of his intent to retire from his employment with the Company on June 30, 2024."
+  },
+  {
+   "id": 31,
+   "k": "ceo",
+   "cik": 1839341,
+   "name": "Core Scientific, Inc./tx",
+   "filed": "2024-01-23",
+   "url": "https://www.sec.gov/Archives/edgar/data/1839341/000119312524013078/d661343d8k.htm",
+   "quote": "The New Board Members were selected as directors in accordance with the terms of the Plan and the Confirmation Order, which provide for a Board of seven members and three classes of directors, including (i) Class 1, consisting of Adam Sullivan, as Chief Executive Officer of the Company, and Jarrod Patten, selected by the Equity Committee; (ii) Class 2, consisting of Jeff Booth and Eric Weiss, each selected by the …"
+  },
+  {
+   "id": 32,
+   "k": "ceo",
+   "cik": 794367,
+   "name": "Macy's, Inc.",
+   "filed": "2024-02-02",
+   "url": "https://www.sec.gov/Archives/edgar/data/794367/000079436724000010/n-20240202.htm",
+   "quote": "On February 2, 2024, Macy's, Inc. (\"Macy's\" or the \"Company\") announced that its Board of Directors elected Tony Spring, age 58, Chief Executive Officer and Chairman of the Board-Elect of the Company, effective February 4, 2024, consistent with the leadership succession plan announced in March 2023."
+  },
+  {
+   "id": 33,
+   "k": "cfo",
+   "cik": 1564902,
+   "name": "United Parks & Resorts Inc.",
+   "filed": "2024-10-08",
+   "url": "https://www.sec.gov/Archives/edgar/data/1564902/000095017024113580/prks-20241002.htm",
+   "quote": "On October 8, 2024, United Parks & Resorts Inc. (the \"Company\") announced the appointment of Mr. James Mikolaichik as Chief Financial Officer and Treasurer of the Company, effective as of November 11, 2024 (the \"Effective Date\")."
+  },
+  {
+   "id": 34,
+   "k": "cfo",
+   "cik": 896622,
+   "name": "APTARGROUP, INC.",
+   "filed": "2024-07-25",
+   "url": "https://www.sec.gov/Archives/edgar/data/896622/000110465924082706/tm2420114d1_8k.htm",
+   "quote": "On July 22, 2024, Robert W. Kuhn, Executive Vice President, Chief Financial Officer and Chief Accounting Officer of AptarGroup, Inc. (the \"Company\"), notified the Company that he will retire as the Company's Executive Vice President and Chief Financial Officer on December 31, 2024, following the expiration of his employment agreement, and will retire as the Company's principal accounting officer on July 31, 2024."
+  },
+  {
+   "id": 35,
+   "k": "ceo",
+   "cik": 1810806,
+   "name": "Unity Software Inc.",
+   "filed": "2024-05-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/1810806/000181080624000085/unity-20240430.htm",
+   "quote": "On May 1, 2024, Unity Software Inc. (the \"Company\") announced the appointment of Matthew S. Bromberg, age 57, to serve as the Company's Chief Executive Officer and President and as a member of the Company's board of directors (the \"Board\"), effective as of May 15, 2024."
+  },
+  {
+   "id": 36,
+   "k": "ceo",
+   "cik": 1286139,
+   "name": "LEGALZOOM.COM, INC.",
+   "filed": "2024-07-10",
+   "url": "https://www.sec.gov/Archives/edgar/data/1286139/000119312524176824/d843790d8k.htm",
+   "quote": "On July 8, 2024, the Company's Board of the Directors (the \"Board\") appointed Jeffrey Stibel, who currently serves as Chair of the Board, to serve as Chief Executive Officer of the Company, effective July 9, 2024."
+  },
+  {
+   "id": 37,
+   "k": "cfo",
+   "cik": 1368514,
+   "name": "ADMA BIOLOGICS, INC.",
+   "filed": "2024-07-26",
+   "url": "https://www.sec.gov/Archives/edgar/data/1368514/000114036124034440/ef20033085_8k.htm",
+   "quote": "Effective July 24, 2024 (the \"Effective Date\"), Brad Tade, former Vice President, Financial Operations of ADMA Biologics, Inc. (the \"Company\"), was promoted to Chief Financial Officer and Treasurer of the Company (the \"Promotion\")."
+  },
+  {
+   "id": 38,
+   "k": "ceo",
+   "cik": 50863,
+   "name": "INTEL CORP",
+   "filed": "2024-12-05",
+   "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086324000180/intc-20241204.htm",
+   "quote": "In November 2024, he agreed to serve as interim CEO at and president at Microchip Technology."
+  },
+  {
+   "id": 39,
+   "k": "cfo",
+   "cik": 885550,
+   "name": "CREDIT ACCEPTANCE CORP",
+   "filed": "2024-01-25",
+   "url": "https://www.sec.gov/Archives/edgar/data/885550/000088555024000009/cacc-20240123.htm",
+   "quote": "On January 23, 2024, upon Mr. Martin's appointment as the Company's Chief Financial Officer, Kenneth S. Booth, the Company's Chief Executive Officer, ceased to serve as the Company's principal financial officer."
+  },
+  {
+   "id": 40,
+   "k": "ceo",
+   "cik": 1639825,
+   "name": "PELOTON INTERACTIVE, INC.",
+   "filed": "2024-05-02",
+   "url": "https://www.sec.gov/Archives/edgar/data/1639825/000163982524000056/pton-20240427.htm",
+   "quote": "On May 2, 2024, the Company announced that Karen Boone, current Chairperson of the Board, and Chris Bruzzo, a Board director, have been appointed as Interim Co-CEOs and co-Presidents of the Company, and that Jay Hoag, a Board director, has been named Chairperson of the Board, effective May 2, 2024."
+  },
+  {
+   "id": 41,
+   "k": "cfo",
+   "cik": 910073,
+   "name": "FLAGSTAR BANK, NATIONAL ASSOCIATION",
+   "filed": "2024-12-16",
+   "url": "https://www.sec.gov/Archives/edgar/data/910073/000119312524278733/d904625d8k.htm",
+   "quote": "On December 13, 2024, the Company announced that Lee M. Smith will be appointed Senior Executive Vice President and Chief Financial Officer of the Company and the Bank, effective December 27, 2024."
+  },
+  {
+   "id": 42,
+   "k": "cfo",
+   "cik": 901491,
+   "name": "PAPA JOHNS INTERNATIONAL INC",
+   "filed": "2024-08-05",
+   "url": "https://www.sec.gov/Archives/edgar/data/901491/000162828024034527/pzza-20240731.htm",
+   "quote": "Mr. Thanawala has resumed his role as the Company's Chief Financial Officer."
+  },
+  {
+   "id": 43,
+   "k": "ceo",
+   "cik": 816956,
+   "name": "CONMED Corp",
+   "filed": "2024-10-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/816956/000119312524247545/d905685d8k.htm",
+   "quote": "On October 30, 2024, the Company announced that, effective as of January 1, 2025, the Board of Directors of the Company (the \"Board\") has appointed Pat Beyer as President and Chief Executive Officer (\"CEO\") of the Company and as a member of the Board."
+  },
+  {
+   "id": 44,
+   "k": "cfo",
+   "cik": 5272,
+   "name": "AMERICAN INTERNATIONAL GROUP, INC.",
+   "filed": "2024-09-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/5272/000000527224000101/aig-20240918.htm",
+   "quote": "On September 18, 2024, American International Group, Inc. (\"AIG\" or the \"Company\") announced that Keith Walsh, age 50, will serve as Executive Vice President and Chief Financial Officer, effective October 21, 2024."
+  },
+  {
+   "id": 45,
+   "k": "ceo",
+   "cik": 64040,
+   "name": "S&P Global Inc.",
+   "filed": "2024-06-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/64040/000006404024000141/spgi-20240627.htm",
+   "quote": "On June 27, 2024, S&P Global Inc. (the \"Company\") announced that Douglas L. Peterson will be retiring as Chief Executive Officer and President of the Company, effective as of November 1, 2024, and thereafter is expected to serve as an employee and Senior Advisor until December 31, 2025."
+  },
+  {
+   "id": 46,
+   "k": "ceo",
+   "cik": 1397911,
+   "name": "LPL Financial Holdings Inc.",
+   "filed": "2024-10-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/1397911/000119312524230215/d844936d8k.htm",
+   "quote": "The Company also announced that Rich Steinmeier, currently the Managing Director, Chief Growth Officer of LPL Financial LLC, a subsidiary of the Company (\"LPL Financial\"), has been appointed as the Company's Interim Chief Executive Officer, effective immediately."
+  },
+  {
+   "id": 47,
+   "k": "ceo",
+   "cik": 1784970,
+   "name": "Next Technology Holding Inc.",
+   "filed": "2024-01-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/1784970/000109991024000008/wetg_8k.htm",
+   "quote": "On December 28, 2023, Mr. Hechun Wei tendered his resignation as the Chief Executive Officer of WeTrade Group Inc. (the \"Company\"), effective from December 28, 2023."
+  },
+  {
+   "id": 48,
+   "k": "cfo",
+   "cik": 1522727,
+   "name": "USA Compression Partners, LP",
+   "filed": "2024-10-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/1522727/000152272724000040/usac-20241029.htm",
+   "quote": "On October 29, 2024, the board of directors of USA Compression GP, LLC (the \"Company\"), the general partner of USA Compression Partners, LP (the \"Partnership\"), appointed Christopher M. Paulsen to the position of Vice President, Chief Financial Officer and Treasurer of the Company, effective November 18, 2024."
+  },
+  {
+   "id": 49,
+   "k": "cfo",
+   "cik": 1278021,
+   "name": "MARKETAXESS HOLDINGS INC",
+   "filed": "2024-02-26",
+   "url": "https://www.sec.gov/Archives/edgar/data/1278021/000119312524045398/d798718d8k.htm",
+   "quote": "On February 21, 2024, MarketAxess Holdings Inc. (the \"Company\") appointed Ilene Fiszel Bieler as Chief Financial Officer of the Company and to act as the Company's principal financial officer for purposes of the Company's filings with the U.S. Securities and Exchange Commission (the \"SEC\"), effective on her start date with the Company, which is currently expected to be May 22, 2024 (the \"Effective Date\")."
+  },
+  {
+   "id": 50,
+   "k": "cfo",
+   "cik": 1652130,
+   "name": "Intellia Therapeutics, Inc.",
+   "filed": "2024-06-26",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652130/000119312524168545/d822257d8k.htm",
+   "quote": "On June 26, 2024, Intellia Therapeutics, Inc. (the \"Company\") announced the appointment, effective July 22, 2024 (\"Start Date\"), of Edward Dulac to serve as Executive Vice President and Chief Financial Officer (\"CFO\"), treasurer and principal financial officer of the Company."
+  },
+  {
+   "id": 51,
+   "k": "cfo",
+   "cik": 1674168,
+   "name": "Hilton Grand Vacations Inc.",
+   "filed": "2024-03-28",
+   "url": "https://www.sec.gov/Archives/edgar/data/1674168/000114036124016165/ef20025435_8k.htm",
+   "quote": "On March 28, 2024, the Board of Directors (the \"Board\") of Hilton Grand Vacations Inc. (the \"Company\") approved the promotion and appointment of Daniel J. Mathewes, the Company's current Senior Executive Vice President and Chief Financial Officer, as the Company's President and Chief Financial Officer effective as of April 1, 2024."
+  },
+  {
+   "id": 52,
+   "k": "cfo",
+   "cik": 1096752,
+   "name": "EDGEWELL PERSONAL CARE Co",
+   "filed": "2024-08-06",
+   "url": "https://www.sec.gov/Archives/edgar/data/1096752/000162828024034930/epc-20240731.htm",
+   "quote": "Also on August 6, 2024, the Board appointed Francesca Weissman, age 49, Chief Financial Officer and designated her as the Company's principal financial officer, effective December 1, 2024, succeeding Mr. Sullivan in the role."
+  },
+  {
+   "id": 53,
+   "k": "ceo",
+   "cik": 1958140,
+   "name": "Atlanta Braves Holdings, Inc.",
+   "filed": "2024-08-23",
+   "url": "https://www.sec.gov/Archives/edgar/data/1958140/000110465924092242/tm2422424d1_8k.htm",
+   "quote": "On August 21, 2024, Gregory B. Maffei notified the Company of his resignation as President, Chief Executive Officer, Chairman of the Board and a director of the Company effective August 31, 2024."
+  },
+  {
+   "id": 54,
+   "k": "cfo",
+   "cik": 912562,
+   "name": "GIBRALTAR INDUSTRIES, INC.",
+   "filed": "2024-02-21",
+   "url": "https://www.sec.gov/Archives/edgar/data/912562/000091256224000009/rock-20240221.htm",
+   "quote": "On February 18, 2024, Timothy F. Murphy, Senior Vice President and Chief Financial Officer, informed the Company of his plans to retire in early 2025."
+  },
+  {
+   "id": 55,
+   "k": "ceo",
+   "cik": 720005,
+   "name": "RAYMOND JAMES FINANCIAL INC",
+   "filed": "2024-05-24",
+   "url": "https://www.sec.gov/Archives/edgar/data/720005/000072000524000042/rjf-20240520.htm",
+   "quote": "Mr. Oorlog will thereby succeed President Paul M. Shoukry in the role of chief financial officer as part of a planned transition in which it is expected that Mr. Shoukry will be appointed chief executive officer of the Company."
+  },
+  {
+   "id": 56,
+   "k": "ceo",
+   "cik": 50863,
+   "name": "INTEL CORP",
+   "filed": "2024-12-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086324000173/intc-20241201.htm",
+   "quote": "On December 1, 2024, Patrick Gelsinger, Chief Executive Officer and director of Intel Corporation (the \"Company\"), resigned from the Company and the Board of Directors (the \"Board\"), effective immediately."
+  },
+  {
+   "id": 57,
+   "k": "ceo",
+   "cik": 884614,
+   "name": "UGI CORP /PA/",
+   "filed": "2024-10-15",
+   "url": "https://www.sec.gov/Archives/edgar/data/884614/000155837024013284/ugi-20241015x8k.htm",
+   "quote": "On October 15, 2024, UGI Corporation (the \"Company\") announced that the Board of Directors (the \"Board\") of the Company appointed Robert Flexon as President and Chief Executive Officer, effective November 1, 2024."
+  },
+  {
+   "id": 58,
+   "k": "cfo",
+   "cik": 1383312,
+   "name": "BROADRIDGE FINANCIAL SOLUTIONS, INC.",
+   "filed": "2024-06-04",
+   "url": "https://www.sec.gov/Archives/edgar/data/1383312/000114036124028772/ef20030574_8k.htm",
+   "quote": "On May 31, 2024, Edmund Reese, Vice President and Chief Financial Officer of Broadridge Financial Solutions, Inc. (\"Broadridge\" or the \"Company\"), informed the Company that he is resigning to pursue other career opportunities, effective June 30, 2024."
+  },
+  {
+   "id": 59,
+   "k": "cfo",
+   "cik": 851205,
+   "name": "COGNEX CORP",
+   "filed": "2024-03-15",
+   "url": "https://www.sec.gov/Archives/edgar/data/851205/000085120524000032/cgnx-20240313.htm",
+   "quote": "On March 13, 2024, the Board of Directors of Cognex Corporation (the \"Company\") designated Laura MacDonald, Vice President of Finance, as the Company's principal financial officer and principal accounting officer on an interim basis, effective March 15, 2024."
+  },
+  {
+   "id": 60,
+   "k": "cfo",
+   "cik": 1384905,
+   "name": "RingCentral, Inc.",
+   "filed": "2024-09-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/1384905/000138490524000051/rng-20240827.htm",
+   "quote": "On August 27, 2024, Sonalee Parekh informed RingCentral, Inc. (the \"Company\") of her intention to resign as the Company's Chief Financial Officer and as the Company's principal financial officer under Section 16a-1(f) of the Securities Exchange Act of 1934, as amended (the \"Exchange Act\"), effective September 10, 2024, to accept a Chief Financial Officer role at a public company that is not a competitor, supplier …"
+  }
+ ],
+ "none_sample": [
+  {
+   "id": 1,
+   "cik": 1734342,
+   "name": "Amerant Bancorp Inc.",
+   "filed": "2024-01-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/1734342/000173434224000002/amtb-20240103.htm"
+  },
+  {
+   "id": 2,
+   "cik": 1261333,
+   "name": "DOCUSIGN, INC.",
+   "filed": "2024-01-16",
+   "url": "https://www.sec.gov/Archives/edgar/data/1261333/000126133324000008/docu-20240109.htm"
+  },
+  {
+   "id": 3,
+   "cik": 827054,
+   "name": "MICROCHIP TECHNOLOGY INC",
+   "filed": "2024-08-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/827054/000082705424000138/mchp-20240801.htm"
+  },
+  {
+   "id": 4,
+   "cik": 1227654,
+   "name": "COMPASS MINERALS INTERNATIONAL INC",
+   "filed": "2024-06-25",
+   "url": "https://www.sec.gov/Archives/edgar/data/1227654/000122765424000128/cmp-20240621.htm"
+  },
+  {
+   "id": 5,
+   "cik": 1411579,
+   "name": "AMC ENTERTAINMENT HOLDINGS, INC.",
+   "filed": "2024-09-16",
+   "url": "https://www.sec.gov/Archives/edgar/data/1411579/000141157924000064/amc-20240912x8k.htm"
+  },
+  {
+   "id": 6,
+   "cik": 860413,
+   "name": "FIRST INTERSTATE BANCSYSTEM INC",
+   "filed": "2024-04-04",
+   "url": "https://www.sec.gov/Archives/edgar/data/860413/000086041324000047/fibk-20240402.htm"
+  },
+  {
+   "id": 7,
+   "cik": 1587523,
+   "name": "Knowles Corp",
+   "filed": "2023-12-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/1587523/000158752323000084/kn-20231220.htm"
+  },
+  {
+   "id": 8,
+   "cik": 317540,
+   "name": "Coca-Cola Consolidated, Inc.",
+   "filed": "2024-02-22",
+   "url": "https://www.sec.gov/Archives/edgar/data/317540/000119312524042853/d765405d8k.htm"
+  },
+  {
+   "id": 9,
+   "cik": 810136,
+   "name": "PHOTRONICS INC",
+   "filed": "2024-10-04",
+   "url": "https://www.sec.gov/Archives/edgar/data/810136/000114036124042827/ef20036709_8k.htm"
+  },
+  {
+   "id": 10,
+   "cik": 93556,
+   "name": "STANLEY BLACK & DECKER, INC.",
+   "filed": "2024-05-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/93556/000119312524126340/d664946d8k.htm"
+  },
+  {
+   "id": 11,
+   "cik": 1915657,
+   "name": "HF Sinclair Corp",
+   "filed": "2024-02-12",
+   "url": "https://www.sec.gov/Archives/edgar/data/1915657/000191565724000024/dino-20240212.htm"
+  },
+  {
+   "id": 12,
+   "cik": 1792044,
+   "name": "Viatris Inc",
+   "filed": "2024-12-06",
+   "url": "https://www.sec.gov/Archives/edgar/data/1792044/000119312524272562/d840460d8k.htm"
+  },
+  {
+   "id": 13,
+   "cik": 1210677,
+   "name": "FIRST ADVANTAGE CORP",
+   "filed": "2024-09-11",
+   "url": "https://www.sec.gov/Archives/edgar/data/1210677/000095017024105519/fa-20240910.htm"
+  },
+  {
+   "id": 14,
+   "cik": 1057706,
+   "name": "FIRST BANCORP /PR/",
+   "filed": "2024-03-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/1057706/000114036124015405/ef20025235_8k.htm"
+  },
+  {
+   "id": 15,
+   "cik": 1805077,
+   "name": "Eos Energy Enterprises, Inc.",
+   "filed": "2024-01-19",
+   "url": "https://www.sec.gov/Archives/edgar/data/1805077/000180507724000005/eose-20240117.htm"
+  },
+  {
+   "id": 16,
+   "cik": 14272,
+   "name": "BRISTOL MYERS SQUIBB CO",
+   "filed": "2024-03-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/14272/000114036124013978/ef20024402_8k.htm"
+  },
+  {
+   "id": 17,
+   "cik": 1158463,
+   "name": "JETBLUE AIRWAYS CORP",
+   "filed": "2024-01-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/1158463/000115846324000003/jblu-20240129.htm"
+  },
+  {
+   "id": 18,
+   "cik": 1842022,
+   "name": "DT Midstream, Inc.",
+   "filed": "2023-12-22",
+   "url": "https://www.sec.gov/Archives/edgar/data/1842022/000094787123001176/ss2851843_8k.htm"
+  },
+  {
+   "id": 19,
+   "cik": 1070235,
+   "name": "BLACKBERRY Ltd",
+   "filed": "2024-05-06",
+   "url": "https://www.sec.gov/Archives/edgar/data/1070235/000107023524000063/bbry-20240501.htm"
+  },
+  {
+   "id": 20,
+   "cik": 871763,
+   "name": "ManpowerGroup Inc.",
+   "filed": "2024-12-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/871763/000095017024137883/man-20241218.htm"
+  },
+  {
+   "id": 21,
+   "cik": 310354,
+   "name": "STANDEX INTERNATIONAL CORP/DE/",
+   "filed": "2024-01-04",
+   "url": "https://www.sec.gov/Archives/edgar/data/310354/000143774924000537/sxi20240104_8k.htm"
+  },
+  {
+   "id": 22,
+   "cik": 1901440,
+   "name": "UL Solutions Inc.",
+   "filed": "2024-08-22",
+   "url": "https://www.sec.gov/Archives/edgar/data/1901440/000190144024000015/uls-20240817.htm"
+  },
+  {
+   "id": 23,
+   "cik": 858877,
+   "name": "CISCO SYSTEMS, INC.",
+   "filed": "2024-05-15",
+   "url": "https://www.sec.gov/Archives/edgar/data/858877/000119312524139371/d826117d8k.htm"
+  },
+  {
+   "id": 24,
+   "cik": 1493594,
+   "name": "MACOM Technology Solutions Holdings, Inc.",
+   "filed": "2024-01-04",
+   "url": "https://www.sec.gov/Archives/edgar/data/1493594/000149359424000003/mtsi-20240104.htm"
+  },
+  {
+   "id": 25,
+   "cik": 936468,
+   "name": "LOCKHEED MARTIN CORP",
+   "filed": "2024-05-24",
+   "url": "https://www.sec.gov/Archives/edgar/data/936468/000093646824000066/lmt-20240521.htm"
+  },
+  {
+   "id": 26,
+   "cik": 1136893,
+   "name": "Fidelity National Information Services, Inc.",
+   "filed": "2024-02-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/1136893/000119312524021392/d761353d8k.htm"
+  },
+  {
+   "id": 27,
+   "cik": 97134,
+   "name": "TENNANT CO",
+   "filed": "2024-05-02",
+   "url": "https://www.sec.gov/Archives/edgar/data/97134/000110465924056371/tm2413353d1_8k.htm"
+  },
+  {
+   "id": 28,
+   "cik": 354647,
+   "name": "CVB FINANCIAL CORP",
+   "filed": "2024-11-26",
+   "url": "https://www.sec.gov/Archives/edgar/data/354647/000119312524265309/d866038d8k.htm"
+  },
+  {
+   "id": 29,
+   "cik": 19617,
+   "name": "JPMORGAN CHASE & CO",
+   "filed": "2024-05-23",
+   "url": "https://www.sec.gov/Archives/edgar/data/19617/000001961724000411/jpm-20240521.htm"
+  },
+  {
+   "id": 30,
+   "cik": 894405,
+   "name": "ARCBEST CORP /TX/",
+   "filed": "2024-09-26",
+   "url": "https://www.sec.gov/Archives/edgar/data/894405/000155837024013027/arcb-20240923x8k.htm"
+  },
+  {
+   "id": 31,
+   "cik": 1000753,
+   "name": "INSPERITY, INC.",
+   "filed": "2024-05-23",
+   "url": "https://www.sec.gov/Archives/edgar/data/1000753/000100075324000039/nsp-20240521.htm"
+  },
+  {
+   "id": 32,
+   "cik": 1636282,
+   "name": "Spyre Therapeutics, Inc.",
+   "filed": "2024-02-05",
+   "url": "https://www.sec.gov/Archives/edgar/data/1636282/000119312524023462/d732838d8k.htm"
+  },
+  {
+   "id": 33,
+   "cik": 1076930,
+   "name": "NOVANTA INC",
+   "filed": "2024-08-23",
+   "url": "https://www.sec.gov/Archives/edgar/data/1076930/000095017024100196/novt-20240822.htm"
+  },
+  {
+   "id": 34,
+   "cik": 82811,
+   "name": "REGAL REXNORD CORP",
+   "filed": "2024-01-12",
+   "url": "https://www.sec.gov/Archives/edgar/data/82811/000008281124000002/rrx-20240110.htm"
+  },
+  {
+   "id": 35,
+   "cik": 1389170,
+   "name": "Targa Resources Corp.",
+   "filed": "2024-02-28",
+   "url": "https://www.sec.gov/Archives/edgar/data/1389170/000119312524050717/d752282d8k.htm"
+  },
+  {
+   "id": 36,
+   "cik": 912593,
+   "name": "SUN COMMUNITIES INC",
+   "filed": "2024-03-21",
+   "url": "https://www.sec.gov/Archives/edgar/data/912593/000091259324000137/sui-20240315.htm"
+  },
+  {
+   "id": 37,
+   "cik": 1674101,
+   "name": "Vertiv Holdings Co",
+   "filed": "2024-04-04",
+   "url": "https://www.sec.gov/Archives/edgar/data/1674101/000162828024014885/vrt-20240329.htm"
+  },
+  {
+   "id": 38,
+   "cik": 102729,
+   "name": "VALMONT INDUSTRIES INC",
+   "filed": "2024-10-28",
+   "url": "https://www.sec.gov/Archives/edgar/data/102729/000010272924000050/vmi-20241027x8k.htm"
+  },
+  {
+   "id": 39,
+   "cik": 1591698,
+   "name": "Paylocity Holding Corp",
+   "filed": "2024-09-16",
+   "url": "https://www.sec.gov/Archives/edgar/data/1591698/000159169824000239/pcty-20240911.htm"
+  },
+  {
+   "id": 40,
+   "cik": 62996,
+   "name": "MASCO CORP /DE/",
+   "filed": "2024-06-10",
+   "url": "https://www.sec.gov/Archives/edgar/data/62996/000006299624000021/mas-20240607.htm"
+  }
+ ]
+}
