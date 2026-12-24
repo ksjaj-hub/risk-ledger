@@ -1,5 +1,5 @@
 {
- "checked_at_utc": "2026-12-23T15:10Z",
+ "checked_at_utc": "2026-12-24T03:09Z",
  "passed": 30,
  "total": 31,
  "checks": [
@@ -56,7 +56,7 @@
    "area": "content",
    "id": "freshness",
    "pass": false,
-   "now": "6/22 open cards reviewed in the last 7 days",
+   "now": "5/22 open cards reviewed in the last 7 days",
    "bar": "all open cards"
   },
   {
