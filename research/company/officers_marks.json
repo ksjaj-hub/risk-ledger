@@ -1,0 +1,543 @@
+{
+ "reader": "The AI model that wrote the rules. Read on sec.gov on 2026-12-24.",
+ "marks": [
+  {
+   "id": 1,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 2,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 3,
+   "news": false,
+   "office": true,
+   "quote": false,
+   "why": "The finance chief stays; only the task of principal accounting officer goes to somebody else."
+  },
+  {
+   "id": 4,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 5,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 6,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 7,
+   "news": false,
+   "office": true,
+   "quote": true,
+   "why": "A board seat. That Mr. Hsieh becomes chief executive on March 1 is told as a known date; the company had announced it on February 5."
+  },
+  {
+   "id": 8,
+   "news": false,
+   "office": true,
+   "quote": true,
+   "why": "Mr. Otting goes on as chief executive and becomes chairman as well: the same person with a wider title."
+  },
+  {
+   "id": 9,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 10,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 11,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 12,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 13,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 14,
+   "news": false,
+   "office": true,
+   "quote": true,
+   "why": "The filing itself refers to the succession plan it had announced on December 20, 2022; one of two co-chiefs becomes the only one."
+  },
+  {
+   "id": 15,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 16,
+   "news": true,
+   "office": false,
+   "quote": true,
+   "why": "The head of the Imaging business, not of the company."
+  },
+  {
+   "id": 17,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 18,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 19,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 20,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 21,
+   "news": false,
+   "office": false,
+   "quote": true,
+   "why": "A director of Celanese becomes chief executive of 3M."
+  },
+  {
+   "id": 22,
+   "news": true,
+   "office": true,
+   "quote": true,
+   "why": "Called right. An interim chief executive leaves; another interim one is named in the same filing."
+  },
+  {
+   "id": 23,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 24,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 25,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 26,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 27,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 28,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 29,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 30,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 31,
+   "news": false,
+   "office": true,
+   "quote": false,
+   "why": "A list of the directors after the bankruptcy plan. Mr. Sullivan was chief executive already."
+  },
+  {
+   "id": 32,
+   "news": false,
+   "office": true,
+   "quote": true,
+   "why": "The filing itself says that this follows the succession plan announced in March 2023."
+  },
+  {
+   "id": 33,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 34,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 35,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 36,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 37,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 38,
+   "news": false,
+   "office": false,
+   "quote": true,
+   "why": "A new director of Intel is interim chief executive of Microchip."
+  },
+  {
+   "id": 39,
+   "news": true,
+   "office": true,
+   "quote": true,
+   "why": "Called right. The chief executive had been finance chief too; the quote names the new finance chief."
+  },
+  {
+   "id": 40,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 41,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 42,
+   "news": false,
+   "office": true,
+   "quote": true,
+   "why": "Mr. Thanawala was finance chief all along and interim chief executive beside it; he gives the second office up. The change of chief executive in the same filing is another entry."
+  },
+  {
+   "id": 43,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 44,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 45,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 46,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 47,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 48,
+   "news": true,
+   "office": true,
+   "quote": true,
+   "why": "Called right. The officers of this partnership are those of its general partner."
+  },
+  {
+   "id": 49,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 50,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 51,
+   "news": false,
+   "office": true,
+   "quote": true,
+   "why": "Mr. Mathewes stays finance chief and becomes president as well: the same person with a wider title."
+  },
+  {
+   "id": 52,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 53,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 54,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 55,
+   "news": false,
+   "office": true,
+   "quote": false,
+   "why": "The news is the new finance chief. That Mr. Shoukry is to become chief executive is only expected, part of a planned transition told before."
+  },
+  {
+   "id": 56,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 57,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 58,
+   "news": true,
+   "office": true,
+   "quote": true
+  },
+  {
+   "id": 59,
+   "news": true,
+   "office": true,
+   "quote": true,
+   "why": "Called right. The filing says principal financial officer, for the time being, in place of the finance chief who left."
+  },
+  {
+   "id": 60,
+   "news": true,
+   "office": true,
+   "quote": true
+  }
+ ],
+ "none": [
+  {
+   "id": 1,
+   "missed": false
+  },
+  {
+   "id": 2,
+   "missed": false
+  },
+  {
+   "id": 3,
+   "missed": false
+  },
+  {
+   "id": 4,
+   "missed": false
+  },
+  {
+   "id": 5,
+   "missed": false
+  },
+  {
+   "id": 6,
+   "missed": false
+  },
+  {
+   "id": 7,
+   "missed": false
+  },
+  {
+   "id": 8,
+   "missed": false
+  },
+  {
+   "id": 9,
+   "missed": false
+  },
+  {
+   "id": 10,
+   "missed": false
+  },
+  {
+   "id": 11,
+   "missed": false
+  },
+  {
+   "id": 12,
+   "missed": false
+  },
+  {
+   "id": 13,
+   "missed": false
+  },
+  {
+   "id": 14,
+   "missed": false
+  },
+  {
+   "id": 15,
+   "missed": false
+  },
+  {
+   "id": 16,
+   "missed": false
+  },
+  {
+   "id": 17,
+   "missed": false
+  },
+  {
+   "id": 18,
+   "missed": false
+  },
+  {
+   "id": 19,
+   "missed": false
+  },
+  {
+   "id": 20,
+   "missed": false
+  },
+  {
+   "id": 21,
+   "missed": false
+  },
+  {
+   "id": 22,
+   "missed": false
+  },
+  {
+   "id": 23,
+   "missed": false
+  },
+  {
+   "id": 24,
+   "missed": false
+  },
+  {
+   "id": 25,
+   "missed": false
+  },
+  {
+   "id": 26,
+   "missed": false
+  },
+  {
+   "id": 27,
+   "missed": false
+  },
+  {
+   "id": 28,
+   "missed": false
+  },
+  {
+   "id": 29,
+   "missed": false
+  },
+  {
+   "id": 30,
+   "missed": false
+  },
+  {
+   "id": 31,
+   "missed": false
+  },
+  {
+   "id": 32,
+   "missed": false
+  },
+  {
+   "id": 33,
+   "missed": false
+  },
+  {
+   "id": 34,
+   "missed": false
+  },
+  {
+   "id": 35,
+   "missed": false
+  },
+  {
+   "id": 36,
+   "missed": false
+  },
+  {
+   "id": 37,
+   "missed": false
+  },
+  {
+   "id": 38,
+   "missed": false
+  },
+  {
+   "id": 39,
+   "missed": false
+  },
+  {
+   "id": 40,
+   "missed": false
+  }
+ ]
+}
