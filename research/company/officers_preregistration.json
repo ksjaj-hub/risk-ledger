@@ -1,7 +1,19 @@
 {
  "title": "Chief executives and finance chiefs: how a change is read from an 8-K, and the one reading test before it may go on the page",
  "written_on": "2026-12-23",
- "status": "Committed before the test. The rules are scripts/company_officers.py of the same commit; neither they nor this file change afterwards, unless the test is failed and the kinds stay off the page.",
+ "status": "Committed before the test. First registered on 2026-12-24 in commit ee3025e and changed once, the same day and before any test, on the advice of an independent check (changed_before_the_test). The rules are in the files under program, named by their SHA-256; the test does not start with any other.",
+ "changed_before_the_test": [
+  "The pass mark is 54 of 60, not 51. With 51, rules that are right 80% of the time would have passed in 1 of 5 tests, and rules that are right 85% of the time in 3 of 5. With 54 it is 1 in 30 and 1 in 5. Rules that are right 92% of the time, as these were in practice, pass in 4 of 5.",
+  "A second reader reads 15 of the 60 as well, and what either reader calls wrong is wrong.",
+  "More than 4 missed changes in the 40 other filings fail the test; more than 1 is told on the page. Until then their number decided nothing.",
+  "What may be tested later is said by date, not by method. The list of large companies and the program files are fixed.",
+  "No reading rule changed."
+ ],
+ "program": {
+  "scripts/company_officers.py": "770a127d87970b511ae17a0d617bf3324841e82eddea280c8870b437a43c6b2b",
+  "scripts/company_officers_test.py": "6904e26132e16e139f478066c2fd49c4f50b60f4c32c4e5da54ace0d3dcf1d4a",
+  "scripts/company_text.py": "5485f429b092aa4121adfc66398ab1483e70261b2a0e1b7bff0968b31315dcc0"
+ },
  "what_it_is": "For the companies the site calls large (at least $700 million of shares in public hands on the cover of the last annual report, about 1,880 companies): one sentence, quoted from the company's own 8-K, that says that its chief executive or its finance chief leaves or that a new one is named, with the day and the link.",
  "what_it_is_not": [
   "a judgement whether the change is good or bad",
@@ -30,14 +42,21 @@
   "to": "2024-12-19",
   "seed": 20261223,
   "changes": 60,
-  "pass": 51,
+  "pass": 54,
   "none": 40,
-  "which": "All 8-Ks with item 5.02 filed in that year by the companies that docs/e/index.json of this commit calls large. The rules read them all; of the changes they find (one for each office in a filing), 60 are drawn by the seed, and 40 of the filings in which they find none.",
+  "none_most": 4,
+  "second": 15,
+  "second_reads_all_from": 2,
+  "most_unread_percent": 1,
+  "companies_read": "2026-12-24T06:06Z",
+  "which": "All 8-Ks with item 5.02 filed in that year by the companies that docs/e/index.json calls large in its version read from the SEC's file of 2026-12-24T06:06Z, the one in the commit of this registration. The rules read them all; of the changes they find (one for each office in a filing), 60 are drawn by the seed, and 40 of the filings in which they find none.",
   "seen_before": "No filing of that year was read for item 5.02 while the rules were written. Some 8-Ks of that year were read on 2026-12-23 for other items, in the second test of the other kinds.",
   "how": "python scripts/company_officers_test.py sample, once. Each of the 60 is read on sec.gov, the whole item, and gets three marks. news: the filing tells that somebody leaves the office or is named to it, and does not itself say that this was told before. office: it is the office named on the page, of this company. quote: the sentence as shown says so by itself, with the person or the title that changes. All three must be true.",
   "strict": "In doubt a mark is false. Wrong are also: the same person going on in the office with a wider title or a new contract, a yearly re-election of all officers, a finance chief who is only named principal financial officer as well, a date or detail added to a change told before, a quote that gives only a condition, and an office of a subsidiary. Right are also: somebody for the time being, on a leave or back from one, an interim chief who becomes the lasting one, and a retirement planned for later. A later 8-K/A makes it wrong only when it takes the change back.",
-  "pass_mark": "51 of 60 right (85%). The page would then say how many were right, whatever the number.",
-  "none_marks": "The 40 filings without a finding are read for changes that were missed. Their number is published and decides nothing.",
-  "once": "This is the only test of these rules. If it fails, the sample, the marks and the result are published all the same, the kinds do not go on the page, and no second test follows with the same method."
+  "pass_mark": "54 of 60 right (90%), and at most 4 changes missed in the 40 other filings. The page would then say how many were right, whatever the number.",
+  "none_marks": "The 40 filings without a finding are read for changes that were missed. Their number is published. More than 1 is told on the page beside the result; more than 4 fail the test.",
+  "once": "This is the only test of these rules. If it fails, the sample, the marks and the result are published all the same, and the kinds do not go on the page. New or corrected rules, however small the change, can be tested only on filings made after those rules were committed. The filings of this test's year are seen from then on.",
+  "unread": "When more than 1% of the filings cannot be read, nothing is drawn, and that run is not the test.",
+  "second_reader": "The first reader's marks are committed before anything is counted. Then a second reader, who did not write the rules, reads 15 of the 60 on sec.gov, drawn by the seed plus one, without opening the first marks before. A change is right only when both call it right. If the second reader calls 2 or more of them wrong that the first called right, the second reader reads all 60. Both sets of marks are published. Both readers are AI models that work on this project, not outside auditors."
  }
 }

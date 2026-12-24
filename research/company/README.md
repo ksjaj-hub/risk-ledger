@@ -124,7 +124,7 @@ will probably come out worse.
 
 For large companies (at least $700 million of shares in public hands, about 1,880 companies) the page is to quote the sentence in which a company
 itself says that its chief executive or its finance chief leaves or that a new one is named (8-K, item 5.02). The rules are in
-`scripts/company_officers.py`; the one test and its pass mark, 51 of 60, are in `officers_preregistration.json`. Both were committed before the
+`scripts/company_officers.py`; the one test and its pass mark, 54 of 60, are in `officers_preregistration.json`. Both were committed before the
 test. Until it is passed nothing of this is on the page, and `python scripts/company_officers_test.py --check` fails if it is.
 
 While the rules were written they read 10,556 filings in six sets. In each set that was new to them 92 to 94% of the changes they found were

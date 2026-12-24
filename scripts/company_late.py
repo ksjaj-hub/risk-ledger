@@ -14,7 +14,7 @@ committed before any notice of 2025 or later was looked at.
   python scripts/company_late.py --check            # the table, the registered rules and the results agree, no network
   python scripts/company_late.py --selftest         # the rules on made-up filings, no network
 """
-import argparse, collections, csv, json, math, re, sys, threading, time
+import argparse, collections, csv, hashlib, json, math, re, sys, threading, time
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
 import company_events as ce
@@ -185,10 +185,11 @@ def walk(cs, q, groups=sorts):
 
 
 def measure(W, q):
-    """What was said and what came, for one question: {n, said, came, gap (points), brier}, all and by form."""
+    """What was said and what came, for one question: {n, said, came, gap (points), brier}, all and by form. The gap and the Brier score, which
+    the pass marks are about, are not rounded (nine decimals, so that a second run gives the same file)."""
     def one(P):
         n, said, true = len(P), sum(p for _, p, *_ in P), sum(came(c, q) for c, *_ in P)
-        return {"n": n, "said": round(100 * said / n, 1), "came": round(100 * true / n, 1), "gap": round(100 * (said - true) / n, 1), "brier": round(sum((p - came(c, q)) ** 2 for c, p, *_ in P) / n, 4)}
+        return {"n": n, "said": round(100 * said / n, 1), "came": round(100 * true / n, 1), "gap": round(100 * (said - true) / n, 9), "brier": round(sum((p - came(c, q)) ** 2 for c, p, *_ in P) / n, 9)}
     return {"all": one(W), **{f: one([w for w in W if w[0]["form"] == f]) for f in LEGAL}}
 
 
@@ -213,7 +214,7 @@ def results(cs, first, last):
 
 
 def passed(res):
-    """The registered pass marks: [(what, number, mark, passed)]."""
+    """The registered pass marks: [(what, number, mark, passed)], on the numbers before rounding."""
     m = json.loads(PLAN.read_text(encoding="utf-8"))["pass_marks"]
     out = []
     for q in ASK:
@@ -266,12 +267,22 @@ def both(cs, T):
     return tuple(results([c for c in cs if still(c, k)], T["from"], T["asof"]) for k in (0, 1))
 
 
+def changed(P, names=None):
+    """The program files that are not the registered ones, by their SHA-256."""
+    return [f for f, h in P["program"].items() if (not names or f in names) and hashlib.sha256((ce.ROOT / f).read_bytes()).hexdigest() != h]
+
+
 def test(path):
     """The registered test: every notice from the first day of the test on whose long date has passed. Once."""
     if RESULT.exists():
         sys.exit("the test has been run, and it is run only once")
-    T = json.loads(PLAN.read_text(encoding="utf-8"))["test"]
+    P = json.loads(PLAN.read_text(encoding="utf-8"))
+    if changed(P):
+        sys.exit(f"not the registered program: {changed(P)}")
+    T = P["test"]
     cs, lost = gather(path, T["from"], T["asof"])
+    if len(lost) * 100 > len(cs) * T["most_unread_percent"]:
+        sys.exit(f"{len(lost)} of {len(cs)} notices could not be read. Nothing was compared or written, and this was not the test.")
     cs = [c for c in cs if limit(c, "long") <= T["asof"]]
     save(TESTED, cs)
     res, later = both(load(CASES) + cs, T)
@@ -289,7 +300,7 @@ def show(res):
     for q in ASK:
         for f in ("all", *LEGAL):
             m = res[q][f]
-            print(f"  {q:4} {f:5} n {m['n']:5}  said {m['said']:5}%  came {m['came']:5}%  gap {m['gap']:+5}  Brier {m['brier']}" + (f" (form alone {res[q]['brier_form_only']})" if f == "all" else ""))
+            print(f"  {q:4} {f:5} n {m['n']:5}  said {m['said']:5}%  came {m['came']:5}%  gap {m['gap']:+5.1f}  Brier {m['brier']:.4f}" + (f" (form alone {res[q]['brier_form_only']:.4f})" if f == "all" else ""))
 
 
 # ------------------------------------------------------------------ checks
@@ -344,6 +355,7 @@ def check():
     if P:
         now = {"legal_days": {k: list(v) for k, v in LEGAL.items()}, "extra_days": EXTRA, "slack_days": SLACK, "long_days": LONG, "fewest_cases": LEAST, "recent_cases": RECENT, "missing_days": MISSING}
         bad += [f"{k} differs from the preregistration" for k, v in now.items() if P["constants"].get(k) != v]
+        bad += [f"{f} is not the registered file" for f in changed(P, None if not RESULT.exists() else ["scripts/company_late.py"])]
     if any(not FROM <= c["filed"] < SPLIT or c["said"] not in ("yes", "no", "") or c["closed"] and c["closed"] <= c["filed"] for c in cs):
         bad.append("late_cases.csv: a row that does not belong there")
     if len({c["acc"] for c in cs}) != len(cs):

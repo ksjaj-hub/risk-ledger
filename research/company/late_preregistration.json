@@ -1,7 +1,17 @@
 {
  "title": "Late reports: the odds that a late 10-K or 10-Q still comes in time, how they are made, and the one test before they may go on the page",
  "written_on": "2026-12-23",
- "status": "Committed before the test. The rules are in scripts/company_late.py of the same commit; neither they nor this file change afterwards. Everything here was built on late notices filed from 2015-01-01 to 2024-12-31 (research/company/late_cases.csv, 6,048 notices).",
+ "status": "Committed before the test. First registered on 2026-12-24 in commit 0d8d798 and changed once, the same day and before any test, on the advice of an independent check (changed_before_the_test). The rules are in the files under program, named by their SHA-256; the test does not start with any other. Everything here was built on late notices filed from 2015-01-01 to 2024-12-31 (research/company/late_cases.csv, 6,048 notices).",
+ "changed_before_the_test": [
+  "The pass marks are compared before rounding. Until then the gaps were rounded to one decimal first, so that 5.04 points would have passed.",
+  "A run in which more than 1% of the notices cannot be read stops and is not the test. Until then there was no limit.",
+  "The program files are named by their SHA-256.",
+  "What \"the form alone\" means is written out. Its calculation did not change, nor did any rule of the odds."
+ ],
+ "program": {
+  "scripts/company_late.py": "d6c1745bbbc9c7a40bbcfd1df60808b8cf8596f5c82680f772ba588b59404f20",
+  "scripts/company_text.py": "5485f429b092aa4121adfc66398ab1483e70261b2a0e1b7bff0968b31315dcc0"
+ },
  "what_it_is": "Two odds for each new late notice (Form NT 10-K or NT 10-Q) of a US-listed company: \"ext\", that the report is filed by the end of the extra days of SEC Rule 12b-25 (15 days for a 10-K, 5 for a 10-Q; the SEC then counts it as on time), and \"long\", that it is filed within 90 days of its due date.",
  "what_it_is_not": [
   "a forecast of the share price",
@@ -55,12 +65,15 @@
   "from": "2025-01-01",
   "asof": "2026-12-22",
   "which": "Every notice that fits the rules above, was filed from 2025-01-01 on, and whose 90-day date is on or before 2026-12-22. About 1,290. No sample is drawn and none is left out; one whose text cannot be read counts as a notice that says nothing, and how many there were is told.",
-  "how": "python scripts/company_late.py test, once, on the SEC's bulk file. It walks forward through 2015 to 2026, so a notice of 2026 is judged with the answers of 2025 that were known by then. The same numbers for the notices still unanswered a business day later are given beside it and decide nothing.",
+  "most_unread_percent": 1,
+  "unread": "When more than 1% of the notices cannot be downloaded or read, the program stops before it compares anything. It writes nothing and shows no result, and that run is not the test. At 1% or less they count as notices that say nothing.",
+  "how": "python scripts/company_late.py test, once, on the SEC's bulk file of 2026-12-23T06:11Z. It walks forward through 2015 to 2026, so a notice of 2026 is judged with the answers of 2025 that were known by then. The same numbers for the notices still unanswered a business day later are given beside it and decide nothing.",
   "seen_before": "Of notices filed from 2025-01-01 on, these were seen before with the day their report came: the late reports among the 60 events of the first reading test (test1_sample.json), companies looked at on the page and in practice while the event rules were built, and the reports called overdue in the README of this folder. Nothing was counted on them for these odds, and no share of any month of 2025 or 2026 was looked at."
  },
  "pass_marks": {
   "gap_points": 5.0,
-  "text": "For both odds, over all notices of the test and for each form apart: the average of the odds and the share of reports that came differ by at most 5.0 points (six numbers). And for both odds the Brier score is below that of the same count by the form alone, and below 0.25, what always saying 50% gets. All ten must hold."
+  "text": "For both odds, over all notices of the test and for each form apart: the average of the odds and the share of reports that came differ by at most 5.0 points (six numbers). And for both odds the Brier score is below that of the same count by the form alone, and below 0.25, what always saying 50% gets. All ten must hold, on the numbers before any rounding.",
+  "form_alone": "The same count, walking forward day by day in the same way and moved by the same kind of step (drift, worked out from its own shares), with one difference: a notice is compared with all earlier ones of its form, whatever it says and whatever else is missing."
  },
  "when_it_passes": "The page shows the two odds beside a new late report, with the count behind them and the result of this test. They are written once, before the report is in, in a file whose rows are never changed, and scored by the program (live_record below).",
  "when_it_fails": "The numbers are published in the README, and no odds go on the page. No second test on these notices. New rules could be tested only on notices filed after those rules were committed.",
