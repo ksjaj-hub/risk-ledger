@@ -106,19 +106,51 @@ Olenox). In its first days the Korean title said that the company itself had gon
 | 2 | [Profusa, Inc., 2024-06-07](https://www.sec.gov/Archives/edgar/data/1859807/000121390024050834/ea0207517-8k_northview.htm) | Exchange (delisting) notice | "Partially regained compliance" was taken for the end; one report was still missing |
 | 2 | [Big Digital Energy, Inc., 2024-03-29](https://www.sec.gov/Archives/edgar/data/1218683/000117184324001726/f8k_032924.htm) | Default or early repayment | The quoted sentence is the company's claim against a lender, not the default |
 
-## Late reports: odds, registered, not tested yet
+## Late reports: odds, tested once and passed
 
-When a company tells the SEC that its annual or quarterly report will be late (Form NT 10-K or NT 10-Q), the page is to say how likely the
+When a company tells the SEC that its annual or quarterly report will be late (Form NT 10-K or NT 10-Q), the page says how likely the
 report is to come by the end of the extra days that the SEC gives (15 for an annual report, 5 for a quarterly one), and within 90 days of its due
 date. The odds are a count of how earlier notices of the same sort ended, moved by how the last 300 came out. The rules are in
 `scripts/company_late.py`, the 6,048 notices of 2015 to 2024 on which they were made in `late_cases.csv`, the one test and its pass marks in
 `late_preregistration.json`. All three were committed before the test.
 
-The test is every such notice of 2025 and 2026 whose date has passed, about 1,290 of them. To pass, what the odds said and what came may differ by
-at most 5 points in each of six comparisons. The result is published here either way, and until the test is passed no odds go on the page.
+The test was run once, on December 24, 2026, on every such notice of 2025 and 2026 whose 90 days were over: 1,175. (1,318 notices fit the rules, and
+for 143 of them the 90 days had not passed. The registration had guessed about 1,290.) All were read. To pass, what the odds said and what came
+could differ by at most 5 points in each of six comparisons:
 
-On the years on which they were made the odds said 63.0% within the extra days and 62.2% came, and within 90 days they said 85.6% and 85.8% came. A test on new years
-will probably come out worse.
+| | Notices | By the end of the extra days: said | came | Within 90 days: said | came |
+|---|---|---|---|---|---|
+| All | 1,175 | 57.9% | 58.9% | 82.5% | 83.4% |
+| Annual reports | 487 | 62.9% | 63.7% | 84.0% | 83.2% |
+| Quarterly reports | 688 | 54.3% | 55.5% | 81.4% | 83.6% |
+
+The largest difference is 2.2 points. The Brier score (the mean squared error, lower is better) is 0.190 for the first date and 0.107 for the second;
+odds that know only the form get 0.242 and 0.139.
+
+What this does not show:
+
+- The odds are right on average, not for each company. Two small groups came out far from what was said: of the 24 notices given 20 to 40% for the
+  first date 8% came (21% said), and of the 27 given 40 to 60% for the second date 63% came (47% said).
+- They lean on the company's own words: whether it says it expects to file within the extra days.
+- They say when a report comes, not whether it is right, and nothing about the share price.
+- The due date is the legal one nearest to the notice, because the SEC's record tells a company's filer group of today and not of that day. Today's
+  group gives another date for 78 of the 1,175. With those dates 16 answers for the first date would be different, 11 of them yes and 5 no.
+  This was counted after the test and changes nothing in it.
+- Those 78 came out worst. For the first date 52.1% was said and 43.6% came, against 58.3% and 60.0% for the other 1,097; within 90 days 78.1% and
+  74.4%, against 82.8% and 84.0%. In most of them today's group gives a later date, so the odds were for a day that was too early. For a new
+  notice the group is that of the day, and where the two dates differ no odds are written. So the live record leaves out the sort of notice on
+  which the test did worst, and that should make it look better than the test.
+
+After the test 20 of its notices, drawn at random, were read at the SEC: what the notice says, its period and the day of the report were right in all 20.
+
+`late_test_cases.csv` has every notice of the test, `late_test_results.json` every number. The test is not repeated.
+
+From then on `scripts/company_odds.py` writes the odds for each new notice before the report is in and scores them when their date has passed
+(`late_forecasts.csv`, `late_outcomes.csv`). Rows are only ever added; `scripts/guard.sh` fails a change that removes or edits one. A notice whose
+report came before the odds could be written gets none, nor does one whose due date is in doubt (12 of the 143 between the test and December 24, 2026,
+the first day whose notices get odds). The page says how many notices since that day got none, and beside an open late report why it has none.
+The rules stand in `scripts/company_late.py` and `scripts/company_text.py`; `company_odds.py --check` fails, and no odds are written, when either
+is not the registered file.
 
 ## Chief executives and finance chiefs: registered, not tested yet
 
@@ -204,6 +236,9 @@ the percentages beside events were up to 2 points off, most of them less than 1.
 | `test1_results.json`, `test2_results.json` | The count, written by `scripts/company_test.py` |
 | `late_preregistration.json` | Rules, results on 2015 to 2024, test and pass marks of the odds for late reports, committed before the test. Never changed |
 | `late_cases.csv` | The 6,048 late notices of 2015 to 2024 on which those rules were made: due date, what the notice says, and how long the report took |
+| `late_test_cases.csv`, `late_test_results.json` | The 1,175 notices of the one test, and its result. Never changed |
+| `late_live.csv` | Every late notice since the test, answered or not. Rewritten by the program when a report comes |
+| `late_forecasts.csv`, `late_outcomes.csv` | The odds as they were written before the report was in, and how each came out. Rows are only added |
 | `officers_preregistration.json` | Rules, practice results, sample and pass mark of the one test on chief executives and finance chiefs, committed before it. Never changed |
 | `base_rates.json`, `history.csv` | Counts of past cases, 2015 to 2024, and how each old filing was read (`scripts/company_rates.py`) |
 | `cases/` | Every past case behind a percentage on the page, by name, with what followed and the link to the filing |

@@ -1,0 +1,285 @@
+{
+ "notices": 1175,
+ "not_read": 0,
+ "ext": {
+  "all": {
+   "n": 1175,
+   "said": 57.9,
+   "came": 58.9,
+   "gap": -1.039950393,
+   "brier": 0.190451791
+  },
+  "10-K": {
+   "n": 487,
+   "said": 62.9,
+   "came": 63.7,
+   "gap": -0.790005528,
+   "brier": 0.217309221
+  },
+  "10-Q": {
+   "n": 688,
+   "said": 54.3,
+   "came": 55.5,
+   "gap": -1.216873576,
+   "brier": 0.171440791
+  },
+  "brier_form_only": 0.241841284,
+  "groups": [
+   {
+    "from": 0,
+    "to": 20,
+    "n": 137,
+    "said": 5.0,
+    "came": 5.1
+   },
+   {
+    "from": 20,
+    "to": 40,
+    "n": 24,
+    "said": 21.1,
+    "came": 8.3
+   },
+   {
+    "from": 40,
+    "to": 60,
+    "n": 228,
+    "said": 50.3,
+    "came": 50.0
+   },
+   {
+    "from": 60,
+    "to": 80,
+    "n": 786,
+    "said": 70.4,
+    "came": 72.4
+   }
+  ]
+ },
+ "long": {
+  "all": {
+   "n": 1175,
+   "said": 82.5,
+   "came": 83.4,
+   "gap": -0.933945488,
+   "brier": 0.106731046
+  },
+  "10-K": {
+   "n": 487,
+   "said": 84.0,
+   "came": 83.2,
+   "gap": 0.808033898,
+   "brier": 0.12629821
+  },
+  "10-Q": {
+   "n": 688,
+   "said": 81.4,
+   "came": 83.6,
+   "gap": -2.167003571,
+   "brier": 0.092880451
+  },
+  "brier_form_only": 0.138938671,
+  "groups": [
+   {
+    "from": 20,
+    "to": 40,
+    "n": 112,
+    "said": 30.6,
+    "came": 35.7
+   },
+   {
+    "from": 40,
+    "to": 60,
+    "n": 27,
+    "said": 47.3,
+    "came": 63.0
+   },
+   {
+    "from": 60,
+    "to": 80,
+    "n": 118,
+    "said": 70.5,
+    "came": 72.9
+   },
+   {
+    "from": 80,
+    "to": 100,
+    "n": 918,
+    "said": 91.4,
+    "came": 91.2
+   }
+  ]
+ },
+ "marks": [
+  {
+   "what": "ext, all: gap in points",
+   "number": -1.039950393,
+   "mark": 5.0,
+   "passed": true
+  },
+  {
+   "what": "ext, 10-K: gap in points",
+   "number": -0.790005528,
+   "mark": 5.0,
+   "passed": true
+  },
+  {
+   "what": "ext, 10-Q: gap in points",
+   "number": -1.216873576,
+   "mark": 5.0,
+   "passed": true
+  },
+  {
+   "what": "ext: Brier score against the form alone",
+   "number": 0.190451791,
+   "mark": 0.241841284,
+   "passed": true
+  },
+  {
+   "what": "ext: Brier score against always 50%",
+   "number": 0.190451791,
+   "mark": 0.25,
+   "passed": true
+  },
+  {
+   "what": "long, all: gap in points",
+   "number": -0.933945488,
+   "mark": 5.0,
+   "passed": true
+  },
+  {
+   "what": "long, 10-K: gap in points",
+   "number": 0.808033898,
+   "mark": 5.0,
+   "passed": true
+  },
+  {
+   "what": "long, 10-Q: gap in points",
+   "number": -2.167003571,
+   "mark": 5.0,
+   "passed": true
+  },
+  {
+   "what": "long: Brier score against the form alone",
+   "number": 0.106731046,
+   "mark": 0.138938671,
+   "passed": true
+  },
+  {
+   "what": "long: Brier score against always 50%",
+   "number": 0.106731046,
+   "mark": 0.25,
+   "passed": true
+  }
+ ],
+ "passed": true,
+ "a_day_later": {
+  "ext": {
+   "all": {
+    "n": 1110,
+    "said": 55.3,
+    "came": 56.5,
+    "gap": -1.179547087,
+    "brier": 0.193452466
+   },
+   "10-K": {
+    "n": 469,
+    "said": 60.9,
+    "came": 62.3,
+    "gap": -1.376966047,
+    "brier": 0.221103337
+   },
+   "10-Q": {
+    "n": 641,
+    "said": 51.2,
+    "came": 52.3,
+    "gap": -1.035101701,
+    "brier": 0.173221173
+   },
+   "brier_form_only": 0.244367086,
+   "groups": [
+    {
+     "from": 0,
+     "to": 20,
+     "n": 152,
+     "said": 6.2,
+     "came": 4.6
+    },
+    {
+     "from": 20,
+     "to": 40,
+     "n": 7,
+     "said": 20.2,
+     "came": 0.0
+    },
+    {
+     "from": 40,
+     "to": 60,
+     "n": 214,
+     "said": 47.6,
+     "came": 46.7
+    },
+    {
+     "from": 60,
+     "to": 80,
+     "n": 737,
+     "said": 68.0,
+     "came": 70.6
+    }
+   ]
+  },
+  "long": {
+   "all": {
+    "n": 1110,
+    "said": 81.5,
+    "came": 82.4,
+    "gap": -0.957066101,
+    "brier": 0.11197365
+   },
+   "10-K": {
+    "n": 469,
+    "said": 83.1,
+    "came": 82.5,
+    "gap": 0.621323267,
+    "brier": 0.130295808
+   },
+   "10-Q": {
+    "n": 641,
+    "said": 80.3,
+    "came": 82.4,
+    "gap": -2.111925092,
+    "brier": 0.09856789
+   },
+   "brier_form_only": 0.145468422,
+   "groups": [
+    {
+     "from": 20,
+     "to": 40,
+     "n": 118,
+     "said": 31.0,
+     "came": 35.6
+    },
+    {
+     "from": 40,
+     "to": 60,
+     "n": 21,
+     "said": 49.4,
+     "came": 71.4
+    },
+    {
+     "from": 60,
+     "to": 80,
+     "n": 114,
+     "said": 69.5,
+     "came": 71.9
+    },
+    {
+     "from": 80,
+     "to": 100,
+     "n": 857,
+     "said": 90.8,
+     "came": 90.5
+    }
+   ]
+  }
+ }
+}

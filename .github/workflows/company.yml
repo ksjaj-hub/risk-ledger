@@ -45,6 +45,8 @@ jobs:
           python scripts/company_events.py --selftest
           python scripts/company_events.py fetch ${{ github.ref != 'refs/heads/main' && '--again' || '' }}
           python scripts/company_events.py --check
+          python scripts/company_odds.py run       # the odds of new late reports, and the scores of those whose date has passed
+          python scripts/company_odds.py --check
           python scripts/company_feed.py
           git status --short docs/e research/company   # on a branch: which files the run would change
       - name: Commit
