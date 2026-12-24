@@ -230,8 +230,8 @@
 "en": "2-year Treasury yield minus the top of the Fed's target range",
 "ko": "2년 국채 금리에서 연준 목표 범위 상단을 뺀 값",
 "unit": "pt",
-"value": 0.61,
-"as_of": "2026-12-23",
+"value": 0.6,
+"as_of": "2026-12-24",
 "percentile_5y": 79,
 "shows": true,
 "rule": "above_zero"
@@ -240,9 +240,9 @@
 "en": "Inflation priced into 5-year Treasuries",
 "ko": "5년 국채에 반영된 기대 물가",
 "unit": "pct",
-"value": 2.18,
-"as_of": "2026-12-23",
-"percentile_5y": 14,
+"value": 2.16,
+"as_of": "2026-12-24",
+"percentile_5y": 11,
 "shows": false,
 "rule": "high_in_5y"
 }
