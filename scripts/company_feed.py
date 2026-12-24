@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""The companies list of the Risks tab and the one line on the home page, taken from what docs/e already shows.
+"""The companies list of the Risks tab, the one line on the home page and the table behind a reader's saved tickers, taken from what
+docs/e already shows.
 
-  python scripts/company_feed.py             # docs/e/index.json and docs/e/c/*.json -> docs/e/list.json and docs/e/week.json
-  python scripts/company_feed.py --check     # both files are what docs/e gives
+  python scripts/company_feed.py             # docs/e/index.json and docs/e/c/*.json -> docs/e/list.json, week.json and events.json
+  python scripts/company_feed.py --check     # the three files are what docs/e gives
   python scripts/company_feed.py --selftest
 
 Nothing is judged here. scripts/company_events.py decides whether an event is open, closed or a dated fact; this script only picks
-the ones that are open, or that were reported or ended in the last 7 days of filings, and counts the companies.
+the ones that are open, or that were reported or ended in the last 7 days of filings, and counts the companies. events.json has every event
+on the page in short form, so that a browser can look up its saved tickers without telling anyone which ones they are (docs/my.js).
 """
 import argparse, json, sys
 from pathlib import Path
@@ -45,24 +47,36 @@ def feed(X, files, L=None):
             {**head, "new": len(of("new")), "named": len(of("new") - {r[0] for r in rows if lately(r, last) == "new" and r[3] != "n"}), "end": len(of("end")), "open": len({r[0] for r in rows if r[3] == "o"}), "top": first and [*name[first[0]], KINDS[first[1]], ce.iso(first[2] + ce.o(X["base"]))]})
 
 
+def events(X, files):
+    """events.json: {cik: [[kind, day reported, o, c, d or n, day closed], ...]}, the latest first. Days are counted from 1970-01-01, not from the
+    base of the other files, because a browser keeps them to know what it has shown already."""
+    day, c = lambda s: ce.o(s) - ce.o("1970-01-01"), {}
+    for k in sorted(files.keys() & {v[1] for v in X["c"].values()}):
+        rows = [[KINDS.index(e["k"]), day(e["on"]), e["st"][0]] + ([day(e["off"])] if "off" in e else []) for e in files[k]["ev"]]
+        c[str(k)] = sorted(rows + [[KINDS.index(n), day(d), "n"] for n, d, *_ in files[k]["sec"]], key=lambda r: (-r[-1] if len(r) > 3 else -r[1], r[0], r[1]))
+    return {"asof": X["asof"], "read": X["read"], "kinds": KINDS, "c": c}
+
+
 def made():
     X = json.loads((ce.OUT / "index.json").read_text(encoding="utf-8"))
     L = ce.OUT / "late.json"
-    return feed(X, {int(p.stem): json.loads(p.read_text(encoding="utf-8")) for p in (ce.OUT / "c").glob("*.json")}, json.loads(L.read_text(encoding="utf-8")) if L.exists() else None)
+    files = {int(p.stem): json.loads(p.read_text(encoding="utf-8")) for p in (ce.OUT / "c").glob("*.json")}
+    return [text(d) for d in feed(X, files, json.loads(L.read_text(encoding="utf-8")) if L.exists() else None)] + [text(events(X, files), "]],\"")]
 
 
-def text(d):
-    return json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("],[", "],\n[") + "\n"
+def text(d, line="],["):
+    """One row, or one company, a line: a day's commit then changes a few lines."""
+    return json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace(line, line[:-1] + "\n" + line[-1]) + "\n"
 
 
-FILES = (ce.OUT / "list.json", ce.OUT / "week.json")
+FILES = (ce.OUT / "list.json", ce.OUT / "week.json", ce.OUT / "events.json")
 
 
 def check():
     if not (ce.OUT / "index.json").exists():
         return print("companies list: no company data yet")
     for p, d in zip(FILES, made()):
-        if not p.exists() or p.read_text(encoding="utf-8") != text(d):
+        if not p.exists() or p.read_text(encoding="utf-8") != d:
             sys.exit(f"{p.relative_to(ce.ROOT)} is not what docs/e gives: run scripts/company_feed.py")
     print("companies list check passed")
 
@@ -87,6 +101,10 @@ def selftest():
     Z = feed(X, F(acc), O)[0]
     assert [r[5:] for r in Z["ev"]] == [[], [[ce.o("2027-03-14") - ce.o("2024-01-01"), 88]]] and Z["late"] == {"rows": 2, "none": 3, "void": 1, "n": 0, "said": None, "came": None, "test": [9, 62.0, 61.0]}, "the first date has passed, so the next one is shown; none for a closed event"
     assert L["co"] == {"1": ["AA", "A Inc", "L"], "2": ["BB", "B Inc", "S"]} and json.loads(text(L)) == L
+    V = events(X, F(E, s1=[["3.01", "2026-12-19", "a", 2]]))
+    n = ce.o("2026-12-21") - ce.o("1970-01-01")
+    assert [(KINDS[r[0]], n - r[1], *r[2:]) for r in V["c"]["1"]] == [("3.01", 2, "n"), ("late_10q", 3, "o"), ("auditor", 294, "c", n - 6), ("cyber", 323, "d")] and set(V["c"]) == {"1", "2"}, V["c"]["1"]
+    assert json.loads(text(V, "]],\"")) == V and text(V, "]],\"").count("\n") == 2, "one line for each company"
     print("companies list selftest passed")
 
 
@@ -100,8 +118,8 @@ def main():
     if a.check:
         return check()
     for p, d in zip(FILES, made()):
-        ce.write(p, text(d))
-    print("companies list:", json.dumps(d))
+        ce.write(p, d)
+    print("companies list:", FILES[1].read_text(encoding="utf-8").strip())
 
 
 if __name__ == "__main__":

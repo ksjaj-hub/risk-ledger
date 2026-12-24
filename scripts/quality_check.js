@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Measures the content and screen quality bars. Run from the repository root: node scripts/quality_check.js
 // Needs Playwright and python3 (to serve docs/). Writes quality/report.json. Reading aid for the maintainer, not part of the record.
-const fs=require("fs"),path=require("path"),{spawn}=require("child_process"),{chromium}=require("playwright");
+const fs=require("fs"),path=require("path"),{spawn}=require("child_process"),{chromium}=require("playwright"),{savedTickers}=require("./my_check.js");
 // The page reads its data in pieces (card details and two tabs are fetched when opened); build_site.py --full puts them back together.
 const ROOT=path.resolve(__dirname,".."),D=JSON.parse(require("child_process").execFileSync("python3",[path.join(ROOT,"scripts/build_site.py"),"--full"],{maxBuffer:64<<20,encoding:"utf8"}));
 const out=[],add=(area,id,pass,now,bar)=>out.push({area,id,pass,now,bar});
@@ -74,8 +74,9 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
 // screen
 (async()=>{
   const srv=spawn("python3",["-m","http.server","8791"],{cwd:path.join(ROOT,"docs"),stdio:"ignore"});await new Promise(r=>setTimeout(r,900));
-  const b=await chromium.launch();let errs=0,scroll=0,missing=[],broken=[],lowc=[],kbd=[],home=["home entrance not checked"],coev=[],odds=[],colist=[],list=[],card=[],sign=[],tabs5=[],hist=[];
+  const b=await chromium.launch();let errs=0,scroll=0,missing=[],broken=[],lowc=[],kbd=[],home=["home entrance not checked"],coev=[],odds=[],colist=[],list=[],card=[],sign=[],tabs5=[],hist=[],mine=["saved tickers not checked"];
   try{
+    mine=await savedTickers(b,"http://localhost:8791");
     for(const [w,loc] of [[390,"ko-KR"],[390,"en-US"],[1200,"en-US"]]){
       const c=await b.newContext({viewport:{width:w,height:900},locale:loc});const p=await c.newPage();p.on("pageerror",()=>errs++);
       for(const u of ["/","/#risks","/#sectors","/#past","/#record","/#method","/#weekly","/weekly/1.html","/weekly/1.ko.html","/odds.html","/selection.html","/alerts.html","/privacy.html"]){await p.goto("http://localhost:8791"+u);await p.waitForTimeout(500);
@@ -290,6 +291,7 @@ add("content","advice_wording",hits.length===0,`${hits.length} sentences flagged
   add("screen","company_events",coev.length===0,`${coev.length} problems${coev.length?": "+coev.slice(0,3).join("; "):""}`,"0 (100 covered tickers by a fixed seed and the 3 with most events, English and Korean: a dated fact about the company itself, as many event rows as the index says, an SEC link in every opened row, 44px tap targets; a later amended 8-K named by day and linked; the three kinds that failed the reading test named as not checked, with the SEC's own list; a foreign filer named as not covered)");
   add("screen","late_odds",odds.length===0,`${odds.length} problems${odds.length?": "+odds.slice(0,3).join("; "):""}`,"0 (on made-up rows, English and Korean: a late report says the odds we wrote, with their dates and the day of writing, how they were counted and tested, and what came once a date has passed; none where none were written; the list says them too, and how they have done so far)");
   add("screen","companies_list",colist.length===0,`${colist.length} problems${colist.length?": "+colist.slice(0,3).join("; "):""}`,"0 (companies on the Risks tab within 4 phone screens before show more; companies with nothing judged only in their fold; what followed past cases once for each kind and size; rows, chips, menu and week.json agree for every time, size and kind; a row opens the company; the home line names the first row and counts the others, and home stays within 2 screens)");
+  add("screen","saved_tickers",mine.length===0,`${mine.length} problems${mine.length?": "+mine.slice(0,3).join("; "):""}`,"0 (scripts/my_check.js: a year of visits replayed over every company, each event new exactly once; several tickers typed at once; what is new on top, home within 2 screens with 10 saved tickers; nothing of it loaded on a first visit)");
   add("screen","no_sideways_scroll",scroll===0,`${scroll} pages scroll sideways`,"0");
   add("screen","internal_links",broken.length===0,`${broken.length} broken${broken.length?": "+[...new Set(broken)].slice(0,3).join(", "):""}`,"0 (links inside the site; outside links are not checked)");
   add("screen","text_contrast",lowc.length===0,`${lowc.length} texts below the AA contrast ratio${lowc.length?": "+[...new Set(lowc)].slice(0,3).join("; "):""}`,"0 (4.5:1 for normal text, 3:1 for large)");

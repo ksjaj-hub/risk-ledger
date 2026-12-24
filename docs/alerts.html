@@ -100,7 +100,7 @@ form.done .pick,form.done .go,form.done .nb,form.done #em,form.done label[for=em
 <div class="secs" id="secs"></div></fieldset>
 <fieldset><label class="f" for="tk"><span lang="en">Stocks you want alerts for</span><span lang="ko">알림을 받고 싶은 종목</span></label>
 <p class="hint" id="tkh"><span lang="en">Optional. US tickers, separated by commas, up to 10. Do not enter how many shares you hold.</span><span lang="ko">선택 사항입니다. 미국 종목 티커를 쉼표로 구분해 10개까지 적어 주세요. 보유 수량은 적지 마세요.</span></p>
-<input id="tk" type="text" maxlength="80" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="NVDA, JPM, XOM" aria-describedby="tkh"></fieldset>
+<input id="tk" type="text" maxlength="100" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="NVDA, JPM, XOM" aria-describedby="tkh"></fieldset>
 <fieldset><label class="f" for="wl"><span lang="en">Language of the alerts</span><span lang="ko">알림을 받을 언어</span></label>
 <select id="wl"><option value="en">English</option><option value="ko">한국어</option></select></fieldset>
 </div></details>
@@ -132,7 +132,7 @@ form.done .pick,form.done .go,form.done .nb,form.done #em,form.done label[for=em
 <script>
 // Waitlist. Saved through the same form the weekly signup uses: one text answer per person,
 // "email | waitlist | lang=.. | weekly=.. | sectors=.. | tickers=..". No cookies, no tracking; sector picks made on the
-// main page are read from this device to pre-tick the boxes.
+// main page are read from this device to pre-tick the boxes, and saved tickers when the visitor comes from their list.
 // Spam guard, all in this browser: a hidden field people never see (filled = a bot: say "done", send nothing),
 // at most one send a minute (the time of the last send is kept in this browser only), and a stricter email check.
 const SN={technology:["Technology","기술"],communication:["Communication","커뮤니케이션"],consumer_discretionary:["Consumer discretionary","경기소비재"],consumer_staples:["Consumer staples","필수소비재"],energy:["Energy","에너지"],financials:["Financials","금융"],health_care:["Health care","헬스케어"],industrials:["Industrials","산업재"],materials:["Materials","소재"],real_estate:["Real estate","부동산"],utilities:["Utilities","유틸리티"]};
@@ -217,6 +217,9 @@ box.addEventListener("change",sample);
 const PK={en:(a,b)=>[a?a+(a>1?" sectors":" sector"):"",b?b+(b>1?" stocks":" stock"):""].filter(Boolean).join(", "),ko:(a,b)=>[a?"섹터 "+a+"개":"",b?"종목 "+b+"개":""].filter(Boolean).join(", ")};
 const pkn=()=>{const a=box.querySelectorAll("input:checked").length,b=tk.value.split(/[\s,;]+/).filter(Boolean).length,x=PK[lang](a,b);document.getElementById("pkn").textContent=x?" · "+x:""};
 {const q=(new URLSearchParams(location.search).get("tk")||"").toUpperCase().replace(/[^A-Z.\-]/g,"").slice(0,8);if(q)tk.value=q}
+// the link under the saved tickers (my.js) comes here as alerts.html?my=1: the first ten of them, read from this browser, are typed in, with the
+// fold open so that the visitor sees what the form would send
+if(new URLSearchParams(location.search).has("my"))try{const l=Object.keys(JSON.parse(localStorage.getItem("my")).t).slice(0,10);if(l.length){tk.value=l.join(", ");document.getElementById("pick").open=true}}catch(e){}
 box.addEventListener("change",pkn);tk.addEventListener("input",pkn);document.querySelectorAll("[data-lang]").forEach(x=>x.addEventListener("click",pkn));pkn();
 document.querySelectorAll("[data-lang]").forEach(x=>x.addEventListener("click",sample));
 </script>
