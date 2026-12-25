@@ -1,7 +1,7 @@
 {
- "checked_at_utc": "2026-12-24T15:09Z",
- "passed": 30,
- "total": 31,
+ "checked_at_utc": "2026-12-25T03:12Z",
+ "passed": 34,
+ "total": 35,
  "checks": [
   {
    "area": "content",
@@ -56,7 +56,7 @@
    "area": "content",
    "id": "freshness",
    "pass": false,
-   "now": "5/22 open cards reviewed in the last 7 days",
+   "now": "4/22 open cards reviewed in the last 7 days",
    "bar": "all open cards"
   },
   {
@@ -180,6 +180,34 @@
   },
   {
    "area": "screen",
+   "id": "company_events",
+   "pass": true,
+   "now": "0 problems",
+   "bar": "0 (100 covered tickers by a fixed seed and the 3 with most events, English and Korean: a dated fact about the company itself, as many event rows as the index says, an SEC link in every opened row, 44px tap targets; a later amended 8-K named by day and linked; the three kinds that failed the reading test named as not checked, with the SEC's own list; a foreign filer named as not covered)"
+  },
+  {
+   "area": "screen",
+   "id": "late_odds",
+   "pass": true,
+   "now": "0 problems",
+   "bar": "0 (on made-up rows, English and Korean: a late report says the odds we wrote, with their dates and the day of writing, how they were counted and tested, and what came once a date has passed; none where none were written; the list says them too, and how they have done so far)"
+  },
+  {
+   "area": "screen",
+   "id": "companies_list",
+   "pass": true,
+   "now": "0 problems",
+   "bar": "0 (companies on the Risks tab within 4 phone screens before show more; companies with nothing judged only in their fold; what followed past cases once for each kind and size; rows, chips, menu and week.json agree for every time, size and kind; a row opens the company; the home line names the first row and counts the others, and home stays within 2 screens)"
+  },
+  {
+   "area": "screen",
+   "id": "saved_tickers",
+   "pass": true,
+   "now": "0 problems",
+   "bar": "0 (scripts/my_check.js: a year of visits replayed over every company, each event new exactly once; several tickers typed at once; what is new on top, home within 2 screens with 10 saved tickers; nothing of it loaded on a first visit; the alert mails say what the page says)"
+  },
+  {
+   "area": "screen",
    "id": "no_sideways_scroll",
    "pass": true,
    "now": "0 pages scroll sideways",
@@ -217,7 +245,7 @@
    "area": "screen",
    "id": "page_weight",
    "pass": true,
-   "now": "first screen 224 KB in English, 240 KB in Korean; with every card and tab opened 578 KB and 594 KB",
+   "now": "first screen 261 KB in English, 278 KB in Korean; with every card and tab opened 622 KB and 632 KB",
    "bar": "300 KB or less on the first screen, in both languages"
   }
  ],
