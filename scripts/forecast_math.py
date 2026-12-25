@@ -211,6 +211,13 @@ def own_cards(cards, asof):
 
 
 # ---------- page ----------
+
+def vs(a, y):
+    """AFMX's score a against a yardstick y, both as printed (3 decimals), in words: English, Korean mid-sentence, Korean at the end."""
+    a, y = float(a), float(y)
+    return (("better than", "낫고", "낫습니다") if a < y else ("worse than", "나쁘고", "나쁩니다") if a > y else ("level with", "같고", "같습니다"))
+
+
 def page(m):
     e, pc = html.escape, lambda x: f"{round(x * 100)}%"
     # one look for every number and date on the page, as on the main site: scores to 3 decimals, dates as "Dec 12, 2026" / "2026.12.12"
@@ -226,8 +233,11 @@ def page(m):
                  "AFMX 카드의 확률은 저희 판단입니다. 이 페이지는 그 판단을 계산으로 점검합니다. 어떻게 채점하는지, 같은 종류의 과거 사건은 무엇을 말하는지 적습니다. 아직은 근거가 얇고, 어디가 얇은지도 함께 적습니다.", cls="lead"))
     b.append(two("1. The score", "1. 채점", "h2"))
     if s["settled"]:
-        b.append(two(f'Settled questions: {s["settled"]}. AFMX {n3(s["brier"])}, always 50%: 0.250, always "nothing happens": {n3(s["nothing_happens"])}. Lower is better.',
-                     f'결과가 나온 질문 {s["settled"]}개. AFMX {n3(s["brier"])}, 항상 50%라고 말하면 0.250, 항상 "아무 일도 없다"고 말하면 {n3(s["nothing_happens"])}. 낮을수록 좋습니다.', cls="big"))
+        # say in words whether AFMX beat each yardstick, compared as printed (3 decimals), so a loss is not left to the reader's arithmetic
+        sb, sz = n3(s["brier"]), n3(s["nothing_happens"])
+        ven, vko = (lambda y: vs(sb, y)[0]), (lambda y, end: vs(sb, y)[2 if end else 1])
+        b.append(two(f'Settled questions: {s["settled"]}. AFMX {sb}: {ven("0.250")} always saying 50% (0.250), {ven(sz)} always saying "nothing happens" ({sz}). Lower is better.',
+                     f'결과가 나온 질문 {s["settled"]}개. AFMX {sb}: 항상 50%라고 말할 때(0.250)보다 {vko("0.250", 0)}, 항상 "아무 일도 없다"고 말할 때({sz})보다 {vko(sz, 1)}. 낮을수록 좋습니다.', cls="big"))
         for c in s.get("settled_cards", []):
             said = [(f'{pc(c["p_resolved"])} resolved', f'해소 {pc(c["p_resolved"])}')] if c["resolved"] is not None else []
             said += [(f'{pc(c["p_worsened"])} worsened', f'악화 {pc(c["p_worsened"])}')] if c["worsened"] is not None else []
@@ -438,6 +448,7 @@ def selftest():
     mean, rng = constant_rate(1, 100, 100)
     assert mean == 0.5 and rng[0] < mean < rng[1]
     assert wilson(0, 10)[0] == 0 and wilson(10, 10)[1] == 1
+    assert vs("0.432", "0.250")[0] == "worse than" and vs("0.432", "1.000")[2] == "낫습니다" and vs("0.250", "0.250")[1] == "같고"
     x = expectation([(0.5, 0.0)], draws=20000)
     assert abs(x["expected_brier"] - 0.125) < 1e-9 and abs(x["expected_edge"] - 0.125) < 1e-9 and abs(x["chance_no_better_than_nothing_happens"] - 0.5) < 0.02
     assert overdue_days("2026-12-12", D("2026-12-12")) == 0 and overdue_days("2026-12-12", D("2026-12-14")) == 2 and overdue_days("2026-12-12", D("2026-12-01")) == 0
