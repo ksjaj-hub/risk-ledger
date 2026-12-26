@@ -213,9 +213,10 @@ def own_cards(cards, asof):
 # ---------- page ----------
 
 def vs(a, y):
-    """AFMX's score a against a yardstick y, both as printed (3 decimals), in words: English, Korean mid-sentence, Korean at the end."""
+    """AFMX's score a against a yardstick y, both as printed (3 decimals), in words: English, then Korean mid-sentence and at the end,
+    each with its particle. Every Korean yardstick here ends in a vowel ("…할 때", "50%" read 퍼센트, "아무 일도 없다"), so "와", not "과"."""
     a, y = float(a), float(y)
-    return (("better than", "낫고", "낫습니다") if a < y else ("worse than", "나쁘고", "나쁩니다") if a > y else ("level with", "같고", "같습니다"))
+    return (("better than", "보다 낫고", "보다 낫습니다") if a < y else ("worse than", "보다 나쁘고", "보다 나쁩니다") if a > y else ("level with", "와 같고", "와 같습니다"))
 
 
 def page(m):
@@ -237,7 +238,7 @@ def page(m):
         sb, sz = n3(s["brier"]), n3(s["nothing_happens"])
         ven, vko = (lambda y: vs(sb, y)[0]), (lambda y, end: vs(sb, y)[2 if end else 1])
         b.append(two(f'Settled questions: {s["settled"]}. AFMX {sb}: {ven("0.250")} always saying 50% (0.250), {ven(sz)} always saying "nothing happens" ({sz}). Lower is better.',
-                     f'결과가 나온 질문 {s["settled"]}개. AFMX {sb}: 항상 50%라고 말할 때(0.250)보다 {vko("0.250", 0)}, 항상 "아무 일도 없다"고 말할 때({sz})보다 {vko(sz, 1)}. 낮을수록 좋습니다.', cls="big"))
+                     f'결과가 나온 질문 {s["settled"]}개. AFMX {sb}: 항상 50%라고 말할 때(0.250){vko("0.250", 0)}, 항상 "아무 일도 없다"고 말할 때({sz}){vko(sz, 1)}. 낮을수록 좋습니다.', cls="big"))
         for c in s.get("settled_cards", []):
             said = [(f'{pc(c["p_resolved"])} resolved', f'해소 {pc(c["p_resolved"])}')] if c["resolved"] is not None else []
             said += [(f'{pc(c["p_worsened"])} worsened', f'악화 {pc(c["p_worsened"])}')] if c["worsened"] is not None else []
@@ -247,7 +248,7 @@ def page(m):
             left += [("The worsened question stays open until the deadline.", "악화 질문은 기한까지 열려 있습니다.")] if c["worsened"] is None else []
             ca, cz = f'{c["afmx"]:.3f}', f'{c["nothing_happens"]:.3f}'
             b.append(two(f'{e(c["title"])} (deadline {den(c["deadline"])}): {", ".join(g[0] for g in got)}. We said {" and ".join(x[0] for x in said)}. AFMX {ca}: {vs(ca, "0.250")[0]} always 50% (0.250), {vs(ca, cz)[0]} "nothing happens" ({cz}).' + "".join(" " + x[0] for x in left),
-                         f'{e(c["title_ko"])}(기한 {dko(c["deadline"])}): {", ".join(g[1] for g in got)}. 저희는 {", ".join(x[1] for x in said)}라고 적었습니다. AFMX {ca}로, 항상 50%(0.250)보다 {vs(ca, "0.250")[1]}, "아무 일도 없다"({cz})보다 {vs(ca, cz)[2]}.' + "".join(" " + x[1] for x in left), cls="su"))
+                         f'{e(c["title_ko"])}(기한 {dko(c["deadline"])}): {", ".join(g[1] for g in got)}. 저희는 {", ".join(x[1] for x in said)}라고 적었습니다. AFMX {ca}: 항상 50%(0.250){vs(ca, "0.250")[1]}, "아무 일도 없다"({cz}){vs(ca, cz)[2]}.' + "".join(" " + x[1] for x in left), cls="su"))
         if s["settled"] < MIN_SETTLED:
             b.append(two(f"With fewer than {MIN_SETTLED} settled questions this difference can be luck. We make no claim of skill yet.", f"결과가 나온 질문이 {MIN_SETTLED}개보다 적으면 이 차이는 운일 수 있습니다. 아직 실력이라고 말하지 않습니다."))
     else:
@@ -449,7 +450,20 @@ def selftest():
     mean, rng = constant_rate(1, 100, 100)
     assert mean == 0.5 and rng[0] < mean < rng[1]
     assert wilson(0, 10)[0] == 0 and wilson(10, 10)[1] == 1
-    assert vs("0.432", "0.250")[0] == "worse than" and vs("0.432", "1.000")[2] == "낫습니다" and vs("0.250", "0.250")[1] == "같고"
+    assert vs("0.432", "0.250")[0] == "worse than" and vs("0.432", "1.000")[2] == "보다 낫습니다" and vs("0.250", "0.250")[1:] == ("와 같고", "와 같습니다")
+    # the whole sentences on the page when AFMX ties always-50%: the summary and a settled card's line, both languages
+    mt = json.loads((ROOT / "forecasts" / "math.json").read_text())
+    if mt["scoring"].get("settled_cards"):
+        mt["titles_ko"] = {}
+        mt["scoring"]["brier"], mt["scoring"]["nothing_happens"] = 0.25, 1.0
+        mt["scoring"]["settled_cards"][0].update(afmx=0.25, nothing_happens=1.0)
+        pt = page(mt)
+        for want in ('AFMX 0.250: level with always saying 50% (0.250), better than always saying "nothing happens" (1.000).',
+                     'AFMX 0.250: 항상 50%라고 말할 때(0.250)와 같고, 항상 "아무 일도 없다"고 말할 때(1.000)보다 낫습니다.',
+                     'AFMX 0.250: level with always 50% (0.250), better than "nothing happens" (1.000).',
+                     'AFMX 0.250: 항상 50%(0.250)와 같고, "아무 일도 없다"(1.000)보다 낫습니다.'):
+            assert want in pt, want
+        assert "보다 같" not in pt
     x = expectation([(0.5, 0.0)], draws=20000)
     assert abs(x["expected_brier"] - 0.125) < 1e-9 and abs(x["expected_edge"] - 0.125) < 1e-9 and abs(x["chance_no_better_than_nothing_happens"] - 0.5) < 0.02
     assert overdue_days("2026-12-12", D("2026-12-12")) == 0 and overdue_days("2026-12-12", D("2026-12-14")) == 2 and overdue_days("2026-12-12", D("2026-12-01")) == 0
