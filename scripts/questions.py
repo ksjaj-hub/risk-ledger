@@ -194,14 +194,25 @@ CSS = (".res summary{cursor:pointer;min-height:44px;padding:10px 0;list-style:no
        ".su a,.wrap>a{display:inline-block;min-height:44px;line-height:44px}\n")
 
 
+
+def vs(a, y):
+    """AFMX's score a against a yardstick y, both as printed (3 decimals), in words: English, then Korean mid-sentence and at the end,
+    each with its particle. Every Korean yardstick here ends in a vowel ("…할 때", "50%" read 퍼센트, "아무 일도 없다"), so "와", not "과"."""
+    a, y = float(a), float(y)
+    return (("better than", "보다 낫고", "보다 낫습니다") if a < y else ("worse than", "보다 나쁘고", "보다 나쁩니다") if a > y else ("level with", "와 같고", "와 같습니다"))
+
+
 def page(qs, s, asof):
     b, x = [], s["if_exactly_right_all"]
     b.append(two("Short questions, scored", "짧은 질문, 공개 채점", "h1"))
     b.append(two("Before an official number comes out, AFMX says how likely it is to clear a line. The probability is fixed in advance and scored when the number is printed. This is how you can check whether our percentages mean anything.",
                  "공식 수치가 나오기 전에, 그 수치가 기준선을 넘을 가능성을 AFMX가 미리 말합니다. 확률은 발표 전에 고정하고, 수치가 나오면 채점합니다. 저희가 말하는 퍼센트를 믿어도 되는지 직접 확인하는 방법입니다.", cls="lead"))
     if s["settled"]:
-        b.append(two(f'Settled: {s["settled"]} questions. AFMX {s["brier"]:.3f}, always 50%: 0.250, no change: {s["no_change"]:.3f}. Lower is better.',
-                     f'채점된 질문 {s["settled"]}개. AFMX {s["brier"]:.3f}, 항상 50%: 0.250, 변화 없음: {s["no_change"]:.3f}. 낮을수록 좋습니다.', cls="big"))
+        # say in words whether AFMX beat each yardstick, compared as printed (3 decimals)
+        sb, sn = f'{s["brier"]:.3f}', f'{s["no_change"]:.3f}'
+        ven, vko = (lambda y: vs(sb, y)[0]), (lambda y, end: vs(sb, y)[2 if end else 1])
+        b.append(two(f'Settled: {s["settled"]} questions. AFMX {sb}: {ven("0.250")} always saying 50% (0.250), {ven(sn)} always saying "no change" ({sn}). Lower is better.',
+                     f'채점된 질문 {s["settled"]}개. AFMX {sb}: 항상 50%라고 할 때(0.250){vko("0.250", 0)}, 항상 "변화 없음"이라고 할 때({sn}){vko(sn, 1)}. 낮을수록 좋습니다.', cls="big"))
         if s["settled"] < MIN_SETTLED:
             b.append(two(f"Under {MIN_SETTLED} questions this is mostly luck. We make no claim yet.", f"질문 {MIN_SETTLED}개가 안 되면 대부분 운입니다. 아직 아무 주장도 하지 않습니다."))
     else:
@@ -309,6 +320,14 @@ def selftest():
     assert "Jan 8, 2026 (UTC)" in text and "worse than always 50%" not in text and "Computed for Jan 9, 2026." in text and text.count("cannot vouch") == 4
     bad = mk("i", "r1", 0.8, 1, 0)
     assert "(worse than always 50%)" in qcard(bad) and "(항상 50%보다 나쁨)" in qcard(bad) and "worse" not in qcard(auto)
+    # the summary says in words whether AFMX beat each yardstick
+    assert "AFMX 0.040: better than always saying 50% (0.250)" in text and "항상 50%라고 할 때(0.250)보다 낫고" in pg
+    pb = page([bad], score([bad]), D("2026-01-09"))
+    assert "AFMX 0.640: worse than always saying 50% (0.250)" in pb and "(0.250)보다 나쁘고" in pb
+    assert vs("0.249", "0.250")[0] == "better than" and vs("1.000", "0.556")[2] == "보다 나쁩니다"
+    tie = mk("j", "r1", 0.5, 1, 1)   # 0.5 said, yes came: Brier exactly 0.250
+    pt = page([tie], score([tie]), D("2026-01-09"))
+    assert "AFMX 0.250: level with always saying 50% (0.250)" in pt and "AFMX 0.250: 항상 50%라고 할 때(0.250)와 같고" in pt and "보다 같" not in pt
     lo, hi = release_bootstrap([{"release": "r1", "p": 0.8, "no_change": 0, "outcome": 1}, {"release": "r2", "p": 0.7, "no_change": 0, "outcome": 1}])
     assert lo <= hi < 0
     print("selftest ok")
