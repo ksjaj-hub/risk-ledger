@@ -1,0 +1,34 @@
+AFMX Weekly No. 6: Back to Calm. Japan passed one test, oil climbed back to $93.
+
+AFMX Weekly · No. 6 · December 28, 2026
+Calm · 32
+OFR rank: financial stress higher than on 32% of days since 2000 (data of December 23, 2026)
+Past frequency, not a forecast: 10% of Calm days since 2004 were followed by a fall of more than 10% within three months (any day: 14%). That is no more than on an average day, so this state is not a warning by itself.
+
+Back to Calm. Japan passed one test, oil climbed back to $93.
+
+Of 23 cards, 20 are open, 2 got worse and 1 was resolved. None changed state this week. Four cards got new facts.
+
+GOOD NEWS THAT LEFT THE RISK IN PLACE
+- Japan passed its market test. The Japan card counts a Bank of Japan meeting toward resolved if the decision matches the poll and the Nikkei 225 falls no more than 3% on the day and the next. It rose on both December 18 and December 21, so that measure is now met. The measure it did not move: the yen below 155 per dollar for 20 trading days in a row. It was 161.67 on December 18, weaker than on about 98% of days in the last five years, so the count is 0 of 20.
+- US inflation came in cooler. The PCE price index rose 0.1% in November and 0.2% excluding food and energy, both below the 0.3% in our two short questions. The measure it did not move: the Fed card counts consumer prices (CPI), which need to be lower two months running. The 12-month PCE rate is still 3.8%, and our price check still finds the Fed card's risk in prices.
+
+NEW FACTS THIS WEEK
+- More ships hit in the Strait of Hormuz. A bulk carrier and a tanker were struck by unknown projectiles there on December 21, causing fires on both, the UK Maritime Trade Operations center said. That came four days after Reuters reported at least eight tankers hit by Iran in a day. The oil card's count of 60 days without an attack now starts again from December 21. Brent was back at $93.05 on December 22, up from $83.33 a week earlier. https://github.com/ksjaj-hub/risk-ledger/blob/main/events/2026-us-iran-war-oil.json
+- Two more short questions settled, one by hand. Core producer prices rose 0.4% in November, so that question (we said 50%) is a yes. Our automatic reading stopped because the number sat too close to a rounding edge, so it was settled by hand from the release text. Over nine scored questions we are at 0.18, against 0.25 for always saying 50%. The two PCE questions (45% each) are both no; they are not yet in the score. https://github.com/ksjaj-hub/risk-ledger/blob/main/questions/README.md
+- Türkiye set its 2027 meetings. The central bank's plan for 2027 lists eight rate meetings, the first on January 21. Its one-week repo auctions, suspended in November, have no date to resume. The card's conditions are unchanged. https://github.com/ksjaj-hub/risk-ledger/blob/main/events/2026-turkiye-reserves-fund-stress.json
+
+DATES AHEAD
+- Wed, Dec 30 2:00 p.m. ET: Minutes of the Fed's December meeting
+- Wed, Jan 6: Euro area inflation for December, first estimate
+- Fri, Jan 8 8:30 a.m. ET: US jobs report for December
+- Wed, Jan 13 8:30 a.m. ET: US consumer prices for December
+- Thu, Jan 21: Türkiye's first rate meeting of 2027
+- Wed, Jan 27 2:00 p.m. ET: Fed rate decision
+
+Read the full note: https://ksjaj-hub.github.io/risk-ledger/weekly/6.html
+
+AFMX describes risk conditions. Nothing here is advice to buy or sell anything.
+You are getting this because you asked for the AFMX weekly note. To stop, reply to this email with the word remove, or use the form on the privacy page.
+https://ksjaj-hub.github.io/risk-ledger/privacy.html
+AFMX.risk@gmail.com
