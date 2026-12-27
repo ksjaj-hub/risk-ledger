@@ -162,6 +162,14 @@
    "sources": [
     "https://bdnews24.com/world/middle-east/shb0oxdle6"
    ]
+  },
+  {
+   "date": "2026-12-28",
+   "status": "open",
+   "note": "Reuters, 2026-12-24 (read as republished by gCaptain, byline Reuters): 'Two tankers were attacked off Oman, with one strike resulting in multiple casualties, the United Kingdom Maritime Trade Operations (UKMTO) agency said on Thursday.' One tanker was 'struck by an unknown projectile while at anchor 22 nautical miles north of Oman's Sohar'; at the other, off Shinas, UKMTO later said 'the impact was sustained by a tug boat attached to the vessel'. No attacker is named. Both places are on the Gulf of Oman approaches to the Strait of Hormuz, so the 60-day count of days without a reported attack restarts from 2026-12-24. The strait is not reported closed to all traffic. Conditions and forecast unchanged.",
+   "sources": [
+    "https://gcaptain.com/two-tankers-attacked-off-oman-ukmto-says/"
+   ]
   }
  ],
  "note": "Not investment advice. Forecasts are AFMX's own judgment, scored in public.",
@@ -206,7 +214,7 @@
    {
     "side": "resolved",
     "measure": "60 days in a row with no reported attack on commercial shipping in or around the Strait of Hormuz",
-    "latest": "0 of 60. Last reported incidents: a bulk carrier and a tanker struck by unknown projectiles in the Strait of Hormuz, both set on fire, reported by UKMTO on 2026-12-21 (Reuters)",
+    "latest": "0 of 60. Last reported incidents: two tankers at anchor off Oman's Gulf of Oman coast (22 nautical miles north of Sohar, with multiple casualties, and off Shinas, where a tug took the impact) struck by unknown projectiles, reported by UKMTO on 2026-12-24 (Reuters)",
     "state": "not_met"
    },
    {
