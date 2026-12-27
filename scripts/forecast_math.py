@@ -285,7 +285,7 @@ def page(m):
                  "일부 카드에는 시작과 끝 날짜가 있는 같은 종류의 과거 사건이 있습니다. 저희 판단과 따로 두고 두 번째 의견으로 읽습니다. 어느 숫자도 다른 숫자를 대신하지 않습니다."))
     ko_title = m["titles_ko"]
     for r in m["history"]:
-        src = " · ".join(f'<a href="{e(u)}" rel="noopener">{two("source", "출처", "span")}</a>' for u in r["sources"])
+        src = " · ".join(f'<a class="src" href="{e(u)}" rel="noopener">{two(*src_label(u), "span")}</a>' for u in r["sources"])
         b.append('<section class="card">' + two(e(r["title"]), e(ko_title.get(r["card"], r["title"])), "h3"))
         b.append(two(e(r["question_en"]), e(r["question_ko"]), cls="q"))
         lens = ", ".join(str(v) for v in r["lengths"])
@@ -322,7 +322,25 @@ def page(m):
         ("A forecast is never edited. A change to one fails an automatic check on the repository.", "한 번 적은 예측은 고치지 않습니다. 고치면 저장소의 자동 점검에서 걸립니다."),
         ("Not investment advice.", "투자 조언이 아닙니다."))) + "</ul>")
     b.append(f'<p class="su">{two("Computed for " + den(m["as_of"]) + ".", dko(m["as_of"]) + " 기준 계산.", "span")} <a href="https://github.com/ksjaj-hub/risk-ledger/blob/main/forecasts/README.md" rel="noopener">{two("Rules and method", "규칙과 방법", "span")}</a> · <a href="https://github.com/ksjaj-hub/risk-ledger/blob/main/forecasts/math.json" rel="noopener">{two("All numbers", "전체 숫자", "span")}</a></p>')
-    return PAGE.replace("__BODY__", "\n".join(b))
+    # this page only: every link at least 44px tall to tap on a phone (the shell is shared with selection.html and questions.html)
+    return PAGE.replace("__BODY__", "\n".join(b)).replace("</style>", ODDS_CSS + "\n</style>", 1)
+
+
+ODDS_CSS = "a.src{display:inline-block;min-height:44px;line-height:44px}.su a{display:inline-block;min-height:44px;line-height:44px}"
+# who published a history source, named on its link instead of a bare "source" (host, then what kind of file it is)
+SRC_HOSTS = {"www.federalreserve.gov": ("Federal Reserve", "연준"), "www.ecb.europa.eu": ("ECB", "유럽중앙은행"), "www.gao.gov": ("GAO", "미국 회계감사원")}
+
+
+def src_label(u):
+    host, path = u.split("/")[2], u.lower()
+    en, ko = SRC_HOSTS.get(host, (host, host))
+    if "archive" in path:
+        en, ko = en + " archive", ko + " 보관 자료"
+    if path.endswith(".pdf"):
+        en, ko = en + " (PDF)", ko + "(PDF)"
+    elif path.endswith(".txt"):
+        en, ko = en + " (text)", ko + "(텍스트)"
+    return en, ko
 
 
 PAGE = """<!doctype html>
@@ -450,6 +468,9 @@ def selftest():
     mean, rng = constant_rate(1, 100, 100)
     assert mean == 0.5 and rng[0] < mean < rng[1]
     assert wilson(0, 10)[0] == 0 and wilson(10, 10)[1] == 1
+    assert src_label("https://www.gao.gov/assets/680/671817.pdf") == ("GAO (PDF)", "미국 회계감사원(PDF)")
+    assert src_label("https://www.federalreserve.gov/monetarypolicy/openmarket_archive.htm") == ("Federal Reserve archive", "연준 보관 자료")
+    assert src_label("https://www.ecb.europa.eu/stats/x.html") == ("ECB", "유럽중앙은행")
     assert vs("0.432", "0.250")[0] == "worse than" and vs("0.432", "1.000")[2] == "보다 낫습니다" and vs("0.250", "0.250")[1:] == ("와 같고", "와 같습니다")
     # the whole sentences on the page when AFMX ties always-50%: the summary and a settled card's line, both languages
     mt = json.loads((ROOT / "forecasts" / "math.json").read_text())
