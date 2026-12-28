@@ -219,6 +219,13 @@
    "worse": 0,
    "doc": "https://indexes.nikkei.co.jp/en/nkave/archives/summary?dt=12212026",
    "doc_date": "2026-12-21"
+  },
+  {
+   "date": "2026-12-28",
+   "commit": "46c7d77eacc9154381607edb6bd6910a2c673018",
+   "card": null,
+   "tier": null,
+   "label": "none"
   }
  ]
 }
