@@ -821,7 +821,7 @@
 "A hike that was fully priced in being delivered as expected"
 ],
 "last_date": "2026-12-11",
-"checked": "2026-12-25",
+"checked": "2026-12-28",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -869,7 +869,7 @@
 "The yield gap to Germany narrowing for a few days"
 ],
 "last_date": "2026-12-21",
-"checked": "2026-12-25",
+"checked": "2026-12-28",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -1030,7 +1030,7 @@
 "Verbal warnings by officials against excessive currency moves"
 ],
 "last_date": "2026-12-22",
-"checked": "2026-12-25",
+"checked": "2026-12-28",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1146,7 +1146,7 @@
 ],
 "last_date": "2026-12-10",
 "status_since": "2026-12-10",
-"checked": "2026-12-27",
+"checked": "2026-12-28",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1193,7 +1193,7 @@
 "A few weeks of lower oil prices: the bank noted that oil had eased and still judged inflation risks to the upside"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-25",
+"checked": "2026-12-28",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -1229,7 +1229,7 @@
 "A statement that the banks are resilient: IMF staff said so in the same document that reports the fall in reserves"
 ],
 "last_date": "2026-12-25",
-"checked": "2026-12-25",
+"checked": "2026-12-28",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -1349,7 +1349,7 @@
 "Reports that licenses 'will be granted' without confirmed resumed shipments"
 ],
 "last_date": "2026-11-27",
-"checked": "2026-12-25",
+"checked": "2026-12-28",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1457,7 +1457,7 @@
 "Reports of talks or delays without a published change to the proposed rates"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-25",
+"checked": "2026-12-28",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -2003,7 +2003,7 @@
 "theme": {
 "main": "2026-fed-rate-hikes",
 "since": "2026-12-14",
-"reviewed": "2026-12-27"
+"reviewed": "2026-12-28"
 },
 "short": {
 "2026-ai-buildout-financing": {
