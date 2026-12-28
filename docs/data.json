@@ -1779,9 +1779,33 @@
 },
 {
 "event": "2026-fed-rate-hikes",
+"date": "2027-01-08",
+"en": "US jobs report (BLS)",
+"ko": "미국 고용 발표 (BLS)"
+},
+{
+"event": "2026-fed-rate-hikes",
+"date": "2027-01-13",
+"en": "US consumer prices (BLS)",
+"ko": "미국 소비자물가 발표 (BLS)"
+},
+{
+"event": "2026-fed-rate-hikes",
 "date": "2027-01-27",
 "en": "Fed rate decision (FOMC)",
 "ko": "미국 연준 금리 결정 (FOMC)"
+},
+{
+"event": "2026-fed-rate-hikes",
+"date": "2027-02-05",
+"en": "US jobs report (BLS)",
+"ko": "미국 고용 발표 (BLS)"
+},
+{
+"event": "2026-fed-rate-hikes",
+"date": "2027-02-11",
+"en": "US consumer prices (BLS)",
+"ko": "미국 소비자물가 발표 (BLS)"
 }
 ],
 "exposure": {},

@@ -1,7 +1,25 @@
 {
  "note": "Written by scripts/official_calendar.py from the agencies' own calendars (calendar/sources.json). Do not edit by hand.",
- "generated_at_utc": "2026-12-13T01:35Z",
+ "generated_at_utc": "2026-12-28T18:12Z",
  "items": [
+  {
+   "date": "2027-01-08",
+   "event": "2026-fed-rate-hikes",
+   "en": "US jobs report (BLS)",
+   "ko": "미국 고용 발표 (BLS)",
+   "source": "https://www.bls.gov/schedule/news_release/bls.ics",
+   "decides": []
+  },
+  {
+   "date": "2027-01-13",
+   "event": "2026-fed-rate-hikes",
+   "en": "US consumer prices (BLS)",
+   "ko": "미국 소비자물가 발표 (BLS)",
+   "source": "https://www.bls.gov/schedule/news_release/bls.ics",
+   "decides": [
+    1
+   ]
+  },
   {
    "date": "2027-01-27",
    "event": "2026-fed-rate-hikes",
@@ -11,6 +29,24 @@
    "decides": [
     0,
     2
+   ]
+  },
+  {
+   "date": "2027-02-05",
+   "event": "2026-fed-rate-hikes",
+   "en": "US jobs report (BLS)",
+   "ko": "미국 고용 발표 (BLS)",
+   "source": "https://www.bls.gov/schedule/news_release/bls.ics",
+   "decides": []
+  },
+  {
+   "date": "2027-02-11",
+   "event": "2026-fed-rate-hikes",
+   "en": "US consumer prices (BLS)",
+   "ko": "미국 소비자물가 발표 (BLS)",
+   "source": "https://www.bls.gov/schedule/news_release/bls.ics",
+   "decides": [
+    1
    ]
   }
  ]
