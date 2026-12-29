@@ -77,8 +77,9 @@ function check(W){
   const now=JSON.parse(fs.readFileSync(OUT,"utf8")),ev=events(W),bad=[];
   const facts=l=>JSON.stringify(l.map(x=>[x.id,x.day,x.tk,x.u]));
   if(now.asof!==W.X.asof||now.read!==W.X.read||facts(now.ev)!==facts(ev))bad.push("the events in docs/e/mail.json are not those of docs/e: run node scripts/mail_build.js");
-  // counted once more, from the table behind the saved tickers (docs/e/events.json, scripts/company_feed.py)
-  const V=read("e/events.json"),day=n=>new Date(n*864e5).toISOString().slice(0,10),want=new Set(Object.entries(V.c).flatMap(([cik,l])=>l.filter(r=>day(r[3]||r[1])>back(V.asof,DAYS)).map(r=>cik+V.kinds[r[0]]+"@"+day(r[1])+r[2]))),got=new Set(now.ev.map(x=>x.id));
+  // counted once more, from the table behind the saved tickers (docs/e/events.json, scripts/company_feed.py); a filing read after the
+  // as-of day can be dated after it, and the mails leave it for the next day, as events() does (2026-12-29: two such rows)
+  const V=read("e/events.json"),day=n=>new Date(n*864e5).toISOString().slice(0,10),want=new Set(Object.entries(V.c).flatMap(([cik,l])=>l.filter(r=>day(r[1])<=V.asof&&day(r[3]||r[1])>back(V.asof,DAYS)).map(r=>cik+V.kinds[r[0]]+"@"+day(r[1])+r[2]))),got=new Set(now.ev.map(x=>x.id));
   if([...want].some(k=>!got.has(k))||[...got].some(k=>!want.has(k)))bad.push("the events are not those of docs/e/events.json");
   for(const x of [...now.ev,...now.cards])if(!x.tk.length||!x.day||!/^https:\/\//.test(x.u)||LANGS.some(l=>!x[l].h||x[l].l.some(s=>!s||/undefined|NaN|\[object/.test(s))||/undefined/.test(x[l].h)))bad.push("a row that cannot be sent: "+x.id);
   const all=[...now.ev,...now.cards].map(x=>x.id);if(new Set(all).size!==all.length)bad.push("two rows with one id");
