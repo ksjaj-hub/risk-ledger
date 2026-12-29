@@ -261,8 +261,8 @@
 "en": "Yen per dollar",
 "ko": "달러당 엔화",
 "unit": "yen",
-"value": 161.67,
-"as_of": "2026-12-18",
+"value": 161.83,
+"as_of": "2026-12-24",
 "percentile_5y": 98,
 "shows": true,
 "rule": "high_in_5y"
