@@ -1,0 +1,58 @@
+name: risk patterns, present state
+# The overlap pattern's "now" line on the Cases tab (scripts/patterns_now.py): the four inputs read against the
+# thresholds stored in patterns/patterns.json. The pattern itself is not recomputed here. The site picks the file up
+# at its next build (collect, market and the other workflows that run scripts/build_site.py).
+on:
+  schedule:
+    - cron: "37 13 * * 2-6"   # after FRED posts the previous US day's VIX, Brent, 10-year yield and Baa spread
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["scripts/patterns_now.py", ".github/workflows/patterns_now.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: patterns-now
+jobs:
+  gate:
+    # A new or forced push to claude/** sets off every paths-filtered workflow; run only if the push changes our files (scripts/push_gate.py).
+    # A push that changes only this .yml file does not run it: run it by hand (workflow_dispatch) to try a workflow change.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: gate
+        run: python3 scripts/push_gate.py .github/workflows/patterns_now.yml
+  run:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read the four inputs against the stored thresholds
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: |
+          python scripts/patterns_now.py --selftest
+          python scripts/patterns_now.py
+      - name: Commit
+        run: |
+          git config user.name "risk-ledger-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add patterns/now.json
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -m "patterns now: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git fetch origin main
+          bash scripts/guard.sh "$(git merge-base HEAD origin/main)"   # the workflow token's push does not start guard.yml, so check here
+          git push origin "HEAD:${GITHUB_REF_NAME}"

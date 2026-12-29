@@ -274,6 +274,16 @@ if _mk.exists():
             "readings": [{x: r[x] for x in ("en", "ko", "unit", "value", "as_of", "percentile_5y", "steps", "shows", "rule") if x in r}
                          for r in v["readings"] if "shows" in r]} for k, v in _m["cards"].items()}}
 # patterns that passed the scoring rule fixed in advance: reading aid, see patterns/README.md
+def _newer_now(stored, path):
+    """The overlap pattern's present state: patterns/now.json (scripts/patterns_now.py, refreshed on weekdays) when it
+    is for a later day than the block patterns.py stored, else that block."""
+    if path.exists():
+        n = json.loads(path.read_text())
+        if n.get("as_of", "") > stored["as_of"] and isinstance(n.get("active"), list):
+            return n
+    return stored
+
+
 def _patterns():
     d = ROOT / "patterns"
     if not all((d / f).exists() for f in ("patterns.json", "criteria.json", "judgment.json")):
@@ -288,7 +298,8 @@ def _patterns():
                                "total": total, "shown": e >= 3 and total >= 14}  # pass rule in patterns/criteria.json
     if out["scorecard"].get("overlap", {}).get("shown"):
         o = P["overlap"]
-        out["shown"]["overlap"] = {"now": {"as_of": o["now"]["as_of"], "active": o["now"]["active"]},
+        n = _newer_now(o["now"], d / "now.json")
+        out["shown"]["overlap"] = {"now": {"as_of": n["as_of"], "active": n["active"]},
                                    "falls": [o["none_active"]["largest_fall_63_median"], o["one_active"]["largest_fall_63_median"],
                                              o["two_or_more_active"]["largest_fall_63_median"]],
                                    "stretches": o["two_or_more_separate_stretches"]}
@@ -566,6 +577,15 @@ def selftest():
     assert c[0][3] == -2 and c[0][6] == "https://a.gov/2" and c[0][7].endswith("by 0.25."), c[0]   # one email for the day, first sentence
     assert c[1][1:3] == ["open", "worsened"] and c[1][3] == -1, c[1]                # a status change is not counted twice as a fact
     assert len(first_sentence("word " * 100)) <= 241
+    import tempfile                                                                # the overlap pattern's present state
+    st = {"as_of": "2026-11-27", "active": []}
+    with tempfile.TemporaryDirectory() as t:
+        p = pathlib.Path(t) / "now.json"
+        assert _newer_now(st, p) is st                                             # no refresh yet: the stored block
+        p.write_text(json.dumps({"as_of": "2026-12-29", "active": ["oil"]}))
+        assert _newer_now(st, p)["active"] == ["oil"]                              # a later day wins
+        p.write_text(json.dumps({"as_of": "2026-11-20", "active": ["oil"]}))
+        assert _newer_now(st, p) is st                                             # an older file never replaces it
     print("selftest passed")
 
 
