@@ -142,6 +142,14 @@
 "sources": [
 "https://gcaptain.com/two-tankers-attacked-off-oman-ukmto-says/"
 ]
+},
+{
+"date": "2026-12-29",
+"status": "open",
+"note": "Reuters, 2026-12-28 (read as republished by GMA News, byline Reuters): 'Two tankers were struck on Monday near Oman while transiting the Strait of Hormuz, the United Kingdom Maritime Trade Operations agency said.' One tanker on an outbound transit 'was struck by an unknown projectile 9 nautical miles east of Kumzar, Oman', injuring one crew member, and 'was able to continue under its own power'; the second 'was struck by an unknown projectile 7 nautical miles north of Khasab, Oman', with all crew reported safe. No attacker is named. The 60-day count of days without a reported attack restarts from 2026-12-28. The strait is not reported closed to all traffic. Conditions and forecast unchanged.",
+"sources": [
+"https://www.gmanetwork.com/news/topstories/world/1013985/two-tankers-struck-by-projectiles-near-oman-while-transiting-hormuz-ukmto-says/story/"
+]
 }
 ],
 "unconfirmed_facts": [
@@ -169,7 +177,7 @@
 {
 "side": "resolved",
 "measure": "60 days in a row with no reported attack on commercial shipping in or around the Strait of Hormuz",
-"latest": "0 of 60. Last reported incidents: two tankers at anchor off Oman's Gulf of Oman coast (22 nautical miles north of Sohar, with multiple casualties, and off Shinas, where a tug took the impact) struck by unknown projectiles, reported by UKMTO on 2026-12-24 (Reuters)",
+"latest": "0 of 60. Last reported incidents: two tankers transiting the Strait of Hormuz struck by unknown projectiles on 2026-12-28, one 9 nautical miles east of Kumzar, Oman (one crew member injured) and one 7 nautical miles north of Khasab, Oman (crew safe), reported by UKMTO (Reuters)",
 "state": "not_met"
 },
 {

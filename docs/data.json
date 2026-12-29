@@ -875,7 +875,7 @@
 "The yield gap to Germany narrowing for a few days"
 ],
 "last_date": "2026-12-21",
-"checked": "2026-12-28",
+"checked": "2026-12-29",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -1036,7 +1036,7 @@
 "Verbal warnings by officials against excessive currency moves"
 ],
 "last_date": "2026-12-22",
-"checked": "2026-12-28",
+"checked": "2026-12-29",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1235,7 +1235,7 @@
 "A statement that the banks are resilient: IMF staff said so in the same document that reports the fall in reserves"
 ],
 "last_date": "2026-12-25",
-"checked": "2026-12-28",
+"checked": "2026-12-29",
 "resolution_conditions": {
 "written_on": "2026-11-29",
 "resolved_when_all": [
@@ -1463,7 +1463,7 @@
 "Reports of talks or delays without a published change to the proposed rates"
 ],
 "last_date": "2026-11-29",
-"checked": "2026-12-28",
+"checked": "2026-12-29",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1500,8 +1500,8 @@
 "Announcements of talks without a ceasefire",
 "Single-day falls in oil prices"
 ],
-"last_date": "2026-12-28",
-"checked": "2026-12-28",
+"last_date": "2026-12-29",
+"checked": "2026-12-29",
 "resolution_conditions": {
 "written_on": "2026-11-26",
 "resolved_when_all": [
@@ -1554,6 +1554,16 @@
 "",
 "https://gcaptain.com/two-tankers-attacked-off-oman-ukmto-says/",
 "Reuters, 2026-12-24 (read as republished by gCaptain, byline Reuters): 'Two tankers were attacked off Oman, with one strike resulting in multiple casualties, the United Kingdom Maritime Trade Operations (UKMTO) agency said on Thursday.'…"
+],
+[
+"2026-12-29",
+"open",
+"open",
+-2,
+"",
+"",
+"https://www.gmanetwork.com/news/topstories/world/1013985/two-tankers-struck-by-projectiles-near-oman-while-transiting-hormuz-ukmto-says/story/",
+"Reuters, 2026-12-28 (read as republished by GMA News, byline Reuters): 'Two tankers were struck on Monday near Oman while transiting the Strait of Hormuz, the United Kingdom Maritime Trade Operations agency said.' One tanker on an outbound…"
 ]
 ]
 },
@@ -3338,8 +3348,8 @@
 "cards/2026-us-appropriations-lapse.ko.json": "d2cf55",
 "cards/2026-us-excess-capacity-tariffs.json": "c9f12a",
 "cards/2026-us-excess-capacity-tariffs.ko.json": "ff1b60",
-"cards/2026-us-iran-war-oil.json": "6782eb",
-"cards/2026-us-iran-war-oil.ko.json": "1d0af2",
+"cards/2026-us-iran-war-oil.json": "dfd8b3",
+"cards/2026-us-iran-war-oil.ko.json": "c00554",
 "cards/2026-us-private-credit-defaults.json": "a15516",
 "cards/2026-us-private-credit-defaults.ko.json": "676711",
 "cards/2027-us-debt-limit.json": "a66b11",
