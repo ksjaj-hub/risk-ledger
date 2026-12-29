@@ -10,7 +10,10 @@ touched. scripts/build_site.py shows now.json when it is newer than the block in
 
 Same steps as patterns.py: the latest VIX day and the VIX day 20 trading days earlier; each input read on or
 before those days, at most 7 calendar days back; oil as a % change, the others as a change in points; an input is
-active when its change is at or above its threshold. The thresholds in patterns.json are rounded to 2 decimals, so
+active when its change is at or above its threshold. Two differences: where an input cannot be read on the latest
+VIX day (Brent is often late), the reading steps back to the latest of the last 10 VIX days on which all four can be
+read, and fails, writing nothing, if there is none, because an input not read is not a quiet input; and for a series
+listed in rights/withhold.json (the VIX) only whether it is active is written, no number made from its values. The thresholds in patterns.json are rounded to 2 decimals, so
 a change within 0.005 of a threshold can read differently from the full run.
 
   python scripts/patterns_now.py              fetch from FRED (needs FRED_API_KEY) and write patterns/now.json
@@ -25,11 +28,14 @@ from collect import ROOT, fetch_series  # noqa: E402
 INPUTS = {"oil": ("DCOILBRENTEU", True), "rates": ("DGS10", False), "credit": ("BAA10Y", False), "vol": ("VIXCLS", False)}
 LOOKBACK_DAYS = 120  # calendar days fetched: well over 21 VIX days plus the 7-day gap allowed
 MAX_GAP = 7
+STEP_BACK = 10  # VIX days the reading may step back when an input (Brent, most often) is late
 r2 = lambda x: None if x is None else round(x, 2)
 
 
-def now_block(series, cuts):
-    """series: {sid: [(date, value)] ascending}; cuts: {key: threshold}. Returns the "now" block patterns.py writes."""
+def now_block(series, cuts, withheld=()):
+    """series: {sid: [(date, value)] ascending}; cuts: {key: threshold}; withheld: FRED ids whose values may not be
+    republished (rights/withhold.json). Returns the "now" block patterns.py writes, for the latest VIX day on which all
+    four inputs can be read. For a withheld series only whether it is active is written, not its change or threshold."""
     def asof(sid, day):
         ds = [d for d, _ in series[sid]]
         k = bisect.bisect_right(ds, day) - 1
@@ -39,16 +45,18 @@ def now_block(series, cuts):
     vd = [d for d, _ in series["VIXCLS"]]
     if len(vd) < 21:
         raise RuntimeError(f"only {len(vd)} VIX days fetched; need 21")
-    last, back = vd[-1], vd[-21]
-    now = {}
-    for key, (sid, pct) in INPUTS.items():
-        a, b = asof(sid, last), asof(sid, back)
-        if a is None or b is None or (pct and b <= 0):
-            now[key] = None
-            continue
-        chg = 100 * (a / b - 1) if pct else a - b
-        now[key] = {"change_20_days": r2(chg), "threshold": cuts[key], "active": chg >= cuts[key]}
-    return {"as_of": last, "states": now, "active": sorted(k for k, v in now.items() if v and v["active"])}
+    # an input that cannot be read is not a quiet input: step back to the latest day on which all four can be read
+    for i in range(len(vd) - 1, max(19, len(vd) - 1 - STEP_BACK), -1):
+        last, back, now = vd[i], vd[i - 20], {}
+        for key, (sid, pct) in INPUTS.items():
+            a, b = asof(sid, last), asof(sid, back)
+            if a is None or b is None or (pct and b <= 0):
+                break
+            chg = 100 * (a / b - 1) if pct else a - b
+            now[key] = {"active": chg >= cuts[key]} if sid in withheld else {"change_20_days": r2(chg), "threshold": cuts[key], "active": chg >= cuts[key]}
+        else:
+            return {"as_of": last, "states": now, "active": sorted(k for k, v in now.items() if v["active"])}
+    raise RuntimeError(f"no day in the last {STEP_BACK} VIX days on which all four inputs can be read: nothing written")
 
 
 def main(fixture=None, out=ROOT / "patterns" / "now.json"):
@@ -56,7 +64,8 @@ def main(fixture=None, out=ROOT / "patterns" / "now.json"):
     cuts = P["overlap"]["thresholds_top_5pct_of_20_day_change"]
     start = (dt.date.today() - dt.timedelta(days=LOOKBACK_DAYS)).isoformat()
     series = {sid: [(d, v) for d, v in fetch_series(sid, start, fixture) if d >= start] for sid, _ in INPUTS.values()}
-    block = now_block(series, cuts)
+    withheld = json.loads((ROOT / "rights" / "withhold.json").read_text())["series"]
+    block = now_block(series, cuts, withheld)
     doc = {"note": "The overlap pattern's present state only, refreshed by scripts/patterns_now.py with the thresholds stored in "
                    "patterns/patterns.json. Not a forecast.", **block}
     out.write_text(json.dumps(doc, indent=1) + "\n")
@@ -77,9 +86,21 @@ def selftest():
     assert b["as_of"] == days[-1], b
     assert b["active"] == ["oil", "rates"], b
     assert b["states"]["oil"]["change_20_days"] == 20.0 and b["states"]["credit"]["active"] is False, b
-    # an input with no reading within 7 days of either day is left out, not counted as quiet
-    s2 = dict(s, BAA10Y=[(days[0], 2.0)])
-    assert now_block(s2, cuts)["states"]["credit"] is None
+    # a withheld series (rights/withhold.json) gives only whether it is active, no number made from its values
+    w = now_block(s, cuts, ["VIXCLS"])["states"]["vol"]
+    assert w == {"active": False}, w
+    assert "VIXCLS" in json.loads((ROOT / "rights" / "withhold.json").read_text())["series"]
+    # an input with no reading within 7 days is never counted as quiet: the reading steps back to the latest day on
+    # which all four can be read (Brent missing its last 7 trading days, more than 7 calendar days, so the oil rise
+    # on the last day is not seen and the reading is for an earlier day)
+    late = now_block(dict(s, DCOILBRENTEU=[x for x in step(80.0, 96.0) if x[0] <= days[-8]]), cuts)
+    assert days[-8] <= late["as_of"] < days[-1] and late["states"]["oil"]["change_20_days"] == 0.0, late
+    # ... and fails, writing nothing, when no recent day has all four
+    try:
+        now_block(dict(s, BAA10Y=[(days[0], 2.0)]), cuts)
+        raise AssertionError("an unreadable input was taken as quiet")
+    except RuntimeError:
+        pass
     # oil falling sharply is not the risk direction: not active
     assert "oil" not in now_block(dict(s, DCOILBRENTEU=step(80.0, 60.0)), cuts)["active"]
     # too short a series is an error, never a quiet "none"
@@ -101,6 +122,7 @@ def selftest():
             LOOKBACK_DAYS = keep
         got = json.loads((tp / "now.json").read_text())
         assert got["as_of"] == days[-1] and got["active"] == ["oil", "rates"], got
+        assert got["states"]["vol"] == {"active": False}, got                      # VIX is withheld in rights/withhold.json
     print("selftest passed")
 
 
