@@ -1027,9 +1027,9 @@
 "en": "Brent crude, spot",
 "ko": "브렌트유 현물",
 "unit": "usd",
-"value": 93.05,
-"as_of": "2026-12-22",
-"percentile_5y": 75,
+"value": 88.09,
+"as_of": "2026-12-29",
+"percentile_5y": 65,
 "shows": false,
 "rule": "high_in_5y"
 },
@@ -1037,9 +1037,9 @@
 "en": "Inflation priced into 5-year Treasuries",
 "ko": "5년 국채에 반영된 기대 물가",
 "unit": "pct",
-"value": 2.16,
-"as_of": "2026-12-29",
-"percentile_5y": 11,
+"value": 2.15,
+"as_of": "2026-12-30",
+"percentile_5y": 10,
 "shows": false,
 "rule": "high_in_5y"
 }
