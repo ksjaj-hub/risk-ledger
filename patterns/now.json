@@ -1,0 +1,25 @@
+{
+ "note": "The overlap pattern's present state only, refreshed by scripts/patterns_now.py with the thresholds stored in patterns/patterns.json. Not a forecast.",
+ "as_of": "2026-12-28",
+ "states": {
+  "oil": {
+   "change_20_days": -6.87,
+   "threshold": 18.38,
+   "active": false
+  },
+  "rates": {
+   "change_20_days": 0.1,
+   "threshold": 0.43,
+   "active": false
+  },
+  "credit": {
+   "change_20_days": 0.01,
+   "threshold": 0.27,
+   "active": false
+  },
+  "vol": {
+   "active": false
+  }
+ },
+ "active": []
+}

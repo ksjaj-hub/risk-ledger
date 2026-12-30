@@ -7,6 +7,9 @@ advance are shown on the public page. Nothing here is part of the ledger, a fore
 - `dates.json`: hand-kept date lists, with their official sources and what could not be read.
 - `patterns.json`: results, written by `scripts/patterns.py` (Actions, "risk patterns").
 - `judgment.json`: the three judgment scores for each candidate, with reasons.
+- `now.json`: the overlap pattern's present state only, refreshed on weekdays by `scripts/patterns_now.py`
+  (Actions, "risk patterns, present state") with the thresholds stored in `patterns.json`. The page shows it when it
+  is for a later day than the block in `patterns.json`. The pattern itself is not recomputed.
 
 ## Scorecard (run of 2026-11-26, US market 1990-01-02 to 2026-09-30)
 
@@ -42,7 +45,8 @@ Pass rule: evidence 3 or more and a total of 14 or more out of 20.
 - Large falls and stress states cluster in a few crises, so the episodes are less independent than their count.
 - The overlap states are price moves, not the event cards. A card can be open while no state is active.
 - FOMC dates for 2021 to 2023 and late 2024 could not be read verbatim from the Fed's page and were left out.
-- Equity data arrive about two months late; the present overlap count is as of the last FRED day at the last run.
+- Equity data arrive about two months late. The present overlap count is as of the last FRED day that
+  `scripts/patterns_now.py` read (from 2026-12-30; before that, the last full run, 2026-11-27).
 
 ## Second look (2026-11-26)
 

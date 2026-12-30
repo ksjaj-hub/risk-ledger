@@ -28,6 +28,8 @@ jobs:
           python scripts/residual.py --check
       - name: The page asks for the current copy of its screen text
         run: python scripts/build_site.py --check-strings && python scripts/build_site.py --selftest
+      - name: The overlap pattern's present state is read the way scripts/patterns.py reads it
+        run: python scripts/patterns_now.py --selftest
       - name: The card check-age arithmetic still holds, and the check file names only real cards
         run: python scripts/card_age.py --selftest
       - name: Every workflow that commits back on a claude/** push waits for the push gate
