@@ -567,20 +567,25 @@ def stamp_strings(check=False):
         page.write_text(new, encoding="utf-8")
 
 
-_MON = r"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\b"
-_REL = r"작년|올해|내년|연말|연초|this year|last year|next year|year's end|year-end|end of the year"
+_MON = (r"\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?"
+        r"|Dec(?:ember)?|Q[1-4]|(?:first|second|third|fourth) quarter|(?:first|second) half)\b")
+_REL = (r"작년|지난해|올해|금년|내년|이듬해|연말|연초|연내|지난달|이번 ?달|다음 ?달|지난 ?분기|이번 ?분기|"
+        r"(?i:this year|last year|next year|year'?s end|year[- ]end|end of the year|last month|this month|next month|"
+        r"last quarter|this quarter|next quarter)")
+_YEAR = r"\b(?:19|20)\d\d\b"
 
 
 def _undated(text):
-    """What makes a dated fact read wrong once the year turns: a word for 'this/last year', or a month with no year
-    (English: a year within 25 characters after the month; Korean: 'YYYY년' right before 'M월' or 'M~M월'). '' if none."""
+    """What makes a dated fact read wrong once the year turns: a word for 'this/last year (month, quarter)', or a month,
+    quarter or half with no year. English: a year within 25 characters after it, or just before it ('2026 Q3'); Korean:
+    'YYYY년' right before 'M월', 'M~M월', 'N분기', '상반기' or '하반기'. '' if none."""
     m = re.search(_REL, text)
     if m:
         return f"'{m.group(0)}' depends on the year it is read in"
     for m in re.finditer(_MON, text):
-        if not re.search(r"\b(?:19|20)\d\d\b", text[m.end():m.end() + 25]):
+        if not re.search(_YEAR, text[m.end():m.end() + 25]) and not re.search(_YEAR + r"\s*$", text[max(0, m.start() - 6):m.start()]):
             return f"'{text[m.start():m.end() + 12]}' has no year"
-    for m in re.finditer(r"(?:(\d{4})년 )?(?:\d{1,2}~)?\d{1,2}월", text):
+    for m in re.finditer(r"(?:(\d{4})년 ?)?(?:(?:\d{1,2}~)?\d{1,2}월|[1-4]분기|상반기|하반기)", text):
         if not m.group(1):
             return f"'{m.group(0)}' has no year"
     return ""
@@ -593,6 +598,12 @@ def selftest():
     assert "no year" in _undated("Fed Governor Barr, Nov 16: the debt") and "no year" in _undated("China, January to October: down")
     assert "no year" in _undated("연준 바 이사(11월 16일)") and "no year" in _undated("중국 1~10월 투자") and "no year" in _undated("9월 30일 기준")
     assert "depends on the year" in _undated("작년 말 1.8%에서") and "depends on the year" in _undated("before year's end.")
+    for x in ("지난해 말 1.8%에서", "지난달 발표", "연내 발표", "last month's data", "by year end", "Year-end debt"):
+        assert "depends on the year" in _undated(x), x
+    for x in ("3분기 실적", "상반기 투자", "Q3 results", "third quarter results", "the first half of"):
+        assert "no year" in _undated(x), x
+    for x in ("2026년 3분기 실적", "2026년 상반기", "Q3 2026 results", "2026 Q3 results", "third quarter of 2026", "Decline of 3%", "Marches on"):
+        assert _undated(x) == "", (x, _undated(x))
     bad = [(s_id, c, lang, _undated(f[lang])) for s_id, cards in json.loads((ROOT / "aids" / "reading.json").read_text())["sector_facts"].items()
            if s_id != "note" for c, f in cards.items() for lang in ("en", "ko") if _undated(f[lang])]
     assert not bad, f"aids/reading.json sector_facts without a year (guard runs this, the build stops on it too): {bad}"
