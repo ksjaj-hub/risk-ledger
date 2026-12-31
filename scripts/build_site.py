@@ -458,6 +458,9 @@ def split(data):
             continue
         for c, f in cards.items():
             src = _ev[c]["sourced_facts"][f["fact"]]  # fails loudly if the card's fact list no longer has it
+            for lang in ("en", "ko"):
+                if _undated(f[lang]):
+                    raise SystemExit(f"aids/reading.json sector_facts {s_id}/{c} ({lang}): {_undated(f[lang])}. The page stays up past New Year, so give the year")
             if c in aids["why"].get(s_id, {}):
                 aids["why"][s_id][c]["fact"] = {"en": f["en"], "ko": f["ko"], "url": src["url"]}
     aids["links"] = {c: {s: {k: l[k] for k in ("level", "direction", "lm") if k in l} for s, l in v.items()} for c, v in A["links"].items()}
@@ -564,7 +567,35 @@ def stamp_strings(check=False):
         page.write_text(new, encoding="utf-8")
 
 
+_MON = r"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\b"
+_REL = r"작년|올해|내년|연말|연초|this year|last year|next year|year's end|year-end|end of the year"
+
+
+def _undated(text):
+    """What makes a dated fact read wrong once the year turns: a word for 'this/last year', or a month with no year
+    (English: a year within 25 characters after the month; Korean: 'YYYY년' right before 'M월' or 'M~M월'). '' if none."""
+    m = re.search(_REL, text)
+    if m:
+        return f"'{m.group(0)}' depends on the year it is read in"
+    for m in re.finditer(_MON, text):
+        if not re.search(r"\b(?:19|20)\d\d\b", text[m.end():m.end() + 25]):
+            return f"'{text[m.start():m.end() + 12]}' has no year"
+    for m in re.finditer(r"(?:(\d{4})년 )?(?:\d{1,2}~)?\d{1,2}월", text):
+        if not m.group(1):
+            return f"'{m.group(0)}' has no year"
+    return ""
+
+
 def selftest():
+    assert _undated("Fed Governor Barr, Nov 16, 2026: before the end of 2026.") == ""
+    assert _undated("China, January to October 2026: down 21.6%.") == "" and _undated("on Sep 30, 2026, up from 1.8% at the end of 2025.") == ""
+    assert _undated("연준(2026년 11월 16일): 2026년 말 전에") == "" and _undated("중국 2026년 1~10월 투자") == "" and _undated("3개월 뒤") == ""
+    assert "no year" in _undated("Fed Governor Barr, Nov 16: the debt") and "no year" in _undated("China, January to October: down")
+    assert "no year" in _undated("연준 바 이사(11월 16일)") and "no year" in _undated("중국 1~10월 투자") and "no year" in _undated("9월 30일 기준")
+    assert "depends on the year" in _undated("작년 말 1.8%에서") and "depends on the year" in _undated("before year's end.")
+    bad = [(s_id, c, lang, _undated(f[lang])) for s_id, cards in json.loads((ROOT / "aids" / "reading.json").read_text())["sector_facts"].items()
+           if s_id != "note" for c, f in cards.items() for lang in ("en", "ko") if _undated(f[lang])]
+    assert not bad, f"aids/reading.json sector_facts without a year (guard runs this, the build stops on it too): {bad}"
     h = [{"date": "2026-12-01", "status": "open", "note": "Card opened."},
          {"date": "2026-12-02", "status": "open", "note": "Title was 'X'. Changed.", "sources": ["https://a.gov/1"]},
          {"date": "2026-12-03", "status": "open", "note": "Press release of 2026-12-03: the bank raised its rate by 0.25. More text here.", "sources": ["https://a.gov/2"]},
