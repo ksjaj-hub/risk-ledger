@@ -1037,9 +1037,9 @@
 "en": "Inflation priced into 5-year Treasuries",
 "ko": "5년 국채에 반영된 기대 물가",
 "unit": "pct",
-"value": 2.15,
-"as_of": "2026-12-30",
-"percentile_5y": 10,
+"value": 2.22,
+"as_of": "2026-12-31",
+"percentile_5y": 20,
 "shows": false,
 "rule": "high_in_5y"
 }
