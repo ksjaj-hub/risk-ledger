@@ -61,6 +61,14 @@
 "date": "2026-11-27",
 "status": "open",
 "note": "Added forecast 1: by 2027-03-31, 7% resolved, 25% worsened. Scored in public (forecasts/README.md). Conditions unchanged."
+},
+{
+"date": "2026-12-31",
+"status": "open",
+"note": "A separate BIS interim final rule, Federal Register document 2026-25447, reported in December 2026,, sets a worldwide license requirement on 'certain critical quantum and semiconductor commodities, software, and technologies', namely 'large-scale helium refrigeration systems, cryogenic electronic computer design automation (Cryo-ECAD) software, ultra stable resonator cavities', and further items (abstract read through the Federal Register API in GitHub Actions read_official.yml, run 52987802401; the excerpt is cut there). It is a different rule from the one this card tracks and, as far as the abstract shows, does not add an advanced-computing chip category or change the five listed countries, so the worsening count stays at 0. Conditions and forecast unchanged.",
+"sources": [
+"https://www.federalregister.gov/d/2026-25447"
+]
 }
 ],
 "unconfirmed_facts": [
