@@ -341,7 +341,7 @@ const COLORS=["#79a596","#b9c06a","#e2a43a","#f0594b"], SCOL=["#79a596","#a3bd7c
 const REPO="https://github.com/ksjaj-hub/risk-ledger";
 // OPEN=false when the repository is private: hides repository links and explains how the record can be proven later.
 const OPEN=true;
-const T={},TV="d3fb4a78";  // screen text lives in t.en.js and t.ko.js; TV is the mark of these two and of my.js, written by scripts/build_site.py
+const T={},TV="e935d9cf";  // screen text lives in t.en.js and t.ko.js; TV is the mark of these two and of my.js, written by scripts/build_site.py
 let lang="en";try{lang=localStorage.getItem("lang")||((navigator.language||"").startsWith("ko")?"ko":"en")}catch(e){if((navigator.language||"").startsWith("ko"))lang="ko"}{const q=new URLSearchParams(location.search).get("lang");if(q==="ko"||q==="en")lang=q}
 let D=null,tab="home";const open=new Set(),openC=new Set(),openG=new Set(),openK=new Set(),openS=new Set();
 // Fetched only when needed: the screen text of one language, a card's detail when it is opened, the Past and Method tabs' text when shown.
@@ -899,7 +899,7 @@ r.append(b)}if(link)return [r];
    const cb=document.getElementById("lsc");cb.setAttribute("aria-label",t.lsl);cb.replaceChildren();[["all",t.lsd],["us",t.mph2.US],["multi",t.lsmulti],["mine",t.lsm]].forEach(([k,l])=>{const b=$("button",null,l);b.type="button";if(k!=="all"&&(k!=="mine"||tks.length))b.append($("small",null,String(live.filter(F[k]).length)));b.setAttribute("aria-pressed",String(lsSel===k));b.addEventListener("click",()=>{lsSel=k;lsAll=false;render()});cb.append(b)});
    lst.forEach((e,i)=>{const x=mk(e,1,false);x[0].hidden=!lsAll&&i>=LSMAX&&!open.has(e.id);ev.append(...x)});
    if(!lst.length){const p=$("p","su",lsSel==="mine"&&!tks.length?t.lspick+" ":t.lsnone);if(lsSel==="mine"&&!tks.length){const a=$("a","more",t.tksec);a.href="#sectors";p.append(a)}ev.append(p)}
-   if(!lsAll&&lst.length>LSMAX){const b=$("button","morebtn",t.lsall(lst.length));b.type="button";b.addEventListener("click",()=>{lsAll=true;render();const x=ev.querySelectorAll("button.hr")[LSMAX];if(x)x.focus({preventScroll:true})});ev.append(b)}}mineHits.forEach(e=>mc.append(...mk(e,0,true)));
+   if(!lsAll&&lst.length>LSMAX){const b=$("button","morebtn",t.lsall(lst.length,lst.filter(e=>e.status==="resolved").length));b.type="button";b.addEventListener("click",()=>{lsAll=true;render();const x=ev.querySelectorAll("button.hr")[LSMAX];if(x)x.focus({preventScroll:true})});ev.append(b)}}mineHits.forEach(e=>mc.append(...mk(e,0,true)));
   if(window._io)window._io.disconnect();if("IntersectionObserver" in window){window._io=new IntersectionObserver(es=>es.forEach(x=>{const dd=x.target.nextElementSibling;if(dd)dd.classList.toggle("past",!x.isIntersecting&&x.boundingClientRect.bottom<60)}),{rootMargin:"-45px 0px 0px 0px"});ev.querySelectorAll("button.hr").forEach(x=>window._io.observe(x))}
   document.getElementById("alllink").textContent=t.all(live.length);
   const mm=document.getElementById("minemsg"),sb=document.getElementById("secs");sb.setAttribute("aria-label",t.mine);sb.replaceChildren();
