@@ -150,6 +150,14 @@
 "sources": [
 "https://www.gmanetwork.com/news/topstories/world/1013985/two-tankers-struck-by-projectiles-near-oman-while-transiting-hormuz-ukmto-says/story/"
 ]
+},
+{
+"date": "2027-01-01",
+"status": "open",
+"note": "Reuters, 2026-12-30 (read as republished by MarineLink, credited 'Reuters - Reporting by Enas Alashray'): 'An unidentified projectile struck a vehicle carrier in the Gulf of Oman on Wednesday, five nautical miles east of Fujairah', 'causing a fire on board', the United Kingdom Maritime Trade Operations agency said, citing an unnamed third party. UKMTO also 'received a separate report that a tanker was struck by an unknown projectile while entering the Strait of Hormuz on Tuesday' (2026-12-29); 'The tanker's crew were reported safe'. No attacker is named. The 60-day count of days without a reported attack restarts from 2026-12-29, or from 2026-12-30 if the strike off Fujairah is counted as around the strait; either way it stays 0 of 60. The strait is not reported closed to all traffic. Conditions and forecast unchanged.",
+"sources": [
+"https://www.marinelink.com/news/vehicle-carrier-hit-projectile-gulf-oman-545399"
+]
 }
 ],
 "unconfirmed_facts": [
@@ -177,7 +185,7 @@
 {
 "side": "resolved",
 "measure": "60 days in a row with no reported attack on commercial shipping in or around the Strait of Hormuz",
-"latest": "0 of 60. Last reported incidents: two tankers transiting the Strait of Hormuz struck by unknown projectiles on 2026-12-28, one 9 nautical miles east of Kumzar, Oman (one crew member injured) and one 7 nautical miles north of Khasab, Oman (crew safe), reported by UKMTO (Reuters)",
+"latest": "0 of 60. Last reported incidents: a vehicle carrier struck by an unidentified projectile in the Gulf of Oman on 2026-12-30, five nautical miles east of Fujairah, causing a fire on board, and a tanker struck by an unknown projectile while entering the Strait of Hormuz on 2026-12-29 (crew safe), reported by UKMTO (Reuters)",
 "state": "not_met"
 },
 {
