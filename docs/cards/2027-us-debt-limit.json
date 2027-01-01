@@ -191,7 +191,7 @@
 "unit": "pt",
 "value": -0.09,
 "as_of": "2026-12-31",
-"percentile_5y": 38,
+"percentile_5y": 39,
 "shows": false,
 "rule": "high_in_5y"
 }

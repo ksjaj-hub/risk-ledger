@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at_utc": "2026-12-31T21:20:39Z",
+  "generated_at_utc": "2027-01-01T02:43:08Z",
   "config_version": 1,
   "rules": {
    "high_in_5y": "The latest value is in the top fifth of its own last 1,260 observations (about five years).",
@@ -48,7 +48,7 @@
      "value": 2.22,
      "as_of": "2026-12-31",
      "percentile_5y": 20,
-     "observations": 1260,
+     "observations": 1248,
      "series": [
       "T5YIE"
      ],
@@ -68,8 +68,8 @@
      "owner": "U.S. Treasury (yield) and Federal Reserve Bank of New York (target range)",
      "value": 0.73,
      "as_of": "2026-12-31",
-     "percentile_5y": 82,
-     "observations": 1260,
+     "percentile_5y": 81,
+     "observations": 1248,
      "series": [
       "DGS2",
       "DFEDTARU"
@@ -86,7 +86,7 @@
      "value": 2.22,
      "as_of": "2026-12-31",
      "percentile_5y": 20,
-     "observations": 1260,
+     "observations": 1248,
      "series": [
       "T5YIE"
      ],
@@ -148,8 +148,8 @@
      "owner": "U.S. Department of the Treasury",
      "value": -0.09,
      "as_of": "2026-12-31",
-     "percentile_5y": 38,
-     "observations": 1260,
+     "percentile_5y": 39,
+     "observations": 1248,
      "series": [
       "DGS1MO",
       "DGS3MO"

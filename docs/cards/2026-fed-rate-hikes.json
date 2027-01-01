@@ -232,7 +232,7 @@
 "unit": "pt",
 "value": 0.73,
 "as_of": "2026-12-31",
-"percentile_5y": 82,
+"percentile_5y": 81,
 "shows": true,
 "rule": "above_zero"
 },
