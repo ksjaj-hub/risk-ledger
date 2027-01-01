@@ -8,12 +8,12 @@
    "active": false
   },
   "rates": {
-   "change_20_days": 0.01,
+   "change_20_days": 0.0,
    "threshold": 0.43,
    "active": false
   },
   "credit": {
-   "change_20_days": 0.01,
+   "change_20_days": 0.03,
    "threshold": 0.27,
    "active": false
   },
